@@ -2,6 +2,34 @@
 window.SAVOUR_I18N = window.SAVOUR_I18N || {};
 window.SAVOUR_I18N.en = {
   strings: {
+    Concept: 'Draft',
+    'Concept · nog controleren': 'Draft · still to check',
+    'Bewaard als concept.': 'Saved as a draft.',
+    'Je kunt dit scherm gerust sluiten: je vindt ze terug bij je recepten, met het label Concept. Keur ze goed als je ze hebt nagekeken.':
+      'You can safely close this screen: you will find them with your recipes, labelled Draft. Approve them once you have checked them.',
+    'Alles goedkeuren': 'Approve all',
+    Goedkeuren: 'Approve',
+    'Goedkeuren…': 'Approving…',
+    'Bewaren als concept…': 'Saving as draft…',
+    'Goedkeuren lukte niet. Probeer het opnieuw.': 'Approving did not work. Please try again.',
+    'Recept goedgekeurd': 'Recipe approved',
+    '1 recept in concept: nog nakijken en goedkeuren.': '1 draft recipe: still to check and approve.',
+    Bekijken: 'View',
+    '1 recept goedkeuren?': 'Approve 1 recipe?',
+    'Heb je ze nagekeken? Daarna staan ze gewoon in je receptenboek en kun je ze delen, printen en exporteren.':
+      'Have you checked them? After that they are in your recipe book and you can share, print and export them.',
+    '1 recept goedgekeurd': '1 recipe approved',
+    'Dit recept is een concept. Controleer het en keur het goed; daarna kun je het delen, printen en exporteren.':
+      'This recipe is a draft. Check it and approve it; after that you can share, print and export it.',
+    'Keur het recept eerst goed om het te printen.': 'Approve the recipe first to print it.',
+    'Keur je recepten eerst goed om ze te downloaden.': 'Approve your recipes first to download them.',
+    'Keur het recept eerst goed om het te delen.': 'Approve the recipe first to share it.',
+    'Opslaan en goedkeuren': 'Save and approve',
+    'Recept opgeslagen en goedgekeurd': 'Recipe saved and approved',
+    'Nog 1 recept in concept. Bekijk en keur goed.': '1 draft recipe left. View and approve.',
+    'Je proefperiode Pro loopt morgen af.': 'Your Pro trial ends tomorrow.',
+    Meldingen: 'Notifications',
+    'Geen meldingen. Alles is bijgewerkt.': 'No notifications. Everything is up to date.',
     'Je hebt alle recepten weggehaald. Er wordt niets opgeslagen.': 'You removed all recipes. Nothing will be saved.',
     'In de proefweek leest de AI tot 15 imports.': 'In the trial week the AI reads up to 15 imports.',
     'MEP-lijsten maken en beheren': 'Create and manage prep lists',
@@ -2638,6 +2666,29 @@ window.SAVOUR_I18N.en = {
     'Bartenders en barista’s': 'Bartenders and baristas'
   },
   patterns: [
+    [
+      '^(\\d+) recepten uit een eerdere import staan nu bij je concepten$',
+      '$1 recipes from an earlier import are now in your drafts'
+    ],
+    ['^(\\d+) recepten in concept: nog nakijken en goedkeuren\\.$', '$1 draft recipes: still to check and approve.'],
+    ['^(\\d+) recepten goedkeuren\\?$', 'Approve $1 recipes?'],
+    ['^(\\d+) recepten goedgekeurd$', '$1 recipes approved'],
+    [
+      '^(\\d+) recepten in concept niet meegeprint: keur ze eerst goed\\.$',
+      '$1 draft recipes not printed: approve them first.'
+    ],
+    [
+      '^(\\d+) recepten in concept niet meegenomen: keur ze eerst goed\\.$',
+      '$1 draft recipes not included: approve them first.'
+    ],
+    ['^Nog (\\d+) recepten in concept\\. Bekijk en keur goed\\.$', '$1 draft recipes left. View and approve.'],
+    [
+      '^(\\d+) recepten van een AI-import wachten nog op je\\.$',
+      '$1 recipes from an AI import are still waiting for you.'
+    ],
+    ['^Je bent toegevoegd aan keukenteam (.+)\\.$', 'You have been added to kitchen team $1.'],
+    ['^Je proefperiode Pro loopt over (\\d+) dagen af\\.$', 'Your Pro trial ends in $1 days.'],
+    ['^Meldingen \\((\\d+)\\)$', 'Notifications ($1)'],
     [
       '^In de proefperiode bewaar je tot (\\d+) recepten \\(nog (\\d+)\\)\\.$',
       'During the trial you can keep up to $1 recipes ($2 left).'

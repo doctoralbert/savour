@@ -1,6 +1,31 @@
 // Franse vertalingen, naast tools/vertalingen.mjs: Nederlandse brontekst → Frans.
 // Nieuwe interfacetekst? Zet hier ook de Franse regel; node tools/build-i18n.mjs meldt wat ontbreekt.
 export const stringsFr = {
+ "Concept": "Brouillon",
+ "Concept · nog controleren": "Brouillon · à vérifier",
+ "Bewaard als concept.": "Enregistré en brouillon.",
+ "Je kunt dit scherm gerust sluiten: je vindt ze terug bij je recepten, met het label Concept. Keur ze goed als je ze hebt nagekeken.": "Tu peux fermer cet écran sans crainte : tu les retrouveras dans tes recettes, avec l’étiquette Brouillon. Valide-les une fois vérifiées.",
+ "Alles goedkeuren": "Tout valider",
+ "Goedkeuren": "Valider",
+ "Goedkeuren…": "Validation…",
+ "Bewaren als concept…": "Enregistrement en brouillon…",
+ "Goedkeuren lukte niet. Probeer het opnieuw.": "La validation n’a pas fonctionné. Réessaie.",
+ "Recept goedgekeurd": "Recette validée",
+ "1 recept in concept: nog nakijken en goedkeuren.": "1 recette en brouillon : à vérifier et valider.",
+ "Bekijken": "Voir",
+ "1 recept goedkeuren?": "Valider 1 recette ?",
+ "Heb je ze nagekeken? Daarna staan ze gewoon in je receptenboek en kun je ze delen, printen en exporteren.": "Les as-tu vérifiées ? Ensuite, elles sont dans ton carnet de recettes et tu peux les partager, imprimer et exporter.",
+ "1 recept goedgekeurd": "1 recette validée",
+ "Dit recept is een concept. Controleer het en keur het goed; daarna kun je het delen, printen en exporteren.": "Cette recette est un brouillon. Vérifie-la et valide-la ; ensuite tu pourras la partager, l’imprimer et l’exporter.",
+ "Keur het recept eerst goed om het te printen.": "Valide d’abord la recette pour l’imprimer.",
+ "Keur je recepten eerst goed om ze te downloaden.": "Valide d’abord tes recettes pour les télécharger.",
+ "Keur het recept eerst goed om het te delen.": "Valide d’abord la recette pour la partager.",
+ "Opslaan en goedkeuren": "Enregistrer et valider",
+ "Recept opgeslagen en goedgekeurd": "Recette enregistrée et validée",
+ "Nog 1 recept in concept. Bekijk en keur goed.": "Encore 1 recette en brouillon. Vois-la et valide-la.",
+ "Je proefperiode Pro loopt morgen af.": "Ton essai Pro se termine demain.",
+ "Meldingen": "Notifications",
+ "Geen meldingen. Alles is bijgewerkt.": "Aucune notification. Tout est à jour.",
  "Je hebt alle recepten weggehaald. Er wordt niets opgeslagen.": "Tu as retiré toutes les recettes. Rien ne sera enregistré.",
  "In de proefweek leest de AI tot 15 imports.": "Pendant la semaine d'essai, l'IA lit jusqu'à 15 imports.",
  "MEP-lijsten maken en beheren": "Créer et gérer des listes MEP",
@@ -2131,6 +2156,17 @@ export const stringsFr = {
  "Bartenders en barista’s": "Bartenders et baristas"
 };
 export const patternsFr = {
+ "^(\\d+) recepten uit een eerdere import staan nu bij je concepten$": "$1 recettes d’une importation précédente sont maintenant dans tes brouillons",
+ "^(\\d+) recepten in concept: nog nakijken en goedkeuren\\.$": "$1 recettes en brouillon : à vérifier et valider.",
+ "^(\\d+) recepten goedkeuren\\?$": "Valider $1 recettes ?",
+ "^(\\d+) recepten goedgekeurd$": "$1 recettes validées",
+ "^(\\d+) recepten in concept niet meegeprint: keur ze eerst goed\\.$": "$1 recettes en brouillon non imprimées : valide-les d’abord.",
+ "^(\\d+) recepten in concept niet meegenomen: keur ze eerst goed\\.$": "$1 recettes en brouillon non incluses : valide-les d’abord.",
+ "^Nog (\\d+) recepten in concept\\. Bekijk en keur goed\\.$": "Encore $1 recettes en brouillon. Vois-les et valide-les.",
+ "^(\\d+) recepten van een AI-import wachten nog op je\\.$": "$1 recettes d’une importation IA t’attendent encore.",
+ "^Je bent toegevoegd aan keukenteam (.+)\\.$": "Tu as été ajouté à l’équipe de cuisine $1.",
+ "^Je proefperiode Pro loopt over (\\d+) dagen af\\.$": "Ton essai Pro se termine dans $1 jours.",
+ "^Meldingen \\((\\d+)\\)$": "Notifications ($1)",
 
  "^In de proefperiode bewaar je tot (\\d+) recepten \\(nog (\\d+)\\)\\.$": "Pendant l'essai, tu gardes jusqu'à $1 recettes (encore $2).",
 

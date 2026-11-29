@@ -3135,9 +3135,75 @@ function renderAdminNewsletter() {
     <div id="newsPeople" class="news-people"></div>
     <div class="news-actions"><button type="button" class="btn" id="newsTestBtn" onclick="sendNewsletter(true)">Testmail naar mij</button><button type="button" class="btn gold" id="newsSendBtn" onclick="sendNewsletter(false)">Versturen</button></div>
     <p id="newsStatus" class="admin-note"></p>
-  </div><div class="news-preview"><h3>Zo ziet de mail eruit</h3><iframe id="newsPreview" title="Voorbeeld van de mail" sandbox=""></iframe></div></div><div id="newsHistory"></div>`;
+  </div><div class="news-preview"><h3>Zo ziet de mail eruit</h3><iframe id="newsPreview" title="Voorbeeld van de mail" sandbox=""></iframe></div></div><div id="newsHistory"></div><div id="reminderAdmin" class="reminder-admin"></div>`;
   renderNewsPeople();
   renderNewsHistory();
+  loadAdminReminders();
+}
+
+// ---- Herinneringsmail (api/_lib/onderhoud.js): stand test/aan, wie hem nu zou krijgen, voorbeeld naar jezelf ----
+let adminReminders = null;
+
+async function loadAdminReminders() {
+  const host = $('reminderAdmin');
+  if (!host) return;
+  try {
+    adminReminders = await adminApi('reminder_status');
+  } catch (error) {
+    host.innerHTML = `<p class="admin-note">${adminEscape(error.message)}</p>`;
+    return;
+  }
+  const r = adminReminders;
+  const on = r.mode === 'aan';
+  const kindLabel = k => (k === 'concept' ? 'recepten in concept' : 'nog geen recepten');
+  const list = (r.candidates || [])
+    .map(
+      p =>
+        `<tr><td>${adminEscape(p.name || p.email)}<br><small>${adminEscape(p.email)}</small></td><td>${adminEscape(kindLabel(p.kind))}${p.count ? ` (${adminEscape(p.count)})` : ''}</td><td>${adminEscape(p.lang)}</td></tr>`
+    )
+    .join('');
+  host.innerHTML = `<h3>Herinneringsmail</h3>
+    <div class="admin-note">Elke nacht: wie recepten langer dan een dag in concept heeft (één mail per reeks), en wie na een dag nog geen recept heeft (één keer). Nooit aan afgemelde of onbevestigde adressen.
+    <br><b>Stand: ${on ? 'aan, de mails gaan naar de gebruikers' : 'test, de mails gaan alleen naar contact@savour.page (hooguit 5 per nacht)'}</b></div>
+    ${r.error ? `<p class="admin-note">${adminEscape(r.error)}</p>` : ''}
+    <div class="news-actions"><label class="news-field"><span>Taal van het voorbeeld</span><select id="reminderLang" onchange="previewReminder()"><option value="nl">Nederlands</option><option value="en">Engels</option><option value="de">Duits</option><option value="es">Spaans</option><option value="fr">Frans</option></select></label>
+    <label class="news-field"><span>Soort</span><select id="reminderKind" onchange="previewReminder()"><option value="concept">Recepten in concept</option><option value="eerste-recepten">Nog geen recepten</option></select></label></div>
+    <div class="news-actions"><button type="button" class="btn" onclick="previewReminder(true)">Voorbeeld naar mij</button><button type="button" class="btn ${on ? '' : 'gold'}" onclick="chooseReminderMode('${on ? 'test' : 'aan'}')">${on ? 'Terug naar test' : 'Aanzetten voor iedereen'}</button></div>
+    <p id="reminderStatus" class="admin-note"></p>
+    <div class="news-grid"><div><h3>Zou nu een mail krijgen (${(r.candidates || []).length})</h3>${list ? `<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Wie</th><th>Waarom</th><th>Taal</th></tr></thead><tbody>${list}</tbody></table></div>` : '<p class="admin-note">Niemand.</p>'}</div>
+    <div class="news-preview"><h3>Zo ziet de mail eruit</h3><iframe id="reminderPreview" title="Voorbeeld van de herinneringsmail" sandbox=""></iframe></div></div>`;
+  previewReminder();
+}
+
+async function previewReminder(send = false) {
+  try {
+    const out = await adminApi('reminder_preview', {
+      kind: $('reminderKind')?.value,
+      lang: $('reminderLang')?.value,
+      send
+    });
+    if ($('reminderPreview')) $('reminderPreview').srcdoc = out.html;
+    if (send && $('reminderStatus')) $('reminderStatus').textContent = 'Voorbeeld verstuurd. Kijk in je inbox.';
+  } catch (error) {
+    if ($('reminderStatus')) $('reminderStatus').textContent = error.message;
+  }
+}
+
+async function chooseReminderMode(mode) {
+  if (
+    mode === 'aan' &&
+    !(await askConfirm(
+      `Herinneringsmail aanzetten voor iedereen?\n\nVanaf vannacht gaat de mail naar de gebruikers zelf, niet meer alleen naar contact@savour.page.`,
+      { confirmLabel: 'Aanzetten' }
+    ))
+  )
+    return;
+  try {
+    await adminApi('reminder_mode', { mode });
+    await loadAdminReminders();
+  } catch (error) {
+    if ($('reminderStatus')) $('reminderStatus').textContent = error.message;
+  }
 }
 
 function renderNewsPeople() {

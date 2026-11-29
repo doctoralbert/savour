@@ -2,6 +2,34 @@
 window.SAVOUR_I18N = window.SAVOUR_I18N || {};
 window.SAVOUR_I18N.es = {
   strings: {
+    Concept: 'Borrador',
+    'Concept · nog controleren': 'Borrador · por revisar',
+    'Bewaard als concept.': 'Guardado como borrador.',
+    'Je kunt dit scherm gerust sluiten: je vindt ze terug bij je recepten, met het label Concept. Keur ze goed als je ze hebt nagekeken.':
+      'Puedes cerrar esta pantalla tranquilamente: las encontrarás en tus recetas, con la etiqueta Borrador. Apruébalas cuando las hayas revisado.',
+    'Alles goedkeuren': 'Aprobar todo',
+    Goedkeuren: 'Aprobar',
+    'Goedkeuren…': 'Aprobando…',
+    'Bewaren als concept…': 'Guardando como borrador…',
+    'Goedkeuren lukte niet. Probeer het opnieuw.': 'No se pudo aprobar. Inténtalo de nuevo.',
+    'Recept goedgekeurd': 'Receta aprobada',
+    '1 recept in concept: nog nakijken en goedkeuren.': '1 receta en borrador: falta revisarla y aprobarla.',
+    Bekijken: 'Ver',
+    '1 recept goedkeuren?': '¿Aprobar 1 receta?',
+    'Heb je ze nagekeken? Daarna staan ze gewoon in je receptenboek en kun je ze delen, printen en exporteren.':
+      '¿Las has revisado? Después quedan en tu recetario y puedes compartirlas, imprimirlas y exportarlas.',
+    '1 recept goedgekeurd': '1 receta aprobada',
+    'Dit recept is een concept. Controleer het en keur het goed; daarna kun je het delen, printen en exporteren.':
+      'Esta receta es un borrador. Revísala y apruébala; después podrás compartirla, imprimirla y exportarla.',
+    'Keur het recept eerst goed om het te printen.': 'Aprueba primero la receta para imprimirla.',
+    'Keur je recepten eerst goed om ze te downloaden.': 'Aprueba primero tus recetas para descargarlas.',
+    'Keur het recept eerst goed om het te delen.': 'Aprueba primero la receta para compartirla.',
+    'Opslaan en goedkeuren': 'Guardar y aprobar',
+    'Recept opgeslagen en goedgekeurd': 'Receta guardada y aprobada',
+    'Nog 1 recept in concept. Bekijk en keur goed.': 'Queda 1 receta en borrador. Revísala y apruébala.',
+    'Je proefperiode Pro loopt morgen af.': 'Tu prueba de Pro termina mañana.',
+    Meldingen: 'Avisos',
+    'Geen meldingen. Alles is bijgewerkt.': 'No hay avisos. Todo está al día.',
     'Je hebt alle recepten weggehaald. Er wordt niets opgeslagen.':
       'Has quitado todas las recetas. No se guardará nada.',
     'In de proefweek leest de AI tot 15 imports.': 'En la semana de prueba la IA lee hasta 15 importaciones.',
@@ -2649,6 +2677,35 @@ window.SAVOUR_I18N.es = {
     'Bartenders en barista’s': 'Bartenders y baristas'
   },
   patterns: [
+    [
+      '^(\\d+) recepten uit een eerdere import staan nu bij je concepten$',
+      '$1 recetas de una importación anterior están ahora en tus borradores'
+    ],
+    [
+      '^(\\d+) recepten in concept: nog nakijken en goedkeuren\\.$',
+      '$1 recetas en borrador: falta revisarlas y aprobarlas.'
+    ],
+    ['^(\\d+) recepten goedkeuren\\?$', '¿Aprobar $1 recetas?'],
+    ['^(\\d+) recepten goedgekeurd$', '$1 recetas aprobadas'],
+    [
+      '^(\\d+) recepten in concept niet meegeprint: keur ze eerst goed\\.$',
+      '$1 recetas en borrador no impresas: apruébalas primero.'
+    ],
+    [
+      '^(\\d+) recepten in concept niet meegenomen: keur ze eerst goed\\.$',
+      '$1 recetas en borrador no incluidas: apruébalas primero.'
+    ],
+    [
+      '^Nog (\\d+) recepten in concept\\. Bekijk en keur goed\\.$',
+      'Quedan $1 recetas en borrador. Revísalas y apruébalas.'
+    ],
+    [
+      '^(\\d+) recepten van een AI-import wachten nog op je\\.$',
+      '$1 recetas de una importación con IA todavía te esperan.'
+    ],
+    ['^Je bent toegevoegd aan keukenteam (.+)\\.$', 'Te han añadido al equipo de cocina $1.'],
+    ['^Je proefperiode Pro loopt over (\\d+) dagen af\\.$', 'Tu prueba de Pro termina en $1 días.'],
+    ['^Meldingen \\((\\d+)\\)$', 'Avisos ($1)'],
     [
       '^In de proefperiode bewaar je tot (\\d+) recepten \\(nog (\\d+)\\)\\.$',
       'Durante la prueba guardas hasta $1 recetas (quedan $2).'

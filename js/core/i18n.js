@@ -165,6 +165,8 @@ async function setLanguage(lang) {
   window.refreshDemoLanguage?.();
   // Ingelogd: vragen of de standaardcategorieën mee mogen naar de nieuwe taal (js/data/default-categories.js).
   window.offerCategoryTranslation?.();
+  // Ingelogd: de taal bewaren, zodat mails van Savour in deze taal komen (js/data/database.js).
+  if (typeof saveProfileLanguage === 'function') saveProfileLanguage();
 }
 
 // Taalknop (NL/EN/DE/ES/FR) op alle plekken met [data-lang-switch].

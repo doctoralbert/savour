@@ -135,6 +135,7 @@ async function createSharedMap() {
 
 async function openShared(id) {
   currentShared = String(id);
+  markTeamOpened(currentShared);
   const m = sharedMaps.find(x => String(x.id) === currentShared);
   if (!m) {
     const { data: map, error } = await supabaseClient

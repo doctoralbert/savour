@@ -264,6 +264,8 @@ function fillEditor(r, title = 'Nieuw recept') {
   if (r?.photo) $('photoPreview').src = r.photo;
   else $('photoPreview').removeAttribute('src');
   loadEditorRows(r?.ingredients || [], r?.steps || []);
+  // Een concept (import.js) kan hier ook meteen worden goedgekeurd; gewoon opslaan houdt het concept.
+  if ($('editorApproveBtn')) $('editorApproveBtn').hidden = !r?.concept;
 }
 
 function editRecipe(id) {
@@ -291,7 +293,7 @@ function newRecipe() {
 // Controleert het recept in de editor en weigert een exacte kopie van een bestaand recept.
 // Een dubbele klik mag nooit twee recepten maken, ook niet in de editor binnen "Recept toevoegen".
 let savingRecipe = false;
-async function saveRecipe() {
+async function saveRecipe(approve = false) {
   syncStructuredEditor();
   if (!currentUser) {
     toast('Log eerst in om een recept op te slaan');
@@ -321,10 +323,10 @@ async function saveRecipe() {
   if (!currentId && !(await checkRecipeRoom(1))) return;
   // Past de naam bij meerdere categorieën, dan kiest de chef zelf.
   if (!(await confirmEditorCategory())) return;
-  return persistRecipe();
+  return persistRecipe(approve);
 }
 
-function persistRecipe() {
+function persistRecipe(approve = false) {
   syncStructuredEditor();
   if (!currentUser) {
     toast('Log eerst in om een recept op te slaan');
@@ -410,6 +412,7 @@ function persistRecipe() {
           photo_url: photo || null
         };
         if (teamId) delete payload.category_id;
+        if (approve && old?.concept) payload.status = null;
         const result = currentId
           ? teamId
             ? await supabaseClient.from('recipes').update(payload).eq('id', currentId).eq('team_id', teamId)
@@ -428,7 +431,8 @@ function persistRecipe() {
       window.__aiImportedPhoto = '';
       await loadDatabaseState();
       done();
-      toast('Recept opgeslagen');
+      renderNotifications();
+      toast(approve && old?.concept ? t('Recept opgeslagen en goedgekeurd') : 'Recept opgeslagen');
       if (savedId) openRecipe(savedId);
     } catch (e) {
       console.error('Savour saveRecipe error', e);

@@ -1,5 +1,31 @@
 // Brontabel voor de vertalingen: [Nederlands, Engels, Duits, Spaans].
 export const strings = [
+  // ---- Concept-recepten en meldingen (2026-11-30) ----
+  ["Concept","Draft","Entwurf","Borrador"],
+  ["Concept · nog controleren","Draft · still to check","Entwurf · noch prüfen","Borrador · por revisar"],
+  ["Bewaard als concept.","Saved as a draft.","Als Entwurf gespeichert.","Guardado como borrador."],
+  ["Je kunt dit scherm gerust sluiten: je vindt ze terug bij je recepten, met het label Concept. Keur ze goed als je ze hebt nagekeken.","You can safely close this screen: you will find them with your recipes, labelled Draft. Approve them once you have checked them.","Du kannst diesen Bildschirm ruhig schließen: Du findest sie bei deinen Rezepten, mit dem Hinweis Entwurf. Gib sie frei, wenn du sie geprüft hast.","Puedes cerrar esta pantalla tranquilamente: las encontrarás en tus recetas, con la etiqueta Borrador. Apruébalas cuando las hayas revisado."],
+  ["Alles goedkeuren","Approve all","Alle freigeben","Aprobar todo"],
+  ["Goedkeuren","Approve","Freigeben","Aprobar"],
+  ["Goedkeuren…","Approving…","Wird freigegeben…","Aprobando…"],
+  ["Bewaren als concept…","Saving as draft…","Als Entwurf speichern…","Guardando como borrador…"],
+  ["Goedkeuren lukte niet. Probeer het opnieuw.","Approving did not work. Please try again.","Freigeben hat nicht geklappt. Versuch es noch einmal.","No se pudo aprobar. Inténtalo de nuevo."],
+  ["Recept goedgekeurd","Recipe approved","Rezept freigegeben","Receta aprobada"],
+  ["1 recept in concept: nog nakijken en goedkeuren.","1 draft recipe: still to check and approve.","1 Rezept als Entwurf: noch prüfen und freigeben.","1 receta en borrador: falta revisarla y aprobarla."],
+  ["Bekijken","View","Ansehen","Ver"],
+  ["1 recept goedkeuren?","Approve 1 recipe?","1 Rezept freigeben?","¿Aprobar 1 receta?"],
+  ["Heb je ze nagekeken? Daarna staan ze gewoon in je receptenboek en kun je ze delen, printen en exporteren.","Have you checked them? After that they are in your recipe book and you can share, print and export them.","Hast du sie geprüft? Danach stehen sie ganz normal in deinem Rezeptbuch und du kannst sie teilen, drucken und exportieren.","¿Las has revisado? Después quedan en tu recetario y puedes compartirlas, imprimirlas y exportarlas."],
+  ["1 recept goedgekeurd","1 recipe approved","1 Rezept freigegeben","1 receta aprobada"],
+  ["Dit recept is een concept. Controleer het en keur het goed; daarna kun je het delen, printen en exporteren.","This recipe is a draft. Check it and approve it; after that you can share, print and export it.","Dieses Rezept ist ein Entwurf. Prüfe es und gib es frei; danach kannst du es teilen, drucken und exportieren.","Esta receta es un borrador. Revísala y apruébala; después podrás compartirla, imprimirla y exportarla."],
+  ["Keur het recept eerst goed om het te printen.","Approve the recipe first to print it.","Gib das Rezept zuerst frei, um es zu drucken.","Aprueba primero la receta para imprimirla."],
+  ["Keur je recepten eerst goed om ze te downloaden.","Approve your recipes first to download them.","Gib deine Rezepte zuerst frei, um sie herunterzuladen.","Aprueba primero tus recetas para descargarlas."],
+  ["Keur het recept eerst goed om het te delen.","Approve the recipe first to share it.","Gib das Rezept zuerst frei, um es zu teilen.","Aprueba primero la receta para compartirla."],
+  ["Opslaan en goedkeuren","Save and approve","Speichern und freigeben","Guardar y aprobar"],
+  ["Recept opgeslagen en goedgekeurd","Recipe saved and approved","Rezept gespeichert und freigegeben","Receta guardada y aprobada"],
+  ["Nog 1 recept in concept. Bekijk en keur goed.","1 draft recipe left. View and approve.","Noch 1 Rezept als Entwurf. Ansehen und freigeben.","Queda 1 receta en borrador. Revísala y apruébala."],
+  ["Je proefperiode Pro loopt morgen af.","Your Pro trial ends tomorrow.","Deine Pro-Testphase endet morgen.","Tu prueba de Pro termina mañana."],
+  ["Meldingen","Notifications","Benachrichtigungen","Avisos"],
+  ["Geen meldingen. Alles is bijgewerkt.","No notifications. Everything is up to date.","Keine Benachrichtigungen. Alles ist aktuell.","No hay avisos. Todo está al día."],
   // ---- Fase 4: lege controle na weghalen (2026-11-19) ----
   ["Je hebt alle recepten weggehaald. Er wordt niets opgeslagen.","You removed all recipes. Nothing will be saved.","Du hast alle Rezepte entfernt. Es wird nichts gespeichert.","Has quitado todas las recetas. No se guardará nada."],
   // ---- Fase 3: MEP op Pro-pagina, AI-teller in losse zinnen (2026-11-19) ----
@@ -4327,6 +4353,18 @@ export const strings = [
 
 // Teksten met een variabel deel. [regex (Nederlands), Engels, Duits, Spaans]; $1, $2 = het variabele deel.
 export const patterns = [
+  // ---- Concept-recepten en meldingen (2026-11-30) ----
+  ["^(\\d+) recepten uit een eerdere import staan nu bij je concepten$","$1 recipes from an earlier import are now in your drafts","$1 Rezepte aus einem früheren Import stehen jetzt bei deinen Entwürfen","$1 recetas de una importación anterior están ahora en tus borradores"],
+  ["^(\\d+) recepten in concept: nog nakijken en goedkeuren\\.$","$1 draft recipes: still to check and approve.","$1 Rezepte als Entwurf: noch prüfen und freigeben.","$1 recetas en borrador: falta revisarlas y aprobarlas."],
+  ["^(\\d+) recepten goedkeuren\\?$","Approve $1 recipes?","$1 Rezepte freigeben?","¿Aprobar $1 recetas?"],
+  ["^(\\d+) recepten goedgekeurd$","$1 recipes approved","$1 Rezepte freigegeben","$1 recetas aprobadas"],
+  ["^(\\d+) recepten in concept niet meegeprint: keur ze eerst goed\\.$","$1 draft recipes not printed: approve them first.","$1 Rezepte als Entwurf nicht gedruckt: gib sie zuerst frei.","$1 recetas en borrador no impresas: apruébalas primero."],
+  ["^(\\d+) recepten in concept niet meegenomen: keur ze eerst goed\\.$","$1 draft recipes not included: approve them first.","$1 Rezepte als Entwurf nicht mitgenommen: gib sie zuerst frei.","$1 recetas en borrador no incluidas: apruébalas primero."],
+  ["^Nog (\\d+) recepten in concept\\. Bekijk en keur goed\\.$","$1 draft recipes left. View and approve.","Noch $1 Rezepte als Entwurf. Ansehen und freigeben.","Quedan $1 recetas en borrador. Revísalas y apruébalas."],
+  ["^(\\d+) recepten van een AI-import wachten nog op je\\.$","$1 recipes from an AI import are still waiting for you.","$1 Rezepte aus einem KI-Import warten noch auf dich.","$1 recetas de una importación con IA todavía te esperan."],
+  ["^Je bent toegevoegd aan keukenteam (.+)\\.$","You have been added to kitchen team $1.","Du wurdest zum Küchenteam $1 hinzugefügt.","Te han añadido al equipo de cocina $1."],
+  ["^Je proefperiode Pro loopt over (\\d+) dagen af\\.$","Your Pro trial ends in $1 days.","Deine Pro-Testphase endet in $1 Tagen.","Tu prueba de Pro termina en $1 días."],
+  ["^Meldingen \\((\\d+)\\)$","Notifications ($1)","Benachrichtigungen ($1)","Avisos ($1)"],
   // ---- Fase 3 (2026-11-19) ----
   ["^In de proefperiode bewaar je tot (\\d+) recepten \\(nog (\\d+)\\)\\.$","During the trial you can keep up to $1 recipes ($2 left).","In der Testphase speicherst du bis zu $1 Rezepte (noch $2).","Durante la prueba guardas hasta $1 recetas (quedan $2)."],
   // ---- Fase 1 (2026-11-18) ----

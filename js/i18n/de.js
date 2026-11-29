@@ -2,6 +2,34 @@
 window.SAVOUR_I18N = window.SAVOUR_I18N || {};
 window.SAVOUR_I18N.de = {
   strings: {
+    Concept: 'Entwurf',
+    'Concept · nog controleren': 'Entwurf · noch prüfen',
+    'Bewaard als concept.': 'Als Entwurf gespeichert.',
+    'Je kunt dit scherm gerust sluiten: je vindt ze terug bij je recepten, met het label Concept. Keur ze goed als je ze hebt nagekeken.':
+      'Du kannst diesen Bildschirm ruhig schließen: Du findest sie bei deinen Rezepten, mit dem Hinweis Entwurf. Gib sie frei, wenn du sie geprüft hast.',
+    'Alles goedkeuren': 'Alle freigeben',
+    Goedkeuren: 'Freigeben',
+    'Goedkeuren…': 'Wird freigegeben…',
+    'Bewaren als concept…': 'Als Entwurf speichern…',
+    'Goedkeuren lukte niet. Probeer het opnieuw.': 'Freigeben hat nicht geklappt. Versuch es noch einmal.',
+    'Recept goedgekeurd': 'Rezept freigegeben',
+    '1 recept in concept: nog nakijken en goedkeuren.': '1 Rezept als Entwurf: noch prüfen und freigeben.',
+    Bekijken: 'Ansehen',
+    '1 recept goedkeuren?': '1 Rezept freigeben?',
+    'Heb je ze nagekeken? Daarna staan ze gewoon in je receptenboek en kun je ze delen, printen en exporteren.':
+      'Hast du sie geprüft? Danach stehen sie ganz normal in deinem Rezeptbuch und du kannst sie teilen, drucken und exportieren.',
+    '1 recept goedgekeurd': '1 Rezept freigegeben',
+    'Dit recept is een concept. Controleer het en keur het goed; daarna kun je het delen, printen en exporteren.':
+      'Dieses Rezept ist ein Entwurf. Prüfe es und gib es frei; danach kannst du es teilen, drucken und exportieren.',
+    'Keur het recept eerst goed om het te printen.': 'Gib das Rezept zuerst frei, um es zu drucken.',
+    'Keur je recepten eerst goed om ze te downloaden.': 'Gib deine Rezepte zuerst frei, um sie herunterzuladen.',
+    'Keur het recept eerst goed om het te delen.': 'Gib das Rezept zuerst frei, um es zu teilen.',
+    'Opslaan en goedkeuren': 'Speichern und freigeben',
+    'Recept opgeslagen en goedgekeurd': 'Rezept gespeichert und freigegeben',
+    'Nog 1 recept in concept. Bekijk en keur goed.': 'Noch 1 Rezept als Entwurf. Ansehen und freigeben.',
+    'Je proefperiode Pro loopt morgen af.': 'Deine Pro-Testphase endet morgen.',
+    Meldingen: 'Benachrichtigungen',
+    'Geen meldingen. Alles is bijgewerkt.': 'Keine Benachrichtigungen. Alles ist aktuell.',
     'Je hebt alle recepten weggehaald. Er wordt niets opgeslagen.':
       'Du hast alle Rezepte entfernt. Es wird nichts gespeichert.',
     'In de proefweek leest de AI tot 15 imports.': 'In der Testwoche liest die KI bis zu 15 Importe.',
@@ -2669,6 +2697,35 @@ window.SAVOUR_I18N.de = {
     'Bartenders en barista’s': 'Bartender und Baristas'
   },
   patterns: [
+    [
+      '^(\\d+) recepten uit een eerdere import staan nu bij je concepten$',
+      '$1 Rezepte aus einem früheren Import stehen jetzt bei deinen Entwürfen'
+    ],
+    [
+      '^(\\d+) recepten in concept: nog nakijken en goedkeuren\\.$',
+      '$1 Rezepte als Entwurf: noch prüfen und freigeben.'
+    ],
+    ['^(\\d+) recepten goedkeuren\\?$', '$1 Rezepte freigeben?'],
+    ['^(\\d+) recepten goedgekeurd$', '$1 Rezepte freigegeben'],
+    [
+      '^(\\d+) recepten in concept niet meegeprint: keur ze eerst goed\\.$',
+      '$1 Rezepte als Entwurf nicht gedruckt: gib sie zuerst frei.'
+    ],
+    [
+      '^(\\d+) recepten in concept niet meegenomen: keur ze eerst goed\\.$',
+      '$1 Rezepte als Entwurf nicht mitgenommen: gib sie zuerst frei.'
+    ],
+    [
+      '^Nog (\\d+) recepten in concept\\. Bekijk en keur goed\\.$',
+      'Noch $1 Rezepte als Entwurf. Ansehen und freigeben.'
+    ],
+    [
+      '^(\\d+) recepten van een AI-import wachten nog op je\\.$',
+      '$1 Rezepte aus einem KI-Import warten noch auf dich.'
+    ],
+    ['^Je bent toegevoegd aan keukenteam (.+)\\.$', 'Du wurdest zum Küchenteam $1 hinzugefügt.'],
+    ['^Je proefperiode Pro loopt over (\\d+) dagen af\\.$', 'Deine Pro-Testphase endet in $1 Tagen.'],
+    ['^Meldingen \\((\\d+)\\)$', 'Benachrichtigungen ($1)'],
     [
       '^In de proefperiode bewaar je tot (\\d+) recepten \\(nog (\\d+)\\)\\.$',
       'In der Testphase speicherst du bis zu $1 Rezepte (noch $2).'

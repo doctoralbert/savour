@@ -113,8 +113,11 @@ function go(id) {
   // Naar een ander scherm: de balk bovenin weer laten zien.
   document.querySelector('#appShell .topbar')?.classList.remove('is-hidden');
   closeAppNav();
-  // "Alle recepten" toont altijd de volledige bibliotheek, zonder mapfilter.
-  if (id === 'recipes') activeFolderCategory = '';
+  // "Alle recepten" toont altijd de volledige bibliotheek, zonder mapfilter of conceptfilter.
+  if (id === 'recipes') {
+    activeFolderCategory = '';
+    showOnlyConcepts = false;
+  }
   if (id !== 'detail' && document.body.classList.contains('cook-mode')) toggleCookMode(false);
   if (id !== 'import' && id !== 'editor') restoreEditorView();
   if ($('appShell')) $('appShell').classList.remove('public-info-mode');
