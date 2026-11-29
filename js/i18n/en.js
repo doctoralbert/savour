@@ -2,6 +2,25 @@
 window.SAVOUR_I18N = window.SAVOUR_I18N || {};
 window.SAVOUR_I18N.en = {
   strings: {
+    'Reken snel de kostprijs van een gerecht uit.': 'Quickly work out the cost of a dish.',
+    'Snel de kostprijs van een gerecht uitrekenen.': 'Quickly work out the cost of a dish.',
+    'Binnenkort in Savour': 'Coming soon to Savour',
+    'We testen een foodcost calculator die rekent met de recepten die al in Savour staan. Dit zit erin:':
+      'We are testing a food cost calculator that works with the recipes already in Savour. This is what it does:',
+    'Prijslijsten van je leveranciers inladen, bijvoorbeeld uit Excel.':
+      'Load your suppliers’ price lists, for example from Excel.',
+    'Producten en recepten aan je inkoopprijzen koppelen, ook door basisrecepten heen.':
+      'Link products and recipes to your purchase prices, including through base recipes.',
+    'Automatisch de kostprijs van een gerecht en een menu uitrekenen, en bijwerken als een prijs verandert.':
+      'Automatically work out the cost of a dish and a menu, and update it when a price changes.',
+    'Een datum noemen we nog niet: eerst moet het kloppen. Tot die tijd reken je met Snel rekenen.':
+      'We are not giving a date yet: it has to be right first. Until then, use Quick calculation.',
+    'Wat zou jij erin willen? Laat het ons weten': 'What would you like in it? Let us know',
+    'Testversie: dit zie je alleen op de testsite en als beheerder.':
+      'Test version: you only see this on the test site and as an administrator.',
+    'Zo ziet foodcost eruit op savour.page.': 'This is how food cost looks on savour.page.',
+    'Bekijk zoals op savour.page': 'View as on savour.page',
+    'Terug naar de testversie': 'Back to the test version',
     indicatie: 'estimate',
     'Savour-indicatie': 'Savour estimate',
     'mediaan van': 'median of',

@@ -30,6 +30,19 @@ function emptyCostData() {
   };
 }
 
+// ---- Testschakelaar (opdracht december 2026) ----
+// Op savour.page staat van foodcost alleen "Snel rekenen" en het tabblad "Binnenkort in Savour". Prijslijsten,
+// koppelen, gerechten, menu's, de kostprijs in het recept en bij MEP-lijsten zijn alleen te zien op de testsite
+// (savour-3, lokaal, Vercel-voorbeelden) en voor de beheerder. Dit is de enige plek die dat bepaalt.
+// "Bekijk zoals op savour.page" (localStorage savour_foodcost_live) toont op de testsite de live-versie.
+const FOODCOST_LIVE_VIEW_KEY = 'savour_foodcost_live';
+function foodcostTestOn() {
+  try {
+    if (localStorage.getItem(FOODCOST_LIVE_VIEW_KEY) === '1') return false;
+  } catch {}
+  return !/^(www\.)?savour\.page$/i.test(location.hostname) || adminLinkVisible === true;
+}
+
 // Mag deze gebruiker de calculator gebruiken (prijzen invullen)? Alles is Pro.
 function costCanEdit() {
   return demoMode || isPro();

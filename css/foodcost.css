@@ -929,3 +929,31 @@ body.savour-light .kp-quick {
   font-size: var(--sv-fs-xs);
   line-height: 1.5;
 }
+
+/* Binnenkort in Savour (live op savour.page) en de wissel tussen test- en live-versie (alleen testsite). */
+.kp-soon {
+  max-width: 720px;
+  padding: var(--sv-space-4);
+  border: 1px solid var(--sv-line);
+  border-radius: var(--sv-radius);
+  background: var(--sv-surface);
+}
+.kp-soon p,
+.kp-soon ul {
+  margin: 0;
+  line-height: 1.6;
+}
+.kp-soon ul {
+  display: grid;
+  gap: var(--sv-space-2);
+  padding-left: 1.2em;
+}
+.kp-soon li::marker {
+  color: var(--sv-gold);
+}
+.kp-live-switch {
+  margin: var(--sv-space-4) 0 0;
+  padding-top: var(--sv-space-3);
+  border-top: 1px dashed var(--sv-line);
+  font-size: var(--sv-fs-sm);
+}

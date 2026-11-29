@@ -641,6 +641,14 @@ async function askCostSupplier(s = null) {
 function renderFoodcost() {
   const host = $('foodcostBody');
   if (!host) return;
+  const intro = $('foodcostIntro');
+  // Op savour.page: alleen Snel rekenen en Binnenkort, zonder database en zonder Pro (foodcostTestOn).
+  if (!foodcostTestOn()) {
+    if (intro) intro.textContent = t('Reken snel de kostprijs van een gerecht uit.');
+    return renderFoodcostLive(host);
+  }
+  if (intro)
+    intro.textContent = t('Kostprijs per gerecht en per menu, met je eigen inkoopprijzen. Alleen jij ziet ze.');
   if (!costData.ready || costData.user !== (currentUser?.id || null)) {
     host.innerHTML = `<p class="muted">${esc(t('Laden…'))}</p>`;
     ensureFoodcost().then(
@@ -651,6 +659,8 @@ function renderFoodcost() {
   if (
     costData.missing ||
     (costTab !== 'recipes' &&
+      costTab !== 'soon' &&
+      costTab !== 'quick' &&
       costTab !== 'ingredients' &&
       costTab !== 'suppliers' &&
       costTab !== 'settings' &&
@@ -672,24 +682,68 @@ function renderFoodcost() {
     ['ingredients', 'Ingrediënten'],
     ['suppliers', 'Leveranciers'],
     ['menus', 'Menu’s'],
-    ['settings', 'Instellingen']
+    ['settings', 'Instellingen'],
+    ['soon', 'Binnenkort in Savour']
   ];
   const body =
-    costTab === 'ingredients'
-      ? costIngredientsHtml()
-      : costTab === 'suppliers'
-        ? costSuppliersHtml()
-        : costTab === 'menus'
-          ? costMenusHtml()
-          : costTab === 'settings'
-            ? costSettingsHtml()
-            : costTab === 'recipes'
-              ? costRecipesHtml()
-              : costTab === 'quick'
-                ? costQuickHtml()
-                : costDishesHtml();
-  host.innerHTML = `<div class="kp-tabs" role="tablist">${tabs.map(([id, label]) => `<button type="button" role="tab" aria-selected="${costTab === id}" class="${costTab === id ? 'is-on' : ''}" onclick="setCostTab('${id}')">${esc(t(label))}</button>`).join('')}</div>${body}`;
+    costTab === 'soon'
+      ? costSoonHtml()
+      : costTab === 'ingredients'
+        ? costIngredientsHtml()
+        : costTab === 'suppliers'
+          ? costSuppliersHtml()
+          : costTab === 'menus'
+            ? costMenusHtml()
+            : costTab === 'settings'
+              ? costSettingsHtml()
+              : costTab === 'recipes'
+                ? costRecipesHtml()
+                : costTab === 'quick'
+                  ? costQuickHtml()
+                  : costDishesHtml();
+  host.innerHTML = `${costTabsHtml(tabs)}${body}${costLiveViewSwitchHtml(true)}`;
   if (costTab === 'quick') startCostQuick();
+}
+
+function costTabsHtml(tabs) {
+  return `<div class="kp-tabs" role="tablist">${tabs.map(([id, label]) => `<button type="button" role="tab" aria-selected="${costTab === id}" class="${costTab === id ? 'is-on' : ''}" onclick="setCostTab('${id}')">${esc(t(label))}</button>`).join('')}</div>`;
+}
+
+// De versie van savour.page: twee tabbladen, geen database nodig (Snel rekenen bewaart alleen in de browser).
+function renderFoodcostLive(host) {
+  if (costTab !== 'quick' && costTab !== 'soon') costTab = 'quick';
+  const tabs = [
+    ['quick', 'Snel rekenen'],
+    ['soon', 'Binnenkort in Savour']
+  ];
+  host.innerHTML = `${costTabsHtml(tabs)}${costTab === 'soon' ? costSoonHtml() : costQuickHtml()}${costLiveViewSwitchHtml(false)}`;
+  if (costTab === 'quick') startCostQuick();
+}
+
+// Eerlijke uitleg van wat we testen, zonder datums te beloven.
+function costSoonHtml() {
+  const items = [
+    'Prijslijsten van je leveranciers inladen, bijvoorbeeld uit Excel.',
+    'Producten en recepten aan je inkoopprijzen koppelen, ook door basisrecepten heen.',
+    'Automatisch de kostprijs van een gerecht en een menu uitrekenen, en bijwerken als een prijs verandert.'
+  ];
+  return `<section class="kp-section kp-soon"><h3>${esc(t('Binnenkort in Savour'))}</h3><p>${esc(t('We testen een foodcost calculator die rekent met de recepten die al in Savour staan. Dit zit erin:'))}</p><ul>${items.map(x => `<li>${esc(t(x))}</li>`).join('')}</ul><p class="muted">${esc(t('Een datum noemen we nog niet: eerst moet het kloppen. Tot die tijd reken je met Snel rekenen.'))}</p><p><button type="button" class="btn" onclick="openPublicInfo('contact')">${esc(t('Wat zou jij erin willen? Laat het ons weten'))}</button></p></section>`;
+}
+
+// Alleen op de testsite: wisselen tussen de testversie en de versie van savour.page.
+function costLiveViewSwitchHtml(testOn) {
+  const onTestHost = !/^(www\.)?savour\.page$/i.test(location.hostname) || adminLinkVisible === true;
+  if (!onTestHost) return '';
+  return `<p class="kp-live-switch muted"><span>${esc(testOn ? t('Testversie: dit zie je alleen op de testsite en als beheerder.') : t('Zo ziet foodcost eruit op savour.page.'))}</span> <button type="button" class="btn-quiet" onclick="setFoodcostLiveView(${testOn})">${esc(testOn ? t('Bekijk zoals op savour.page') : t('Terug naar de testversie'))}</button></p>`;
+}
+
+function setFoodcostLiveView(on) {
+  try {
+    if (on) localStorage.setItem(FOODCOST_LIVE_VIEW_KEY, '1');
+    else localStorage.removeItem(FOODCOST_LIVE_VIEW_KEY);
+  } catch {}
+  costTab = null;
+  renderFoodcost();
 }
 function setCostTab(tab) {
   costTab = tab;
@@ -1418,6 +1472,11 @@ function mepCostSummary(listId, day) {
 function renderMepCost() {
   const host = $('mepCost');
   if (!host) return;
+  // Kosten bij MEP-lijsten horen bij de test (foodcostTestOn): op savour.page niet tonen.
+  if (!foodcostTestOn()) {
+    host.innerHTML = '';
+    return;
+  }
   const day = typeof mepDay !== 'undefined' ? mepDay : null;
   if (!day || !mepOpenId) {
     host.innerHTML = '';

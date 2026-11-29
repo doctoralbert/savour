@@ -2,6 +2,25 @@
 window.SAVOUR_I18N = window.SAVOUR_I18N || {};
 window.SAVOUR_I18N.de = {
   strings: {
+    'Reken snel de kostprijs van een gerecht uit.': 'Rechne schnell den Wareneinsatz eines Gerichts aus.',
+    'Snel de kostprijs van een gerecht uitrekenen.': 'Schnell den Wareneinsatz eines Gerichts ausrechnen.',
+    'Binnenkort in Savour': 'Bald in Savour',
+    'We testen een foodcost calculator die rekent met de recepten die al in Savour staan. Dit zit erin:':
+      'Wir testen einen Wareneinsatz-Rechner, der mit den Rezepten rechnet, die schon in Savour stehen. Das kann er:',
+    'Prijslijsten van je leveranciers inladen, bijvoorbeeld uit Excel.':
+      'Preislisten deiner Lieferanten einlesen, zum Beispiel aus Excel.',
+    'Producten en recepten aan je inkoopprijzen koppelen, ook door basisrecepten heen.':
+      'Produkte und Rezepte mit deinen Einkaufspreisen verknüpfen, auch über Grundrezepte.',
+    'Automatisch de kostprijs van een gerecht en een menu uitrekenen, en bijwerken als een prijs verandert.':
+      'Den Wareneinsatz eines Gerichts und eines Menüs automatisch ausrechnen und anpassen, wenn sich ein Preis ändert.',
+    'Een datum noemen we nog niet: eerst moet het kloppen. Tot die tijd reken je met Snel rekenen.':
+      'Ein Datum nennen wir noch nicht: Zuerst muss es stimmen. Bis dahin rechnest du mit Schnell rechnen.',
+    'Wat zou jij erin willen? Laat het ons weten': 'Was wünschst du dir? Sag es uns',
+    'Testversie: dit zie je alleen op de testsite en als beheerder.':
+      'Testversion: Das siehst du nur auf der Testseite und als Administrator.',
+    'Zo ziet foodcost eruit op savour.page.': 'So sieht Wareneinsatz auf savour.page aus.',
+    'Bekijk zoals op savour.page': 'Wie auf savour.page ansehen',
+    'Terug naar de testversie': 'Zurück zur Testversion',
     indicatie: 'Richtwert',
     'Savour-indicatie': 'Savour-Richtwert',
     'mediaan van': 'Median von',

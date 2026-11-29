@@ -438,6 +438,8 @@ function setAdminLink(show) {
   if (adminLinkVisible === show) return;
   adminLinkVisible = show;
   renderLanguageSwitches();
+  // De beheerder ziet foodcost als testversie (foodcostTestOn): het open scherm opnieuw tekenen.
+  if (document.querySelector('#appShell .view.active')?.id === 'foodcost') renderFoodcost();
 }
 
 // Beheer: knop in het menu links en, voor de telefoon, een blok onder Instellingen → Account.
