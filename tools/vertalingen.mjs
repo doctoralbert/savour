@@ -1,5 +1,19 @@
 // Brontabel voor de vertalingen: [Nederlands, Engels, Duits, Spaans].
 export const strings = [
+  // ---- Foodcost op savour.page: Snel rekenen en Binnenkort (2026-11-30) ----
+  ["Reken snel de kostprijs van een gerecht uit.","Quickly work out the cost of a dish.","Rechne schnell den Wareneinsatz eines Gerichts aus.","Calcula rápido el coste de un plato."],
+  ["Snel de kostprijs van een gerecht uitrekenen.","Quickly work out the cost of a dish.","Schnell den Wareneinsatz eines Gerichts ausrechnen.","Calcular rápido el coste de un plato."],
+  ["Binnenkort in Savour","Coming soon to Savour","Bald in Savour","Próximamente en Savour"],
+  ["We testen een foodcost calculator die rekent met de recepten die al in Savour staan. Dit zit erin:","We are testing a food cost calculator that works with the recipes already in Savour. This is what it does:","Wir testen einen Wareneinsatz-Rechner, der mit den Rezepten rechnet, die schon in Savour stehen. Das kann er:","Estamos probando una calculadora de escandallos que trabaja con las recetas que ya están en Savour. Esto incluye:"],
+  ["Prijslijsten van je leveranciers inladen, bijvoorbeeld uit Excel.","Load your suppliers’ price lists, for example from Excel.","Preislisten deiner Lieferanten einlesen, zum Beispiel aus Excel.","Cargar las listas de precios de tus proveedores, por ejemplo desde Excel."],
+  ["Producten en recepten aan je inkoopprijzen koppelen, ook door basisrecepten heen.","Link products and recipes to your purchase prices, including through base recipes.","Produkte und Rezepte mit deinen Einkaufspreisen verknüpfen, auch über Grundrezepte.","Vincular productos y recetas a tus precios de compra, también a través de recetas base."],
+  ["Automatisch de kostprijs van een gerecht en een menu uitrekenen, en bijwerken als een prijs verandert.","Automatically work out the cost of a dish and a menu, and update it when a price changes.","Den Wareneinsatz eines Gerichts und eines Menüs automatisch ausrechnen und anpassen, wenn sich ein Preis ändert.","Calcular automáticamente el coste de un plato y de un menú, y actualizarlo cuando cambia un precio."],
+  ["Een datum noemen we nog niet: eerst moet het kloppen. Tot die tijd reken je met Snel rekenen.","We are not giving a date yet: it has to be right first. Until then, use Quick calculation.","Ein Datum nennen wir noch nicht: Zuerst muss es stimmen. Bis dahin rechnest du mit Schnell rechnen.","Aún no damos una fecha: primero tiene que ser correcto. Hasta entonces, usa Cálculo rápido."],
+  ["Wat zou jij erin willen? Laat het ons weten","What would you like in it? Let us know","Was wünschst du dir? Sag es uns","¿Qué te gustaría que incluyera? Cuéntanoslo"],
+  ["Testversie: dit zie je alleen op de testsite en als beheerder.","Test version: you only see this on the test site and as an administrator.","Testversion: Das siehst du nur auf der Testseite und als Administrator.","Versión de prueba: solo la ves en el sitio de pruebas y como administrador."],
+  ["Zo ziet foodcost eruit op savour.page.","This is how food cost looks on savour.page.","So sieht Wareneinsatz auf savour.page aus.","Así se ve el escandallo en savour.page."],
+  ["Bekijk zoals op savour.page","View as on savour.page","Wie auf savour.page ansehen","Ver como en savour.page"],
+  ["Terug naar de testversie","Back to the test version","Zurück zur Testversion","Volver a la versión de prueba"],
   // ---- Concept-recepten en meldingen (2026-11-30) ----
   ["Concept","Draft","Entwurf","Borrador"],
   ["Concept · nog controleren","Draft · still to check","Entwurf · noch prüfen","Borrador · por revisar"],

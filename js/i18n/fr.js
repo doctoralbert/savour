@@ -2,6 +2,25 @@
 window.SAVOUR_I18N = window.SAVOUR_I18N || {};
 window.SAVOUR_I18N.fr = {
   strings: {
+    'Reken snel de kostprijs van een gerecht uit.': 'Calcule rapidement le coût d’un plat.',
+    'Snel de kostprijs van een gerecht uitrekenen.': 'Calculer rapidement le coût d’un plat.',
+    'Binnenkort in Savour': 'Bientôt dans Savour',
+    'We testen een foodcost calculator die rekent met de recepten die al in Savour staan. Dit zit erin:':
+      'Nous testons un calculateur de coût matière qui travaille avec les recettes déjà dans Savour. Voici ce qu’il fait :',
+    'Prijslijsten van je leveranciers inladen, bijvoorbeeld uit Excel.':
+      'Importer les listes de prix de tes fournisseurs, par exemple depuis Excel.',
+    'Producten en recepten aan je inkoopprijzen koppelen, ook door basisrecepten heen.':
+      'Relier produits et recettes à tes prix d’achat, y compris via les recettes de base.',
+    'Automatisch de kostprijs van een gerecht en een menu uitrekenen, en bijwerken als een prijs verandert.':
+      'Calculer automatiquement le coût d’un plat et d’un menu, et le mettre à jour quand un prix change.',
+    'Een datum noemen we nog niet: eerst moet het kloppen. Tot die tijd reken je met Snel rekenen.':
+      'Nous ne donnons pas encore de date : il faut d’abord que ce soit juste. D’ici là, utilise Calcul rapide.',
+    'Wat zou jij erin willen? Laat het ons weten': 'Qu’aimerais-tu y trouver ? Dis-le-nous',
+    'Testversie: dit zie je alleen op de testsite en als beheerder.':
+      'Version de test : tu ne la vois que sur le site de test et en tant qu’administrateur.',
+    'Zo ziet foodcost eruit op savour.page.': 'Voici à quoi ressemble le coût matière sur savour.page.',
+    'Bekijk zoals op savour.page': 'Voir comme sur savour.page',
+    'Terug naar de testversie': 'Retour à la version de test',
     Concept: 'Brouillon',
     'Concept · nog controleren': 'Brouillon · à vérifier',
     'Bewaard als concept.': 'Enregistré en brouillon.',

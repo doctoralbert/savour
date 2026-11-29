@@ -113,6 +113,7 @@ function openRecipe(id, context = 'library') {
     // Kostprijs (js/features/foodcost-screens.js): alleen via dit menu, nooit zichtbaar op de receptpagina zelf.
     ingredients.length &&
       !r.example &&
+      foodcostTestOn() &&
       costVisible() &&
       `<button type="button" onclick="openRecipeCostDialog('${rid}')">${icon('chart')}Kostprijs</button>`,
     removeAction &&

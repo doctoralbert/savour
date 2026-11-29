@@ -2,6 +2,25 @@
 window.SAVOUR_I18N = window.SAVOUR_I18N || {};
 window.SAVOUR_I18N.es = {
   strings: {
+    'Reken snel de kostprijs van een gerecht uit.': 'Calcula rápido el coste de un plato.',
+    'Snel de kostprijs van een gerecht uitrekenen.': 'Calcular rápido el coste de un plato.',
+    'Binnenkort in Savour': 'Próximamente en Savour',
+    'We testen een foodcost calculator die rekent met de recepten die al in Savour staan. Dit zit erin:':
+      'Estamos probando una calculadora de escandallos que trabaja con las recetas que ya están en Savour. Esto incluye:',
+    'Prijslijsten van je leveranciers inladen, bijvoorbeeld uit Excel.':
+      'Cargar las listas de precios de tus proveedores, por ejemplo desde Excel.',
+    'Producten en recepten aan je inkoopprijzen koppelen, ook door basisrecepten heen.':
+      'Vincular productos y recetas a tus precios de compra, también a través de recetas base.',
+    'Automatisch de kostprijs van een gerecht en een menu uitrekenen, en bijwerken als een prijs verandert.':
+      'Calcular automáticamente el coste de un plato y de un menú, y actualizarlo cuando cambia un precio.',
+    'Een datum noemen we nog niet: eerst moet het kloppen. Tot die tijd reken je met Snel rekenen.':
+      'Aún no damos una fecha: primero tiene que ser correcto. Hasta entonces, usa Cálculo rápido.',
+    'Wat zou jij erin willen? Laat het ons weten': '¿Qué te gustaría que incluyera? Cuéntanoslo',
+    'Testversie: dit zie je alleen op de testsite en als beheerder.':
+      'Versión de prueba: solo la ves en el sitio de pruebas y como administrador.',
+    'Zo ziet foodcost eruit op savour.page.': 'Así se ve el escandallo en savour.page.',
+    'Bekijk zoals op savour.page': 'Ver como en savour.page',
+    'Terug naar de testversie': 'Volver a la versión de prueba',
     Concept: 'Borrador',
     'Concept · nog controleren': 'Borrador · por revisar',
     'Bewaard als concept.': 'Guardado como borrador.',

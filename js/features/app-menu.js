@@ -76,7 +76,15 @@ function appMenuData() {
       items: [
         item("go('mep')", t('MEP-lijsten'), t('Per post, met couverts en afvinken.'), active === 'mep', 'list'),
         item("go('products')", t('Allergenen'), t('De 14 allergenen bij elk recept.'), active === 'products', 'leaf'),
-        item("go('foodcost')", t('Foodcost'), t('Kostprijs per gerecht en per menu.'), active === 'foodcost', 'chart')
+        item(
+          "go('foodcost')",
+          t('Foodcost'),
+          foodcostTestOn()
+            ? t('Kostprijs per gerecht en per menu.')
+            : t('Snel de kostprijs van een gerecht uitrekenen.'),
+          active === 'foodcost',
+          'chart'
+        )
       ]
     },
     {
