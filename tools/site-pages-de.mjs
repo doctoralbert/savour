@@ -387,7 +387,7 @@ export const DE = {
         ],
         [
           'Vergleich: Kalkulation, Allergene und Lager',
-          'Hier sind Meez und Galley am stärksten: Kosten, die den Rechnungen folgen, Allergene, Nährwerte, Lager und Einkauf. Paprika kann das nicht, abgesehen von einem Vorratsschrank für zu Hause. Allergene pro Rezept hat Savour seit November 2026; Kosten pro Rezept stehen ganz oben auf unserer Liste. Dreht sich in deiner Küche vor allem alles um Margen über Dutzende Standorte, sind Meez oder Galley heute die bessere Wahl.'
+          'Hier sind Meez und Galley am stärksten: Kosten, die den Rechnungen folgen, Allergene, Nährwerte, Lager und Einkauf. Paprika kann das nicht, abgesehen von einem Vorratsschrank für zu Hause. Allergene pro Rezept hat Savour seit November 2026; den Wareneinsatz eines Gerichts rechnest du in der App schon mit Schnell rechnen aus (Werkzeuge → Wareneinsatz); Kalkulation mit Preislisten von Lieferanten testen wir noch. Dreht sich in deiner Küche vor allem alles um Margen über Dutzende Standorte, sind Meez oder Galley heute die bessere Wahl.'
         ],
         [
           'Vergleich: Zusammenarbeit im Team',
@@ -562,8 +562,8 @@ export const DE = {
     },
     'en/blog/recipe-management-for-restaurants': {
       slug: 'de/blog/rezeptverwaltung-gastronomie',
-      title: 'Rezeptverwaltung Software für Gastronomie und Großküche',
-      desc: 'Rezeptverwaltung für Restaurants, Hotels, Catering und Großküchen: wie du Rezepturen an einem Ort hältst, im Team teilst und worauf du bei Software achtest.',
+      title: 'Professionelle Rezeptverwaltung in der Gastronomie: so fängst du an',
+      desc: 'Professionelle Rezeptverwaltung für Restaurants, Hotels, Catering und Großküchen in vier Schritten: Rezepturen an einem Ort, feste Rechte im Team, schnell in der Küche.',
       h1: 'Rezeptverwaltung in Gastronomie und Großküche: wo du anfängst',
       lead: 'In den meisten Küchen ist Rezepturverwaltung kein System, sondern eine Sammlung: Ordner, Dateien, Fotos und das, was der Küchenchef im Kopf hat. Das geht gut, bis jemand geht oder das Menü wechselt.',
       sections: [
@@ -601,7 +601,7 @@ export const DE = {
         ],
         [
           'Was Savour (noch) nicht macht',
-          'Savour konzentriert sich auf die Rezepturen selbst: importieren, ordnen, hochrechnen, teilen und drucken. Eine Wareneinsatz- oder Kostenkalkulation ist noch nicht dabei. Brauchst du die heute schon, nutze sie neben Savour.'
+          'Savour konzentriert sich auf die Rezepturen selbst: importieren, ordnen, hochrechnen, teilen und drucken. Den Wareneinsatz eines einzelnen Gerichts rechnest du in der App mit „Schnell rechnen“ (Werkzeuge → Wareneinsatz). Eine Kalkulation mit Preislisten deiner Lieferanten, die sich bei jeder Preisänderung selbst aktualisiert, testen wir noch.'
         ]
       ],
       outro:

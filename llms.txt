@@ -19,7 +19,7 @@ Savour is built for professional kitchens, especially fine dining. Audiences: ch
 
 ## What Savour does
 
-- **Import a whole recipe book at once**: Word (.docx), PDF and text files are read by the built-in Savour reader for free. A chef imported 1,400 recipes from Word in about 2 minutes.
+- **Import a whole recipe book at once**: Word (.docx), PDF, CSV and text files, or a whole folder of files at once, are read by the built-in Savour reader for free. A chef imported 1,400 recipes from Word in about 2 minutes.
 - **AI for difficult sources (Savour Pro)**: photos of handwritten notes, scanned pages and messy documents are read by AI. The AI never invents quantities, ingredients or steps; unclear recipes are flagged for review.
 - **Import from a website or another recipe app**: paste the link to a recipe page (schema.org recipes are read directly), or import exports from Paprika (.paprikarecipes), Mealie, Tandoor, Recipe Keeper, Copy Me That, Crouton (.crumb), MasterCook (.mx2, .mxp), Plan to Eat (.csv) and any schema.org JSON or HTML.
 - **Unit-aware scaling**: scaling understands units (tsp, tbsp, cup, g, kg, ml, l, oz, lb, Dutch el/tl), converts within a family (20 tsp → 6 ⅔ tbsp), shows spoons and cups as clean fractions and grams as whole numbers; one-tap ½×, 2×, 3×, 4× also works without a yield.
@@ -29,9 +29,10 @@ Savour is built for professional kitchens, especially fine dining. Audiences: ch
 - **Collaborate**: kitchen teams with roles — owner (manages), editor (adds and edits), viewer (reads) — so the whole team works from the same recipes.
 - **Allergens per recipe (Savour Pro)**: Savour fills in the 14 EU allergens itself from its own ingredient list (five languages, derived forms, also flour in German, French, Spanish and Italian recipes), including through base recipes. Brand products show "may differ by brand"; Savour never says a recipe is allergen-free while an ingredient is unknown or unchecked. Extra characteristics (lactose, pork, alcohol and more) can be switched on. Allergen chart per recipe; allergens optional on the print.
 - **Prep lists / mise en place (MEP lists)**: one list per kitchen section with cards, headings and items and covers per card; the brigade ticks off live with name and time, also offline; cook mode; print on one A4 page (portrait or landscape); import from Excel, Word, text or a photo. Creating and managing needs Savour Pro; ticking off is free for everyone in the kitchen team.
-- **Importing never loses anything**: every imported file and every AI result is kept, and unsaved imports are offered again. Recipes that are already in the library are shown first; the cook chooses to skip them, save only changed ones, or save anyway.
+- **Importing never loses anything**: everything the reader or the AI reads is saved straight away as a draft ("Draft, still to check"); the cook approves it when it suits them. A draft is not shared with kitchen teams, public links, exports or prints until it is approved. A bell in the app shows open drafts and other notices. Recipes that are already in the library are shown first; the cook chooses to skip them, save only changed ones, or save anyway.
 - **Bar and pastry**: scaling knows dashes, barspoons and oz (oz in a drink stays oz) and writes singular and plural correctly ("2 shallots").
 - **Savour learns, with permission**: only when "Help improve the Savour reader" is on, Savour keeps what the reader or AI read and what the cook saved; the team reviews this and improves the reader. The reader never changes by itself.
+- **Food cost, quick calculation**: in the app (Tools → Food cost) a chef works out the cost of a dish by hand: ingredients with purchase price, yield and portions, target food cost and a suggested menu price. Nothing is stored in the account. Price lists from suppliers, linking recipes to prices and automatic dish and menu costing are being tested and are not available yet.
 - **Community**: a forum for every account, showing the name from the profile, never the email address.
 - **Languages**: the app and the website are available in Dutch, English, German, Spanish and French.
 

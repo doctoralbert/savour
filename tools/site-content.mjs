@@ -177,7 +177,7 @@ export const FEATURES = [
       slug: 'recepten-delen',
       menu: 'Delen met je brigade',
       short: 'Keukenteams met rechten: jij beheert, wie Pro heeft past aan, de rest kijkt gratis mee.',
-      title: 'Recepturen delen met je keukenteam en brigade | Savour',
+      title: 'Recepten delen met je keukenteam, brigade of klanten | Savour',
       desc: 'Deel recepturen met je keukenteam in Savour, met rechten per persoon: jij beheert, wie Pro heeft past aan, de rest kijkt gratis mee, ook op de telefoon. Iedereen in je restaurant werkt met dezelfde versie in de app, van sous-chef tot stagiair.',
       h1: 'Recepturen delen met je brigade',
       lead: 'Iedereen in de keuken werkt met dezelfde versie. Geen foto’s van foto’s in de groepsapp meer.',
@@ -185,7 +185,8 @@ export const FEATURES = [
         ['Keukenteams', 'Maak een map voor je keuken, je partie of het nieuwe menu en nodig je team uit. Wat jij aanpast, ziet iedereen direct.'],
         ['Rechten per persoon', 'Jij beheert de map. Je sous-chef of chef de partie mag recepten toevoegen en aanpassen (met Savour Pro). Commis en stagiairs kunnen meekijken, maar niets veranderen.'],
         ['Nieuwe mensen sneller ingewerkt', 'Een nieuwe kok heeft op de eerste dag alle recepten van de partie op de telefoon, in de versie die jij hebt goedgekeurd.'],
-        ['Losse recepten delen', 'Wil je één recept doorsturen, bijvoorbeeld naar een collega in een andere zaak? Deel het met een link.']
+        ['Losse recepten delen', 'Wil je één recept doorsturen, bijvoorbeeld naar een collega in een andere zaak? Deel het met een link.'],
+        ['Recepten delen met klanten', 'Een recept voor een klant, een cateringopdracht of een leverancier deel je met een link, zonder dat de ander een account nodig heeft. Je kiest hoe lang de link werkt en of de ontvanger het recept mag overnemen in een eigen Savour. Zet je de link uit, dan werkt hij niet meer. Je eigen recept verandert nooit.']
       ]
     },
     en: {
