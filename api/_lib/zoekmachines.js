@@ -139,11 +139,15 @@ async function fetchGoogle() {
   if (!accessToken) return { skipped: 'niet gekoppeld' };
   // De eerste keer de hele geschiedenis die Google bewaart (16 maanden; zoektermen 90 dagen), daarna de laatste dagen:
   // Google vult recente dagen nog een paar dagen aan.
-  const have = await select('seo_daily', 'select=day&source=eq.google&limit=1');
+  // Stond de koppeling een tijd uit (eind november 2026 ruim een week), dan vanaf de laatste dag met cijfers verder,
+  // zodat er geen gat blijft. Zoektermen en pagina's bewaart Google maar 90 dagen.
+  const have = await select('seo_daily', 'select=day&source=eq.google&order=day.desc&limit=1');
   const first = !have?.length;
+  const last = have?.[0]?.day || '';
   const end = daysAgo(1);
-  const startDaily = first ? daysAgo(480) : daysAgo(8);
-  const startItems = first ? daysAgo(90) : daysAgo(8);
+  const resume = last && last < daysAgo(8) ? addDays(last, -3) : daysAgo(8);
+  const startDaily = first ? daysAgo(480) : resume;
+  const startItems = first ? daysAgo(90) : resume < daysAgo(90) ? daysAgo(90) : resume;
   const now = new Date().toISOString();
   const daily = mergeRows(
     (await googleRows(accessToken, { startDate: startDaily, endDate: end, dimensions: ['date', 'country'] })).map(
@@ -412,6 +416,12 @@ export async function searchTrendText() {
   }
   if (!data?.sql || !data.daily?.length) return '';
   const lines = [];
+  // Niet meer gekoppeld (eind november 2026 viel Google zo ruim een week stil zonder dat iemand het zag): zeggen.
+  if (data.status?.google === 'connect')
+    lines.push(
+      'Let op: Google Search Console is niet gekoppeld, dus er komen geen nieuwe Google-cijfers binnen. Koppel opnieuw: savour.page/admin → Zoekmachines → Koppel Search Console.',
+      ''
+    );
   for (const source of ['google', 'bing']) {
     const p = data.periods[source];
     if (!p) continue;
