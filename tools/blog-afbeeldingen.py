@@ -2,7 +2,8 @@
 # Afbeeldingen voor het blog, in de huisstijl van Savour (donker met goud, Playfair Display en DM Sans uit
 # assets/fonts) en altijd met het SAVOUR-logo onderin.
 #
-#   1. Een coverafbeelding (1200 x 630) per blogartikel en per taal: assets/blog/covers/<nl-adres>-<taal>.jpg.
+#   1. Een coverafbeelding (1200 x 630) per blogartikel en per taal: assets/blog/covers/<nl-adres>-<taal>.jpg,
+#      en een kaart voor de blogbibliotheek (720 x 450): assets/blog/kaarten/<nl-adres>-<taal>.jpg.
 #      De titel komt uit de gebouwde pagina's in site/, dus eerst `node tools/build-seo.mjs`, dan dit script,
 #      dan nog een keer `node tools/build-seo.mjs` (die zet de covers op de pagina's, in het overzicht en als
 #      deelafbeelding). Onderwerp en pictogram per artikel staan in ONDERWERP hieronder; een nieuw artikel zonder
@@ -437,6 +438,69 @@ def cover(key, lang, title):
     im.resize((W, H), Image.LANCZOS).save(out, quality=86, optimize=True, progressive=True)
 
 
+def rect_photo(path, pos, w, h):
+    """Uitsnede van de foto op maat w x h rond het brandpunt (zoals object-position op de site)."""
+    src = Image.open(os.path.join(ROOT, path)).convert('RGB')
+    sw, sh = src.size
+    scale = max(w * S / sw, h * S / sh)
+    src = src.resize((round(sw * scale), round(sh * scale)), Image.LANCZOS)
+    sw, sh = src.size
+    m = re.search(r'(\d+)%', pos.split()[-1]) if pos else None
+    fy = int(m.group(1)) / 100 if m else 0.5
+    left = (sw - w * S) // 2
+    top = int((sh - h * S) * fy)
+    crop = src.crop((left, top, left + w * S, top + h * S))
+    return Image.blend(crop, Image.new('RGB', crop.size, DEEP), 0.1)
+
+
+def card_headline(title, label):
+    """Korte kop voor de kaart: het deel voor de dubbele punt, anders de hele titel."""
+    head = title.split(':')[0].strip() if ':' in title else title
+    return head if len(head) <= 48 else label
+
+
+def card(key, lang, title):
+    """Kaart voor de blogbibliotheek (720 x 450), zoals de cover maar met meer foto: links onderwerp en een korte
+    kop, rechts de foto in een afgerond kader met een gouden rand, onderin het logo."""
+    W, H = 720, 450
+    kind, labels = ONDERWERP[key]
+    label = labels[LANGS.index(lang)]
+    im = cover_background(1200, 630).resize((W * S, H * S), Image.LANCZOS)
+    d = ImageDraw.Draw(im)
+    # rechts de foto, met een zachte gouden schijf erachter
+    px, py, pw, ph, rad = 392, 34, 294, 382, 22
+    d.ellipse([(px - 70) * S, (py + ph - 190) * S, (px + 150) * S, (py + ph + 30) * S], fill=(52, 44, 28))
+    photo = COVER_PHOTOS.get(key)
+    if photo:
+        mask = Image.new('L', (pw * S, ph * S), 0)
+        ImageDraw.Draw(mask).rounded_rectangle([0, 0, pw * S - 1, ph * S - 1], radius=rad * S, fill=255)
+        im.paste(rect_photo(photo['photo'], photo['pos'], pw, ph), (px * S, py * S), mask)
+    else:
+        d.rounded_rectangle([px * S, py * S, (px + pw) * S, (py + ph) * S], radius=rad * S, fill=(14, 20, 20))
+    d.rounded_rectangle([px * S, py * S, (px + pw) * S, (py + ph) * S], radius=rad * S, outline=GOLD, width=2 * S)
+    bx, by, br = px, py + ph - 70, 34
+    d.ellipse([(bx - br) * S, (by - br) * S, (bx + br) * S, (by + br) * S], fill=DEEP2, outline=GOLD, width=3 * S)
+    icon(d, kind, bx, by, 20, GOLD)
+    # links onderwerp en kop
+    spaced(d, (44 * S, 62 * S), label.upper(), sansb(15), GOLD, 2.8 * S)
+    d.rectangle([44 * S, 80 * S, 84 * S, 83 * S], fill=GOLD)
+    head = card_headline(title, label)
+    for size in (46, 42, 38, 35, 32, 29):
+        fnt = serif(size)
+        lines = wrap(d, head, fnt, 300)
+        fits = all(d.textlength(l, font=fnt) <= 300 * S for l in lines)  # ook lange Duitse woorden
+        if fits and len(lines) <= (3 if size > 35 else 4):
+            break
+    lh = size * 1.18
+    top = 222 - len(lines) * lh / 2
+    for i, l in enumerate(lines):
+        d.text((44 * S, (top + i * lh) * S), l, font=fnt, fill=CREAM, anchor='la')
+    logo(d, 44, 392, 19, CREAM, GOLD)
+    out = os.path.join(ROOT, 'assets', 'blog', 'kaarten', f'{key}-{lang}.jpg')
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    im.resize((W, H), Image.LANCZOS).save(out, quality=82, optimize=True, progressive=True)
+
+
 # ---------------------------------------------------------------- rekenvoorbeelden "Foodcost berekenen"
 def money(v, lang, dec=True):
     s = f'{v:,.2f}' if dec else f'{v:,.0f}'
@@ -647,4 +711,5 @@ if __name__ == '__main__':
             continue
         for lang in LANGS:
             cover(key, lang, titles[lang])
+            card(key, lang, titles[lang])
     print(f'{len(posts)} artikelen x {len(LANGS)} talen')

@@ -64,7 +64,7 @@
   "date": "2026-11-29"
  },
  "https://savour.page/blog": {
-  "hash": "28f66f82be17d569",
+  "hash": "91e98d6c8399374c",
   "date": "2026-11-30"
  },
  "https://savour.page/blog/receptenmap-laten-overzetten": {
@@ -212,7 +212,7 @@
   "date": "2026-11-29"
  },
  "https://savour.page/en/blog": {
-  "hash": "d200f33a2bb1aead",
+  "hash": "1a846480c23623a0",
   "date": "2026-11-30"
  },
  "https://savour.page/en/blog/have-your-recipe-folder-moved-over": {
@@ -360,7 +360,7 @@
   "date": "2026-11-29"
  },
  "https://savour.page/de/blog": {
-  "hash": "afacb51ab015405f",
+  "hash": "562d4ab27a2e2311",
   "date": "2026-11-30"
  },
  "https://savour.page/de/blog/rezeptordner-uebertragen-lassen": {
@@ -508,7 +508,7 @@
   "date": "2026-11-29"
  },
  "https://savour.page/es/blog": {
-  "hash": "4a758fd8609bed2a",
+  "hash": "44738b1893f7c858",
   "date": "2026-11-30"
  },
  "https://savour.page/es/blog/traspasar-tu-recetario": {
@@ -656,7 +656,7 @@
   "date": "2026-11-29"
  },
  "https://savour.page/fr/blog": {
-  "hash": "d53e2ff1a68cb873",
+  "hash": "8f5ddd0d5ce342f1",
   "date": "2026-11-30"
  },
  "https://savour.page/fr/blog/transferer-son-classeur-de-recettes": {
@@ -1120,43 +1120,43 @@
   "date": "2026-11-29"
  },
  "https://savour.page/blog/pagina-2": {
-  "hash": "b3e1e4c7ba2515b2",
+  "hash": "f79baf21f80b2f67",
   "date": "2026-11-30"
  },
  "https://savour.page/blog/pagina-3": {
-  "hash": "256c8f4f3fe0acb1",
+  "hash": "ae7d73abbdcfe17b",
   "date": "2026-11-30"
  },
  "https://savour.page/en/blog/page-2": {
-  "hash": "7939c4c407fd52a2",
+  "hash": "6d308e885330a036",
   "date": "2026-11-30"
  },
  "https://savour.page/en/blog/page-3": {
-  "hash": "79f0f59c6a0478ef",
+  "hash": "eee2306a05180d7a",
   "date": "2026-11-30"
  },
  "https://savour.page/de/blog/seite-2": {
-  "hash": "e212ed7e6b031d2f",
+  "hash": "416b0b35901796a5",
   "date": "2026-11-30"
  },
  "https://savour.page/de/blog/seite-3": {
-  "hash": "7fc7caa67409a72c",
+  "hash": "6b27af754be3fd82",
   "date": "2026-11-30"
  },
  "https://savour.page/es/blog/pagina-2": {
-  "hash": "7a664e2a15baa8ea",
+  "hash": "4ca86696c4a54926",
   "date": "2026-11-30"
  },
  "https://savour.page/es/blog/pagina-3": {
-  "hash": "74a578e48d2c9114",
+  "hash": "cdf0a71cb0a975ac",
   "date": "2026-11-30"
  },
  "https://savour.page/fr/blog/page-2": {
-  "hash": "9c9ff82c3b7d1c63",
+  "hash": "5c5e34f929b1df64",
   "date": "2026-11-30"
  },
  "https://savour.page/fr/blog/page-3": {
-  "hash": "db57fd1c23cf2fda",
+  "hash": "de803fd9b59a61c4",
   "date": "2026-11-30"
  },
  "https://savour.page/release-notes-pagina-2": {
@@ -1240,7 +1240,7 @@
   "date": "2026-11-29"
  },
  "https://savour.page/blog/pagina-4": {
-  "hash": "30b133fdf13b9aaa",
+  "hash": "8f53421a688a3a1f",
   "date": "2026-11-30"
  },
  "https://savour.page/blog/kosten-en-marges-restaurant": {
@@ -1248,7 +1248,7 @@
   "date": "2026-11-29"
  },
  "https://savour.page/en/blog/page-4": {
-  "hash": "630bb2247b0eeecb",
+  "hash": "798e0002db5ae16e",
   "date": "2026-11-30"
  },
  "https://savour.page/en/blog/restaurant-costs-and-margins": {
@@ -1256,7 +1256,7 @@
   "date": "2026-11-29"
  },
  "https://savour.page/de/blog/seite-4": {
-  "hash": "3419751af4b10dd1",
+  "hash": "b5e6e3179369263c",
   "date": "2026-11-30"
  },
  "https://savour.page/de/blog/kosten-und-margen-restaurant": {
@@ -1264,7 +1264,7 @@
   "date": "2026-11-29"
  },
  "https://savour.page/es/blog/pagina-4": {
-  "hash": "6bbd780a84876eb6",
+  "hash": "1f9f8288e57fa0a9",
   "date": "2026-11-30"
  },
  "https://savour.page/es/blog/costes-y-margenes-restaurante": {
@@ -1272,7 +1272,7 @@
   "date": "2026-11-29"
  },
  "https://savour.page/fr/blog/page-4": {
-  "hash": "4652a1de73a20f04",
+  "hash": "6f3fce290c8e0775",
   "date": "2026-11-30"
  },
  "https://savour.page/fr/blog/couts-et-marges-restaurant": {
@@ -1488,7 +1488,7 @@
   "date": "2026-11-29"
  },
  "https://savour.page/blog/pagina-5": {
-  "hash": "928449dce8e6c36f",
+  "hash": "b82d1c4c81dd23e0",
   "date": "2026-11-30"
  },
  "https://savour.page/blog/savour-voor-cateraars": {
@@ -1508,7 +1508,7 @@
   "date": "2026-11-29"
  },
  "https://savour.page/en/blog/page-5": {
-  "hash": "c0080bde6fb53c8b",
+  "hash": "979a25f8e0756b88",
   "date": "2026-11-30"
  },
  "https://savour.page/en/blog/savour-for-caterers": {
@@ -1528,7 +1528,7 @@
   "date": "2026-11-29"
  },
  "https://savour.page/de/blog/seite-5": {
-  "hash": "7edb83574a911128",
+  "hash": "d8e63f6f9535f26b",
   "date": "2026-11-30"
  },
  "https://savour.page/de/blog/savour-fuer-caterer": {
@@ -1548,7 +1548,7 @@
   "date": "2026-11-29"
  },
  "https://savour.page/es/blog/pagina-5": {
-  "hash": "978e4436ff5f557a",
+  "hash": "743d6b429dae4527",
   "date": "2026-11-30"
  },
  "https://savour.page/es/blog/savour-para-catering": {
@@ -1568,7 +1568,7 @@
   "date": "2026-11-29"
  },
  "https://savour.page/fr/blog/page-5": {
-  "hash": "9a6982501167c0a5",
+  "hash": "ad2744fdd46830b0",
   "date": "2026-11-30"
  },
  "https://savour.page/fr/blog/savour-pour-traiteurs": {
