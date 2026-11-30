@@ -1123,6 +1123,146 @@
   color: var(--ink-3);
 }
 
+/* Blogbibliotheek als kaarten (2026-11-30): twee kolommen met een grote sfeerfoto, op de telefoon één. Bij aanwijzen
+   komt de kaart iets omhoog, zoomt de foto rustig in, kleurt de titel goud en groeit het gouden streepje. */
+.site-posts.post-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+.site-posts.post-cards li {
+  border: 0;
+  padding: 0;
+}
+.post-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper-2);
+  text-decoration: none;
+  color: inherit;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+.post-card-photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--night);
+}
+.post-card-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+/* Een zacht verloop onderaan de foto, zodat hij overloopt in de kaart. */
+.post-card-photo::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 40%;
+  background: linear-gradient(0deg, rgba(5, 8, 9, 0.45), transparent);
+  pointer-events: none;
+}
+.post-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 22px 24px 24px;
+}
+.post-card-meta {
+  font: 500 13px/1.4 var(--sans);
+  color: var(--ink-3);
+  margin-bottom: 10px;
+}
+.site .site-posts.post-cards h2 {
+  font-size: 24px;
+  line-height: 1.25;
+  margin: 0 0 10px;
+  padding: 0;
+  border: 0;
+  transition: color 0.25s ease;
+}
+.post-card-body p {
+  font-size: 15.5px;
+  line-height: 1.6;
+  margin-bottom: 18px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.post-card-more {
+  position: relative;
+  margin-top: auto;
+  align-self: flex-start;
+  padding-bottom: 4px;
+  font: 600 14px/1.4 var(--sans);
+  color: var(--gold);
+}
+.post-card-more::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 28px;
+  height: 2px;
+  background: var(--gold);
+  transition: width 0.35s ease;
+}
+.post-card:hover,
+.post-card:focus-visible {
+  transform: translateY(-6px);
+  border-color: rgba(232, 202, 141, 0.45);
+  box-shadow: 0 26px 50px -24px rgba(0, 0, 0, 0.6);
+}
+.post-card:hover .post-card-photo img,
+.post-card:focus-visible .post-card-photo img {
+  transform: scale(1.05);
+}
+.post-card:hover h2,
+.post-card:focus-visible h2 {
+  color: var(--gold);
+}
+.post-card:hover .post-card-more::after,
+.post-card:focus-visible .post-card-more::after {
+  width: 100%;
+}
+html.site-light .site .post-card {
+  background: #fffdf8;
+}
+html.site-light .site .post-card:hover {
+  box-shadow: 0 26px 50px -24px rgba(60, 45, 20, 0.35);
+}
+@media (max-width: 760px) {
+  .site-posts.post-cards {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .site .site-posts.post-cards h2 {
+    font-size: 22px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .post-card,
+  .post-card-photo img,
+  .post-card-more::after {
+    transition: none;
+  }
+  .post-card:hover,
+  .post-card:hover .post-card-photo img {
+    transform: none;
+  }
+}
+
 /* Functie- en voor-wiepagina's: voordelen onder de kop en afwisselend tekst en een scherm uit de app. */
 .feat-band {
   border-bottom: 1px solid var(--line);

@@ -66,6 +66,7 @@ import {
   RECIPE_SHEET_POST_FR
 } from './site-blog-rezepturblatt.mjs';
 import { PRICE_POST, PRICE_POST_DE, PRICE_POST_ES, PRICE_POST_FR } from './site-blog-verkoopprijs.mjs';
+import { SCALE_POST, SCALE_POST_DE, SCALE_POST_ES, SCALE_POST_FR } from './site-blog-omrekenen.mjs';
 import { PAPRIKA_PAGE } from './site-paprika.mjs';
 import { REZEPTUR_PAGE } from './site-rezeptur.mjs';
 import { PAGE_RICH } from './site-page-rich.mjs';
@@ -115,9 +116,9 @@ Object.assign(DE.posts, BAR_POST_DE);
 Object.assign(ES.posts, BAR_POST_ES);
 Object.assign(FR.posts, BAR_POST_FR);
 for (const [P, ...rest] of [
-  [DE, PATISSERIE_POST_DE, CATERING_POST_DE, ALLERGEN_RULES_POST_DE, RECIPE_SHEET_POST_DE, PRICE_POST_DE],
-  [ES, PATISSERIE_POST_ES, CATERING_POST_ES, ALLERGEN_RULES_POST_ES, RECIPE_SHEET_POST_ES, PRICE_POST_ES],
-  [FR, PATISSERIE_POST_FR, CATERING_POST_FR, ALLERGEN_RULES_POST_FR, RECIPE_SHEET_POST_FR, PRICE_POST_FR]
+  [DE, PATISSERIE_POST_DE, CATERING_POST_DE, ALLERGEN_RULES_POST_DE, RECIPE_SHEET_POST_DE, PRICE_POST_DE, SCALE_POST_DE],
+  [ES, PATISSERIE_POST_ES, CATERING_POST_ES, ALLERGEN_RULES_POST_ES, RECIPE_SHEET_POST_ES, PRICE_POST_ES, SCALE_POST_ES],
+  [FR, PATISSERIE_POST_FR, CATERING_POST_FR, ALLERGEN_RULES_POST_FR, RECIPE_SHEET_POST_FR, PRICE_POST_FR, SCALE_POST_FR]
 ])
   Object.assign(P.posts, ...rest);
 EXTRA_LANGS.fr = EXTRA_FR;
@@ -129,6 +130,7 @@ KLADJE_REAL.fr = KLADJE_FR;
 
 // Nieuwste blogartikelen eerst.
 POSTS.unshift(
+  SCALE_POST,
   PRICE_POST,
   ALLERGEN_RULES_POST,
   RECIPE_SHEET_POST,
@@ -1792,11 +1794,16 @@ for (const lang of LANGS) {
       crumbs: i ? [[u.blog, href(blogSlug[lang])], [`${BLOG_PAGER[lang].page} ${i + 1}`]] : [[u.blog]],
       body: c =>
         pageTop(c, name, u.blogLead, PAGE_PHOTO.blog) +
-        `<article class="site-article"><div class="site-wrap site-narrow"><ul class="site-posts">${list
-          .map(
-            p =>
-              `<li${coverFile(p, lang) ? ' class="has-cover"' : ''}>${coverFile(p, lang) ? `<a class="site-post-cover" href="${href(p[lang].slug)}" tabindex="-1" aria-hidden="true"><img src="${coverFile(p, lang)}" alt="${esc(p[lang].title)}" width="1200" height="630" loading="lazy"></a>` : ''}<div><h2><a href="${href(p[lang].slug)}">${esc(p[lang].title)}</a></h2><p>${esc(p[lang].desc)}</p><div class="site-post-meta"><a class="site-link" href="${href(p[lang].slug)}">${u.readArticle}</a>${postDate(p, lang)}</div></div></li>`
-          )
+        // Blogbibliotheek als kaarten (2026-11-30, naar voorbeeld van meez): grote sfeerfoto per artikel (blogPhoto,
+        // met keurmerk omdat de foto wordt bijgesneden), datum en leestijd, titel en beschrijving. De hele kaart is
+        // de link; bij aanwijzen komt hij iets omhoog en zoomt de foto rustig in (zie .post-card in css/site.css).
+        `<article class="site-article"><div class="site-wrap"><ul class="site-posts post-cards">${list
+          .map(p => {
+            const key = blogPhoto(p, POSTS.indexOf(p));
+            const ph = PHOTOS[key];
+            const minutes = p[lang].sections ? ` · ${readMinutes(p[lang])} ${READ_TIME[lang]}` : '';
+            return `<li><a class="post-card" href="${href(p[lang].slug)}"><span class="post-card-photo">${ph ? `<img src="${photoFile(key)}" alt="" loading="lazy" style="object-position:${ph[1]}">${PHOTO_MARK}` : ''}</span><span class="post-card-body"><span class="post-card-meta">${postDate(p, lang)}${minutes}</span><h2>${esc(p[lang].title)}</h2><p>${esc(p[lang].desc)}</p><span class="post-card-more">${u.readArticle} →</span></span></a></li>`;
+          })
           .join('')}</ul>${pager}</div></article>`
     });
   }
