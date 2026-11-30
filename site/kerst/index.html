@@ -60,7 +60,7 @@ button.weg.zeker { color:var(--rood); font-size:13px; border:1px solid var(--roo
 .lbl { display:none; }
 /* Telefoon: per onderdeel een compact blok. Regel 1 naam + totaal, regel 2 per persoon, regel 3 de drie diensten. */
 .kop { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; }
-.printdatum { display:none; }
+.printdatum, .printaantallen { display:none; }
 tr.ruimte { display:none; }
 /* Printen: altijd de tabel, liggend A4, zonder knoppen en invulranden; lege vakjes om op papier af te vinken */
 @media print {
@@ -71,9 +71,16 @@ tr.ruimte { display:none; }
   .pagina { max-width:none; gap:8px; }
   h1 { font-size:18px; }
   .sub { font-size:11px; }
-  .printdatum { display:block; font-size:10px; color:var(--muted); }
+  .printdatum { display:block; font-size:10px; color:var(--muted); margin:2px 0 0; }
+  /* Bovenaan alleen een regel met de aantallen, in plaats van de vakken per dienst */
+  .diensten { display:none !important; }
+  .printaantallen { display:block; font-size:11px; margin:0; }
+  .printaantallen span { margin-right:16px; white-space:nowrap; }
+  .printaantallen small { color:var(--muted); }
+  .sub { display:none; }
+  /* Snoekbaars eindigt op pagina 1, het volgende gerecht begint op een nieuwe pagina */
+  tr.nieuwepagina { break-before:page; page-break-before:always; }
   #printKnop, .status, .banner, tr.erbij, button.weg { display:none !important; }
-  .diensten { grid-template-columns:repeat(4, 1fr); gap:6px; }
   .dienst { padding:5px 8px; gap:2px; }
   .wrap { border:0; overflow:visible; }
   th { padding:4px; font-size:10px; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
@@ -135,6 +142,7 @@ tr.ruimte { display:none; }
       <h1>Mise en place · Kerst 2026</h1>
       <p class="sub">Kerstavond · 1e kerstdag lunch · 1e kerstdag diner</p>
       <p class="printdatum" id="printdatum"></p>
+      <p class="printaantallen" id="printaantallen"></p>
     </div>
     <button type="button" id="printKnop">Printen</button>
   </header>
@@ -233,10 +241,16 @@ function teken() {
   if (beheerder) dh += `<div class="dienst"><b>Marge</b><label for="marge">Extra % ${veld("marge", `data-v="marge"`, lijst.marge)}</label></div>`;
   else if (getal(lijst.marge)) dh += `<div class="dienst"><b>Marge</b><label>Extra <span class="waarde">${esc(lijst.marge)}%</span></label></div>`;
   $("diensten").innerHTML = dh;
+  // Printversie: de aantallen klein op één regel
+  $("printaantallen").innerHTML = DIENSTEN.map(([d, naam]) => {
+    const x = lijst.diensten[d];
+    return `<span><b>${esc(naam)}:</b> ${esc(x.cov || "–")} couverts <small>(reserveringen ${esc(x.res || "–")}${x.tb ? "" : ", zonder tarbot"})</small></span>`;
+  }).join("") + (getal(lijst.marge) ? `<span><b>Marge:</b> ${esc(lijst.marge)}%</span>` : "");
 
   let rh = "";
   lijst.gangen.forEach((gang, g) => {
-    rh += `<tr class="gang"><td colspan="8">${esc(gang.naam)}${gang.tarbot ? " <small>(niet bij lunch)</small>" : ""}</td></tr>`;
+    const nieuw = g > 0 && /^snoekbaars/i.test(lijst.gangen[g - 1].naam) ? " nieuwepagina" : "";
+    rh += `<tr class="gang${nieuw}"><td colspan="8">${esc(gang.naam)}${gang.tarbot ? " <small>(niet bij lunch)</small>" : ""}</td></tr>`;
     for (const it of gang.items) {
       if (!beheerder && !String(it.naam || "").trim()) continue;
       const naamHtml = it.eigen && beheerder
