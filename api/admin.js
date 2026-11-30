@@ -2450,11 +2450,42 @@ async function siteFigures(res) {
   }
 }
 
+// ---- Kerst-MEP (/kerst, site/kerst/index.html): iedereen met de link leest, alleen de beheerder bewaart. ----
+// De lijst staat als JSON in admin_settings (alleen de server kan daar bij).
+const KERST_KEY = 'mep_kerst_2026';
+
+async function kerstRead(res) {
+  res.setHeader('Cache-Control', 'no-store');
+  if (!hasServiceRole()) return res.status(503).json({ error: 'Niet beschikbaar.' });
+  try {
+    const rows = await select('admin_settings', `key=eq.${KERST_KEY}&select=value,updated_at`);
+    let lijst = null;
+    try {
+      lijst = rows?.[0] ? JSON.parse(rows[0].value) : null;
+    } catch (_) {}
+    return res.status(200).json({ lijst, updated_at: rows?.[0]?.updated_at || null });
+  } catch (e) {
+    console.error('Kerstlijst lezen', e);
+    return res.status(500).json({ error: 'De lijst kon niet worden geladen.' });
+  }
+}
+
+async function kerstSave(lijst) {
+  if (!lijst || typeof lijst !== 'object' || !Array.isArray(lijst.gangen) || !lijst.diensten)
+    throw new Error('Ongeldige lijst.');
+  const value = JSON.stringify(lijst);
+  if (value.length > 200000) throw new Error('De lijst is te groot.');
+  const updatedAt = new Date().toISOString();
+  await upsert('admin_settings', { key: KERST_KEY, value, updated_at: updatedAt }, 'key');
+  return { ok: true, updated_at: updatedAt };
+}
+
 export default async function handler(req, res) {
   // Nachtelijk onderhoud (Vercel Cron, met CRON_SECRET): zie api/_lib/onderhoud.js.
   if (req.query?.taak === 'onderhoud' || req.query?.taak === 'rapport') return runMaintenance(req, res);
   if (req.query?.afmelden) return newsUnsubscribe(req, res);
   if (req.query?.cijfers && req.method === 'GET') return siteFigures(res);
+  if (req.query?.kerst && req.method === 'GET') return kerstRead(res);
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
   const user = await getUserFromRequest(req);
   // Geen (geldige) inlog-sleutel is iets anders dan geen beheerder: de pagina ververst dan zelf de sessie.
@@ -2524,6 +2555,7 @@ export default async function handler(req, res) {
   }
   if (!hasServiceRole()) return res.status(503).json({ error: 'SUPABASE_SERVICE_ROLE_KEY ontbreekt in Vercel.' });
   try {
+    if (action === 'kerst_save') return res.status(200).json(await kerstSave(req.body?.lijst));
     if (action === 'overview') return res.status(200).json(await overview(user, ownVisitor));
     if (action === 'pages') return res.status(200).json(await pageViews(user, ownVisitor, req.body?.days));
     if (action === 'gift' && userId) return res.status(200).json(await giftPro(userId, days));

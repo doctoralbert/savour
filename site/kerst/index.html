@@ -6,32 +6,40 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/favicon.ico">
 <title>MEP Kerst 2026</title>
-
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400;600&display=swap">
 <style>
-/* Lijst als keukenkaart: gangen als gouden banden; op telefoon is elke regel een kaartje */
-:root { --bg:#faf7f0; --card:#ffffff; --fg:#1d1b17; --muted:#6b6457; --line:#e6dfcf; --gold:#9a7420; --gangbg:#efdcae; --gangfg:#3b2e10; --in:#fff8e3; --inline:#d8c58f; --kop:#1f1d19; --kopfg:#f3ead6;
+/* Kerst-MEP: iedereen met de link ziet dezelfde lijst (api/admin.js ?kerst=1); alleen de beheerder past aan.
+   Afvinken ("klaar") is per apparaat. */
+:root { --bg:#faf7f0; --card:#ffffff; --fg:#1d1b17; --muted:#6b6457; --line:#e6dfcf; --gold:#9a7420; --gangbg:#efdcae; --gangfg:#3b2e10; --in:#fff8e3; --inline:#d8c58f; --kop:#1f1d19; --kopfg:#f3ead6; --rood:#a1361f;
   --display:"Playfair Display", Georgia, serif; --body:Inter, Arial, sans-serif; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141210; --card:#1d1a16; --fg:#f1eadb; --muted:#a69c88; --line:#2f2a22; --gold:#e8ca8d; --gangbg:#3a2f1a; --gangfg:#f3dfae; --in:#26211a; --inline:#5c4d2c; --kop:#0b0a08; --kopfg:#e8ca8d; color-scheme:dark } }
-:root[data-theme="dark"] { --bg:#141210; --card:#1d1a16; --fg:#f1eadb; --muted:#a69c88; --line:#2f2a22; --gold:#e8ca8d; --gangbg:#3a2f1a; --gangfg:#f3dfae; --in:#26211a; --inline:#5c4d2c; --kop:#0b0a08; --kopfg:#e8ca8d; color-scheme:dark }
+@media (prefers-color-scheme: dark) { :root { --bg:#141210; --card:#1d1a16; --fg:#f1eadb; --muted:#a69c88; --line:#2f2a22; --gold:#e8ca8d; --gangbg:#3a2f1a; --gangfg:#f3dfae; --in:#26211a; --inline:#5c4d2c; --kop:#0b0a08; --kopfg:#e8ca8d; --rood:#e48b74; color-scheme:dark } }
 * { box-sizing:border-box; }
 body { margin:0; background:var(--bg); color:var(--fg); font-family:var(--body); font-size:15px; padding-block:20px 40px; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
 .pagina { max-width:1100px; margin:0 auto; display:grid; gap:16px; }
 h1 { font-family:var(--display); font-weight:600; margin:0; font-size:28px; text-wrap:balance; }
 .sub { color:var(--muted); margin:4px 0 0; }
-.uitleg { font-size:13px; color:var(--muted); margin:0; max-width:70ch; line-height:1.5; }
-.bar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+.status { font-size:13px; color:var(--muted); display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+.status a { color:var(--gold); }
+.status .fout { color:var(--rood); font-weight:600; }
+.banner { background:var(--card); border:1px solid var(--gold); border-radius:8px; padding:12px; display:grid; gap:8px; font-size:14px; }
+.banner[hidden] { display:none; }
+.banner div { display:flex; gap:8px; flex-wrap:wrap; }
 button { font:inherit; font-size:14px; padding:8px 14px; border-radius:6px; border:1px solid var(--gold); background:transparent; color:var(--fg); cursor:pointer; }
+button.vol { background:var(--gold); color:var(--bg); }
 button:focus-visible, input:focus-visible { outline:2px solid var(--gold); outline-offset:1px; }
 .diensten { display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:10px; }
-.dienst { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 12px; display:grid; gap:6px; }
+.dienst { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 12px; display:grid; gap:6px; align-content:start; }
 .dienst b { font-size:14px; }
 .dienst label { display:flex; justify-content:space-between; align-items:center; font-size:14px; gap:8px; }
+.dienst label.res { font-size:12px; color:var(--muted); }
+.dienst label.res input { width:64px; font-size:13px; padding:3px 4px; background:transparent; border-color:var(--line); }
 input { color:var(--fg); }
 input[type=number] { width:76px; font:inherit; font-size:16px; padding:6px; border:1px solid var(--inline); border-radius:5px; background:var(--in); text-align:center; font-variant-numeric:tabular-nums; }
 input[type=checkbox] { width:22px; height:22px; accent-color:var(--gold); flex:none; }
 input.naam, input.notitie { width:100%; font:inherit; font-size:15px; border:1px solid var(--inline); border-radius:5px; background:var(--in); padding:6px; }
 input.notitie { background:transparent; border-color:var(--line); font-size:14px; }
+input:disabled { opacity:1; border-color:transparent; background:transparent; -webkit-text-fill-color:var(--fg); }
+input.notitie:disabled:placeholder-shown { visibility:hidden; }
 .wrap { border:1px solid var(--line); border-radius:8px; overflow-x:auto; background:var(--card); }
 table { width:100%; border-collapse:collapse; }
 th { background:var(--kop); color:var(--kopfg); padding:9px 6px; font-size:13px; font-weight:600; text-align:center; }
@@ -40,34 +48,60 @@ td.num, td.tot { text-align:center; white-space:nowrap; font-variant-numeric:tab
 td.tot { font-weight:600; color:var(--gold); }
 tr.gang td { background:var(--gangbg); color:var(--gangfg); font-family:var(--display); font-weight:600; font-size:16px; padding:9px 8px; }
 tr.gang small { font-family:var(--body); font-weight:400; font-size:12px; }
+tr.erbij td { padding:4px 8px; border-bottom:1px solid var(--line); }
+tr.erbij button { width:32px; height:32px; padding:0; border-radius:50%; font-size:20px; line-height:1; color:var(--gold); }
+.waarde { font-variant-numeric:tabular-nums; }
+.leeg { color:var(--muted); }
 tr.klaar .naamtekst { color:var(--muted); text-decoration:line-through; }
 td.naamcel { display:flex; align-items:center; gap:10px; min-width:220px; }
 .naamtekst { flex:1; min-width:0; }
+button.weg { border:0; padding:4px 8px; color:var(--muted); font-size:18px; line-height:1; }
+button.weg.zeker { color:var(--rood); font-size:13px; border:1px solid var(--rood); }
 .lbl { display:none; }
+/* Telefoon: per onderdeel een compact blok. Regel 1 naam + totaal, regel 2 per persoon, regel 3 de drie diensten. */
 @media (max-width: 720px) {
+  body { font-size:14px; padding-block:14px 32px; }
+  h1 { font-size:22px; }
+  .pagina { gap:12px; }
+  .diensten { grid-template-columns:1fr 1fr; gap:8px; }
+  .dienst { padding:8px 10px; gap:4px; }
+  .dienst b { font-size:12px; color:var(--muted); font-weight:600; }
+  .dienst label { font-size:13px; }
+  input[type=number] { width:64px; font-size:15px; padding:4px; }
   thead { display:none; }
   table, tbody, tr, td { display:block; }
   td.naamcel { min-width:0; }
-  tr.item { display:grid; grid-template-columns:1fr 1fr; gap:8px 12px; padding:12px 10px; border-bottom:1px solid var(--line); }
+  tr.gang td { font-size:15px; padding:7px 10px; }
+  tr.item { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); grid-template-areas:"naam naam tot" "g s ." "a l d" "n n n";
+    gap:4px 10px; padding:8px 10px; border-bottom:1px solid var(--line); }
   tr.item td { border:0; padding:0; }
-  td.naamcel { grid-column:1 / -1; font-weight:600; }
-  td.num, td.tot { display:flex; justify-content:space-between; align-items:center; gap:6px; }
-  .lbl { display:inline; font-size:12px; color:var(--muted); font-weight:400; }
-  td.notecel { grid-column:1 / -1; }
+  td.naamcel { grid-area:naam; font-weight:600; gap:8px; }
+  td.tot { grid-area:tot; text-align:right; font-size:15px; align-self:center; }
+  td.tot .lbl { display:none; }
+  td.cg { grid-area:g; } td.cs { grid-area:s; }
+  td.ca { grid-area:a; } td.cl { grid-area:l; } td.cd { grid-area:d; }
+  td.notecel { grid-area:n; }
+  td.num { display:flex; flex-direction:column; align-items:flex-start; text-align:left; gap:0; font-size:13px; }
+  td.cg, td.cs { flex-direction:row; align-items:center; gap:6px; min-width:0; }
+  td.cg input, td.cs input { width:52px; }
+  input.naam { min-width:0; font-size:14px; padding:4px 6px; }
+  .lbl { display:inline; font-size:11px; color:var(--muted); font-weight:400; }
+  td.pp { grid-column:1 / -1; font-size:12px; color:var(--muted); margin-top:-2px; }
+  td.leegcel, tr.geen td.ca, tr.geen td.cl, tr.geen td.cd { display:none; }
+  input.notitie { font-size:13px; padding:4px 6px; }
+  .notitietekst { font-size:12px; color:var(--muted); font-style:italic; }
 }
 </style>
 </head>
 <body>
-
 <div class="pagina">
   <header>
     <h1>Mise en place · Kerst 2026</h1>
     <p class="sub">Kerstavond · 1e kerstdag lunch · 1e kerstdag diner</p>
   </header>
-  <p class="uitleg">Vul de couverts per dienst in, en per onderdeel de gram en/of stuks per persoon. De totalen rekenen vanzelf.
-    De tarbot-gang telt alleen mee waar "Tarbot-gang" aan staat (standaard niet bij de lunch). Wat je invult blijft bewaard op dit apparaat.</p>
+  <div class="status" id="status">Lijst laden…</div>
+  <div class="banner" id="overnemen" hidden></div>
   <div class="diensten" id="diensten"></div>
-  <div class="bar"><button id="vinkjes" type="button">Vinkjes weghalen</button></div>
   <div class="wrap">
     <table>
       <thead><tr>
@@ -79,7 +113,10 @@ td.naamcel { display:flex; align-items:center; gap:10px; min-width:220px; }
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/js/core/config.js"></script>
 <script>
+// ---- Beginlijst (alleen gebruikt zolang er nog niets op de server staat) ----
 const MENU = [
   ["Amuse 1", false, ["Tramezzini", "Brandade bonbon"]],
   ["Amuse 2", false, ["Taco", "Mimolette", "Zoetzure salade"]],
@@ -96,68 +133,117 @@ const MENU = [
     "Duindoorn vinaigrette", "Harde wener", "Schuim uit kidde"]],
   ["Friandises", false, ["Speculaas", "Bonbon", "Sachertaart"]],
 ];
-const LEEG = 2;
-const DIENSTEN = [["avond", "Kerstavond (24 dec)", true], ["lunch", "1e kerstdag lunch", false], ["diner", "1e kerstdag diner", true]];
-const SLEUTEL = "savour-mep-kerst-2026";
-
-// Wat de kok al had ingevuld (30-11-2026); geldt zolang dit apparaat nog niets eigens bewaard heeft
+// Wat al was ingevuld op 30-11-2026 (eerste versie van de pagina)
 const VOORAF = {"cov_avond":"150","tb_avond":true,"cov_lunch":"250","tb_lunch":false,"cov_diner":"250","tb_diner":true,"r0_0_s":"1","r0_1_s":"1","r1_0_s":"1","r1_1_g":"10","r1_2_g":"10","r2_0_s":"1","r2_1_g":"15","r3_0_g":"60","r3_1_s":"3","r3_2_s":"3","r3_3_s":"3","r3_4_g":"15","r3_5_g":"10","r3_6_g":"10","r3_7_naam":"groene kruiden olie","r3_7_g":"5","r4_0_g":"50","r4_1_g":"5","r4_2_g":"15","r4_3_g":"15","r4_4_g":"10","r4_5_s":"1","r4_6_g":"5","r4_7_s":"1","r4_8_g":"3","r5_0_g":"45","r5_1_s":"1","r5_2_g":"10","r5_3_g":"15","r5_4_s":"2","r5_5_naam":"takjes mix","r5_5_g":"1"};
-let staat = null;
-try { staat = JSON.parse(localStorage.getItem(SLEUTEL)); } catch (e) { staat = null; }
-if (!staat) staat = Object.assign({}, VOORAF);
-function bewaar() { try { localStorage.setItem(SLEUTEL, JSON.stringify(staat)); } catch (e) {} }
-function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
-function val(k) { return esc(staat[k] == null ? "" : staat[k]); }
+const RESERVERINGEN = { avond: "76", lunch: "224", diner: "188" };
+const DIENSTEN = [["avond", "Kerstavond diner (24 dec)"], ["lunch", "1e kerstdag lunch"], ["diner", "1e kerstdag diner"]];
+const OUD = "savour-mep-kerst-2026";            // opslag van de eerste versie (per apparaat), wordt nooit gewist
+const OUD_KLAAR = "savour-mep-kerst-2026-overgenomen";
+const KLAAR = "savour-mep-kerst-2026-klaar";     // afvinken, per apparaat
 
-let dh = "";
-for (const [id, naam, tarbot] of DIENSTEN) {
-  if (staat["tb_" + id] === undefined) staat["tb_" + id] = tarbot;
-  dh += `<div class="dienst"><b>${esc(naam)}</b>
-    <label for="cov_${id}">Couverts <input type="number" min="0" inputmode="numeric" id="cov_${id}" data-k="cov_${id}" value="${val("cov_" + id)}"></label>
-    <label for="tb_${id}">Tarbot-gang <input type="checkbox" id="tb_${id}" data-k="tb_${id}" ${staat["tb_" + id] ? "checked" : ""}></label></div>`;
-}
-dh += `<div class="dienst"><b>Marge</b><label for="marge">Extra % <input type="number" min="0" inputmode="numeric" id="marge" data-k="marge" value="${val("marge")}"></label></div>`;
-document.getElementById("diensten").innerHTML = dh;
-
-let rh = "";
-const rijen = [];
-MENU.forEach(([gang, tarbot, items], g) => {
-  rh += `<tr class="gang"><td colspan="8">${esc(gang)}${tarbot ? " <small>(niet bij lunch)</small>" : ""}</td></tr>`;
-  items.concat(Array(LEEG).fill(null)).forEach((naam, i) => {
-    const id = `r${g}_${i}`;
-    rijen.push({ id, tarbot });
-    const naamHtml = naam ? esc(naam)
-      : `<input class="naam" id="${id}_naam" data-k="${id}_naam" placeholder="Extra onderdeel" value="${val(id + "_naam")}">`;
-    rh += `<tr id="${id}" class="item${staat[id + "_ok"] ? " klaar" : ""}">
-      <td class="naamcel"><input type="checkbox" id="${id}_ok" aria-label="Klaar" data-k="${id}_ok" ${staat[id + "_ok"] ? "checked" : ""}><span class="naamtekst">${naamHtml}</span></td>
-      <td class="num"><span class="lbl">Gram p.p.</span><input type="number" min="0" inputmode="decimal" id="${id}_g" data-k="${id}_g" value="${val(id + "_g")}"></td>
-      <td class="num"><span class="lbl">Stuks p.p.</span><input type="number" min="0" inputmode="decimal" id="${id}_s" data-k="${id}_s" value="${val(id + "_s")}"></td>
-      <td class="num"><span class="lbl">Kerstavond</span><span data-t="avond"></span></td>
-      <td class="num"><span class="lbl">Lunch</span><span data-t="lunch"></span></td>
-      <td class="num"><span class="lbl">Diner</span><span data-t="diner"></span></td>
-      <td class="tot"><span class="lbl">Totaal</span><span class="totw"></span></td>
-      <td class="notecel"><input class="notitie" id="${id}_n" data-k="${id}_n" placeholder="Notitie" value="${val(id + "_n")}"></td></tr>`;
+// Oude platte opslag (r{gang}_{regel}_g ...) omzetten naar de lijst
+function uitOud(o) {
+  const lijst = { versie: 1, marge: o.marge || "", diensten: {}, gangen: [] };
+  for (const [d] of DIENSTEN) lijst.diensten[d] = {
+    cov: o["cov_" + d] || "", res: RESERVERINGEN[d], tb: o["tb_" + d] !== undefined ? !!o["tb_" + d] : d !== "lunch" };
+  MENU.forEach(([naam, tarbot, items], g) => {
+    const gang = { naam, tarbot, items: [] };
+    const extra = Object.keys(o).map(k => k.match(new RegExp(`^r${g}_(\\d+)_`))).filter(Boolean).map(m => +m[1]);
+    const n = Math.max(items.length, ...extra.map(i => i + 1));
+    for (let i = 0; i < n; i++) {
+      const id = `r${g}_${i}`, eigen = i >= items.length;
+      const naamI = eigen ? (o[id + "_naam"] || "") : items[i];
+      const it = { id, naam: naamI, eigen, g: o[id + "_g"] || "", s: o[id + "_s"] || "", n: o[id + "_n"] || "" };
+      if (eigen && !it.naam && !it.g && !it.s && !it.n) continue;
+      gang.items.push(it);
+    }
+    lijst.gangen.push(gang);
   });
-});
-document.getElementById("lijst").innerHTML = rh;
+  return lijst;
+}
 
+// ---- Toestand ----
+let lijst = null, beheerder = false, sessie = null, bijgewerkt = null;
+let klaar = {};
+try { klaar = JSON.parse(localStorage.getItem(KLAAR)) || {}; } catch (e) { klaar = {}; }
+const $ = id => document.getElementById(id);
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
 function getal(v) { const n = parseFloat(String(v == null ? "" : v).replace(",", ".")); return isFinite(n) ? n : 0; }
 function gram(g) { return g >= 1000 ? (g / 1000).toLocaleString("nl-NL", { maximumFractionDigits: 2 }) + " kg" : Math.round(g) + " g"; }
+function zoek(id) { for (const g of lijst.gangen) for (const it of g.items) if (it.id === id) return it; return null; }
+
+// Beheerder krijgt invulvakken; wie meekijkt ziet alleen de onderdelen en de getallen als tekst.
+function veld(id, data, waarde, extra = "") {
+  return `<input type="number" min="0" inputmode="decimal" id="${id}" ${data} value="${esc(waarde)}" ${extra}>`;
+}
+function teken() {
+  let dh = "";
+  for (const [d, naam] of DIENSTEN) {
+    const x = lijst.diensten[d];
+    dh += beheerder
+      ? `<div class="dienst"><b>${esc(naam)}</b>
+        <label for="cov_${d}">Couverts ${veld("cov_" + d, `data-d="${d}" data-v="cov"`, x.cov)}</label>
+        <label class="res" for="res_${d}">Reserveringen nu ${veld("res_" + d, `data-d="${d}" data-v="res"`, x.res)}</label>
+        <label for="tb_${d}">Tarbot-gang <input type="checkbox" id="tb_${d}" data-d="${d}" data-v="tb" ${x.tb ? "checked" : ""}></label></div>`
+      : `<div class="dienst"><b>${esc(naam)}</b>
+        <label>Couverts <span class="waarde"><b style="color:var(--fg);font-size:16px">${esc(x.cov || "–")}</b></span></label>
+        <label class="res">Reserveringen nu <span class="waarde">${esc(x.res || "–")}</span></label>
+        ${x.tb ? "" : `<label class="res">Zonder tarbot</label>`}</div>`;
+  }
+  if (beheerder) dh += `<div class="dienst"><b>Marge</b><label for="marge">Extra % ${veld("marge", `data-v="marge"`, lijst.marge)}</label></div>`;
+  else if (getal(lijst.marge)) dh += `<div class="dienst"><b>Marge</b><label>Extra <span class="waarde">${esc(lijst.marge)}%</span></label></div>`;
+  $("diensten").innerHTML = dh;
+
+  let rh = "";
+  lijst.gangen.forEach((gang, g) => {
+    rh += `<tr class="gang"><td colspan="8">${esc(gang.naam)}${gang.tarbot ? " <small>(niet bij lunch)</small>" : ""}</td></tr>`;
+    for (const it of gang.items) {
+      if (!beheerder && !String(it.naam || "").trim()) continue;
+      const naamHtml = it.eigen && beheerder
+        ? `<input class="naam" id="${it.id}_naam" data-i="${it.id}" data-v="naam" placeholder="Naam onderdeel" value="${esc(it.naam)}">`
+        : esc(it.naam);
+      const weg = it.eigen && beheerder ? `<button type="button" class="weg" data-weg="${it.id}" aria-label="Onderdeel verwijderen">×</button>` : "";
+      // Meekijkers: gram en stuks per persoon samen in één regeltje
+      const pp = [it.g ? esc(it.g) + " g" : "", it.s ? esc(it.s) + " st" : ""].filter(Boolean).join(" · ");
+      const gs = (v, eenheid, cls, label) => beheerder
+        ? `<td class="num ${cls}"><span class="lbl">${label}</span>${veld(`${it.id}_${eenheid}`, `data-i="${it.id}" data-v="${eenheid}"`, it[eenheid])}</td>`
+        : eenheid === "g"
+          ? `<td class="num ${cls} pp${pp ? "" : " leegcel"}">${pp ? `<span class="waarde">${pp} p.p.</span>` : ""}</td>`
+          : `<td class="num ${cls} leegcel"></td>`;
+      const notitie = beheerder
+        ? `<td class="notecel"><input class="notitie" id="${it.id}_n" data-i="${it.id}" data-v="n" placeholder="Notitie" value="${esc(it.n)}"></td>`
+        : `<td class="notecel${it.n ? "" : " leegcel"}"><span class="notitietekst">${esc(it.n)}</span></td>`;
+      rh += `<tr id="${it.id}" class="item${klaar[it.id] ? " klaar" : ""}">
+        <td class="naamcel"><input type="checkbox" id="${it.id}_ok" aria-label="Klaar" data-ok="${it.id}" ${klaar[it.id] ? "checked" : ""}><span class="naamtekst">${naamHtml}</span>${weg}</td>
+        ${gs(it.g, "g", "cg", "Gram p.p.")}${gs(it.s, "s", "cs", "Stuks p.p.")}
+        <td class="num ca"><span class="lbl">Kerstavond</span><span data-t="avond"></span></td>
+        <td class="num cl"><span class="lbl">Lunch</span><span data-t="lunch"></span></td>
+        <td class="num cd"><span class="lbl">Diner</span><span data-t="diner"></span></td>
+        <td class="tot"><span class="lbl">Totaal</span><span class="totw"></span></td>
+        ${notitie}</tr>`;
+    }
+    if (beheerder) rh += `<tr class="erbij"><td colspan="8"><button type="button" data-erbij="${g}" aria-label="Onderdeel toevoegen aan ${esc(gang.naam)}" title="Onderdeel toevoegen">+</button></td></tr>`;
+  });
+  $("lijst").innerHTML = rh;
+  reken();
+}
 
 function reken() {
-  const m = 1 + getal(staat.marge) / 100;
-  for (const r of rijen) {
-    const tr = document.getElementById(r.id);
-    const g = getal(staat[r.id + "_g"]), s = getal(staat[r.id + "_s"]);
+  const m = 1 + getal(lijst.marge) / 100;
+  for (const gang of lijst.gangen) for (const it of gang.items) {
+    const tr = $(it.id);
+    if (!tr) continue;
+    const g = getal(it.g), s = getal(it.s);
+    tr.classList.toggle("geen", !g && !s);
     let totG = 0, totS = 0;
     for (const [d] of DIENSTEN) {
-      const mee = !r.tarbot || staat["tb_" + d];
-      const cov = mee ? getal(staat["cov_" + d]) : 0;
-      const cg = g * cov * m, cs = s * cov * m;
-      totG += cg; totS += cs;
+      const x = lijst.diensten[d];
+      const mee = !gang.tarbot || x.tb;
+      const cov = mee ? getal(x.cov) : 0;
+      totG += g * cov * m; totS += s * cov * m;
       const delen = [];
-      if (g) delen.push(gram(cg));
-      if (s) delen.push(Math.ceil(cs) + " st");
+      if (g) delen.push(gram(g * cov * m));
+      if (s) delen.push(Math.ceil(s * cov * m) + " st");
       tr.querySelector(`[data-t="${d}"]`).textContent = mee ? delen.join(" · ") : "—";
     }
     const t = [];
@@ -167,19 +253,145 @@ function reken() {
   }
 }
 
+// ---- Status ----
+let bewaarStatus = "";
+function toonStatus() {
+  const wie = beheerder ? "Je kunt aanpassen. Wijzigingen worden voor iedereen bewaard."
+    : `Alleen bekijken. <a href="/">Log in bij Savour</a> om aan te passen (alleen de beheerder).`;
+  const tijd = bijgewerkt ? ` · Bijgewerkt ${new Date(bijgewerkt).toLocaleString("nl-NL", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}` : "";
+  $("status").innerHTML = `<span>${wie}${tijd}</span>${bewaarStatus}`;
+}
+
+// ---- Bewaren (alleen beheerder; de server controleert dat ook) ----
+let bewaarTimer = null, bezig = false, nogEens = false;
+function bewaarStraks() {
+  bewaarStatus = `<span>Opslaan…</span>`; toonStatus();
+  clearTimeout(bewaarTimer);
+  bewaarTimer = setTimeout(bewaar, 700);
+}
+async function bewaar() {
+  if (bezig) { nogEens = true; return; }
+  bezig = true;
+  try {
+    const { data } = await supabaseClient.auth.getSession();
+    const token = data?.session?.access_token;
+    const r = await fetch("/api/admin", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+      body: JSON.stringify({ action: "kerst_save", lijst }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.ok) throw new Error(j.error || "Opslaan mislukt");
+    bijgewerkt = j.updated_at;
+    bewaarStatus = `<span>Opgeslagen</span>`;
+  } catch (e) {
+    bewaarStatus = `<span class="fout">Niet opgeslagen: ${esc(e.message)}. Probeer het opnieuw.</span>`;
+  }
+  bezig = false; toonStatus();
+  if (nogEens) { nogEens = false; bewaar(); }
+}
+
+// ---- Invoer ----
 document.addEventListener("input", e => {
-  const k = e.target.dataset.k;
-  if (!k) return;
-  staat[k] = e.target.type === "checkbox" ? e.target.checked : e.target.value;
-  if (k.endsWith("_ok")) e.target.closest("tr").classList.toggle("klaar", e.target.checked);
-  bewaar(); reken();
+  const el = e.target;
+  if (el.dataset.ok) {
+    klaar[el.dataset.ok] = el.checked;
+    try { localStorage.setItem(KLAAR, JSON.stringify(klaar)); } catch (x) {}
+    el.closest("tr").classList.toggle("klaar", el.checked);
+    return;
+  }
+  if (!beheerder || !el.dataset.v) return;
+  const waarde = el.type === "checkbox" ? el.checked : el.value;
+  if (el.dataset.d) lijst.diensten[el.dataset.d][el.dataset.v] = waarde;
+  else if (el.dataset.i) { const it = zoek(el.dataset.i); if (it) it[el.dataset.v] = waarde; }
+  else if (el.dataset.v === "marge") lijst.marge = waarde;
+  reken(); bewaarStraks();
 });
-document.getElementById("vinkjes").addEventListener("click", () => {
-  for (const k of Object.keys(staat)) if (k.endsWith("_ok")) staat[k] = false;
-  document.querySelectorAll('[data-k$="_ok"]').forEach(c => { c.checked = false; c.closest("tr").classList.remove("klaar"); });
-  bewaar();
+document.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b || !beheerder) return;
+  if (b.dataset.erbij !== undefined) {
+    const gang = lijst.gangen[+b.dataset.erbij];
+    const id = "x" + Date.now().toString(36);
+    gang.items.push({ id, naam: "", eigen: true, g: "", s: "", n: "" });
+    teken(); bewaarStraks();
+    const veld = $(id + "_naam"); if (veld) veld.focus();
+  } else if (b.dataset.weg) {
+    // Eerst vragen, met een tweede klik bevestigen
+    if (!b.classList.contains("zeker")) { b.classList.add("zeker"); b.textContent = "Verwijderen?"; setTimeout(() => { b.classList.remove("zeker"); b.textContent = "×"; }, 3000); return; }
+    for (const g of lijst.gangen) g.items = g.items.filter(it => it.id !== b.dataset.weg);
+    teken(); bewaarStraks();
+  }
 });
-reken();
+
+// Eerder op dit apparaat ingevuld (eerste versie)? Nooit stil overschrijven: de beheerder kiest.
+function oudeGegevens() {
+  try {
+    if (localStorage.getItem(OUD_KLAAR)) return null;
+    const o = JSON.parse(localStorage.getItem(OUD));
+    return o && Object.keys(o).length ? o : null;
+  } catch (e) { return null; }
+}
+function bied(o) {
+  const n = Object.entries(o).filter(([k, v]) => /_(g|s|naam|n)$|^cov_/.test(k) && v !== "").length;
+  $("overnemen").hidden = false;
+  $("overnemen").innerHTML = `<span>Op dit apparaat staan nog ${n} getallen uit de eerste versie van deze lijst. Wil je die overnemen in de gedeelde lijst? De reserveringen en toegevoegde onderdelen blijven staan.</span>
+    <div><button type="button" class="vol" id="neemOver">Overnemen</button><button type="button" id="negeer">Niet overnemen</button></div>`;
+  $("neemOver").onclick = () => {
+    const nieuw = uitOud(o);
+    // Onderdelen die al in de gedeelde lijst zijn toegevoegd blijven erbij
+    nieuw.gangen.forEach((g, i) => {
+      const ids = new Set(g.items.map(it => it.id));
+      for (const it of (lijst.gangen[i]?.items || [])) if (!ids.has(it.id)) g.items.push(it);
+    });
+    for (const [d] of DIENSTEN) nieuw.diensten[d].res = lijst.diensten[d].res;
+    lijst = nieuw;
+    try { localStorage.setItem(OUD_KLAAR, "1"); } catch (e) {}
+    $("overnemen").hidden = true; teken(); bewaarStraks();
+  };
+  $("negeer").onclick = () => { try { localStorage.setItem(OUD_KLAAR, "1"); } catch (e) {} $("overnemen").hidden = true; };
+}
+
+// ---- Laden ----
+async function laad() {
+  try {
+    const r = await fetch("/api/admin?kerst=1", { cache: "no-store" });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || "Laden mislukt");
+    lijst = j.lijst; bijgewerkt = j.updated_at;
+  } catch (e) {
+    $("status").innerHTML = `<span class="fout">De lijst kon niet worden geladen. Ververs de pagina.</span>`;
+    return false;
+  }
+  return true;
+}
+async function start() {
+  try {
+    const { data } = await supabaseClient.auth.getSession();
+    sessie = data?.session || null;
+    if (sessie) {
+      const r = await fetch("/api/admin", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + sessie.access_token },
+        body: JSON.stringify({ action: "whoami" }) });
+      beheerder = !!(r.ok && (await r.json()).admin);
+    }
+  } catch (e) { beheerder = false; }
+  if (!(await laad())) return;
+  const oud = beheerder ? oudeGegevens() : null;
+  let eerste = false;
+  if (!lijst) {
+    // Nog niets op de server: begin met wat op dit apparaat stond, anders met de eerste versie
+    lijst = uitOud(oud || VOORAF);
+    eerste = true;
+    if (oud) try { localStorage.setItem(OUD_KLAAR, "1"); } catch (e) {}
+  }
+  teken(); toonStatus();
+  if (beheerder && eerste) bewaarStraks();
+  else if (beheerder && oud) bied(oud);
+  // Wie alleen kijkt, krijgt de laatste stand vanzelf
+  if (!beheerder) setInterval(async () => {
+    if (document.hidden) return;
+    const voor = bijgewerkt;
+    if (await laad() && lijst && bijgewerkt !== voor) { teken(); toonStatus(); }
+  }, 30000);
+}
+start();
 </script>
 </body>
 </html>
