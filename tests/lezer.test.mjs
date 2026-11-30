@@ -80,6 +80,43 @@ alles apart afwegen.`,
     ]
   },
   {
+    name: 'Cocktailkaart: cl, oz, dashes en barspoon, drie recepten zonder kopjes',
+    text: `Whiskey Sour
+Ingrediënten
+5 cl bourbon
+2,5 cl citroensap
+2 cl suikersiroop
+1 eiwit
+2 dashes Angostura bitters
+Bereiding
+Dry shake alle ingrediënten zonder ijs.
+Voeg ijs toe en shake opnieuw.
+
+Espresso Martini
+4 cl vodka
+2 cl koffielikeur
+3 cl espresso
+1 barspoon suikersiroop
+
+Shake hard met ijs en dubbel zeef in een coupe.
+
+Negroni
+1 oz gin
+1 oz Campari
+1 oz rode vermouth
+Roer op ijs en schenk in een tumbler.`,
+    expect: [
+      {
+        t: 'Whiskey Sour',
+        i: ['5 cl bourbon', '2,5 cl citroensap', '2 cl suikersiroop', '1 eiwit', '2 dashes Angostura bitters'],
+        s: 2,
+        c: 'high'
+      },
+      { t: 'Espresso Martini', i: ['4 cl vodka', '2 cl koffielikeur', '3 cl espresso', '1 barspoon suikersiroop'], s: 1, c: 'high' },
+      { t: 'Negroni', i: ['1 oz gin', '1 oz Campari', '1 oz rode vermouth'], s: 1, c: 'high' }
+    ]
+  },
+  {
     name: 'Kopjes Ingrediënten/Bereiding met opbrengst',
     text: `Beurre blanc
 Voor 4 personen
@@ -410,6 +447,58 @@ gelatine toevoegen, als koud slagroom doorheen spatelen`,
         s: [
           'aardappels koken, crème fraiche met kruiden trekken, aardappels toevoegen en doorwrijven, gelatine toevoegen, als koud slagroom doorheen spatelen'
         ]
+      }
+    ]
+  },
+  {
+    // Echte import 30-11-2026 (Engelse PDF): kopje "Here's what you'll need", aan het eind van de regel afgebroken
+    // zinnen, en tips na een lege regel die in de beschrijving horen, niet in de bereiding.
+    name: 'Echt bestand: Engelse PDF met afgebroken zinnen en tips onderaan',
+    text: `Maple Pecan Pumpkin
+
+Here’s what you’ll need:
+
+1 1/2 Tablespoons maple syrup
+2 Tablespoons pecan halves (or a small handful, about 8 pecan halves)
+1/2 teaspoon cinnamon (optional but so good)
+1/2 teaspoon vanilla extract
+1/3 milk ( @fairlife for more protein)
+1 double shot espresso
+
+Instructions:
+Blend the maple syrup, pecans, cinnamon, and vanilla together in a small blender.
+Add in the milk and blend until completely smooth and frothy.
+Fill a glass with ice and brew a double shot of espresso over it. (or brew into a
+cozy mug with no ice for a warm version)
+Pour the milk mixture over the coffee and stir. Add any toppings you want and
+enjoy !
+
+As written, this drink is super creamy. Use 1 tablespoon of maple syrup and 1/4
+cup of milk for a less creamy option.
+Use 1 tablespoon of pecan butter instead of pecan halves if you want !
+30-second DIY pecan butter hack: Microwave 3 Tbsp pecans on a plate for 30–45
+sec (warms oils). Process in a mini-chopper with 1 tsp coconut oil or melted butter
+and a pinch of salt until creamy (about 60–90 sec, scrape once). Use 1 Tbsp for
+the latte; stash the rest.`,
+    expect: [
+      {
+        t: 'Maple Pecan Pumpkin',
+        i: [
+          '1 1/2 Tablespoons maple syrup',
+          '2 Tablespoons pecan halves (or a small handful, about 8 pecan halves)',
+          '1/2 teaspoon cinnamon (optional but so good)',
+          '1/2 teaspoon vanilla extract',
+          '1/3 milk ( @fairlife for more protein)',
+          '1 double shot espresso'
+        ],
+        s: [
+          'Blend the maple syrup, pecans, cinnamon, and vanilla together in a small blender.',
+          'Add in the milk and blend until completely smooth and frothy.',
+          'Fill a glass with ice and brew a double shot of espresso over it. (or brew into a cozy mug with no ice for a warm version)',
+          'Pour the milk mixture over the coffee and stir. Add any toppings you want and enjoy !'
+        ],
+        d: 'As written, this drink is super creamy. Use 1 tablespoon of maple syrup and 1/4 cup of milk for a less creamy option. · Use 1 tablespoon of pecan butter instead of pecan halves if you want ! · 30-second DIY pecan butter hack: Microwave 3 Tbsp pecans on a plate for 30–45 sec (warms oils). Process in a mini-chopper with 1 tsp coconut oil or melted butter and a pinch of salt until creamy (about 60–90 sec, scrape once). Use 1 Tbsp for the latte; stash the rest.',
+        c: 'high'
       }
     ]
   },
@@ -1916,7 +2005,6 @@ const tidyCases = [
         'Oven 180',
         'Salt – pinch',
         'zout naar smaak',
-        'Schokolade 70% 200g',
         'BH',
         'Eendenborsten à 200 gram',
         'Dragon, tijm 1-1',
@@ -1930,7 +2018,6 @@ const tidyCases = [
         'Oven 180',
         'Salt – pinch',
         'zout naar smaak',
-        'Schokolade 70% 200g',
         'BH',
         'Eendenborsten à 200 gram',
         'Dragon, tijm 1-1',
@@ -2038,6 +2125,34 @@ const tidyCases = [
       description: 'Klassieker'
     },
     changed: 0
+  },
+  {
+    // Dagrapport 22-11-2026: Zwitsers/Oostenrijks duizendtal met apostrof, en een percentage in de naam.
+    name: 'Hoeveelheid vooraan: duizendtal met apostrof en percentage in de naam',
+    from: {
+      ingredients: [
+        "Milch 3'157 g",
+        "1'260 g Eigelb",
+        "Sahne 35% 3'157 g",
+        'Schokolade 72% 208',
+        'weiße Schokolade 34% 730 g',
+        'Farina 2862 3'
+      ],
+      steps: ['Oven 180', 'Rusten 10 min']
+    },
+    to: {
+      ingredients: [
+        "3'157 g milch",
+        "1'260 g Eigelb",
+        "3'157 g sahne 35%",
+        '208 schokolade 72%',
+        '730 g weiße Schokolade 34%',
+        'Farina 2862 3'
+      ],
+      steps: ['Oven 180', 'Rusten 10 min'],
+      description: ''
+    },
+    changed: 4
   }
 ];
 for (const c of tidyCases) {

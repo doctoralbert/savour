@@ -144,6 +144,8 @@ function showAdminTab(tab) {
     loadAdminImports();
   }
   if (tab === 'lezer') loadAdminReader();
+  if (tab === 'zoekmachines') loadAdminSearch();
+  if (tab === 'paginas') loadAdminPages();
   try {
     sessionStorage.setItem('savour_admin_tab', tab);
   } catch (_) {}
@@ -155,6 +157,7 @@ async function startAdsenseConnect() {
   const state = crypto.randomUUID();
   try {
     sessionStorage.setItem('savour_adsense_state', state);
+    sessionStorage.setItem('savour_google_link', 'adsense');
     const { url } = await adminApi('adsense_auth_url', { state });
     location.href = url;
   } catch (error) {
@@ -162,23 +165,29 @@ async function startAdsenseConnect() {
   }
 }
 
-// Terug van Google op /admin?code=...: alleen met dezelfde controlecode als waarmee we vertrokken.
+// Terug van Google op /admin?code=...: alleen met dezelfde controlecode als waarmee we vertrokken. Dezelfde terugkeer
+// dient AdSense en Search Console; savour_google_link zegt welke koppeling het was.
 async function finishAdsenseConnect() {
   const q = new URLSearchParams(location.search);
   const state = q.get('state');
   if (!state) return;
   let expected = '';
+  let link = 'adsense';
   try {
     expected = sessionStorage.getItem('savour_adsense_state') || '';
+    link = sessionStorage.getItem('savour_google_link') || 'adsense';
     sessionStorage.removeItem('savour_adsense_state');
+    sessionStorage.removeItem('savour_google_link');
   } catch (_) {}
   history.replaceState(null, '', '/admin');
-  showAdminTab('advertenties');
+  const search = link === 'search';
+  showAdminTab(search ? 'zoekmachines' : 'advertenties');
   if (!q.get('code') || state !== expected) return;
   try {
-    await adminApi('adsense_connect', { code: q.get('code') });
+    await adminApi(search ? 'search_connect' : 'adsense_connect', { code: q.get('code') });
+    if (search) await fetchAdminSearchNow();
   } catch (error) {
-    console.error('AdSense koppelen mislukt', error);
+    console.error(search ? 'Search Console koppelen mislukt' : 'AdSense koppelen mislukt', error);
   }
 }
 
@@ -1867,7 +1876,154 @@ function renderAdminReader() {
     ${kinds ? `<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Bron</th><th>Recepten</th><th>Lezer zeker</th><th>Lezer twijfelde</th><th>AI nodig</th><th>Kok verbeterde</th><th>Titel</th><th>Getal</th><th>Regels</th><th>Verplaatst</th><th>Lezer = AI</th></tr></thead><tbody>${kinds}</tbody></table></div>` : '<p class="admin-note">Nog geen imports geteld.</p>'}
     <p class="admin-footnote">Kok verbeterde: hoe vaak er na het lezen iets werd aangepast. Getal: regels waar alleen een getal anders werd. Verplaatst: regels van ingrediënten naar bereiding of andersom. Lezer = AI: bij tekst die de AI nalas, hoeveel ingrediëntregels de lezer precies hetzelfde had.</p>
     <div class="admin-panel-head" style="margin-top:22px"><div><h3 class="adsense-title" style="margin:0">Gedeelde voorbeelden</h3></div>${d.examples_open ? '<button type="button" class="btn" onclick="adminReaderExport()">Open voorbeelden downloaden</button>' : ''}</div>
-    ${d.examples_ready ? (examples ? `<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th aria-label="Verwerkt"></th><th>Datum</th><th>Bron</th><th>Waarom</th><th>Recept</th><th></th></tr></thead><tbody>${examples}</tbody></table></div><p class="admin-footnote">✓ = verwerkt: er is een lezer-test van gemaakt, dus de Savour-lezer leest dit soort tekst nu goed. Terugzetten zet hem weer bij de open voorbeelden. Wissen haalt het voorbeeld definitief uit de database; het recept van de kok blijft staan.</p>` : '<p class="admin-note">Nog geen voorbeelden gedeeld.</p>') : '<p class="admin-note">Voorbeelden konden niet worden geladen.</p>'}`;
+    ${d.examples_ready ? (examples ? `<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th aria-label="Verwerkt"></th><th>Datum</th><th>Bron</th><th>Waarom</th><th>Recept</th><th></th></tr></thead><tbody>${examples}</tbody></table></div><p class="admin-footnote">✓ = verwerkt: er is een lezer-test van gemaakt, dus de Savour-lezer leest dit soort tekst nu goed. Terugzetten zet hem weer bij de open voorbeelden. Wissen haalt het voorbeeld definitief uit de database; het recept van de kok blijft staan.</p>` : '<p class="admin-note">Nog geen voorbeelden gedeeld.</p>') : '<p class="admin-note">Voorbeelden konden niet worden geladen.</p>'}
+    <div id="adminLearnBody"><p class="admin-note">Laden…</p></div>`;
+  if (adminLearning) renderAdminLearning();
+  else loadAdminLearning();
+}
+
+// ---- Savour leert van koks (supabase/2026-11-18-savour-leert.sql, api/admin.js → learningOverview) ----
+// Allergenen die koks anders kozen dan Savour dacht (met één klik in de Savour-lijst), MEP-lijsten die koks
+// verbeterden (downloaden voor MEP-lezer-tests) en de lessen die de AI bij elke import meekrijgt. Niets gaat vanzelf.
+let adminLearning = null;
+async function loadAdminLearning() {
+  try {
+    adminLearning = await adminApi('learning');
+  } catch (error) {
+    adminLearning = { ready: false, error: error.message };
+  }
+  renderAdminLearning();
+}
+
+function renderAdminLearning() {
+  const host = $('adminLearnBody');
+  const d = adminLearning;
+  if (!host || !d) return;
+  if (!d.ready) {
+    host.innerHTML = `<h3 class="adsense-title" style="margin-top:22px">Geleerd van koks</h3><p class="admin-note">${adminEscape(d.error || 'Draai eerst supabase/2026-11-18-savour-leert.sql.')}</p>`;
+    return;
+  }
+  const same = (a, b) => (a || []).slice().sort().join(',') === (b || []).slice().sort().join(',');
+  const rows = d.allergen
+    .map((x, i) => {
+      const listed = x.listed?.status === 'approved';
+      const done = listed && same(x.listed.allergens, x.allergens);
+      const savour = x.savour ? adminAllergenNames(x.savour) || 'geen' : 'kende het niet';
+      return `<tr class="${done ? 'admin-reader-handled' : ''}"><td class="admin-reader-state">${done ? '<span class="admin-reader-done" title="Staat zo in de Savour-lijst">✓</span>' : ''}</td><td>${adminEscape(x.name)}<small> ${adminEscape(x.lang)}</small></td><td>${adminEscape(adminAllergenNames(x.allergens) || 'geen')}</td><td>${adminEscape(savour)}</td><td>${count0(x.users)}</td><td>${done ? '' : `<button class="admin-ghost" onclick="adminLearnApprove(${i})">${listed ? 'Savour-lijst aanpassen' : 'Overnemen in Savour-lijst'}</button>`}</td></tr>`;
+    })
+    .join('');
+  const scopeLabel = { recept: 'Recepten', mep: 'MEP-lijsten', allergeen: 'Allergenen' };
+  const statusLabel = { voorstel: 'Voorstel', actief: 'Actief', uit: 'Uit' };
+  const lessons = d.lessons
+    .map(
+      l =>
+        `<tr class="${l.status === 'uit' ? 'admin-reader-handled' : ''}"><td><span class="admin-badge${l.status === 'actief' ? ' gift' : ''}">${statusLabel[l.status] || l.status}</span></td><td>${adminEscape(scopeLabel[l.scope] || l.scope)}</td><td>${adminEscape(l.lesson)}${l.note ? `<small><br>${adminEscape(l.note)}</small>` : ''}</td><td>${l.source === 'claude' ? 'Dagelijkse controle' : 'Beheer'}</td><td><div class="admin-actions">${l.status === 'actief' ? `<button class="admin-ghost" onclick="adminLessonStatus(${l.id},'uit')">Uitzetten</button>` : `<button class="admin-ghost" onclick="adminLessonStatus(${l.id},'actief')">Aanzetten</button>`}<button class="admin-ghost" onclick="adminLessonEdit(${l.id})">Aanpassen</button><button class="admin-ghost admin-danger" onclick="adminLessonDelete(${l.id})">Wissen</button></div></td></tr>`
+    )
+    .join('');
+  host.innerHTML = `
+    <h3 class="adsense-title" style="margin-top:22px">Geleerd van koks: allergenen</h3>
+    ${rows ? `<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th aria-label="In de Savour-lijst"></th><th>Ingrediënt</th><th>Kok koos</th><th>Savour dacht</th><th>Accounts</th><th></th></tr></thead><tbody>${rows}</tbody></table></div><p class="admin-footnote">Hier staan ingrediënten waarbij een kok andere allergenen koos dan Savour voorstelde. Overnemen zet de keuze in de Savour-lijst: daarna weet Savour het voor iedereen. ✓ = staat zo in de lijst.</p>` : '<p class="admin-note">Nog niets geleerd: koks hebben nog geen allergenen anders gekozen.</p>'}
+    <div class="admin-panel-head" style="margin-top:22px"><div><h3 class="adsense-title" style="margin:0">Geleerd van koks: MEP-lijsten</h3></div>${d.mep.count ? '<button type="button" class="btn" onclick="adminLearnMepExport()">Downloaden</button>' : ''}</div>
+    <p class="admin-note">${d.mep.count ? `${count0(d.mep.count)} keer verbeterde een kok wat de MEP-lezer las (${count0(d.mep.accounts)} accounts). Daar worden MEP-lezer-tests van gemaakt.` : 'Nog geen verbeteringen aan geïmporteerde MEP-lijsten.'}</p>
+    <div class="admin-panel-head" style="margin-top:22px"><div><h3 class="adsense-title" style="margin:0">Lessen voor de AI</h3></div><button type="button" class="btn" onclick="adminLessonEdit()">＋ Les toevoegen</button></div>
+    ${lessons ? `<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Status</th><th>Voor</th><th>Les</th><th>Van</th><th></th></tr></thead><tbody>${lessons}</tbody></table></div>` : '<p class="admin-note">Nog geen lessen.</p>'}
+    <p class="admin-footnote">Actieve lessen voor recepten krijgt de AI bij elke receptimport mee. Lessen voor MEP-lijsten zijn werk voor de MEP-lezer: de dagelijkse controle maakt er een opdracht van. De dagelijkse controle zet hier voorstellen neer uit wat koks verbeterden; pas na Aanzetten gebruikt de AI ze. Een les mag nooit vragen om iets te verzinnen.</p>`;
+}
+
+async function adminLearnApprove(i) {
+  const x = adminLearning?.allergen?.[i];
+  if (!x) return;
+  const names = adminAllergenNames(x.allergens) || 'geen allergenen';
+  if (
+    !(await askConfirm(
+      `${x.name}: ${names}\n\nZo komt het in de Savour-lijst en geldt het voor alle koks die dit ingrediënt nog niet zelf hebben ingevuld.`,
+      { confirmLabel: 'Overnemen' }
+    ))
+  )
+    return;
+  const base = x.listed || { name: x.name };
+  try {
+    await adminApi('ingredient_decide', {
+      items: [
+        {
+          lang: x.lang,
+          key: x.key,
+          name: base.name || x.name,
+          head: base.head || null,
+          aliases: base.aliases || [],
+          allergens: x.allergens,
+          status: 'approved',
+          user_count: x.users
+        }
+      ]
+    });
+    toast(`${x.name} staat in de Savour-lijst`);
+    await loadAdminLearning();
+  } catch (e) {
+    alertAdmin(e.message);
+  }
+}
+
+async function adminLessonEdit(id) {
+  const l = id ? adminLearning?.lessons?.find(x => x.id === id) : null;
+  const lesson = await askText(
+    'Les voor de AI\n\nKort en concreet, bijvoorbeeld: "Een regel als \'Garnering:\' is een kopje, geen ingrediënt." Vraag nooit om iets te verzinnen.',
+    l?.lesson || ''
+  );
+  if (lesson == null || !lesson.trim()) return;
+  const scope = l
+    ? l.scope
+    : await askChoice('Voor welke import?', [
+        { value: 'recept', label: 'Recepten', primary: true },
+        { value: 'mep', label: 'MEP-lijsten' }
+      ]);
+  if (!scope) return;
+  try {
+    await adminApi('ai_lesson_save', { id: l?.id, lesson: lesson.trim(), scope, status: l?.status || 'actief' });
+    await loadAdminLearning();
+  } catch (e) {
+    alertAdmin(e.message);
+  }
+}
+
+async function adminLessonStatus(id, status) {
+  const l = adminLearning?.lessons?.find(x => x.id === id);
+  if (!l) return;
+  try {
+    await adminApi('ai_lesson_save', { id, lesson: l.lesson, scope: l.scope, status });
+    await loadAdminLearning();
+  } catch (e) {
+    alertAdmin(e.message);
+  }
+}
+
+async function adminLessonDelete(id) {
+  if (
+    !(await askConfirm('Deze les wissen? De AI krijgt hem daarna niet meer mee.', {
+      confirmLabel: 'Wissen',
+      danger: true
+    }))
+  )
+    return;
+  try {
+    await adminApi('ai_lesson_delete', { id });
+    await loadAdminLearning();
+  } catch (e) {
+    alertAdmin(e.message);
+  }
+}
+
+async function adminLearnMepExport() {
+  try {
+    const data = await adminApi('learning_mep_export');
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([JSON.stringify(data.events, null, 2)], { type: 'application/json' }));
+    link.download = `savour-mep-verbeteringen-${new Date().toISOString().slice(0, 10)}.json`;
+    link.click();
+    URL.revokeObjectURL(link.href);
+  } catch (e) {
+    alertAdmin(e.message);
+  }
 }
 
 // Eén voorbeeld naast elkaar: de brontekst, wat de lezer las, wat de AI las en wat de kok opsloeg.
@@ -2134,6 +2290,367 @@ async function logSavourVisit(path) {
   } catch (e) {
     console.debug('Savour analytics unavailable', e);
   }
+}
+
+// ---- Zoekmachines: Google Search Console en Bing (api/_lib/zoekmachines.js). De server haalt de cijfers elke nacht op;
+// hier een grafiek per land, de belangrijkste cijfers tegen de periode ervoor, en zoektermen en pagina's. ----
+
+const SEARCH_GOOGLE = '#b28515';
+const SEARCH_BING = '#4a8fd9';
+const SEARCH_METRICS = {
+  impressions: 'Vertoningen',
+  clicks: 'Klikken',
+  ctr: 'Klikratio',
+  position: 'Gemiddelde positie'
+};
+let adminSearch = null;
+let adminSearchDays = 28;
+let adminSearchCountry = '';
+let adminSearchMetric = 'impressions';
+
+async function loadAdminSearch() {
+  const host = $('adminSearchBody');
+  if (!host) return;
+  try {
+    adminSearch = await adminApi('search', { days: adminSearchDays, country: adminSearchCountry });
+    renderAdminSearch();
+  } catch (error) {
+    if (!error.expired) host.innerHTML = `<p class="admin-note">${adminEscape(error.message)}</p>`;
+  }
+}
+
+function setSearchView(key, value) {
+  if (key === 'days') adminSearchDays = Number(value) || 28;
+  if (key === 'country') adminSearchCountry = String(value || '');
+  if (key === 'metric') {
+    adminSearchMetric = value;
+    return renderAdminSearch();
+  }
+  loadAdminSearch();
+}
+
+async function startSearchConnect() {
+  const state = crypto.randomUUID();
+  try {
+    sessionStorage.setItem('savour_adsense_state', state);
+    sessionStorage.setItem('savour_google_link', 'search');
+    const { url } = await adminApi('search_auth_url', { state });
+    location.href = url;
+  } catch (error) {
+    toast(error.message);
+  }
+}
+
+async function disconnectSearch() {
+  if (
+    !(await askConfirm(
+      'Search Console loskoppelen?\n\nDe bewaarde cijfers blijven staan; er komen alleen geen nieuwe meer bij.',
+      { confirmLabel: 'Loskoppelen', danger: true }
+    ))
+  )
+    return;
+  await adminApi('search_disconnect');
+  loadAdminSearch();
+}
+
+// Nu ophalen in plaats van vannacht (de eerste keer haalt Google de hele geschiedenis: even geduld).
+async function fetchAdminSearchNow() {
+  const button = $('adminSearchFetch');
+  if (button) {
+    button.disabled = true;
+    button.textContent = 'Ophalen…';
+  }
+  try {
+    const result = await adminApi('search_fetch');
+    const errors = ['google', 'bing'].filter(s => result[s]?.error).map(s => `${s}: ${result[s].error}`);
+    if (errors.length) alertAdmin(errors.join('\n'));
+  } catch (error) {
+    alertAdmin(error.message);
+  }
+  await loadAdminSearch();
+}
+
+const searchSum = rows => {
+  let clicks = 0,
+    impressions = 0,
+    weighted = 0,
+    weight = 0;
+  for (const r of rows) {
+    clicks += Number(r.clicks) || 0;
+    impressions += Number(r.impressions) || 0;
+    if (r.position != null) {
+      weighted += Number(r.position) * (Number(r.impressions) || 0);
+      weight += Number(r.impressions) || 0;
+    }
+  }
+  return {
+    clicks,
+    impressions,
+    ctr: impressions ? clicks / impressions : null,
+    position: weight ? weighted / weight : null
+  };
+};
+const searchDay = day => new Date(`${day}T12:00:00Z`);
+const searchAddDays = (day, n) => new Date(searchDay(day).getTime() + n * 86400000).toISOString().slice(0, 10);
+const searchDayLabel = (day, long) =>
+  searchDay(day).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short', ...(long ? { year: 'numeric' } : {}) });
+function searchValue(metric, v) {
+  if (v == null) return '—';
+  if (metric === 'ctr') return `${(v * 100).toLocaleString('nl-NL', { maximumFractionDigits: 1 })}%`;
+  if (metric === 'position') return v.toLocaleString('nl-NL', { maximumFractionDigits: 1 });
+  return count0(v);
+}
+// Verschil met de periode ervoor. Bij positie is lager beter.
+function searchChange(metric, now, prev) {
+  if (now == null || prev == null) return '';
+  if (metric === 'position') {
+    const d = now - prev;
+    if (Math.abs(d) < 0.05) return 'gelijk';
+    return d < 0 ? '▲ beter' : '▼ lager';
+  }
+  if (!prev) return now ? 'nieuw' : '';
+  const p = Math.round(((now - prev) / prev) * 100);
+  if (!p) return 'gelijk';
+  return `${p >= 0 ? '▲' : '▼'} ${Math.abs(p)}%`;
+}
+
+// Rijen per dag voor één bron (en land), als lijst van alle dagen in de periode; ontbrekende dagen tellen als 0.
+function searchSeries(d, source, from, end) {
+  const rows = d.daily.filter(r => r.source === source && (!d.country || r.country === d.country));
+  const byDay = new Map();
+  for (const r of rows) byDay.set(r.day, [...(byDay.get(r.day) || []), r]);
+  const out = [];
+  for (let day = from; day <= end; day = searchAddDays(day, 1)) out.push({ day, ...searchSum(byDay.get(day) || []) });
+  return out;
+}
+
+// Langer dan vier maanden: per week, anders wordt de lijn onleesbaar.
+function searchBuckets(series, weekly) {
+  if (!weekly) return series.map(s => ({ label: s.day, rows: [s] }));
+  const out = [];
+  for (let i = series.length; i > 0; i -= 7) {
+    const part = series.slice(Math.max(0, i - 7), i);
+    out.unshift({ label: part[0].day, rows: part });
+  }
+  return out;
+}
+
+function searchChart(d, metric) {
+  const end = [d.periods.google?.end, d.periods.bing?.end].filter(Boolean).sort().pop();
+  if (!end) return '<p class="admin-note">Nog geen cijfers.</p>';
+  const from = searchAddDays(end, -(d.days - 1));
+  const weekly = d.days > 120;
+  const sources = [
+    { key: 'google', name: 'Google', color: SEARCH_GOOGLE },
+    // Bing geeft geen landen en geen positie per dag.
+    ...(!d.country && metric !== 'position' && d.periods.bing
+      ? [{ key: 'bing', name: 'Bing', color: SEARCH_BING }]
+      : [])
+  ].filter(s => d.periods[s.key]);
+  const lines = sources.map(s => ({
+    ...s,
+    points: searchBuckets(searchSeries(d, s.key, from, end), weekly).map(b => ({
+      label: b.label,
+      ...searchSum(b.rows)
+    }))
+  }));
+  const count = lines[0]?.points.length || 0;
+  if (!count) return '<p class="admin-note">Nog geen cijfers.</p>';
+  const values = lines.flatMap(l => l.points.map(p => p[metric])).filter(v => v != null);
+  const W = 720,
+    H = 240,
+    L = 56,
+    B = 26,
+    T = 12;
+  const invert = metric === 'position';
+  const top = invert ? Math.max(...values, 2) : Math.max(...values, metric === 'ctr' ? 0.01 : 1);
+  const low = invert ? Math.max(1, Math.min(...values)) : 0;
+  const span = top - low || 1;
+  // Positie: 1 bovenaan (beter), een hogere positie lager in beeld.
+  const y = v => (invert ? T + ((v - low) / span) * (H - T - B) : T + ((top - v) / span) * (H - T - B));
+  const x = i => L + ((W - L - 12) / Math.max(1, count - 1)) * i;
+  const grid = [0, 0.5, 1]
+    .map(f => low + span * f)
+    .map(
+      v =>
+        `<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" class="fin-grid"></line><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" class="fin-axis">${adminEscape(searchValue(metric, v))}</text>`
+    )
+    .join('');
+  const paths = lines
+    .map(l => {
+      let pen = 'M';
+      const dPath = l.points
+        .map((p, i) => {
+          if (p[metric] == null) {
+            pen = 'M';
+            return '';
+          }
+          const seg = `${pen}${x(i).toFixed(1)} ${y(p[metric]).toFixed(1)}`;
+          pen = 'L';
+          return seg;
+        })
+        .join(' ');
+      return `<path d="${dPath}" fill="none" stroke="${l.color}" stroke-width="2" stroke-linejoin="round"></path>`;
+    })
+    .join('');
+  const every = Math.max(1, Math.ceil(count / 7));
+  const hits = lines[0].points
+    .map((p, i) => {
+      const tip = `${weekly ? 'Week van ' : ''}${searchDayLabel(p.label, true)}: ${lines
+        .map(l => `${l.name} ${searchValue(metric, l.points[i][metric])}`)
+        .join(' · ')}`;
+      const label =
+        i % every === 0 || i === count - 1
+          ? `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" class="fin-axis">${adminEscape(searchDayLabel(p.label))}</text>`
+          : '';
+      const band = (W - L) / count;
+      const dots = lines
+        .filter(l => l.points[i][metric] != null && count <= 60)
+        .map(l => `<circle cx="${x(i)}" cy="${y(l.points[i][metric])}" r="3" fill="${l.color}"></circle>`)
+        .join('');
+      return `<g class="fin-hit" data-tip="${adminEscape(tip)}"><rect x="${x(i) - band / 2}" y="0" width="${band}" height="${H - B}" fill="transparent"></rect>${dots}${label}</g>`;
+    })
+    .join('');
+  return `${lines.length > 1 ? finLegend(lines) : ''}<div class="fin-chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${adminEscape(SEARCH_METRICS[metric])} per ${weekly ? 'week' : 'dag'}">${grid}${paths}${hits}</svg></div>`;
+}
+
+function searchItemsTable(title, kicker, list, label) {
+  if (!list?.length) return '';
+  const rows = list
+    .slice(0, 15)
+    .map(
+      q =>
+        `<tr><td>${adminEscape(q.item)}</td><td>${count0(q.now.clicks)}</td><td>${count0(q.now.impressions)}</td><td>${searchValue('position', q.now.position)}</td><td>${adminEscape(searchChange('impressions', q.now.impressions, q.prev.impressions))}</td></tr>`
+    )
+    .join('');
+  return `<section class="admin-panel"><div class="admin-panel-head"><div><div class="admin-kicker">${adminEscape(kicker)}</div><h2>${adminEscape(title)}</h2></div></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>${adminEscape(label)}</th><th>Klikken</th><th>Vertoningen</th><th>Positie</th><th>Vertoningen t.o.v. ervoor</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+}
+
+function renderAdminSearch() {
+  const host = $('adminSearchBody');
+  const d = adminSearch;
+  if (!host || !d) return;
+  const st = d.status || {};
+  const setup = [];
+  if (d.sql === false) setup.push('Voer eerst <b>supabase/2026-11-23-zoekmachines.sql</b> uit in Supabase.');
+  if (st.google === 'setup') setup.push('Google: de Google-gegevens (zelfde als AdSense) ontbreken in Vercel.');
+  if (st.bing === 'setup')
+    setup.push('Bing: zet de API-sleutel als <b>BING_WEBMASTER_KEY</b> in Vercel (zie docs/zoekmachines-volgen.md).');
+  const connect =
+    st.google === 'connect'
+      ? '<button type="button" class="btn gold" onclick="startSearchConnect()">Koppel Search Console</button>'
+      : st.google === 'ok'
+        ? '<button type="button" class="btn-quiet" onclick="disconnectSearch()">Search Console loskoppelen</button>'
+        : '';
+  const head = `<section class="admin-panel"><div class="admin-panel-head"><div><div class="admin-kicker">VINDBAARHEID</div><h2>Google en Bing</h2></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${connect}<button type="button" id="adminSearchFetch" class="btn" onclick="fetchAdminSearchNow()">Nu ophalen</button></div></div><p class="admin-panel-note">Savour haalt de cijfers elke nacht op en bewaart ze, ook als Google (16 maanden) en Bing (6 maanden) ze al weggooien. Google loopt twee à drie dagen achter. ${
+    d.fetched_at ? `Laatst opgehaald: ${adminEscape(adminFormatDate(d.fetched_at))}.` : 'Nog niets opgehaald.'
+  }</p>${setup.map(s => `<p class="admin-note">${s}</p>`).join('')}</section>`;
+  if (!d.sql || !d.daily?.length) {
+    host.innerHTML = head;
+    return;
+  }
+
+  const g = d.periods.google;
+  const b = d.periods.bing;
+  const inPeriod = (rows, p, prev) =>
+    rows.filter(r => (prev ? r.day >= p.prevFrom && r.day < p.from : r.day >= p.from && r.day <= p.end));
+  const gRows = d.daily.filter(r => r.source === 'google');
+  const gSel = gRows.filter(r => !d.country || r.country === d.country);
+  const gNow = g ? searchSum(inPeriod(gSel, g)) : null;
+  const gPrev = g ? searchSum(inPeriod(gSel, g, true)) : null;
+  const bRows = d.daily.filter(r => r.source === 'bing');
+  const bNow = b ? searchSum(inPeriod(bRows, b)) : null;
+  const bPrev = b ? searchSum(inPeriod(bRows, b, true)) : null;
+
+  // Landen in deze periode, meeste vertoningen eerst (Google).
+  const countries = new Map();
+  if (g)
+    for (const r of gRows) {
+      if (r.day < g.prevFrom || r.day > g.end) continue;
+      const e = countries.get(r.country) || { now: [], prev: [] };
+      (r.day >= g.from ? e.now : e.prev).push(r);
+      countries.set(r.country, e);
+    }
+  const countryList = [...countries]
+    .map(([cc, e]) => ({ cc, now: searchSum(e.now), prev: searchSum(e.prev) }))
+    .filter(c => c.now.impressions || c.prev.impressions)
+    .sort((a, z) => z.now.impressions - a.now.impressions);
+  const countryName = cc => (cc === 'zz' ? 'Onbekend' : adminCountryNames?.of(cc.toUpperCase()) || cc.toUpperCase());
+  const options = [
+    `<option value="">Alle landen</option>`,
+    ...countryList
+      .filter(c => c.cc !== 'zz')
+      .map(
+        c =>
+          `<option value="${adminEscape(c.cc)}" ${c.cc === d.country ? 'selected' : ''}>${adminEscape(countryName(c.cc))}</option>`
+      )
+  ].join('');
+  // Een gekozen land zonder cijfers in deze periode blijft kiesbaar.
+  const extra =
+    d.country && !countryList.some(c => c.cc === d.country)
+      ? `<option value="${adminEscape(d.country)}" selected>${adminEscape(countryName(d.country))}</option>`
+      : '';
+  const btn = (key, value, label, on) =>
+    `<button type="button" class="${on ? 'is-on' : ''}" onclick="setSearchView('${key}','${value}')">${label}</button>`;
+  const tile = (metric, label) =>
+    finTile(
+      label,
+      searchValue(metric, gNow?.[metric]),
+      gPrev
+        ? `${searchChange(metric, gNow?.[metric], gPrev?.[metric]) || '—'} · was ${searchValue(metric, gPrev[metric])}`
+        : ''
+    );
+  const periodText = p => (p ? `${searchDayLabel(p.from)} t/m ${searchDayLabel(p.end, true)}` : '');
+  const items = d.items || {};
+
+  host.innerHTML = `${head}
+    <div class="search-controls">
+      <div class="fin-periods" role="group" aria-label="Periode">${btn('days', 28, '28 dagen', d.days === 28)}${btn('days', 90, '3 maanden', d.days === 90)}${btn('days', 365, '12 maanden', d.days === 365)}${btn('days', 480, '16 maanden', d.days === 480)}</div>
+      <label class="search-country">Land <select class="admin-select" onchange="setSearchView('country', this.value)">${options}${extra}</select></label>
+    </div>
+    <p class="admin-note">Google${d.country ? ` · ${adminEscape(countryName(d.country))}` : ''}: ${adminEscape(periodText(g))}, vergeleken met de ${d.days} dagen ervoor.</p>
+    <div class="admin-stats-grid fin-hero">
+      ${tile('clicks', 'Klikken')}${tile('impressions', 'Vertoningen')}${tile('ctr', 'Klikratio')}${tile('position', 'Gemiddelde positie')}
+      ${!d.country && bNow ? finTile('Bing', `${count0(bNow.clicks)} klikken`, `${count0(bNow.impressions)} vertoningen · ${searchChange('impressions', bNow.impressions, bPrev?.impressions) || '—'}`) : ''}
+    </div>
+    <section class="admin-panel"><div class="admin-panel-head"><div><div class="admin-kicker">ONTWIKKELING</div><h2>${adminEscape(SEARCH_METRICS[adminSearchMetric])} per ${d.days > 120 ? 'week' : 'dag'}</h2></div></div>
+      <div class="fin-periods" role="group" aria-label="Cijfer">${Object.entries(SEARCH_METRICS)
+        .map(([k, v]) => btn('metric', k, v, adminSearchMetric === k))
+        .join('')}</div>
+      ${searchChart(d, adminSearchMetric)}
+      ${d.country ? '<p class="admin-footnote">Bing geeft geen cijfers per land; met een land gekozen staat alleen Google in de grafiek.</p>' : ''}
+      ${adminSearchMetric === 'position' ? '<p class="admin-footnote">Positie 1 is bovenaan in Google; hoe hoger de lijn, hoe beter.</p>' : ''}
+    </section>
+    ${
+      countryList.length
+        ? `<section class="admin-panel"><div class="admin-panel-head"><div><div class="admin-kicker">LANDEN</div><h2>Google per land</h2></div></div><div class="admin-table-wrap" style="max-height:420px;overflow-y:auto"><table class="admin-table"><thead><tr><th>Land</th><th>Klikken</th><th>Vertoningen</th><th>Positie</th><th>Vertoningen t.o.v. ervoor</th></tr></thead><tbody>${countryList
+            .slice(0, 40)
+            .map(
+              c =>
+                `<tr class="${c.cc === d.country ? 'is-on' : ''}" ${c.cc === 'zz' ? '' : `style="cursor:pointer" onclick="setSearchView('country','${adminEscape(c.cc)}')"`}><td>${c.cc === 'zz' ? adminFlag('') : adminFlag(c.cc)} ${adminEscape(countryName(c.cc))}</td><td>${count0(c.now.clicks)}</td><td>${count0(c.now.impressions)}</td><td>${searchValue('position', c.now.position)}</td><td>${adminEscape(searchChange('impressions', c.now.impressions, c.prev.impressions))}</td></tr>`
+            )
+            .join(
+              ''
+            )}</tbody></table></div><p class="admin-footnote">Klik op een land om de grafiek en de zoektermen voor dat land te zien.</p></section>`
+        : ''
+    }
+    ${searchItemsTable('Zoektermen in Google', 'ZOEKTERMEN', items.google?.query, 'Zoekterm')}
+    ${searchItemsTable("Pagina's in Google", "PAGINA'S", items.google?.page, 'Pagina')}
+    ${!d.country ? searchItemsTable('Zoektermen in Bing', 'BING', items.bing?.query, 'Zoekterm') : ''}
+    ${!d.country ? searchItemsTable("Pagina's in Bing", 'BING', items.bing?.page, 'Pagina') : ''}
+    ${items.bing?.query?.length && !d.country ? '<p class="admin-footnote">Bing geeft zoektermen en pagina\'s per week; de positie is zoals Bing hem doorgeeft.</p>' : ''}
+    <div id="searchTip" class="fin-tip" hidden></div>`;
+
+  const tip = $('searchTip');
+  host.querySelectorAll('.fin-hit').forEach(el => {
+    el.addEventListener('mousemove', e => {
+      tip.textContent = el.dataset.tip;
+      tip.hidden = false;
+      tip.style.left = `${Math.min(innerWidth - 300, e.clientX + 14)}px`;
+      tip.style.top = `${e.clientY + 14}px`;
+    });
+    el.addEventListener('mouseleave', () => (tip.hidden = true));
+  });
 }
 
 // ---- Financiën: omzet, kosten, winst en uren (api/admin.js). Cijfers zijn een hulpmiddel, geen boekhouding. ----
@@ -2618,9 +3135,75 @@ function renderAdminNewsletter() {
     <div id="newsPeople" class="news-people"></div>
     <div class="news-actions"><button type="button" class="btn" id="newsTestBtn" onclick="sendNewsletter(true)">Testmail naar mij</button><button type="button" class="btn gold" id="newsSendBtn" onclick="sendNewsletter(false)">Versturen</button></div>
     <p id="newsStatus" class="admin-note"></p>
-  </div><div class="news-preview"><h3>Zo ziet de mail eruit</h3><iframe id="newsPreview" title="Voorbeeld van de mail" sandbox=""></iframe></div></div><div id="newsHistory"></div>`;
+  </div><div class="news-preview"><h3>Zo ziet de mail eruit</h3><iframe id="newsPreview" title="Voorbeeld van de mail" sandbox=""></iframe></div></div><div id="newsHistory"></div><div id="reminderAdmin" class="reminder-admin"></div>`;
   renderNewsPeople();
   renderNewsHistory();
+  loadAdminReminders();
+}
+
+// ---- Herinneringsmail (api/_lib/onderhoud.js): stand test/aan, wie hem nu zou krijgen, voorbeeld naar jezelf ----
+let adminReminders = null;
+
+async function loadAdminReminders() {
+  const host = $('reminderAdmin');
+  if (!host) return;
+  try {
+    adminReminders = await adminApi('reminder_status');
+  } catch (error) {
+    host.innerHTML = `<p class="admin-note">${adminEscape(error.message)}</p>`;
+    return;
+  }
+  const r = adminReminders;
+  const on = r.mode === 'aan';
+  const kindLabel = k => (k === 'concept' ? 'recepten in concept' : 'nog geen recepten');
+  const list = (r.candidates || [])
+    .map(
+      p =>
+        `<tr><td>${adminEscape(p.name || p.email)}<br><small>${adminEscape(p.email)}</small></td><td>${adminEscape(kindLabel(p.kind))}${p.count ? ` (${adminEscape(p.count)})` : ''}</td><td>${adminEscape(p.lang)}</td></tr>`
+    )
+    .join('');
+  host.innerHTML = `<h3>Herinneringsmail</h3>
+    <div class="admin-note">Elke nacht: wie recepten langer dan een dag in concept heeft (één mail per reeks), en wie na een dag nog geen recept heeft (één keer). Nooit aan afgemelde of onbevestigde adressen.
+    <br><b>Stand: ${on ? 'aan, de mails gaan naar de gebruikers' : 'test, de mails gaan alleen naar contact@savour.page (hooguit 5 per nacht)'}</b></div>
+    ${r.error ? `<p class="admin-note">${adminEscape(r.error)}</p>` : ''}
+    <div class="news-actions"><label class="news-field"><span>Taal van het voorbeeld</span><select id="reminderLang" onchange="previewReminder()"><option value="nl">Nederlands</option><option value="en">Engels</option><option value="de">Duits</option><option value="es">Spaans</option><option value="fr">Frans</option></select></label>
+    <label class="news-field"><span>Soort</span><select id="reminderKind" onchange="previewReminder()"><option value="concept">Recepten in concept</option><option value="eerste-recepten">Nog geen recepten</option></select></label></div>
+    <div class="news-actions"><button type="button" class="btn" onclick="previewReminder(true)">Voorbeeld naar mij</button><button type="button" class="btn ${on ? '' : 'gold'}" onclick="chooseReminderMode('${on ? 'test' : 'aan'}')">${on ? 'Terug naar test' : 'Aanzetten voor iedereen'}</button></div>
+    <p id="reminderStatus" class="admin-note"></p>
+    <div class="news-grid"><div><h3>Zou nu een mail krijgen (${(r.candidates || []).length})</h3>${list ? `<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Wie</th><th>Waarom</th><th>Taal</th></tr></thead><tbody>${list}</tbody></table></div>` : '<p class="admin-note">Niemand.</p>'}</div>
+    <div class="news-preview"><h3>Zo ziet de mail eruit</h3><iframe id="reminderPreview" title="Voorbeeld van de herinneringsmail" sandbox=""></iframe></div></div>`;
+  previewReminder();
+}
+
+async function previewReminder(send = false) {
+  try {
+    const out = await adminApi('reminder_preview', {
+      kind: $('reminderKind')?.value,
+      lang: $('reminderLang')?.value,
+      send
+    });
+    if ($('reminderPreview')) $('reminderPreview').srcdoc = out.html;
+    if (send && $('reminderStatus')) $('reminderStatus').textContent = 'Voorbeeld verstuurd. Kijk in je inbox.';
+  } catch (error) {
+    if ($('reminderStatus')) $('reminderStatus').textContent = error.message;
+  }
+}
+
+async function chooseReminderMode(mode) {
+  if (
+    mode === 'aan' &&
+    !(await askConfirm(
+      `Herinneringsmail aanzetten voor iedereen?\n\nVanaf vannacht gaat de mail naar de gebruikers zelf, niet meer alleen naar contact@savour.page.`,
+      { confirmLabel: 'Aanzetten' }
+    ))
+  )
+    return;
+  try {
+    await adminApi('reminder_mode', { mode });
+    await loadAdminReminders();
+  } catch (error) {
+    if ($('reminderStatus')) $('reminderStatus').textContent = error.message;
+  }
 }
 
 function renderNewsPeople() {
@@ -3355,4 +3938,170 @@ function adminRenderCountries(countries) {
           )
           .join(' · ')}`
       : 'Alle bezoekers komen uit landen met een taal die Savour al heeft.';
+}
+
+// ---- Pagina's: weergaven per pagina van de hele site, blogartikelen apart (api/admin.js → pageViews). ----
+// Titels komen uit site/paginas.json (tools/build-seo.mjs). Eigen apparaten, testbrowsers en robots tellen niet mee.
+let adminPages = null;
+let adminPagesDays = 30;
+let adminPagesBlogByLang = false;
+let adminPageTitles = null;
+const ADMIN_PAGE_LANGS = ['nl', 'en', 'de', 'es', 'fr'];
+
+async function loadAdminPages() {
+  const host = $('adminPagesBody');
+  if (!host) return;
+  try {
+    const [data, titles] = await Promise.all([
+      adminApi('pages', { days: adminPagesDays, own_visitor: adminOwnVisitorId() }),
+      adminPageTitles ||
+        fetch('/site/paginas.json')
+          .then(r => (r.ok ? r.json() : {}))
+          .catch(() => ({}))
+    ]);
+    adminPages = data;
+    adminPageTitles = titles;
+    renderAdminPages();
+  } catch (error) {
+    if (!error.expired) host.innerHTML = `<p class="admin-note">${adminEscape(error.message)}</p>`;
+  }
+}
+
+function setPagesView(key, value) {
+  if (key === 'days') {
+    adminPagesDays = Number(value) || 0;
+    return loadAdminPages();
+  }
+  if (key === 'blog') adminPagesBlogByLang = value === 'lang';
+  renderAdminPages();
+}
+
+// Soort pagina, uit het adres: blogartikel, blogoverzicht, startpagina, app en gedeelde links, of overige.
+function adminPageKind(path) {
+  const p = path.replace(/^\/(en|de|es|fr)(?=\/|$)/, '') || '/';
+  if (/^\/blog\/(pagina|page|seite)-\d+$/.test(p) || p === '/blog') return 'bloglist';
+  if (/^\/blog\/[^/]+$/.test(p)) return 'blog';
+  if (p === '/' || /^\/(eng|english|deu|esp|fra|nld)$/.test(path)) return 'home';
+  if (/^\/(r|join)\//.test(path) || path === '/demo') return 'app';
+  return 'page';
+}
+
+function adminPageLang(path) {
+  return adminPageTitles?.[path]?.l || (path.match(/^\/(en|de|es|fr)(?=\/|$)/) || [])[1] || 'nl';
+}
+
+// Verschil met de periode ervoor, als korte tekst.
+function adminPagesTrend(now, prev) {
+  if (prev == null || (!now && !prev)) return '';
+  if (!prev) return '<span class="admin-up">nieuw</span>';
+  const pct = Math.round(((now - prev) / prev) * 100);
+  if (!pct) return '<span class="admin-muted">gelijk</span>';
+  return pct > 0 ? `<span class="admin-up">▲ ${pct}%</span>` : `<span class="admin-down">▼ ${Math.abs(pct)}%</span>`;
+}
+
+function adminPagesTable(
+  rows,
+  { kicker, title, note = '', empty = 'Nog geen weergaven in deze periode.', limit = 60 }
+) {
+  const body = rows.length
+    ? rows
+        .slice(0, limit)
+        .map(
+          r =>
+            `<tr><td><b>${adminEscape(r.title)}</b><small><a href="${adminEscape(r.href || r.path)}" target="_blank" rel="noopener">${adminEscape(r.path)}</a>${r.langs ? ` · ${adminEscape(r.langs)}` : ''}</small></td><td>${count0(r.views)}</td><td>${count0(r.visitors)}</td><td>${r.trend || ''}</td><td>${r.last ? adminFormatDate(r.last) : '—'}</td></tr>`
+        )
+        .join('')
+    : `<tr><td colspan="5" class="admin-muted">${adminEscape(empty)}</td></tr>`;
+  return `<section class="admin-panel"><div class="admin-panel-head"><div><div class="admin-kicker">${adminEscape(kicker)}</div><h2>${adminEscape(title)}</h2></div></div>${note}<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Pagina</th><th>Weergaven</th><th>Bezoekers</th><th>Vs. ervoor</th><th>Laatste</th></tr></thead><tbody>${body}</tbody></table></div>${rows.length > limit ? `<p class="admin-footnote">De ${limit} meest bekeken van ${rows.length} pagina's.</p>` : ''}</section>`;
+}
+
+function renderAdminPages() {
+  const host = $('adminPagesBody');
+  const d = adminPages;
+  if (!host || !d) return;
+  const titles = adminPageTitles || {};
+  const span = d.span;
+  const byPath = new Map(d.pages.map(p => [p.path, p]));
+  // Alle blogartikelen uit de titellijst, ook zonder weergaven, zodat je ziet welke nog niet gelezen worden.
+  for (const path of Object.keys(titles))
+    if (adminPageKind(path) === 'blog' && !byPath.has(path))
+      byPath.set(path, { path, views: 0, visitors: 0, prev: span ? 0 : null, total: 0, last: null });
+  const rowOf = p => ({ ...p, title: titles[p.path]?.t || p.path, trend: adminPagesTrend(p.views, p.prev) });
+  const groups = { blog: [], bloglist: [], home: [], app: [], page: [] };
+  for (const p of byPath.values()) {
+    if (!p.views && adminPageKind(p.path) !== 'blog') continue;
+    groups[adminPageKind(p.path)].push(rowOf(p));
+  }
+  const byViews = (a, z) => z.views - a.views || z.total - a.total || a.title.localeCompare(z.title);
+  Object.values(groups).forEach(list => list.sort(byViews));
+
+  // Blog per artikel: de taalversies samen (sleutel g uit paginas.json), met per taal de weergaven.
+  const articles = new Map();
+  for (const r of groups.blog) {
+    const key = titles[r.path]?.g || r.path;
+    const a = articles.get(key) || {
+      path: key,
+      href: key,
+      title: '',
+      views: 0,
+      visitors: 0,
+      prev: span ? 0 : null,
+      total: 0,
+      last: null,
+      per: {}
+    };
+    a.views += r.views;
+    a.visitors += r.visitors;
+    a.total += r.total;
+    if (span) a.prev += r.prev || 0;
+    if (r.last && (!a.last || r.last > a.last)) a.last = r.last;
+    const lang = adminPageLang(r.path);
+    a.per[lang] = (a.per[lang] || 0) + r.views;
+    if (lang === 'nl' || !a.title) a.title = r.title;
+    articles.set(key, a);
+  }
+  const articleRows = [...articles.values()]
+    .map(a => ({
+      ...a,
+      trend: adminPagesTrend(a.views, a.prev),
+      langs: ADMIN_PAGE_LANGS.filter(l => a.per[l] != null)
+        .map(l => `${l.toUpperCase()} ${count0(a.per[l])}`)
+        .join(' · ')
+    }))
+    .sort(byViews);
+  const blogRows = adminPagesBlogByLang
+    ? groups.blog.map(r => ({ ...r, langs: adminPageLang(r.path).toUpperCase() }))
+    : articleRows;
+  const blogViews = groups.blog.reduce((s, r) => s + r.views, 0);
+  const unread = articleRows.filter(a => !a.views).length;
+
+  const btn = (key, value, label, on) =>
+    `<button type="button" class="${on ? 'is-on' : ''}" onclick="setPagesView('${key}','${value}')">${label}</button>`;
+  const periodLabel = span ? `de laatste ${span} dagen` : 'sinds de eerste meting';
+  host.innerHTML = `
+    <div class="search-controls">
+      <div class="fin-periods" role="group" aria-label="Periode">${btn('days', 7, '7 dagen', span === 7)}${btn('days', 30, '30 dagen', span === 30)}${btn('days', 90, '90 dagen', span === 90)}${btn('days', 0, 'Alles', !span)}</div>
+    </div>
+    <p class="admin-note">Weergaven = elke keer dat een pagina is geopend; bezoekers = verschillende apparaten. ${adminEscape(periodLabel[0].toUpperCase() + periodLabel.slice(1))}${span ? `, vergeleken met de ${span} dagen ervoor` : ''}.</p>
+    <div class="admin-stats-grid fin-hero">
+      ${finTile('Weergaven', count0(d.views), periodLabel)}
+      ${finTile('Bezoekers', count0(d.visitors), 'verschillende apparaten')}
+      ${finTile('Blog', count0(blogViews), d.views ? `${Math.round((blogViews / d.views) * 100)}% van alle weergaven` : '')}
+      ${finTile('Blogartikelen', count0(articleRows.length), unread ? `${unread} nog niet gelezen in deze periode` : 'allemaal gelezen in deze periode')}
+    </div>
+    ${adminPagesTable(blogRows, {
+      kicker: 'BLOG',
+      title: adminPagesBlogByLang ? 'Blogartikelen per taal' : 'Blogartikelen (alle talen samen)',
+      note: `<div class="fin-periods" role="group" aria-label="Weergave">${btn('blog', 'article', 'Per artikel', !adminPagesBlogByLang)}${btn('blog', 'lang', 'Per taal', adminPagesBlogByLang)}</div>`,
+      limit: 200
+    })}
+    ${adminPagesTable(groups.home, { kicker: 'STARTPAGINA', title: "Startpagina's per taal" })}
+    ${adminPagesTable(groups.page, {
+      kicker: 'WEBSITE',
+      title: "Overige pagina's",
+      note: '<p class="admin-footnote">Functies, voor wie, prijzen, handleiding, over Savour en de andere losse pagina\'s.</p>'
+    })}
+    ${adminPagesTable(groups.bloglist, { kicker: 'BLOG', title: 'Blogoverzicht' })}
+    ${adminPagesTable(groups.app, { kicker: 'APP', title: 'Demo, gedeelde recepten en uitnodigingen' })}
+    <p class="admin-footnote">Niet meegeteld: jouw apparaten (${count0(d.own_devices)}; elk apparaat waarmee je /admin opent), testbrowsers (ook die van Claude) en robots. Op een nieuw apparaat: open daar één keer /admin, of savour.page/?intern.${d.since ? ` Gemeten sinds ${adminFormatDate(d.since)}.` : ''}</p>`;
 }

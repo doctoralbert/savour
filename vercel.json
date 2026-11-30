@@ -1426,28 +1426,28 @@
       "permanent": true
     },
     {
-      "source": "/handleiding-mep-lijsten",
-      "destination": "/handleiding-omrekenen#mep-lijsten",
+      "source": "/handleiding-allergenen",
+      "destination": "/handleiding-omrekenen#allergenen",
       "permanent": true
     },
     {
-      "source": "/en/guide-prep-lists",
-      "destination": "/en/guide-scale-recipes#mep-lijsten",
+      "source": "/en/guide-allergens",
+      "destination": "/en/guide-scale-recipes#allergenen",
       "permanent": true
     },
     {
-      "source": "/de/handbuch-mep-listen",
-      "destination": "/de/handbuch-umrechnen#mep-lijsten",
+      "source": "/de/handbuch-allergene",
+      "destination": "/de/handbuch-umrechnen#allergenen",
       "permanent": true
     },
     {
-      "source": "/es/manual-listas-mep",
-      "destination": "/es/manual-escalar#mep-lijsten",
+      "source": "/es/manual-alergenos",
+      "destination": "/es/manual-escalar#allergenen",
       "permanent": true
     },
     {
-      "source": "/fr/manuel-listes-mep",
-      "destination": "/fr/manuel-convertir#mep-lijsten",
+      "source": "/fr/manuel-allergenes",
+      "destination": "/fr/manuel-convertir#allergenen",
       "permanent": true
     },
     {
@@ -2091,7 +2091,7 @@
     },
     {
       "source": "/admin",
-      "destination": "/index.html"
+      "destination": "/site/admin/index.html"
     },
     {
       "source": "/nl",

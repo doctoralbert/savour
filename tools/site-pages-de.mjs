@@ -37,7 +37,7 @@ export const DE = {
     terms: {
       slug: 'de/agb',
       title: 'Allgemeine Geschäftsbedingungen — Savour',
-      desc: 'Die AGB von Savour: kostenloses Konto, Savour Pro, Team-Abos, Kündigung und Widerrufsrecht.'
+      desc: 'Die AGB von Savour: was für das kostenlose Konto, Savour Pro und die Team-Abos gilt, wie du kündigst und wie das Widerrufsrecht funktioniert.'
     },
     privacy: {
       slug: 'de/datenschutz',
@@ -81,8 +81,8 @@ export const DE = {
     },
     organise: {
       slug: 'de/rezepte-organisieren',
-      title: 'Rezepte organisieren: Rezepturverwaltung für die Gastronomie | Savour',
-      desc: 'Rezepturverwaltung für Restaurants, Gastronomie und Großküche: alle Rezepturen in einem Rezeptbuch, mit eigenen Ordnern und Kategorien, Suche nach Zutat und Favoriten.',
+      title: 'Rezeptverwaltung Software für die Gastronomie | Savour',
+      desc: 'Rezeptverwaltung für Restaurants, Gastronomie und Großküche: alle Rezepturen in einer Software, mit Ordnern, Kategorien, Suche nach Zutat und Favoriten.',
       h1: 'Rezepte so organisieren, wie deine Küche arbeitet',
       lead: 'Ein Rezeptbuch für alles, was du je gekocht hast, geordnet nach deiner Art.',
       sections: [
@@ -211,9 +211,9 @@ export const DE = {
     },
     roadmap: {
       slug: 'de/demnaechst',
-      short: 'Kosten pro Rezept, der Verlauf jedes Rezepts und mehr.',
-      title: 'Demnächst in Savour: Kalkulation, Rezeptverlauf und mehr',
-      desc: 'Woran wir arbeiten: Kosten pro Rezept, der Verlauf jedes Rezepts und eine App für iPhone und Android. Allergene pro Rezept sind inzwischen live.',
+      short: 'Foodcost-Rechner, Menu Engineering und der Verlauf jedes Rezepts.',
+      title: 'Demnächst in Savour: Foodcost-Rechner und Rezeptverlauf',
+      desc: 'Woran wir arbeiten: ein Foodcost-Rechner für Gericht, Portion und Menü, danach Menu Engineering, der Verlauf jedes Rezepts und vielleicht eine App.',
       h1: 'Woran wir arbeiten',
       lead: 'Savour wächst mit der Küche. Das steht auf der Roadmap. Fehlt dir etwas? Sag es uns.',
       sections: [
@@ -239,10 +239,10 @@ export const DE = {
   audiences: {
     chefs: {
       slug: 'de/fuer-koeche',
-      title: 'Rezept-App für Köche, Sous-Chefs und Patissiers | Savour',
-      desc: 'Savour ist für Köche in der Profiküche gemacht: Küchenchefs, Sous-Chefs und Patissiers. Alle Rezepturen an einem Ort, genau so, wie du sie geschrieben hast.',
+      title: 'Rezept-App für Köche und Sous-Chefs | Savour',
+      desc: 'Savour ist für Köche in der Profiküche gemacht: Küchenchefs, Sous-Chefs und Chefs de Partie. Rezepte digitalisieren, umrechnen, Allergene und MEP-Listen. Alle Rezepturen an einem Ort, genau so, wie du sie geschrieben hast.',
       h1: 'Für Köche',
-      lead: 'Ob du die Küche leitest, die Saucen machst oder in der Patisserie arbeitest: Deine Rezepte müssen stimmen und schnell zu finden sein.',
+      lead: 'Ob du die Küche leitest, die Saucen machst oder den Garde-Manger führst: Deine Rezepte müssen stimmen und schnell zu finden sein.',
       sections: [
         [
           'Deine Rezepte, ein Ort',
@@ -250,12 +250,13 @@ export const DE = {
         ],
         [
           'Genau, aufs Gramm',
-          'In der Patisserie ist ein Rezept eine Formel. Savour bewahrt deine Rezepte genau so, wie du sie geschrieben hast, und erfindet nie Mengen. Ist der Leser beim Import unsicher, prüfst du es selbst.'
+          'Eine Rezeptur muss stimmen, in jedem Service. Savour bewahrt deine Rezepte und Rezepturen genau so, wie du sie geschrieben hast, und erfindet nie Mengen. Ist der Leser beim Import unsicher, prüfst du es selbst. Mehr dazu: [Rezepturverwaltung](/de/rezepturverwaltung).'
         ],
         [
           'Hochrechnen nach Gedecken und Stück',
-          'Von einer Verkostung für 8 bis zum Dinner für 120, oder von 50 Pralinen auf 800. Savour rechnet alles um.'
+          'Von einer Verkostung für 8 bis zum Dinner für 120, oder von 2 Liter Fond auf 20. Savour rechnet alles um.'
         ],
+        ["Patissier oder Konditor?", "Für Patisserie und Konditorei gibt es eine eigene Seite: [Savour für Patissiers und Konditoren](/de/fuer-patissiers-und-konditoren)."],
         [
           'Dein Wissen bleibt',
           'Was du über Jahre aufgebaut hast, steht nicht mehr nur in einem Heft oder in deinem Kopf. Es bleibt, auch wenn du die Küche wechselst.'
@@ -264,14 +265,14 @@ export const DE = {
     },
     brigade: {
       slug: 'de/fuer-kuechenbrigaden',
-      title: 'Rezeptmanagement für Küchenbrigaden | Savour',
+      title: 'Rezeptverwaltung für Küchenbrigaden und Großküchen | Savour',
       desc: 'Savour für Küchenbrigaden: Chefs de Partie, Commis und Praktikanten arbeiten mit denselben Rezepten, auf dem eigenen Handy. Du bestimmst, wer was darf.',
       h1: 'Für Küchenbrigaden',
       lead: 'Vom Chef de Partie bis zum Praktikanten: Dein ganzes Küchenteam kocht nach demselben Rezept, in jedem Restaurant, das du führst.',
       sections: [
         [
           'Eine Version für alle',
-          'Passe eine Sauce für das neue Menü an, und alle im Küchenteam arbeiten sofort mit der neuen Version.'
+          'Passe eine Rezeptur für das neue Menü an, und alle im Küchenteam arbeiten sofort mit der neuen Version. So wird aus einem Rezept eine Standardrezeptur, nach der die ganze Brigade arbeitet: [Rezepturverwaltung](/de/rezepturverwaltung).'
         ],
         [
           'Drei Rollen, wie in der Küche',
@@ -327,13 +328,14 @@ export const DE = {
         'Was Savour heute kann',
         [
           'Dein ganzes Rezeptbuch in wenigen Minuten importieren. Rezepte in Ordnern sortieren, zum Beispiel alle Eisrezepte, und diesen ganzen Ordner mit einem Knopfdruck drucken. Rezepte und Ordner mit Kollegen teilen, die selbst Rezepte hinzufügen können.',
-          'Und hochrechnen: Ein Rezept ergibt fünfzig Brownies und du brauchst tausend? Savour rechnet. Am Computer, auf dem Tablet und auf dem Handy in der Küche.'
+          'Und hochrechnen: Ein Rezept ergibt fünfzig Brownies und du brauchst tausend? Savour rechnet. Am Computer, auf dem Tablet und auf dem Handy in der Küche.',
+          'Inzwischen füllt Savour auch die Allergene pro Rezept selbst aus, auch über Grundrezepte. Jeder Posten hat eine MEP-Liste, die die Brigade live abhakt und die du auf einer A4-Seite druckst. Und in der Community stellen sich Köche gegenseitig Fragen. Savour ist da für Köche, Patissiers und Bäcker, Küchenbrigaden, Caterer sowie Bartender und Baristas.'
         ]
       ],
       [
         'Was wir noch bauen wollen',
         [
-          'Allergene pro Rezept sind seit November 2026 live; Kosten pro Rezept stehen ganz oben auf der Liste. Wenn Savour auf Computer, Tablet und Handy gut läuft, prüfen wir, ob sich eine eigene App für iPhone und Android lohnt.',
+          'Ganz oben steht jetzt der Foodcost-Rechner: sehen, was ein Gericht und dein ganzes Menü kosten. Danach Menu Engineering und der Verlauf jedes Rezepts. Wenn Savour auf Computer, Tablet und Handy gut läuft, prüfen wir, ob sich eine eigene App für iPhone und Android lohnt.',
           'Das entscheiden wir nicht am Schreibtisch, sondern gemeinsam mit den Köchen, die Savour nutzen. Fehlt dir etwas in deiner Küche? Sag es uns.'
         ]
       ]
@@ -385,7 +387,7 @@ export const DE = {
         ],
         [
           'Vergleich: Kalkulation, Allergene und Lager',
-          'Hier sind Meez und Galley am stärksten: Kosten, die den Rechnungen folgen, Allergene, Nährwerte, Lager und Einkauf. Paprika kann das nicht, abgesehen von einem Vorratsschrank für zu Hause. Allergene pro Rezept hat Savour seit November 2026; Kosten pro Rezept stehen ganz oben auf unserer Liste. Dreht sich in deiner Küche vor allem alles um Margen über Dutzende Standorte, sind Meez oder Galley heute die bessere Wahl.'
+          'Hier sind Meez und Galley am stärksten: Kosten, die den Rechnungen folgen, Allergene, Nährwerte, Lager und Einkauf. Paprika kann das nicht, abgesehen von einem Vorratsschrank für zu Hause. Allergene pro Rezept hat Savour seit November 2026; den Wareneinsatz eines Gerichts rechnest du in der App schon mit Schnell rechnen aus (Werkzeuge → Wareneinsatz); Kalkulation mit Preislisten von Lieferanten testen wir noch. Dreht sich in deiner Küche vor allem alles um Margen über Dutzende Standorte, sind Meez oder Galley heute die bessere Wahl.'
         ],
         [
           'Vergleich: Zusammenarbeit im Team',
@@ -560,9 +562,9 @@ export const DE = {
     },
     'en/blog/recipe-management-for-restaurants': {
       slug: 'de/blog/rezeptverwaltung-gastronomie',
-      title: 'Rezepturverwaltung in Gastronomie und Großküche: wo du anfängst',
-      desc: 'Rezepturverwaltung für Restaurants, Hotels, Catering und Großküchen: wie du Rezepturen an einem Ort hältst, mit dem Küchenteam teilst und worauf du bei Software achtest.',
-      h1: 'Rezepturverwaltung in Gastronomie und Großküche: wo du anfängst',
+      title: 'Professionelle Rezeptverwaltung in der Gastronomie: so fängst du an',
+      desc: 'Professionelle Rezeptverwaltung für Restaurants, Hotels, Catering und Großküchen in vier Schritten: Rezepturen an einem Ort, feste Rechte im Team, schnell in der Küche.',
+      h1: 'Rezeptverwaltung in Gastronomie und Großküche: wo du anfängst',
       lead: 'In den meisten Küchen ist Rezepturverwaltung kein System, sondern eine Sammlung: Ordner, Dateien, Fotos und das, was der Küchenchef im Kopf hat. Das geht gut, bis jemand geht oder das Menü wechselt.',
       sections: [
         [
@@ -595,15 +597,15 @@ export const DE = {
         ],
         [
           'Worauf du bei Software achtest',
-          'Prüfe vor allem, wie deine bestehenden Rezepturen hineinkommen: Eine Software, die Word-Dateien, PDFs und Fotos von Notizen selbst liest, spart Wochen. Prüfe außerdem, ob das Team Rollen bekommt (wer ändert, wer nur liest), ob Rezepte auf dem Handy in der Küche gut lesbar sind, auch ohne WLAN, und ob du ganze Ordner auf einmal drucken kannst. Und frag nach, was mit deinen Rezepturen passiert, wenn du kündigst: Sie gehören dir.'
+          'Prüfe vor allem, wie deine bestehenden Rezepturen hineinkommen: Eine Software, die Word-Dateien, PDFs und Fotos von Notizen selbst liest, spart Wochen. Prüfe außerdem, ob das Team Rollen bekommt (wer ändert, wer nur liest), ob Rezepte auf dem Handy in der Küche gut lesbar sind, auch ohne WLAN, und ob du ganze Ordner auf einmal drucken kannst. Und frag nach, was mit deinen Rezepturen passiert, wenn du kündigst: Sie gehören dir. Wie Savour das löst: [Rezepturverwaltung mit Savour](/de/rezepturverwaltung).'
         ],
         [
           'Was Savour (noch) nicht macht',
-          'Savour konzentriert sich auf die Rezepturen selbst: importieren, ordnen, hochrechnen, teilen und drucken. Eine Wareneinsatz- oder Kostenkalkulation ist noch nicht dabei. Brauchst du die heute schon, nutze sie neben Savour.'
+          'Savour konzentriert sich auf die Rezepturen selbst: importieren, ordnen, hochrechnen, teilen und drucken. Den Wareneinsatz eines einzelnen Gerichts rechnest du in der App mit „Schnell rechnen“ (Werkzeuge → Wareneinsatz). Eine Kalkulation mit Preislisten deiner Lieferanten, die sich bei jeder Preisänderung selbst aktualisiert, testen wir noch.'
         ]
       ],
       outro:
-        'Savour ist für die Rezepturverwaltung in Profiküchen gebaut: importieren, ordnen, mit dem Küchenteam teilen und drucken. Kostenlos bis 100 Rezepte.'
+        'Savour ist für die Rezepturverwaltung in Profiküchen gebaut: Rezepte und Rezepturen importieren, ordnen, mit dem Küchenteam teilen und drucken. Kostenlos bis 100 Rezepte.'
     },
     'en/blog/shared-recipe-book-kitchen-team': {
       slug: 'de/blog/gemeinsames-rezeptbuch-kuechenteam',
@@ -704,29 +706,33 @@ export const DE = {
     'en/blog/roadmap': {
       slug: 'de/blog/roadmap',
       title: 'Roadmap: woran wir bei Savour arbeiten',
-      desc: 'Kosten pro Rezept, Allergene, der Verlauf jedes Rezepts und vielleicht eine App für iPhone und Android. Was geplant ist und wie wir entscheiden, was zuerst kommt.',
+      desc: "Neu in Savour: Allergene, die Savour selbst ausfüllt, MEP-Listen und die Community. Danach: Foodcost-Rechner, Menu Engineering und Rezeptverlauf.",
       h1: 'Roadmap: woran wir arbeiten',
       lead: 'Savour wird von einem Koch für Köche gebaut. Das heißt auch: Wir bauen, was die Küche wirklich braucht, nicht was in einer Präsentation gut klingt.',
       sections: [
         [
-          'Kosten pro Rezept',
-          'Sieh, was ein Gericht und eine Portion kosten und was passiert, wenn der Preis eines Produkts steigt. Das ist die meistgewünschte Funktion und steht ganz oben.'
+          "Neu in Savour",
+          "Allergene pro Rezept, die Savour selbst aus der Savour-Liste ausfüllt, auch über Grundrezepte. MEP-Listen pro Posten, die deine Brigade live abhakt und die du auf einer A4-Seite druckst. Eine Community, in der Köche Fragen stellen und Ideen teilen. Und eigene Seiten für Patissiers und Bäcker, Caterer sowie Bartender und Baristas. Außerdem lernt Savour aus dem, was Köche verbessern, nur wenn „Hilf, den Savour-Leser zu verbessern“ an ist; nichts ändert sich von selbst."
         ],
         [
-          'Allergene auf einen Blick',
-          'Pro Rezept und pro zusammengesetztem Gericht, damit du die Frage eines Gastes am Tisch beantworten kannst, ohne in die Küche zu laufen.'
+          "Foodcost-Rechner",
+          "Sieh, was ein Gericht, eine Portion und dein ganzes Menü kosten, mit den Preisen deines Lieferanten, und was passiert, wenn ein Preis steigt. Das ist die meistgewünschte Funktion und steht ganz oben."
         ],
         [
-          'Verlauf jedes Rezepts',
-          'Sieh, wer was in einem geteilten Rezept geändert hat, und stelle bei Bedarf eine frühere Version wieder her. Drucken mit eigenem Logo ist bereits fertig und Teil von Savour Pro.'
+          "Menu Engineering",
+          "Welche Gerichte verkaufen sich gut und bringen gut ein? Verknüpft mit deinen Rezepten und Allergenen."
         ],
         [
-          'Eine App für iPhone und Android',
-          'Savour läuft jetzt im Browser auf Computer, Tablet und Handy, ohne Installation. Eine eigene App ziehen wir in Betracht. Ob sich das lohnt, hängt davon ab, was Köche sagen.'
+          "Verlauf jedes Rezepts",
+          "Sieh, wer was in einem geteilten Rezept geändert hat, und stelle bei Bedarf eine frühere Version wieder her."
         ],
         [
-          'Wie wir entscheiden',
-          'Wir schauen, was Köche uns sagen und was in der Küche am meisten Zeit spart. Hast du eine Idee oder fehlt dir etwas? Schreib uns an contact@savour.page. Wir lesen alles.'
+          "Eine eigene App",
+          "Savour läuft im Browser auf Computer, Tablet und Handy, auch offline und auf deinem Startbildschirm. Eine eigene App für iPhone und Android ziehen wir in Betracht. Ob sich das lohnt, hängt davon ab, was Köche davon halten."
+        ],
+        [
+          "Wie wir entscheiden",
+          "Wir schauen, was Köche uns sagen und was in der Küche am meisten Zeit spart. Hast du eine Idee oder fehlt dir etwas? Schreib es in die Community oder an contact@savour.page. Wir lesen alles."
         ]
       ],
       outro: 'Diese Roadmap ist eine Richtung, kein Versprechen mit Terminen. Wir halten sie hier aktuell.'
@@ -760,7 +766,7 @@ export const DE = {
     'en/blog/scaling-recipes-without-errors': {
       slug: 'de/blog/rezepte-hochrechnen-ohne-fehler',
       title: 'Rezepte hochrechnen ohne Rechenfehler',
-      desc: 'Von 8 auf 120 Gedecke oder von 50 auf 1.000 Stück. Wo das Hochrechnen schiefgeht und wie du es zuverlässig machst.',
+      desc: 'Von 8 auf 120 Gedecke oder von 50 auf 1.000 Stück. Wo das Hochrechnen schiefgeht und wie du es zuverlässig machst, mit Einheiten, die mitgehen.',
       h1: 'Rezepte hochrechnen ohne Rechenfehler',
       lead: 'Hochrechnen sieht einfach aus: alles mal fünfzehn. Bis du um fünf Uhr nachmittags merkst, dass die Gelatine nicht mitgerechnet wurde.',
       sections: [
@@ -931,11 +937,11 @@ export const DE = {
         ],
         [
           'So fängst du an',
-          'Fang mit den Grundrezepten an, die täglich gemacht werden: Fonds, Saucen, Teige. Lege sie in einem festen Format an, an einem Ort, den alle öffnen können, und vereinbare, wer sie ändern darf.'
+          'Fang mit den Grundrezepten an, die täglich gemacht werden: Fonds, Saucen, Teige. Lege sie in einem festen Format an, an einem Ort, den alle öffnen können, und vereinbare, wer sie ändern darf. Wie das mit Savour geht: [Rezepturverwaltung](/de/rezepturverwaltung).'
         ]
       ],
       outro:
-        'In Savour hat jedes Rezept dieselbe Form: Titel, Ausbeute, Zutaten und Zubereitung. Teile deine Rezepturen mit dem Team in einem Küchenteam.'
+        'In Savour hat jedes Rezept und jede Rezeptur dieselbe Form: Titel, Ausbeute, Zutaten und Zubereitung. Teile deine Standardrezepturen mit dem Team in einem Küchenteam.'
     },
     'en/blog/recipe-book-with-your-logo': {
       slug: 'de/blog/rezeptbuch-mit-eigenem-logo',

@@ -8,6 +8,8 @@ let authMode = 'login';
 
 // De receptenbibliotheek van de ingelogde gebruiker (gevuld door loadDatabaseState).
 let recipes = [];
+// Kent de database concept-recepten (kolom recipes.status, supabase/2026-11-30-concept-recepten.sql)?
+let conceptsAvailable = false;
 
 let folders = [];
 

@@ -2,6 +2,470 @@
 window.SAVOUR_I18N = window.SAVOUR_I18N || {};
 window.SAVOUR_I18N.de = {
   strings: {
+    'Reken snel de kostprijs van een gerecht uit.': 'Rechne schnell den Wareneinsatz eines Gerichts aus.',
+    'Snel de kostprijs van een gerecht uitrekenen.': 'Schnell den Wareneinsatz eines Gerichts ausrechnen.',
+    'Binnenkort in Savour': 'Bald in Savour',
+    'We testen een foodcost calculator die rekent met de recepten die al in Savour staan. Dit zit erin:':
+      'Wir testen einen Wareneinsatz-Rechner, der mit den Rezepten rechnet, die schon in Savour stehen. Das kann er:',
+    'Prijslijsten van je leveranciers inladen, bijvoorbeeld uit Excel.':
+      'Preislisten deiner Lieferanten einlesen, zum Beispiel aus Excel.',
+    'Producten en recepten aan je inkoopprijzen koppelen, ook door basisrecepten heen.':
+      'Produkte und Rezepte mit deinen Einkaufspreisen verknüpfen, auch über Grundrezepte.',
+    'Automatisch de kostprijs van een gerecht en een menu uitrekenen, en bijwerken als een prijs verandert.':
+      'Den Wareneinsatz eines Gerichts und eines Menüs automatisch ausrechnen und anpassen, wenn sich ein Preis ändert.',
+    'Een datum noemen we nog niet: eerst moet het kloppen. Tot die tijd reken je met Snel rekenen.':
+      'Ein Datum nennen wir noch nicht: Zuerst muss es stimmen. Bis dahin rechnest du mit Schnell rechnen.',
+    'Wat zou jij erin willen? Laat het ons weten': 'Was wünschst du dir? Sag es uns',
+    'Testversie: dit zie je alleen op de testsite en als beheerder.':
+      'Testversion: Das siehst du nur auf der Testseite und als Administrator.',
+    'Zo ziet foodcost eruit op savour.page.': 'So sieht Wareneinsatz auf savour.page aus.',
+    'Bekijk zoals op savour.page': 'Wie auf savour.page ansehen',
+    'Terug naar de testversie': 'Zurück zur Testversion',
+    Concept: 'Entwurf',
+    'Concept · nog controleren': 'Entwurf · noch prüfen',
+    'Bewaard als concept.': 'Als Entwurf gespeichert.',
+    'Je kunt dit scherm gerust sluiten: je vindt ze terug bij je recepten, met het label Concept. Keur ze goed als je ze hebt nagekeken.':
+      'Du kannst diesen Bildschirm ruhig schließen: Du findest sie bei deinen Rezepten, mit dem Hinweis Entwurf. Gib sie frei, wenn du sie geprüft hast.',
+    'Alles goedkeuren': 'Alle freigeben',
+    Goedkeuren: 'Freigeben',
+    'Goedkeuren…': 'Wird freigegeben…',
+    'Bewaren als concept…': 'Als Entwurf speichern…',
+    'Goedkeuren lukte niet. Probeer het opnieuw.': 'Freigeben hat nicht geklappt. Versuch es noch einmal.',
+    'Recept goedgekeurd': 'Rezept freigegeben',
+    '1 recept in concept: nog nakijken en goedkeuren.': '1 Rezept als Entwurf: noch prüfen und freigeben.',
+    Bekijken: 'Ansehen',
+    '1 recept goedkeuren?': '1 Rezept freigeben?',
+    'Heb je ze nagekeken? Daarna staan ze gewoon in je receptenboek en kun je ze delen, printen en exporteren.':
+      'Hast du sie geprüft? Danach stehen sie ganz normal in deinem Rezeptbuch und du kannst sie teilen, drucken und exportieren.',
+    '1 recept goedgekeurd': '1 Rezept freigegeben',
+    'Dit recept is een concept. Controleer het en keur het goed; daarna kun je het delen, printen en exporteren.':
+      'Dieses Rezept ist ein Entwurf. Prüfe es und gib es frei; danach kannst du es teilen, drucken und exportieren.',
+    'Keur het recept eerst goed om het te printen.': 'Gib das Rezept zuerst frei, um es zu drucken.',
+    'Keur je recepten eerst goed om ze te downloaden.': 'Gib deine Rezepte zuerst frei, um sie herunterzuladen.',
+    'Keur het recept eerst goed om het te delen.': 'Gib das Rezept zuerst frei, um es zu teilen.',
+    'Opslaan en goedkeuren': 'Speichern und freigeben',
+    'Recept opgeslagen en goedgekeurd': 'Rezept gespeichert und freigegeben',
+    'Nog 1 recept in concept. Bekijk en keur goed.': 'Noch 1 Rezept als Entwurf. Ansehen und freigeben.',
+    'Je proefperiode Pro loopt morgen af.': 'Deine Pro-Testphase endet morgen.',
+    Meldingen: 'Benachrichtigungen',
+    'Geen meldingen. Alles is bijgewerkt.': 'Keine Benachrichtigungen. Alles ist aktuell.',
+    indicatie: 'Richtwert',
+    'Savour-indicatie': 'Savour-Richtwert',
+    'mediaan van': 'Median von',
+    keukens: 'Küchen',
+    'Indicatie voor deze regel': 'Richtwert für diese Zeile',
+    'Je hebt hier zelf nog geen prijs voor. Savour gebruikt de mediaan van keukens die hun prijzen anoniem delen. Vul je eigen inkoopprijs in voor een exacte kostprijs.':
+      'Du hast hierfür noch keinen eigenen Preis. Savour nutzt den Median von Küchen, die ihre Preise anonym teilen. Trag deinen eigenen Einkaufspreis ein für einen genauen Wareneinsatz.',
+    'regel rust op een Savour-indicatie: de mediaanprijs van keukens die hun prijzen anoniem delen, geen eigen inkoopprijs.':
+      'Zeile beruht auf einem Savour-Richtwert: dem Medianpreis von Küchen, die ihre Preise anonym teilen, nicht deinem eigenen Einkaufspreis.',
+    'regels rusten op een Savour-indicatie: de mediaanprijs van keukens die hun prijzen anoniem delen, geen eigen inkoopprijs.':
+      'Zeilen beruhen auf einem Savour-Richtwert: dem Medianpreis von Küchen, die ihre Preise anonym teilen, nicht deinem eigenen Einkaufspreis.',
+    'Voor ingrediënten waar je zelf nog geen prijs voor hebt: de mediaanprijs van keukens die hun prijzen anoniem delen. Alleen als minstens 5 keukens meedoen, alleen prijzen van de laatste 90 dagen. Niemand ziet ooit jouw prijzen of wie wat betaalt.':
+      'Für Zutaten, für die du noch keinen Preis hast: der Medianpreis von Küchen, die ihre Preise anonym teilen. Nur wenn mindestens 5 Küchen mitmachen, nur Preise der letzten 90 Tage. Niemand sieht je deine Preise oder wer was bezahlt.',
+    'Indicaties gebruiken als ik zelf geen prijs heb': 'Richtwerte nutzen, wenn ich selbst keinen Preis habe',
+    'Altijd zichtbaar als indicatie (≈). Je eigen prijs gaat altijd voor.':
+      'Immer als Richtwert sichtbar (≈). Dein eigener Preis hat immer Vorrang.',
+    'ingrediënten met een indicatie.': 'Zutaten mit Richtwert.',
+    'Mijn prijzen anoniem delen voor de Savour-indicatie': 'Meine Preise anonym für den Savour-Richtwert teilen',
+    'Savour gebruikt je prijzen alleen samen met die van minstens 4 andere keukens, als mediaan. Je naam, leveranciers en losse prijzen worden nooit getoond. Zet je dit uit, dan telt je volgende berekening niet meer mee.':
+      'Savour nutzt deine Preise nur zusammen mit denen von mindestens 4 anderen Küchen, als Median. Dein Name, deine Lieferanten und einzelne Preise werden nie gezeigt. Schaltest du das aus, zählst du ab der nächsten Berechnung nicht mehr mit.',
+    'Snel rekenen': 'Schnell rechnen',
+    'Reken snel een gerecht door zonder recept in Savour: vul de ingrediënten met hun inkoopprijs in. Dit blijft alleen in deze browser staan. Voor je eigen recepten, prijslijsten en menu’s gebruik je de andere tabbladen.':
+      'Rechne schnell ein Gericht ohne Rezept in Savour durch: Trag die Zutaten mit ihrem Einkaufspreis ein. Das bleibt nur in diesem Browser. Für deine eigenen Rezepte, Preislisten und Menüs nutzt du die anderen Reiter.',
+    'Alles in één keer koppelen': 'Alles auf einmal verknüpfen',
+    'Per ingrediënt uit je recepten het beste voorstel uit je prijslijst. Schrijfwijzen van hetzelfde product staan samen. Zekere voorstellen staan aangevinkt; kijk de rest na en kies zo nodig een ander product. Er wordt niets gekoppeld voordat je op Koppelen drukt.':
+      'Für jede Zutat aus deinen Rezepten der beste Vorschlag aus deiner Preisliste. Schreibweisen desselben Produkts stehen zusammen. Sichere Vorschläge sind angehakt; prüfe den Rest und wähle bei Bedarf ein anderes Produkt. Nichts wird verknüpft, bevor du auf Verknüpfen drückst.',
+    'Alleen zekere aanvinken': 'Nur sichere anhaken',
+    'Alles met een voorstel aanvinken': 'Alle mit Vorschlag anhaken',
+    'Geen voorstellen gevonden.': 'Keine Vorschläge gefunden.',
+    'niet koppelen': 'nicht verknüpfen',
+    controleer: 'prüfen',
+    'ingrediënt zonder voorstel: dat vul je later zelf in.': 'Zutat ohne Vorschlag: trag sie später selbst ein.',
+    'ingrediënten zonder voorstel: die vul je later zelf in.': 'Zutaten ohne Vorschlag: trag sie später selbst ein.',
+    'ingrediënt koppelen': 'Zutat verknüpfen',
+    'ingrediënten koppelen': 'Zutaten verknüpfen',
+    '^(\\d+) ingrediënt(?:en)? gekoppeld$': '$1 Zutat(en) verknüpft',
+    'Een product heeft het maximum van 80 schrijfwijzen bereikt; de rest is niet gekoppeld.':
+      'Ein Produkt hat das Maximum von 80 Schreibweisen erreicht; der Rest wurde nicht verknüpft.',
+    'product zonder prijs heeft dezelfde naam als een product met prijs:':
+      'Produkt ohne Preis hat denselben Namen wie ein Produkt mit Preis:',
+    'producten zonder prijs hebben dezelfde naam als een product met prijs:':
+      'Produkte ohne Preis haben denselben Namen wie ein Produkt mit Preis:',
+    'Samenvoegen zet je koppelingen over naar het product met prijs.':
+      'Zusammenführen verschiebt deine Verknüpfungen zum Produkt mit Preis.',
+    Samenvoegen: 'Zusammenführen',
+    'Samenvoegen? De namen waaronder deze producten in je recepten staan gaan naar het product met prijs; het product zonder prijs verdwijnt. Je recepten veranderen niet.':
+      'Zusammenführen? Die Namen, unter denen diese Produkte in deinen Rezepten stehen, gehen zum Produkt mit Preis; das Produkt ohne Preis verschwindet. Deine Rezepte ändern sich nicht.',
+    '^(\\d+) product(?:en)? samengevoegd$': '$1 Produkt(e) zusammengeführt',
+    'Bezig met opslaan…': 'Wird gespeichert…',
+    'Ongedaan maken': 'Rückgängig machen',
+    Prijslijst: 'Preisliste',
+    '^(.+): (\\d+) prijzen, (\\d+) producten$': '$1: $2 Preise, $3 Produkte',
+    'Deze prijslijst ongedaan maken? De prijzen uit deze lijst en de producten die alleen uit deze lijst komen, worden verwijderd. Producten die je zelf hebt gekoppeld of die nog een andere prijs hebben, blijven staan. Je recepten veranderen niet.':
+      'Diese Preisliste rückgängig machen? Die Preise aus dieser Liste und die Produkte, die nur aus dieser Liste stammen, werden gelöscht. Produkte, die du selbst verknüpft hast oder die noch einen anderen Preis haben, bleiben. Deine Rezepte ändern sich nicht.',
+    'Prijslijst ongedaan gemaakt': 'Preisliste rückgängig gemacht',
+    'Lijkt op': 'Ähnlich wie',
+    'Toon alle': 'Alle anzeigen',
+    'Staat dit ingrediënt al in je prijslijst, bijvoorbeeld uit een ingeladen lijst van je leverancier? Kies het daar; Savour onthoudt dat deze naam bij dat product hoort.':
+      'Steht diese Zutat schon in deiner Preisliste, zum Beispiel aus einer geladenen Lieferantenliste? Wähle sie dort; Savour merkt sich, dass dieser Name zu dem Produkt gehört.',
+    'Kies uit je prijslijst': 'Aus deiner Preisliste wählen',
+    'of vul een nieuwe prijs in:': 'oder trag einen neuen Preis ein:',
+    'Kies het product uit je prijslijst dat bij dit ingrediënt hoort.':
+      'Wähle das Produkt aus deiner Preisliste, das zu dieser Zutat gehört.',
+    'Zoek in je prijslijst': 'In deiner Preisliste suchen',
+    'Niets gevonden. Probeer een ander woord.': 'Nichts gefunden. Versuch ein anderes Wort.',
+    Gekoppeld: 'Verknüpft',
+    'Alleen de eerste 2000 regels van het bestand staan hier; de rest is niet ingelezen.':
+      'Hier stehen nur die ersten 2000 Zeilen der Datei; der Rest wurde nicht eingelesen.',
+    'Nog geen prijzen. Begin bij Ingrediënten: daar staan de ingrediënten die het vaakst in je recepten voorkomen. Of open een recept en kies in het menu ⋯ Kostprijs.':
+      'Noch keine Preise. Fang bei Zutaten an: Dort stehen die Zutaten, die am häufigsten in deinen Rezepten vorkommen. Oder öffne ein Rezept und wähle im Menü ⋯ Wareneinsatz.',
+    'Gerecht maken': 'Gericht erstellen',
+    'Een gerecht is een bord zoals het op de kaart staat: porties van je recepten en losse ingrediënten, met een verkoopprijs. Bijvoorbeeld 160 g kabeljauw, 1 portie beurre blanc en 1 portie bloemkoolcrème.':
+      'Ein Gericht ist ein Teller, wie er auf der Karte steht: Portionen deiner Rezepte und einzelne Zutaten, mit einem Verkaufspreis. Zum Beispiel 160 g Kabeljau, 1 Portion Beurre blanc und 1 Portion Blumenkohlcreme.',
+    'Naam van het gerecht, zoals op de kaart': 'Name des Gerichts, wie auf der Karte',
+    'Kostprijs per bord': 'Wareneinsatz pro Teller',
+    'Nog geen onderdelen. Voeg een recept toe (bijvoorbeeld 1 portie beurre blanc) of een ingrediënt (bijvoorbeeld 160 g kabeljauwfilet).':
+      'Noch keine Bestandteile. Füge ein Rezept hinzu (zum Beispiel 1 Portion Beurre blanc) oder eine Zutat (zum Beispiel 160 g Kabeljaufilet).',
+    'Onderdelen per bord': 'Bestandteile pro Teller',
+    'Ingrediënt toevoegen': 'Zutat hinzufügen',
+    'Gerecht verwijderen': 'Gericht löschen',
+    '^Hoeveel gaat er op één bord\\? Bijvoorbeeld 1 portie, 40 ml of 120 g\\. Het recept levert: (.*)$':
+      'Wie viel kommt auf einen Teller? Zum Beispiel 1 Portion, 40 ml oder 120 g. Das Rezept ergibt: $1',
+    'Begin met een hoeveelheid, bijvoorbeeld 1 portie of 40 ml.':
+      'Beginne mit einer Menge, zum Beispiel 1 Portion oder 40 ml.',
+    'Ingrediënt met de hoeveelheid per bord, bijvoorbeeld 160 g kabeljauwfilet of 3 blaadjes shiso.':
+      'Zutat mit der Menge pro Teller, zum Beispiel 160 g Kabeljaufilet oder 3 Blätter Shiso.',
+    'Begin met een hoeveelheid, bijvoorbeeld 160 g kabeljauwfilet.':
+      'Beginne mit einer Menge, zum Beispiel 160 g Kabeljaufilet.',
+    'Dit gerecht verwijderen? Het gaat ook uit je menu’s. Je recepten veranderen niet.':
+      'Dieses Gericht löschen? Es verschwindet auch aus deinen Menüs. Deine Rezepte ändern sich nicht.',
+    'Maak eerst een gerecht: een bord uit je recepten en ingrediënten.':
+      'Erstelle zuerst ein Gericht: einen Teller aus deinen Rezepten und Zutaten.',
+    'Welk gerecht?': 'Welches Gericht?',
+    'Per liter': 'Pro Liter',
+    'Per kilo': 'Pro Kilo',
+    portie: 'Portion',
+    'Foodcost %': 'Wareneinsatzquote',
+    Foodcost: 'Wareneinsatz',
+    'Kostprijs per gerecht en per menu.': 'Wareneinsatz pro Gericht und pro Menü.',
+    'Kostprijs per gerecht en per menu, met je eigen inkoopprijzen. Alleen jij ziet ze.':
+      'Wareneinsatz pro Gericht und pro Menü, mit deinen eigenen Einkaufspreisen. Nur du siehst sie.',
+    Kostprijs: 'Wareneinsatz',
+    'nog geen prijzen': 'noch keine Preise',
+    minstens: 'mindestens',
+    'per portie': 'pro Portion',
+    'Per portie': 'Pro Portion',
+    Totaal: 'Gesamt',
+    totaal: 'gesamt',
+    doel: 'Ziel',
+    'Marge per bord': 'Marge pro Teller',
+    factor: 'Faktor',
+    'Hoeveel porties levert dit recept? Dan rekent Savour de prijs per portie uit.':
+      'Wie viele Portionen ergibt dieses Rezept? Dann rechnet Savour den Preis pro Portion aus.',
+    'Porties invullen': 'Portionen eintragen',
+    'Porties door jou ingevuld bij de kostprijs.': 'Portionen von dir beim Wareneinsatz eingetragen.',
+    'Verkoopprijs per portie': 'Verkaufspreis pro Portion',
+    'zonder btw': 'ohne MwSt.',
+    '(zonder btw)': '(ohne MwSt.)',
+    'Doel foodcost (%)': 'Ziel-Wareneinsatz (%)',
+    'Voorgestelde prijs bij': 'Vorgeschlagener Preis bei',
+    'met btw': 'inkl. MwSt.',
+    'of meer: nog niet compleet': 'oder mehr: noch nicht vollständig',
+    'Op de kaart': 'Auf der Karte',
+    'Boven je doel: deze prijs geeft meer foodcost dan je wilt.':
+      'Über deinem Ziel: Bei diesem Preis ist der Wareneinsatz höher als gewünscht.',
+    Omgerekend: 'Umgerechnet',
+    'Nog niet compleet': 'Noch nicht vollständig',
+    regel: 'Zeile',
+    regels: 'Zeilen',
+    'Het totaal is daarom een ondergrens; Savour telt nooit een ontbrekende prijs als € 0.':
+      'Die Summe ist daher eine Untergrenze; Savour zählt einen fehlenden Preis nie als 0 €.',
+    'vast bedrag': 'fester Betrag',
+    'Prijzen zonder btw. Alleen jij ziet je prijzen, ook in een keukenteam.':
+      'Preise ohne MwSt. Nur du siehst deine Preise, auch im Küchenteam.',
+    'Alle prijzen': 'Alle Preise',
+    'Vul een bedrag in, bijvoorbeeld 24,50.': 'Gib einen Betrag ein, zum Beispiel 24,50.',
+    'Vul een percentage tussen 1 en 99 in.': 'Gib einen Prozentsatz zwischen 1 und 99 ein.',
+    'Hoeveel porties levert dit recept? Leeg laten: Savour gebruikt de opbrengst van het recept.':
+      'Wie viele Portionen ergibt dieses Rezept? Leer lassen: Savour nimmt die Ausbeute des Rezepts.',
+    'Vul een aantal in, bijvoorbeeld 12.': 'Gib eine Anzahl ein, zum Beispiel 12.',
+    'Prijzen invullen kan met Savour Pro.': 'Preise eintragen geht mit Savour Pro.',
+    voor: 'für',
+    'per stuk': 'pro Stück',
+    'per kg': 'pro kg',
+    'per liter': 'pro Liter',
+    '(hoogste waarde)': '(höchster Wert)',
+    inkoop: 'Einkauf',
+    'niet ingevuld, gerekend met 100%': 'nicht eingetragen, mit 100 % gerechnet',
+    Basisrecept: 'Grundrezept',
+    'Kosten basisrecept': 'Kosten Grundrezept',
+    'Opbrengst basisrecept': 'Ausbeute Grundrezept',
+    Gebruikt: 'Verwendet',
+    'Deel van het basisrecept': 'Anteil am Grundrezept',
+    Inkoopprijs: 'Einkaufspreis',
+    'Korting leverancier': 'Lieferantenrabatt',
+    'Prijs per eenheid': 'Preis pro Einheit',
+    'In het recept': 'Im Rezept',
+    'Omgerekend naar de prijs': 'Umgerechnet auf den Preis',
+    'Opbrengst na schoonmaken': 'Ausbeute nach dem Putzen',
+    'Opbrengst na schoonmaken (%)': 'Ausbeute nach dem Putzen (%)',
+    'Telt bewust niet mee': 'Zählt bewusst nicht mit',
+    'Kosten van deze regel': 'Kosten dieser Zeile',
+    'Savour weet nog niet wat je hiervoor betaalt. Vul de prijs in zoals op je factuur.':
+      'Savour weiß noch nicht, was du dafür bezahlst. Trag den Preis wie auf deiner Rechnung ein.',
+    'Er staat nog geen prijs bij dit product.': 'Dieses Produkt hat noch keinen Preis.',
+    'Er staat geen hoeveelheid in deze regel. Kies of hij niet meetelt of een vast bedrag krijgt, of zet een hoeveelheid in het recept.':
+      'Diese Zeile hat keine Menge. Wähle, ob sie nicht mitzählt oder einen festen Betrag bekommt, oder trag eine Menge ins Rezept ein.',
+    'Het recept rekent in liters of lepels, de prijs in kilo’s (of andersom). Vul in hoeveel 1 liter weegt.':
+      'Das Rezept rechnet in Litern oder Löffeln, der Preis in Kilo (oder umgekehrt). Trag ein, wie viel 1 Liter wiegt.',
+    'Het recept rekent in stuks, de prijs in kilo’s (of andersom). Vul in hoeveel 1 stuk weegt.':
+      'Das Rezept rechnet in Stück, der Preis in Kilo (oder umgekehrt). Trag ein, wie viel 1 Stück wiegt.',
+    'De hoeveelheid past niet bij de opbrengst van het basisrecept (bijvoorbeeld gram tegenover liter). Vul bij het basisrecept in hoeveel 1 liter weegt.':
+      'Die Menge passt nicht zur Ausbeute des Grundrezepts (zum Beispiel Gramm gegenüber Liter). Trag beim Grundrezept ein, wie viel 1 Liter wiegt.',
+    'Vul in hoeveel deze eenheid weegt.': 'Trag ein, wie viel diese Einheit wiegt.',
+    'Het basisrecept is zelf nog niet compleet. Open het en vul daar de ontbrekende prijzen in.':
+      'Das Grundrezept selbst ist noch nicht vollständig. Öffne es und trag dort die fehlenden Preise ein.',
+    'Het basisrecept heeft geen opbrengst die Savour kan lezen, zoals "2 liter" of "10 porties".':
+      'Das Grundrezept hat keine Ausbeute, die Savour lesen kann, etwa „2 Liter“ oder „10 Portionen“.',
+    'Dit basisrecept gebruikt dit recept zelf weer. Savour telt het daarom niet mee.':
+      'Dieses Grundrezept verwendet wiederum dieses Rezept. Savour zählt es daher nicht mit.',
+    'Prijs of product aanpassen': 'Preis oder Produkt ändern',
+    'Prijs invullen': 'Preis eintragen',
+    'Gewicht per liter invullen': 'Gewicht pro Liter eintragen',
+    'Weer gewoon meetellen': 'Wieder normal mitzählen',
+    'Telt niet mee': 'Zählt nicht mit',
+    'Vast bedrag': 'Fester Betrag',
+    'Vast bedrag voor deze regel in het hele recept (zonder btw), bijvoorbeeld 0,10 voor wat zout en peper.':
+      'Fester Betrag für diese Zeile im ganzen Rezept (ohne MwSt.), zum Beispiel 0,10 für etwas Salz und Pfeffer.',
+    'Vul een bedrag in, bijvoorbeeld 0,10.': 'Gib einen Betrag ein, zum Beispiel 0,10.',
+    'Hoeveel kilo weegt 1 liter van dit basisrecept? Bijvoorbeeld 1 voor een saus of fond, 1,3 voor een siroop.':
+      'Wie viel Kilo wiegt 1 Liter dieses Grundrezepts? Zum Beispiel 1 für eine Sauce oder einen Fond, 1,3 für einen Sirup.',
+    'Vul een getal in, bijvoorbeeld 1,05.': 'Gib eine Zahl ein, zum Beispiel 1,05.',
+    'Prijs en product': 'Preis und Produkt',
+    'Geen leverancier': 'Kein Lieferant',
+    'Nieuwe leverancier…': 'Neuer Lieferant…',
+    Prijshistorie: 'Preisverlauf',
+    'Gescheiden door komma’s. Elke naam koppelt de ingrediëntregels met die naam aan deze prijs.':
+      'Durch Kommas getrennt. Jeder Name verknüpft die Zutatenzeilen mit diesem Namen mit diesem Preis.',
+    'Nieuwe prijs (de oude blijft bewaard)': 'Neuer Preis (der alte bleibt gespeichert)',
+    Prijs: 'Preis',
+    Leverancier: 'Lieferant',
+    'Verpakking zoals op de factuur': 'Gebinde wie auf der Rechnung',
+    'Bijv. doos 6 × 1 kg, fles 0,75 l, per stuk': 'Z. B. Karton 6 × 1 kg, Flasche 0,75 l, pro Stück',
+    Inhoud: 'Inhalt',
+    'Prijs zonder btw (€)': 'Preis ohne MwSt. (€)',
+    'Prijs zonder btw': 'Preis ohne MwSt.',
+    'Laat de prijs leeg om niets te veranderen.': 'Lass den Preis leer, um nichts zu ändern.',
+    'Geldig vanaf': 'Gültig ab',
+    'Leeg: Savour rekent met 100% en zegt dat erbij.': 'Leer: Savour rechnet mit 100 % und sagt das dazu.',
+    Gangbaar: 'Üblich',
+    '1 stuk weegt (g)': '1 Stück wiegt (g)',
+    '1 liter weegt (kg)': '1 Liter wiegt (kg)',
+    'weegt (g)': 'wiegt (g)',
+    'Alleen nodig als het recept in stuks of lepels rekent en de prijs in kilo’s (of andersom). Savour vult dit nooit zelf in.':
+      'Nur nötig, wenn das Rezept in Stück oder Löffeln rechnet und der Preis in Kilo (oder umgekehrt). Savour trägt das nie selbst ein.',
+    'Product verwijderen': 'Produkt löschen',
+    'Vul een naam in.': 'Gib einen Namen ein.',
+    'Controleer de getallen: opbrengst tussen 1 en 100%, gewichten groter dan 0.':
+      'Prüfe die Zahlen: Ausbeute zwischen 1 und 100 %, Gewichte größer als 0.',
+    'Vul een prijs in, bijvoorbeeld 18,90.': 'Gib einen Preis ein, zum Beispiel 18,90.',
+    'Vul de inhoud van de verpakking in, bijvoorbeeld 6 kg.': 'Gib den Inhalt des Gebindes ein, zum Beispiel 6 kg.',
+    'Deze prijs verwijderen? Gebruik dit alleen voor een vergissing: een nieuwe prijs voeg je toe, dan blijft de oude bewaard.':
+      'Diesen Preis löschen? Nur bei einem Versehen: Einen neuen Preis fügst du hinzu, dann bleibt der alte gespeichert.',
+    'Product en alle prijzen verwijderen? Je recepten veranderen niet.':
+      'Produkt und alle Preise löschen? Deine Rezepte ändern sich nicht.',
+    'Naam van de leverancier': 'Name des Lieferanten',
+    'Korting die je bij deze leverancier hebt afgesproken, in procenten. Leeg of 0: geen korting.':
+      'Rabatt, den du mit diesem Lieferanten vereinbart hast, in Prozent. Leer oder 0: kein Rabatt.',
+    'Vul een percentage tussen 0 en 99 in.': 'Gib einen Prozentsatz zwischen 0 und 99 ein.',
+    'De foodcost calculator staat klaar, maar de database is nog niet bijgewerkt. Probeer het later nog eens.':
+      'Der Kalkulator ist bereit, aber die Datenbank ist noch nicht aktualisiert. Versuch es später noch einmal.',
+    'Foodcost per gerecht': 'Wareneinsatz pro Gericht',
+    'Savour rekent de kostprijs van je gerechten uit met de recepten die er al staan: per portie, door basisrecepten heen, met je eigen inkoopprijzen en korting. Een ontbrekende prijs telt nooit als € 0. Alleen jij ziet je prijzen.':
+      'Savour rechnet den Wareneinsatz deiner Gerichte mit den vorhandenen Rezepten aus: pro Portion, über Grundrezepte hinweg, mit deinen eigenen Einkaufspreisen und Rabatten. Ein fehlender Preis zählt nie als 0 €. Nur du siehst deine Preise.',
+    Gerechten: 'Gerichte',
+    'Met prijzen': 'Mit Preisen',
+    'Niet compleet': 'Nicht vollständig',
+    'Boven doel': 'Über Ziel',
+    'Nog zonder prijzen': 'Noch ohne Preise',
+    'Nog geen prijzen. Begin bij Ingrediënten: daar staan de ingrediënten die het vaakst in je recepten voorkomen. Of open een recept en klik bij Kostprijs op een regel.':
+      'Noch keine Preise. Fang bei Zutaten an: Dort stehen die Zutaten, die am häufigsten in deinen Rezepten vorkommen. Oder öffne ein Rezept und klick unter Wareneinsatz auf eine Zeile.',
+    'Naar ingrediënten': 'Zu den Zutaten',
+    Verkoopprijs: 'Verkaufspreis',
+    open: 'offen',
+    'boven doel': 'über Ziel',
+    'Geen recepten in deze lijst.': 'Keine Rezepte in dieser Liste.',
+    'Nog in te vullen': 'Noch einzutragen',
+    'Het vaakst gebruikt bovenaan: daar levert een prijs het meeste op.':
+      'Am häufigsten verwendet oben: Dort bringt ein Preis am meisten.',
+    recept: 'Rezept',
+    recepten: 'Rezepte',
+    'prijs invullen': 'Preis eintragen',
+    'geen hoeveelheid': 'keine Menge',
+    'gewicht per liter?': 'Gewicht pro Liter?',
+    'gewicht per stuk?': 'Gewicht pro Stück?',
+    '^gewicht per (.+)\\?$': 'Gewicht pro $1?',
+    'omrekening?': 'Umrechnung?',
+    'basisrecept niet compleet': 'Grundrezept unvollständig',
+    'opbrengst basisrecept?': 'Ausbeute Grundrezept?',
+    kring: 'Kreislauf',
+    'telt niet mee': 'zählt nicht',
+    'Je prijzen': 'Deine Preise',
+    'Prijslijst inladen': 'Preisliste laden',
+    'Product toevoegen': 'Produkt hinzufügen',
+    Inkoop: 'Einkauf',
+    'Per eenheid': 'Pro Einheit',
+    'geen prijs': 'kein Preis',
+    'Nog geen prijzen.': 'Noch keine Preise.',
+    'Leverancier toevoegen': 'Lieferant hinzufügen',
+    'De korting die je met een leverancier hebt afgesproken, telt bij elke prijs van die leverancier. De lijstprijs blijft zo herkenbaar.':
+      'Der mit einem Lieferanten vereinbarte Rabatt gilt für jeden Preis dieses Lieferanten. So bleibt der Listenpreis erkennbar.',
+    korting: 'Rabatt',
+    'geen korting': 'kein Rabatt',
+    prijs: 'Preis',
+    prijzen: 'Preise',
+    'Nog geen leveranciers.': 'Noch keine Lieferanten.',
+    'Standaard voor al je gerechten': 'Standard für alle deine Gerichte',
+    '30% is netjes voor fine dining; banqueting en grote aantallen zitten vaak lager. Per gerecht kun je een ander doel kiezen.':
+      '30 % ist gut für Fine Dining; Bankett und große Mengen liegen oft niedriger. Pro Gericht kannst du ein anderes Ziel wählen.',
+    'Btw op eten (%)': 'MwSt. auf Speisen (%)',
+    'Savour rekent altijd zonder btw. De btw gebruikt het alleen om de prijs op de kaart te tonen.':
+      'Savour rechnet immer ohne MwSt. Die MwSt. nutzt es nur, um den Preis auf der Karte zu zeigen.',
+    'Menu’s': 'Menüs',
+    'Menu’s en kaarten': 'Menüs und Karten',
+    'Menu maken': 'Menü erstellen',
+    'Een kaart: losse gerechten met hun verkoopprijs, en met je verkoopcijfers de menu engineering. Een arrangement: een vaste prijs voor alle gangen samen.':
+      'Eine Karte: einzelne Gerichte mit Verkaufspreis, und mit deinen Verkaufszahlen das Menu Engineering. Ein Menü: ein fester Preis für alle Gänge zusammen.',
+    'Nog geen menu’s.': 'Noch keine Menüs.',
+    'Naam van het menu of de kaart': 'Name des Menüs oder der Karte',
+    'Wat voor menu?': 'Was für ein Menü?',
+    'Losse gerechten, met menu engineering': 'Einzelne Gerichte, mit Menu Engineering',
+    Arrangement: 'Menü',
+    'Vaste prijs voor alle gangen samen': 'Fester Preis für alle Gänge zusammen',
+    gerecht: 'Gericht',
+    gerechten: 'Gerichte',
+    'Gerecht toevoegen': 'Gericht hinzufügen',
+    'porties?': 'Portionen?',
+    'Kostprijs arrangement': 'Wareneinsatz Menü',
+    'Voeg de gangen toe.': 'Füge die Gänge hinzu.',
+    'prijs?': 'Preis?',
+    Gerecht: 'Gericht',
+    Marge: 'Marge',
+    Verkocht: 'Verkauft',
+    'Menu engineering volgens Kasavana en Smith: populair is minstens 70% van een gelijk aandeel':
+      'Menu Engineering nach Kasavana und Smith: beliebt ist mindestens 70 % eines gleichen Anteils',
+    'van de verkoop': 'des Verkaufs',
+    'winstgevend is een marge van minstens het gewogen gemiddelde':
+      'profitabel ist eine Marge von mindestens dem gewichteten Durchschnitt',
+    'populair en winstgevend: zo laten': 'beliebt und profitabel: so lassen',
+    'populair, weinig marge: kijk naar portie of prijs': 'beliebt, wenig Marge: Portion oder Preis prüfen',
+    'winstgevend, weinig verkocht: betere plek of beschrijving':
+      'profitabel, wenig verkauft: bessere Platzierung oder Beschreibung',
+    'weinig verkocht en weinig marge: vervangen?': 'wenig verkauft und wenig Marge: ersetzen?',
+    'gerecht telt nog niet mee: kostprijs niet compleet of geen verkoopprijs.':
+      'Gericht zählt noch nicht: Wareneinsatz unvollständig oder kein Verkaufspreis.',
+    'gerechten tellen nog niet mee: kostprijs niet compleet of geen verkoopprijs.':
+      'Gerichte zählen noch nicht: Wareneinsatz unvollständig oder kein Verkaufspreis.',
+    'Vul per gerecht in hoe vaak het verkocht is (bijvoorbeeld uit je kassa over een maand). Dan deelt Savour je kaart in: Stars, Plowhorses, Puzzles en Dogs.':
+      'Trag pro Gericht ein, wie oft es verkauft wurde (zum Beispiel aus deiner Kasse über einen Monat). Dann teilt Savour deine Karte ein: Stars, Plowhorses, Puzzles und Dogs.',
+    'Voeg gerechten toe.': 'Füge Gerichte hinzu.',
+    'Dit gerecht staat al in dit menu.': 'Dieses Gericht ist schon in diesem Menü.',
+    'Vul een aantal in, bijvoorbeeld 120.': 'Gib eine Anzahl ein, zum Beispiel 120.',
+    'Prijs van het arrangement per persoon, zonder btw': 'Preis des Menüs pro Person, ohne MwSt.',
+    'Naam aanpassen': 'Namen ändern',
+    'Periode van de verkoopcijfers': 'Zeitraum der Verkaufszahlen',
+    'Menu archiveren': 'Menü archivieren',
+    'Over welke periode gaan de verkoopcijfers? Bijvoorbeeld: november 2026':
+      'Welchen Zeitraum umfassen die Verkaufszahlen? Zum Beispiel: November 2026',
+    'Dit menu archiveren? Er wordt niets verwijderd.': 'Dieses Menü archivieren? Es wird nichts gelöscht.',
+    'Kaart (voorbeeld)': 'Karte (Beispiel)',
+    Groothandel: 'Großhändler',
+    'Grondstoffen vandaag': 'Waren heute',
+    'Alleen onderdelen met een gekoppeld recept en een portie per couvert tellen mee.':
+      'Nur Posten mit verknüpftem Rezept und einer Portion pro Gedeck zählen.',
+    'onderdeel telt niet mee.': 'Posten zählt nicht.',
+    'onderdelen tellen niet mee.': 'Posten zählen nicht.',
+    'recept is nog niet compleet.': 'Rezept ist noch nicht vollständig.',
+    'recepten zijn nog niet compleet.': 'Rezepte sind noch nicht vollständig.',
+    'Alleen jij ziet deze bedragen.': 'Nur du siehst diese Beträge.',
+    'Een prijslijst van je leverancier als Excel (.xlsx) of CSV, of geplakt uit een e-mail. Savour leest de kolommen; daarna keur je elke regel zelf goed. Er wordt niets opgeslagen voordat jij dat doet.':
+      'Eine Preisliste deines Lieferanten als Excel (.xlsx) oder CSV, oder aus einer E-Mail eingefügt. Savour liest die Spalten; danach genehmigst du jede Zeile selbst. Nichts wird gespeichert, bevor du das tust.',
+    'Of plak de lijst hier': 'Oder füge die Liste hier ein',
+    'Dit bestand kon niet worden geopend. Sla het opnieuw op als .xlsx of .csv, of plak de tekst.':
+      'Diese Datei konnte nicht geöffnet werden. Speichere sie neu als .xlsx oder .csv, oder füge den Text ein.',
+    'Plak eerst de prijslijst.': 'Füge zuerst die Preisliste ein.',
+    'geplakte tekst': 'eingefügter Text',
+    'Savour vond geen regels in deze lijst.': 'Savour hat keine Zeilen in dieser Liste gefunden.',
+    '^Kolom (\\d+): (.*)$': 'Spalte $1: $2',
+    'verpakking?': 'Gebinde?',
+    'nieuw product': 'neues Produkt',
+    'Prijslijst controleren': 'Preisliste prüfen',
+    'Kijk na wat Savour las. Aangevinkt wordt opgeslagen als nieuwe prijs; de oude prijzen blijven bewaard. Vink alleen aan wat klopt. Een regel zonder leesbare verpakking kan niet: vul die prijs met de hand in.':
+      'Prüfe, was Savour gelesen hat. Angehakte Zeilen werden als neuer Preis gespeichert; die alten Preise bleiben erhalten. Hak nur an, was stimmt. Eine Zeile ohne lesbares Gebinde geht nicht: Trag diesen Preis von Hand ein.',
+    Verpakking: 'Gebinde',
+    'Prijzen in deze lijst': 'Preise in dieser Liste',
+    '^met ([\\d.,]+%) btw \\(Savour haalt die eraf\\)$': 'inkl. $1 MwSt. (Savour rechnet sie heraus)',
+    'Alles met verpakking aanvinken': 'Alle mit Gebinde anhaken',
+    'Niets aanvinken': 'Nichts anhaken',
+    'Alleen de eerste 400 regels staan hier.': 'Hier stehen nur die ersten 400 Zeilen.',
+    'prijs opslaan': 'Preis speichern',
+    'prijzen opslaan': 'Preise speichern',
+    '^(\\d+) prijs opgeslagen · (\\d+) gerecht(?:en)? duurder · (\\d+) boven doel$':
+      '$1 Preis gespeichert · $2 Gericht(e) teurer · $3 über Ziel',
+    '^(\\d+) prijzen opgeslagen · (\\d+) gerecht(?:en)? duurder · (\\d+) boven doel$':
+      '$1 Preise gespeichert · $2 Gericht(e) teurer · $3 über Ziel',
+    'Ingeladen prijslijsten': 'Geladene Preislisten',
+    'Opslaan lukt alleen met Savour Pro.': 'Speichern geht nur mit Savour Pro.',
+    'Verwijderen lukte niet. Probeer het opnieuw.': 'Löschen hat nicht geklappt. Versuch es noch einmal.',
+    stuk: 'Stück',
+    stuks: 'Stück',
+    Leveranciers: 'Lieferanten',
+    'Je hebt alle recepten weggehaald. Er wordt niets opgeslagen.':
+      'Du hast alle Rezepte entfernt. Es wird nichts gespeichert.',
+    'In de proefweek leest de AI tot 15 imports.': 'In der Testwoche liest die KI bis zu 15 Importe.',
+    'MEP-lijsten maken en beheren': 'MEP-Listen erstellen und verwalten',
+    'Afvinken op een MEP-lijst in een keukenteam': 'Auf einer MEP-Liste im Küchenteam abhaken',
+    proefperiode: 'Testphase',
+    'Eerst leest de Savour-lezer alles, gratis. Alleen waar die twijfelt, leest de AI automatisch na: alleen dat telt mee.':
+      'Zuerst liest der Savour-Leser alles, kostenlos. Nur wo er unsicher ist, liest die KI automatisch nach: nur das zählt.',
+    'Met een account ga je akkoord met:': 'Mit einem Konto stimmst du zu:',
+    'Savour vond alleen kopjes, geen onderdelen. Zet elk onderdeel op een eigen regel of in een eigen cel, bijvoorbeeld "gravlax 60 g", en probeer het opnieuw.':
+      'Savour hat nur Überschriften gefunden, keine Posten. Setze jeden Posten in eine eigene Zeile oder Zelle, zum Beispiel "Gravlax 60 g", und versuche es noch einmal.',
+    Overslaan: 'Überspringen',
+    'Alleen de nieuwe recepten opslaan. Je bestaande recepten blijven zoals ze zijn.':
+      'Nur die neuen Rezepte speichern. Deine bestehenden Rezepte bleiben, wie sie sind.',
+    'Alleen de gewijzigde opslaan': 'Nur die geänderten speichern',
+    'Recepten met dezelfde naam maar een andere inhoud komen naast het bestaande recept; precies dezelfde sla je over.':
+      'Rezepte mit gleichem Namen, aber anderem Inhalt kommen neben das bestehende Rezept; genau gleiche werden übersprungen.',
+    'Ze komen er dan nog een keer bij, naast het bestaande recept.':
+      'Sie kommen dann noch einmal dazu, neben das bestehende Rezept.',
+    '1 recept staat al in je receptenboek': '1 Rezept ist schon in deinem Rezeptbuch',
+    'Dit recept': 'Dieses Rezept',
+    'Dit recept niet opslaan? Het verdwijnt uit deze import.':
+      'Dieses Rezept nicht speichern? Es verschwindet aus diesem Import.',
+    'Niet opslaan': 'Nicht speichern',
+    'Dit bestand kon niet worden geopend. Misschien is het beschadigd of geen echt Excel- of Word-bestand. Open het in Excel of Word, sla het opnieuw op en probeer het nog eens. Plakken van de tekst kan ook.':
+      'Diese Datei konnte nicht geöffnet werden. Vielleicht ist sie beschädigt oder keine echte Excel- oder Word-Datei. Öffne sie in Excel oder Word, speichere sie neu und versuche es noch einmal. Du kannst den Text auch einfügen.',
+    'Dit bestand kon niet worden geopend. Misschien is het beschadigd. Open het, sla het opnieuw op en probeer het nog eens.':
+      'Diese Datei konnte nicht geöffnet werden. Vielleicht ist sie beschädigt. Öffne sie, speichere sie neu und versuche es noch einmal.',
+    'Savour zoekt bij elk ingrediënt zelf de allergenen op. Je hoeft niets te doen; aanpassen mag altijd.':
+      'Savour sucht die Allergene für jede Zutat selbst heraus. Du musst nichts tun; anpassen kannst du immer.',
+    'Savour zoekt bij elk ingrediënt in je recepten zelf de allergenen op en telt ze per recept op, ook via basisrecepten. Je hoeft niets te doen. De allergenen komen ook op je prints.':
+      'Savour sucht die Allergene jeder Zutat in deinen Rezepten selbst heraus und zählt sie pro Rezept zusammen, auch über Grundrezepte. Du musst nichts tun. Die Allergene erscheinen auch auf deinen Ausdrucken.',
+    'Savour kent 1 ingrediënt nog niet.': 'Savour kennt 1 Zutat noch nicht.',
+    'Kan per merk verschillen': 'Kann je nach Marke abweichen',
+    'kan per merk verschillen': 'kann je nach Marke abweichen',
+    'Controleer het etiket van jouw merk.': 'Prüfe das Etikett deiner Marke.',
+    'Door Savour ingevuld uit de Savour-lijst. Aanpassen mag altijd.':
+      'Von Savour aus der Savour-Liste ausgefüllt. Anpassen kannst du immer.',
+    'Kent Savour nog niet': 'Kennt Savour noch nicht',
+    '1 ingrediënt heeft een naam in een andere taal': '1 Zutat hat einen Namen in einer anderen Sprache',
+    'Namen omzetten': 'Namen umwandeln',
+    'Namen omzetten naar je eigen taal?': 'Namen in deine eigene Sprache umwandeln?',
+    'De oude naam blijft bewaard als andere schrijfwijze. Allergenen en koppelingen veranderen niet.':
+      'Der alte Name bleibt als andere Schreibweise erhalten. Allergene und Verknüpfungen ändern sich nicht.',
+    Omzetten: 'Umwandeln',
+    '1 naam omgezet': '1 Name umgewandelt',
     'Hoe wil je printen?': 'Wie möchtest du drucken?',
     'A4 staand': 'A4 Hochformat',
     'A4 liggend': 'A4 Querformat',
@@ -59,10 +523,10 @@ window.SAVOUR_I18N.de = {
       'Eine MEP-Liste im Küchenteam sieht das ganze Team. Was ein Kollege abhakt, siehst du sofort, mit Name und Uhrzeit. Abhaken darf jeder, auch ohne Savour Pro. Ohne Internet bleibt, was du antippst, stehen und wird gesendet, sobald du wieder Verbindung hast.',
     'Heb je je lijst al in Excel, Word of op papier? Kies Importeren. Savour deelt hem in en jij kijkt alles na voordat het wordt opgeslagen. Een foto leest de AI, met Savour Pro.':
       'Hast du deine Liste schon in Excel, Word oder auf Papier? Wähle Importieren. Savour teilt sie auf und du prüfst alles, bevor es gespeichert wird. Ein Foto liest die KI, mit Savour Pro.',
-    'Print een lege lijst op één A4, zoals je Excel-lijst, of met de couverts en hoeveelheden van vandaag. Met Savour Pro staat het logo van je restaurant erop.':
-      'Druck eine leere Liste auf ein A4-Blatt, wie deine Excel-Liste, oder mit den Gedecken und Mengen von heute. Mit Savour Pro steht das Logo deines Restaurants darauf.',
-    'Met een gratis account maak je één MEP-lijst. Met Savour Pro maak en beheer je zoveel lijsten als je wilt. Afvinken en printen blijft gratis.':
-      'Mit einem kostenlosen Konto erstellst du eine MEP-Liste. Mit Savour Pro erstellst und verwaltest du so viele Listen, wie du willst. Abhaken und Drucken bleiben kostenlos.',
+    'Print de lijst op één A4, staand of liggend, met hokjes om af te vinken, net als je Excel-lijst. Datum en couverts staan er niet op, zodat je hem elke dag kunt gebruiken. Met Savour Pro staat het logo van je restaurant erop.':
+      'Druck die Liste auf ein A4-Blatt, hoch oder quer, mit Kästchen zum Abhaken, genau wie deine Excel-Liste. Datum und Gedecke stehen nicht darauf, so kannst du sie jeden Tag nutzen. Mit Savour Pro steht das Logo deines Restaurants darauf.',
+    'MEP-lijsten maken en beheren kan met Savour Pro. Afvinken kan iedereen in het keukenteam, ook met een gratis account. Stop je met Pro, dan blijven je lijsten bewaard.':
+      'MEP-Listen erstellen und verwalten geht mit Savour Pro. Abhaken kann jeder im Küchenteam, auch mit einem kostenlosen Konto. Hörst du mit Pro auf, bleiben deine Listen erhalten.',
     'MEP-lijsten worden nog ingericht. Probeer het straks opnieuw.':
       'MEP-Listen werden noch eingerichtet. Versuch es gleich noch einmal.',
     'Dit mag je in deze lijst niet aanpassen. Vraag de eigenaar van het keukenteam of kijk bij Savour Pro.':
@@ -1384,8 +1848,8 @@ window.SAVOUR_I18N.de = {
       'Diese .doc-Datei konnte nicht gelesen werden. Speichere sie in Word als .docx und versuche es erneut.',
     'Recept kon niet worden verwijderd; probeer het opnieuw':
       'Rezept konnte nicht gelöscht werden; bitte versuche es erneut',
-    'Bij elk recept van een collega in het keukenteam zie je “Toevoegen aan mijn recepten”. Je krijgt een eigen kopie in je bibliotheek die je zelf kunt aanpassen; het origineel blijft van de maker.':
-      'Bei jedem Rezept eines Kollegen im Küchenteam siehst du „Zu meinen Rezepten hinzufügen“. Du bekommst eine eigene Kopie in deiner Bibliothek, die du anpassen kannst; das Original bleibt beim Ersteller.',
+    'Bij een recept van een collega in het keukenteam kies je ⋯ → “Kopie naar mijn recepten” (Savour Pro). Je krijgt een eigen kopie in je bibliotheek die je zelf kunt aanpassen; het origineel blijft van de maker.':
+      'Bei einem Rezept eines Kollegen im Küchenteam wählst du ⋯ → „In meine Rezepte kopieren“ (Savour Pro). Du bekommst eine eigene Kopie in deiner Bibliothek, die du anpassen kannst; das Original bleibt beim Ersteller.',
     'Het blijft gewoon in de eigen recepten van de maker.': 'Es bleibt einfach in den eigenen Rezepten des Erstellers.',
     'Recept uit keukenteam gehaald; de maker houdt het in de eigen recepten':
       'Rezept aus dem Küchenteam entfernt; der Ersteller behält es in seinen eigenen Rezepten',
@@ -2608,9 +3072,69 @@ window.SAVOUR_I18N.de = {
       'Savour Pro für alle in deiner Küche, damit alle Rezepte hinzufügen und bearbeiten können. Für 5, 10 oder 25 Personen.',
     'De 14 allergenen bij je eigen recepten': 'Die 14 Allergene bei deinen eigenen Rezepten',
     'Allergenen zien in een keukenteam van een eigenaar met Pro':
-      'Allergene sehen in einem Küchenteam, dessen Inhaber Pro hat'
+      'Allergene sehen in einem Küchenteam, dessen Inhaber Pro hat',
+    'Je recepten openen zonder internet': 'Rezepte ohne Internet öffnen',
+    'Werkt Savour zonder internet?': 'Funktioniert Savour ohne Internet?',
+    'Ja, en dat is gratis. Recepten die je eenmaal hebt geopend, lees je ook in de koelcel of op locatie. Zet Savour op je beginscherm, dan opent het als een app. Wat je zonder verbinding afvinkt op een MEP-lijst, gaat mee zodra je weer online bent.':
+      'Ja, und das ist kostenlos. Rezepte, die du einmal geöffnet hast, liest du auch im Kühlraum oder vor Ort. Leg Savour auf deinen Startbildschirm, dann öffnet es sich wie eine App. Was du ohne Verbindung auf einer MEP-Liste abhakst, geht mit, sobald du wieder online bist.',
+    'Voor wie is Savour?': 'Für wen ist Savour?',
+    'Voor de professionele keuken, met dezelfde prijzen voor iedereen:':
+      'Für die Profiküche, mit denselben Preisen für alle:',
+    Koks: 'Köche',
+    'Patissiers en banketbakkers': 'Patissiers und Konditoren',
+    Keukenbrigades: 'Küchenbrigaden',
+    'Cateraars en events': 'Caterer und Events',
+    'Bartenders en barista’s': 'Bartender und Baristas'
   },
   patterns: [
+    [
+      '^(\\d+) recepten uit een eerdere import staan nu bij je concepten$',
+      '$1 Rezepte aus einem früheren Import stehen jetzt bei deinen Entwürfen'
+    ],
+    [
+      '^(\\d+) recepten in concept: nog nakijken en goedkeuren\\.$',
+      '$1 Rezepte als Entwurf: noch prüfen und freigeben.'
+    ],
+    ['^(\\d+) recepten goedkeuren\\?$', '$1 Rezepte freigeben?'],
+    ['^(\\d+) recepten goedgekeurd$', '$1 Rezepte freigegeben'],
+    [
+      '^(\\d+) recepten in concept niet meegeprint: keur ze eerst goed\\.$',
+      '$1 Rezepte als Entwurf nicht gedruckt: gib sie zuerst frei.'
+    ],
+    [
+      '^(\\d+) recepten in concept niet meegenomen: keur ze eerst goed\\.$',
+      '$1 Rezepte als Entwurf nicht mitgenommen: gib sie zuerst frei.'
+    ],
+    [
+      '^Nog (\\d+) recepten in concept\\. Bekijk en keur goed\\.$',
+      'Noch $1 Rezepte als Entwurf. Ansehen und freigeben.'
+    ],
+    [
+      '^(\\d+) recepten van een AI-import wachten nog op je\\.$',
+      '$1 Rezepte aus einem KI-Import warten noch auf dich.'
+    ],
+    ['^Je bent toegevoegd aan keukenteam (.+)\\.$', 'Du wurdest zum Küchenteam $1 hinzugefügt.'],
+    ['^Je proefperiode Pro loopt over (\\d+) dagen af\\.$', 'Deine Pro-Testphase endet in $1 Tagen.'],
+    ['^Meldingen \\((\\d+)\\)$', 'Benachrichtigungen ($1)'],
+    [
+      '^In de proefperiode bewaar je tot (\\d+) recepten \\(nog (\\d+)\\)\\.$',
+      'In der Testphase speicherst du bis zu $1 Rezepte (noch $2).'
+    ],
+    ['^(\\d+) recepten staan al in je receptenboek$', '$1 Rezepte sind schon in deinem Rezeptbuch'],
+    [
+      '^(\\d+) recepten opgeslagen · (\\d+) overgeslagen \\(stond(?:en)? er al\\)$',
+      '$1 Rezepte gespeichert · $2 übersprungen (schon vorhanden)'
+    ],
+    ['^Savour kent (\\d+) ingrediënten nog niet\\.$', 'Savour kennt $1 Zutaten noch nicht.'],
+    [
+      '^(\\d+) ingrediënten hebben een naam in een andere taal$',
+      '$1 Zutaten haben einen Namen in einer anderen Sprache'
+    ],
+    ['^(\\d+) namen omgezet$', '$1 Namen umgewandelt'],
+    [
+      "^(\\d+) bestand(?:en)? overgeslagen: dit soort bestand( \\(.+\\))? kan Savour niet lezen\\. Recepten lezen gaat uit PDF, Word, tekst, foto's, webpagina's en exports van recepten-apps\\.$",
+      '$1 Datei(en) übersprungen: Diese Art Datei$2 kann Savour nicht lesen. Rezepte liest Savour aus PDF, Word, Text, Fotos, Webseiten und Exporten von Rezept-Apps.'
+    ],
     ['^Opgeslagen (\\d{1,2}:\\d{2})$', 'Gespeichert $1'],
     ['^(\\d+) kaarten · (\\d+) onderdelen$', '$1 Karten · $2 Posten'],
     ['^1 kaart · (\\d+) onderdelen$', '1 Karte · $1 Posten'],

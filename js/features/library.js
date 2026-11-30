@@ -60,6 +60,7 @@ function recipeRowHtml(r, i, context) {
     String(i + 1).padStart(3, '0') +
     '</span><span class="savour-v13-name">' +
     esc(title) +
+    (r.concept ? ' <span class="concept-label">' + esc(t('Concept · nog controleren')) + '</span>' : '') +
     '</span><button class="savour-v27-favorite" title="' +
     (fav ? 'Verwijder uit favorieten' : 'Toevoegen aan favorieten') +
     '" aria-label="' +
@@ -105,6 +106,7 @@ function renderRecipes() {
   $('recipes')?.classList.toggle('library-empty', !demoMode && !recipes.length);
   renderStartChecklist();
   renderRecipeProHint();
+  renderConceptBar();
   renderCategoryBar();
   renderRecipeList(filteredLibraryRecipes(), 'recipeGrid', 'recipeCount', 'library');
 }
@@ -136,7 +138,49 @@ function filteredLibraryRecipes() {
     );
   }
   if (activeCat) list = list.filter(r => r.category === activeCat);
+  if (showOnlyConcepts) list = list.filter(r => r.concept);
   return filterByAlphabet(list, 'library');
+}
+
+// ---- Concepten (gelezen, nog niet goedgekeurd; import.js) ----
+// Rustige balk boven de lijst: hoeveel concepten er zijn, met een knop om alleen die te tonen en alles goed te keuren.
+let showOnlyConcepts = false;
+
+function renderConceptBar() {
+  const host = $('conceptBar');
+  if (!host) return;
+  const n = conceptRecipes().length;
+  if (!n) showOnlyConcepts = false;
+  host.innerHTML = n
+    ? `<div class="concept-bar${showOnlyConcepts ? ' is-on' : ''}"><span class="concept-label">${esc(t('Concept'))}</span><span class="concept-bar-text">${esc(n === 1 ? t('1 recept in concept: nog nakijken en goedkeuren.') : t(`${n} recepten in concept: nog nakijken en goedkeuren.`))}</span><span class="concept-bar-actions">${showOnlyConcepts ? `<button type="button" class="btn small gold" onclick="approveAllConcepts()">${esc(t('Alles goedkeuren'))}</button><button type="button" class="btn small" onclick="showConcepts(false)">${esc(t('Alle recepten'))}</button>` : `<button type="button" class="btn small gold" onclick="showConcepts(true)">${esc(t('Bekijken'))}</button>`}</span></div>`
+    : '';
+}
+
+function showConcepts(on = true) {
+  if (!$('recipes')?.classList.contains('active')) go('recipes');
+  showOnlyConcepts = !!on && conceptRecipes().length > 0;
+  if (showOnlyConcepts) {
+    activeCat = '';
+    if (window.savourAlphabet) window.savourAlphabet.library = '';
+  }
+  renderRecipes();
+}
+
+// Alle concepten in één keer goedkeuren: eerst vragen, want de kok zegt daarmee dat ze kloppen.
+async function approveAllConcepts() {
+  const list = conceptRecipes();
+  if (!list.length) return;
+  const ok = await askConfirm(
+    `${list.length === 1 ? t('1 recept goedkeuren?') : t(`${list.length} recepten goedkeuren?`)}
+
+${t('Heb je ze nagekeken? Daarna staan ze gewoon in je receptenboek en kun je ze delen, printen en exporteren.')}`,
+    { confirmLabel: t('Goedkeuren') }
+  );
+  if (!ok) return;
+  const n = await approveConcepts(list.map(r => r.id));
+  if (n) toast(n === 1 ? t('1 recept goedgekeurd') : t(`${n} recepten goedgekeurd`));
+  showOnlyConcepts = false;
+  renderRecipes();
 }
 
 function renderFavorites() {
@@ -387,10 +431,10 @@ function renderCategoryBar() {
   // Wat verborgen is, kun je met één klik terughalen.
   const back = [
     hideCats
-      ? `<button type="button" class="chip-toggle" onclick="toggleChipRow('categories')">＋ ${esc(t('Categorieën tonen'))}</button>`
+      ? `<button type="button" class="chip-toggle" onclick="toggleChipRow('categories')"><span aria-hidden="true">＋</span>&nbsp;<span>${esc(t('Categorieën tonen'))}</span></button>`
       : '',
     hideFolders && chosen.length
-      ? `<button type="button" class="chip-toggle folder-chips-back" onclick="toggleChipRow('folders')">＋ ${esc(t('Mappen tonen'))}</button>`
+      ? `<button type="button" class="chip-toggle folder-chips-back" onclick="toggleChipRow('folders')"><span aria-hidden="true">＋</span>&nbsp;<span>${esc(t('Mappen tonen'))}</span></button>`
       : ''
   ].join('');
   $('categoryBar').innerHTML = catRow + folderRow + (back ? `<div class="chip-hidden-row">${back}</div>` : '');

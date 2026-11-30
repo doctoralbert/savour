@@ -6,10 +6,24 @@
 // 2. Geïmporteerde bestanden ouder dan 60 dagen gaan uit de opslag (de rij in import_uploads blijft).
 // 3. Bestanden op de opruimlijst (storage_cleanup_queue: verwijderde recepten, kladjes en accounts) gaan weg.
 // 4. Het dagrapport van Claude (daily_reports) per mail naar het contactadres van Savour. Ook als losse taak
-//    (/api/admin?taak=rapport, 's avonds), zodat het rapport dezelfde avond binnenkomt.
+//    (/api/admin?taak=rapport, 's avonds), zodat het rapport dezelfde avond binnenkomt. Onder elk rapport staat de
+//    trend van Google en Bing (api/_lib/zoekmachines.js).
+// 5. De cijfers van Google Search Console en Bing Webmaster Tools ophalen en bewaren (seo_daily, seo_items).
+// 6. Herinneringsmail aan wie recepten in concept heeft of na een dag nog niets heeft (sendReminderMails).
 // Alleen te starten door Vercel Cron of met de geheime sleutel (CRON_SECRET), nooit door gewone bezoekers.
-import { hasServiceRole, select, update, remove, storageUpload, storageRemove } from './supabase-admin.js';
-import { sendMail, SAVOUR_CONTACT } from './mail.js';
+import {
+  hasServiceRole,
+  select,
+  insert,
+  update,
+  remove,
+  rpc,
+  listUsers,
+  storageUpload,
+  storageRemove
+} from './supabase-admin.js';
+import { sendMail, sendMailBatch, reminderMail, newsUnsubscribeUrl, SAVOUR_CONTACT } from './mail.js';
+import { fetchSearchStats, searchTrendText } from './zoekmachines.js';
 
 // Het rapport gaat naar het eigen contactadres van Savour (mail.js).
 const REPORT_TO = SAVOUR_CONTACT;
@@ -130,18 +144,147 @@ async function sendDailyReports() {
       throw e;
     })) || [];
   let sent = 0;
+  // Vindbaarheid (Google en Bing): dezelfde korte trend onder elk rapport, als er cijfers zijn.
+  const trend = rows.length ? await searchTrendText().catch(() => '') : '';
   for (const r of rows) {
-    const html = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#1d2422;max-width:720px"><h3 style="font-family:Georgia,serif;font-weight:500;margin:4px 0 8px">Wat er geconstateerd is</h3><div style="white-space:pre-wrap;line-height:1.6">${escHtml(r.body)}</div>${
+    const trendHtml = trend
+      ? `<h3 style="font-family:Georgia,serif;font-weight:500;margin:26px 0 8px">Vindbaarheid (Google en Bing)</h3><div style="white-space:pre-wrap;line-height:1.6">${escHtml(trend)}</div><p style="margin:8px 0 0;color:#5d6662;font-size:13px">Grafiek per land: savour.page/admin → Zoekmachines.</p>`
+      : '';
+    const html = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#1d2422;max-width:720px"><h3 style="font-family:Georgia,serif;font-weight:500;margin:4px 0 8px">Wat er geconstateerd is</h3><div style="white-space:pre-wrap;line-height:1.6">${escHtml(r.body)}</div>${trendHtml}${
       r.prompt
         ? `<h3 style="font-family:Georgia,serif;font-weight:500;margin:26px 0 8px">Opdracht voor Claude</h3><p style="margin:0 0 8px;color:#5d6662">Kopieer dit blok en stuur het naar Claude (telefoon of computer) om het aan te pakken.</p><pre style="white-space:pre-wrap;background:#f4f1ea;border:1px solid #e2dccf;border-radius:8px;padding:14px;font-size:13px;line-height:1.5">${escHtml(r.prompt)}</pre>`
         : ''
     }</div>`;
-    const text = `Wat er geconstateerd is\n\n${r.body}${r.prompt ? `\n\nOpdracht voor Claude (kopieer en stuur naar Claude):\n\n${r.prompt}` : ''}`;
+    const text = `Wat er geconstateerd is\n\n${r.body}${trend ? `\n\nVindbaarheid (Google en Bing)\n\n${trend}` : ''}${r.prompt ? `\n\nOpdracht voor Claude (kopieer en stuur naar Claude):\n\n${r.prompt}` : ''}`;
     await sendMail({ to: REPORT_TO, subject: r.subject, html, text });
     await update('daily_reports', `id=eq.${r.id}`, { sent_at: new Date().toISOString() });
     sent++;
   }
   return { sent };
+}
+
+// ---- Herinneringsmail (supabase/2026-11-30-concept-recepten.sql) ----
+// Wie recepten heeft die al langer dan 24 uur als concept staan, krijgt één mail per reeks: alleen opnieuw als er
+// concepten zijn bijgekomen na de vorige mail. Wie na een dag (account 1 tot 7 dagen oud) nog geen recept heeft,
+// krijgt één keer een mail. Nooit aan wie zich heeft afgemeld (zelfde lijst als de nieuwsbrief) of een
+// onbevestigd adres. Stand in admin_settings 'reminder_mail_mode': 'aan' = naar de gebruiker; anders (standaard)
+// testen: de mails gaan alleen naar het contactadres van Savour, met bovenaan voor wie ze bedoeld waren.
+export const REMINDER_MODE_KEY = 'reminder_mail_mode';
+const REMINDER_TEST_MAX = 5; // testmails per nacht, zodat het contactadres niet volloopt
+const DAY = 86400000;
+
+export async function reminderMode() {
+  const rows = await select('admin_settings', `key=eq.${REMINDER_MODE_KEY}&select=value`).catch(() => []);
+  return rows?.[0]?.value === 'aan' ? 'aan' : 'test';
+}
+
+function settingJsonList(rows) {
+  try {
+    const list = JSON.parse(rows?.[0]?.value || '[]');
+    return Array.isArray(list) ? list.map(String) : [];
+  } catch {
+    return [];
+  }
+}
+
+// Taal van de mail: wat de gebruiker in Savour koos (profiles.language), anders Engels buiten Nederland en België.
+function reminderLanguage(profile) {
+  if (['nl', 'en', 'de', 'es', 'fr'].includes(profile?.language)) return profile.language;
+  return profile?.country && !['NL', 'BE'].includes(profile.country) ? 'en' : 'nl';
+}
+
+// Wie nu een herinnering moet krijgen (zonder te versturen). Ook gebruikt voor het voorbeeld in /admin.
+export async function reminderCandidates(mode) {
+  const sentRows = await select(
+    'reminder_mails',
+    `select=user_id,kind,sent_at,test&test=eq.${mode === 'test'}&order=sent_at.desc&limit=20000`
+  );
+  const [users, profiles, optout, concepts, stats] = await Promise.all([
+    listUsers(),
+    select('profiles', 'select=id,name,language,country'),
+    select('admin_settings', 'key=eq.newsletter_optout&select=value').then(settingJsonList),
+    select('recipes', 'select=user_id,created_at&status=eq.concept&order=created_at.desc&limit=50000'),
+    rpc('savour_admin_user_stats', {})
+  ]);
+  const off = new Set(optout);
+  const profileOf = new Map((profiles || []).map(p => [p.id, p]));
+  const recipeCount = new Map((stats || []).map(s => [s.user_id, Number(s.recipes || 0)]));
+  const lastSent = new Map();
+  for (const r of sentRows || []) {
+    const key = `${r.user_id}:${r.kind}`;
+    if (!lastSent.has(key)) lastSent.set(key, new Date(r.sent_at).getTime());
+  }
+  const conceptsOf = new Map();
+  for (const c of concepts || []) conceptsOf.set(c.user_id, [...(conceptsOf.get(c.user_id) || []), c]);
+  const now = Date.now();
+  const out = [];
+  for (const u of users) {
+    if (!u.email || !(u.email_confirmed_at || u.confirmed_at) || off.has(u.id)) continue;
+    const profile = profileOf.get(u.id) || {};
+    const person = {
+      id: u.id,
+      email: u.email,
+      name: profile.name || u.user_metadata?.name || '',
+      lang: reminderLanguage(profile)
+    };
+    const mine = conceptsOf.get(u.id) || [];
+    const old = mine.filter(c => now - new Date(c.created_at).getTime() > DAY);
+    const sentAt = lastSent.get(`${u.id}:concept`) || 0;
+    // Een nieuwe reeks: concepten ouder dan een dag, van na de vorige mail, en niet ouder dan 30 dagen.
+    const freshSeries = old.some(c => {
+      const at = new Date(c.created_at).getTime();
+      return at > sentAt && now - at < 30 * DAY;
+    });
+    if (freshSeries) {
+      out.push({ ...person, kind: 'concept', count: mine.length });
+      continue;
+    }
+    const age = now - new Date(u.created_at).getTime();
+    if (
+      age > DAY &&
+      age < 7 * DAY &&
+      !recipeCount.get(u.id) &&
+      !mine.length &&
+      !lastSent.has(`${u.id}:eerste-recepten`)
+    )
+      out.push({ ...person, kind: 'eerste-recepten', count: 0 });
+  }
+  return out;
+}
+
+async function sendReminderMails() {
+  const mode = await reminderMode();
+  let list;
+  try {
+    list = await reminderCandidates(mode);
+  } catch (e) {
+    // SQL nog niet uitgevoerd (tabel reminder_mails of kolom recipes.status ontbreekt): niets te doen.
+    if (/reminder_mails|status/.test(e.message || '')) return { skipped: 'SQL concept-recepten nog niet uitgevoerd' };
+    throw e;
+  }
+  const test = mode !== 'aan';
+  if (test) list = list.slice(0, REMINDER_TEST_MAX);
+  const mails = list.map(p => {
+    const unsubscribeUrl = newsUnsubscribeUrl(p.id, p.lang);
+    return {
+      to: test ? SAVOUR_CONTACT : p.email,
+      ...reminderMail({
+        kind: p.kind,
+        name: p.name,
+        count: p.count,
+        lang: p.lang,
+        unsubscribeUrl,
+        intendedFor: test ? `${p.name || 'naamloos'} <${p.email}> (${p.lang})` : ''
+      }),
+      headers: { 'List-Unsubscribe': `<${unsubscribeUrl}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' }
+    };
+  });
+  if (!mails.length) return { mode, sent: 0 };
+  const sent = await sendMailBatch(mails);
+  // Vastleggen wat er verstuurd is: zo krijgt niemand dezelfde mail twee keer (testmails apart, met test = true).
+  for (const p of list.slice(0, sent))
+    await insert('reminder_mails', { user_id: p.id, kind: p.kind, recipes: p.count || null, test });
+  return { mode, sent, concept: list.filter(p => p.kind === 'concept').length };
 }
 
 export async function runMaintenance(req, res) {
@@ -156,6 +299,8 @@ export async function runMaintenance(req, res) {
           ['opruimlijst', () => emptyCleanupQueue()],
           ['importbestanden', () => expireUploads()],
           ['kladjes', () => moveRecipeSources(deadline)],
+          ['zoekmachines', () => fetchSearchStats()],
+          ['herinneringen', () => sendReminderMails()],
           // Wat 's avonds niet verstuurd kon worden, gaat 's nachts alsnog.
           ['dagrapport', () => sendDailyReports()]
         ];

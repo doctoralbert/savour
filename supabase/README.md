@@ -33,9 +33,13 @@ bestand plakken → Run. Altijd in deze volgorde (op datum); elk bestand is veil
 | 2026-11-01-keukenteam-alleen-met-pro.sql | Een keukenteam werkt alleen als de eigenaar Pro heeft; daarna op slot, niets wordt verwijderd |
 | 2026-11-01-notities-koppelingen.sql | Notities en koppelingen tussen recepten |
 | 2026-11-01-opschonen.sql | Interne functies niet meer van buitenaf aan te roepen; werking blijft gelijk |
+| 2026-11-30-concept-recepten.sql | Gelezen recepten meteen bewaard als concept; taal in het profiel en een lijst van verstuurde herinneringsmails |
 
 Werkt de app als een bestand nog niet is uitgevoerd? Ja: Savour valt dan terug op het oude gedrag (bijvoorbeeld
 printen zonder logo, of het kladje als receptfoto). Pas na het uitvoeren werkt het nieuwe onderdeel.
 
 Nieuw bestand toevoegen: `JJJJ-MM-DD-korte-naam.sql`, bovenaan in gewone taal waarom, en voeg een regel toe in
 deze tabel.
+| 2026-11-24-foodcost.sql | Foodcost calculator: eigen inkoopprijzen, leveranciers, kostprijs per recept en menu's (alleen jijzelf ziet ze) |
+| 2026-11-24-foodcost-herstel.sql | Foodcost: opslaan van producten, prijzen en menu's herstellen; gerechten (een bord uit recepten en ingrediënten) |
+| 2026-11-24-foodcost-indicatie.sql | Savour-indicatie: anoniem prijzen delen (standaard uit) en mediaanprijzen bij minstens 5 keukens |

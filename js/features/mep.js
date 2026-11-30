@@ -1582,7 +1582,7 @@ function mepBandHtml(l, mode, can) {
   const back =
     mepReturnTeam && team
       ? `<button type="button" class="back kt-back mep-back-link" onclick="closeMepList()">← <span translate="no">${esc(team.name)}</span></button>`
-      : `<button type="button" class="back kt-back mep-back-link" onclick="closeMepList()">← ${esc(t('Alle MEP-lijsten'))}</button>`;
+      : `<button type="button" class="back kt-back mep-back-link" onclick="closeMepList()"><span aria-hidden="true">←</span>&nbsp;<span>${esc(t('Alle MEP-lijsten'))}</span></button>`;
   const menu = [
     mode === 'overzicht' && tick
       ? `<button type="button" onclick="clearMepTicks()">${icon('undo')}${esc(t('Lijst leegmaken'))}</button>`
@@ -1616,7 +1616,7 @@ function mepBandHtml(l, mode, can) {
     mode === 'overzicht'
       ? `<p class="muted mep-band-sub" id="mepPageMeta"></p>`
       : `<p class="muted mep-band-sub"><span id="mepSaved" aria-live="polite">${esc(mepSavedText())}</span></p>`;
-  return `${back}<div class="folder-detail-head mep-band" id="mepBand"><div class="mep-band-text"><div class="eyebrow">${esc(t('MEP-lijst'))}${team ? ` · <span translate="no">${esc(team.name)}</span>` : ''}${l.archived ? ` · ${esc(t('Gearchiveerd'))}` : ''} ${helpButton('mep')}</div><h1 translate="no">${esc(l.name)}</h1>${sub}</div><div class="mep-band-actions">${modes}<div class="mep-band-tools">${tools}</div></div></div>`;
+  return `${back}<div class="folder-detail-head mep-band" id="mepBand"><div class="mep-band-text"><div class="eyebrow"><span>${esc(t('MEP-lijst'))}</span>${team ? `&nbsp;<span aria-hidden="true">·</span>&nbsp;<span translate="no">${esc(team.name)}</span>` : ''}${l.archived ? `&nbsp;<span aria-hidden="true">·</span>&nbsp;<span>${esc(t('Gearchiveerd'))}</span>` : ''} ${helpButton('mep')}</div><h1 translate="no">${esc(l.name)}</h1>${sub}</div><div class="mep-band-actions">${modes}<div class="mep-band-tools">${tools}</div></div></div>`;
 }
 
 async function renderMepList() {
@@ -1643,7 +1643,7 @@ async function renderMepList() {
       mepReadOnlyNote(l) +
       (empty
         ? `<div class="mep-empty"><p>${esc(t('Deze lijst heeft nog geen onderdelen.'))}</p>${can ? `<button type="button" class="btn" onclick="setMepMode('bewerken')">${icon('edit')}${esc(t('Lijst bewerken'))}</button>` : ''}</div>`
-        : `<article class="mep-page" id="mepPage"><div class="mep-page-bar"><div class="mep-modes mep-filter" role="group" aria-label="${esc(t('Tonen'))}"><button type="button" id="mepFilterAll" onclick="setMepTodoOnly(false)">${esc(t('Alles'))}</button><button type="button" id="mepFilterTodo" onclick="setMepTodoOnly(true)">${esc(t('Alleen wat nog moet'))}</button></div><span id="mepLive" class="mep-live" role="status"></span></div><div class="mep-page-body" id="mepPageBody"></div></article>`);
+        : `<article class="mep-page" id="mepPage"><div class="mep-page-bar"><div class="mep-modes mep-filter" role="group" aria-label="${esc(t('Tonen'))}"><button type="button" id="mepFilterAll" onclick="setMepTodoOnly(false)">${esc(t('Alles'))}</button><button type="button" id="mepFilterTodo" onclick="setMepTodoOnly(true)">${esc(t('Alleen wat nog moet'))}</button></div><span id="mepLive" class="mep-live" role="status"></span></div><div id="mepCost"></div><div class="mep-page-body" id="mepPageBody"></div></article>`);
     setViewPhoto($('mepBand'), 'mep:' + l.id, team?.photo);
     renderMepPageBody();
     mepStartLive(l.id);
@@ -1741,6 +1741,8 @@ function renderMepPageBody(flashId) {
     }
   }
   mepShowLive();
+  // Grondstofkosten van vandaag (js/features/foodcost-screens.js): alleen met eigen prijzen, alleen voor jou.
+  renderMepCost();
 }
 
 // Eén onderdeel: hokje, naam, hoeveelheid (couverts × portie) en de portie zelf; afgevinkt met wie en hoe laat.
@@ -1850,7 +1852,7 @@ async function renderTeamMep(m) {
       return `<button type="button" class="kt-folder kt-mep-list" onclick="openMepFromTeam('${escJs(l.id)}','${mid}')">${icon('list', { size: 24 })}<span><b translate="no">${esc(l.name)}</b><small><span>${done} ${esc(t('van'))} ${total} ${esc(t('klaar'))}</span> · <span>${esc(t('vandaag'))}</span></small></span></button>`;
     })
     .join('');
-  host.innerHTML = `<div class="kt-section-head"><h2>${esc(t('MEP-lijsten'))}</h2><div class="kt-section-links">${canNew ? `<button type="button" class="kt-link" onclick="newMepList('${mid}')">＋ ${esc(t('Nieuwe MEP-lijst'))}</button>` : ''}</div></div>${
+  host.innerHTML = `<div class="kt-section-head"><h2>${esc(t('MEP-lijsten'))}</h2><div class="kt-section-links">${canNew ? `<button type="button" class="kt-link" onclick="newMepList('${mid}')"><span aria-hidden="true">＋</span>&nbsp;<span>${esc(t('Nieuwe MEP-lijst'))}</span></button>` : ''}</div></div>${
     rows
       ? `<div class="kt-folder-grid">${rows}</div>`
       : `<div class="kt-folder-grid"><button type="button" class="kt-folder is-new" onclick="newMepList('${mid}')"><span class="kt-plus" aria-hidden="true">＋</span><span><b>${esc(t('Nieuwe MEP-lijst'))}</b><small>${esc(t('De lijst van een post, voor het hele team'))}</small></span></button></div>`

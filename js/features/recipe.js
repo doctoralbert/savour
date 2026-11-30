@@ -110,6 +110,12 @@ function openRecipe(id, context = 'library') {
     ingredients.length &&
       productsVisible(productScopeOf(r)) &&
       `<button type="button" onclick="openAllergenCard()">${icon('alert')}Allergenenkaart</button>`,
+    // Kostprijs (js/features/foodcost-screens.js): alleen via dit menu, nooit zichtbaar op de receptpagina zelf.
+    ingredients.length &&
+      !r.example &&
+      foodcostTestOn() &&
+      costVisible() &&
+      `<button type="button" onclick="openRecipeCostDialog('${rid}')">${icon('chart')}Kostprijs</button>`,
     removeAction &&
       `<button type="button" class="rp-menu-danger" onclick="${removeAction.fn}">${icon('trash')}${removeAction.label}</button>`
   ].filter(Boolean);
@@ -129,6 +135,7 @@ function openRecipe(id, context = 'library') {
   $('detailWrap').innerHTML = `<article class="rp">
     ${r.photo ? `<img class="rp-photo" src="${esc(r.photo)}" alt="">` : ''}
     <header class="rp-head">
+      ${own && r.concept ? `<div class="concept-banner"><span class="concept-label">${esc(t('Concept'))}</span><span class="concept-banner-text">${esc(t('Dit recept is een concept. Controleer het en keur het goed; daarna kun je het delen, printen en exporteren.'))}</span><span class="concept-bar-actions"><button type="button" class="btn small gold" onclick="approveConceptRecipe('${rid}')">${esc(t('Goedkeuren'))}</button><button type="button" class="btn small" onclick="editRecipe('${rid}')">${esc(t('Bewerken'))}</button></span></div>` : ''}
       <div class="eyebrow">${esc(r.category || (own ? 'Eigen recepten' : 'Gedeeld recept'))}</div>
       <h1 class="rp-title">${esc(r.title)}</h1>
       ${meta.length ? `<p class="rp-meta">${meta.map(x => '<span>' + x + '</span>').join(' · ')}</p>` : ''}
@@ -139,7 +146,7 @@ function openRecipe(id, context = 'library') {
         ${own ? `<button type="button" class="btn" onclick="editRecipe('${rid}')" aria-label="Bewerken" title="Bewerken">${icon('edit')}<span class="rp-label">Bewerken</span></button>` : ''}
         ${r.allowCopy ? `<button type="button" class="btn" onclick="copyLinkRecipe('${rid}')" aria-label="Toevoegen aan mijn recepten" title="Toevoegen aan mijn recepten">${icon('plus')}<span class="rp-label">Toevoegen aan mijn recepten</span></button>` : ''}
         <button type="button" class="btn" onclick="printCurrentRecipe()" aria-label="Printen" title="Printen">${icon('print')}<span class="rp-label">Printen</span></button>
-        ${own ? `<button type="button" class="btn" onclick="shareRecipe('${rid}')" aria-label="Delen" title="Delen">${icon('share')}<span class="rp-label">Delen</span></button>` : ''}
+        ${own && !r.concept ? `<button type="button" class="btn" onclick="shareRecipe('${rid}')" aria-label="Delen" title="Delen">${icon('share')}<span class="rp-label">Delen</span></button>` : ''}
         ${own ? `<button type="button" class="btn rp-icon-btn${isFav ? ' is-on' : ''}" id="rpFavorite" onclick="toggleRecipePageFavorite('${rid}')" aria-pressed="${isFav}" aria-label="Favoriet" title="Favoriet">${icon('star', { filled: isFav })}</button>` : ''}
         ${menuItems.length ? `<details class="rp-more"><summary class="btn rp-icon-btn" aria-label="Meer acties" title="Meer acties">${icon('more')}</summary><div class="rp-menu">${menuItems.join('')}</div></details>` : ''}
       </div>
@@ -422,6 +429,7 @@ async function deleteRecipe(id) {
 async function shareRecipe(id) {
   let r = recipes.find(x => x.id === id);
   if (!r) return;
+  if (r.concept) return toast(t('Keur het recept eerst goed om het te delen.'));
   // In de demo bestaat het recept niet in de database: een openbare link kan dan niet.
   if (demoMode) return toast('In de demo kun je geen recepten delen. Maak een gratis account om te delen.');
   activeShareTitle = r.title;

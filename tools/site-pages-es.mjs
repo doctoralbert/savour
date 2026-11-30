@@ -42,7 +42,7 @@ export const ES = {
     privacy: {
       slug: 'es/privacidad',
       title: 'Política de privacidad — Savour',
-      desc: 'Cómo trata Savour tus datos y recetas: qué guardamos, para qué, con quién trabajamos y qué derechos tienes.'
+      desc: 'Cómo trata Savour tus datos y recetas: qué guardamos, para qué lo guardamos, con quién trabajamos, cuánto tiempo lo guardamos y qué derechos tienes.'
     }
   },
   features: {
@@ -63,8 +63,8 @@ export const ES = {
     },
     organise: {
       slug: 'es/organizar-recetas',
-      title: 'Organizar recetas: gestión de recetas para restaurantes | Savour',
-      desc: 'Gestión de recetas para restaurantes y hostelería: todas tus recetas en un recetario, con tus propias carpetas y categorías, búsqueda por ingrediente y favoritas.',
+      title: 'Software de gestión de recetas para restaurantes | Savour',
+      desc: "Software de gestión de recetas para restaurantes y hostelería: todas tus recetas en un recetario, con carpetas, categorías y búsqueda por ingrediente.",
       h1: 'Organiza tus recetas como trabaja tu cocina',
       lead: 'Un recetario para todo lo que has cocinado, ordenado a tu manera.',
       sections: [
@@ -145,9 +145,9 @@ export const ES = {
     },
     roadmap: {
       slug: 'es/proximamente',
-      short: 'Coste por receta, el historial de cada receta y más.',
-      title: 'Próximamente en Savour: escandallos, historial de recetas y más',
-      desc: 'En qué trabajamos: coste por receta, el historial de cada receta y una app para iPhone y Android. Los alérgenos por receta ya están disponibles.',
+      short: 'Calculadora de food cost, menu engineering y el historial de cada receta.',
+      title: 'Próximamente en Savour: calculadora de food cost e historial',
+      desc: 'En qué trabajamos: una calculadora de food cost para plato, ración y menú, luego menu engineering, el historial de cada receta y quizá una app propia.',
       h1: 'En qué estamos trabajando',
       lead: 'Savour crece con la cocina. Esto está en la hoja de ruta. ¿Echas algo en falta? Cuéntanoslo.',
       sections: [
@@ -161,14 +161,15 @@ export const ES = {
   audiences: {
     chefs: {
       slug: 'es/para-cocineros',
-      title: 'App de recetas para chefs, segundos de cocina y pasteleros | Savour',
-      desc: 'Savour está hecho para cocineros de cocina profesional: jefes de cocina, segundos y pasteleros. Todas tus recetas en un sitio, exactamente como las escribiste.',
+      title: 'App de recetas para chefs y segundos de cocina | Savour',
+      desc: 'Savour está hecho para cocineros de cocina profesional: jefes de cocina, segundos y jefes de partida. Digitalizar, escalar, alérgenos y listas MEP. Todas tus recetas en un sitio, exactamente como las escribiste.',
       h1: 'Para cocineros',
-      lead: 'Tanto si diriges la cocina, haces las salsas o trabajas en pastelería: tus recetas tienen que ser correctas y fáciles de encontrar.',
+      lead: 'Tanto si diriges la cocina, haces las salsas o llevas el cuarto frío: tus recetas tienen que ser correctas y fáciles de encontrar.',
       sections: [
         ['Tus recetas, un solo sitio', 'Menús de temporada, menús degustación, recetas base de hace años. En Savour todo está en un recetario, ordenado como trabajas.'],
-        ['Preciso, al gramo', 'En pastelería una receta es una fórmula. Savour guarda tus recetas exactamente como las escribiste y nunca inventa cantidades. Si el lector tiene dudas al importar, lo revisas tú.'],
-        ['Escalar por cubiertos y piezas', 'De una degustación para 8 a una cena para 120, o de 50 bombones a 800. Savour lo convierte todo.'],
+        ['Preciso, al gramo', 'Una receta tiene que ser exacta, en cada servicio. Savour guarda tus recetas exactamente como las escribiste y nunca inventa cantidades. Si el lector tiene dudas al importar, lo revisas tú.'],
+        ['Escalar por cubiertos y piezas', 'De una degustación para 8 a una cena para 120, o de 2 litros de fondo a 20. Savour lo convierte todo.'],
+        ["¿Pastelero o repostero?", "La pastelería y la repostería tienen su propia página: [Savour para pasteleros y reposteros](/es/para-pasteleros-y-reposteros)."],
         ['Tu conocimiento se queda', 'Lo que has construido durante años ya no vive solo en un cuaderno o en tu cabeza. Se queda, aunque cambies de cocina.']
       ]
     },
@@ -197,8 +198,8 @@ export const ES = {
       ['Pulsar imprimir cincuenta veces', ['Como jefe de cocina pasas casi todas las recetas a tus cocineros. Cuando por fin todo estaba en archivos de Word separados, llegó el siguiente problema: sala tenía que imprimirlos uno a uno, porque no había forma de imprimir cincuenta a la vez.', 'En algún lugar entre esas pilas de papel surgió la pregunta con la que empezó Savour: ¿por qué no hay nada para esto que funcione sin más en una cocina de verdad?']],
       ['Construido después del servicio', ['No un desarrollador, sino un cocinero que sabe exactamente dónde duele. Savour se construyó paso a paso, durante meses, los fines de semana y después del servicio.', 'Cada función se probó con nuestras propias recetas, en nuestra propia cocina: importar cientos de recetas de Word a la vez, fotos de notas manchadas que por error estaban del revés y carpetas que todo el equipo puede abrir. Un cocinero importó así 1.400 recetas en unos dos minutos.']],
       ['Por qué Savour cuesta 2,99 €', ['Para los casos difíciles, como la foto de una nota escrita a mano, Savour usa IA. Eso cuesta dinero cada vez, y por eso existe Savour Pro.', 'Pero Savour tenía que seguir siendo asequible para cualquier cocinero, no solo para grandes grupos con grandes presupuestos. 2,99 € al mes es más o menos lo que cuesta esa IA. Lo que Savour puede leer por sí mismo, como Word y PDF, sigue siendo gratis, igual que guardar hasta 100 recetas.']],
-      ['Lo que Savour hace hoy', ['Importar todo tu recetario en unos minutos. Ordenar recetas en carpetas, por ejemplo todas tus recetas de helado, e imprimir esa carpeta entera con un solo botón. Compartir recetas y carpetas con compañeros, que pueden añadir recetas ellos mismos.', 'Y escalar: ¿una receta da cincuenta brownies y necesitas mil? Savour hace las cuentas. En el ordenador, la tableta y el móvil de la cocina.']],
-      ['Lo que aún queremos construir', ['Los alérgenos por receta están disponibles desde noviembre de 2026; el coste por receta encabeza la lista. Si Savour funciona bien en ordenador, tableta y móvil, veremos si merece la pena una app propia para iPhone y Android.', 'Eso no lo decidimos detrás de un escritorio, sino junto con los cocineros que usan Savour. ¿Echas algo en falta en tu cocina? Cuéntanoslo.']]
+      ['Lo que Savour hace hoy', ['Importar todo tu recetario en unos minutos. Ordenar recetas en carpetas, por ejemplo todas tus recetas de helado, e imprimir esa carpeta entera con un solo botón. Compartir recetas y carpetas con compañeros, que pueden añadir recetas ellos mismos.', 'Y escalar: ¿una receta da cincuenta brownies y necesitas mil? Savour hace las cuentas. En el ordenador, la tableta y el móvil de la cocina.', 'Ahora Savour también rellena por sí mismo los alérgenos de cada receta, también a través de recetas base. Cada partida tiene una lista MEP que la brigada marca en directo y que imprimes en una sola hoja A4. Y en la comunidad los cocineros se hacen preguntas. Savour es para cocineros, pasteleros y panaderos, brigadas de cocina, empresas de catering, y bartenders y baristas.']],
+      ['Lo que aún queremos construir', ['Ahora encabeza la lista la calculadora de food cost: ver lo que cuesta un plato y todo tu menú. Después, menu engineering y el historial de cada receta. Si Savour funciona bien en ordenador, tableta y móvil, veremos si merece la pena una app propia para iPhone y Android.', 'Eso no lo decidimos detrás de un escritorio, sino junto con los cocineros que usan Savour. ¿Echas algo en falta en tu cocina? Cuéntanoslo.']]
     ],
     notesCaption: 'Algunas de las notas con las que empezó Savour.',
     appCaption: 'El mismo tipo de receta, ahora en Savour.',
@@ -244,7 +245,7 @@ export const ES = {
         ],
         [
           "Comparación: costes, alérgenos e inventario",
-          "Aquí Meez y Galley son los más fuertes: costes que siguen tus facturas, alérgenos, nutrición, inventario y compras. Paprika no lo hace, salvo una despensa para casa. Savour tiene alérgenos por receta desde noviembre de 2026; el coste por receta está en lo más alto de nuestra lista. Si tu cocina gira sobre todo en torno a márgenes en decenas de locales, hoy Meez o Galley son la mejor opción."
+          "Aquí Meez y Galley son los más fuertes: costes que siguen tus facturas, alérgenos, nutrición, inventario y compras. Paprika no lo hace, salvo una despensa para casa. Savour tiene alérgenos por receta desde noviembre de 2026; el coste de un plato ya lo calculas en la app con Cálculo rápido (Herramientas → Escandallo); el escandallo con listas de precios de proveedores aún lo estamos probando. Si tu cocina gira sobre todo en torno a márgenes en decenas de locales, hoy Meez o Galley son la mejor opción."
         ],
         [
           "Comparación: trabajar con tu equipo",
@@ -415,9 +416,9 @@ export const ES = {
     },
     'en/blog/recipe-management-for-restaurants': {
       slug: 'es/blog/gestion-de-recetas-restaurantes',
-      title: 'Gestión de recetas para restaurantes: por dónde empezar',
-      desc: 'Gestión de recetas para restaurantes, hoteles y catering: cómo tener las recetas en un sitio, compartirlas con tu equipo de cocina y mantenerlas al día.',
-      h1: 'Gestión de recetas para restaurantes: por dónde empezar',
+      title: 'Gestión digital de recetas para restaurantes: por dónde empezar',
+      desc: 'Gestión digital de recetas para restaurantes, hoteles y catering: pasa de carpetas y notas a un recetario digital, compártelo con tu equipo de cocina y mantenlo al día.',
+      h1: 'Gestión digital de recetas para restaurantes: por dónde empezar',
       lead: 'En la mayoría de los restaurantes la gestión de recetas no es un sistema, sino una colección: carpetas, archivos, fotos y lo que el chef recuerda. Funciona, hasta que alguien se va o cambia el menú.',
       sections: [
         ['¿Qué es la gestión de recetas?', 'Gestionar recetas significa que todas las recetas de tu restaurante están en un sitio, con un formato fijo, y que todos en la cocina usan la misma versión. No se trata de software sofisticado, sino de acuerdos: dónde está, quién puede cambiarla y cómo se encuentra.'],
@@ -425,7 +426,8 @@ export const ES = {
         ['Paso 2: elige una estructura', 'Elige una estructura que encaje con tu restaurante: por partida, por menú o las recetas base separadas de los platos. Hazlo sencillo; siempre puedes ampliarlo después. Tienes ejemplos en nuestro artículo sobre cómo ordenar carpetas de recetas.'],
         ['Paso 3: decide quién puede hacer qué', 'Acuerda quién puede cambiar recetas, normalmente el jefe de cocina y el segundo, y deja que el resto del equipo consulte. Así evitas tres versiones de la misma salsa.'],
         ['Paso 4: hazlo fácil en la cocina', 'La gestión de recetas solo funciona si en la cocina es más rápida que la nota de siempre. Las recetas deben abrirse en el móvil con letra grande y una carpeta entera debe imprimirse de una vez.'],
-        ['Varios restaurantes o locales', '¿Llevas varios restaurantes o un catering? Crea un equipo de cocina por local, con las mismas recetas base. Un cambio en la base queda bien en todos a la vez.']
+        ['Varios restaurantes o locales', '¿Llevas varios restaurantes o un catering? Crea un equipo de cocina por local, con las mismas recetas base. Un cambio en la base queda bien en todos a la vez.'],
+        ['De papel a digital sin volver a escribir', 'La gestión digital de recetas empieza por lo que ya tienes. Savour lee archivos de Word, PDF y texto gratis y separa las recetas; las fotos de notas a mano las lee la IA con Savour Pro. Nunca inventa cantidades: si duda, marca la receta y tú la revisas antes de guardarla. Después la consultas en el móvil, también sin wifi.']
       ],
       outro: 'Savour está hecho para gestionar recetas en cocinas profesionales: importar, organizar, compartir con tu equipo e imprimir.'
     },
@@ -463,7 +465,7 @@ export const ES = {
     'en/blog/sharing-recipes-with-your-team': {
       slug: 'es/blog/compartir-recetas-con-tu-equipo',
       title: 'Compartir recetas con tu equipo, sin fotos de fotos',
-      desc: 'Compartir recetas en el grupo de WhatsApp acaba en fotos borrosas y versiones antiguas. Cómo compartir recetas y carpetas con tu equipo, con los permisos adecuados.',
+      desc: 'Compartir recetas en el grupo de WhatsApp acaba en fotos borrosas y versiones antiguas. Así tu equipo trabaja siempre con la misma receta correcta. Cómo compartir recetas y carpetas con tu equipo, con los permisos adecuados.',
       h1: 'Compartir recetas con tu equipo, sin fotos de fotos',
       lead: 'La foto de una receta, reenviada en el grupo, fotografiada otra vez desde otra pantalla. Te suena. Y nadie sabe qué versión es la buena.',
       sections: [
@@ -478,15 +480,34 @@ export const ES = {
     'en/blog/roadmap': {
       slug: 'es/blog/hoja-de-ruta',
       title: 'Hoja de ruta: en qué trabajamos en Savour',
-      desc: 'Coste por receta, alérgenos, el historial de cada receta y quizá una app para iPhone y Android. Qué está previsto y cómo decidimos qué va primero.',
+      desc: "Novedades: alérgenos que Savour rellena por sí mismo, listas MEP y la comunidad. Después: calculadora de food cost, menu engineering e historial.",
       h1: 'Hoja de ruta: en qué trabajamos',
       lead: 'Savour lo construye un cocinero para cocineros. Eso también significa que construimos lo que la cocina necesita de verdad, no lo que suena bien en una presentación.',
       sections: [
-        ['Coste por receta', 'Mira lo que cuesta un plato y una ración, y qué pasa cuando sube el precio de un producto. Es la función más pedida y está arriba del todo.'],
-        ['Alérgenos de un vistazo', 'Por receta y por plato compuesto, para responder en la mesa a la pregunta de un cliente sin ir a la cocina.'],
-        ['Historial de cada receta', 'Mira quién cambió qué en una receta compartida y recupera una versión anterior cuando haga falta. Imprimir con tu propio logo ya está listo y forma parte de Savour Pro.'],
-        ['Una app para iPhone y Android', 'Savour funciona ahora en el navegador del ordenador, la tableta y el móvil, sin instalar nada. Estamos valorando una app propia. Si merece la pena depende de lo que digan los cocineros.'],
-        ['Cómo decidimos', 'Miramos lo que nos cuentan los cocineros y lo que más tiempo ahorra en la cocina. ¿Tienes una idea o echas algo en falta? Escríbenos a contact@savour.page. Lo leemos todo.']
+        [
+          "Novedades en Savour",
+          "Alérgenos por receta, que Savour rellena por sí mismo desde la lista de Savour, también a través de recetas base. Listas MEP por partida, que tu brigada marca en directo y que imprimes en una sola hoja A4. Una comunidad donde los cocineros hacen preguntas y comparten ideas. Y páginas propias para pasteleros y panaderos, empresas de catering, y bartenders y baristas. Además, Savour aprende de lo que corrigen los cocineros, solo si «Ayuda a mejorar el lector de Savour» está activado; nada cambia por sí solo."
+        ],
+        [
+          "Calculadora de food cost",
+          "Ver lo que cuesta un plato, una ración y todo tu menú, con los precios de tu proveedor, y qué pasa cuando sube un precio. Es la función más pedida y va en primer lugar."
+        ],
+        [
+          "Menu engineering",
+          "¿Qué platos se venden bien y además dejan margen? Vinculado a tus recetas y alérgenos."
+        ],
+        [
+          "Historial de cada receta",
+          "Ve quién cambió qué en una receta compartida y restaura una versión anterior si hace falta."
+        ],
+        [
+          "Una app propia",
+          "Savour funciona en el navegador en ordenador, tableta y móvil, también sin conexión y en tu pantalla de inicio. Estamos valorando una app aparte para iPhone y Android. Si merece la inversión depende de lo que opinen los chefs."
+        ],
+        [
+          "Cómo decidimos",
+          "Miramos lo que nos cuentan los chefs y lo que más tiempo ahorra en la cocina. ¿Tienes una idea o echas algo en falta? Escríbelo en la comunidad o a contact@savour.page. Lo leemos todo."
+        ]
       ],
       outro: 'Esta hoja de ruta es una dirección, no una promesa con fechas. La mantenemos al día aquí.'
     },
@@ -507,7 +528,7 @@ export const ES = {
     'en/blog/scaling-recipes-without-errors': {
       slug: 'es/blog/escalar-recetas-sin-errores',
       title: 'Escalar recetas sin errores de cálculo',
-      desc: 'De 8 a 120 cubiertos o de 50 a 1.000 piezas. Dónde falla el escalado y cómo hacerlo de forma fiable.',
+      desc: 'De 8 a 120 cubiertos o de 50 a 1.000 piezas. Dónde falla el escalado y cómo hacerlo de forma fiable, con unidades que se ajustan solas y el original intacto.',
       h1: 'Escalar recetas sin errores de cálculo',
       lead: 'Escalar parece fácil: todo por quince. Hasta que a las cinco de la tarde descubres que la gelatina no se multiplicó.',
       sections: [
@@ -536,7 +557,7 @@ export const ES = {
     'en/blog/ai-should-never-invent-recipes': {
       slug: 'es/blog/la-ia-no-debe-inventar-recetas',
       title: 'Por qué la IA nunca debe inventar tus recetas',
-      desc: 'La IA puede leer letra a mano y ordenar documentos desordenados. Pero una receta tiene que ser correcta. Por qué Savour se detiene ante la duda en lugar de adivinar.',
+      desc: 'La IA puede leer letra a mano y ordenar documentos desordenados. Pero una receta tiene que ser correcta: por eso la IA nunca debe inventar nada. Por qué Savour se detiene ante la duda en lugar de adivinar.',
       h1: 'Por qué la IA nunca debe inventar tus recetas',
       lead: 'La IA es buena rellenando lo que probablemente pone. En una cocina, «probablemente» no es suficiente.',
       sections: [

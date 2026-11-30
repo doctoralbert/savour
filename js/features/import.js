@@ -76,8 +76,6 @@ function selectImportSource(type) {
   document.querySelectorAll('.import-option').forEach(x => x.classList.remove('selected'));
   const source = IMPORT_SOURCES[type];
   $(type === 'text' ? 'importOptionText' : source?.option)?.classList.add('selected');
-  // Een bron onder "Meer bronnen" gekozen: die lijst openklappen, zodat je ziet wat er geselecteerd is.
-  $(source?.option)?.closest('details')?.setAttribute('open', '');
   $('importStatus').textContent = '';
   hideImportProgress();
   $('importSourceNote').style.display = 'none';
@@ -206,10 +204,22 @@ function setImportFiles(files) {
   if (!IMPORT_SOURCES[importSource]) importSource = 'all';
   const list = all.filter(f => IMPORT_SOURCES[importSource].test.test(f.name || ''));
   const skipped = all.length - list.length;
-  if (skipped)
+  if (skipped) {
+    const exts = [
+      ...new Set(
+        all
+          .filter(f => !list.includes(f))
+          .map(f => (String(f.name || '').match(/\.[a-z0-9]{1,6}$/i)?.[0] || '').toLowerCase())
+          .filter(Boolean)
+      )
+    ].join(', ');
+    // Bij "Alle bestanden" kan Savour dit soort bestand gewoon niet lezen (bijv. muziek): zeg dat, niet "kies Alle bestanden".
     toast(
-      `${skipped} bestand${skipped === 1 ? '' : 'en'} overgeslagen: hoort niet bij "${IMPORT_SOURCES[importSource].label}". Kies "Alle bestanden door elkaar" om alles mee te nemen.`
+      importSource === 'all' || !IMPORT_ALLOWED.test(all.find(f => !list.includes(f))?.name || '')
+        ? `${skipped} bestand${skipped === 1 ? '' : 'en'} overgeslagen: dit soort bestand${exts ? ` (${exts})` : ''} kan Savour niet lezen. Recepten lezen gaat uit PDF, Word, tekst, foto's, webpagina's en exports van recepten-apps.`
+        : `${skipped} bestand${skipped === 1 ? '' : 'en'} overgeslagen: hoort niet bij "${IMPORT_SOURCES[importSource].label}". Kies "Alle bestanden door elkaar" om alles mee te nemen.`
     );
+  }
   importFileData = list;
   // Een oude "Klaar · 5 recepten" van de vorige import liet nieuwe bestanden al verwerkt lijken.
   hideImportProgress();
@@ -602,7 +612,7 @@ async function odtToText(file) {
 function readRecipesLocally(text, extra = {}) {
   return splitRecipeText(text).map(r => ({
     ...r,
-    category: importCategory(r.title, ''),
+    category: importCategory(r.title, '', r.ingredients),
     _needsReview: r.readerConfidence !== 'high',
     ...extra
   }));
@@ -720,10 +730,24 @@ function dropAllergenCodes(index) {
   document.querySelector(`[data-batch-card="${index}"]`)?.scrollIntoView({ block: 'nearest' });
 }
 
-function removeBatchDraft(index) {
+// Eerst vragen: een concept dat weg is, komt niet terug (en een AI-lezing telde al als AI-import).
+async function removeBatchDraft(index) {
   syncBatchDrafts();
   if (index < 0 || index >= batchDrafts.length) return;
+  const title = batchDrafts[index]?.title || t('Dit recept');
+  if (
+    !(await askConfirm(`${title}\n\n${t('Dit recept niet opslaan? Het verdwijnt uit deze import.')}`, {
+      confirmLabel: t('Niet opslaan'),
+      danger: true
+    }))
+  )
+    return;
+  syncBatchDrafts();
+  // Stond het al als concept in het receptenboek, dan haalt de kok het daar nu zelf weg.
+  await deleteConcepts([batchDrafts[index]?._conceptId]);
   batchDrafts.splice(index, 1);
+  // Alles zelf weggehaald: een eigen melding (de vlag verdwijnt vanzelf met een nieuwe import, een nieuwe lijst).
+  if (!batchDrafts.length) batchDrafts.emptiedByCook = true;
   renderBatchDrafts();
   $('batchStatus').textContent = batchDrafts.length
     ? batchDrafts.length === 1
@@ -782,8 +806,9 @@ const importUploadsPending = new Set();
 let importBusy = false;
 let batchUnsaved = false;
 
+// Concepten staan al veilig in het receptenboek: alleen wat nog geen concept is, kan verloren gaan.
 function importNeedsWarning() {
-  return importBusy || (batchUnsaved && batchDrafts.length > 0);
+  return importBusy || (batchUnsaved && batchDrafts.some(d => !d._conceptId));
 }
 
 // Bestand bewaren in de eigen map van de gebruiker (import-uploads/<user_id>/<upload_id>/<naam>).
@@ -842,7 +867,9 @@ async function markAiResults(ids, how) {
 // Na opslaan: AI-resultaten die niet meer in de controle staan zijn afgehandeld; per bestand de stand bijwerken.
 async function markImportSaved(savedDrafts) {
   const stillOpen = new Set(
-    [...batchDrafts, ...skippedIncomplete].flatMap(d => [d._resultId, ...(d._resultIds || [])]).filter(Boolean)
+    [...batchDrafts, ...batchHeldBack, ...skippedIncomplete]
+      .flatMap(d => [d._resultId, ...(d._resultIds || [])])
+      .filter(Boolean)
   );
   await markAiResults(
     [...importResultIds].filter(id => !stillOpen.has(id)),
@@ -853,7 +880,197 @@ async function markImportSaved(savedDrafts) {
     for (const id of new Set([d._uploadId, ...(d._uploadIds || [])].filter(Boolean)))
       perUpload.set(id, (perUpload.get(id) || 0) + 1);
   perUpload.forEach((n, id) => setImportUploadStatus(id, { status: 'opgeslagen', recipes_saved: n }));
-  if (!batchDrafts.length) batchUnsaved = false;
+  if (!batchDrafts.length && !batchHeldBack.length) batchUnsaved = false;
+}
+
+// ---- Concept-recepten (2026-11-30, supabase/2026-11-30-concept-recepten.sql) ----
+// Op 13 en 19 november werden recepten wel gelezen maar nooit opgeslagen, en die koks kwamen niet terug. Nu bewaart
+// Savour alles wat gelezen is meteen als concept (recipes.status = 'concept'); de kok keurt het daarna goed. Een
+// concept staat niet in keukenteams, gedeelde links, exports en prints. Zonder de SQL (kolom status ontbreekt)
+// werkt alles zoals vroeger: pas opslaan bij "Alle recepten opslaan".
+
+// De rij voor de tabel recipes, uit een concept in het controlescherm.
+function batchRecipeRow(r, categoryIdByName) {
+  return {
+    user_id: currentUser.id,
+    title: r.title || 'Nieuw recept',
+    description: r.description || null,
+    yield_text: r.yield || null,
+    ingredients: r.ingredients || [],
+    steps: r.steps || [],
+    category_id: categoryIdByName.get(r.category) || null,
+    // Een gefotografeerd kladje wordt geen receptfoto, maar het origineel (zie saveRecipeSources).
+    photo_url: (r._fromPhoto ? null : r.photo) || null
+  };
+}
+
+async function categoryIdsByName() {
+  const { data, error } = await supabaseClient.from('categories').select('id,name').eq('user_id', currentUser.id);
+  if (error) throw error;
+  return new Map((data || []).map(c => [c.name, c.id]));
+}
+
+function conceptsOn() {
+  return conceptsAvailable && !!currentUser && !demoMode;
+}
+
+// Alles in het controlescherm dat nog geen concept is, meteen als concept bewaren. Niet: een recept dat precies
+// zo al in het receptenboek staat, een "recept" zonder ingrediënten, of wat niet meer in de 100 recepten past
+// (dat blijft in het controlescherm zoals vroeger). Mislukt het, dan blijft alles gewoon in het scherm staan.
+async function storeBatchAsConcepts() {
+  if (!conceptsOn() || !batchDrafts.length) return 0;
+  const own = new Set(batchDrafts.map(d => String(d._conceptId || '')).filter(Boolean));
+  const existing = new Set(recipes.filter(r => !own.has(String(r.id))).map(recipeFingerprint));
+  let room = recipeRoomLeft();
+  const todo = [];
+  for (const d of batchDrafts) {
+    if (d._conceptId || batchEmpty(d) || existing.has(recipeFingerprint(d))) continue;
+    if (room <= 0) break;
+    room--;
+    todo.push(d);
+  }
+  if (!todo.length) return 0;
+  let stored = 0;
+  try {
+    const categoryIdByName = await categoryIdsByName();
+    for (let start = 0; start < todo.length; start += 50) {
+      const block = todo.slice(start, start + 50);
+      const { data, error } = await supabaseClient
+        .from('recipes')
+        .insert(block.map(r => ({ ...batchRecipeRow(r, categoryIdByName), status: 'concept' })))
+        .select('id');
+      if (error) throw error;
+      block.forEach((d, i) => {
+        d._conceptId = data?.[i]?.id || '';
+        d._conceptSaved = JSON.stringify(conceptContent(d));
+      });
+      stored += block.length;
+      await saveRecipeSources(block, data);
+      // Wat de lezer of de AI las: de verbeteringen van de kok (in het concept of later) zijn de les voor de lezer.
+      saveImportOrigins(block, data);
+    }
+  } catch (e) {
+    console.warn('Concepten bewaren mislukt; ze blijven in het controlescherm', e?.message || e);
+  }
+  if (!stored) return 0;
+  const done = todo.filter(d => d._conceptId);
+  // Een AI-resultaat is pas afgehandeld als al zijn recepten concept zijn; anders biedt Savour de rest later aan.
+  const resultIds = d => [d._resultId, ...(d._resultIds || [])].filter(Boolean);
+  const open = new Set(batchDrafts.filter(d => !d._conceptId).flatMap(resultIds));
+  await markAiResults(
+    done.flatMap(resultIds).filter(id => !open.has(id)),
+    'concept'
+  );
+  const perUpload = new Map();
+  for (const d of done)
+    for (const id of new Set([d._uploadId, ...(d._uploadIds || [])].filter(Boolean)))
+      perUpload.set(id, (perUpload.get(id) || 0) + 1);
+  perUpload.forEach((n, id) => setImportUploadStatus(id, { status: 'concept', recipes_saved: n }));
+  try {
+    await loadDatabaseState();
+  } catch (e) {
+    console.warn('Bibliotheek verversen na concepten', e);
+  }
+  renderNotifications();
+  return stored;
+}
+
+// Wat de kok in het controlescherm verbetert, gaat na een paar seconden vanzelf in het concept.
+let conceptSyncTimer = null;
+function scheduleConceptSync() {
+  if (!conceptsOn()) return;
+  clearTimeout(conceptSyncTimer);
+  conceptSyncTimer = setTimeout(syncBatchConcepts, 2500);
+}
+
+async function syncBatchConcepts() {
+  clearTimeout(conceptSyncTimer);
+  if (!conceptsOn() || !$('batchRecipeGrid')?.querySelector('[data-batch-card]')) return;
+  syncBatchDrafts();
+  const changed = batchDrafts.filter(d => d._conceptId && JSON.stringify(conceptContent(d)) !== d._conceptSaved);
+  if (!changed.length) return;
+  let categoryIdByName;
+  try {
+    categoryIdByName = await categoryIdsByName();
+  } catch {
+    return;
+  }
+  for (const d of changed) {
+    const { user_id, ...row } = batchRecipeRow(d, categoryIdByName);
+    delete row.photo_url;
+    const { error } = await supabaseClient
+      .from('recipes')
+      .update(row)
+      .eq('id', d._conceptId)
+      .eq('user_id', currentUser.id)
+      .eq('status', 'concept');
+    if (error) console.warn('Concept bijwerken mislukt', error.message);
+    else d._conceptSaved = JSON.stringify(conceptContent(d));
+  }
+}
+
+function conceptContent(d) {
+  return [d.title, d.yield, d.category, d.ingredients, d.steps];
+}
+
+// Eén recept uit het controlescherm goedkeuren (knop op de kaart).
+async function approveBatchDraft(index) {
+  syncBatchDrafts();
+  const d = batchDrafts[index];
+  if (!d) return;
+  batchOnly = d._importIndex;
+  try {
+    await saveBatchRecipes();
+  } finally {
+    batchOnly = null;
+  }
+}
+
+// Concept goedkeuren vanuit het recept zelf (balk bovenaan of ⋯-menu).
+async function approveConcepts(ids) {
+  const list = (ids || []).map(String).filter(id => recipes.some(r => String(r.id) === id && r.concept));
+  if (!list.length || !currentUser) return 0;
+  const { data, error } = await supabaseClient
+    .from('recipes')
+    .update({ status: null })
+    .in('id', list)
+    .eq('user_id', currentUser.id)
+    .select('id');
+  if (error) {
+    toast(t('Goedkeuren lukte niet. Probeer het opnieuw.'));
+    return 0;
+  }
+  const done = new Set((data || []).map(r => String(r.id)));
+  recipes.forEach(r => done.has(String(r.id)) && (r.concept = false));
+  renderNotifications();
+  return done.size;
+}
+
+async function approveConceptRecipe(id) {
+  const n = await approveConcepts([id]);
+  if (!n) return;
+  toast(t('Recept goedgekeurd'));
+  if (typeof openRecipe === 'function' && currentId === id) openRecipe(id);
+  else if (typeof renderRecipes === 'function') renderRecipes();
+}
+
+// Concepten weghalen, alleen als de kok daar zelf voor kiest (verwijderen of overslaan in het controlescherm).
+async function deleteConcepts(ids) {
+  const list = [...new Set((ids || []).filter(Boolean).map(String))];
+  if (!list.length || !conceptsOn()) return;
+  const { error } = await supabaseClient
+    .from('recipes')
+    .delete()
+    .in('id', list)
+    .eq('user_id', currentUser.id)
+    .eq('status', 'concept');
+  if (error) return console.warn('Concept verwijderen mislukt', error.message);
+  recipes = recipes.filter(r => !list.includes(String(r.id)));
+  renderNotifications();
+}
+
+function conceptRecipes() {
+  return (recipes || []).filter(r => r.concept);
 }
 
 // Balk bovenin tijdens het importeren: altijd in beeld, ook als de kok naar een ander scherm gaat.
@@ -912,6 +1129,20 @@ async function offerPendingAiImports() {
   for (let i = 0; i < 30 && dialogResolve; i++) await new Promise(r => setTimeout(r, 1000));
   if (dialogResolve) return;
   const openIds = data.map(r => r.id).filter(id => !alreadySaved.includes(id));
+  // Met concepten: niets vragen, maar meteen bewaren als concept (de kok ziet het in het belletje en de lijst).
+  if (conceptsOn()) {
+    openIds.forEach(id => importResultIds.add(id));
+    batchDrafts = drafts.map((r, i) => ({ ...r, _importIndex: i }));
+    const n = await storeBatchAsConcepts();
+    const left = batchDrafts.filter(d => !d._conceptId);
+    batchDrafts = [];
+    importResultIds.clear();
+    if (n) toast(t(`${n} recepten uit een eerdere import staan nu bij je concepten`));
+    if (!left.length) return;
+    // Wat niet als concept kon (bijv. geen ruimte meer): zoals vroeger aanbieden.
+    drafts.length = 0;
+    drafts.push(...left);
+  }
   const files = [
     ...new Set(
       data
@@ -928,12 +1159,17 @@ async function offerPendingAiImports() {
       { value: 'weg', label: t('Niet bewaren'), hint: t('Deze recepten worden niet opgeslagen.') }
     ]
   );
+  // "Later" (of venster dicht): het belletje onthoudt dat er nog recepten wachten.
+  pendingAiImportCount = choice === 'open' || choice === 'weg' ? 0 : drafts.length;
+  renderNotifications();
   if (choice === 'weg') {
     const sure = await askConfirm(
       `${t('Recepten niet bewaren?')}\n\n${t('Je kunt ze daarna niet meer terugzetten.')}`,
       { confirmLabel: t('Niet bewaren'), danger: true }
     );
     if (sure) await markAiResults(openIds, 'weggegooid');
+    else pendingAiImportCount = drafts.length;
+    renderNotifications();
     return;
   }
   if (choice !== 'open' || importBusy || batchDrafts.length) return;
@@ -1004,11 +1240,32 @@ async function keepScreenAwake(on) {
 
 // Categorie van een geïmporteerd recept: eerst de trefwoorden van de chef, anders de keuze van de AI
 // (alleen als die in de eigen lijst staat). De chef ziet het resultaat altijd vóór opslaan.
-function importCategory(title, aiCategory) {
+function importCategory(title, aiCategory, ingredients = []) {
   const byKeyword = suggestCategory(title);
-  if (byKeyword) return byKeyword.category;
+  if (byKeyword) return importSoupCategory(byKeyword, ingredients) || byKeyword.category;
   const ai = String(aiCategory || '').trim();
   return categories.includes(ai) ? ai : 'Eigen recepten';
+}
+
+// "Bloemkoolcrème" kan een garnituur zijn of een soep. Alleen het woord crème in de naam, maar een halve liter of meer
+// bouillon, fond of melk erin: dan stelt Savour de soepcategorie van de chef voor (als die er is). Blijft een voorstel.
+function importSoupCategory(byKeyword, ingredients) {
+  if (!/^cr[eè]me$/i.test(normalizeForMatch(byKeyword.keyword).trim())) return '';
+  const liquid = (ingredients || []).some(line => {
+    const m = String(line).match(
+      /(\d+(?:[.,]\d+)?)\s*(ml|cl|dl|l|liter)\b.*(bouillon|fond|stock|broth|consomm|melk|milk|water)/i
+    );
+    if (!m) return false;
+    const ml =
+      parseFloat(m[1].replace(',', '.')) * { ml: 1, cl: 10, dl: 100, l: 1000, liter: 1000 }[m[2].toLowerCase()];
+    return ml >= 500;
+  });
+  if (!liquid) return '';
+  return (
+    categories.find(c =>
+      keywordsOf(c).some(k => /^(soep|soup|suppe|sopa|soupe)$/i.test(normalizeForMatch(k).trim()))
+    ) || ''
+  );
 }
 
 // "Twijfel" waarbij beide lezingen hetzelfde zeggen ("4. Forme den Teig … (of: Forme den Teig …)") is geen twijfel:
@@ -1121,7 +1378,7 @@ function normalizeAiRecipe(r, extra) {
     steps: tidy.steps,
     ...(tidy.description ? { description: tidy.description } : {}),
     yield: String(r.yield || '').trim(),
-    category: importCategory(title, r.category),
+    category: importCategory(title, r.category, tidy.ingredients),
     _needsReview: Boolean(r.needs_review),
     // Wat de AI niet zeker kon lezen: de chef controleert dit vóór opslaan.
     _unclear: withoutEmptyDoubts(Array.isArray(r.unclear) ? r.unclear.map(String).filter(Boolean) : []),
@@ -1368,7 +1625,7 @@ async function importSavourFile(file) {
         ingredients: lines(r.ingredients),
         steps: lines(r.steps),
         yield: text(r.yield),
-        category: importCategory(text(r.title), text(r.category)),
+        category: importCategory(text(r.title), text(r.category), lines(r.ingredients)),
         sourceFile: text(r.sourceFile) || file.name,
         photo,
         _fromPhoto: Boolean(photo),
@@ -1548,7 +1805,7 @@ function setImportFileProgress(file, fraction) {
 // Recepten die de AI als onvolledig zag; de chef kan ze met "Toch importeren" alsnog controleren.
 let skippedIncomplete = [];
 
-function importSkippedIncomplete() {
+async function importSkippedIncomplete() {
   if (!skippedIncomplete.length) return;
   if (batchDrafts.length) syncBatchDrafts();
   batchDrafts = [
@@ -1560,6 +1817,8 @@ function importSkippedIncomplete() {
   document.querySelectorAll('[onclick="importSkippedIncomplete()"]').forEach(b => b.remove());
   $('batchStatus').innerHTML +=
     '<br><span class="batch-warning">Toegevoegd als "Mogelijk onvolledig": controleer of er niets ontbreekt.</span>';
+  // Eerst als concept bewaren, dan pas tonen: anders kan een snelle klik op Goedkeuren het recept dubbel opslaan.
+  await storeBatchAsConcepts();
   renderBatchDrafts();
   go('batchImport');
 }
@@ -1681,7 +1940,10 @@ async function runImportFiles(valid) {
           name: file.name,
           error: unreadable
             ? 'Dit bestand kon niet worden geopend. Staat het in OneDrive of een andere cloudmap? Zet het dan eerst op deze computer.'
-            : e?.message || 'Import mislukt.',
+            : /\.(docx|xlsx|pages|zip)$/i.test(file.name) &&
+                /zip|central directory|corrupt|end of data|signature/i.test(e?.message || '')
+              ? 'Dit bestand kon niet worden geopend. Misschien is het beschadigd. Open het, sla het opnieuw op en probeer het nog eens.'
+              : e?.message || 'Import mislukt.',
           pro: e?.code === 'pro_required'
         });
       } finally {
@@ -1757,9 +2019,13 @@ async function runImportFiles(valid) {
   if (failures.length) notes.push(importFailureSummary(failures));
   $('batchStatus').innerHTML = esc(successText) + notes.map(n => `<br>${n}`).join('');
   batchUnsaved = true;
+  // Meteen bewaren als concept: sluit de kok nu het scherm, dan is er niets kwijt.
+  updateImportProgress(valid.length - 0.01, valid.length, t('Bewaren als concept…'));
+  const stored = await storeBatchAsConcepts();
   renderBatchDrafts();
-  $('importStatus').textContent =
-    `Klaar · ${batchDrafts.length} recept${batchDrafts.length === 1 ? '' : 'en'} controleerbaar. Nog niet opgeslagen.`;
+  // Twee losse zinnen, zodat elke taal ze herkent.
+  $('importStatus').innerHTML =
+    `<span>${esc(`Klaar · ${batchDrafts.length} recept${batchDrafts.length === 1 ? '' : 'en'} controleerbaar.`)}</span> <span>${esc(stored ? t('Bewaard als concept.') : t('Nog niet opgeslagen.'))}</span>`;
   updateImportProgress(valid.length, valid.length, `Klaar · ${batchDrafts.length} recepten controleerbaar`);
   go('batchImport');
 }
@@ -1796,6 +2062,9 @@ async function processImport() {
       // Weggehaalde allergeenletters staan alleen in het controlescherm (met "Letters laten staan"): dan daarheen.
       if (batchDrafts.length > 1 || batchDrafts.some(d => d._withCodes)) {
         $('batchStatus').textContent = `${batchDrafts.length} losse recepten herkend uit de ingevoerde tekst.`;
+        batchDrafts = batchDrafts.map((r, i) => ({ ...r, _importIndex: i }));
+        batchUnsaved = true;
+        await storeBatchAsConcepts();
         renderBatchDrafts();
         go('batchImport');
       } else {
@@ -1835,6 +2104,8 @@ async function importUrlSource() {
     $('importStatus').textContent = '';
     $('batchStatus').textContent =
       `${batchDrafts.length} ${t('recept(en) gevonden op')} ${batchDrafts[0]?.sourceFile || url}.`;
+    batchUnsaved = true;
+    await storeBatchAsConcepts();
     renderBatchDrafts();
     go('batchImport');
   } catch (e) {
@@ -1853,8 +2124,28 @@ function batchRows(lines) {
 const batchEmpty = r => !(r.ingredients || []).some(l => String(l).trim() && !recipePartName(l));
 
 function renderBatchDrafts() {
-  // Melding "Nog niet opgeslagen" alleen als er iets op te slaan valt.
-  document.querySelectorAll('.batch-unsaved-note').forEach(n => (n.hidden = !batchDrafts.length));
+  // Melding "Nog niet opgeslagen" alleen als er iets op te slaan valt. Staat alles als concept, dan zegt de melding
+  // dat het veilig bewaard is en heten de knoppen "Goedkeuren".
+  const asConcept = batchDrafts.length > 0 && batchDrafts.every(d => d._conceptId);
+  document.querySelectorAll('.batch-unsaved-note').forEach(n => {
+    n.hidden = !batchDrafts.length;
+    n.classList.toggle('is-concept', asConcept);
+    const b = n.querySelector('b');
+    const span = n.querySelector('span');
+    if (b) b.textContent = asConcept ? t('Bewaard als concept.') : t('Nog niet opgeslagen.');
+    if (span)
+      span.textContent = asConcept
+        ? t(
+            'Je kunt dit scherm gerust sluiten: je vindt ze terug bij je recepten, met het label Concept. Keur ze goed als je ze hebt nagekeken.'
+          )
+        : t(
+            'Controleer de recepten en klik op "Alle recepten opslaan". Sluit je Savour eerder, dan bieden we ze de volgende keer opnieuw aan.'
+          );
+  });
+  document
+    .querySelectorAll('[data-batch-save]')
+    .forEach(b => (b.textContent = asConcept ? t('Alles goedkeuren') : t('Alle recepten opslaan')));
+  if ($('batchRecipeGrid')) $('batchRecipeGrid').oninput = scheduleConceptSync;
   // Eén recept (bijv. uit een link of een foto) heet niet "Meerdere recepten importeren".
   const head = $('batchImport')?.querySelector('.section-head h2');
   if (head) head.textContent = batchDrafts.length === 1 ? t('Recept controleren') : t('Meerdere recepten importeren');
@@ -1869,9 +2160,10 @@ function renderBatchDrafts() {
     batchDrafts
       .map(
         (r, i) =>
-          `<article class="batch-recipe" data-batch-card="${i}"><div class="batch-recipe-head"><div><span class="batch-chip">Recept ${i + 1}</span>${batchEmpty(r) ? ' <span class="batch-chip batch-chip-warn">Geen ingrediënten gevonden</span>' : ''}${r._maybeIncomplete ? ' <span class="batch-chip batch-chip-warn">Mogelijk onvolledig</span>' : r._withoutAi ? ' <span class="batch-chip batch-chip-warn">Zonder AI · controleren</span>' : r._needsReview || r._unclear?.length ? ' <span class="batch-chip batch-chip-warn">Controleren</span>' : ''}${r._byAi ? ' <span class="batch-chip">AI</span>' : ''}<h3>${esc(r.title)}</h3></div><button type="button" class="batch-remove-btn" title="Recept verwijderen" aria-label="Recept ${i + 1} verwijderen" onclick="removeBatchDraft(${i})">×</button></div>${r.photo ? `<img class="batch-photo" src="${esc(r.photo)}" alt=""><button type="button" class="btn small batch-rotate" onclick="rotateBatchPhoto(${i})">↻ Draai foto</button>` : ''}${r._unclear?.length ? `<div class="batch-unclear"><b>Niet goed leesbaar, controleer:</b><ul translate="no">${r._unclear.map(u => `<li>${esc(u)}</li>`).join('')}</ul></div>` : ''}${batchLineChecksHtml(r, i)}<small>${r.ingredients.length} ingrediënten · ${r.steps.length} stappen${r.sourceFile ? ` · ${esc(r.sourceFile)}` : ''}</small>${batchAllergenCodesHtml(r, i)}${r._stepOnly?.length ? `<small class="batch-fixes">${t('Staat alleen in de bereiding, niet bij de ingrediënten gezet:')} <span translate="no">${r._stepOnly.map(esc).join(' · ')}</span></small>` : ''}${r._fixes?.length ? `<small class="batch-fixes">Automatisch verbeterd: <span translate="no">${r._fixes.map(f => `${esc(f.from)} → ${esc(f.to)}`).join(' · ')}</span></small>` : ''}${r._transcription?.length ? `<details class="batch-transcript"><summary>Zo las de AI het</summary><pre translate="no">${esc(r._transcription.join('\n'))}</pre>${r._model ? `<small>Gelezen met <span translate="no">${esc(r._model)}</span></small>` : ''}</details>` : ''}<div class="field" style="margin-top:12px"><label>Titel</label><input data-batch-title="${i}" value="${esc(r.title)}"></div><div class="field" style="margin-top:10px"><label>Ingrediënten</label><textarea class="batch-text" rows="${batchRows(r.ingredients)}" data-batch-ingredients="${i}">${esc(r.ingredients.join('\n'))}</textarea></div><div class="field" style="margin-top:10px"><label>Bereiding</label><textarea class="batch-text" rows="${batchRows(r.steps)}" data-batch-steps="${i}">${esc(r.steps.join('\n'))}</textarea></div><div class="field" style="margin-top:10px"><label>Opbrengst</label><input data-batch-yield="${i}" value="${esc(r.yield || '')}"></div><div class="field" style="margin-top:10px"><label>Categorie</label><select data-batch-category="${i}" onchange="batchDrafts[${i}]._categoryChosen=true">${catOptions.map(c => `<option value="${esc(c)}" ${String(r.category || 'Eigen recepten') === String(c) ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></div></article>`
+          `<article class="batch-recipe" data-batch-card="${i}"><div class="batch-recipe-head"><div><span class="batch-chip">Recept ${i + 1}</span>${r._conceptId ? ` <span class="batch-chip concept-chip">${esc(t('Concept'))}</span>` : ''}${batchEmpty(r) ? ' <span class="batch-chip batch-chip-warn">Geen ingrediënten gevonden</span>' : ''}${r._maybeIncomplete ? ' <span class="batch-chip batch-chip-warn">Mogelijk onvolledig</span>' : r._withoutAi ? ' <span class="batch-chip batch-chip-warn">Zonder AI · controleren</span>' : r._needsReview || r._unclear?.length ? ' <span class="batch-chip batch-chip-warn">Controleren</span>' : ''}${r._byAi ? ' <span class="batch-chip">AI</span>' : ''}<h3>${esc(r.title)}</h3></div><button type="button" class="batch-remove-btn" title="Recept verwijderen" aria-label="Recept ${i + 1} verwijderen" onclick="removeBatchDraft(${i})">×</button></div>${r.photo ? `<img class="batch-photo" src="${esc(r.photo)}" alt=""><button type="button" class="btn small batch-rotate" onclick="rotateBatchPhoto(${i})">↻ Draai foto</button>` : ''}${r._unclear?.length ? `<div class="batch-unclear"><b>Niet goed leesbaar, controleer:</b><ul translate="no">${r._unclear.map(u => `<li>${esc(u)}</li>`).join('')}</ul></div>` : ''}${batchLineChecksHtml(r, i)}<small>${r.ingredients.length} ingrediënten · ${r.steps.length} stappen${r.sourceFile ? ` · ${esc(r.sourceFile)}` : ''}</small>${batchAllergenCodesHtml(r, i)}${r._stepOnly?.length ? `<small class="batch-fixes">${t('Staat alleen in de bereiding, niet bij de ingrediënten gezet:')} <span translate="no">${r._stepOnly.map(esc).join(' · ')}</span></small>` : ''}${r._fixes?.length ? `<small class="batch-fixes">Automatisch verbeterd: <span translate="no">${r._fixes.map(f => `${esc(f.from)} → ${esc(f.to)}`).join(' · ')}</span></small>` : ''}${r._transcription?.length ? `<details class="batch-transcript"><summary>Zo las de AI het</summary><pre translate="no">${esc(r._transcription.join('\n'))}</pre>${r._model ? `<small>Gelezen met <span translate="no">${esc(r._model)}</span></small>` : ''}</details>` : ''}<div class="field" style="margin-top:12px"><label>Titel</label><input data-batch-title="${i}" value="${esc(r.title)}"></div><div class="field" style="margin-top:10px"><label>Ingrediënten</label><textarea class="batch-text" rows="${batchRows(r.ingredients)}" data-batch-ingredients="${i}">${esc(r.ingredients.join('\n'))}</textarea></div><div class="field" style="margin-top:10px"><label>Bereiding</label><textarea class="batch-text" rows="${batchRows(r.steps)}" data-batch-steps="${i}">${esc(r.steps.join('\n'))}</textarea></div><div class="field" style="margin-top:10px"><label>Opbrengst</label><input data-batch-yield="${i}" value="${esc(r.yield || '')}"></div><div class="field" style="margin-top:10px"><label>Categorie</label><select data-batch-category="${i}" onchange="batchDrafts[${i}]._categoryChosen=true;scheduleConceptSync()">${catOptions.map(c => `<option value="${esc(c)}" ${String(r.category || 'Eigen recepten') === String(c) ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></div>${r._conceptId && batchDrafts.length > 1 ? `<div class="batch-approve"><button type="button" class="btn small gold" onclick="approveBatchDraft(${i})">${esc(t('Goedkeuren'))}</button></div>` : ''}</article>`
       )
-      .join('') || `<div class="empty" style="grid-column:1/-1">Geen afzonderlijke recepten herkend.</div>`;
+      .join('') ||
+    `<div class="empty" style="grid-column:1/-1">${esc(batchDrafts.emptiedByCook ? t('Je hebt alle recepten weggehaald. Er wordt niets opgeslagen.') : t('Geen afzonderlijke recepten herkend.'))}</div>`;
 }
 
 // Rommelige ingrediëntregels (readerLineChecks): per regel een voorstel. Wat de chef laat staan, vraagt Savour niet
@@ -1943,37 +2235,105 @@ function syncBatchDrafts() {
   }));
 }
 
-// Slaat gecontroleerde importrecepten op en slaat exacte dubbelen (met de bibliotheek of binnen de batch) over.
+// Slaat gecontroleerde importrecepten op. Recepten die er al staan: de kok kiest overslaan of toch opslaan.
 let batchSaving = false;
+let batchSkippedDupes = 0; // overgeslagen omdat ze er al stonden; komt in de melding na opslaan
+// Eén recept goedkeuren (approveBatchDraft): _importIndex van dat recept; null = alles.
+let batchOnly = null;
+// De andere recepten in het controlescherm terwijl er één wordt goedgekeurd (die blijven open).
+let batchHeldBack = [];
 async function saveBatchRecipes() {
   if (batchSaving) return;
   batchSaving = true;
+  clearTimeout(conceptSyncTimer);
+  // Eén recept: alleen dat recept in beeld en in batchDrafts, de rest erna weer terug (in dezelfde volgorde).
+  syncBatchDrafts();
+  const rest = batchOnly == null ? [] : batchDrafts.filter(d => d._importIndex !== batchOnly);
+  batchHeldBack = rest;
+  if (rest.length) {
+    batchDrafts = batchDrafts.filter(d => d._importIndex === batchOnly);
+    renderBatchDrafts();
+  }
   try {
     await saveBatchRecipesOnce();
   } finally {
     batchSaving = false;
+    batchHeldBack = [];
+    if (rest.length) {
+      batchDrafts = [...batchDrafts, ...rest].sort((a, b) => (a._importIndex ?? 0) - (b._importIndex ?? 0));
+      renderBatchDrafts();
+    }
   }
 }
 
 async function saveBatchRecipesOnce() {
   syncBatchDrafts();
   if (!currentUser || !batchDrafts.length) return persistBatchRecipes();
-  const existing = new Map(recipes.map(r => [recipeFingerprint(r), r]));
-  const seen = new Set();
-  const filtered = [];
+  // Staat een recept al in het receptenboek (of twee keer in deze import)? Dan beslist de kok, in één venster:
+  // overslaan of toch opslaan. Precies hetzelfde (titel, opbrengst, ingrediënten, stappen) of alleen dezelfde naam
+  // met een andere inhoud (bijv. een nieuwere versie). Het bestaande recept verandert nooit.
+  // De concepten van deze import zelf staan al in het receptenboek: die tellen hier niet als "staat er al".
+  const ownConcepts = new Set(batchDrafts.map(d => String(d._conceptId || '')).filter(Boolean));
+  const others = recipes.filter(r => !ownConcepts.has(String(r.id)));
+  const exactFps = new Set(others.map(recipeFingerprint));
+  const titles = new Set(others.map(r => normalizeForCompare(r.title)));
+  const seenFps = new Set();
+  const seenTitles = new Set();
+  const exact = [];
+  const sameName = [];
   for (const r of batchDrafts) {
     const fp = recipeFingerprint(r);
-    if (existing.has(fp) || seen.has(fp)) continue;
-    seen.add(fp);
-    filtered.push(r);
+    const title = normalizeForCompare(r.title);
+    if (exactFps.has(fp) || seenFps.has(fp)) exact.push(r);
+    else if (title && (titles.has(title) || seenTitles.has(title))) sameName.push(r);
+    seenFps.add(fp);
+    seenTitles.add(title);
   }
-  if (filtered.length !== batchDrafts.length) {
-    const skipped = batchDrafts.length - filtered.length;
-    batchDrafts = filtered;
-    renderBatchDrafts();
-    toast(`${skipped} dubbel recept${skipped === 1 ? '' : 'en'} overgeslagen`);
-    if (!batchDrafts.length) return;
+  let skipped = 0;
+  if (exact.length || sameName.length) {
+    const n = exact.length + sameName.length;
+    const choices = [
+      {
+        value: 'skip',
+        label: 'Overslaan',
+        hint: 'Alleen de nieuwe recepten opslaan. Je bestaande recepten blijven zoals ze zijn.',
+        primary: true
+      },
+      ...(exact.length && sameName.length
+        ? [
+            {
+              value: 'changed',
+              label: 'Alleen de gewijzigde opslaan',
+              hint: 'Recepten met dezelfde naam maar een andere inhoud komen naast het bestaande recept; precies dezelfde sla je over.'
+            }
+          ]
+        : []),
+      {
+        value: 'keep',
+        label: 'Toch opslaan',
+        hint: 'Ze komen er dan nog een keer bij, naast het bestaande recept.'
+      }
+    ];
+    const names = [...exact, ...sameName].map(r => `• ${r.title}`).join('\n');
+    const choice = await askChoice(
+      `${n === 1 ? '1 recept staat' : `${n} recepten staan`} al in je receptenboek\n\n${names}`,
+      choices
+    );
+    if (!choice) return;
+    const drop = new Set(choice === 'skip' ? [...exact, ...sameName] : choice === 'changed' ? exact : []);
+    if (drop.size) {
+      skipped = drop.size;
+      // De kok koos zelf "overslaan": dan ook het concept van dat recept weg (het bestand blijft bewaard).
+      await deleteConcepts([...drop].map(r => r._conceptId));
+      batchDrafts = batchDrafts.filter(r => !drop.has(r));
+      renderBatchDrafts();
+      if (!batchDrafts.length)
+        return toast(
+          `${skipped} ${skipped === 1 ? 'recept' : 'recepten'} overgeslagen: stond${skipped === 1 ? '' : 'en'} er al`
+        );
+    }
   }
+  batchSkippedDupes = skipped;
   // Recepten zonder ingrediënten slaat Savour niet op: eerst vragen of de rest door mag.
   const empty = batchDrafts.filter(batchEmpty);
   if (empty.length) {
@@ -2035,21 +2395,25 @@ async function persistBatchRecipes() {
     return;
   }
   // Gratis account: alleen opslaan wat binnen de 100 recepten past; de rest blijft hier staan.
+  // Een concept staat er al (telt al mee): goedkeuren kan altijd.
+  const fresh = batchDrafts.filter(d => !d._conceptId);
   const room = recipeRoomLeft();
-  if (room === 0) return checkRecipeRoom(1);
-  if (room < batchDrafts.length) {
+  if (room === 0 && fresh.length === batchDrafts.length) return checkRecipeRoom(1);
+  if (room < fresh.length) {
     const ok = await askConfirm(
-      `Je gratis account heeft nog ruimte voor ${room} recepten\n\nSavour slaat de eerste ${room} op. De andere ${batchDrafts.length - room} blijven hier staan; met Savour Pro bewaar je onbeperkt recepten.`,
+      `Je gratis account heeft nog ruimte voor ${room} recepten\n\nSavour slaat de eerste ${room} op. De andere ${fresh.length - room} blijven hier staan; met Savour Pro bewaar je onbeperkt recepten.`,
       { confirmLabel: `${room} opslaan` }
     );
     if (!ok) return;
   }
-  const later = batchDrafts.slice(room);
-  const queue = batchDrafts.slice(0, room);
+  const laterSet = new Set(fresh.slice(room));
+  const later = batchDrafts.filter(d => laterSet.has(d));
+  const queue = batchDrafts.filter(d => !laterSet.has(d));
   const btn = $('batchSaveBtn');
+  const saveLabel = btn.textContent;
   // Beide opslaan-knoppen (boven en onder) tegelijk uit, zodat niemand twee keer opslaat.
   document.querySelectorAll('[data-batch-save]').forEach(b => (b.disabled = true));
-  btn.textContent = 'Opslaan…';
+  btn.textContent = t('Opslaan…');
   let saved = 0;
   const failures = [];
   const failedDrafts = [];
@@ -2057,28 +2421,34 @@ async function persistBatchRecipes() {
   const savedDrafts = [];
   try {
     // Categorieën één keer ophalen in plaats van per recept.
-    const { data: cats, error: catError } = await supabaseClient
-      .from('categories')
-      .select('id,name')
-      .eq('user_id', currentUser.id);
-    if (catError) throw catError;
-    const categoryIdByName = new Map((cats || []).map(c => [c.name, c.id]));
-    const rowFor = r => ({
-      user_id: currentUser.id,
-      title: r.title || 'Nieuw recept',
-      description: r.description || null,
-      yield_text: r.yield || null,
-      ingredients: r.ingredients || [],
-      steps: r.steps || [],
-      category_id: categoryIdByName.get(r.category) || null,
-      // Een gefotografeerd kladje wordt geen receptfoto, maar het origineel (zie saveRecipeSources).
-      photo_url: (r._fromPhoto ? null : r.photo) || null
-    });
+    const categoryIdByName = await categoryIdsByName();
+    const rowFor = r => batchRecipeRow(r, categoryIdByName);
+    // Concepten: bijwerken met wat de kok nu ziet en goedkeuren (status leeg). Het kladje en de herkomst staan er al.
+    const concepts = queue.filter(d => d._conceptId);
+    for (const [n, r] of concepts.entries()) {
+      btn.textContent = `${t('Goedkeuren…')} ${n}/${concepts.length}`;
+      const { user_id, photo_url, ...row } = rowFor(r);
+      const { data: one, error: rowError } = await supabaseClient
+        .from('recipes')
+        .update({ ...row, status: null })
+        .eq('id', r._conceptId)
+        .eq('user_id', currentUser.id)
+        .select('id');
+      if (rowError || !one?.length) {
+        console.error('Concept goedkeuren', r.title, rowError);
+        failures.push({ title: r.title, error: rowError?.message || 'Goedkeuren mislukt' });
+        failedDrafts.push(r);
+      } else {
+        saved++;
+        savedDrafts.push(r);
+      }
+    }
+    const inserts = queue.filter(d => !d._conceptId);
     // In blokken van 50; mislukt een blok, dan per recept, zodat we weten welke het niet haalden.
     const BLOCK = 50;
-    for (let start = 0; start < queue.length; start += BLOCK) {
-      const block = queue.slice(start, start + BLOCK);
-      btn.textContent = `Opslaan… ${start} / ${queue.length}`;
+    for (let start = 0; start < inserts.length; start += BLOCK) {
+      const block = inserts.slice(start, start + BLOCK);
+      btn.textContent = `${t('Opslaan…')} ${start} / ${inserts.length}`;
       const { data: inserted, error } = await supabaseClient.from('recipes').insert(block.map(rowFor)).select('id');
       if (!error) {
         saved += block.length;
@@ -2117,15 +2487,22 @@ async function persistBatchRecipes() {
         `${esc(String(saved))} recepten opgeslagen.${failures.length ? `<br><span class="muted">Niet opgeslagen: ${failures.map(f => esc(f.title)).join(', ')}</span>` : ''}${limitNote}`;
       renderBatchDrafts();
     } else {
-      toast(`${saved} recepten opgeslagen`);
-      go('recipes');
+      // Ook laten zien wat er bewust is overgeslagen, zodat het aantal klopt met wat de kok zag.
+      toast(
+        batchSkippedDupes
+          ? `${saved} recepten opgeslagen · ${batchSkippedDupes} overgeslagen (stond${batchSkippedDupes === 1 ? '' : 'en'} er al)`
+          : `${saved} recepten opgeslagen`
+      );
+      batchSkippedDupes = 0;
+      // Eén recept goedgekeurd terwijl er nog meer klaarstaan: in het controlescherm blijven.
+      if (!batchHeldBack.length) go('recipes');
     }
   } catch (e) {
     console.error(e);
     toast(e.message || 'De batch kon niet worden afgerond');
   } finally {
     document.querySelectorAll('[data-batch-save]').forEach(b => (b.disabled = false));
-    btn.textContent = 'Alle recepten opslaan';
+    btn.textContent = saveLabel;
   }
 }
 

@@ -41,7 +41,7 @@ export const BLOG = [
         ],
         [
           "Vergelijkingspunt: kostprijs, allergenen en voorraad",
-          "Hier zijn Meez en Galley het sterkst: kostprijs die meebeweegt met facturen, allergenen, voedingswaarden, voorraad en inkoop. Paprika doet dat niet, op een voorraadkast voor thuis na. Allergenen per recept heeft Savour sinds november 2026; kostprijs per recept staat bovenaan onze lijst. Draait jouw keuken vooral om marges over tientallen vestigingen, dan is Meez of Galley op dit moment de betere keuze."
+          "Hier zijn Meez en Galley het sterkst: kostprijs die meebeweegt met facturen, allergenen, voedingswaarden, voorraad en inkoop. Paprika doet dat niet, op een voorraadkast voor thuis na. Allergenen per recept heeft Savour sinds november 2026; de kostprijs van een gerecht reken je in de app al uit met Snel rekenen (Tools → Foodcost); kostprijs met prijslijsten van leveranciers testen we nog. Draait jouw keuken vooral om marges over tientallen vestigingen, dan is Meez of Galley op dit moment de betere keuze."
         ],
         [
           "Vergelijkingspunt: samenwerken met je team",
@@ -91,7 +91,7 @@ export const BLOG = [
         ],
         [
           "Comparison: costing, allergens and inventory",
-          "This is where Meez and Galley are strongest: costs that follow your invoices, allergens, nutrition, inventory and purchasing. Paprika does not do this, apart from a pantry for home. Savour has had allergens per recipe since November 2026; cost per recipe is at the top of our list. If your kitchen is mainly about margins across dozens of locations, Meez or Galley is the better choice today."
+          "This is where Meez and Galley are strongest: costs that follow your invoices, allergens, nutrition, inventory and purchasing. Paprika does not do this, apart from a pantry for home. Savour has had allergens per recipe since November 2026; you can already work out the cost of a dish in the app with Quick calculation (Tools → Food cost); costing with supplier price lists is still being tested. If your kitchen is mainly about margins across dozens of locations, Meez or Galley is the better choice today."
         ],
         [
           "Comparison: working with your team",
@@ -571,7 +571,7 @@ export const BLOG = [
     nl: {
       slug: "blog/recepten-zonder-wifi",
       title: "Recepten zonder wifi: offline werken in de keuken",
-      desc: "In de koelcel, de kelder of op een evenement valt de wifi vaak weg. Zo open je je recepten toch, ook zonder internet.",
+      desc: "In de koelcel, de kelder of op een evenement valt de wifi vaak weg. Zo open je je recepten en vink je je MEP-lijst af, ook zonder internet of bereik.",
       "h1": "Recepten zonder wifi: offline werken in de keuken",
       lead: "Keukens zijn slecht voor wifi: staal, koelcellen, kelders. En net als je een recept nodig hebt, laadt er niets.",
       sections: [
@@ -715,8 +715,8 @@ export const BLOG = [
     date: '2026-10-23',
     nl: {
       slug: 'blog/receptbeheer-in-de-horeca',
-      title: 'Receptbeheer in de horeca: waar begin je?',
-      desc: 'Recepten management voor restaurants, hotels en catering: hoe je recepturen centraal beheert, deelt met je keukenteam en actueel houdt.',
+      title: 'Receptbeheer in de horeca: software en waar je begint',
+      desc: 'Receptbeheer-software voor restaurants, hotels en catering: hoe je recepturen centraal beheert, deelt met je keukenteam en actueel houdt.',
       h1: 'Receptbeheer in de horeca: waar begin je?',
       lead: 'In de meeste restaurants is receptbeheer geen systeem, maar een verzameling: mappen, bestanden, foto’s en wat de chef onthoudt. Dat werkt, tot iemand vertrekt of het menu wisselt.',
       sections: [
@@ -731,7 +731,7 @@ export const BLOG = [
     },
     en: {
       slug: 'en/blog/recipe-management-for-restaurants',
-      title: 'Recipe management for restaurants: where to start',
+      title: 'Recipe management software for restaurants: where to start',
       desc: 'Recipe management for restaurants, hotels and catering: how to keep recipes in one place, share them with your kitchen team and keep them up to date.',
       h1: 'Recipe management for restaurants: where to start',
       lead: 'In most restaurants recipe management is not a system but a collection: binders, files, photos and whatever the chef remembers. That works, until someone leaves or the menu changes.',
@@ -856,30 +856,68 @@ export const BLOG = [
     nl: {
       slug: 'blog/roadmap',
       title: 'Roadmap: waar we aan werken in Savour',
-      desc: 'Kostprijs per recept, allergenen, de geschiedenis van elk recept en mogelijk een app voor iPhone en Android: dit staat op de planning.',
+      desc: "Net live: allergenen die Savour zelf invult, MEP-lijsten en de community. Daarna: foodcost calculator, menu engineering en receptgeschiedenis.",
       h1: 'Roadmap: waar we aan werken',
       lead: 'Savour wordt gebouwd door een chef, voor chefs. Dat betekent ook dat we bouwen wat in de keuken echt nodig is, niet wat leuk klinkt in een presentatie.',
       sections: [
-        ['Kostprijs per recept', 'Zien wat een gerecht en een portie kost, en wat er gebeurt als de prijs van een product stijgt. Dit is de meest gevraagde functie en staat bovenaan.'],
-        ['Allergenen in één oogopslag', 'Per recept en per samengesteld gerecht, zodat je de vraag van een gast aan tafel direct kunt beantwoorden zonder de keuken in te lopen.'],
-        ['Geschiedenis van elk recept', 'Zie wie wat heeft aangepast in een gedeeld recept, en zet zo nodig een eerdere versie terug. Printen met je eigen logo is inmiddels klaar en onderdeel van Savour Pro.'],
-        ['Een app voor iPhone en Android', 'Savour werkt nu in de browser op computer, tablet en telefoon, zonder installeren. Een eigen app overwegen we. Of die de investering waard is, hangt af van wat chefs ervan vinden.'],
-        ['Hoe we kiezen', 'We kijken naar wat chefs ons vertellen en naar wat de meeste tijd scheelt in de keuken. Heb je een idee of mis je iets? Mail ons op contact@savour.page. We lezen alles.']
+        [
+          "Net live in Savour",
+          "Allergenen per recept, die Savour zelf invult uit de Savour-lijst, ook via basisrecepten. MEP-lijsten per post, die je brigade live afvinkt en die je op één A4 print. Een community waar koks vragen stellen en ideeën delen. En eigen pagina’s voor patissiers en banketbakkers, cateraars, en bartenders en barista’s. Savour leert bovendien van wat koks verbeteren, alleen als \"Help de Savour-lezer verbeteren\" aan staat; er verandert niets vanzelf."
+        ],
+        [
+          "Foodcost calculator",
+          "Zien wat een gerecht, een portie en je hele menu kost, met de prijzen van je leverancier, en wat er gebeurt als een prijs stijgt. Dit is de meest gevraagde functie en staat bovenaan."
+        ],
+        [
+          "Menu engineering",
+          "Welke gerechten verkopen goed én verdienen goed? Gekoppeld aan je recepten en allergenen."
+        ],
+        [
+          "Geschiedenis van elk recept",
+          "Zie wie wat heeft aangepast in een gedeeld recept, en zet zo nodig een eerdere versie terug."
+        ],
+        [
+          "Een eigen app",
+          "Savour werkt in de browser op computer, tablet en telefoon, ook offline en op je beginscherm. Een losse app voor iPhone en Android overwegen we. Of die de investering waard is, hangt af van wat chefs ervan vinden."
+        ],
+        [
+          "Hoe we kiezen",
+          "We kijken naar wat chefs ons vertellen en naar wat de meeste tijd scheelt in de keuken. Heb je een idee of mis je iets? Schrijf het in de community of mail ons op contact@savour.page. We lezen alles."
+        ]
       ],
       outro: 'Deze roadmap is een richting, geen belofte met datums. We houden hem hier bij.'
     },
     en: {
       slug: 'en/blog/roadmap',
       title: 'Roadmap: what we are working on in Savour',
-      desc: 'Cost per recipe, allergens, the history of every recipe and possibly an app for iPhone and Android. What is planned, and how we decide what comes first.',
+      desc: "Just launched: allergens Savour fills in itself, prep lists and the community. Next: food cost calculator, menu engineering and recipe history.",
       h1: 'Roadmap: what we are working on',
       lead: 'Savour is built by a chef, for chefs. That also means we build what the kitchen really needs, not what sounds good in a presentation.',
       sections: [
-        ['Cost per recipe', 'See what a dish and a portion cost, and what happens when the price of a product goes up. This is the most requested feature and sits at the top.'],
-        ['Allergens at a glance', 'Per recipe and per composed dish, so you can answer a guest’s question at the table without walking into the kitchen.'],
-        ['History of every recipe', 'See who changed what in a shared recipe, and restore an earlier version when needed. Printing with your own logo is already done and part of Savour Pro.'],
-        ['An app for iPhone and Android', 'Savour now works in the browser on computer, tablet and phone, without installing anything. We are considering a separate app. Whether it is worth the investment depends on what chefs think.'],
-        ['How we choose', 'We look at what chefs tell us and at what saves the most time in the kitchen. Have an idea or missing something? Email us at contact@savour.page. We read everything.']
+        [
+          "Just launched in Savour",
+          "Allergens per recipe, which Savour fills in itself from the Savour list, including through base recipes. Prep lists per section, which your brigade ticks off live and which you print on one A4 page. A community where cooks ask questions and share ideas. And pages of their own for pastry chefs and bakers, caterers, and bartenders and baristas. Savour also learns from what cooks correct, only when \"Help improve the Savour reader\" is on; nothing changes by itself."
+        ],
+        [
+          "Food cost calculator",
+          "See what a dish, a portion and your whole menu cost, with your supplier’s prices, and what happens when a price goes up. This is the most requested feature and sits at the top."
+        ],
+        [
+          "Menu engineering",
+          "Which dishes sell well and earn well? Linked to your recipes and allergens."
+        ],
+        [
+          "History of every recipe",
+          "See who changed what in a shared recipe, and restore an earlier version when needed."
+        ],
+        [
+          "An app of our own",
+          "Savour works in the browser on computer, tablet and phone, also offline and on your home screen. We are considering a separate app for iPhone and Android. Whether it is worth the investment depends on what chefs think."
+        ],
+        [
+          "How we choose",
+          "We look at what chefs tell us and at what saves the most time in the kitchen. Have an idea or missing something? Post it in the community or email us at contact@savour.page. We read everything."
+        ]
       ],
       outro: 'This roadmap is a direction, not a promise with dates. We keep it up to date here.'
     }
@@ -904,7 +942,7 @@ export const BLOG = [
     en: {
       slug: 'en/blog/onboarding-new-cooks',
       title: 'Onboarding a new cook with standard recipes',
-      desc: 'A new cook’s first weeks cost the whole brigade time. With standard, shared recipes onboarding is faster and calmer.',
+      desc: 'A new cook’s first weeks cost the whole brigade time. With standard, shared recipes and a prep list per section, onboarding is faster and calmer.',
       h1: 'Onboarding a new cook with standard recipes',
       lead: 'A new cook wants to get it right, but does not yet know how things work here. Every question during service costs someone else attention.',
       sections: [
@@ -922,7 +960,7 @@ export const BLOG = [
     nl: {
       slug: 'blog/recepten-opschalen-zonder-fouten',
       title: 'Recepten opschalen zonder rekenfouten',
-      desc: 'Van 8 naar 120 couverts, of van 50 naar 1.000 stuks. Waar het misgaat bij opschalen, en hoe je het betrouwbaar doet.',
+      desc: 'Van 8 naar 120 couverts, of van 50 naar 1.000 stuks. Waar het misgaat bij opschalen, en hoe je het betrouwbaar doet, met eenheden die meegaan.',
       h1: 'Recepten opschalen zonder rekenfouten',
       lead: 'Opschalen lijkt simpel: alles keer vijftien. Tot je om vijf uur ’s middags ontdekt dat de gelatine niet is meegerekend.',
       sections: [
@@ -936,7 +974,7 @@ export const BLOG = [
     en: {
       slug: 'en/blog/scaling-recipes-without-errors',
       title: 'Scaling recipes without calculation errors',
-      desc: 'From 8 to 120 covers, or from 50 to 1,000 pieces. Where scaling goes wrong, and how to do it reliably.',
+      desc: 'From 8 to 120 covers, or from 50 to 1,000 pieces. Where scaling goes wrong, and how to do it reliably, with units, plurals and the original kept intact.',
       h1: 'Scaling recipes without calculation errors',
       lead: 'Scaling looks simple: everything times fifteen. Until you find out at five in the afternoon that the gelatine was not included.',
       sections: [

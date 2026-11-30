@@ -42,9 +42,32 @@ import { stringsFr, patternsFr } from './vertalingen-fr.mjs';
 import { VERDIEPING } from './site-verdieping.mjs';
 import { VERDIEPING_TALEN } from './site-verdieping-talen.mjs';
 import { BLOG_RICH } from './site-blog-rich.mjs';
+import { BLOG_NU } from './site-blog-nu.mjs';
 import { FEATURE_RICH } from './site-feature-rich.mjs';
 import { ALLERGEN_FEATURE, ALLERGEN_FEATURE_RICH } from './site-allergenen-functie.mjs';
+import { MEP_FEATURE, MEP_FEATURE_RICH } from './site-mep-functie.mjs';
+import { BAR_AUDIENCE, BAR_RICH } from './site-bar.mjs';
+import { PATISSERIE_AUDIENCE, PATISSERIE_RICH } from './site-patisserie.mjs';
+import { CATERING_AUDIENCE, CATERING_RICH } from './site-catering.mjs';
+import { MEP_POST, MEP_POST_DE, MEP_POST_ES, MEP_POST_FR } from './site-blog-mep.mjs';
+import { BAR_POST, BAR_POST_DE, BAR_POST_ES, BAR_POST_FR } from './site-blog-bar.mjs';
+import { PATISSERIE_POST, PATISSERIE_POST_DE, PATISSERIE_POST_ES, PATISSERIE_POST_FR } from './site-blog-patisserie.mjs';
+import { CATERING_POST, CATERING_POST_DE, CATERING_POST_ES, CATERING_POST_FR } from './site-blog-catering.mjs';
+import {
+  ALLERGEN_RULES_POST,
+  ALLERGEN_RULES_POST_DE,
+  ALLERGEN_RULES_POST_ES,
+  ALLERGEN_RULES_POST_FR
+} from './site-blog-allergenen-regels.mjs';
+import {
+  RECIPE_SHEET_POST,
+  RECIPE_SHEET_POST_DE,
+  RECIPE_SHEET_POST_ES,
+  RECIPE_SHEET_POST_FR
+} from './site-blog-rezepturblatt.mjs';
+import { PRICE_POST, PRICE_POST_DE, PRICE_POST_ES, PRICE_POST_FR } from './site-blog-verkoopprijs.mjs';
 import { PAPRIKA_PAGE } from './site-paprika.mjs';
+import { REZEPTUR_PAGE } from './site-rezeptur.mjs';
 import { PAGE_RICH } from './site-page-rich.mjs';
 import { HOME_NEXT } from './site-home.mjs';
 import { APP_PAGE } from './site-app.mjs';
@@ -85,6 +108,18 @@ Object.assign(FR.posts, AI_POST_FR);
 Object.assign(DE.posts, COMMUNITY_POST_DE);
 Object.assign(ES.posts, COMMUNITY_POST_ES);
 Object.assign(FR.posts, COMMUNITY_POST_FR);
+Object.assign(DE.posts, MEP_POST_DE);
+Object.assign(ES.posts, MEP_POST_ES);
+Object.assign(FR.posts, MEP_POST_FR);
+Object.assign(DE.posts, BAR_POST_DE);
+Object.assign(ES.posts, BAR_POST_ES);
+Object.assign(FR.posts, BAR_POST_FR);
+for (const [P, ...rest] of [
+  [DE, PATISSERIE_POST_DE, CATERING_POST_DE, ALLERGEN_RULES_POST_DE, RECIPE_SHEET_POST_DE, PRICE_POST_DE],
+  [ES, PATISSERIE_POST_ES, CATERING_POST_ES, ALLERGEN_RULES_POST_ES, RECIPE_SHEET_POST_ES, PRICE_POST_ES],
+  [FR, PATISSERIE_POST_FR, CATERING_POST_FR, ALLERGEN_RULES_POST_FR, RECIPE_SHEET_POST_FR, PRICE_POST_FR]
+])
+  Object.assign(P.posts, ...rest);
 EXTRA_LANGS.fr = EXTRA_FR;
 APP_PAGE.fr = APP_PAGE_FR;
 DELIVER.fr = DELIVER_FR;
@@ -93,9 +128,47 @@ SERVICE.fr = SERVICE_FR;
 KLADJE_REAL.fr = KLADJE_FR;
 
 // Nieuwste blogartikelen eerst.
-POSTS.unshift(FOODCOST_CALC_POST, COMMUNITY_POST, AI_POST, FOODCOST_POST, COST_POST, NUMBERS_POST, ALLERGEN_POST, ...BLOG);
+POSTS.unshift(
+  PRICE_POST,
+  ALLERGEN_RULES_POST,
+  RECIPE_SHEET_POST,
+  CATERING_POST, PATISSERIE_POST, BAR_POST, MEP_POST, FOODCOST_CALC_POST, COMMUNITY_POST, AI_POST, FOODCOST_POST, COST_POST, NUMBERS_POST, ALLERGEN_POST, ...BLOG);
 
 const ROOT = new URL('../', import.meta.url);
+
+// Publicatiedatums van de blog (2026-11-23, op verzoek van de eigenaar): de artikelen stonden soms met drie op één
+// dag. Eenmalig gespreid tussen de echte eerste blogdag (22 oktober 2026) en 23 november 2026, in dezelfde volgorde
+// en nooit vóór de echte start. Vastgelegd in tools/blog-datums.json, zodat de datums niet opnieuw verschuiven als er
+// een artikel bijkomt. Nieuwe artikelen krijgen gewoon hun eigen datum (en komen op verschillende dagen online).
+{
+  const file = new URL('tools/blog-datums.json', ROOT);
+  let map = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
+  if (!map) {
+    const start = Date.UTC(2026, 9, 22);
+    const end = Date.UTC(2026, 10, 23);
+    const days = (end - start) / 86400000;
+    const order = POSTS.map((p, i) => ({ p, i })).sort((a, b) => a.p.date.localeCompare(b.p.date) || b.i - a.i);
+    map = {};
+    // Gelijk verdeeld, maar nooit vroeger dan de echte datum van het artikel.
+    order.forEach(({ p }, k) => {
+      const day = Math.round((k * days) / (order.length - 1));
+      const spread = new Date(start + day * 86400000).toISOString().slice(0, 10);
+      map[p.en.slug] = spread < p.date ? p.date : spread;
+    });
+    fs.writeFileSync(file, JSON.stringify(map, null, 2) + '\n', 'utf8');
+  }
+  for (const p of POSTS) if (map[p.en.slug]) p.date = map[p.en.slug];
+  // Ingepland: een artikel met een datum na vandaag (Amsterdam) komt nog niet op de site. Testen of covers maken vóór
+  // die dag: BLOG_TODAY=2026-11-24 node tools/build-seo.mjs (daarna gewoon opnieuw bouwen zonder BLOG_TODAY).
+  const today = process.env.BLOG_TODAY || new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Amsterdam' }).format(new Date());
+  for (let i = POSTS.length - 1; i >= 0; i--)
+    if (POSTS[i].date > today) {
+      console.log(`Ingepland, nog niet gepubliceerd: ${POSTS[i].nl.slug} (${POSTS[i].date})`);
+      POSTS.splice(i, 1);
+    }
+  // Nieuwste eerst, zoals in het blogoverzicht.
+  POSTS.sort((a, b) => b.date.localeCompare(a.date));
+}
 // Achtergrondfoto achter de bovenkant van de homepage. Alleen als het bestand bestaat; zonder bestand is de
 // homepage zoals eerst (terugdraaien = assets/keuken/hero-keuken.jpg weghalen en opnieuw bouwen).
 const HERO_FILE = new URL('assets/keuken/hero-keuken.jpg', ROOT);
@@ -214,8 +287,8 @@ const LEGACY = [
     en: 'en/terms',
     title: ['Algemene voorwaarden — Savour', 'Terms and conditions — Savour'],
     desc: [
-      'De algemene voorwaarden van Savour: gratis account, Savour Pro, teamabonnementen, opzeggen en herroepingsrecht.',
-      'The terms and conditions of Savour: free account, Savour Pro, team plans, cancelling and the right of withdrawal.'
+      'De algemene voorwaarden van Savour: wat geldt voor het gratis account, Savour Pro en teamabonnementen, hoe opzeggen werkt en je herroepingsrecht.',
+      'The terms and conditions of Savour: what applies to the free account, Savour Pro and team plans, how cancelling works and your right of withdrawal.'
     ]
   },
   {
@@ -224,8 +297,8 @@ const LEGACY = [
     en: 'en/privacy',
     title: ['Privacybeleid — Savour', 'Privacy policy — Savour'],
     desc: [
-      'Hoe Savour met je gegevens en recepten omgaat: wat we bewaren, waarvoor, met wie we werken en welke rechten je hebt.',
-      'How Savour handles your data and recipes: what we keep, why, who we work with and what rights you have.'
+      'Hoe Savour met je gegevens en recepten omgaat: wat we bewaren, waarvoor, met wie we werken, hoe lang we bestanden bewaren en welke rechten je hebt.',
+      'How Savour handles your data and recipes: what we keep, why we keep it, who we work with, how long we store files and what rights you have as a user.'
     ]
   }
 ];
@@ -265,6 +338,53 @@ const blogSlug = { nl: 'blog', en: 'en/blog' };
     P.features.allergens = rest;
   }
   FEATURE_RICH.allergens = ALLERGEN_FEATURE_RICH;
+}
+// MEP-lijsten (tools/site-mep-functie.mjs), live sinds 2026-11-17: direct na "Allergenen per recept".
+{
+  const M = MEP_FEATURE;
+  FEATURES.splice(FEATURES.findIndex(f => f.id === 'allergens') + 1, 0, { id: 'mep', nl: M.nl, en: M.en });
+  for (const [l, P] of [
+    ['de', DE],
+    ['es', ES],
+    ['fr', FR]
+  ]) {
+    const { menu, short, ...rest } = M[l];
+    EXTRA_LANGS[l].items.mep = [menu, short];
+    P.features.mep = rest;
+  }
+  FEATURE_RICH.mep = MEP_FEATURE_RICH;
+}
+// Voor bartenders (tools/site-bar.mjs), 2026-11-19: na "Keukenbrigades".
+{
+  AUDIENCES.push({ id: 'bar', nl: BAR_AUDIENCE.nl, en: BAR_AUDIENCE.en });
+  for (const [l, P] of [
+    ['de', DE],
+    ['es', ES],
+    ['fr', FR]
+  ]) {
+    const { menu, short, ...rest } = BAR_AUDIENCE[l];
+    EXTRA_LANGS[l].items.bar = [menu, short];
+    P.audiences.bar = rest;
+  }
+  FEATURE_RICH.bar = BAR_RICH;
+}
+// Patissiers en banketbakkers (na Koks) en cateraars (na Keukenbrigades), tools/site-patisserie.mjs en
+// tools/site-catering.mjs, 2026-11-20.
+for (const [id, after, A, R] of [
+  ['patisserie', 'chefs', PATISSERIE_AUDIENCE, PATISSERIE_RICH],
+  ['catering', 'brigade', CATERING_AUDIENCE, CATERING_RICH]
+]) {
+  AUDIENCES.splice(AUDIENCES.findIndex(a => a.id === after) + 1, 0, { id, nl: A.nl, en: A.en });
+  for (const [l, P] of [
+    ['de', DE],
+    ['es', ES],
+    ['fr', FR]
+  ]) {
+    const { menu, short, ...rest } = A[l];
+    EXTRA_LANGS[l].items[id] = [menu, short];
+    P.audiences[id] = rest;
+  }
+  FEATURE_RICH[id] = R;
 }
 
 // Duits en Spaans: menu en startpagina uit tools/site-content-extra.mjs, alle andere pagina's uit
@@ -358,6 +478,14 @@ for (const [slug, langs] of Object.entries(BLOG_RICH)) {
     if (r.add) t.sections.push(...r.add);
   }
 }
+// Wat Savour nu ook kan (tools/site-blog-nu.mjs): één sectie achteraan, na de uitgebreide opmaak.
+for (const [slug, langs] of Object.entries(BLOG_NU)) {
+  const p = richNeed(
+    POSTS.find(q => q.en.slug === slug),
+    `blog ${slug} (tools/site-blog-nu.mjs)`
+  );
+  for (const [lang, sec] of Object.entries(langs)) richNeed(p[lang], `${slug} ${lang}`).sections.push(richMap(sec, lang));
+}
 // Afbeeldingen bij de artikelen (tools/blog-beelden/<artikel>.json, getekend met tools/blog-beelden.py): elke afbeelding
 // komt onder de sectie met de Nederlandse kop uit "after", in elke taal op dezelfde plek.
 {
@@ -388,6 +516,62 @@ for (const [slug, langs] of Object.entries(BLOG_RICH)) {
 
 // Beschrijving van de keukenfoto's, voor zoekmachines en schermlezers.
 const PHOTO_ALT = {
+  patisserieWeegschaal: {
+    nl: "Bloem op de weegschaal tussen suiker, boter, eidooiers en vanille",
+    en: "Flour on the scale between sugar, butter, egg yolks and vanilla",
+    de: "Mehl auf der Waage zwischen Zucker, Butter, Eigelb und Vanille",
+    es: "Harina en la báscula entre azúcar, mantequilla, yemas y vainilla",
+    fr: "De la farine sur la balance entre sucre, beurre, jaunes d’œuf et vanille"
+  },
+  patisserieViennoiserie: {
+    nl: "Croissants en brioches op een bakplaat",
+    en: "Croissants and brioches on a baking tray",
+    de: "Croissants und Brioches auf einem Backblech",
+    es: "Cruasanes y brioches en una bandeja de horno",
+    fr: "Croissants et brioches sur une plaque de cuisson"
+  },
+  cateringBuffet: {
+    nl: "Gastronormbakken met groenten, vlees en granen voor een event",
+    en: "Gastronorm trays with vegetables, meat and grains for an event",
+    de: "Gastronormbehälter mit Gemüse, Fleisch und Getreide für ein Event",
+    es: "Bandejas gastronorm con verduras, carne y cereales para un evento",
+    fr: "Bacs gastronormes avec légumes, viande et céréales pour un événement"
+  },
+  cateringPass: {
+    nl: "Een kok vinkt een prep-lijst af bij de borden",
+    en: "A cook ticks off a prep list next to the plates",
+    de: "Ein Koch hakt eine MEP-Liste neben den Tellern ab",
+    es: "Un cocinero marca una lista MEP junto a los platos",
+    fr: "Un cuisinier coche une liste MEP à côté des assiettes"
+  },
+  baristaHero: {
+    nl: "Een barista schenkt latte-art in een cappuccino",
+    en: "A barista pours latte art into a cappuccino",
+    de: "Ein Barista gießt Latte Art in einen Cappuccino",
+    es: "Un barista vierte latte art en un capuchino",
+    fr: "Un barista verse un latte art dans un cappuccino"
+  },
+  baristaSiropen: {
+    nl: "Siroopflessen met pompjes, havermelk en een iced latte",
+    en: "Syrup bottles with pumps, oat milk and an iced latte",
+    de: "Sirupflaschen mit Pumpen, Hafermilch und ein Iced Latte",
+    es: "Botellas de sirope con dosificador, leche de avena y un iced latte",
+    fr: "Bouteilles de sirop avec pompes, lait d’avoine et un iced latte"
+  },
+  barBatch: {
+    nl: 'Een bartender schenkt een gebatchte cocktail in flessen',
+    en: 'A bartender pours a batched cocktail into bottles',
+    de: 'Ein Bartender füllt einen gebatchten Cocktail in Flaschen',
+    es: 'Un bartender vierte un cóctel en batch en botellas',
+    fr: 'Un bartender verse un cocktail en batch dans des bouteilles'
+  },
+  barMep: {
+    nl: 'Mise-en-place aan de bar: citrus, garnituren en siropen',
+    en: 'Bar mise en place: citrus, garnishes and syrups',
+    de: 'Mise en place an der Bar: Zitrus, Garnituren und Sirupe',
+    es: 'Mise en place en la barra: cítricos, garnituras y siropes',
+    fr: 'Mise en place au bar : agrumes, garnitures et sirops'
+  },
   wortels: {
     nl: 'Verse wortels op een werkbank in de keuken',
     en: 'Fresh carrots on a kitchen workbench',
@@ -416,6 +600,9 @@ const slugsOf = item => Object.fromEntries(LANGS.map(l => [l, typeof item[l] ===
 const LOCALE = { nl: 'nl-NL', en: 'en-GB', de: 'de-DE', es: 'es-ES', fr: 'fr-FR' };
 // Blogarchief over meerdere bladzijden: zoveel artikelen per bladzijde, met deze woorden in het adres en de knoppen.
 const BLOG_PER_PAGE = 8;
+// Schrijver van de blogartikelen (op verzoek van de eigenaar, 2026-11-23): onder de titel en als author in schema.org.
+const BLOG_AUTHOR = 'Jop Schreurs';
+const BY_AUTHOR = { nl: 'door', en: 'by', de: 'von', es: 'por', fr: 'par' };
 const RELEASES_PER_PAGE = 4;
 const BLOG_PAGE_WORD = { nl: 'pagina', en: 'page', de: 'seite', es: 'pagina', fr: 'page' };
 const BLOG_PAGER = {
@@ -571,14 +758,14 @@ function mobileMenu(lang, alt, inApp) {
     const target = inApp ? homePath(l) : alt?.[l] || homePath(l);
     return `<a href="${target}" hreflang="${l}" data-set-lang="${l}"${l === lang ? ' aria-current="true"' : ''}>${LANG_LABEL[l]}</a>`;
   }).join('');
-  return `<div class="site-mm" hidden><div class="site-mm-top"><span class="site-mm-logo" translate="no">SAVOUR</span><button type="button" class="site-mm-close" aria-label="${MENU_LABEL[lang][1]}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="site-wrap">${group(u.features, FEATURES, false)}${group(u.audience, AUDIENCES, false)}<ul class="site-mm-links">${link(href(legacy('pro')[lang]), u.pricing)}${link(href(STORY[lang].slug), u.about)}${link(href(blogSlug[lang]), u.blog)}${link(guideHref(lang, GUIDE_HOME), GUIDE_UI[lang].footer)}</ul><div class="site-mm-actions"><a class="site-btn solid" href="${q}?auth=signup" data-auth="signup">${u.start}</a><a class="site-btn" href="${q}?auth=login" data-auth="login">${u.login}</a><a class="site-mm-demo" href="${q}?demo=1" data-demo>${u.demo}</a></div><div class="site-mm-lang" translate="no">${langs}</div></div></div>`;
+  return `<div class="site-mm" hidden><div class="site-mm-top"><span class="site-mm-logo" translate="no">SAVOUR</span><button type="button" class="site-mm-close" aria-label="${MENU_LABEL[lang][1]}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="site-wrap">${group(u.features, featureMenu(lang), false)}${group(u.audience, AUDIENCES, false)}<ul class="site-mm-links">${link(href(legacy('pro')[lang]), u.pricing)}${link(href(STORY[lang].slug), u.about)}${link(href(blogSlug[lang]), u.blog)}${link(guideHref(lang, GUIDE_HOME), GUIDE_UI[lang].footer)}</ul><div class="site-mm-actions"><a class="site-btn solid" href="${q}?auth=signup" data-auth="signup">${u.start}</a><a class="site-btn" href="${q}?auth=login" data-auth="login">${u.login}</a><a class="site-mm-demo" href="${q}?demo=1" data-demo>${u.demo}</a></div><div class="site-mm-lang" translate="no">${langs}</div></div></div>`;
 }
 
 // ---- Onderdelen ----
 // inApp: de startpagina in index.html (knoppen openen inloggen/demo direct; taalknop wisselt zonder herladen).
 // Licht of donker voor de website (css/site.css, html.site-light). Staat ook bovenin index.html.
 const SITE_THEME_JS =
-  "<script>(function(){var N=['allergenen','allergenenkaart','bibliotheek','brigade','importeren','kookmodus','lijst','mappen','meer-omrekenen','omrekenen','recept'];function shots(){var l=document.documentElement.classList.contains('site-light');document.querySelectorAll('img[src*=\"/assets/app/\"]').forEach(function(i){var s=i.getAttribute('src'),k=s.indexOf('/assets/app/'),f=s.slice(k+12).replace('licht/','');if(N.indexOf(f.slice(0,f.lastIndexOf('-')))<0)return;i.setAttribute('src',s.slice(0,k)+'/assets/app/'+(l?'licht/':'')+f)})}try{if(localStorage.getItem('savour_site_theme')==='light')document.documentElement.classList.add('site-light')}catch(e){}window.savourSiteShots=shots;document.addEventListener('DOMContentLoaded',shots);window.savourSiteTheme=function(){var l=document.documentElement.classList.toggle('site-light');try{localStorage.setItem('savour_site_theme',l?'light':'dark')}catch(e){}shots()}})()</script>";
+  "<script>(function(){var N=['allergenen','allergenenkaart','mep-lijst','mep-bureau','bar-batch','bar-recept','patisserie-batch','patisserie-recept','catering-batch','bibliotheek','brigade','importeren','kookmodus','lijst','mappen','meer-omrekenen','omrekenen','recept'];function shots(){var l=document.documentElement.classList.contains('site-light');document.querySelectorAll('img[src*=\"/assets/app/\"]').forEach(function(i){var s=i.getAttribute('src'),k=s.indexOf('/assets/app/'),f=s.slice(k+12).replace('licht/','');if(N.indexOf(f.slice(0,f.lastIndexOf('-')))<0)return;i.setAttribute('src',s.slice(0,k)+'/assets/app/'+(l?'licht/':'')+f)})}try{if(localStorage.getItem('savour_site_theme')==='light')document.documentElement.classList.add('site-light')}catch(e){}window.savourSiteShots=shots;document.addEventListener('DOMContentLoaded',shots);window.savourSiteTheme=function(){var l=document.documentElement.classList.toggle('site-light');try{localStorage.setItem('savour_site_theme',l?'light':'dark')}catch(e){}shots()}})()</script>";
 const THEME_LABEL = {
   nl: 'Licht of donker',
   en: 'Light or dark',
@@ -603,7 +790,7 @@ function header(lang, alt, inApp) {
   return `<header class="site-header"><div class="site-wrap">
 <a class="site-logo" href="${u.home}" translate="no" title="Home">SAVOUR</a>
 <nav class="site-nav" aria-label="Savour">
-<div class="site-item"><button type="button" aria-haspopup="true">${u.features}</button>${card(u.features, u.featuresIntro, FEATURES)}</div>
+<div class="site-item"><button type="button" aria-haspopup="true">${u.features}</button>${card(u.features, u.featuresIntro, featureMenu(lang))}</div>
 <div class="site-item"><button type="button" aria-haspopup="true">${u.audience}</button>${card(u.audience, u.audienceIntro, AUDIENCES)}</div>
 <div class="site-item"><a href="${href(legacy('pro')[lang])}">${u.pricing}</a></div>
 <div class="site-item"><a href="${href(STORY[lang].slug)}">${u.about}</a></div>
@@ -625,7 +812,7 @@ function footer(lang, alt, inApp) {
   return `<footer class="site-foot"><div class="site-wrap">
 <div class="site-foot-top">
 <div class="site-foot-brand"><span translate="no">SAVOUR</span><p>${esc(u.footerTag)} ${esc(u.madeBy || (lang === 'nl' ? 'Gemaakt door chefs, voor chefs.' : 'Made by chefs, for chefs.'))}</p><a class="site-btn" href="${q}?auth=signup" data-auth="signup">${u.start}</a></div>
-<div><h4>${u.footerCols.features}</h4><ul>${FEATURES.map(f => li(href(f[lang].slug), f[lang].menu)).join('')}</ul></div>
+<div><h4>${u.footerCols.features}</h4><ul>${FEATURES.map(f => li(href(f[lang].slug), f[lang].menu)).join('')}${REZEPTUR_PAGE[lang] ? li(href(REZEPTUR_PAGE[lang].slug), REZEPTUR_PAGE[lang].crumb) : ''}</ul></div>
 <div><h4>${u.footerCols.audience}</h4><ul>${AUDIENCES.map(a => li(href(a[lang].slug), a[lang].menu)).join('')}</ul></div>
 <div><h4>${u.footerCols.company}</h4><ul>${li(href(STORY[lang].slug), u.about)}${li(href(legacy('pro')[lang]), u.pricing)}${li(href(blogSlug[lang]), u.blog)}${li(href(legacy('contact')[lang]), u.contact)}${li(guideHref(lang, RELEASES_PAGE), GUIDE_UI[lang].releases)}</ul></div>
 <div><h4>${u.footerCols.help}</h4><ul>${li(href(legacy('faq')[lang]), u.faq)}${GUIDE_HOME[lang] ? '' : li(href(legacy('guide')[lang]), u.guide)}${li(guideHref(lang, GUIDE_HOME), GUIDE_UI[lang].footer)}${li(href(APP_PAGE[lang].slug), APP_PAGE[lang].menu)}${li(`${q}?info=bug`, u.bug)}<li><a href="${q}?auth=login" data-auth="login">${u.login}</a></li></ul></div>
@@ -648,9 +835,20 @@ function kladje(lang, short = false) {
 }
 
 // Functies onder een voor-wie-pagina: wat voor die lezer het meest telt, per pagina anders.
+// Twee foto's midden op een voor-wiepagina (PHOTOS hieronder); de bartenderpagina krijgt onderaan ook de barista's.
+const AUDIENCE_DUO = {
+  chefs: ['wortels', 'uien'],
+  brigade: ['wortels', 'eend'],
+  patisserie: ['patisserieWeegschaal', 'patisserieViennoiserie'],
+  catering: ['cateringBuffet', 'cateringPass'],
+  bar: ['barBatch', 'barMep']
+};
 const AUDIENCE_FEATURES = {
-  chefs: ['digitise', 'scale', 'allergens', 'cloud', 'inladen'],
-  brigade: ['share', 'organise', 'allergens', 'print']
+  chefs: ['digitise', 'scale', 'allergens', 'mep', 'cloud', 'inladen'],
+  brigade: ['share', 'mep', 'organise', 'allergens', 'print'],
+  bar: ['scale', 'digitise', 'share', 'allergens', 'mep'],
+  patisserie: ['scale', 'allergens', 'print', 'digitise', 'mep'],
+  catering: ['scale', 'mep', 'allergens', 'share', 'inladen']
 };
 // Blog en functie- en voor-wiepagina's verwijzen naar elkaar, beide kanten op: onder een functie- of voor-wiepagina
 // "Uit het blog" met deze artikelen (post-id's), onder een artikel de pagina's die ernaar verwijzen.
@@ -661,6 +859,10 @@ const PAGE_POSTS = {
   scale: ['scaling', 'standard', 'kosten', 'kerntemperaturen'],
   print: ['logo', 'messy'],
   allergens: ['allergenen', 'foodcost'],
+  mep: ['mep'],
+  bar: ['bar', 'mep'],
+  patisserie: ['patisserie', 'allergenen'],
+  catering: ['catering', 'mep'],
   cloud: ['database', 'offline'],
   inladen: ['overzetten', 'import'],
   roadmap: ['community', 'ai-horeca', 'foodcost', 'roadmap', 'allergenen'],
@@ -697,6 +899,14 @@ const postPages = (p, lang) => {
     ? `<section class="site-related"><div class="site-wrap site-narrow"><h2>${POST_PAGES[lang]}</h2>${rows(list, lang)}</div></section>`
     : '';
 };
+// Functies in het menu. In het Duits staat Rezepturverwaltung (tools/site-rezeptur.mjs) erbij, vóór wat nog komt.
+function featureMenu(lang) {
+  const r = REZEPTUR_PAGE[lang];
+  if (!r) return FEATURES;
+  const item = { [lang]: { slug: r.slug, menu: r.crumb, short: r.homeLink } };
+  const at = FEATURES.findIndex(f => f.soon);
+  return at < 0 ? [...FEATURES, item] : [...FEATURES.slice(0, at), item, ...FEATURES.slice(at)];
+}
 const rows = (items, lang) =>
   `<ul class="site-rows">${items
     .map(x => {
@@ -928,12 +1138,12 @@ function homeBody(lang, inApp) {
 <div class="hero-shots"><div class="hero-laptop"><img src="/assets/app/bibliotheek-${lang}.jpg" alt="${esc(SHOT_ALT[lang][0])}" width="1440" height="900"></div><div class="hero-phone"><img src="/assets/app/recept-${lang}.jpg" alt="${esc(SHOT_ALT[lang][1])}" width="520" height="1125"></div></div>
 </div></section>
 <section class="site-section"><div class="site-wrap"><div class="site-two"><h2 class="reveal">${esc(KLADJE_REAL[lang].heading)}</h2><div>${h.story.map(p => `<p>${esc(p)}</p>`).join('')}<p><a class="site-link" href="${href(STORY[lang].slug)}">${esc(h.storyLink)}</a></p></div></div>${kladje(lang, true)}</div></section>
-<section class="site-section tint"><div class="site-wrap"><h2 class="reveal">${esc(h.featuresTitle)}</h2>${rows(homeFeatures, lang)}</div></section>
+<section class="site-section tint"><div class="site-wrap"><h2 class="reveal">${esc(h.featuresTitle)}</h2>${rows(REZEPTUR_PAGE[lang] ? [...homeFeatures, { [lang]: { slug: REZEPTUR_PAGE[lang].slug, menu: REZEPTUR_PAGE[lang].crumb, short: REZEPTUR_PAGE[lang].homeLink } }] : homeFeatures, lang)}</div></section>
 <section class="site-section"><div class="site-wrap"><h2 class="reveal">${esc(n.teamTitle)}</h2><ol class="home-steps">${n.team.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ol></div></section>
 <section class="site-section tint" id="prijzen"><div class="site-wrap"><h2 class="reveal">${esc(n.priceTitle)}</h2><div class="home-plans">${n.plans.map(plan).join('')}</div><p class="home-plans-foot">${esc(n.priceFoot)} <a class="site-link" href="${href(legacy('pro')[lang])}">${esc(n.priceLink)}</a></p></div></section>
 ${serviceBand(lang)}
 <section class="site-section"><div class="site-wrap"><h2 class="reveal">${esc(n.trustTitle)}</h2><div class="home-trust">${n.trust.map(([t, d]) => `<div><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('')}</div></div></section>
-<section class="site-section tint"><div class="site-wrap site-two"><h2 class="reveal">${esc(h.faqTitle)}</h2><div class="site-faq">${n.faq.map(([qq, a]) => `<details><summary>${esc(qq)}</summary><p>${esc(a)}</p></details>`).join('')}</div></div></section>
+<section class="site-section tint"><div class="site-wrap site-two"><h2 class="reveal">${esc(h.faqTitle)}</h2><div class="site-faq">${n.faq.map(([qq, a]) => `<details><summary>${esc(qq)}</summary><p>${proseText(a)}</p></details>`).join('')}</div></div></section>
 ${ctaBlock(lang, inApp)}`;
 }
 
@@ -984,8 +1194,8 @@ ${alternates.map(([l, h]) => `<link rel="alternate" hreflang="${l}" href="${h}">
 <meta property="og:locale" content="${{ nl: 'nl_NL', en: 'en_GB', de: 'de_DE', es: 'es_ES', fr: 'fr_FR' }[lang] || 'en_GB'}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d1314">
-<link rel="icon" href="/favicon.ico?v=3" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="/assets/icons/favicon-96.png?v=3"><link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/favicon-192.png?v=4">
-<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=4">
+<link rel="icon" href="/favicon.ico?v=4" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="/assets/icons/favicon-96.png?v=4"><link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/favicon-192.png?v=5">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=5">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site.css">
@@ -1016,11 +1226,14 @@ function writePage(slug, html) {
 }
 
 const sitemap = [];
+// Titel per pagina voor /admin → Pagina's (site/paginas.json): weergaven met een leesbare naam.
+const PAGE_TITLES = {};
 function page({ lang, slugs, title, desc, crumbs, body, schema = [], hidden = false, image = '' }) {
   for (const l of LANGS) if (slugs[l]) PATH_INDEX.set(href(slugs[l]), slugs);
   const canonical = url(slugs[lang]);
   const alternates = LANGS.filter(l => slugs[l]).map(l => [l, url(slugs[l])]);
-  if (slugs.nl) alternates.push(['x-default', url(slugs.nl)]);
+  // x-default: Engels (internationaal), anders Nederlands.
+  if (slugs.en || slugs.nl) alternates.push(['x-default', url(slugs.en || slugs.nl)]);
   const alt = Object.fromEntries(LANGS.map(l => [l, slugs[l] ? href(slugs[l]) : homePath(l)]));
   const crumbHtml = crumbs?.length
     ? `<div class="site-crumbs"><a href="${UI[lang].home}">Home</a>${crumbs.map(c => ` / ${c[1] ? `<a href="${c[1]}">${esc(c[0])}</a>` : esc(c[0])}`).join('')}</div>`
@@ -1056,6 +1269,12 @@ function page({ lang, slugs, title, desc, crumbs, body, schema = [], hidden = fa
     }) +
     `<div class="site">${header(lang, alt, false)}<main>${body(crumbHtml)}</main>${hidden ? '' : ctaBlock(lang, false)}${footer(lang, alt, false)}</div>\n</body>\n</html>\n`;
   writePage(slugs[lang], html);
+  // g: dezelfde pagina in alle talen (het Nederlandse adres), zodat /admin de taalversies kan samenvoegen.
+  PAGE_TITLES[href(slugs[lang])] = {
+    t: title.replace(/\s*[|—–]\s*Savour$/, ''),
+    l: lang,
+    g: href(slugs.nl || slugs.en || slugs[lang])
+  };
   if (!hidden) sitemap.push({ loc: canonical, alternates, file: `site/${slugs[lang]}/index.html` });
 }
 
@@ -1090,6 +1309,9 @@ function aboutChapters(s, lang) {
 // welke foto en welk deel van de foto in beeld blijft. Voorwaarden en privacy blijven rustig zonder foto.
 const PHOTOS = {
   brigade: ['brigade.jpg', 'center 35%'],
+  blogAllergenRegels: ['blog-allergenen-regels.jpg', 'center 60%'],
+  blogRezepturblatt: ['blog-rezepturblatt.jpg', 'center 45%'],
+  blogVerkoopprijs: ['blog-verkoopprijs.jpg', 'center 60%'],
   keuken: ['ingredienten-keuken.jpg', 'center 60%'],
   hout: ['ingredienten-hout.jpg', 'center 55%'],
   eend: ['eend-vuur.jpg', 'center 50%'],
@@ -1098,31 +1320,160 @@ const PHOTOS = {
   bloemen: ['bloemen.jpg', 'center 45%'],
   bloemenveld: ['bloemenveld.jpg', 'center 55%'],
   // Het bord staat midden in de foto: op de laptop ingezoomd en links uitgelijnd, zodat het rechts naast de tekst staat.
-  bord: ['bord-pass.jpg', 'center 55%', '160% auto', '0% 58%']
+  bord: ['bord-pass.jpg', 'center 55%', '160% auto', '0% 58%'],
+  // Bar en MEP (2026-11-19, gemaakt met Gemini in dezelfde stijl; prompts in docs/beelden-gemini.md).
+  barSour: ['bar-sour.jpg', 'center 50%'],
+  barBatch: ['bar-batch.jpg', 'center 45%'],
+  barMep: ['bar-mep.jpg', 'center 55%'],
+  barNegroni: ['bar-negroni.jpg', 'center 50%'],
+  barCoupes: ['bar-coupes.jpg', 'center 55%'],
+  mepPass: ['mep-pass.jpg', 'center 55%'],
+  // Patisserie, catering en barista (2026-11-20).
+  patisserieHero: ['patisserie-hero.jpg', 'center 55%'],
+  patisserieBlog: ['patisserie-blog.jpg', 'center 55%'],
+  patisserieWeegschaal: ['patisserie-weegschaal.jpg', 'center 55%'],
+  patisserieViennoiserie: ['patisserie-viennoiserie.jpg', 'center 60%'],
+  cateringHero: ['catering-hero.jpg', 'center 50%'],
+  cateringBuffet: ['catering-buffet.jpg', 'center 60%'],
+  cateringPass: ['catering-pass.jpg', 'center 45%'],
+  cateringBlog: ['catering-blog.jpg', 'center 55%'],
+  baristaHero: ['barista-hero.jpg', 'center 50%'],
+  baristaSiropen: ['barista-siropen.jpg', 'center 55%'],
+  // Ronde A: een eigen foto per functie- en voor-wiepagina (2026-11-22, docs/beelden-gemini-2.md).
+  pageDigitaliseren: ['page-digitaliseren.jpg', 'center 55%'],
+  pageOrganiseren: ['page-organiseren.jpg', 'center 50%'],
+  pageDatabase: ['page-database.jpg', 'center 55%'],
+  pageDelen: ['page-delen.jpg', 'center 45%'],
+  pageOpschalen: ['page-opschalen.jpg', 'center 55%'],
+  pagePrinten: ['page-printen.jpg', 'center 40%'],
+  pageAllergenen: ['page-allergenen.jpg', 'center 55%'],
+  pageInladen: ['page-inladen.jpg', 'center 50%'],
+  pageKoks: ['page-koks.jpg', 'center 60%'],
+  pageBrigade: ['page-brigade.jpg', 'center 50%'],
+  pageApp: ['page-app.jpg', 'center 50%'],
+  pageFoodcost: ['page-foodcost.jpg', 'center 45%'],
+  pageBinnenkort: ['page-binnenkort.jpg', 'center 55%'],
+  pageOver: ['page-over.jpg', 'center 55%'],
+  pagePro: ['page-pro.jpg', 'center 55%'],
+  pageCommunity: ['page-community.jpg', 'center 50%'],
+  pageContact: ['page-contact.jpg', 'center 60%'],
+  pageFaq: ['page-faq.jpg', 'center 40%'],
+  // Ronde B: een eigen foto per hoofdstuk van de handleiding (GUIDE_PHOTO).
+  gidsStart: ['gids-start.jpg', 'center 55%'],
+  gidsImporteren: ['gids-importeren.jpg', 'center 55%'],
+  gidsBewerken: ['gids-bewerken.jpg', 'center 55%'],
+  gidsOrdenen: ['gids-ordenen.jpg', 'center 50%'],
+  gidsOmrekenen: ['gids-omrekenen.jpg', 'center 60%'],
+  gidsPrinten: ['gids-printen.jpg', 'center 45%'],
+  gidsDelen: ['gids-delen.jpg', 'center 45%'],
+  gidsAccount: ['gids-account.jpg', 'center 55%'],
+  pageIngredientenlijst: ['page-ingredientenlijst.jpg', 'center 55%'],
+  gidsHoofd: ['gids-hoofd.jpg', '75% 55%'],
+  // Ronde C: een eigen foto per blog (BLOG_PHOTO).
+  blogAiHoreca: ['blog-ai-horeca.jpg', '75% 55%'],
+  blogAiNietVerzinnen: ['blog-ai-niet-verzinnen.jpg', '75% 55%'],
+  blogAllergenen: ['blog-allergenen.jpg', '75% 55%'],
+  blogFoodcostBerekenen: ['blog-foodcost-berekenen.jpg', '75% 55%'],
+  blogFoodcostCalculator: ['blog-foodcost-calculator.jpg', '75% 55%'],
+  blogGedeeldReceptenboek: ['blog-gedeeld-receptenboek.jpg', '75% 55%'],
+  blogKeukenteams: ['blog-keukenteams.jpg', '75% 55%'],
+  blogHorecaCijfers: ['blog-horeca-cijfers.jpg', '75% 55%'],
+  blogKerntemperaturen: ['blog-kerntemperaturen.jpg', '75% 55%'],
+  blogKostenMarges: ['blog-kosten-marges.jpg', '75% 55%'],
+  blogNieuweKok: ['blog-nieuwe-kok.jpg', '75% 55%'],
+  blogKladjes: ['blog-kladjes.jpg', '75% 55%'],
+  blogReceptbeheer: ['blog-receptbeheer.jpg', '75% 55%'],
+  blogAppKiezen: ['blog-app-kiezen.jpg', '75% 55%'],
+  blogReceptenDelen: ['blog-recepten-delen.jpg', '75% 55%'],
+  blogOpschalen: ['blog-opschalen.jpg', '75% 55%'],
+  blogOrganiseren: ['blog-organiseren.jpg', '75% 55%'],
+  blogZonderWifi: ['blog-zonder-wifi.jpg', '75% 55%'],
+  blogEigenLogo: ['blog-eigen-logo.jpg', '75% 55%'],
+  blogDatabase: ['blog-database.jpg', '75% 55%'],
+  blogLatenOverzetten: ['blog-laten-overzetten.jpg', '75% 55%'],
+  blogMappenIndelen: ['blog-mappen-indelen.jpg', '75% 55%'],
+  blogRoadmap: ['blog-roadmap.jpg', '75% 55%'],
+  blogOrdenenMetAi: ['blog-ordenen-met-ai.jpg', '75% 55%'],
+  blogVergelijken: ['blog-vergelijken.jpg', '75% 55%'],
+  blogStandaardrecepturen: ['blog-standaardrecepturen.jpg', '75% 55%'],
+  blogSousVide: ['blog-sous-vide.jpg', '75% 55%'],
+  blogVanWord: ['blog-van-word.jpg', '75% 55%'],
+  gidsTips: ['gids-tips.jpg', '75% 55%']
+};
+// Eigen foto per blog (Nederlands adres zonder blog/); anders `photo` in de blogdefinitie of de vaste rij.
+const BLOG_PHOTO = {
+  'ai-in-de-horeca': 'blogAiHoreca',
+  'ai-mag-je-recept-niet-verzinnen': 'blogAiNietVerzinnen',
+  'allergenen-in-savour': 'blogAllergenen',
+  'foodcost-berekenen': 'blogFoodcostBerekenen',
+  'foodcost-calculator': 'blogFoodcostCalculator',
+  'gedeeld-receptenboek-keukenteam': 'blogGedeeldReceptenboek',
+  'gedeelde-mappen-uitgelegd': 'blogKeukenteams',
+  'horeca-in-cijfers': 'blogHorecaCijfers',
+  'kerntemperaturen-vlees-vis-schaaldieren': 'blogKerntemperaturen',
+  'kosten-en-marges-restaurant': 'blogKostenMarges',
+  'nieuwe-kok-inwerken': 'blogNieuweKok',
+  'oude-kladjes-digitaliseren': 'blogKladjes',
+  'receptbeheer-in-de-horeca': 'blogReceptbeheer',
+  'recepten-app-kiezen-restaurant': 'blogAppKiezen',
+  'recepten-delen-met-je-team': 'blogReceptenDelen',
+  'recepten-opschalen-zonder-fouten': 'blogOpschalen',
+  'recepten-organiseren-in-de-keuken': 'blogOrganiseren',
+  'recepten-zonder-wifi': 'blogZonderWifi',
+  'receptenboek-met-eigen-logo': 'blogEigenLogo',
+  'receptendatabase-in-de-cloud': 'blogDatabase',
+  'receptenmap-laten-overzetten': 'blogLatenOverzetten',
+  'receptenmappen-indelen-voorbeelden': 'blogMappenIndelen',
+  'roadmap': 'blogRoadmap',
+  'rommelige-receptenmap-ordenen': 'blogOrdenenMetAi',
+  'savour-paprika-meez-galley-vergelijken': 'blogVergelijken',
+  'standaardrecepturen-in-de-keuken': 'blogStandaardrecepturen',
+  'sous-vide-temperaturen-en-tijden': 'blogSousVide',
+  'van-word-naar-receptenboek': 'blogVanWord'
+};
+// Foto per hoofdstuk van de handleiding (id uit tools/handleiding/*.mjs); zonder eigen foto de vaste rij.
+const GUIDE_PHOTO = {
+  'aan-de-slag': 'gidsStart',
+  importeren: 'gidsImporteren',
+  recepten: 'gidsBewerken',
+  ordenen: 'gidsOrdenen',
+  keuken: 'gidsOmrekenen',
+  printen: 'gidsPrinten',
+  samenwerken: 'gidsDelen',
+  account: 'gidsAccount',
+  'mep-lijsten': 'mepPass',
+  overstappen: 'blogLatenOverzetten',
+  tips: 'gidsTips',
+  hulp: 'pageFaq'
 };
 // De ingrediëntenlijst met de allergenen per taal (tools/build-ingredientenlijst.mjs): { code: [extra, nl, en, de, es, fr] }.
 const INGREDIENT_LIST = JSON.parse(fs.readFileSync(new URL('assets/data/ingredientenlijst.json', ROOT), 'utf8'));
 const PAGE_PHOTO = {
-  'recepten-digitaliseren': 'hout',
-  'recepten-organiseren': 'keuken',
-  'recepten-database': 'brigade',
-  'recepten-laten-inladen': 'eend',
-  'recepten-delen': 'brigade',
-  'recepten-opschalen': 'wortels',
-  'recepten-printen': 'uien',
-  'allergenen-per-recept': 'keuken',
-  binnenkort: 'bloemen',
-  'voor-koks': 'eend',
-  'voor-keukenbrigades': 'brigade',
-  'alternatief-voor-paprika': 'uien',
-  'over-savour': 'bord',
-  blog: 'hout',
-  'app-downloaden': 'wortels',
-  'savour-pro': 'brigade',
-  'veelgestelde-vragen': 'keuken',
+  'recepten-digitaliseren': 'pageDigitaliseren',
+  'recepten-organiseren': 'pageOrganiseren',
+  'recepten-database': 'pageDatabase',
+  'recepten-laten-inladen': 'pageInladen',
+  'recepten-delen': 'pageDelen',
+  'recepten-opschalen': 'pageOpschalen',
+  'recepten-printen': 'pagePrinten',
+  'allergenen-per-recept': 'pageAllergenen',
+  'mep-lijsten': 'mepPass',
+  'voor-bartenders': 'barSour',
+  'voor-patissiers-en-banketbakkers': 'patisserieHero',
+  'voor-cateraars': 'cateringHero',
+  binnenkort: 'pageBinnenkort',
+  'voor-koks': 'pageKoks',
+  'voor-keukenbrigades': 'pageBrigade',
+  'alternatief-voor-paprika': 'blogVergelijken',
+  'over-savour': 'pageOver',
+  blog: 'blogKladjes',
+  'app-downloaden': 'pageApp',
+  'savour-pro': 'pagePro',
+  'veelgestelde-vragen': 'pageFaq',
   gids: 'bloemenveld',
-  contact: 'eend'
+  contact: 'pageContact'
 };
+const blogPhoto = (p, n) => p.photo || BLOG_PHOTO[p.nl.slug.replace(/^blog\//, '')] || BLOG_PHOTOS[n % BLOG_PHOTOS.length];
 const BLOG_PHOTOS = ['wortels', 'uien', 'keuken', 'eend', 'brigade', 'hout'];
 // Coverafbeelding per blogartikel en taal (tools/blog-afbeeldingen.py): titel, onderwerp en het Savour-logo onderin.
 // In het blogoverzicht en als deelafbeelding, niet bovenaan het artikel zelf. Zonder bestand: geen cover.
@@ -1167,7 +1518,7 @@ const featureShow = (id, lang) => {
     ? `<section class="feat-show"><div class="site-wrap">${r.showcase
         .map(
           (x, i) =>
-            `<div class="feat-row${i % 2 ? ' flip' : ''} reveal"><div><h2>${esc(x.title)}</h2><p>${proseText(x.text)}</p></div><figure><img src="${x.shot}" alt="${esc(x.alt)}" loading="lazy"></figure></div>`
+            `<div class="feat-row${i % 2 ? ' flip' : ''} reveal"><div><h2>${esc(x.title)}</h2><p>${proseText(x.text)}</p></div><figure><img src="${assetV(x.shot)}" alt="${esc(x.alt)}" loading="lazy"></figure></div>`
         )
         .join('')}</div></section>`
     : '';
@@ -1178,16 +1529,25 @@ const featureFaq = (id, lang) => {
     ? `<section class="site-section tint"><div class="site-wrap site-two"><h2 class="reveal">${esc(FAQ_TITLE[lang])}</h2><div class="site-faq">${r.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${proseText(a)}</p></details>`).join('')}</div></div></section>`
     : '';
 };
-const pageTop = (crumbHtml, h1, lead, photo) => {
+// Versienummer (bestandsgrootte) achter een eigen afbeelding: na een nieuwe versie laadt de browser die meteen.
+const assetV = src => {
+  if (!String(src).startsWith('/assets/') || String(src).includes('?')) return src;
+  const f = new URL(src.slice(1), ROOT);
+  return fs.existsSync(f) ? `${src}?v=${fs.statSync(f).size}` : src;
+};
+// Het keurmerk zit in elke eigen foto (tools/keurmerk.mjs). Waar de site een foto bijsnijdt (bovenaan een pagina en
+// de duo's), valt de hoek weg; daar staat hetzelfde keurmerkje als laag op de foto.
+const PHOTO_MARK = '<span class="photo-mark" aria-hidden="true" translate="no">SAVOUR</span>';
+const pageTop = (crumbHtml, h1, lead, photo, wide = false) => {
   const p = photo && PHOTOS[photo];
   const style = p
     ? ` style="--page-photo:url('${photoFile(photo)}');--page-photo-pos:${p[1]}${p[2] ? `;--page-photo-size:${p[2]};--page-photo-pos-wide:${p[3]}` : ''}"`
     : '';
-  return `<section class="site-page-head${p ? ' has-photo' : ''}"${style}><div class="site-wrap site-narrow">${crumbHtml}<h1>${esc(h1)}</h1>${lead ? `<p class="site-lead">${esc(lead)}</p>` : ''}</div></section>`;
+  return `<section class="site-page-head${p ? ' has-photo' : ''}"${style}><div class="site-wrap${wide ? '' : ' site-narrow'}">${crumbHtml}<h1>${esc(h1)}</h1>${lead ? `<p class="site-lead">${esc(lead)}</p>` : ''}</div>${p ? PHOTO_MARK : ''}</section>`;
 };
 // Twee staande foto's naast elkaar midden in de tekst (Voor wie-pagina's).
 const photoDuo = (lang, a, b) =>
-  `<figure class="site-photo-duo reveal">${[a, b].map(k => `<img src="${photoFile(k)}" alt="${esc(PHOTO_ALT[k]?.[lang] || PHOTO_ALT[k]?.en || '')}" loading="lazy" style="object-position:${PHOTOS[k][1]}">`).join('')}</figure>`;
+  `<figure class="site-photo-duo reveal">${[a, b].map(k => `<span class="photo-mark-wrap"><img src="${photoFile(k)}" alt="${esc(PHOTO_ALT[k]?.[lang] || PHOTO_ALT[k]?.en || '')}" loading="lazy" style="object-position:${PHOTOS[k][1]}">${PHOTO_MARK}</span>`).join('')}</figure>`;
 // Een sectie is [kop, tekst] met eventueel als derde deel een opsomming (lijst met teksten) of een tabel
 // ({ head: [...], rows: [[...]] }). Tekst mag alinea's (witregel) en links ([tekst](https://… of /pad)) bevatten.
 const proseText = s =>
@@ -1209,10 +1569,10 @@ const postBlock = x => {
       return `<aside class="post-box${kind === 'warn' ? ' note' : ''}"><svg viewBox="0 0 24 24" aria-hidden="true">${BOX_ICON[kind]}</svg><div><b>${esc(x[kind][0])}</b><p>${proseText(x[kind][1])}</p></div></aside>`;
   if (x.quote) return `<p class="post-quote reveal">${esc(x.quote)}</p>`;
   if (x.shot)
-    return `<figure class="post-shot${x.wide ? ' wide' : ''} reveal"><img src="${x.shot}" alt="${esc(x.alt)}" loading="lazy"><figcaption>${esc(x.caption)}</figcaption></figure>`;
+    return `<figure class="post-shot${x.wide ? ' wide' : ''} reveal">${x.zoom ? `<a href="${assetV(x.shot)}" target="_blank" rel="noopener" class="post-zoom">` : ''}<img src="${assetV(x.shot)}" alt="${esc(x.alt)}" loading="lazy">${x.zoom ? '</a>' : ''}<figcaption>${esc(x.caption)}</figcaption></figure>`;
   // Twee beelden naast elkaar: { duo: [[pad, alt], [pad, alt]], caption }
   if (x.duo)
-    return `<figure class="post-duo reveal"><div>${x.duo.map(([src, alt]) => `<img src="${src}" alt="${esc(alt)}" loading="lazy">`).join('')}</div><figcaption>${esc(x.caption)}</figcaption></figure>`;
+    return `<figure class="post-duo reveal"><div>${x.duo.map(([src, alt]) => `<img src="${assetV(src)}" alt="${esc(alt)}" loading="lazy">`).join('')}</div><figcaption>${esc(x.caption)}</figcaption></figure>`;
   // Stappen: { steps: [[kop, tekst], ...] }
   if (x.steps)
     return `<ol class="post-steps">${x.steps.map(([h, d]) => `<li><b>${esc(h)}</b><span>${proseText(d)}</span></li>`).join('')}</ol>`;
@@ -1231,6 +1591,9 @@ const postBlock = x => {
   // Vragen en antwoorden: { faq: [[vraag, antwoord], ...] }
   if (x.faq)
     return `<div class="site-faq post-faq">${x.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${proseText(a)}</p></details>`).join('')}</div>`;
+  // Gratis foodcost calculator (js/foodcost-calc.js, geladen door js/site.js): { calculator: 'foodcost', noscript: tekst }
+  if (x.calculator)
+    return `<div class="fc-calc" data-calc="${esc(x.calculator)}"><noscript><p>${esc(x.noscript || '')}</p></noscript></div>`;
   // Verwijzing naar een pagina of artikel: { see: [kop, pad, tekst] }
   if (x.see)
     return `<a class="post-see" href="${x.see[1]}"><b>${esc(x.see[0])}</b><span>${esc(x.see[2])}</span><i aria-hidden="true">→</i></a>`;
@@ -1318,7 +1681,7 @@ for (const lang of LANGS) {
       body: c =>
         pageTop(c, t.h1, t.lead, PAGE_PHOTO[a.nl.slug]) +
         featureBand(a.id, lang) +
-        `<article class="site-article"><div class="site-wrap site-narrow site-prose">${sectionsHtml(t.sections.slice(0, 2))}${photoDuo(lang, ...(a.nl.slug === 'voor-koks' ? ['wortels', 'uien'] : ['wortels', 'eend']))}${sectionsHtml(t.sections.slice(2))}</div></article>${featureShow(a.id, lang)}${featureFaq(a.id, lang)}
+        `<article class="site-article"><div class="site-wrap site-narrow site-prose">${sectionsHtml(t.sections.slice(0, 2))}${photoDuo(lang, ...(AUDIENCE_DUO[a.id] || ['wortels', 'eend']))}${sectionsHtml(t.sections.slice(2))}${a.id === 'bar' ? photoDuo(lang, 'baristaHero', 'baristaSiropen') : ''}</div></article>${featureShow(a.id, lang)}${featureFaq(a.id, lang)}
 <section class="site-related"><div class="site-wrap site-narrow"><h2>${u.features}</h2>${rows(
           FEATURES.filter(x => (AUDIENCE_FEATURES[a.id] || []).includes(x.id)),
           lang
@@ -1348,6 +1711,38 @@ for (const lang of LANGS) {
       body: c =>
         pageTop(c, t.h1, t.lead, PAGE_PHOTO[PAPRIKA_PAGE.nl.slug]) +
         `<article class="site-article"><div class="site-wrap site-narrow site-prose">${sectionsHtml(t.sections)}</div></article>` +
+        `<section class="site-section tint"><div class="site-wrap site-two"><h2 class="reveal">${esc(FAQ_TITLE[lang])}</h2><div class="site-faq">${t.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${proseText(a)}</p></details>`).join('')}</div></div></section>`
+    });
+  }
+  // Rezepturverwaltung (tools/site-rezeptur.mjs): alleen in het Duits, met schermen en vragen (ook als FAQPage).
+  if (REZEPTUR_PAGE[lang]) {
+    const t = REZEPTUR_PAGE[lang];
+    page({
+      lang,
+      slugs: { [lang]: t.slug },
+      title: t.title,
+      desc: t.desc,
+      crumbs: [[t.crumb]],
+      schema: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: t.faq.map(([q, a]) => ({
+            '@type': 'Question',
+            name: q,
+            acceptedAnswer: { '@type': 'Answer', text: a.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') }
+          }))
+        }
+      ],
+      body: c =>
+        pageTop(c, t.h1, t.lead, 'pageDatabase') +
+        `<article class="site-article"><div class="site-wrap site-narrow site-prose">${sectionsHtml(t.sections)}</div></article>` +
+        `<section class="feat-show"><div class="site-wrap">${t.showcase
+          .map(
+            (x, i) =>
+              `<div class="feat-row${i % 2 ? ' flip' : ''} reveal"><div><h2>${esc(x.title)}</h2><p>${proseText(x.text)}</p></div><figure><img src="${assetV(x.shot)}" alt="${esc(x.alt)}" loading="lazy"></figure></div>`
+          )
+          .join('')}</div></section>` +
         `<section class="site-section tint"><div class="site-wrap site-two"><h2 class="reveal">${esc(FAQ_TITLE[lang])}</h2><div class="site-faq">${t.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${proseText(a)}</p></details>`).join('')}</div></div></section>`
     });
   }
@@ -1388,8 +1783,12 @@ for (const lang of LANGS) {
     page({
       lang,
       slugs: pageSlugs(i),
-      title: i ? `${BLOG_TITLE[lang]} · ${BLOG_PAGER[lang].page} ${i + 1}` : BLOG_TITLE[lang],
-      desc: u.blogLead,
+      // Paginanummer vóór "— Savour": wordt de titel ingekort, dan valt Savour weg en niet het nummer.
+      title: i
+        ? BLOG_TITLE[lang].replace(/(\s+[—–]\s+Savour)?$/, m => ` · ${BLOG_PAGER[lang].page} ${i + 1}${m}`)
+        : BLOG_TITLE[lang],
+      // Vervolgpagina's een eigen beschrijving (zoekmachines melden anders dubbele beschrijvingen).
+      desc: i ? `${BLOG_PAGER[lang].page} ${i + 1}: ${u.blogLead}` : u.blogLead,
       crumbs: i ? [[u.blog, href(blogSlug[lang])], [`${BLOG_PAGER[lang].page} ${i + 1}`]] : [[u.blog]],
       body: c =>
         pageTop(c, name, u.blogLead, PAGE_PHOTO.blog) +
@@ -1419,15 +1818,15 @@ for (const lang of LANGS) {
           description: t.desc,
           datePublished: p.date,
           inLanguage: lang,
-          image: SITE + (coverFile(p, lang) || photoFile(BLOG_PHOTOS[n % BLOG_PHOTOS.length])).replace(/\?.*/, ''),
-          author: ORG,
+          image: SITE + (coverFile(p, lang) || photoFile(blogPhoto(p, n))).replace(/\?.*/, ''),
+          author: { '@type': 'Person', name: BLOG_AUTHOR, url: url(STORY[lang].slug) },
           publisher: ORG,
           mainEntityOfPage: url(t.slug)
         }
       ],
       body: c =>
-        pageTop(c, t.h1, t.lead, BLOG_PHOTOS[n % BLOG_PHOTOS.length]) +
-        `<article class="site-article"><div class="site-wrap site-narrow site-prose"><p class="site-meta">${date}${p.rich ? ` · ${readMinutes(t)} ${READ_TIME[lang]}` : ''}</p>${t.brief ? `<section class="post-brief"><h2>${esc(BRIEF[lang])}</h2><ul>${t.brief.map(b => `<li>${proseText(b)}</li>`).join('')}</ul></section>` : ''}${sectionsHtml(t.sections)}<p><em>${esc(t.outro)}</em></p>${p.rich ? moreReading(n, lang) : ''}</div></article>${postPages(p, lang)}`
+        pageTop(c, t.h1, t.lead, blogPhoto(p, n), true) +
+        `<article class="site-article"><div class="site-wrap site-prose post-body"><p class="site-meta">${date} · ${BY_AUTHOR[lang]} ${BLOG_AUTHOR}${p.rich ? ` · ${readMinutes(t)} ${READ_TIME[lang]}` : ''}</p>${t.brief ? `<section class="post-brief"><h2>${esc(BRIEF[lang])}</h2><ul>${t.brief.map(b => `<li>${proseText(b)}</li>`).join('')}</ul></section>` : ''}${sectionsHtml(t.sections)}<p><em>${esc(t.outro)}</em></p>${p.rich ? moreReading(n, lang) : ''}</div></article>${postPages(p, lang)}`
     });
   }
   // Ingrediëntenlijst met allergenen (tools/site-blog-allergenen.mjs); js/site.js laadt en doorzoekt de lijst.
@@ -1456,7 +1855,7 @@ for (const lang of LANGS) {
       desc: t.desc,
       crumbs: [[t.h1]],
       body: c =>
-        pageTop(c, t.h1, t.lead) +
+        pageTop(c, t.h1, t.lead, 'pageIngredientenlijst') +
         `<article class="site-article"><div class="site-wrap site-narrow"><div class="ing-list" data-ingredient-list data-src="/assets/data/ingredientenlijst.json?v=${INGREDIENT_LIST.count}" data-texts="${esc(JSON.stringify(texts))}"><div class="ing-tools"><input type="search" class="ing-search" placeholder="${esc(t.search)}" aria-label="${esc(t.search)}"><select class="ing-filter" aria-label="${esc(t.filter)}"></select></div><p class="ing-count" aria-live="polite">${esc(t.count(INGREDIENT_LIST.count.toLocaleString(LOCALE[lang])))}</p><ul class="ing-rows"><li class="ing-empty">${esc(t.loading)}</li></ul><button type="button" class="site-btn ing-more" hidden>${esc(t.more)}</button></div><div class="site-prose">${sectionsHtml(t.sections)}</div></div></article>`
     });
   }
@@ -1501,6 +1900,11 @@ for (const lang of LANGS) {
     }
     body = body.replace('%%FORM%%', contactForm(lang));
     if (p.id === 'pro') body += serviceTeaser(lang);
+    // Links naar voor-wiepagina's (in pro.js Nederlands) naar het adres in de taal van de pagina.
+    body = body.replace(/href="\/(voor-[a-z-]+)"/g, (m, slug) => {
+      const a = AUDIENCES.find(x => x.nl.slug === slug);
+      return a?.[lang] ? `href="${href(a[lang].slug)}"` : m;
+    });
     // Vragenpagina: ook de vragen over de import service (komen zo ook in het FAQPage-schema).
     if (p.id === 'faq')
       body += [...HOME[lang].faq.filter(([q]) => !SERVICE[lang].faqs.some(([sq]) => sq === q)), ...SERVICE[lang].faqs]
@@ -1604,7 +2008,7 @@ for (const lang of LANGS) {
       desc: home.desc,
       crumbs: [[home.h1]],
       body: c =>
-        pageTop(c, home.h1, home.lead, 'bloemenveld') +
+        pageTop(c, home.h1, home.lead, 'gidsHoofd') +
         `<article class="site-article"><div class="site-wrap site-narrow site-prose site-guide-home"><nav class="site-guide-jump" aria-label="${esc(gu.chapters)}">${GUIDE_CHAPTERS.map(
           ch => `<a href="#${ch.id}">${esc(chapterName(ch))}</a>`
         ).join('')}</nav>${GUIDE_CHAPTERS.map(
@@ -1664,7 +2068,7 @@ for (const lang of LANGS) {
       page({
         lang,
         slugs: pair(l => ch.pages[0][l].slug),
-        title: `${name} | ${suffix}`,
+        title: ch.group[lang].title || `${name} | ${suffix}`,
         desc: first.desc,
         crumbs: [[home.h1, href(home.slug)], [name]],
         schema: [
@@ -1681,7 +2085,7 @@ for (const lang of LANGS) {
           }
         ],
         body: c =>
-          pageTop(c, name, intro, BLOG_PHOTOS[n % BLOG_PHOTOS.length]) +
+          pageTop(c, name, intro, GUIDE_PHOTO[ch.id] || BLOG_PHOTOS[n % BLOG_PHOTOS.length]) +
           `<article class="site-article"><div class="site-wrap site-narrow site-prose">${onPage}${topics}${related}<nav class="site-guide-pager">${
             prev
               ? `<a href="${chapterHref(prev)}"><small>← ${esc(gu.prev)}</small>${esc(chapterName(prev))}</a>`
@@ -1708,10 +2112,10 @@ for (const lang of LANGS) {
         lang,
         slugs: rSlugs(i),
         title: i ? `${rp.title} · ${BLOG_PAGER[lang].page} ${i + 1}` : rp.title,
-        desc: rp.desc,
+        desc: i ? `${BLOG_PAGER[lang].page} ${i + 1}: ${rp.desc}` : rp.desc,
         crumbs: i ? [[rp.h1, href(rp.slug)], [`${BLOG_PAGER[lang].page} ${i + 1}`]] : [[rp.h1]],
         body: c =>
-          pageTop(c, i ? `${rp.h1} · ${BLOG_PAGER[lang].page} ${i + 1}` : rp.h1, rp.lead, 'hout') +
+          pageTop(c, i ? `${rp.h1} · ${BLOG_PAGER[lang].page} ${i + 1}` : rp.h1, rp.lead, 'blogRoadmap') +
           `<article class="site-article"><div class="site-wrap site-narrow site-prose site-releases">${releaseList(list, lang, gu)}${rPages > 1 ? pager : ''}</div></article>`
       });
     }
@@ -1742,7 +2146,9 @@ function releaseList(list, lang, gu) {
   const file = new URL('vercel.json', ROOT);
   const config = JSON.parse(fs.readFileSync(file, 'utf8'));
   const sources = new Set(moves.map(m => m.source));
-  config.redirects = [...config.redirects.filter(r => !sources.has(r.source)), ...moves];
+  // Een hoofdstuk dat nu een eigen pagina is (bijv. MEP-lijsten), mag niet meer doorsturen.
+  const own = new Set(GUIDE_CHAPTERS.flatMap(ch => Object.keys(GUIDE_HOME).map(l => href(ch.pages[0][l].slug))));
+  config.redirects = [...config.redirects.filter(r => !sources.has(r.source) && !own.has(r.source)), ...moves];
   fs.writeFileSync(file, JSON.stringify(config, null, 2) + '\n', 'utf8');
   for (const m of moves) fs.rmSync(new URL(`site${m.source}/`, ROOT), { recursive: true, force: true });
 }
@@ -1753,7 +2159,7 @@ function releaseList(list, lang, gu) {
 // vercel.json en local-server.mjs sturen /en, /de en /es daarheen. De app zelf is in alle kopieën gelijk.
 const HOME_META = {
   en: {
-    title: 'Savour — recipe app for chefs: organise and share recipes',
+    title: 'Savour — recipe management software for chefs and kitchens',
     desc: 'Organise all your recipes in one app: import from Word, PDF and handwritten notes, share with your kitchen team and print whole folders. Free to try.',
     ogTitle: 'Savour — recipe management for professional kitchens',
     ogDesc:
@@ -1761,15 +2167,15 @@ const HOME_META = {
     locale: 'en_GB'
   },
   de: {
-    title: 'Savour — Rezepturverwaltung für Köche und Küchenteams',
-    desc: 'Rezepturverwaltung für Restaurant und Großküche: Rezepte aus Word, PDF und Notizen importieren, mit dem Küchenteam teilen und drucken. Kostenlos testen.',
-    ogTitle: 'Savour — Rezeptverwaltung für Profiküchen',
+    title: 'Savour — Rezeptverwaltung Software für Gastronomie und Küche',
+    desc: 'Rezeptverwaltung und Rezepturverwaltung für Gastronomie und Großküche: Rezepte und Rezepturen aus Word, PDF und Notizen importieren, teilen und drucken.',
+    ogTitle: 'Savour — Rezeptverwaltung Software für Profiküchen',
     ogDesc:
       'Von der Notiz zum Rezept, das stimmt. Dein ganzes Rezeptbuch an einem Ort, auf Computer und Handy, geteilt mit deinem Küchenteam.',
     locale: 'de_DE'
   },
   es: {
-    title: 'Savour — app de recetas para chefs y equipos de cocina',
+    title: 'Savour — software de gestión de recetas para cocinas',
     desc: 'Organiza todas tus recetas en una app: importa de Word, PDF y notas a mano, compártelas con tu equipo de cocina e imprime carpetas enteras. Pruébalo gratis.',
     ogTitle: 'Savour — gestión de recetas para cocinas profesionales',
     ogDesc:
@@ -1777,7 +2183,7 @@ const HOME_META = {
     locale: 'es_ES'
   },
   fr: {
-    title: 'Savour — recettes pour chefs : organiser et partager',
+    title: 'Savour — logiciel de gestion de recettes pour chefs',
     desc: 'Organise toutes tes recettes dans une application : importe Word, PDF et notes manuscrites, partage-les avec ton équipe et imprime des dossiers entiers.',
     ogTitle: 'Savour — gestion des recettes pour cuisines professionnelles',
     ogDesc:
@@ -1815,7 +2221,8 @@ const HOME_META = {
         mainEntity: HOME_NEXT[lang].faq.map(([q, a]) => ({
           '@type': 'Question',
           name: q,
-          acceptedAnswer: { '@type': 'Answer', text: a }
+          // Links als [tekst](/pad) horen niet in het schema: alleen de tekst.
+          acceptedAnswer: { '@type': 'Answer', text: a.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') }
         }))
       };
       const i = list.findIndex(x => x['@type'] === 'FAQPage');
@@ -1877,6 +2284,33 @@ const HOME_META = {
       `<!doctype html>\n<!-- Gemaakt door tools/build-seo.mjs uit index.html: startpagina in het ${lang.toUpperCase()}. Niet met de hand aanpassen. -->`
     );
     fs.writeFileSync(new URL(`site/index-${lang}.html`, ROOT), x, 'utf8');
+  }
+  // /admin als eigen app op de telefoon ("Savour Beheer"): een kopie van index.html met het eigen manifest er vast
+  // in. Telefoons lezen het manifest bij het laden; later omwisselen met JavaScript werkt daar niet.
+  {
+    let x = h;
+    const swap = (re, to) => {
+      if (!re.test(x)) throw new Error(`admin: ${re} niet gevonden`);
+      x = x.replace(re, () => to);
+    };
+    // Eigen icoon (donker op goud, tools/icon.html?stack&app&beheer) zodat hij naast Savour op het beginscherm opvalt.
+    swap(/<link rel="manifest" href="[^"]*">/, '<link rel="manifest" href="/admin.webmanifest?v=3">');
+    swap(
+      /<link rel="apple-touch-icon" href="[^"]*">/,
+      '<link rel="apple-touch-icon" href="/assets/icons/beheer-apple-touch-icon.png?v=2">'
+    );
+    swap(
+      /<meta name="apple-mobile-web-app-capable" content="yes">/,
+      '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Beheer"><meta name="robots" content="noindex,nofollow">'
+    );
+    swap(/<title>[^<]*<\/title>/, '<title>Savour Beheer</title>');
+    swap(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="https://savour.page/admin">');
+    x = x.replace(
+      '<!doctype html>',
+      '<!doctype html>\n<!-- Gemaakt door tools/build-seo.mjs uit index.html: /admin als eigen app. Niet met de hand aanpassen. -->'
+    );
+    fs.mkdirSync(new URL('site/admin/', ROOT), { recursive: true });
+    fs.writeFileSync(new URL('site/admin/index.html', ROOT), x, 'utf8');
   }
 }
 
@@ -1962,7 +2396,7 @@ const homeAlts = [
   ['de', SITE + '/de'],
   ['es', SITE + '/es'],
   ['fr', SITE + '/fr'],
-  ['x-default', SITE + '/']
+  ['x-default', SITE + '/en']
 ];
 // Afbeeldingen bij een adres (image-sitemap): zo koppelen zoekmachines de echte schermafbeeldingen aan Savour.
 const SITEMAP_SHOTS = ['bibliotheek', 'recept', 'importeren', 'brigade', 'kookmodus'];
@@ -2012,3 +2446,16 @@ for (const [lang, set] of Object.entries(missing))
     console.log(`\n${set.size} stukjes zonder vertaling in het ${lang.toUpperCase()} (blijven Nederlands):`);
     for (const m of set) console.log(' -', m.slice(0, 110));
   }
+
+// ---- Foto per blogartikel voor de covers (tools/blog-afbeeldingen.py zet hem in de cover) ----
+{
+  const covers = {};
+  for (const [n, p] of POSTS.entries()) {
+    const [file, pos] = PHOTOS[blogPhoto(p, n)];
+    covers[p.nl.slug.split('/').pop()] = { photo: `assets/keuken/${file}`, pos };
+  }
+  fs.writeFileSync(new URL('tools/blog-covers.json', ROOT), JSON.stringify(covers, null, 2) + '\n', 'utf8');
+}
+
+// ---- Paginatitels voor /admin → Pagina's (weergaven per pagina) ----
+fs.writeFileSync(new URL('site/paginas.json', ROOT), JSON.stringify(PAGE_TITLES) + '\n', 'utf8');

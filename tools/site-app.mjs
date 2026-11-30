@@ -21,9 +21,9 @@ export const APP_PAGE = {
   en: {
     slug: 'en/app',
     menu: 'Get the app',
-    title: 'Savour as an app on your phone and computer | Savour',
+    title: 'Savour app: the recipe app for chefs on phone and computer | Savour',
     desc: 'Install Savour as an app on iPhone, Android or computer, no app store needed. Your recipes open even offline. Coming soon to the App Store and Google Play.',
-    h1: 'Savour as an app',
+    h1: 'The Savour app for chefs',
     lead: 'You install Savour straight from the website. One tap, and Savour is on your home screen as an app, usable even without internet.',
     open: 'Open Savour',
     sections: [

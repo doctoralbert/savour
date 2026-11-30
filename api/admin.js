@@ -1,7 +1,14 @@
 // Beheerscherm (/admin): accounts met hun abonnement, Pro cadeau geven, omzet en AI-kosten.
 // Alleen voor beheerders: het e-mailadres van de ingelogde gebruiker moet in ADMIN_EMAILS staan
 // (Vercel, komma-gescheiden). Wachtwoorden staan nooit in de code; inloggen gaat via Supabase.
-import { runMaintenance } from './_lib/onderhoud.js';
+import { runMaintenance, reminderMode, reminderCandidates, REMINDER_MODE_KEY } from './_lib/onderhoud.js';
+import {
+  searchAuthUrl,
+  searchConnect,
+  searchDisconnect,
+  searchOverview,
+  fetchSearchStats
+} from './_lib/zoekmachines.js';
 import { getUserFromRequest } from './_lib/auth.js';
 import {
   select,
@@ -26,10 +33,10 @@ import {
   countRows,
   upsert
 } from './_lib/supabase-admin.js';
-import { newsletterMail, sendMail, sendMailBatch } from './_lib/mail.js';
+import { newsletterMail, newsToken, newsUnsubscribeUrl, reminderMail, sendMail, sendMailBatch } from './_lib/mail.js';
 import { intakeMail } from './_lib/intake-mail.js';
 import { INTAKE_BUCKET, PACKAGES, FREE_INTRO, deliverLink, packageLabel } from './_lib/intake.js';
-import { createHash, createHmac, randomBytes } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 import { siteOrigin } from './_lib/origin.js';
 import { stripe, hasStripe, PLAN_MONTHLY_EUR } from './_lib/stripe.js';
 import { MEASURED_HOURS } from './_lib/uren.js';
@@ -367,6 +374,63 @@ function staleBrowserIds(visits) {
       })
       .map(v => v.visitor_id)
   );
+}
+
+// Weergaven per pagina (/admin → Pagina's): elke geladen pagina is één weergave, bezoekers zijn unieke apparaten.
+// Zelfde uitsluitingen als bij de bezoekers: apparaten van de beheerder (elk apparaat waarmee /admin is geopend),
+// testbrowsers (ook die van Claude: Electron, headless) en robots tellen niet mee. days: 7, 30, 90 of 0 (alles); bij
+// een periode ook de weergaven van de periode ervoor, om te zien of een pagina stijgt.
+async function pageViews(user, ownVisitor, days) {
+  const own = new Set(await ownVisitorIds(user, ownVisitor));
+  const all = await allVisits();
+  const bots = crawlerIds(all);
+  for (const id of staleBrowserIds(all)) bots.add(id);
+  const real = all.filter(v => !own.has(v.visitor_id) && isVisitor(v.user_agent) && !bots.has(v.visitor_id));
+  const span = [7, 30, 90].includes(Number(days)) ? Number(days) : 0;
+  const from = span ? Date.now() - span * 86400000 : 0;
+  const prevFrom = span ? from - span * 86400000 : 0;
+  const norm = p => {
+    let x = String(p || '/')
+      .split('?')[0]
+      .split('#')[0];
+    if (x.length > 1) x = x.replace(/\/+$/, '');
+    return x === '/index.html' ? '/' : x;
+  };
+  const pages = new Map();
+  const people = new Set();
+  let views = 0;
+  for (const v of real) {
+    const path = norm(v.path);
+    if (path === '/admin') continue;
+    const at = Date.parse(v.visited_at);
+    if (!span || at >= from) {
+      views++;
+      people.add(v.visitor_id);
+    }
+    let p = pages.get(path);
+    if (!p) pages.set(path, (p = { path, views: 0, people: new Set(), prev: 0, total: 0, last: null }));
+    p.total++;
+    if (!span || at >= from) {
+      p.views++;
+      p.people.add(v.visitor_id);
+      if (!p.last || v.visited_at > p.last) p.last = v.visited_at;
+    } else if (at >= prevFrom) p.prev++;
+  }
+  return {
+    span,
+    since: all[0]?.visited_at || null,
+    own_devices: own.size,
+    views,
+    visitors: people.size,
+    pages: [...pages.values()].map(p => ({
+      path: p.path,
+      views: p.views,
+      visitors: p.people.size,
+      prev: span ? p.prev : null,
+      total: p.total,
+      last: p.last
+    }))
+  };
 }
 
 // Alles in unieke bezoekers (elk apparaat telt één keer): vandaag, deze week (7 dagen), deze maand, all time,
@@ -1629,6 +1693,80 @@ async function undoIngredient(id) {
   return { ok: true };
 }
 
+// ---- Savour leert (supabase/2026-11-18-savour-leert.sql) ----
+// Wat koks verbeterden (learning_events) en de lessen voor de AI (ai_lessons). Allergenen per naam, taal en keuze
+// samengevat met het aantal accounts (nooit wie). MEP-lessen alleen als aantal; downloaden voor de dagelijkse controle.
+async function learningOverview() {
+  const [events, lessons, listed] = await Promise.all([
+    selectAll('learning_events', 'select=user_id,source,lang,key,data,created_at&order=id.desc').catch(() => null),
+    select('ai_lessons', 'select=id,scope,lesson,status,source,note,created_at,updated_at&order=id.desc').catch(
+      () => null
+    ),
+    selectAll('ingredient_list', 'select=lang,key,name,head,aliases,allergens,status&order=id').catch(() => [])
+  ]);
+  if (!events) return { ready: false };
+  const inList = new Map(listed.map(d => [`${d.lang}|${d.key}`, d]));
+  const groups = new Map();
+  for (const e of events) {
+    if (e.source !== 'allergeen' || !e.key) continue;
+    const lang = e.lang || 'nl';
+    const allergens = (e.data?.allergens || []).filter(a => ALLERGEN_CODES.has(a)).sort();
+    const id = `${lang}|${e.key}|${allergens.join(',')}`;
+    const g = groups.get(id) || {
+      lang,
+      key: e.key,
+      name: cleanText(e.data?.name) || e.key,
+      allergens,
+      savour: Array.isArray(e.data?.savour) ? e.data.savour : null,
+      users: new Set(),
+      last: e.created_at,
+      listed: inList.get(`${lang}|${e.key}`) || null
+    };
+    g.users.add(e.user_id);
+    groups.set(id, g);
+  }
+  const allergen = [...groups.values()]
+    .map(g => ({ ...g, users: g.users.size }))
+    .sort((a, b) => b.users - a.users || String(b.last).localeCompare(String(a.last)))
+    .slice(0, 300);
+  const mep = events.filter(e => e.source === 'mep');
+  return {
+    ready: true,
+    allergen,
+    mep: { count: mep.length, accounts: new Set(mep.map(e => e.user_id)).size, last: mep[0]?.created_at || null },
+    lessonsReady: !!lessons,
+    lessons: lessons || []
+  };
+}
+
+async function learningMepExport() {
+  return {
+    events: (await selectAll('learning_events', 'select=id,lang,data,created_at&source=eq.mep&order=id.desc')).slice(
+      0,
+      500
+    )
+  };
+}
+
+async function saveAiLesson(x) {
+  const lesson = cleanText(x?.lesson, 400);
+  const scope = ['recept', 'mep', 'allergeen'].includes(x?.scope) ? x.scope : 'recept';
+  const status = ['voorstel', 'actief', 'uit'].includes(x?.status) ? x.status : 'voorstel';
+  if (lesson.length < 3) throw fail('Schrijf een les van minstens een paar woorden.');
+  const row = { lesson, scope, status, updated_at: new Date().toISOString() };
+  if (x?.id != null) {
+    if (!/^\d+$/.test(String(x.id))) throw fail('Onbekende les.');
+    await update('ai_lessons', `id=eq.${x.id}`, row);
+  } else await insert('ai_lessons', { ...row, source: 'beheer' });
+  return { ok: true };
+}
+
+async function deleteAiLesson(id) {
+  if (!/^\d+$/.test(String(id || ''))) throw fail('Onbekende les.');
+  await remove('ai_lessons', `id=eq.${id}`);
+  return { ok: true };
+}
+
 // ---- Activiteit: wat gebruikers doen (Overzicht). Alleen aantallen, zonder beheerders. ----
 // Recepten per week (nieuw), accounts die iets deden (recept toegevoegd of aangepast), gedeelde links en
 // keukenteamrecepten. Leest geen recepten: alleen wie (als telling) en wanneer.
@@ -2152,14 +2290,7 @@ async function deleteFinanceItem(key, id) {
 // ---- Nieuwsbrief: mail aan accounts, in huisstijl. Afmeldingen en verzendlijst staan in admin_settings. ----
 const NEWS_OPTOUT = 'newsletter_optout';
 const NEWS_SENT = 'newsletter_sent';
-
-const newsToken = id =>
-  createHmac('sha256', process.env.SUPABASE_SERVICE_ROLE_KEY || '')
-    .update(`afmelden:${id}`)
-    .digest('hex')
-    .slice(0, 32);
-const newsUnsubscribeUrl = (id, lang) =>
-  `https://savour.page/api/admin?afmelden=${id}&t=${newsToken(id)}${lang === 'en' ? '&lang=en' : ''}`;
+// De afmeldlink (newsToken, newsUnsubscribeUrl) staat in api/_lib/mail.js: ook de herinneringsmail gebruikt hem.
 
 function newsFields(mail = {}) {
   const clean = (v, max) =>
@@ -2232,10 +2363,49 @@ async function newsSend(mail, ids, adminEmail, test) {
   return { ok: true, sent };
 }
 
+// ---- Herinneringsmail (api/_lib/onderhoud.js → sendReminderMails): stand, wie hem nu zou krijgen, voorbeeld ----
+async function reminderStatus() {
+  const mode = await reminderMode();
+  let candidates = [];
+  let sent = [];
+  let error = '';
+  try {
+    candidates = (await reminderCandidates(mode)).map(({ id, ...p }) => p);
+    sent = await select('reminder_mails', 'select=user_id,kind,recipes,test,sent_at&order=sent_at.desc&limit=50');
+  } catch (e) {
+    error = /reminder_mails|status/.test(e.message || '')
+      ? 'Draai eerst supabase/2026-11-30-concept-recepten.sql.'
+      : e.message;
+  }
+  return { mode, candidates, sent, error };
+}
+
+async function reminderPreview(body = {}, user, name) {
+  const kind = body.kind === 'eerste-recepten' ? 'eerste-recepten' : 'concept';
+  const lang = ['nl', 'en', 'de', 'es', 'fr'].includes(body.lang) ? body.lang : 'nl';
+  const mail = reminderMail({
+    kind,
+    name,
+    count: kind === 'concept' ? 10 : 0,
+    lang,
+    unsubscribeUrl: newsUnsubscribeUrl(user.id, lang)
+  });
+  if (body.send) await sendMailBatch([{ to: user.email, ...mail, subject: `[Voorbeeld] ${mail.subject}` }]);
+  return { html: mail.html, subject: mail.subject, sent: !!body.send };
+}
+
+async function setReminderMode(mode) {
+  const value = mode === 'aan' ? 'aan' : 'test';
+  await remove('admin_settings', `key=eq.${REMINDER_MODE_KEY}`);
+  await insert('admin_settings', { key: REMINDER_MODE_KEY, value });
+  return { mode: value };
+}
+
 // Link onderaan elke mail. Openen vraagt eerst om een klik, zodat een mailscanner niemand per ongeluk afmeldt.
 async function newsUnsubscribe(req, res) {
   const id = String(req.query.afmelden);
-  const en = req.query.lang === 'en';
+  // Nederlands of Engels; een Duitse, Spaanse of Franse mail (herinnering) krijgt de Engelse pagina.
+  const en = Boolean(req.query.lang) && req.query.lang !== 'nl';
   const page = (title, content) =>
     res
       .status(200)
@@ -2254,12 +2424,12 @@ async function newsUnsubscribe(req, res) {
     return page(
       en ? 'You are unsubscribed' : 'Je bent afgemeld',
       en
-        ? '<p>You will no longer receive news from us. Emails about your account will still arrive.</p>'
-        : '<p>Je krijgt geen nieuws meer van ons. Mails over je account blijven wel komen.</p>'
+        ? '<p>You will no longer receive news or reminders from us. Emails about your account will still arrive.</p>'
+        : '<p>Je krijgt geen nieuws en herinneringen meer van ons. Mails over je account blijven wel komen.</p>'
     );
   }
   return page(
-    en ? 'Unsubscribe from Savour news?' : 'Afmelden voor nieuws van Savour?',
+    en ? 'Unsubscribe from Savour news and reminders?' : 'Afmelden voor nieuws en herinneringen van Savour?',
     '<form method="post"><button style="background:#e8ca8d;color:#111;border:0;border-radius:999px;padding:13px 24px;font-size:15px;font-weight:bold;cursor:pointer">' +
       (en ? 'Unsubscribe' : 'Afmelden') +
       '</button></form>'
@@ -2280,11 +2450,42 @@ async function siteFigures(res) {
   }
 }
 
+// ---- Kerst-MEP (/kerst, site/kerst/index.html): iedereen met de link leest, alleen de beheerder bewaart. ----
+// De lijst staat als JSON in admin_settings (alleen de server kan daar bij).
+const KERST_KEY = 'mep_kerst_2026';
+
+async function kerstRead(res) {
+  res.setHeader('Cache-Control', 'no-store');
+  if (!hasServiceRole()) return res.status(503).json({ error: 'Niet beschikbaar.' });
+  try {
+    const rows = await select('admin_settings', `key=eq.${KERST_KEY}&select=value,updated_at`);
+    let lijst = null;
+    try {
+      lijst = rows?.[0] ? JSON.parse(rows[0].value) : null;
+    } catch (_) {}
+    return res.status(200).json({ lijst, updated_at: rows?.[0]?.updated_at || null });
+  } catch (e) {
+    console.error('Kerstlijst lezen', e);
+    return res.status(500).json({ error: 'De lijst kon niet worden geladen.' });
+  }
+}
+
+async function kerstSave(lijst) {
+  if (!lijst || typeof lijst !== 'object' || !Array.isArray(lijst.gangen) || !lijst.diensten)
+    throw new Error('Ongeldige lijst.');
+  const value = JSON.stringify(lijst);
+  if (value.length > 200000) throw new Error('De lijst is te groot.');
+  const updatedAt = new Date().toISOString();
+  await upsert('admin_settings', { key: KERST_KEY, value, updated_at: updatedAt }, 'key');
+  return { ok: true, updated_at: updatedAt };
+}
+
 export default async function handler(req, res) {
   // Nachtelijk onderhoud (Vercel Cron, met CRON_SECRET): zie api/_lib/onderhoud.js.
   if (req.query?.taak === 'onderhoud' || req.query?.taak === 'rapport') return runMaintenance(req, res);
   if (req.query?.afmelden) return newsUnsubscribe(req, res);
   if (req.query?.cijfers && req.method === 'GET') return siteFigures(res);
+  if (req.query?.kerst && req.method === 'GET') return kerstRead(res);
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
   const user = await getUserFromRequest(req);
   // Geen (geldige) inlog-sleutel is iets anders dan geen beheerder: de pagina ververst dan zelf de sessie.
@@ -2339,8 +2540,11 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: false });
     }
   }
-  if (!ADMIN_EMAILS.includes(String(user.email || '').toLowerCase()))
+  if (!ADMIN_EMAILS.includes(String(user.email || '').toLowerCase())) {
+    // De app vraagt bij elk laden of dit account beheerder is: gewoon "nee", geen fout in de console.
+    if (req.body?.action === 'whoami') return res.status(200).json({ admin: false });
     return res.status(403).json({ error: 'Geen beheerdersrechten.' });
+  }
   const { action, user_id: userId, days, email, name, organization, own_visitor: ownVisitor } = req.body || {};
   // Elk apparaat waarop de beheerder is ingelogd telt als eigen apparaat en niet mee in de bezoekers.
   if (action === 'whoami') {
@@ -2351,7 +2555,9 @@ export default async function handler(req, res) {
   }
   if (!hasServiceRole()) return res.status(503).json({ error: 'SUPABASE_SERVICE_ROLE_KEY ontbreekt in Vercel.' });
   try {
+    if (action === 'kerst_save') return res.status(200).json(await kerstSave(req.body?.lijst));
     if (action === 'overview') return res.status(200).json(await overview(user, ownVisitor));
+    if (action === 'pages') return res.status(200).json(await pageViews(user, ownVisitor, req.body?.days));
     if (action === 'gift' && userId) return res.status(200).json(await giftPro(userId, days));
     if (action === 'revoke_gift' && userId) return res.status(200).json(await revokeGift(userId));
     if (action === 'reader_learning') return res.status(200).json(await readerLearning());
@@ -2360,6 +2566,10 @@ export default async function handler(req, res) {
     if (action === 'reader_example_handled')
       return res.status(200).json(await readerExampleSet(req.body?.id, req.body?.handled));
     if (action === 'reader_example_delete') return res.status(200).json(await readerExampleDelete(req.body?.id));
+    if (action === 'learning') return res.status(200).json(await learningOverview());
+    if (action === 'learning_mep_export') return res.status(200).json(await learningMepExport());
+    if (action === 'ai_lesson_save') return res.status(200).json(await saveAiLesson(req.body || {}));
+    if (action === 'ai_lesson_delete') return res.status(200).json(await deleteAiLesson(req.body?.id));
     if (action === 'ai_limit' && userId)
       return res.status(200).json(await setAiLimit(userId, req.body?.limit ?? null, req.body?.note));
     if (action === 'create_account')
@@ -2384,6 +2594,9 @@ export default async function handler(req, res) {
       });
     if (action === 'newsletter_send')
       return res.status(200).json(await newsSend(req.body?.mail, req.body?.ids, user.email, !!req.body?.test));
+    if (action === 'reminder_status') return res.status(200).json(await reminderStatus());
+    if (action === 'reminder_preview') return res.status(200).json(await reminderPreview(req.body, user, name || ''));
+    if (action === 'reminder_mode') return res.status(200).json(await setReminderMode(req.body?.mode));
     if (action === 'finance_save_cost') return res.status(200).json(await saveFinanceCost(req.body?.cost));
     if (action === 'finance_save_hours') return res.status(200).json(await saveFinanceHours(req.body?.entry));
     if (action === 'finance_delete_cost')
@@ -2394,6 +2607,12 @@ export default async function handler(req, res) {
     if (action === 'adsense_connect')
       return res.status(200).json(await adsenseConnect(req.body?.code, siteOrigin(req)));
     if (action === 'adsense_disconnect') return res.status(200).json(await adsenseDisconnect());
+    // Zoekmachines (Google Search Console en Bing): api/_lib/zoekmachines.js.
+    if (action === 'search') return res.status(200).json(await searchOverview(req.body || {}));
+    if (action === 'search_auth_url') return res.status(200).json(searchAuthUrl(siteOrigin(req), req.body?.state));
+    if (action === 'search_connect') return res.status(200).json(await searchConnect(req.body?.code, siteOrigin(req)));
+    if (action === 'search_disconnect') return res.status(200).json(await searchDisconnect());
+    if (action === 'search_fetch') return res.status(200).json(await fetchSearchStats());
     if (action === 'messages') return res.status(200).json(await contactMessages());
     if (action === 'referrals') return res.status(200).json(await referralOverview());
     if (action === 'ai_usage') return res.status(200).json(await aiUsageOverview());

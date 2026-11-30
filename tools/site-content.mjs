@@ -56,7 +56,7 @@ export const UI = {
     madeBy: 'Gemaakt door chefs, voor chefs.',
     soon: 'Binnenkort',
     readArticle: 'Lees het artikel',
-    blogLead: 'Praktische artikelen over recepten digitaliseren, receptenmappen indelen, je keukenteam en receptbeheer in de horeca.'
+    blogLead: 'Praktische artikelen voor de professionele keuken: recepten digitaliseren, mappen indelen, MEP-lijsten, allergenen, je keukenteam en receptbeheer.'
   },
   en: {
     home: '/en',
@@ -142,7 +142,7 @@ export const FEATURES = [
       slug: 'recepten-organiseren',
       menu: 'Recepten organiseren',
       short: 'Mappen, categorieën en zoeken op ingrediënt. Je beurre blanc in drie seconden.',
-      title: 'Recepten organiseren met een app voor koks en restaurants | Savour',
+      title: 'Recepten organiseren: receptensoftware voor de horeca | Savour',
       desc: 'Savour is de app om recepten te organiseren voor koks en restaurants: één receptenboek met eigen mappen en categorieën, zoeken op ingrediënt en favorieten. Op telefoon, tablet en computer.',
       h1: 'Recepten organiseren in één app, zoals jouw keuken werkt',
       lead: 'Savour is de app om recepten te organiseren voor koks en keukenteams: één receptenboek voor alles wat je ooit hebt gemaakt, ingedeeld op jouw manier.',
@@ -158,7 +158,7 @@ export const FEATURES = [
       slug: 'en/organise-recipes',
       menu: 'Organise recipes',
       short: 'Folders, categories and search by ingredient. Your beurre blanc in three seconds.',
-      title: 'Recipe organizer app for chefs and restaurants | Savour',
+      title: 'Recipe organizer software for chefs and restaurants | Savour',
       desc: 'Savour is the recipe organizer app for chefs and restaurants: one recipe book with your own folders and categories, search by ingredient and favourites. On phone, tablet and computer.',
       h1: 'Organise recipes in one app, the way your kitchen works',
       lead: 'Savour is the app to organise recipes for chefs and kitchen teams: one recipe book for everything you have ever made, arranged your way.',
@@ -177,15 +177,16 @@ export const FEATURES = [
       slug: 'recepten-delen',
       menu: 'Delen met je brigade',
       short: 'Keukenteams met rechten: jij beheert, wie Pro heeft past aan, de rest kijkt gratis mee.',
-      title: 'Recepturen delen met je keukenteam en brigade | Savour',
-      desc: 'Deel recepturen met je keukenteam via keukenteams op het receptenplatform, met rechten per persoon. Iedereen in je restaurant werkt met dezelfde versie in de app, van sous-chef tot stagiair.',
+      title: 'Recepten delen met je keukenteam, brigade of klanten | Savour',
+      desc: 'Deel recepturen met je keukenteam in Savour, met rechten per persoon: jij beheert, wie Pro heeft past aan, de rest kijkt gratis mee, ook op de telefoon. Iedereen in je restaurant werkt met dezelfde versie in de app, van sous-chef tot stagiair.',
       h1: 'Recepturen delen met je brigade',
       lead: 'Iedereen in de keuken werkt met dezelfde versie. Geen foto’s van foto’s in de groepsapp meer.',
       sections: [
         ['Keukenteams', 'Maak een map voor je keuken, je partie of het nieuwe menu en nodig je team uit. Wat jij aanpast, ziet iedereen direct.'],
         ['Rechten per persoon', 'Jij beheert de map. Je sous-chef of chef de partie mag recepten toevoegen en aanpassen (met Savour Pro). Commis en stagiairs kunnen meekijken, maar niets veranderen.'],
         ['Nieuwe mensen sneller ingewerkt', 'Een nieuwe kok heeft op de eerste dag alle recepten van de partie op de telefoon, in de versie die jij hebt goedgekeurd.'],
-        ['Losse recepten delen', 'Wil je één recept doorsturen, bijvoorbeeld naar een collega in een andere zaak? Deel het met een link.']
+        ['Losse recepten delen', 'Wil je één recept doorsturen, bijvoorbeeld naar een collega in een andere zaak? Deel het met een link.'],
+        ['Recepten delen met klanten', 'Een recept voor een klant, een cateringopdracht of een leverancier deel je met een link, zonder dat de ander een account nodig heeft. Je kiest hoe lang de link werkt en of de ontvanger het recept mag overnemen in een eigen Savour. Zet je de link uit, dan werkt hij niet meer. Je eigen recept verandert nooit.']
       ]
     },
     en: {
@@ -226,7 +227,7 @@ export const FEATURES = [
       menu: 'Scale recipes',
       short: 'From 8 covers to 120, without calculation errors.',
       title: 'Scale and convert recipes to any yield | Savour',
-      desc: 'Scale recipes up or down to any yield: from a tasting for 8 to a dinner for 120. Savour converts every quantity.',
+      desc: 'Scale recipes up or down to any yield: from a tasting for 8 to a dinner for 120. Savour converts every quantity and unit; the original never changes.',
       h1: 'Scale recipes to any yield',
       lead: 'From a tasting for 8 to a dinner for 120, without a calculator and without mistakes.',
       sections: [
@@ -343,9 +344,9 @@ export const FEATURES = [
     nl: {
       slug: 'binnenkort',
       menu: 'Binnenkort in Savour',
-      short: 'Kostprijs per recept, de geschiedenis van elk recept en meer.',
-      title: 'Binnenkort in Savour: kostprijs, receptgeschiedenis en meer',
-      desc: 'Waar we aan werken: kostprijs per recept, de geschiedenis van elk recept en een app voor iPhone en Android. Allergenen per recept staan inmiddels live.',
+      short: 'Foodcost calculator, menu engineering en de geschiedenis van elk recept.',
+      title: 'Binnenkort in Savour: foodcost calculator en receptgeschiedenis',
+      desc: 'Waar we aan werken: een foodcost calculator voor gerecht, portie en menu, daarna menu engineering, de geschiedenis van elk recept en mogelijk een eigen app.',
       h1: 'Waar we aan werken',
       lead: 'Savour groeit met de keuken mee. Dit staat op de planning. Mis je iets? Laat het ons weten.',
       sections: [
@@ -358,9 +359,9 @@ export const FEATURES = [
     en: {
       slug: 'en/roadmap',
       menu: 'Coming soon',
-      short: 'Cost per recipe, the history of every recipe and more.',
-      title: 'Coming soon to Savour: costing, recipe history and more',
-      desc: 'What we are working on: cost per recipe, the history of every recipe and an app for iPhone and Android. Allergens per recipe are now live.',
+      short: 'Food cost calculator, menu engineering and the history of every recipe.',
+      title: 'Coming soon to Savour: food cost calculator and recipe history',
+      desc: 'What we are working on: a food cost calculator for dish, portion and menu, then menu engineering, the history of every recipe and possibly an app.',
       h1: 'What we are working on',
       lead: 'Savour grows with the kitchen. This is on the roadmap. Missing something? Let us know.',
       sections: [
@@ -380,30 +381,32 @@ export const AUDIENCES = [
     nl: {
       slug: 'voor-koks',
       menu: 'Koks',
-      short: 'Voor chefs, sous-chefs en patissiers die hun recepturen willen bewaren.',
+      short: 'Voor chefs, sous-chefs en chefs de partie die hun recepturen willen bewaren.',
       title: 'Receptenapp en receptenplatform voor koks en chefs | Savour',
-      desc: 'Savour is het culinaire platform voor koks in restaurants en de horeca: chefs, sous-chefs en patissiers. Al je recepturen georganiseerd op één plek, precies zoals je ze schreef.',
+      desc: 'Savour is het culinaire platform voor koks in restaurants en de horeca: chefs, sous-chefs en chefs de partie. Digitaliseren, omrekenen, allergenen en MEP. Al je recepturen georganiseerd op één plek, precies zoals je ze schreef.',
       h1: 'Voor koks',
-      lead: 'Of je nu de keuken leidt, de sauzen maakt of in de patisserie staat: je recepten moeten kloppen en vindbaar zijn.',
+      lead: 'Of je nu de keuken leidt, de sauzen maakt of de garde draait: je recepten moeten kloppen en vindbaar zijn.',
       sections: [
         ['Jouw recepturen, één plek', 'Seizoensmenu’s, proeverijen, basisrecepten van jaren terug. In Savour staat het in één receptenboek, ingedeeld zoals jij werkt.'],
-        ['Precies, tot op de gram', 'In de patisserie is een recept een formule. Savour bewaart je recepten precies zoals je ze schreef en verzint nooit hoeveelheden. Twijfelt de lezer bij een import, dan kijk je het zelf na.'],
-        ['Opschalen op couverts en stuks', 'Van een proeverij voor 8 naar een diner voor 120, of van 50 bonbons naar 800. Savour rekent alles om.'],
+        ['Precies, tot op de gram', 'Een receptuur moet kloppen, elke service opnieuw. Savour bewaart je recepten precies zoals je ze schreef en verzint nooit hoeveelheden. Twijfelt de lezer bij een import, dan kijk je het zelf na.'],
+        ['Opschalen op couverts en stuks', 'Van een proeverij voor 8 naar een diner voor 120, of van 2 liter fond naar 20. Savour rekent alles om.'],
+        ["Patissier of banketbakker?", "Voor de patisserie en de bakkerij is er een eigen pagina: [Savour voor patissiers en banketbakkers](/voor-patissiers-en-banketbakkers)."],
         ['Je kennis bewaard', 'Wat je in de loop der jaren hebt opgebouwd, staat niet meer alleen in een schrift of in je hoofd. Het blijft, ook als je van keuken wisselt.']
       ]
     },
     en: {
       slug: 'en/for-chefs',
       menu: 'Chefs',
-      short: 'For chefs, sous-chefs and pastry chefs who want to keep their recipes.',
-      title: 'Recipe app for chefs, sous-chefs and pastry chefs | Savour',
-      desc: 'Savour is made for cooks in the professional kitchen: chefs, sous-chefs and pastry chefs. All your recipes in one place, exactly as you wrote them.',
+      short: 'For chefs, sous-chefs and chefs de partie who want to keep their recipes.',
+      title: 'Recipe app for chefs and sous-chefs | Savour',
+      desc: 'Savour is made for cooks in the professional kitchen: chefs, sous-chefs and chefs de partie. All your recipes in one place, exactly as you wrote them.',
       h1: 'For chefs',
-      lead: 'Whether you run the kitchen, make the sauces or work in pastry: your recipes have to be right and easy to find.',
+      lead: 'Whether you run the kitchen, make the sauces or work garde manger: your recipes have to be right and easy to find.',
       sections: [
         ['Your recipes, one place', 'Seasonal menus, tasting menus, base recipes from years ago. In Savour it is all in one recipe book, arranged the way you work.'],
-        ['Precise, to the gram', 'In pastry a recipe is a formula. Savour keeps your recipes exactly as you wrote them and never invents quantities. If the reader is unsure during an import, you check it yourself.'],
-        ['Scale by covers and pieces', 'From a tasting for 8 to a dinner for 120, or from 50 bonbons to 800. Savour converts everything.'],
+        ['Precise, to the gram', 'A recipe has to be right, every service again. Savour keeps your recipes exactly as you wrote them and never invents quantities. If the reader is unsure during an import, you check it yourself.'],
+        ['Scale by covers and pieces', 'From a tasting for 8 to a dinner for 120, or from 2 litres of stock to 20. Savour converts everything.'],
+        ["Pastry chef or baker?", "Pastry and bakery have a page of their own: [Savour for pastry chefs and bakers](/en/for-pastry-chefs-and-bakers)."],
         ['Your knowledge kept', 'What you have built up over the years no longer lives only in a notebook or in your head. It stays, even when you change kitchens.']
       ]
     }
@@ -470,10 +473,11 @@ export const STORY = {
       ]],
       ['Wat Savour nu kan', [
         'Je hele receptenboek in een paar minuten importeren. Recepten ordenen in mappen, bijvoorbeeld al je ijsrecepten, en die hele map met één druk op de knop printen. Recepten en mappen delen met collega’s, die er zelf weer recepten aan kunnen toevoegen.',
-        'En opschalen: haal je vijftig brownies uit één recept en heb je er duizend nodig, dan rekent Savour het om. Op de computer, de tablet en de telefoon in de keuken.'
+        'En opschalen: haal je vijftig brownies uit één recept en heb je er duizend nodig, dan rekent Savour het om. Op de computer, de tablet en de telefoon in de keuken.',
+        'Inmiddels vult Savour ook de allergenen per recept zelf in, ook via basisrecepten. Elke post heeft een MEP-lijst die de brigade live afvinkt en die je op één A4 print. En in de community stellen koks elkaar vragen. Savour is er voor koks, patissiers en banketbakkers, keukenbrigades, cateraars, en bartenders en barista’s.'
       ]],
       ['Wat we nog willen bouwen', [
-        'Allergenen per recept staan sinds november 2026 live; kostprijs per recept staat nu bovenaan de lijst. Werkt Savour goed op computer, tablet en telefoon, dan kijken we of een eigen app voor iPhone en Android de investering waard is.',
+        'Bovenaan staat nu de foodcost calculator: zien wat een gerecht en je hele menu kost. Daarna menu engineering en de geschiedenis van elk recept. Werkt Savour goed op computer, tablet en telefoon, dan kijken we of een eigen app voor iPhone en Android de investering waard is.',
         'Dat bepalen we niet achter een bureau, maar samen met de chefs die Savour gebruiken. Mis je iets in je keuken? Laat het ons weten.'
       ]]
     ],
@@ -512,10 +516,11 @@ export const STORY = {
       ]],
       ['What Savour does today', [
         'Import your whole recipe book in a few minutes. Organise recipes in folders, for example all your ice cream recipes, and print that whole folder with one press of a button. Share recipes and folders with colleagues, who can add recipes to them themselves.',
-        'And scale: one recipe makes fifty brownies and you need a thousand? Savour does the maths. On the computer, the tablet and the phone in the kitchen.'
+        'And scale: one recipe makes fifty brownies and you need a thousand? Savour does the maths. On the computer, the tablet and the phone in the kitchen.',
+        'Savour now also fills in the allergens per recipe itself, including through base recipes. Every section has a prep list that the brigade ticks off live and that you print on one A4 page. And in the community, cooks ask each other questions. Savour is there for cooks, pastry chefs and bakers, kitchen brigades, caterers, and bartenders and baristas.'
       ]],
       ['What we still want to build', [
-        'Allergens per recipe have been live since November 2026; cost per recipe is now at the top of the list. If Savour works well on computer, tablet and phone, we will see whether a separate app for iPhone and Android is worth the investment.',
+        'At the top now is the food cost calculator: seeing what a dish and your whole menu cost. After that, menu engineering and the history of every recipe. If Savour works well on computer, tablet and phone, we will see whether a separate app for iPhone and Android is worth the investment.',
         'We do not decide that behind a desk, but together with the chefs who use Savour. Missing something in your kitchen? Let us know.'
       ]]
     ],
@@ -560,7 +565,13 @@ export const HOME = {
       [ "Werkt Savour ook offline?", "Ja. Open Savour één keer met internet en zet het op je beginscherm; daarna open je je recepten ook zonder verbinding, bijvoorbeeld in de koelcel. Aanpassen kan weer zodra je online bent." ],
       [ "Waar worden mijn recepten opgeslagen?", "In de cloud, afgeschermd per account. Je opent ze op computer, tablet en telefoon, en alleen jij en wie je uitnodigt in een keukenteam kunnen ze lezen." ],
       [ "Kan ik een hele receptenmap in één keer printen?", "Ja. Print losse recepten of een complete receptenmap in één keer, netjes opgemaakt voor de klapper in de keuken. Met Savour Pro staat het logo van je restaurant erop." ],
-      ['Is Savour ook voor thuiskoks?', 'Het kan, maar Savour is gebouwd voor de professionele keuken: grote receptenboeken, teams en de service.']
+      ['Is Savour ook voor thuiskoks?', 'Het kan, maar Savour is gebouwd voor de professionele keuken: grote receptenboeken, teams en de service.'],
+      ["Wat zijn MEP-lijsten in Savour?", "Per post een lijst van wat er klaar moet staan: kaarten, kopjes en onderdelen, met couverts per kaart. De brigade vinkt live af, ook zonder internet, en je print de lijst op één A4. Maken en beheren gaat met Savour Pro; afvinken kan iedereen in het keukenteam."],
+      ["Hoe werken de allergenen?", "Met Savour Pro vult Savour de 14 allergenen bij elk recept zelf in, ook via basisrecepten. Bij merkproducten staat \"kan per merk verschillen\", en zolang Savour een ingrediënt niet kent, zegt Savour nooit dat iets allergeenvrij is. Aanpassen mag altijd, en de allergenen kunnen mee op je print."],
+      ["Voor wie is Savour?", "Voor koks, patissiers en banketbakkers, keukenbrigades, cateraars en eventbedrijven, en bartenders en barista’s. Onder \"Voor wie\" staat voor elk een eigen pagina."],
+      ["Wat als ik een recept twee keer importeer?", "Dan laat Savour zien welke recepten er al staan. Je kiest: overslaan, alleen de gewijzigde opslaan, of toch opslaan. Er verdwijnt nooit iets zonder dat jij het kiest."],
+      ["Kan ik bij importeren iets kwijtraken?", "Nee. Elk bestand en elk resultaat van de AI wordt bewaard. Sluit je Savour voordat je hebt opgeslagen, of valt de verbinding weg, dan biedt Savour het de volgende keer opnieuw aan."],
+      ["Leert Savour van mijn recepten?", "Alleen als \"Help de Savour-lezer verbeteren\" aan staat (Instellingen). Wat je verbetert aan een import, aan allergenen of aan een MEP-lijst helpt ons Savour beter te maken. We kijken alles na en er verandert nooit iets vanzelf. Je kunt het altijd uitzetten."]
     ]
   },
   en: {
@@ -589,7 +600,13 @@ export const HOME = {
       [ "Does Savour work offline?", "Yes. Open Savour once with internet and add it to your home screen; after that you can open your recipes without a connection, for example in the walk-in. Editing works again as soon as you are online." ],
       [ "Where are my recipes stored?", "In the cloud, kept separate per account. You open them on computer, tablet and phone, and only you and the people you invite to a kitchen team can read them." ],
       [ "Can I print a whole recipe folder at once?", "Yes. Print single recipes or a complete recipe folder at once, neatly laid out for the binder in the kitchen. With Savour Pro your restaurant’s logo is on it." ],
-      ['Is Savour for home cooks too?', 'It can be, but Savour is built for the professional kitchen: big recipe books, teams and service.']
+      ['Is Savour for home cooks too?', 'It can be, but Savour is built for the professional kitchen: big recipe books, teams and service.'],
+      ["What are prep lists in Savour?", "A list per section of what needs to be ready: cards, headings and items, with covers per card. The brigade ticks off live, also without internet, and you print the list on one A4 page. Creating and managing is part of Savour Pro; everyone in the kitchen team can tick off."],
+      ["How do the allergens work?", "With Savour Pro, Savour fills in the 14 allergens on every recipe itself, including through base recipes. Brand products show \"may differ by brand\", and as long as Savour does not know an ingredient, it never says something is allergen-free. You can always adjust, and the allergens can go on your print."],
+      ["Who is Savour for?", "For cooks, pastry chefs and bakers, kitchen brigades, caterers and event companies, and bartenders and baristas. Under \"Who it’s for\" there is a page for each."],
+      ["What if I import a recipe twice?", "Then Savour shows which recipes are already there. You choose: skip, only save the changed ones, or save anyway. Nothing ever disappears unless you choose it."],
+      ["Can I lose anything while importing?", "No. Every file and every AI result is kept. If you close Savour before saving, or the connection drops, Savour offers it again next time."],
+      ["Does Savour learn from my recipes?", "Only when \"Help improve the Savour reader\" is on (Settings). What you correct in an import, the allergens or a prep list helps us make Savour better. We check everything and nothing ever changes by itself. You can switch it off at any time."]
     ]
   }
 };
