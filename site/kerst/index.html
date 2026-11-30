@@ -59,7 +59,36 @@ button.weg { border:0; padding:4px 8px; color:var(--muted); font-size:18px; line
 button.weg.zeker { color:var(--rood); font-size:13px; border:1px solid var(--rood); }
 .lbl { display:none; }
 /* Telefoon: per onderdeel een compact blok. Regel 1 naam + totaal, regel 2 per persoon, regel 3 de drie diensten. */
-@media (max-width: 720px) {
+.kop { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; }
+.printdatum { display:none; }
+/* Printen: altijd de tabel, liggend A4, zonder knoppen en invulranden; lege vakjes om op papier af te vinken */
+@media print {
+  @page { size:A4 landscape; margin:10mm; }
+  :root { --bg:#fff; --card:#fff; --fg:#000; --muted:#555; --line:#ccc; --gold:#000; --gangbg:#eee; --gangfg:#000; --kop:#000; --kopfg:#fff; color-scheme:light; }
+  body { padding:0; font-size:10.5px; }
+  .pagina { max-width:none; gap:8px; }
+  h1 { font-size:18px; }
+  .sub { font-size:11px; }
+  .printdatum { display:block; font-size:10px; color:var(--muted); }
+  #printKnop, .status, .banner, tr.erbij, button.weg { display:none !important; }
+  .diensten { grid-template-columns:repeat(4, 1fr); gap:6px; }
+  .dienst { padding:5px 8px; gap:2px; }
+  .wrap { border:0; overflow:visible; }
+  th { padding:4px; font-size:10px; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  td { padding:2px 5px; }
+  tr.gang td { font-size:12px; padding:4px 6px; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  tr.item, tr.gang { page-break-inside:avoid; break-inside:avoid; }
+  thead { display:table-header-group; }
+  input { border:0 !important; background:transparent !important; padding:0 !important; font-size:10.5px !important; width:auto !important; }
+  input[type=number] { width:40px !important; }
+  input.notitie:placeholder-shown, input.naam:placeholder-shown { visibility:hidden; }
+  td { padding:1px 5px; }
+  input[type=checkbox] { appearance:none; -webkit-appearance:none; display:inline-block; vertical-align:middle; margin:0 6px 0 0;
+    width:11px !important; height:11px !important; border:1px solid #000 !important; border-radius:2px; }
+  tr.klaar .naamtekst { text-decoration:none; color:var(--fg); }
+  td.naamcel { display:table-cell; min-width:0; }
+}
+@media screen and (max-width: 720px) {
   body { font-size:14px; padding-block:14px 32px; }
   h1 { font-size:22px; }
   .pagina { gap:12px; }
@@ -95,9 +124,13 @@ button.weg.zeker { color:var(--rood); font-size:13px; border:1px solid var(--roo
 </head>
 <body>
 <div class="pagina">
-  <header>
-    <h1>Mise en place · Kerst 2026</h1>
-    <p class="sub">Kerstavond · 1e kerstdag lunch · 1e kerstdag diner</p>
+  <header class="kop">
+    <div>
+      <h1>Mise en place · Kerst 2026</h1>
+      <p class="sub">Kerstavond · 1e kerstdag lunch · 1e kerstdag diner</p>
+      <p class="printdatum" id="printdatum"></p>
+    </div>
+    <button type="button" id="printKnop">Printen</button>
   </header>
   <div class="status" id="status">Lijst laden…</div>
   <div class="banner" id="overnemen" hidden></div>
@@ -348,6 +381,12 @@ function bied(o) {
   };
   $("negeer").onclick = () => { try { localStorage.setItem(OUD_KLAAR, "1"); } catch (e) {} $("overnemen").hidden = true; };
 }
+
+// ---- Printen ----
+window.addEventListener("beforeprint", () => {
+  $("printdatum").textContent = "Geprint " + new Date().toLocaleString("nl-NL", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+});
+$("printKnop").addEventListener("click", () => window.print());
 
 // ---- Laden ----
 async function laad() {
