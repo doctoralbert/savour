@@ -144,6 +144,26 @@
 .site-logo:focus-visible {
   color: var(--gold);
 }
+/* Het app-icoon (S met gouden streep) vóór het woordmerk, in de kop, het telefoonmenu en de footer. */
+.site-logo,
+.site-mm-logo,
+.site-foot .site-foot-brand > span {
+  display: inline-flex;
+  align-items: center;
+}
+.site-logo::before,
+.site-mm-logo::before,
+.site-foot .site-foot-brand > span::before {
+  content: '';
+  display: inline-block;
+  vertical-align: -0.3em;
+  flex: none;
+  width: 1.35em;
+  height: 1.35em;
+  margin-right: 0.5em;
+  border-radius: 22%;
+  background: #000 url('/assets/savour-icon.png') center / cover no-repeat;
+}
 
 .site-nav {
   display: flex;
@@ -4003,32 +4023,33 @@ html.site-light .site-theme .is-sun {
   display: block;
 }
 html.site-light .site {
-  --paper: #f6f2ea;
-  --paper-2: #efe8db;
+  --paper: #ffffff;
+  --paper-2: #f9f7f2;
   --ink: #1d201e;
   --ink-2: #4f534d;
   --ink-3: #6f716a;
-  --line: #ddd4c3;
+  --line: #ebe5d9;
   --gold: #8a6a2e;
   --gold-soft: #e8ca8d;
-  background: #f6f2ea;
+  background: #ffffff;
   color: var(--ink);
 }
 html.site-light #landingView.landing {
-  background: #f6f2ea;
+  background: #ffffff;
   color: #1d201e;
 }
 html.site-light .site-header {
-  background: rgba(246, 242, 234, 0.94);
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom-color: #ebe5d9;
 }
 html.site-light .site-menucard,
 html.site-light .site-mm {
-  background: #f1ebdf;
+  background: #ffffff;
 }
 html.site-light .site-btn.solid {
-  background: #1d201e;
-  border-color: #1d201e;
-  color: #f6f2ea;
+  background: #e8ca8d;
+  border-color: #e8ca8d;
+  color: #1d201e;
 }
 html.site-light .site-btn.solid:hover {
   background: #8a6a2e;
@@ -4036,7 +4057,7 @@ html.site-light .site-btn.solid:hover {
   color: #fff;
 }
 html.site-light .site-btn:hover {
-  color: #f6f2ea;
+  color: #ffffff;
 }
 html.site-light .site-theme:hover,
 html.site-light .site-menu-btn:hover,
@@ -4066,27 +4087,27 @@ html.site-light .site .site-page-head.has-photo::before {
 html.site-light .site .site-hero.has-photo::after {
   background: linear-gradient(
       90deg,
-      rgba(246, 242, 234, 0.95) 0%,
-      rgba(246, 242, 234, 0.8) 42%,
-      rgba(246, 242, 234, 0.42) 100%
+      rgba(255, 255, 255, 0.95) 0%,
+      rgba(255, 255, 255, 0.8) 42%,
+      rgba(255, 255, 255, 0.42) 100%
     ),
-    linear-gradient(0deg, #f6f2ea 0%, rgba(246, 242, 234, 0) 30%);
+    linear-gradient(0deg, #ffffff 0%, rgba(255, 255, 255, 0) 30%);
 }
 html.site-light .site .site-page-head.has-photo::after {
   background: linear-gradient(
       90deg,
-      rgba(246, 242, 234, 0.95) 0%,
-      rgba(246, 242, 234, 0.78) 50%,
-      rgba(246, 242, 234, 0.5) 100%
+      rgba(255, 255, 255, 0.95) 0%,
+      rgba(255, 255, 255, 0.78) 50%,
+      rgba(255, 255, 255, 0.5) 100%
     ),
-    linear-gradient(0deg, #f6f2ea 0%, rgba(246, 242, 234, 0) 45%);
+    linear-gradient(0deg, #ffffff 0%, rgba(255, 255, 255, 0) 45%);
 }
 @media (max-width: 760px) {
   html.site-light .site .site-hero.has-photo::after {
-    background: linear-gradient(180deg, rgba(246, 242, 234, 0.84) 0%, rgba(246, 242, 234, 0.92) 60%, #f6f2ea 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.92) 60%, #ffffff 100%);
   }
   html.site-light .site .site-page-head.has-photo::after {
-    background: linear-gradient(180deg, rgba(246, 242, 234, 0.78) 0%, rgba(246, 242, 234, 0.86) 55%, #f6f2ea 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.86) 55%, #ffffff 100%);
   }
 }
 html.site-light .site .site-page-head.has-photo :is(h1, .page-h1) {
@@ -4098,12 +4119,12 @@ html.site-light .site .site-page-head.has-photo :is(.site-lead, .site-crumbs, .s
 /* Afsluitende uitnodiging en importservice: de foto blijft zichtbaar onder een licht waas. */
 html.site-light .site .site-cta.with-photo {
   background:
-    linear-gradient(180deg, rgba(246, 242, 234, 0.8), rgba(246, 242, 234, 0.9)),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.9)),
     url('/assets/keuken/vuur-grill.jpg') center 40% / cover no-repeat;
 }
 html.site-light .site .svc-band {
   background:
-    linear-gradient(90deg, rgba(246, 242, 234, 0.96) 0%, rgba(246, 242, 234, 0.86) 55%, rgba(246, 242, 234, 0.66) 100%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.86) 55%, rgba(255, 255, 255, 0.66) 100%),
     url('/assets/keuken/brigade.jpg') center 35% / cover no-repeat;
   box-shadow:
     inset 0 1px 0 rgba(138, 106, 46, 0.35),
@@ -4120,9 +4141,9 @@ html.site-light .site :is(.svc-kicker, .svc-band-free) {
   border-color: var(--gold);
 }
 html.site-light .site :is(.site-cta.with-photo, .svc-band, .svc-teaser, .svc-free) .site-btn.solid {
-  background: #1d201e;
-  border-color: #1d201e;
-  color: #f6f2ea;
+  background: #e8ca8d;
+  border-color: #e8ca8d;
+  color: #1d201e;
 }
 html.site-light .site :is(.site-cta.with-photo, .svc-band, .svc-teaser, .svc-free) .site-btn.solid:hover {
   background: #8a6a2e;
@@ -4135,7 +4156,7 @@ html.site-light .site .site-cta.with-photo .site-btn:not(.solid) {
 }
 html.site-light .site .site-cta.with-photo .site-btn:not(.solid):hover {
   background: #1d201e;
-  color: #f6f2ea;
+  color: #ffffff;
 }
 html.site-light .site .svc-free {
   border-color: var(--gold);
@@ -4143,10 +4164,10 @@ html.site-light .site .svc-free {
 }
 /* Donkere stroken en cijfers worden een warm, iets donkerder papier. */
 html.site-light .site .site-section.dark {
-  background: #efe8db;
+  background: #f9f7f2;
 }
 html.site-light .site .feat-facts {
-  background: radial-gradient(ellipse 60% 120% at 50% 0%, rgba(138, 106, 46, 0.1), transparent 70%), #efe8db;
+  background: radial-gradient(ellipse 60% 120% at 50% 0%, rgba(138, 106, 46, 0.1), transparent 70%), #f9f7f2;
   color: var(--ink);
 }
 html.site-light .site .feat-facts dt {
@@ -4160,7 +4181,7 @@ html.site-light .site .feat-facts dl > div + div {
 }
 /* Menukaart bovenin: inkt met goud bij aanwijzen. */
 html.site-light .site .site-menucard {
-  background: #f8f4ec;
+  background: #ffffff;
   box-shadow: 0 24px 40px -24px rgba(60, 45, 20, 0.3);
 }
 html.site-light .site .site-menucard b {
@@ -4195,7 +4216,7 @@ html.site-light .site .kladje-duo-tag:not(.gold) {
 }
 /* Footer: licht papier met een dunne gouden lijn erboven. */
 html.site-light .site .site-foot {
-  background: #efe8db;
+  background: #f9f7f2;
   color: var(--ink-2);
   border-top: 1px solid var(--line);
 }
@@ -4315,7 +4336,7 @@ html.site-light .site .site-menucard .site-menucard-intro span {
   color: var(--gold);
 }
 html.site-light .site :is(.site-figures, .post-fact) {
-  background: radial-gradient(ellipse 60% 120% at 50% 0%, rgba(138, 106, 46, 0.1), transparent 70%), #efe8db;
+  background: radial-gradient(ellipse 60% 120% at 50% 0%, rgba(138, 106, 46, 0.1), transparent 70%), #f9f7f2;
   color: var(--ink);
 }
 html.site-light .site :is(.site-figures-kicker, .site-figures dd, .post-fact strong) {
