@@ -1154,6 +1154,189 @@ body.savour-light .theme-toggle .theme-sun {
   display: block;
 }
 
+/* Meldingen: belletje in de bovenbalk met teller, en het lijstje eronder (js/features/notifications.js). */
+.notif-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  flex: none;
+}
+.notif-btn[hidden] {
+  display: none !important;
+}
+.notif-btn:hover,
+.notif-btn:focus-visible,
+.notif-btn[aria-expanded='true'] {
+  background: rgba(238, 232, 220, 0.09);
+  color: var(--sv-gold);
+}
+.notif-btn.has-items {
+  color: var(--sv-gold);
+}
+.notif-count {
+  position: absolute;
+  top: 3px;
+  right: 2px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--sv-gold);
+  color: var(--sv-on-gold, #111);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 17px;
+  text-align: center;
+}
+.notif-count[hidden] {
+  display: none;
+}
+.notif-panel {
+  position: fixed;
+  z-index: 1200;
+  width: min(360px, calc(100vw - 16px));
+  max-height: min(70vh, 480px);
+  overflow: auto;
+  border: 1px solid var(--sv-line-strong);
+  border-radius: var(--sv-radius);
+  background: var(--sv-surface);
+  color: var(--sv-text);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+.notif-panel[hidden] {
+  display: none;
+}
+.notif-head {
+  padding: var(--sv-space-3) var(--sv-space-3) var(--sv-space-2);
+  font-family: var(--sv-font-display);
+  font-size: var(--sv-fs-lg);
+}
+.notif-list {
+  margin: 0;
+  padding: 0 0 var(--sv-space-1);
+  list-style: none;
+}
+.notif-item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: var(--sv-space-2);
+  padding: var(--sv-space-2) var(--sv-space-3);
+  border: 0;
+  border-top: 1px solid var(--sv-line);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--sv-fs-sm);
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+}
+.notif-item span:first-child {
+  flex: 1;
+}
+.notif-item:hover,
+.notif-item:focus-visible {
+  background: color-mix(in srgb, var(--sv-gold) 9%, transparent);
+}
+.notif-arrow {
+  color: var(--sv-gold);
+  font-size: 20px;
+}
+.notif-empty {
+  margin: 0;
+  padding: var(--sv-space-2) var(--sv-space-3) var(--sv-space-3);
+  color: var(--sv-text-2);
+  font-size: var(--sv-fs-sm);
+}
+@media (max-width: 760px) {
+  .topbar > .notif-btn {
+    /* Op de telefoon staat het belletje in .mobile-top-actions */
+    display: none !important;
+  }
+  .notif-panel {
+    left: 8px;
+    right: 8px !important;
+    width: auto;
+  }
+}
+@media (min-width: 761px) {
+  .mobile-top-actions .notif-btn {
+    display: none !important;
+  }
+}
+
+/* Concept-recepten: gelezen, nog niet goedgekeurd (import.js). Label in de lijst, balk boven de lijst en in het recept. */
+.concept-label {
+  display: inline-block;
+  margin-left: var(--sv-space-2);
+  padding: 1px 8px;
+  border: 1px solid color-mix(in srgb, var(--sv-gold) 70%, transparent);
+  border-radius: 999px;
+  color: var(--sv-gold);
+  font-family: var(--sv-font);
+  font-size: var(--sv-fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.concept-bar .concept-label,
+.concept-banner .concept-label {
+  margin-left: 0;
+}
+.concept-bar,
+.concept-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sv-space-2) var(--sv-space-3);
+  margin: 0 0 var(--sv-space-3);
+  padding: var(--sv-space-2) var(--sv-space-3);
+  border: 1px solid color-mix(in srgb, var(--sv-gold) 45%, transparent);
+  border-radius: var(--sv-radius);
+  background: color-mix(in srgb, var(--sv-gold) 7%, transparent);
+  font-size: var(--sv-fs-sm);
+}
+.concept-bar-text,
+.concept-banner-text {
+  flex: 1 1 240px;
+  color: var(--sv-text-2);
+}
+.concept-bar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sv-space-2);
+}
+.concept-banner {
+  margin-bottom: var(--sv-space-4);
+}
+.batch-chip.concept-chip {
+  border-color: color-mix(in srgb, var(--sv-gold) 70%, transparent);
+  color: var(--sv-gold);
+}
+/* Leeg (geen concepten) of verborgen: helemaal niet tekenen. */
+#conceptBar:empty,
+#editorApproveBtn[hidden] {
+  display: none !important;
+}
+.batch-approve {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--sv-space-3);
+}
+.batch-unsaved-note.is-concept {
+  border-color: color-mix(in srgb, var(--sv-gold) 45%, transparent);
+}
+
 /* Fotoband in het lichte thema: lichte achtergrond, lichtere foto en donkere tekst. */
 @media (min-width: 761px) {
   body.savour-light #appShell .photo-band {
@@ -1695,4 +1878,13 @@ body.savour-light .help-btn {
 }
 body.savour-light .demo-mode-badge a {
   color: var(--sv-gold);
+}
+
+body.savour-light .notif-btn:hover,
+body.savour-light .notif-btn:focus-visible,
+body.savour-light .notif-btn[aria-expanded='true'] {
+  background: rgba(21, 23, 22, 0.06);
+}
+body.savour-light .notif-panel {
+  box-shadow: 0 18px 40px rgba(21, 23, 22, 0.14);
 }

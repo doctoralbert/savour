@@ -1,4 +1,5 @@
 // E-mail versturen via Resend (RESEND_API_KEY in Vercel), afzender contact@savour.page.
+import { createHmac } from 'node:crypto';
 
 // Het eigen adres van Savour: afzender, antwoordadres en ontvanger van interne rapporten.
 export const SAVOUR_CONTACT = 'contact@savour.page';
@@ -210,4 +211,215 @@ ${button}
 ${en ? 'Unsubscribe' : 'Afmelden'}: ${unsubscribeUrl}
 Savour · KvK 89674871 · ${en ? 'The Netherlands' : 'Nederland'} · contact@savour.page`;
   return { subject: fill(subject), html, text };
+}
+
+// ---- Afmeldlink onder mails aan accounts (nieuwsbrief en herinneringen; één lijst newsletter_optout) ----
+// De sleutel hangt aan de serversleutel: zonder die sleutel kan niemand een ander afmelden.
+export const newsToken = id =>
+  createHmac('sha256', process.env.SUPABASE_SERVICE_ROLE_KEY || '')
+    .update(`afmelden:${id}`)
+    .digest('hex')
+    .slice(0, 32);
+export const newsUnsubscribeUrl = (id, lang) =>
+  `https://savour.page/api/admin?afmelden=${id}&t=${newsToken(id)}${lang && lang !== 'nl' ? `&lang=${lang}` : ''}`;
+
+// ---- Herinneringsmail (nachtelijk onderhoud, api/_lib/onderhoud.js → sendReminderMails) ----
+// kind 'concept': recepten die Savour las en als concept bewaarde, nog niet goedgekeurd.
+// kind 'eerste-recepten': na een dag nog geen enkel recept. In de taal van de gebruiker (nl, en, de, es, fr).
+const REMINDER_TEXT = {
+  nl: {
+    conceptSubject: n => (n === 1 ? 'Je hebt nog 1 recept in concept' : `Je hebt nog ${n} recepten in concept`),
+    conceptHeading: first => `Je recepten staan klaar${first ? `, ${first}` : ''}`,
+    conceptBody: n =>
+      n === 1
+        ? 'Savour heeft 1 recept voor je gelezen en bewaard als concept. Kijk het even na en keur het goed; dan staat het netjes in je receptenboek.'
+        : `Savour heeft ${n} recepten voor je gelezen en bewaard als concept. Kijk ze even na en keur ze goed; dan staan ze netjes in je receptenboek.`,
+    conceptButton: 'Concepten bekijken',
+    firstSubject: 'Zet je eerste recepten in Savour',
+    firstHeading: first => `Zet je eerste recepten erin${first ? `, ${first}` : ''}`,
+    firstBody: 'Je account staat klaar, maar je receptenboek is nog leeg. Zo begin je:',
+    firstSteps: [
+      'Maak een foto van een kladje of een receptkaart.',
+      'Of kies een Word- of pdf-bestand, of meteen een hele map.',
+      'Savour leest het en zet het voor je klaar. Jij kijkt het na.'
+    ],
+    firstButton: 'Recept toevoegen',
+    tipsHeading: 'Zo haal je meer uit Savour',
+    tips: [
+      'Omrekenen: één tik en het recept klopt voor het aantal couverts dat je nodig hebt.',
+      'Kookmodus: grote letters, en het scherm blijft aan in de keuken.',
+      'Mappen: zet je recepten per kaart, post of seizoen bij elkaar.',
+      'Je team: nodig je keuken uit om mee te lezen.'
+    ],
+    whyConcept: 'Je ontvangt deze mail omdat je recepten in concept hebt staan bij Savour.',
+    whyFirst: 'Je ontvangt deze mail omdat je een account hebt bij Savour.',
+    unsubscribe: 'Deze mails uitzetten',
+    country: 'Nederland'
+  },
+  en: {
+    conceptSubject: n => (n === 1 ? 'You still have 1 draft recipe' : `You still have ${n} draft recipes`),
+    conceptHeading: first => `Your recipes are ready${first ? `, ${first}` : ''}`,
+    conceptBody: n =>
+      n === 1
+        ? 'Savour read 1 recipe for you and saved it as a draft. Take a quick look and approve it; then it sits neatly in your recipe book.'
+        : `Savour read ${n} recipes for you and saved them as drafts. Take a quick look and approve them; then they sit neatly in your recipe book.`,
+    conceptButton: 'View drafts',
+    firstSubject: 'Add your first recipes to Savour',
+    firstHeading: first => `Add your first recipes${first ? `, ${first}` : ''}`,
+    firstBody: 'Your account is ready, but your recipe book is still empty. Here is how to start:',
+    firstSteps: [
+      'Take a photo of a handwritten note or a recipe card.',
+      'Or choose a Word or PDF file, or a whole folder at once.',
+      'Savour reads it and gets it ready for you. You check it.'
+    ],
+    firstButton: 'Add a recipe',
+    tipsHeading: 'Get more out of Savour',
+    tips: [
+      'Scaling: one tap and the recipe fits the number of covers you need.',
+      'Cook mode: large text, and the screen stays on in the kitchen.',
+      'Folders: group your recipes by menu, station or season.',
+      'Your team: invite your kitchen to read along.'
+    ],
+    whyConcept: 'You are receiving this email because you have draft recipes in Savour.',
+    whyFirst: 'You are receiving this email because you have a Savour account.',
+    unsubscribe: 'Turn off these emails',
+    country: 'The Netherlands'
+  },
+  de: {
+    conceptSubject: n => (n === 1 ? 'Du hast noch 1 Rezept als Entwurf' : `Du hast noch ${n} Rezepte als Entwurf`),
+    conceptHeading: first => `Deine Rezepte sind bereit${first ? `, ${first}` : ''}`,
+    conceptBody: n =>
+      n === 1
+        ? 'Savour hat 1 Rezept für dich gelesen und als Entwurf gespeichert. Sieh es kurz durch und gib es frei; dann steht es ordentlich in deinem Rezeptbuch.'
+        : `Savour hat ${n} Rezepte für dich gelesen und als Entwurf gespeichert. Sieh sie kurz durch und gib sie frei; dann stehen sie ordentlich in deinem Rezeptbuch.`,
+    conceptButton: 'Entwürfe ansehen',
+    firstSubject: 'Leg deine ersten Rezepte in Savour an',
+    firstHeading: first => `Leg deine ersten Rezepte an${first ? `, ${first}` : ''}`,
+    firstBody: 'Dein Konto ist bereit, aber dein Rezeptbuch ist noch leer. So fängst du an:',
+    firstSteps: [
+      'Fotografiere einen Zettel oder eine Rezeptkarte.',
+      'Oder wähle eine Word- oder PDF-Datei, oder gleich einen ganzen Ordner.',
+      'Savour liest es und bereitet es für dich vor. Du prüfst es.'
+    ],
+    firstButton: 'Rezept hinzufügen',
+    tipsHeading: 'So holst du mehr aus Savour heraus',
+    tips: [
+      'Umrechnen: ein Tipp, und das Rezept passt für die Anzahl Gedecke, die du brauchst.',
+      'Kochmodus: große Schrift, und der Bildschirm bleibt in der Küche an.',
+      'Ordner: sortiere deine Rezepte nach Karte, Posten oder Saison.',
+      'Dein Team: lade deine Küche zum Mitlesen ein.'
+    ],
+    whyConcept: 'Du erhältst diese E-Mail, weil du Rezepte als Entwurf in Savour hast.',
+    whyFirst: 'Du erhältst diese E-Mail, weil du ein Konto bei Savour hast.',
+    unsubscribe: 'Diese E-Mails abbestellen',
+    country: 'Niederlande'
+  },
+  es: {
+    conceptSubject: n => (n === 1 ? 'Aún tienes 1 receta en borrador' : `Aún tienes ${n} recetas en borrador`),
+    conceptHeading: first => `Tus recetas están listas${first ? `, ${first}` : ''}`,
+    conceptBody: n =>
+      n === 1
+        ? 'Savour ha leído 1 receta por ti y la ha guardado como borrador. Revísala un momento y apruébala; así queda bien guardada en tu recetario.'
+        : `Savour ha leído ${n} recetas por ti y las ha guardado como borradores. Revísalas un momento y apruébalas; así quedan bien guardadas en tu recetario.`,
+    conceptButton: 'Ver borradores',
+    firstSubject: 'Añade tus primeras recetas a Savour',
+    firstHeading: first => `Añade tus primeras recetas${first ? `, ${first}` : ''}`,
+    firstBody: 'Tu cuenta está lista, pero tu recetario todavía está vacío. Así empiezas:',
+    firstSteps: [
+      'Haz una foto de una nota o de una ficha de receta.',
+      'O elige un archivo de Word o PDF, o una carpeta entera.',
+      'Savour lo lee y te lo deja preparado. Tú lo revisas.'
+    ],
+    firstButton: 'Añadir receta',
+    tipsHeading: 'Saca más partido a Savour',
+    tips: [
+      'Escalar: un toque y la receta sirve para los cubiertos que necesitas.',
+      'Modo cocina: letra grande, y la pantalla se mantiene encendida en la cocina.',
+      'Carpetas: agrupa tus recetas por carta, partida o temporada.',
+      'Tu equipo: invita a tu cocina a consultarlas.'
+    ],
+    whyConcept: 'Recibes este correo porque tienes recetas en borrador en Savour.',
+    whyFirst: 'Recibes este correo porque tienes una cuenta en Savour.',
+    unsubscribe: 'Desactivar estos correos',
+    country: 'Países Bajos'
+  },
+  fr: {
+    conceptSubject: n =>
+      n === 1 ? 'Il vous reste 1 recette en brouillon' : `Il vous reste ${n} recettes en brouillon`,
+    conceptHeading: first => `Vos recettes sont prêtes${first ? `, ${first}` : ''}`,
+    conceptBody: n =>
+      n === 1
+        ? 'Savour a lu 1 recette pour vous et l’a enregistrée en brouillon. Relisez-la rapidement et validez-la ; elle sera alors bien rangée dans votre livre de recettes.'
+        : `Savour a lu ${n} recettes pour vous et les a enregistrées en brouillon. Relisez-les rapidement et validez-les ; elles seront alors bien rangées dans votre livre de recettes.`,
+    conceptButton: 'Voir les brouillons',
+    firstSubject: 'Ajoutez vos premières recettes dans Savour',
+    firstHeading: first => `Ajoutez vos premières recettes${first ? `, ${first}` : ''}`,
+    firstBody: 'Votre compte est prêt, mais votre livre de recettes est encore vide. Pour commencer :',
+    firstSteps: [
+      'Prenez en photo une note ou une fiche recette.',
+      'Ou choisissez un fichier Word ou PDF, ou tout un dossier.',
+      'Savour le lit et le prépare pour vous. Vous le vérifiez.'
+    ],
+    firstButton: 'Ajouter une recette',
+    tipsHeading: 'Tirez davantage de Savour',
+    tips: [
+      'Recalculer : un geste et la recette s’adapte au nombre de couverts.',
+      'Mode cuisine : grands caractères, et l’écran reste allumé en cuisine.',
+      'Dossiers : regroupez vos recettes par carte, poste ou saison.',
+      'Votre équipe : invitez votre cuisine à consulter les recettes.'
+    ],
+    whyConcept: 'Vous recevez cet e-mail parce que vous avez des recettes en brouillon dans Savour.',
+    whyFirst: 'Vous recevez cet e-mail parce que vous avez un compte Savour.',
+    unsubscribe: 'Ne plus recevoir ces e-mails',
+    country: 'Pays-Bas'
+  }
+};
+
+// Eén herinneringsmail in de huisstijl (zelfde kaartje als de nieuwsbrief). Bij een testmail staat bovenaan voor wie hij
+// bedoeld was (intendedFor), zodat de eigenaar hem eerst kan bekijken.
+export function reminderMail({ kind, name, count = 0, lang = 'nl', unsubscribeUrl, intendedFor = '' }) {
+  const L = REMINDER_TEXT[lang] ? lang : 'nl';
+  const T = REMINDER_TEXT[L];
+  const first = String(name || '')
+    .trim()
+    .split(/\s+/)[0];
+  const concept = kind === 'concept';
+  const subject = concept ? T.conceptSubject(count) : T.firstSubject;
+  const heading = concept ? T.conceptHeading(first) : T.firstHeading(first);
+  const buttonLabel = concept ? T.conceptButton : T.firstButton;
+  const buttonUrl = `https://savour.page/?${concept ? 'concepten' : 'toevoegen'}=1`;
+  const numbered = (s, mark) =>
+    `<p style="margin:0 0 10px"><strong style="color:#e8ca8d">${mark}</strong> <span style="color:#d9d3c6">${esc(s)}</span></p>`;
+  const body = concept
+    ? `<p style="margin:0 0 14px">${esc(T.conceptBody(count))}</p>`
+    : `<p style="margin:0 0 14px">${esc(T.firstBody)}</p>${T.firstSteps.map((s, i) => numbered(s, `${i + 1}.`)).join('')}`;
+  const testNote = intendedFor
+    ? `<tr><td style="padding:12px 34px;background:#e8ca8d;color:#111;font-size:13px">Testmail. Bedoeld voor: ${esc(intendedFor)}</td></tr>`
+    : '';
+  const html = `<!doctype html><html lang="${L}"><body style="margin:0;background:#f5f4ef;font-family:Helvetica,Arial,sans-serif;color:#151716">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f4ef;padding:32px 12px"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#0d1314;border-radius:14px;overflow:hidden">
+${testNote}
+<tr><td style="padding:34px 34px 8px;text-align:center;font-family:Georgia,serif;letter-spacing:.34em;color:#e8ca8d;font-size:20px">SAVOUR</td></tr>
+<tr><td style="padding:8px 34px 30px;color:#eee8dc;font-size:15px;line-height:1.65">
+<h1 style="font-family:Georgia,serif;font-weight:normal;font-size:26px;color:#eee8dc;margin:18px 0 18px">${esc(heading)}</h1>
+${body}
+<p style="margin:22px 0 26px;text-align:center"><a href="${esc(buttonUrl)}" style="display:inline-block;background:#e8ca8d;color:#111;text-decoration:none;padding:13px 24px;border-radius:999px;font-weight:bold">${esc(buttonLabel)}</a></p>
+<h2 style="font-family:Georgia,serif;font-weight:normal;font-size:19px;color:#e8ca8d;margin:8px 0 12px">${esc(T.tipsHeading)}</h2>
+${T.tips.map(s => numbered(s, '•')).join('\n')}
+</td></tr>
+<tr><td style="padding:16px 34px 26px;border-top:1px solid #243031;color:#87918b;font-size:12px;line-height:1.6">${esc(concept ? T.whyConcept : T.whyFirst)} <a href="${esc(unsubscribeUrl)}" style="color:#87918b">${esc(T.unsubscribe)}</a><br>Savour · KvK 89674871 · ${esc(T.country)} · contact@savour.page</td></tr>
+</table></td></tr></table></body></html>`;
+  const steps = T.firstSteps.map((s, i) => `${i + 1}. ${s}`).join('\n');
+  const text = [
+    intendedFor ? `[Testmail. Bedoeld voor: ${intendedFor}]` : '',
+    heading,
+    concept ? T.conceptBody(count) : `${T.firstBody}\n${steps}`,
+    `${buttonLabel}: ${buttonUrl}`,
+    `${T.tipsHeading}\n${T.tips.map(s => `- ${s}`).join('\n')}`,
+    `${T.unsubscribe}: ${unsubscribeUrl}\nSavour · KvK 89674871 · ${T.country} · contact@savour.page`
+  ]
+    .filter(Boolean)
+    .join('\n\n');
+  return { subject: intendedFor ? `[Test] ${subject}` : subject, html, text };
 }

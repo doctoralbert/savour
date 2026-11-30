@@ -508,7 +508,8 @@ function filterPicker(q) {
   if (type === 'shared') {
     let id = mode.slice(7),
       m = sharedMaps.find(x => x.id === id);
-    let available = recipes.filter(r => !m?.recipeIds.includes(r.id));
+    // Een concept (nog niet goedgekeurd) kan niet naar een keukenteam.
+    let available = recipes.filter(r => !r.concept && !m?.recipeIds.includes(r.id));
     renderPickerList(
       available.filter(
         r =>

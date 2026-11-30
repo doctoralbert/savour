@@ -30,6 +30,10 @@ document.addEventListener('click', e => {
   });
 });
 
+// Meldingen (belletje): een klik ernaast of Escape sluit het lijstje (js/features/notifications.js).
+document.addEventListener('click', closeNotificationsOnOutside);
+document.addEventListener('keydown', closeNotificationsOnOutside);
+
 // Escape sluit de kookmodus.
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && document.body.classList.contains('cook-mode')) toggleCookMode(false);

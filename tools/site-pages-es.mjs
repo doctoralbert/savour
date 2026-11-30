@@ -245,7 +245,7 @@ export const ES = {
         ],
         [
           "Comparación: costes, alérgenos e inventario",
-          "Aquí Meez y Galley son los más fuertes: costes que siguen tus facturas, alérgenos, nutrición, inventario y compras. Paprika no lo hace, salvo una despensa para casa. Savour tiene alérgenos por receta desde noviembre de 2026; el coste por receta está en lo más alto de nuestra lista. Si tu cocina gira sobre todo en torno a márgenes en decenas de locales, hoy Meez o Galley son la mejor opción."
+          "Aquí Meez y Galley son los más fuertes: costes que siguen tus facturas, alérgenos, nutrición, inventario y compras. Paprika no lo hace, salvo una despensa para casa. Savour tiene alérgenos por receta desde noviembre de 2026; el coste de un plato ya lo calculas en la app con Cálculo rápido (Herramientas → Escandallo); el escandallo con listas de precios de proveedores aún lo estamos probando. Si tu cocina gira sobre todo en torno a márgenes en decenas de locales, hoy Meez o Galley son la mejor opción."
         ],
         [
           "Comparación: trabajar con tu equipo",
@@ -416,9 +416,9 @@ export const ES = {
     },
     'en/blog/recipe-management-for-restaurants': {
       slug: 'es/blog/gestion-de-recetas-restaurantes',
-      title: 'Gestión de recetas para restaurantes: por dónde empezar',
-      desc: 'Gestión de recetas para restaurantes, hoteles y catering: cómo tener las recetas en un sitio, compartirlas con tu equipo de cocina y mantenerlas al día.',
-      h1: 'Gestión de recetas para restaurantes: por dónde empezar',
+      title: 'Gestión digital de recetas para restaurantes: por dónde empezar',
+      desc: 'Gestión digital de recetas para restaurantes, hoteles y catering: pasa de carpetas y notas a un recetario digital, compártelo con tu equipo de cocina y mantenlo al día.',
+      h1: 'Gestión digital de recetas para restaurantes: por dónde empezar',
       lead: 'En la mayoría de los restaurantes la gestión de recetas no es un sistema, sino una colección: carpetas, archivos, fotos y lo que el chef recuerda. Funciona, hasta que alguien se va o cambia el menú.',
       sections: [
         ['¿Qué es la gestión de recetas?', 'Gestionar recetas significa que todas las recetas de tu restaurante están en un sitio, con un formato fijo, y que todos en la cocina usan la misma versión. No se trata de software sofisticado, sino de acuerdos: dónde está, quién puede cambiarla y cómo se encuentra.'],
@@ -426,7 +426,8 @@ export const ES = {
         ['Paso 2: elige una estructura', 'Elige una estructura que encaje con tu restaurante: por partida, por menú o las recetas base separadas de los platos. Hazlo sencillo; siempre puedes ampliarlo después. Tienes ejemplos en nuestro artículo sobre cómo ordenar carpetas de recetas.'],
         ['Paso 3: decide quién puede hacer qué', 'Acuerda quién puede cambiar recetas, normalmente el jefe de cocina y el segundo, y deja que el resto del equipo consulte. Así evitas tres versiones de la misma salsa.'],
         ['Paso 4: hazlo fácil en la cocina', 'La gestión de recetas solo funciona si en la cocina es más rápida que la nota de siempre. Las recetas deben abrirse en el móvil con letra grande y una carpeta entera debe imprimirse de una vez.'],
-        ['Varios restaurantes o locales', '¿Llevas varios restaurantes o un catering? Crea un equipo de cocina por local, con las mismas recetas base. Un cambio en la base queda bien en todos a la vez.']
+        ['Varios restaurantes o locales', '¿Llevas varios restaurantes o un catering? Crea un equipo de cocina por local, con las mismas recetas base. Un cambio en la base queda bien en todos a la vez.'],
+        ['De papel a digital sin volver a escribir', 'La gestión digital de recetas empieza por lo que ya tienes. Savour lee archivos de Word, PDF y texto gratis y separa las recetas; las fotos de notas a mano las lee la IA con Savour Pro. Nunca inventa cantidades: si duda, marca la receta y tú la revisas antes de guardarla. Después la consultas en el móvil, también sin wifi.']
       ],
       outro: 'Savour está hecho para gestionar recetas en cocinas profesionales: importar, organizar, compartir con tu equipo e imprimir.'
     },

@@ -1,0 +1,959 @@
+/* Foodcost calculator (2026-11-24): blok in het recept, Tools → Foodcost, vensters en de MEP-kosten.
+   Alleen de tokens uit css/tokens.css, zodat licht en donker thema vanzelf kloppen. */
+
+/* ---- Kostprijs van een recept (venster onder het ⋯-menu) ---- */
+.sv-dialog-box.kp-dialog.kp-recipe {
+  width: min(640px, 100%);
+}
+.kp-figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sv-space-2);
+  margin-bottom: var(--sv-space-3);
+}
+.kp-fig {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--sv-line);
+  border-radius: var(--sv-radius-sm);
+  background: var(--sv-surface);
+}
+.kp-fig > span {
+  color: var(--sv-text-2);
+  font-size: var(--sv-fs-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.kp-fig b {
+  color: var(--sv-text);
+  font-family: var(--sv-font-display);
+  font-size: var(--sv-fs-xl);
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.kp-fig b em {
+  display: block;
+  color: var(--sv-gold);
+  font-family: var(--sv-font);
+  font-size: var(--sv-fs-xs);
+  font-style: normal;
+  font-weight: 400;
+}
+.kp-fig small {
+  color: var(--sv-text-3);
+  font-size: var(--sv-fs-xs);
+}
+.kp-fig.is-over {
+  border-color: var(--sv-danger-line);
+}
+.kp-fig.is-over b {
+  color: var(--sv-danger);
+}
+.kp-price {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sv-space-2) var(--sv-space-3);
+  margin-bottom: var(--sv-space-3);
+}
+.kp-price label {
+  display: grid;
+  gap: 4px;
+  color: var(--sv-text-2);
+  font-size: var(--sv-fs-xs);
+}
+.kp-price input,
+.kp-sold {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--sv-line-strong);
+  border-radius: var(--sv-radius-sm);
+  background: var(--sv-surface);
+  color: var(--sv-text);
+  font-size: var(--sv-fs-md);
+  font-variant-numeric: tabular-nums;
+}
+.kp-price input:focus,
+.kp-sold:focus {
+  outline: none;
+  border-color: var(--sv-gold);
+  box-shadow: var(--sv-focus);
+}
+.kp-price p {
+  grid-column: 1 / -1;
+}
+.rp-cost p.kp-suggest,
+.rp-cost p.kp-note,
+.kp-note {
+  margin: 0;
+  color: var(--sv-text-2);
+  font-size: var(--sv-fs-sm);
+}
+.kp-suggest b,
+.kp-scaled b {
+  color: var(--sv-gold);
+}
+.kp-suggest em {
+  color: var(--sv-text-3);
+}
+.rp-cost .kp-alert,
+.rp-cost .kp-ask,
+.kp-ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 0 0 var(--sv-space-3);
+  color: var(--sv-text-2);
+  font-size: var(--sv-fs-sm);
+}
+.rp-cost .kp-alert {
+  margin: 0;
+  color: var(--sv-danger);
+}
+.kp-alert .sv-icon,
+.kp-ask .sv-icon {
+  color: var(--sv-gold);
+}
+.kp-alert .sv-icon {
+  color: var(--sv-danger);
+}
+.kp-scaled {
+  margin-bottom: var(--sv-space-2) !important;
+}
+.kp-lines {
+  display: grid;
+  margin: var(--sv-space-3) 0 var(--sv-space-2);
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--sv-line);
+}
+.kp-lines li button {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--sv-line);
+  background: transparent;
+  color: var(--sv-text);
+  font-size: var(--sv-fs-sm);
+  text-align: left;
+  cursor: pointer;
+}
+.kp-lines li button:hover {
+  background: var(--sv-surface);
+}
+.kp-line-name {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.kp-lines small {
+  color: var(--sv-text-3);
+}
+.kp-lines b {
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
+}
+.kp-chip,
+.kp-chip-quiet {
+  flex: 0 0 auto;
+  padding: 2px 8px;
+  border: 1px solid var(--sv-gold);
+  border-radius: 999px;
+  color: var(--sv-gold);
+  font-size: var(--sv-fs-xs);
+  white-space: nowrap;
+}
+.kp-chip-quiet {
+  border-color: var(--sv-line-strong);
+  color: var(--sv-text-3);
+}
+.kp-chip.is-over {
+  border-color: var(--sv-danger-line);
+  color: var(--sv-danger);
+}
+
+/* ---- Vensters ---- */
+.sv-dialog-box.kp-dialog {
+  position: relative;
+  width: min(560px, 100%);
+  max-height: min(88vh, 900px);
+  overflow: auto;
+  text-align: left;
+}
+.sv-dialog-box.kp-dialog.kp-import {
+  width: min(820px, 100%);
+}
+.kp-why {
+  margin: 0 0 var(--sv-space-3);
+  color: var(--sv-text-2);
+  font-size: var(--sv-fs-sm);
+  line-height: 1.5;
+}
+.kp-trace {
+  display: grid;
+  border-top: 1px solid var(--sv-line);
+}
+.kp-trace-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 40%) 1fr;
+  gap: var(--sv-space-3);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--sv-line);
+  font-size: var(--sv-fs-sm);
+}
+.kp-trace-row > span:first-child {
+  color: var(--sv-text-2);
+}
+.kp-trace-row small {
+  color: var(--sv-text-3);
+}
+.kp-trace-total {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sv-space-3);
+  margin-top: var(--sv-space-3);
+  padding: 12px;
+  border-radius: var(--sv-radius-sm);
+  background: var(--sv-surface-2);
+}
+.kp-trace-total b {
+  color: var(--sv-gold);
+  font-family: var(--sv-font-display);
+  font-size: var(--sv-fs-xl);
+}
+.kp-trace-total.is-open b {
+  font-family: var(--sv-font);
+  font-size: var(--sv-fs-sm);
+}
+.kp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sv-space-2);
+  margin-top: var(--sv-space-4);
+}
+.kp-actions label.btn {
+  cursor: pointer;
+}
+.kp-form {
+  display: grid;
+  gap: var(--sv-space-3);
+}
+.kp-fieldset {
+  display: grid;
+  gap: var(--sv-space-3);
+  margin: 0;
+  padding: var(--sv-space-3);
+  border: 1px solid var(--sv-line);
+  border-radius: var(--sv-radius-sm);
+}
+.kp-fieldset legend {
+  padding: 0 6px;
+  color: var(--sv-gold);
+  font-size: var(--sv-fs-sm);
+}
+.kp-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: var(--sv-space-3);
+}
+.kp-date {
+  max-width: 220px;
+}
+.kp-history summary {
+  color: var(--sv-text-2);
+  font-size: var(--sv-fs-sm);
+  cursor: pointer;
+}
+.kp-history ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.kp-history li {
+  display: grid;
+  grid-template-columns: 110px 1fr auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--sv-line);
+  font-size: var(--sv-fs-sm);
+}
+.kp-danger {
+  margin-left: auto;
+  color: var(--sv-danger) !important;
+}
+
+/* ---- Tools → Foodcost ---- */
+.kp-body {
+  display: grid;
+  gap: var(--sv-space-4);
+}
+.kp-tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--sv-line);
+}
+.kp-tabs button {
+  flex: 0 0 auto;
+  padding: 10px 14px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--sv-text-2);
+  font-size: var(--sv-fs-md);
+  cursor: pointer;
+}
+.kp-tabs button.is-on {
+  border-bottom-color: var(--sv-gold);
+  color: var(--sv-text);
+}
+.kp-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.kp-filter {
+  padding: 6px 12px;
+  border: 1px solid var(--sv-line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--sv-text-2);
+  font-size: var(--sv-fs-sm);
+  cursor: pointer;
+}
+.kp-filter.is-on {
+  border-color: var(--sv-gold);
+  color: var(--sv-gold);
+}
+.kp-filter small {
+  margin-left: 4px;
+  color: var(--sv-text-3);
+}
+.kp-empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--sv-space-3);
+  padding: var(--sv-space-4);
+  border: 1px dashed var(--sv-line-strong);
+  border-radius: var(--sv-radius);
+  color: var(--sv-text-2);
+}
+.kp-empty p {
+  margin: 0;
+}
+.kp-section {
+  display: grid;
+  gap: var(--sv-space-3);
+}
+.kp-section h3 {
+  margin: 0;
+  font-family: var(--sv-font-display);
+  font-size: var(--sv-fs-xl);
+  font-weight: 600;
+}
+.kp-section h3 small {
+  color: var(--sv-text-3);
+  font-family: var(--sv-font);
+  font-size: var(--sv-fs-sm);
+}
+.kp-section > p.muted {
+  margin: 0;
+}
+.kp-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sv-space-2);
+}
+.kp-head-actions,
+.kp-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.kp-table {
+  display: grid;
+  border-top: 1px solid var(--sv-line);
+}
+.kp-thead,
+.kp-trow {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) repeat(3, minmax(0, 1fr)) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sv-space-3);
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--sv-line);
+}
+.kp-thead {
+  color: var(--sv-text-3);
+  font-size: var(--sv-fs-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.kp-trow {
+  width: 100%;
+  border-left: 0;
+  border-right: 0;
+  border-top: 0;
+  background: transparent;
+  color: var(--sv-text);
+  font-size: var(--sv-fs-md);
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+button.kp-trow {
+  cursor: pointer;
+}
+button.kp-trow:hover {
+  background: var(--sv-surface);
+}
+.kp-trow small {
+  color: var(--sv-text-3);
+  font-size: var(--sv-fs-xs);
+}
+.kp-trow.is-over > span:nth-child(4) {
+  color: var(--sv-danger);
+}
+.kp-name {
+  min-width: 0;
+  font-weight: 600;
+}
+.kp-none {
+  padding: var(--sv-space-3) 8px;
+}
+.kp-menu .kp-thead,
+.kp-menu .kp-trow {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1.4fr) 32px;
+}
+.kp-card .kp-thead,
+.kp-card .kp-trow {
+  grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 0.9fr)) 80px 96px 32px;
+}
+.kp-menu .kp-name .btn-quiet {
+  padding: 0;
+  color: var(--sv-text);
+  font-weight: 600;
+  text-align: left;
+}
+.kp-allergens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+.kp-allergens .allergen-chip {
+  font-size: 11px;
+}
+.kp-todo,
+.kp-suppliers,
+.kp-menus {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--sv-line);
+}
+.kp-todo li,
+.kp-suppliers li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--sv-line);
+}
+.kp-todo li > span {
+  font-weight: 600;
+}
+.kp-todo li small,
+.kp-suppliers li small,
+.kp-suppliers li > span {
+  color: var(--sv-text-2);
+  font-size: var(--sv-fs-sm);
+}
+.kp-todo li .btn,
+.kp-suppliers .kp-row-actions {
+  margin-left: auto;
+}
+.kp-menus li button {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  padding: 12px 4px;
+  border: 0;
+  border-bottom: 1px solid var(--sv-line);
+  background: transparent;
+  color: var(--sv-text);
+  text-align: left;
+  cursor: pointer;
+}
+.kp-menus li button:hover {
+  background: var(--sv-surface);
+}
+.kp-menus small {
+  color: var(--sv-text-2);
+}
+.kp-back {
+  justify-self: start;
+}
+.kp-settings {
+  max-width: 520px;
+}
+.kp-class {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: var(--sv-fs-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.kp-star {
+  background: var(--sv-gold);
+  color: var(--sv-on-gold);
+}
+.kp-plowhorse {
+  border: 1px solid var(--sv-gold);
+  color: var(--sv-gold);
+}
+.kp-puzzle {
+  border: 1px solid var(--sv-line-strong);
+  color: var(--sv-text);
+}
+.kp-dog {
+  border: 1px solid var(--sv-danger-line);
+  color: var(--sv-danger);
+}
+.kp-me {
+  display: grid;
+  gap: var(--sv-space-2);
+  padding: var(--sv-space-3);
+  border-radius: var(--sv-radius-sm);
+  background: var(--sv-surface-2);
+  color: var(--sv-text-2);
+  font-size: var(--sv-fs-sm);
+}
+.kp-me p {
+  margin: 0;
+}
+.kp-me-legend {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kp-me-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.kp-me-legend .kp-class {
+  min-width: 82px;
+  text-align: center;
+}
+
+/* ---- Prijslijst controleren ---- */
+.kp-imp-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: var(--sv-space-2) 0;
+}
+.kp-imp-rows {
+  display: grid;
+  max-height: 46vh;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+  border-top: 1px solid var(--sv-line);
+}
+.kp-imp-rows li {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto minmax(0, 1.2fr);
+  align-items: center;
+  gap: 10px;
+  padding: 7px 4px;
+  border-bottom: 1px solid var(--sv-line);
+  color: var(--sv-text-3);
+  font-size: var(--sv-fs-sm);
+}
+.kp-imp-rows li.is-on {
+  color: var(--sv-text);
+}
+.kp-imp-rows label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.kp-imp-name {
+  overflow-wrap: anywhere;
+}
+.kp-imp-match small {
+  color: var(--sv-gold);
+}
+
+/* ---- MEP: grondstoffen vandaag ---- */
+#mepCost:empty {
+  display: none;
+}
+.kp-mep {
+  margin: 0 0 var(--sv-space-3);
+  border: 1px solid var(--sv-line);
+  border-radius: var(--sv-radius-sm);
+}
+.kp-mep summary {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sv-space-3);
+  padding: 10px 12px;
+  color: var(--sv-text-2);
+  font-size: var(--sv-fs-sm);
+  cursor: pointer;
+}
+.kp-mep summary b {
+  color: var(--sv-gold);
+  font-variant-numeric: tabular-nums;
+}
+.kp-mep ul {
+  margin: 0;
+  padding: 0 12px;
+  list-style: none;
+}
+.kp-mep li {
+  display: flex;
+  gap: 10px;
+  padding: 6px 0;
+  border-top: 1px solid var(--sv-line);
+  font-size: var(--sv-fs-sm);
+}
+.kp-mep li small {
+  color: var(--sv-text-3);
+}
+.kp-mep li b {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.kp-mep .kp-note {
+  padding: 8px 12px 12px;
+  font-size: var(--sv-fs-xs);
+}
+
+/* ---- Telefoon ---- */
+@media (max-width: 720px) {
+  .kp-figures {
+    grid-template-columns: 1fr 1fr;
+  }
+  .kp-figures .kp-fig:first-child {
+    grid-column: 1 / -1;
+  }
+  .kp-price {
+    grid-template-columns: 1fr;
+  }
+  .kp-thead {
+    display: none;
+  }
+  .kp-trow,
+  .kp-menu .kp-trow,
+  .kp-card .kp-trow {
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 12px;
+  }
+  .kp-trow .kp-name {
+    grid-column: 1 / -1;
+  }
+  .kp-trow > span[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--sv-text-3);
+    font-size: var(--sv-fs-xs);
+  }
+  .kp-imp-rows li {
+    grid-template-columns: 1fr auto;
+  }
+  .kp-history li {
+    grid-template-columns: 1fr auto auto;
+  }
+  .kp-history li > span:nth-child(2),
+  .kp-history li > span:nth-child(4) {
+    display: none;
+  }
+}
+
+/* ---- Gerecht: een bord uit recepten en ingrediënten ---- */
+.sv-dialog-box.kp-dialog.kp-dish {
+  width: min(680px, 100%);
+}
+.kp-sub {
+  margin: var(--sv-space-4) 0 0;
+  font-family: var(--sv-font-display);
+  font-size: var(--sv-fs-lg);
+  font-weight: 600;
+}
+.kp-dish-allergens {
+  margin: 0 0 var(--sv-space-2);
+}
+.kp-lines li:has(.kp-line-x) {
+  display: flex;
+  align-items: stretch;
+}
+.kp-lines li:has(.kp-line-x) > button:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.kp-lines li button.kp-line-x {
+  flex: 0 0 auto;
+  width: auto;
+  min-height: 0;
+  align-items: center;
+  padding: 0 12px;
+  color: var(--sv-text-3);
+  font-size: var(--sv-fs-lg);
+  line-height: 1;
+}
+.kp-lines li button.kp-line-x:hover {
+  color: var(--sv-danger);
+}
+.kp-spacer {
+  flex: 1 1 auto;
+}
+.kp-recipes .kp-thead,
+.kp-recipes .kp-trow {
+  grid-template-columns: minmax(0, 2.2fr) repeat(3, minmax(0, 1fr)) minmax(0, 0.8fr);
+}
+
+/* ---- Kiezen uit je prijslijst ---- */
+.kp-pick {
+  margin-bottom: var(--sv-space-3);
+  padding-bottom: var(--sv-space-3);
+  border-bottom: 1px solid var(--sv-line);
+}
+.kp-or {
+  margin: var(--sv-space-3) 0 0;
+  color: var(--sv-text-2);
+  font-size: var(--sv-fs-sm);
+}
+.kp-pick-results {
+  display: grid;
+  gap: 4px;
+  max-height: 50vh;
+  margin-top: var(--sv-space-2);
+  overflow: auto;
+}
+.kp-pick-results .sv-dialog-choice {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+}
+.kp-pick-results small {
+  color: var(--sv-text-3);
+  white-space: nowrap;
+}
+
+/* ---- Recepten: zoeken en meer tonen ---- */
+.kp-filters .kp-search {
+  flex: 1 1 220px;
+  max-width: 320px;
+  min-height: 34px;
+  margin-left: auto;
+}
+.kp-more {
+  justify-self: start;
+  margin-top: var(--sv-space-2);
+}
+
+/* ---- Voorstellen uit je prijslijst ---- */
+.kp-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  flex-basis: 100%;
+}
+.kp-suggestions small {
+  color: var(--sv-text-3);
+}
+.kp-pick .kp-suggestions {
+  margin-bottom: var(--sv-space-2);
+}
+.kp-suggestion {
+  padding: 3px 10px;
+  border: 1px solid var(--sv-gold);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--sv-gold);
+  font-size: var(--sv-fs-xs);
+  cursor: pointer;
+}
+.kp-suggestion:hover {
+  background: var(--sv-gold);
+  color: var(--sv-on-gold);
+}
+
+/* ---- Alles in één keer koppelen ---- */
+.kp-bulk-rows {
+  display: grid;
+  max-height: 55vh;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+  border-top: 1px solid var(--sv-line);
+}
+.kp-bulk-rows li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 10px;
+  padding: 7px 4px;
+  border-bottom: 1px solid var(--sv-line);
+  color: var(--sv-text-3);
+  font-size: var(--sv-fs-sm);
+}
+.kp-bulk-rows li.is-on {
+  color: var(--sv-text);
+}
+.kp-bulk-rows label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+.kp-bulk-rows label > span {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+.kp-bulk-rows small {
+  color: var(--sv-text-3);
+}
+.kp-bulk-keys {
+  overflow-wrap: anywhere;
+}
+.kp-bulk-rows select {
+  min-height: 36px;
+  font-size: var(--sv-fs-sm);
+}
+.kp-merge {
+  margin-bottom: var(--sv-space-3);
+  border-color: var(--sv-gold);
+}
+@media (max-width: 720px) {
+  .kp-bulk-rows li {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Snel rekenen: de gratis calculator van de website (css/site.css, .fc-calc) met dezelfde kleuren als daar.
+   De website zet die kleuren op .site; in de app geven we ze hier mee, donker en licht. ---- */
+.kp-quick {
+  --paper: #0a0f10;
+  --paper-2: #101819;
+  --ink: #eee8dc;
+  --ink-2: #b9beb7;
+  --ink-3: #87918b;
+  --line: #243031;
+  --gold: #e8ca8d;
+  --gold-soft: #e8ca8d;
+  --night: #050809;
+  --night-2: #1d2320;
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.7;
+}
+body.savour-light .kp-quick {
+  --paper: #f6f2ea;
+  --paper-2: #efe8db;
+  --ink: #1d201e;
+  --ink-2: #4f534d;
+  --ink-3: #6f716a;
+  --line: #ddd4c3;
+  --gold: #8a6a2e;
+  --gold-soft: #e8ca8d;
+}
+.kp-quick .fc-calc {
+  margin-top: 0;
+}
+
+/* ---- Savour-indicatie ---- */
+.kp-ind {
+  flex: 0 0 auto;
+  padding: 1px 7px;
+  border: 1px dashed var(--sv-gold);
+  border-radius: 999px;
+  color: var(--sv-gold);
+  font-size: var(--sv-fs-xs);
+}
+.kp-ind-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0 0 var(--sv-space-2);
+  color: var(--sv-text-2);
+  font-size: var(--sv-fs-xs);
+  line-height: 1.5;
+}
+.kp-ind-note .sv-icon {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--sv-gold);
+}
+.kp-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+.kp-check input {
+  margin-top: 4px;
+}
+.kp-check > span {
+  display: grid;
+  gap: 2px;
+}
+.kp-check small {
+  color: var(--sv-text-2);
+  font-size: var(--sv-fs-xs);
+  line-height: 1.5;
+}
+
+/* Binnenkort in Savour (live op savour.page) en de wissel tussen test- en live-versie (alleen testsite). */
+.kp-soon {
+  max-width: 720px;
+  padding: var(--sv-space-4);
+  border: 1px solid var(--sv-line);
+  border-radius: var(--sv-radius);
+  background: var(--sv-surface);
+}
+.kp-soon p,
+.kp-soon ul {
+  margin: 0;
+  line-height: 1.6;
+}
+.kp-soon ul {
+  display: grid;
+  gap: var(--sv-space-2);
+  padding-left: 1.2em;
+}
+.kp-soon li::marker {
+  color: var(--sv-gold);
+}
+.kp-live-switch {
+  margin: var(--sv-space-4) 0 0;
+  padding-top: var(--sv-space-3);
+  border-top: 1px dashed var(--sv-line);
+  font-size: var(--sv-fs-sm);
+}

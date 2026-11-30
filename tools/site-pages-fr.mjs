@@ -230,7 +230,7 @@ export const FR = {
         ],
         [
           "Comparaison : coûts, allergènes et stocks",
-          "C’est là que Meez et Galley sont les plus forts : des coûts qui suivent tes factures, les allergènes, les valeurs nutritionnelles, les stocks et les achats. Paprika ne le fait pas, à part un garde-manger pour la maison. Savour a les allergènes par recette depuis novembre 2026 ; le coût par recette est en tête de notre liste. Si ta cuisine tourne surtout autour des marges sur des dizaines d’établissements, Meez ou Galley est aujourd’hui le meilleur choix."
+          "C’est là que Meez et Galley sont les plus forts : des coûts qui suivent tes factures, les allergènes, les valeurs nutritionnelles, les stocks et les achats. Paprika ne le fait pas, à part un garde-manger pour la maison. Savour a les allergènes par recette depuis novembre 2026 ; le coût d’un plat se calcule déjà dans l’app avec Calcul rapide (Outils → Coût matière) ; le calcul avec les listes de prix des fournisseurs est encore en test. Si ta cuisine tourne surtout autour des marges sur des dizaines d’établissements, Meez ou Galley est aujourd’hui le meilleur choix."
         ],
         [
           "Comparaison : travailler avec ton équipe",

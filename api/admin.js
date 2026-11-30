@@ -1,7 +1,7 @@
 // Beheerscherm (/admin): accounts met hun abonnement, Pro cadeau geven, omzet en AI-kosten.
 // Alleen voor beheerders: het e-mailadres van de ingelogde gebruiker moet in ADMIN_EMAILS staan
 // (Vercel, komma-gescheiden). Wachtwoorden staan nooit in de code; inloggen gaat via Supabase.
-import { runMaintenance } from './_lib/onderhoud.js';
+import { runMaintenance, reminderMode, reminderCandidates, REMINDER_MODE_KEY } from './_lib/onderhoud.js';
 import {
   searchAuthUrl,
   searchConnect,
@@ -33,10 +33,10 @@ import {
   countRows,
   upsert
 } from './_lib/supabase-admin.js';
-import { newsletterMail, sendMail, sendMailBatch } from './_lib/mail.js';
+import { newsletterMail, newsToken, newsUnsubscribeUrl, reminderMail, sendMail, sendMailBatch } from './_lib/mail.js';
 import { intakeMail } from './_lib/intake-mail.js';
 import { INTAKE_BUCKET, PACKAGES, FREE_INTRO, deliverLink, packageLabel } from './_lib/intake.js';
-import { createHash, createHmac, randomBytes } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 import { siteOrigin } from './_lib/origin.js';
 import { stripe, hasStripe, PLAN_MONTHLY_EUR } from './_lib/stripe.js';
 import { MEASURED_HOURS } from './_lib/uren.js';
@@ -2290,14 +2290,7 @@ async function deleteFinanceItem(key, id) {
 // ---- Nieuwsbrief: mail aan accounts, in huisstijl. Afmeldingen en verzendlijst staan in admin_settings. ----
 const NEWS_OPTOUT = 'newsletter_optout';
 const NEWS_SENT = 'newsletter_sent';
-
-const newsToken = id =>
-  createHmac('sha256', process.env.SUPABASE_SERVICE_ROLE_KEY || '')
-    .update(`afmelden:${id}`)
-    .digest('hex')
-    .slice(0, 32);
-const newsUnsubscribeUrl = (id, lang) =>
-  `https://savour.page/api/admin?afmelden=${id}&t=${newsToken(id)}${lang === 'en' ? '&lang=en' : ''}`;
+// De afmeldlink (newsToken, newsUnsubscribeUrl) staat in api/_lib/mail.js: ook de herinneringsmail gebruikt hem.
 
 function newsFields(mail = {}) {
   const clean = (v, max) =>
@@ -2370,10 +2363,49 @@ async function newsSend(mail, ids, adminEmail, test) {
   return { ok: true, sent };
 }
 
+// ---- Herinneringsmail (api/_lib/onderhoud.js → sendReminderMails): stand, wie hem nu zou krijgen, voorbeeld ----
+async function reminderStatus() {
+  const mode = await reminderMode();
+  let candidates = [];
+  let sent = [];
+  let error = '';
+  try {
+    candidates = (await reminderCandidates(mode)).map(({ id, ...p }) => p);
+    sent = await select('reminder_mails', 'select=user_id,kind,recipes,test,sent_at&order=sent_at.desc&limit=50');
+  } catch (e) {
+    error = /reminder_mails|status/.test(e.message || '')
+      ? 'Draai eerst supabase/2026-11-30-concept-recepten.sql.'
+      : e.message;
+  }
+  return { mode, candidates, sent, error };
+}
+
+async function reminderPreview(body = {}, user, name) {
+  const kind = body.kind === 'eerste-recepten' ? 'eerste-recepten' : 'concept';
+  const lang = ['nl', 'en', 'de', 'es', 'fr'].includes(body.lang) ? body.lang : 'nl';
+  const mail = reminderMail({
+    kind,
+    name,
+    count: kind === 'concept' ? 10 : 0,
+    lang,
+    unsubscribeUrl: newsUnsubscribeUrl(user.id, lang)
+  });
+  if (body.send) await sendMailBatch([{ to: user.email, ...mail, subject: `[Voorbeeld] ${mail.subject}` }]);
+  return { html: mail.html, subject: mail.subject, sent: !!body.send };
+}
+
+async function setReminderMode(mode) {
+  const value = mode === 'aan' ? 'aan' : 'test';
+  await remove('admin_settings', `key=eq.${REMINDER_MODE_KEY}`);
+  await insert('admin_settings', { key: REMINDER_MODE_KEY, value });
+  return { mode: value };
+}
+
 // Link onderaan elke mail. Openen vraagt eerst om een klik, zodat een mailscanner niemand per ongeluk afmeldt.
 async function newsUnsubscribe(req, res) {
   const id = String(req.query.afmelden);
-  const en = req.query.lang === 'en';
+  // Nederlands of Engels; een Duitse, Spaanse of Franse mail (herinnering) krijgt de Engelse pagina.
+  const en = Boolean(req.query.lang) && req.query.lang !== 'nl';
   const page = (title, content) =>
     res
       .status(200)
@@ -2392,12 +2424,12 @@ async function newsUnsubscribe(req, res) {
     return page(
       en ? 'You are unsubscribed' : 'Je bent afgemeld',
       en
-        ? '<p>You will no longer receive news from us. Emails about your account will still arrive.</p>'
-        : '<p>Je krijgt geen nieuws meer van ons. Mails over je account blijven wel komen.</p>'
+        ? '<p>You will no longer receive news or reminders from us. Emails about your account will still arrive.</p>'
+        : '<p>Je krijgt geen nieuws en herinneringen meer van ons. Mails over je account blijven wel komen.</p>'
     );
   }
   return page(
-    en ? 'Unsubscribe from Savour news?' : 'Afmelden voor nieuws van Savour?',
+    en ? 'Unsubscribe from Savour news and reminders?' : 'Afmelden voor nieuws en herinneringen van Savour?',
     '<form method="post"><button style="background:#e8ca8d;color:#111;border:0;border-radius:999px;padding:13px 24px;font-size:15px;font-weight:bold;cursor:pointer">' +
       (en ? 'Unsubscribe' : 'Afmelden') +
       '</button></form>'
@@ -2530,6 +2562,9 @@ export default async function handler(req, res) {
       });
     if (action === 'newsletter_send')
       return res.status(200).json(await newsSend(req.body?.mail, req.body?.ids, user.email, !!req.body?.test));
+    if (action === 'reminder_status') return res.status(200).json(await reminderStatus());
+    if (action === 'reminder_preview') return res.status(200).json(await reminderPreview(req.body, user, name || ''));
+    if (action === 'reminder_mode') return res.status(200).json(await setReminderMode(req.body?.mode));
     if (action === 'finance_save_cost') return res.status(200).json(await saveFinanceCost(req.body?.cost));
     if (action === 'finance_save_hours') return res.status(200).json(await saveFinanceHours(req.body?.entry));
     if (action === 'finance_delete_cost')

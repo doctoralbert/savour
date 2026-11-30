@@ -7,11 +7,11 @@
 export const REZEPTUR_PAGE = {
   de: {
     slug: 'de/rezepturverwaltung',
-    title: 'Rezepturverwaltung Software für Großküche | Savour',
-    desc: 'Rezepturen und Rezepte digital verwalten: aus Word, PDF und Excel importieren, hochrechnen, 14 Allergene pro Rezeptur und im Küchenteam teilen.',
+    title: 'Rezepturverwaltung Software für Gastronomie und Großküche | Savour',
+    desc: 'Rezepturverwaltung Software für Profiküchen: Rezepturen aus Word, PDF und CSV importieren, hochrechnen, 14 Allergene pro Rezeptur, im Küchenteam teilen. Kostenlos bis 100 Rezepte.',
     crumb: 'Rezepturverwaltung',
     homeLink: 'Alle Rezepturen und Standardrezepturen an einem Ort, für die ganze Küche.',
-    h1: 'Rezeptur­verwaltung: jede Rezeptur genau so, wie sie gemeint ist',
+    h1: 'Rezepturverwaltung Software: jede Rezeptur genau so, wie sie gemeint ist',
     lead: 'Alle Rezepturen und Rezepte deiner Küche an einem Ort, auf Computer, Tablet und Handy. Für Großküche, Bäckerei, Konditorei, Catering und Restaurant.',
     sections: [
       [
@@ -20,7 +20,7 @@ export const REZEPTUR_PAGE = {
       ],
       [
         'Rezepturen übernehmen, ohne abzutippen',
-        'Zieh Word-Dateien, PDFs, Excel-Listen oder Text in Savour, auch wenn Hunderte Rezepturen darin stehen. Der Savour-Leser trennt die Rezepte, setzt Titel, Zutaten und Zubereitung an die richtige Stelle und das kostenlos. Handschriftliche Notizen und Fotos liest mit Savour Pro die KI.\n\nSavour erfindet nie Mengen, Zutaten oder Schritte. Ist sich der Leser bei einer Rezeptur unsicher, markiert er sie und du prüfst sie selbst, bevor sie gespeichert wird. Mehr dazu: [Rezepte digitalisieren](/de/rezepte-digitalisieren).'
+        'Zieh Word-Dateien, PDFs, CSV-Listen (aus Excel gespeichert) oder Text in Savour, auch wenn Hunderte Rezepturen darin stehen. Der Savour-Leser trennt die Rezepte, setzt Titel, Zutaten und Zubereitung an die richtige Stelle und das kostenlos. Handschriftliche Notizen und Fotos liest mit Savour Pro die KI.\n\nSavour erfindet nie Mengen, Zutaten oder Schritte. Ist sich der Leser bei einer Rezeptur unsicher, markiert er sie und du prüfst sie selbst, bevor sie gespeichert wird. Mehr dazu: [Rezepte digitalisieren](/de/rezepte-digitalisieren).'
       ],
       [
         'Rezepturen hochrechnen',
@@ -43,6 +43,10 @@ export const REZEPTUR_PAGE = {
         'Am Computer importierst und ordnest du deine Rezepturen, in der Küche öffnest du dasselbe Rezept auf Handy oder Tablet, mit großer Schrift im Kochmodus. Hast du Savour einmal mit Internet geöffnet, findest du deine Rezepte auch ohne WLAN, etwa im Kühlhaus oder auf einer Veranstaltung.'
       ],
       [
+        'Worauf du bei einer Rezepturverwaltung Software achten solltest',
+        'Wichtiger als jede Funktionsliste ist, wie deine bestehenden Rezepturen hineinkommen: Eine Software, die Word, PDF, CSV und Fotos selbst liest, spart Wochen Abtippen. Prüfe außerdem: Lassen sich Rezepturen ohne Rechenfehler hochrechnen? Gibt es Rollen im Team, damit nicht jeder alles ändert? Ist eine Rezeptur am Posten auf dem Handy gut lesbar, auch ohne WLAN? Kannst du ganze Ordner auf einmal drucken? Und was passiert mit deinen Rezepturen, wenn du kündigst? In Savour bleiben sie immer deine: Beendest du Pro, bleibt alles erhalten.'
+      ],
+      [
         'Was es kostet',
         'Kostenlos bis 100 Rezepte. Savour Pro kostet 2,99 € im Monat oder 29 € im Jahr: unbegrenzt Rezepte und Rezepturen, die KI für Notizen und Fotos, Küchenteams und Drucken mit Logo. Neue Konten bekommen 7 Tage Pro gratis, ohne Zahlungsdaten. Beendest du Pro, bleiben alle deine Rezepte erhalten. Alle Preise: [Preise](/de/preise).'
       ]
@@ -50,7 +54,7 @@ export const REZEPTUR_PAGE = {
     showcase: [
       {
         title: 'Rezepturen importieren',
-        text: 'Word, PDF, Excel oder Text: Savour trennt die Rezepturen und du prüfst alles in einer Übersicht, bevor es gespeichert wird.',
+        text: 'Word, PDF, CSV oder Text: Savour trennt die Rezepturen und du prüfst alles in einer Übersicht, bevor es gespeichert wird.',
         shot: '/assets/app/importeren-de.jpg',
         alt: 'Rezepturen in Savour importieren und prüfen'
       },
@@ -74,11 +78,15 @@ export const REZEPTUR_PAGE = {
       ],
       [
         'Kann ich meine Rezepturen aus Excel übernehmen?',
-        'Ja. Excel- und CSV-Dateien, Word, PDF und Text liest der Savour-Leser kostenlos. Fotos von handschriftlichen Notizen liest die KI mit Savour Pro.'
+        'Ja: Speichere die Excel-Liste als CSV. CSV, Word, PDF und Text liest der Savour-Leser kostenlos. Fotos von handschriftlichen Notizen liest die KI mit Savour Pro.'
       ],
       [
         'Verändert Savour meine Rezepturen?',
         'Nein. Savour übernimmt, was dasteht, und erfindet nie Mengen oder Zutaten. Ist sich der Leser unsicher, prüfst du die Rezeptur selbst. Deine Rezepte werden auch nie übersetzt.'
+      ],
+      [
+        'Was kostet eine Rezepturverwaltung Software?',
+        'Savour ist kostenlos bis 100 Rezepte. Savour Pro kostet 2,99 € im Monat oder 29 € im Jahr, für unbegrenzt viele Rezepturen. Für ein Küchenteam gibt es Pakete für 5, 10 oder 25 Personen.'
       ],
       [
         'Ist Savour für eine Großküche oder Bäckerei geeignet?',

@@ -120,17 +120,41 @@ async function loadCategoryRows() {
   return res.error ? selectAllRows('categories', 'id,name', byUser) : res;
 }
 
+// Taal van de gebruiker in het profiel (profiles.language), voor de herinneringsmail (api/_lib/onderhoud.js).
+// De kolom komt uit hetzelfde SQL-bestand als de concepten; zonder die SQL doen we niets.
+let profileLanguage = null;
+function saveProfileLanguage() {
+  if (!currentUser || demoMode || !conceptsAvailable || profileLanguage === currentLanguage) return;
+  profileLanguage = currentLanguage;
+  supabaseClient
+    .from('profiles')
+    .update({ language: currentLanguage })
+    .eq('id', currentUser.id)
+    .then(({ error }) => error && console.warn('Taal bewaren mislukt', error.message));
+}
+
+// Eigen recepten, met de status (concept) als de kolom al bestaat; zonder de SQL zoals vroeger.
+async function loadOwnRecipeRows() {
+  const cols =
+    'id,title,description,yield_text,ingredients,steps,photo_url,category_id,created_at,updated_at,notes,ingredient_links';
+  const own = q => q.eq('user_id', currentUser.id).is('team_id', null).order('title', { ascending: true });
+  const res = await selectAllRows('recipes', cols + ',status', own);
+  if (!res.error) {
+    conceptsAvailable = true;
+    return res;
+  }
+  if (!/status/.test(res.error.message || '')) return res;
+  conceptsAvailable = false;
+  return selectAllRows('recipes', cols, own);
+}
+
 // Laadt de volledige bibliotheek van de ingelogde gebruiker: recepten, categorieën, mappen, favorieten,
 // profiel en keukenteams.
 async function loadDatabaseState() {
   if (!currentUser) throw new Error('Geen ingelogde gebruiker');
   const [recipesRes, categoriesRes, foldersRes, folderRecipesRes, favoritesRes, profileRes] = await Promise.all([
     // Alleen je eigen recepten; recepten van een keukenteam (team_id) komen via loadSharedRecipes.
-    selectAllRows(
-      'recipes',
-      'id,title,description,yield_text,ingredients,steps,photo_url,category_id,created_at,updated_at,notes,ingredient_links',
-      q => q.eq('user_id', currentUser.id).is('team_id', null).order('title', { ascending: true })
-    ),
+    loadOwnRecipeRows(),
     loadCategoryRows(),
     selectAllRows('folders', 'id,name', q => q.eq('user_id', currentUser.id).order('name')),
     selectAllRows('folder_recipes', 'folder_id,recipe_id'),
@@ -171,6 +195,8 @@ async function loadDatabaseState() {
     updatedAt: r.updated_at || '',
     notes: r.notes || '',
     links: r.ingredient_links || {},
+    // Gelezen door de lezer of de AI, nog niet goedgekeurd (import.js, storeBatchAsConcepts).
+    concept: r.status === 'concept',
     dbId: r.id
   }));
   const seenFolderNames = new Set();
@@ -199,6 +225,8 @@ async function loadDatabaseState() {
       helpReader: prof.help_reader !== false
     };
     applyTheme(prof.theme || currentTheme());
+    profileLanguage = prof.language || null;
+    saveProfileLanguage();
   }
   try {
     await loadSharedMapsState();
@@ -210,6 +238,7 @@ async function loadDatabaseState() {
   }
   renderCategoryNav();
   renderSharedNav();
+  renderNotifications();
   return true;
 }
 
@@ -260,6 +289,8 @@ async function startDatabaseSession(user) {
       saveOfflineSnapshot();
       renderProNav();
       renderAdminNav();
+      // Na abonnement en bibliotheek: de proefperiode kan nu ook een melding geven.
+      renderNotifications();
       // Eerst eventueel het welkom van het team, daarna (bij een lege bibliotheek) het algemene welkom.
       greetTeamMember()
         .then(claimReferral)
@@ -269,8 +300,18 @@ async function startDatabaseSession(user) {
       else if (window.__infoRoute) openPublicInfo(window.__infoRoute);
       else showApp('recipes');
       // Vernieuwd of een link naar een recept (/?recept=<id>): dat recept weer openen.
-      const recept = new URLSearchParams(location.search).get('recept');
+      const params = new URLSearchParams(location.search);
+      const recept = params.get('recept');
       if (recept && findRecipe(recept)) openRecipe(recept);
+      // Uit de herinneringsmail (api/_lib/mail.js, reminderMail): meteen de concepten, of meteen importeren.
+      if (params.has('concepten') || params.has('toevoegen')) {
+        history.replaceState(null, '', location.pathname);
+        if (params.has('concepten')) showConcepts(true);
+        else {
+          go('import');
+          showImportPanel();
+        }
+      }
       setTimeout(() => offerCategoryTranslation(), 1500);
       if (window.__teamRoute) {
         window.__teamRoute = false;
@@ -332,7 +373,7 @@ async function loadSharedMapsState() {
     selectAllRows('shared_map_recipes', 'shared_map_id,recipe_id'),
     selectSharedFolders(),
     selectAllRows('shared_folder_recipes', 'shared_folder_id,recipe_id'),
-    selectAllRows('shared_map_members', 'shared_map_id,user_id,role'),
+    selectAllRows('shared_map_members', 'shared_map_id,user_id,role,created_at'),
     loadMySharedMapKeys()
   ]);
   const loadError = smsRes.error || smrRes.error || smfRes.error || smfrRes.error || smmRes.error;
@@ -413,7 +454,9 @@ async function loadSharedMapsState() {
       photo: m.photo_url || '',
       members,
       publicKey: keys[m.id] || '',
-      ownerId: m.owner_id
+      ownerId: m.owner_id,
+      // Wanneer jij lid werd (voor de melding "Je bent toegevoegd aan …", js/features/notifications.js).
+      joinedAt: memberRows.find(x => x.shared_map_id === m.id && x.user_id === currentUser.id)?.created_at || null
     };
   });
   await loadSharedRecipes();

@@ -105,6 +105,14 @@ function askPrintOptions(list) {
 
 async function openPrintBundle(list, { title = '', mapId = null } = {}) {
   list = uniqueRecipes(list);
+  // Een concept (nog niet goedgekeurd, import.js) gaat nooit op papier.
+  const concepts = list.filter(r => r.concept).length;
+  list = list.filter(r => !r.concept);
+  if (!list.length && concepts) {
+    toast(t('Keur het recept eerst goed om het te printen.'));
+    return;
+  }
+  if (concepts) toast(t(`${concepts} recepten in concept niet meegeprint: keur ze eerst goed.`));
   if (!list.length) {
     toast('Geen recepten om te printen');
     return;

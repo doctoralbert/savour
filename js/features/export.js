@@ -24,8 +24,9 @@ function downloadFile(name, content, type) {
   setTimeout(() => URL.revokeObjectURL(url), 4000);
 }
 
+// Zonder concepten (nog niet goedgekeurd): die gaan niet mee in exports en prints.
 function ownRecipesSorted() {
-  return [...recipes].sort((a, b) => String(a.title).localeCompare(String(b.title), 'nl'));
+  return recipes.filter(r => !r.concept).sort((a, b) => String(a.title).localeCompare(String(b.title), 'nl'));
 }
 
 // Mappen waar een recept in staat (namen), voor de back-up.
@@ -54,10 +55,14 @@ async function exportRecipes(kind) {
     return;
   }
   const list = ownRecipesSorted();
+  const concepts = conceptRecipes().length;
   if (!list.length) {
-    toast('Je hebt nog geen recepten om te downloaden');
+    toast(
+      concepts ? t('Keur je recepten eerst goed om ze te downloaden.') : 'Je hebt nog geen recepten om te downloaden'
+    );
     return;
   }
+  if (concepts) toast(t(`${concepts} recepten in concept niet meegenomen: keur ze eerst goed.`));
   if (kind === 'json') {
     const data = {
       app: 'Savour',
