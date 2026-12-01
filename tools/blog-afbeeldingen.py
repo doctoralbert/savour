@@ -468,7 +468,7 @@ def card(key, lang, title):
     im = cover_background(1200, 630).resize((W * S, H * S), Image.LANCZOS)
     d = ImageDraw.Draw(im)
     # rechts de foto, met een zachte gouden schijf erachter
-    px, py, pw, ph, rad = 392, 34, 294, 382, 22
+    px, py, pw, ph, rad = 362, 34, 324, 382, 22
     d.ellipse([(px - 70) * S, (py + ph - 190) * S, (px + 150) * S, (py + ph + 30) * S], fill=(52, 44, 28))
     photo = COVER_PHOTOS.get(key)
     if photo:
@@ -485,10 +485,10 @@ def card(key, lang, title):
     spaced(d, (44 * S, 62 * S), label.upper(), sansb(15), GOLD, 2.8 * S)
     d.rectangle([44 * S, 80 * S, 84 * S, 83 * S], fill=GOLD)
     head = card_headline(title, label)
-    for size in (46, 42, 38, 35, 32, 29):
+    for size in (46, 42, 38, 35, 32, 29, 27, 25):
         fnt = serif(size)
-        lines = wrap(d, head, fnt, 300)
-        fits = all(d.textlength(l, font=fnt) <= 300 * S for l in lines)  # ook lange Duitse woorden
+        lines = wrap(d, head, fnt, 290)
+        fits = all(d.textlength(l, font=fnt) <= 290 * S for l in lines)  # ook lange Duitse woorden
         if fits and len(lines) <= (3 if size > 35 else 4):
             break
     lh = size * 1.18
