@@ -451,6 +451,58 @@ gelatine toevoegen, als koud slagroom doorheen spatelen`,
     ]
   },
   {
+    // Echte import 30-11-2026 (Engelse PDF): kopje "Here's what you'll need", aan het eind van de regel afgebroken
+    // zinnen, en tips na een lege regel die in de beschrijving horen, niet in de bereiding.
+    name: 'Echt bestand: Engelse PDF met afgebroken zinnen en tips onderaan',
+    text: `Maple Pecan Pumpkin
+
+Here’s what you’ll need:
+
+1 1/2 Tablespoons maple syrup
+2 Tablespoons pecan halves (or a small handful, about 8 pecan halves)
+1/2 teaspoon cinnamon (optional but so good)
+1/2 teaspoon vanilla extract
+1/3 milk ( @fairlife for more protein)
+1 double shot espresso
+
+Instructions:
+Blend the maple syrup, pecans, cinnamon, and vanilla together in a small blender.
+Add in the milk and blend until completely smooth and frothy.
+Fill a glass with ice and brew a double shot of espresso over it. (or brew into a
+cozy mug with no ice for a warm version)
+Pour the milk mixture over the coffee and stir. Add any toppings you want and
+enjoy !
+
+As written, this drink is super creamy. Use 1 tablespoon of maple syrup and 1/4
+cup of milk for a less creamy option.
+Use 1 tablespoon of pecan butter instead of pecan halves if you want !
+30-second DIY pecan butter hack: Microwave 3 Tbsp pecans on a plate for 30–45
+sec (warms oils). Process in a mini-chopper with 1 tsp coconut oil or melted butter
+and a pinch of salt until creamy (about 60–90 sec, scrape once). Use 1 Tbsp for
+the latte; stash the rest.`,
+    expect: [
+      {
+        t: 'Maple Pecan Pumpkin',
+        i: [
+          '1 1/2 Tablespoons maple syrup',
+          '2 Tablespoons pecan halves (or a small handful, about 8 pecan halves)',
+          '1/2 teaspoon cinnamon (optional but so good)',
+          '1/2 teaspoon vanilla extract',
+          '1/3 milk ( @fairlife for more protein)',
+          '1 double shot espresso'
+        ],
+        s: [
+          'Blend the maple syrup, pecans, cinnamon, and vanilla together in a small blender.',
+          'Add in the milk and blend until completely smooth and frothy.',
+          'Fill a glass with ice and brew a double shot of espresso over it. (or brew into a cozy mug with no ice for a warm version)',
+          'Pour the milk mixture over the coffee and stir. Add any toppings you want and enjoy !'
+        ],
+        d: 'As written, this drink is super creamy. Use 1 tablespoon of maple syrup and 1/4 cup of milk for a less creamy option. · Use 1 tablespoon of pecan butter instead of pecan halves if you want ! · 30-second DIY pecan butter hack: Microwave 3 Tbsp pecans on a plate for 30–45 sec (warms oils). Process in a mini-chopper with 1 tsp coconut oil or melted butter and a pinch of salt until creamy (about 60–90 sec, scrape once). Use 1 Tbsp for the latte; stash the rest.',
+        c: 'high'
+      }
+    ]
+  },
+  {
     name: 'Echt bestand: eerste stap zonder punt en zonder werkwoord vooraan is geen ingrediënt',
     text: `#b 41.Gemarineerde zalm met kruiden (per zijde zalm 4/5)
 50 gram grof zeezout

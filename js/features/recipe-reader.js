@@ -7,7 +7,7 @@
 
 // Ook "Ingrediënten (4 personen)" en "Ingrediënten voor 4 personen": de opbrengst staat dan in groep 1 of 2.
 const READER_INGREDIENTS_HEADING =
-  /^(?:ingredi[eë]nten|ingredients?|benodigdheden|benodigd|nodig|wat heb je nodig\??|boodschappen(?:lijst)?)\s*(?:\(([^)]*)\)|\s(voor\s+\d[^:]*))?\s*[:=-]?\s*$/i;
+  /^(?:ingredi[eë]nten|ingredients?|benodigdheden|benodigd|nodig|wat heb je nodig\??|boodschappen(?:lijst)?|(?:here[’']?s\s+)?what\s+you[’']?ll\s+need|you[’']?ll\s+need|you\s+will\s+need|what\s+you\s+need)\s*(?:\(([^)]*)\)|\s(voor\s+\d[^:]*))?\s*[:=-]?\s*$/i;
 // "Bereiding: Meng alles." of "Ingrediënten: 200 g boter" op één regel.
 const READER_INLINE_HEADING =
   /^(ingredi[eë]nten|ingredients?|benodigdheden|bereiding(?:swijze)?|werkwijze|methode|method|instructies)\s*:\s*(\S.*)$/i;
@@ -303,21 +303,26 @@ function readerLooksLikeStepLine(line) {
   );
 }
 
-// In Word afgebroken zinnen weer aan elkaar: een stap die niet eindigt op een leesteken en eindigt op een
+// In Word of PDF afgebroken zinnen weer aan elkaar: een stap die niet eindigt op een leesteken en eindigt op een
 // komma of een verbindingswoord ("…garen op 54c voor" + "een half uur."), of waarvan de volgende regel met
 // "en", "tot", … begint ("…met marinade" + "en 1 nacht marineren"). Een onderdeelkopje ("Deeg:") blijft los.
+// Ook in het Engels ("…brew into a" + "cozy mug"), na een getal ("…and 1/4" + "cup of milk") en binnen open
+// haakjes ("(or brew into a" + "cozy mug …)"), als de volgende regel met een kleine letter begint.
 const READER_JOIN_END =
-  /(?:,|\b(?:met|en|op|in|van|de|het|een|tot|voor|uit|om|te|aan|naar|bij|door|als|of|zodat|totdat|onder|over|zonder|tegen|tijdens))$/i;
-const READER_JOIN_START = /^(?:en|of|tot|totdat|zodat|maar)\b/;
+  /(?:,|\b(?:met|en|op|in|van|de|het|een|tot|voor|uit|om|te|aan|naar|bij|door|als|of|zodat|totdat|onder|over|zonder|tegen|tijdens|a|an|the|and|or|with|into|onto|for|to|on|at|from|your|until|about|than))$/i;
+const READER_JOIN_START = /^(?:en|of|tot|totdat|zodat|maar|and|or|until|but)\b/;
 function readerJoinBrokenSteps(steps) {
   const out = [];
   for (const s of steps) {
     const prev = out[out.length - 1];
+    const openParen = prev && (prev.match(/\(/g) || []).length > (prev.match(/\)/g) || []).length;
     const canJoin =
       prev &&
       !/[.!?;:]$/.test(prev) &&
       /^[\p{Ll}\d]/u.test(s) &&
-      (READER_JOIN_END.test(prev) || READER_JOIN_START.test(s));
+      (READER_JOIN_END.test(prev) ||
+        READER_JOIN_START.test(s) ||
+        ((openParen || /[\d½¼¾⅓⅔]$/.test(prev)) && /^\p{Ll}/u.test(s)));
     if (canJoin) out[out.length - 1] = `${prev} ${s}`;
     else out.push(s);
   }
@@ -326,6 +331,12 @@ function readerJoinBrokenSteps(steps) {
 
 // Onderdeel van een samengesteld recept ("147.Aardappelstrudel" met daaronder "Deeg" en "Vulling"); zie splitRecipeText.
 const READER_PART_MARK = /^#part\s+/;
+// Tips na de bereiding (2026-11-30): na een lege regel een alinea die begint als een tip of variatie ("As written,
+// this drink is super creamy…", "For a lighter version…", "If you want…"). Alles vanaf daar gaat naar de
+// beschrijving, woord voor woord, in plaats van als extra stappen in de bereiding. splitRecipeText zet het teken.
+const READER_TIPS_MARK = '#tips';
+const READER_TIP_START =
+  /^(?:as written\b|tips?\b|notes?\b|variations?\b|substitutions?\b|make ahead\b|storage\b|to store\b|for a (?:less|more|lighter|richer|sweeter|stronger|vegan|vegetarian)\b|if you (?:want|prefer|like)\b|you can (?:also|use|swap|replace|make)\b|serving suggestions?\b)/i;
 
 function readerYieldFrom(line) {
   if (READER_YIELD_PLAIN.test(line)) return line.replace(/^\(|\)\.?$/g, '').trim();
@@ -443,8 +454,11 @@ function parseRecipeBlock(block) {
   if (!all.length) return null;
   if (all.some(l => READER_PART_MARK.test(l))) return parseCompositeBlock(all);
   // Notities over de bron ("(Source: …)", "(No method provided.)") zijn geen ingrediënt of stap.
-  const notes = all.slice(1).filter(readerIsNote).map(readerNoteText);
-  const lines = [all[0], ...all.slice(1).filter(l => !readerIsNote(l))];
+  const tipsAt = all.indexOf(READER_TIPS_MARK);
+  const tips = tipsAt > 0 ? readerJoinBrokenSteps(all.slice(tipsAt + 1)) : [];
+  const body = tipsAt > 0 ? all.slice(0, tipsAt) : all;
+  const notes = [...body.slice(1).filter(readerIsNote).map(readerNoteText), ...tips];
+  const lines = [body[0], ...body.slice(1).filter(l => !readerIsNote(l))];
   let title = cleanBatchTitle(lines[0]);
   let yieldText = '';
   // "Beurre blanc (voor 4 personen)", "Cacaosorbetijs (5 potten)": opbrengst tussen haakjes in de titel.
@@ -895,6 +909,11 @@ function splitRecipeText(text) {
     else if (repeatedIngredientsHeading) {
       start();
       current.push('Onbenoemd recept');
+    }
+    // Tips na de bereiding: zie READER_TIP_START. Eén keer per recept.
+    if (blankBefore && state.inSteps && state.steps > 0 && !state.tips && READER_TIP_START.test(l)) {
+      current.push(READER_TIPS_MARK);
+      state.tips = true;
     }
     current.push(l);
     blankBefore = false;

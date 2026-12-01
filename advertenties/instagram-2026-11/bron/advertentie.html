@@ -102,6 +102,28 @@
         '<div class="cta"><span class="btn">Calculate it free</span><span class="small"><b>savour.page</b><br>Free, no account needed</span></div>'
     };
   }
+  // Duitse versie: &lang=de (schermen uit de Duitse demo en de Wareneinsatz-Rechner op /de/blog/wareneinsatz-rechner-kostenlos)
+  if (/lang=de/.test(location.search)) {
+    document.documentElement.lang = 'de';
+    if (v === 'b-feed') document.body.classList.add('no-list');
+    html = {
+      a:
+        brand +
+        '<h1>Vom Zettel zum Rezept. <em>In einem Rutsch.</em></h1>' +
+        '<p class="sub">Deine Notizen, Word-Dateien und PDFs werden ein Rezeptbuch. Auf jedem Handy in der Küche, für deine ganze Brigade.</p>' +
+        '<div class="visual"><div class="note"><img src="kladje.jpg" alt=""><p>dein Zettel</p></div>' + arrow +
+        '<div class="phone"><div class="screen"><img src="telefoon-marshmallow-de.png" alt=""></div></div></div>' +
+        '<div class="cta"><span class="btn">Kostenlos starten</span><span class="small"><b>savour.page</b><br>Kostenlos bis 100 Rezepte</span></div>',
+      b:
+        brand +
+        '<h1>Was kostet dein Teller <em>wirklich?</em></h1>' +
+        '<p class="sub">Kostenloser Wareneinsatz-Rechner für die Profiküche. Ohne Konto.</p>' +
+        '<ul class="list"><li>Wareneinsatz pro Portion, mit Ausbeute</li><li>Preisvorschlag bei deinem Ziel-Wareneinsatz</li><li>Dein Rohertrag pro Teller</li></ul>' +
+        '<div class="visual"><div class="calc"><img src="calculator-de.png" alt=""></div>' +
+        '<div class="badge"><span>Wareneinsatz pro Portion</span><b>4,10 €</b></div></div>' +
+        '<div class="cta"><span class="btn">Kostenlos ausrechnen</span><span class="small"><b>savour.page</b><br>Kostenlos, ohne Konto</span></div>'
+    };
+  }
   document.getElementById('ad').innerHTML = html[v[0]];
 </script>
 </body></html>

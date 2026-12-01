@@ -148,3 +148,23 @@ Every recipe, one search away. Search by name or by ingredient, sort A–Z, by c
 - Notes: primary text = notes-post zonder hashtags · headline "Your notes, clean recipes" · link `https://savour.page/en?bron=ig-ad-notes`
 - Folder: primary text = folder-post · headline "Your whole recipe folder in one go" · link `https://savour.page/en?bron=ig-ad-folder`
 - Library: primary text = library-post · headline "Every recipe, one search away" · link `https://savour.page/en?bron=ig-ad-library`
+
+## Deutsche Anzeigen (`de/savour-a-*.png`, `de/savour-b-*.png`)
+
+Gemaakt met `bron/advertentie.html?v=a-feed&lang=de` (en `a-story`, `b-feed`, `b-story`), op dezelfde manier als hierboven.
+Schermen: het recept Marshmallow uit de Duitse demo (`bron/telefoon-marshmallow-de.png`) en de gratis
+Wareneinsatz-Rechner op /de/blog/wareneinsatz-rechner-kostenlos met het voorbeeld (`bron/calculator-de.png`).
+
+**Konzept A – Vom Zettel zum Rezept**
+- Primärer Text: Rezepte noch auf Zetteln, in Word und in losen PDFs? Savour liest sie ein und macht daraus ein Rezeptbuch, auf jedem Handy in der Küche. Hochrechnen auf jede Portionenzahl, Allergene pro Rezept, teilen mit deiner Brigade. Kostenlos bis 100 Rezepte.
+- Überschrift: Vom Zettel zum Rezept
+- Beschreibung: Rezepturverwaltung für Profiköche
+- Button: Registrieren (oder: Mehr dazu)
+- Link: `https://savour.page/de?bron=ig-anzeige-a`
+
+**Konzept B – Kostenloser Wareneinsatz-Rechner**
+- Primärer Text: Weißt du, was dein Teller wirklich kostet? Trag deine Zutaten mit Einkaufspreis und Ausbeute ein und sieh sofort den Wareneinsatz pro Portion, den Preisvorschlag bei deinem Ziel-Wareneinsatz und deinen Rohertrag pro Teller. Kostenlos, ohne Konto.
+- Überschrift: Kostenloser Wareneinsatz-Rechner
+- Beschreibung: Wareneinsatz pro Portion in 1 Minute
+- Button: Mehr dazu
+- Link: `https://savour.page/de/blog/wareneinsatz-rechner-kostenlos?bron=ig-anzeige-b`

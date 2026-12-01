@@ -11,9 +11,8 @@ staat bij Facturering. Claude klikt alleen mee als je dat vraagt, en vult nooit 
    - *Met pixel:* Meta ziet "account gemaakt" en zoekt mensen die zich aanmelden; meestal goedkoper per aanmelding. Kan
      alleen met toestemming in de cookiemelding (AVG) en een regel in de privacyverklaring. Claude bouwt dat pas na je
      akkoord; reken op een paar dagen eer Meta genoeg aanmeldingen heeft gezien.
-2. **Landen:** de Engelse advertenties samen met Nederland en België in één advertentieset, of apart?
-   Advies: begin met **één set: Nederland, België (Nederlandse beelden) apart van één Engelstalige set (VK, Ierland)**.
-   Zo zie je per taal wat werkt, met weinig geld per set.
+2. **Landen: Nederland en Duitsland** (gekozen op 29 november). Twee advertentiesets: Nederland met de Nederlandse
+   advertenties, Duitsland met de Duitse. Zo zie je per land wat werkt, met weinig geld per set.
 
 ## Instellingen (zonder pixel)
 
@@ -24,18 +23,19 @@ staat bij Facturering. Claude klikt alleen mee als je dat vraagt, en vult nooit 
    - Budget: **€ 5 per dag**, looptijd **7 dagen** (samen € 35 per set).
    - Doelgroep: **Advantage+ doelgroep** met suggesties: professioneel koken, chef, patisserie, horeca, koksopleiding.
      Leeftijd 20–55.
-   - Landen: zie keuze 2.
+   - Landen: set 1 **Nederland**, set 2 **Duitsland**. Taal bij Duitsland: Duits.
    - Plaatsingen: **Advantage+ plaatsingen** (Instagram feed, Stories, Reels en Facebook; Meta kiest de goedkoopste).
 4. **Advertenties** (de beelden zijn er al in 4:5 en 9:16; teksten in `advertenties/instagram-2026-11/README.md`):
    - Nederlandse set, twee advertenties: `savour-a-*` (kladje naar recept) en `savour-b-*` (gratis foodcost
      calculator).
-   - Engelse set, drie advertenties: `en/notes-*`, `en/folder-*` en `en/library-*`.
+   - Duitse set, twee advertenties: `de/savour-a-*` (Vom Zettel zum Rezept) en `de/savour-b-*` (Wareneinsatz-Rechner).
+   - (Engelse advertenties staan er ook, voor later: `en/notes-*`, `en/folder-*`, `en/library-*`.)
    - Elke advertentie heeft een eigen `?bron=`-link (staat in de README); zo zie je in /admin welke werkt.
 5. **Publiceren.** Meta controleert de advertenties (meestal binnen een dag).
 
 ## Na 3 à 4 dagen
 
-Zet in de Engelse set de advertentie met de hoogste kosten per linkklik uit; in de Nederlandse set alleen als de een duidelijk slechter is dan de ander.
+Per set twee advertenties: zet de slechtste alleen uit als hij duidelijk meer kost per linkklik dan de ander. Kijk ook welk land goedkoper is; daar kan na de week meer budget heen.
 
 ## Na 7 dagen: kort overzicht (Claude maakt dat met je)
 
