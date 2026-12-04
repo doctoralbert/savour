@@ -315,7 +315,9 @@ async function extractImportText(file) {
       const pdf = await pdfjs.getDocument({ data: ab }).promise;
       const pages = [];
       for (let i = 1; i <= pdf.numPages; i++) pages.push((await (await pdf.getPage(i)).getTextContent()).items);
-      return pdfJoinOverflowPages(pages).map(pdfItemsToLines).join('\n\n');
+      return pdfJoinContinuedTables(pdfJoinOverflowPages(pages).map(pdfItemsToStrips))
+        .map(strips => strips.map(st => st.text).join('\n\n'))
+        .join('\n\n');
     } catch (e) {
       throw new Error('PDF kon niet als tekst worden uitgelezen.');
     }
@@ -496,6 +498,13 @@ function htmlToRecipeText(html) {
 // eerst de linker tabel van boven naar beneden, dan de volgende, in plaats van per regel alles door elkaar
 // ("suiker 10 100 boter 2 20"). Zie pdfColumnCuts.
 function pdfItemsToLines(items) {
+  return pdfItemsToStrips(items)
+    .map(st => st.text)
+    .join('\n\n');
+}
+
+// Zelfde als pdfItemsToLines, maar per kolom (strook) apart, met de linkerkant van die kolom.
+function pdfItemsToStrips(items) {
   const parts = items.filter(it => it.str && it.str.trim());
   const cuts = pdfColumnCuts(parts);
   const strips = cuts.length ? [...cuts, Infinity].map(() => []) : [parts];
@@ -506,7 +515,37 @@ function pdfItemsToLines(items) {
       while (s < cuts.length && x >= cuts[s] - 2) s++;
       strips[s].push(it);
     }
-  return strips.map(pdfStripLines).filter(Boolean).join('\n\n');
+  return strips
+    .map(st => ({ x: Math.min(...st.map(it => it.transform[4])), text: pdfStripLines(st) }))
+    .filter(st => st.text);
+}
+
+// Een tabel die onderaan een kolom begint en bovenaan dezelfde kolom op de volgende pagina doorloopt (2026-12-05,
+// geprint Excel-blad: kop en één regel onderaan de pagina, de rest bovenaan de volgende pagina). De regels bovenaan
+// de volgende pagina, tot de eerstvolgende kop, horen dan direct onder die tabel; anders belanden ze bij het recept
+// dat op de volgende pagina boven die kolom staat. Alleen als de tabel nog geen "totaal" heeft en het vervolg met
+// een rij begint en een totaal heeft.
+function pdfJoinContinuedTables(pages) {
+  const head = /%\s*(?:gram|gr)\b/i;
+  const total = /^(?:totaal|total)\b/i;
+  for (let p = 0; p + 1 < pages.length; p++) {
+    for (const strip of pages[p]) {
+      const lines = strip.text.split('\n');
+      const lastHead = lines.map(l => head.test(l)).lastIndexOf(true);
+      if (lastHead < 0 || lines.slice(lastHead + 1).some(l => total.test(l.trim()))) continue;
+      const next = pages[p + 1].find(st => Math.abs(st.x - strip.x) <= 20);
+      if (!next) continue;
+      const nl = next.text.split('\n');
+      let cut = nl.findIndex(l => head.test(l));
+      if (cut < 0) cut = nl.length;
+      const moved = nl.slice(0, cut);
+      const first = moved.find(l => l.trim());
+      if (!first || !/\d\s*$/.test(first) || !moved.some(l => total.test(l.trim()))) continue;
+      strip.text = [...lines, ...moved.filter(l => l.trim())].join('\n');
+      next.text = nl.slice(cut).join('\n').trim();
+    }
+  }
+  return pages.map(strips => strips.filter(st => st.text.trim()));
 }
 
 function pdfStripLines(items) {
