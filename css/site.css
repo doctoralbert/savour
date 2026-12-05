@@ -5506,9 +5506,9 @@ html.site-light .site:has(.pp) :is(.site-logo, .site-mm-logo) {
 /* Kleurverlopen: bovenaan een zachte gouden gloed, achter de prijskaarten een warme waas en de
    pagina loopt af van wit naar crème, zodat het niet overal wit is. */
 html.site-light .site:has(.pp) {
-  background: radial-gradient(900px 520px at 12% -80px, rgba(232, 202, 141, 0.5), transparent 70%),
-    radial-gradient(760px 480px at 92% 40px, rgba(232, 202, 141, 0.34), transparent 70%),
-    radial-gradient(700px 420px at 50% 360px, rgba(250, 226, 180, 0.4), transparent 75%), #ffffff;
+  background: radial-gradient(900px 520px at 12% -80px, rgba(232, 202, 141, 0.3), transparent 70%),
+    radial-gradient(760px 480px at 92% 40px, rgba(232, 202, 141, 0.2), transparent 70%),
+    radial-gradient(700px 420px at 50% 360px, rgba(250, 226, 180, 0.24), transparent 75%), #ffffff;
 }
 html.site-light .site:has(.pp) .site-header {
   background: rgba(255, 255, 255, 0.72);
@@ -5517,10 +5517,10 @@ html.site-light .site:has(.pp) .site-article {
   background: linear-gradient(
     180deg,
     rgba(250, 245, 235, 0) 0,
-    #f9f0de 520px,
+    #fcf8f0 520px,
     #ffffff 1300px,
-    #f9f0de 2400px,
-    #f6ead2 100%
+    #fcf8f0 2400px,
+    #faf4e8 100%
   );
 }
 html.site-light .site:has(.pp) .pp {
@@ -5533,7 +5533,7 @@ html.site-light .site:has(.pp) .pp::before {
   inset: 40px -8% -40px;
   z-index: -1;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(232, 202, 141, 0.6), rgba(232, 202, 141, 0.2) 60%, transparent);
+  background: radial-gradient(closest-side, rgba(232, 202, 141, 0.36), rgba(232, 202, 141, 0.1) 60%, transparent);
   filter: blur(30px);
   pointer-events: none;
 }
