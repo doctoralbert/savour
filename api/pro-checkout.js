@@ -1,7 +1,7 @@
-// Start het afrekenen voor Savour Pro (maand of jaar) of een teamabonnement (team5/10/25) via een
+// Start het afrekenen voor Savour Pro (maand, 3 maanden of jaar) of een teamabonnement (team5/10/25) via een
 // Stripe-betaalpagina. iDEAL, kaart, Apple Pay/Google Pay en PayPal stel je in het Stripe-dashboard in.
 import { getUserFromRequest } from './_lib/auth.js';
-import { stripe, priceFor, hasStripe, isPlan, configuredPlans, TEAM_SEATS } from './_lib/stripe.js';
+import { stripe, lineItemsFor, hasStripe, isPlan, configuredPlans, TEAM_SEATS } from './_lib/stripe.js';
 import {
   getSubscription,
   upsertSubscription,
@@ -26,8 +26,8 @@ export default async function handler(req, res) {
     const plan = isPlan(req.body?.plan) ? req.body.plan : 'month';
     const team = plan.split('_')[0];
     const isTeam = Object.hasOwn(TEAM_SEATS, team);
-    const price = priceFor(plan);
-    if (!price) return res.status(503).json({ error: 'Betalen is nog niet ingesteld.', code: 'not_configured' });
+    const lineItems = await lineItemsFor(plan);
+    if (!lineItems) return res.status(503).json({ error: 'Betalen is nog niet ingesteld.', code: 'not_configured' });
 
     const sub = await getSubscription(user.id);
     if (!isTeam && sub?.stripe_subscription_id && ['active', 'trialing', 'past_due'].includes(sub.status))
@@ -84,9 +84,9 @@ export default async function handler(req, res) {
       mode: 'subscription',
       customer,
       client_reference_id: user.id,
-      line_items: [{ price, quantity: 1 }],
+      line_items: lineItems,
       subscription_data: {
-        metadata: isTeam ? { user_id: user.id, organization_id: organizationId } : { user_id: user.id }
+        metadata: isTeam ? { user_id: user.id, organization_id: organizationId, plan } : { user_id: user.id, plan }
       },
       allow_promotion_codes: 'true',
       locale: 'nl',

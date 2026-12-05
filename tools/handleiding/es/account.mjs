@@ -18,7 +18,7 @@ export const pages = {
       ['Gratis', 'Una cuenta gratuita guarda hasta 100 recetas, importa Word, PDF, texto y exportaciones de otras apps con el lector de Savour, escala, tiene modo cocina, imprime y puede ser miembro de equipos de cocina.'],
       [
         'Savour Pro',
-        'Savour Pro cuesta 2,99 € al mes o 29 € al año y añade:',
+        'Savour Pro cuesta 2,99 € al mes o 29,99 € al año y añade:',
         [
           'Recetas ilimitadas.',
           'IA para [fotos, letra a mano y casos dudosos](#import-ai), hasta 150 importaciones al mes.',

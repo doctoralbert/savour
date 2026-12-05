@@ -37,7 +37,7 @@ export const EXTRA_FR = {
     soonTitle: 'Ce sur quoi nous travaillons',
     soonLink: 'Ce qui arrive',
     priceTitle: 'Commence gratuitement',
-    price: "Jusqu'à 100 recettes gratuites, avec le lecteur Savour pour Word, PDF et texte. Savour Pro coûte 2,99 € par mois ou 29 € par an : recettes illimitées, IA pour les notes manuscrites et les photos, les allergènes par recette et tes propres équipes de cuisine. Avec un abonnement d’équipe, toute ta cuisine a Pro, dès 1,20 € par personne.",
+    price: "Jusqu'à 100 recettes gratuites, avec le lecteur Savour pour Word, PDF et texte. Savour Pro coûte 2,99 € par mois ou 29,99 € par an : recettes illimitées, IA pour les notes manuscrites et les photos, les allergènes par recette et tes propres équipes de cuisine. Avec un abonnement d’équipe, toute ta cuisine a Pro, dès 1,20 € par personne.",
     priceLink: 'Voir les tarifs',
     faqTitle: 'Questions sur Savour',
     faq: [

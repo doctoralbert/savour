@@ -29,7 +29,7 @@ export const pages = [
         ],
         [
           'Savour Pro',
-          'Savour Pro kost €2,99 per maand of €29 per jaar en voegt toe:',
+          'Savour Pro kost €2,99 per maand of €29,99 per jaar en voegt toe:',
           [
             'Onbeperkt recepten bewaren.',
             'AI voor [foto’s, handschrift en twijfelgevallen](#import-ai), tot 150 imports per maand.',
@@ -66,7 +66,7 @@ export const pages = [
         ],
         [
           'Savour Pro',
-          'Savour Pro costs €2.99 a month or €29 a year and adds:',
+          'Savour Pro costs €2.99 a month or €29.99 a year and adds:',
           [
             'Unlimited recipes.',
             'AI for [photos, handwriting and doubtful recipes](#import-ai), up to 150 imports a month.',

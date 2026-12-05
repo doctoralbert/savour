@@ -21,6 +21,29 @@ export const strings = [
   ["Nieuw wachtwoord voor deze medewerker (minstens 8 tekens)","New password for this staff member (at least 8 characters)","Neues Passwort für diese Person (mindestens 8 Zeichen)","Nueva contraseña para este empleado (al menos 8 caracteres)"],
   ["Vraag de eigenaar van je keukenteam om een nieuw wachtwoord.","Ask the owner of your kitchen team for a new password.","Bitte die Eigentümerin oder den Eigentümer deines Küchenteams um ein neues Passwort.","Pide al propietario de tu equipo de cocina una nueva contraseña."],
   ["Wat ziet de medewerker?","What does the staff member see?","Was sieht die Person?","¿Qué ve el empleado?"],
+  ["Betaalperiode","Billing period","Zahlungszeitraum","Periodo de pago"],
+  ["Per 3 maanden","Every 3 months","Alle 3 Monate","Cada 3 meses"],
+  ["voordeligst","best value","am günstigsten","más ventajoso"],
+  ["Kies per 3 maanden","Choose every 3 months","Alle 3 Monate wählen","Elegir cada 3 meses"],
+  ["transactiekosten per maand","transaction costs per month","Transaktionskosten pro Monat","de costes de transacción al mes"],
+  ["per 3 maanden","every 3 months","alle 3 Monate","cada 3 meses"],
+  ["transactiekosten","transaction costs","Transaktionskosten","de costes de transacción"],
+  ["per jaar, zonder transactiekosten","per year, no transaction costs","pro Jahr, ohne Transaktionskosten","al año, sin costes de transacción"],
+  ["voordeliger dan maandelijks","cheaper than monthly","günstiger als monatlich","más barato que mensual"],
+  ["per persoon per maand","per person per month","pro Person pro Monat","por persona al mes"],
+  ["personen","people","Personen","personas"],
+  ["Voor jezelf","For yourself","Für dich selbst","Para ti"],
+  ["Onbeperkt recepten bewaren","Store unlimited recipes","Unbegrenzt Rezepte speichern","Guarda recetas ilimitadas"],
+  ["AI leest foto’s en handgeschreven recepten","AI reads photos and handwritten recipes","KI liest Fotos und handgeschriebene Rezepte","La IA lee fotos y recetas escritas a mano"],
+  ["Zelf keukenteams maken","Create your own kitchen teams","Eigene Küchenteams erstellen","Crea tus propios equipos de cocina"],
+  ["De 14 allergenen bij je recepten","The 14 allergens on your recipes","Die 14 Allergene bei deinen Rezepten","Los 14 alérgenos en tus recetas"],
+  ["Savour Pro voor iedereen in je keuken","Savour Pro for everyone in your kitchen","Savour Pro für alle in deiner Küche","Savour Pro para todos en tu cocina"],
+  ["Iedereen kan recepten toevoegen en bewerken","Everyone can add and edit recipes","Alle können Rezepte hinzufügen und bearbeiten","Todos pueden añadir y editar recetas"],
+  ["Jij regelt het abonnement; je collega’s betalen niets","You manage the plan; your colleagues pay nothing","Du verwaltest das Abo; deine Kollegen zahlen nichts","Tú gestionas la suscripción; tus compañeros no pagan nada"],
+  ["Een plek geef je altijd door aan iemand anders","You can always pass a seat on to someone else","Einen Platz kannst du jederzeit weitergeben","Siempre puedes pasar una plaza a otra persona"],
+  ["Abonnement per 3 maanden","Plan every 3 months","Abo alle 3 Monate","Suscripción cada 3 meses"],
+  ["Betalen met iDEAL, creditcard, Apple Pay, Google Pay of PayPal. Per maand en per 3 maanden komt er per betaling €0,29 transactiekosten bij; per jaar niet. Er wordt geen btw gerekend (kleineondernemersregeling). Opzeggen kan altijd; je houdt Pro tot het einde van de betaalde periode.","Pay with iDEAL, credit card, Apple Pay, Google Pay or PayPal. Monthly and 3-monthly payments add €0.29 transaction costs per payment; yearly does not. No VAT is charged (Dutch small business scheme). Cancel any time; you keep Pro until the end of the paid period.","Bezahlen mit iDEAL, Kreditkarte, Apple Pay, Google Pay oder PayPal. Bei monatlicher Zahlung und alle 3 Monate kommen pro Zahlung 0,29 € Transaktionskosten hinzu; bei jährlicher nicht. Es wird keine MwSt. berechnet (niederländische Kleinunternehmerregelung). Jederzeit kündbar; Pro bleibt bis zum Ende des bezahlten Zeitraums aktiv.","Paga con iDEAL, tarjeta, Apple Pay, Google Pay o PayPal. Al pagar al mes o cada 3 meses se añaden 0,29 € de costes de transacción por pago; al año no. No se cobra IVA (régimen neerlandés de pequeñas empresas). Cancela cuando quieras; mantienes Pro hasta el final del periodo pagado."],
+  ["Jij telt zelf als eerste plek mee. Een plek geef je altijd door aan iemand anders. Per 3 maanden of per jaar betalen kan ook, en is voordeliger.","You count as the first seat yourself. You can always pass a seat on to someone else. Paying every 3 months or yearly is also possible, and cheaper.","Du selbst zählst als erster Platz. Einen Platz kannst du jederzeit an jemand anderen weitergeben. Zahlung alle 3 Monate oder jährlich ist auch möglich und günstiger.","Tú cuentas como la primera plaza. Siempre puedes pasar una plaza a otra persona. También puedes pagar cada 3 meses o al año, y sale más barato."],
   ["Inlog wijzigen","Change login","Anmeldung ändern","Cambiar inicio de sesión"],
   ["Inlog bewaard","Login saved","Anmeldung gespeichert","Inicio de sesión guardado"],
   ["Geef dit door aan de medewerker.","Pass this on to your staff member.","Gib das an die Person weiter.","Pásaselo al empleado."],
@@ -1989,7 +2012,7 @@ export const strings = [
     'Word, PDF und Text importierst du kostenlos mit dem Savour-Leser. Mit Savour Pro liest die KI zusätzlich Fotos handschriftlicher Rezepte, gescannte Seiten und unordentliche Dokumente. Du prüfst alles vor dem Speichern.',
     'Importas Word, PDF y texto gratis con el lector de Savour. Con Savour Pro, la IA lee además fotos de recetas manuscritas, páginas escaneadas y documentos desordenados. Revisas todo antes de guardarlo.'
   ],
-  ['of €29 per jaar', 'or €29 per year', 'oder 29 € pro Jahr', 'o 29 € al año'],
+  ['of €29,99 per jaar', 'or €29.99 per year', 'oder 29,99 € pro Jahr', 'o 29,99 € al año'],
   // ---- Gratis, Pro en teams (2026-10-22) ----
   ['Organisatie', 'Organisation', 'Organisation', 'Organización'],
   [
@@ -2108,10 +2131,10 @@ export const strings = [
     'Gratis guardas hasta 100 recetas e importas Word, PDF y texto con el lector de Savour. Con Savour Pro guardas sin límite, creas equipos de cocina para tu equipo y la IA lee fotos de recetas manuscritas y páginas escaneadas. ¿Nuevo en Savour? Prueba Pro 7 días gratis.'
   ],
   [
-    'of €29 per jaar · teams vanaf €1,20 per persoon',
-    'or €29 per year · teams from €1.20 per person',
-    'oder 29 € pro Jahr · Teams ab 1,20 € pro Person',
-    'o 29 € al año · equipos desde 1,20 € por persona'
+    'of €29,99 per jaar · teams vanaf €1,20 per persoon',
+    'or €29.99 per year · teams from €1.20 per person',
+    'oder 29,99 € pro Jahr · Teams ab 1,20 € pro Person',
+    'o 29,99 € al año · equipos desde 1,20 € por persona'
   ],
   ['Savour Pro · gratis proefperiode', 'Savour Pro · free trial', 'Savour Pro · kostenlose Testphase', 'Savour Pro · prueba gratuita'],
   ['Savour Pro · proefperiode', 'Savour Pro · trial', 'Savour Pro · Testphase', 'Savour Pro · prueba'],

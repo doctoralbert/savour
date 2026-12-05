@@ -740,7 +740,7 @@ function teamProSettingHtml(m) {
   const plans = TEAM_PLANS.map(
     p => `<li><b>Team ${p.seats}</b><span>${p.month} per maand</span><small>${p.perPerson} per persoon</small></li>`
   ).join('');
-  return `<section class="team-pro"><h3>Savour Pro voor iedereen</h3><p class="muted">Met een teamabonnement krijgt iedereen in je keuken Savour Pro: onbeperkt recepten, AI voor handgeschreven kladjes, eigen keukenteams en je logo op prints. Jij regelt het abonnement; je collega's betalen niets en houden hun eigen account.</p><ul class="team-pro-plans">${plans}</ul><p class="muted team-pro-small">Jij telt zelf als eerste plek mee. Een plek geef je altijd door aan iemand anders. Jaarlijks betalen kan ook: ${TEAM_PLANS.map(p => p.year).join(', ')} per jaar.</p>${status}<div class="team-pro-action">${action}</div></section>`;
+  return `<section class="team-pro"><h3>Savour Pro voor iedereen</h3><p class="muted">Met een teamabonnement krijgt iedereen in je keuken Savour Pro: onbeperkt recepten, AI voor handgeschreven kladjes, eigen keukenteams en je logo op prints. Jij regelt het abonnement; je collega's betalen niets en houden hun eigen account.</p><ul class="team-pro-plans">${plans}</ul><p class="muted team-pro-small">Jij telt zelf als eerste plek mee. Een plek geef je altijd door aan iemand anders. Per 3 maanden of per jaar betalen kan ook, en is voordeliger.</p>${status}<div class="team-pro-action">${action}</div></section>`;
 }
 
 // Pro-plek in het team geven of vrijgeven (savour_team_add_member / savour_team_remove_member).

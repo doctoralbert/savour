@@ -3,7 +3,7 @@
 //
 // Instellen in Stripe → Developers → Webhooks → Add endpoint: https://savour.page/api/stripe-webhook
 // met de gebeurtenissen checkout.session.completed en customer.subscription.created/updated/deleted.
-import { stripe, verifyStripeSignature, readRawBody, planForPrice, TEAM_SEATS } from './_lib/stripe.js';
+import { stripe, verifyStripeSignature, readRawBody, planForSubscription, TEAM_SEATS } from './_lib/stripe.js';
 import { upsertSubscription, findSubscriptionByCustomer, update, select } from './_lib/supabase-admin.js';
 import { sendMail, thankYouMail } from './_lib/mail.js';
 import { applyPendingReferralDays } from './_lib/referral-reward.js';
@@ -21,7 +21,7 @@ async function applySubscription(sub, userId) {
   const until = endsAt || periodEnd ? new Date((endsAt || periodEnd) * 1000).toISOString() : null;
   // Teamabonnement: het team bijwerken, niet het persoonlijke abonnement.
   if (sub.metadata?.organization_id) {
-    const plan = planForPrice(item?.price?.id);
+    const plan = planForSubscription(sub);
     await update('organizations', `id=eq.${encodeURIComponent(sub.metadata.organization_id)}`, {
       status: sub.status,
       ...(plan ? { plan, seats: TEAM_SEATS[plan.split('_')[0]] } : {}),
@@ -35,7 +35,7 @@ async function applySubscription(sub, userId) {
   await upsertSubscription({
     user_id: userId,
     status: sub.status,
-    plan: planForPrice(item?.price?.id) || 'month',
+    plan: planForSubscription(sub) || 'month',
     stripe_customer_id: sub.customer,
     stripe_subscription_id: sub.id,
     current_period_end: until,
@@ -48,7 +48,7 @@ async function sendThankYou(session, sub, userId) {
   try {
     const to = session.customer_details?.email || session.customer_email;
     if (!to) return;
-    const plan = planForPrice(sub.items?.data?.[0]?.price?.id) || '';
+    const plan = planForSubscription(sub) || '';
     const team = plan.startsWith('team');
     let name = session.customer_details?.name || '';
     if (userId) {
