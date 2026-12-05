@@ -1094,23 +1094,77 @@ const SHOT_ALT = {
 // is opgeslagen. De inhoud komt uit hetzelfde recept als het kladje-duo (tools/site-kladje.mjs); 2× is gewoon het dubbele.
 // Wie minder beweging wil (prefers-reduced-motion) ziet de gewone schermafbeelding.
 const HERO_LIVE = {
-  nl: { reading: 'De Savour-lezer leest het kladje', saved: 'Opgeslagen in je receptenboek' },
-  en: { reading: 'The Savour reader reads the note', saved: 'Saved to your recipe book' },
-  de: { reading: 'Der Savour-Leser liest die Notiz', saved: 'In deinem Rezeptbuch gespeichert' },
-  es: { reading: 'El lector de Savour lee la nota', saved: 'Guardado en tu recetario' },
-  fr: { reading: 'Le lecteur Savour lit la note', saved: 'Enregistré dans ton livre de recettes' }
+  nl: {
+    reading: 'De Savour-lezer leest het kladje',
+    saved: 'Opgeslagen in je receptenboek',
+    back: '← Terug',
+    meta: '{i} ingrediënten · {s} stappen',
+    nav: ['Recepten', 'Receptenmappen', 'Keukenteams', 'Recept toevoegen']
+  },
+  en: {
+    reading: 'The Savour reader reads the note',
+    saved: 'Saved to your recipe book',
+    back: '← Back',
+    meta: '{i} ingredients · {s} steps',
+    nav: ['Recipes', 'Recipe folders', 'Kitchen teams', 'Add recipe']
+  },
+  de: {
+    reading: 'Der Savour-Leser liest die Notiz',
+    saved: 'In deinem Rezeptbuch gespeichert',
+    back: '← Zurück',
+    meta: '{i} Zutaten · {s} Schritte',
+    nav: ['Rezepte', 'Rezeptordner', 'Küchenteams', 'Rezept hinzufügen']
+  },
+  es: {
+    reading: 'El lector de Savour lee la nota',
+    saved: 'Guardado en tu recetario',
+    back: '← Volver',
+    meta: '{i} ingredientes · {s} pasos',
+    nav: ['Recetas', 'Carpetas de recetas', 'Equipos de cocina', 'Añadir receta']
+  },
+  fr: {
+    reading: 'Le lecteur Savour lit la note',
+    saved: 'Enregistré dans ton livre de recettes',
+    back: '← Retour',
+    meta: '{i} ingrédients · {s} étapes',
+    nav: ['Recettes', 'Dossiers de recettes', 'Équipes de cuisine', 'Ajouter une recette']
+  }
 };
+// Lijnpictogrammen zoals in de app (24×24): kookmodus, bewerken, printen, delen, favoriet, meer; thema, menu;
+// menu onderin: recepten, mappen, keukenteams, toevoegen.
+const HL_ICON = {
+  cook: '<path d="M7 12.5a4 4 0 1 1 2.2-7.4A4 4 0 0 1 16.8 6a3.5 3.5 0 1 1 .2 6.5V18H7z"/><path d="M7 15h10"/>',
+  edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+  print: '<path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="2"/><path d="M7 14h10v6H7z"/>',
+  share:
+    '<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.3 10.8l7.4-4M8.3 13.2l7.4 4"/>',
+  star: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="currentColor"/>',
+  more: '<circle cx="6" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="18" cy="12" r="1.2" fill="currentColor"/>',
+  moon: '<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z" fill="currentColor"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+  menu: '<path d="M3 6.5h18M3 12h18M3 17.5h18"/>',
+  book: '<path d="M6 3.5h12v17H6z"/><path d="M9 3.5v17M11.5 8h4"/>',
+  folder:
+    '<path d="M3.5 6.5a1.5 1.5 0 0 1 1.5-1.5h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z"/>',
+  team: '<circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.6-3 2.8-5 5.5-5s4.9 2 5.5 5"/><path d="M15 5.8a3 3 0 0 1 0 5.4M17 14.3c2 .6 3.2 2.2 3.5 4.7"/>',
+  plus: '<path d="M12 4.5v15M4.5 12h15"/>'
+};
+const hlSvg = k => `<svg viewBox="0 0 24 24">${HL_ICON[k]}</svg>`;
 function heroLive(lang) {
   const k = KLADJE_REAL[lang];
   const t = HERO_LIVE[lang];
   const fmt = n => n.toLocaleString(lang === 'en' ? 'en-GB' : lang);
+  // Hoeveelheid en eenheid vet, zoals in de app ("300 g eiwit"); bij 2× verdubbelt het getal.
   const line = (txt, i) => {
-    const m = String(txt).match(/^(\d+(?:[.,]\d+)?)(.*)$/);
+    const m = String(txt).match(/^(\d+(?:[.,]\d+)?)(\s*(?:kg|g|ml|cl|dl|l)\b)?(.*)$/);
     if (!m) return `<li style="--i:${i}">${esc(txt)}</li>`;
     const n = Number(m[1].replace(',', '.'));
-    return `<li style="--i:${i}"><span class="hl-q"><span class="hl-q1">${esc(m[1])}</span><span class="hl-q2">${esc(fmt(n * 2))}</span></span>${esc(m[2])}</li>`;
+    return `<li style="--i:${i}"><span><strong><span class="hl-q"><span class="hl-q1">${esc(m[1])}</span><span class="hl-q2">${esc(fmt(n * 2))}</span></span>${esc(m[2] || '')}</strong>${esc(m[3])}</span></li>`;
   };
-  return `<div class="hl" aria-hidden="true"><div class="hl-bar" translate="no">SAVOUR</div><div class="hl-scan"><img src="/assets/kladjes/marshmallow-kladje.jpg" alt="" width="1100" height="972" loading="lazy"><i class="hl-beam"></i><span class="hl-reading">${esc(t.reading)}</span></div><div class="hl-recipe"><small>${esc(k.meta)}</small><b translate="no">${esc(k.title)}</b><div class="hl-chips"><span>1×</span><span class="hl-c2">2×</span><span>3×</span><span>4×</span></div><em>${esc(k.ingredientsTitle)}</em><ul>${k.ingredients.map(line).join('')}</ul></div><span class="hl-tap"></span><div class="hl-toast">✓ ${esc(t.saved)}</div></div>`;
+  const meta = t.meta.replace('{i}', k.ingredients.length).replace('{s}', (k.steps || []).length);
+  const acts = ['cook', 'edit', 'print', 'share', 'star', 'more'].map(x => `<span>${hlSvg(x)}</span>`).join('');
+  const nav = ['book', 'folder', 'team', 'plus'].map((x, i) => `<span>${hlSvg(x)}${esc(t.nav[i])}</span>`).join('');
+  return `<div class="hl" aria-hidden="true"><div class="hl-bar"><span class="hl-logo" translate="no">SAVOUR</span><span class="hl-lang">${lang.toUpperCase()}</span><span class="hl-ico hl-theme">${hlSvg('moon')}${hlSvg('sun')}</span><span class="hl-menu">${hlSvg('menu')}</span></div><div class="hl-scan"><img src="/assets/kladjes/marshmallow-kladje.jpg" alt="" width="1100" height="972" loading="lazy"><i class="hl-beam"></i><span class="hl-reading">${esc(t.reading)}</span></div><div class="hl-recipe"><span class="hl-back">${esc(t.back)}</span><small>${esc(k.meta)}</small><b translate="no">${esc(k.title)}</b><span class="hl-meta">${esc(meta)}</span><div class="hl-acts">${acts}</div><div class="hl-chips"><span>½×</span><span class="hl-c1">1×</span><span class="hl-c2">2×<i class="hl-tap"></i></span><span>5×</span><span>10×</span><span>×</span></div><em>${esc(k.ingredientsTitle)}</em><ul>${k.ingredients.map(line).join('')}</ul></div><div class="hl-toast">✓ ${esc(t.saved)}</div><div class="hl-nav">${nav}</div></div>`;
 }
 // Strook met live cijfers onder de opening; js/site.js vult de getallen via /api/admin?cijfers=1.
 // Zonder antwoord (offline, fout) blijft de strook verborgen: er staan nooit verzonnen getallen.
