@@ -5508,16 +5508,16 @@ html:not(.site-light) .site .site-article {
       rgba(232, 202, 141, 0.03) 100%
     );
 }
-html.site-light .site .site-section {
+html.site-light .site .site-section:not(.svc-band, .dark) {
   background-image: radial-gradient(640px 420px at 88% 20%, rgba(232, 202, 141, 0.18), transparent 72%);
 }
-html.site-light .site .site-section:nth-of-type(even) {
+html.site-light .site .site-section:not(.svc-band, .dark):nth-of-type(even) {
   background-image: radial-gradient(640px 420px at 10% 30%, rgba(232, 202, 141, 0.18), transparent 72%);
 }
-html:not(.site-light) .site .site-section {
+html:not(.site-light) .site .site-section:not(.svc-band, .dark) {
   background-image: radial-gradient(640px 420px at 88% 20%, rgba(232, 202, 141, 0.055), transparent 72%);
 }
-html:not(.site-light) .site .site-section:nth-of-type(even) {
+html:not(.site-light) .site .site-section:not(.svc-band, .dark):nth-of-type(even) {
   background-image: radial-gradient(640px 420px at 10% 30%, rgba(232, 202, 141, 0.055), transparent 72%);
 }
 html .site.site .site-section {
@@ -5847,4 +5847,47 @@ html .site.site .feat-facts dd {
   html .site.site .feat-facts dt {
     font-size: 42px;
   }
+}
+html .site.site .svc-band {
+  box-shadow: none;
+}
+
+/* Kladjes (Over ons): geen polaroids met zware schaduw en schuine hoeken, maar een strakke rij foto's met
+   ronde hoeken en een zachte schaduw; bij aanwijzen komt de foto iets omhoog. */
+html .site.site .kladje-wall-grid {
+  gap: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+html .site.site .kladje-card,
+html .site.site .kladje-card:nth-child(n) {
+  padding: 0;
+  border-radius: 18px;
+  background: none;
+  box-shadow: none;
+  transform: none;
+}
+html .site.site .kladje-card img {
+  border-radius: 18px;
+  box-shadow: 0 22px 44px -30px rgba(0, 0, 0, 0.55);
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+html .site.site .kladje-card:hover {
+  transform: none;
+  box-shadow: none;
+}
+html .site.site .kladje-card:hover img {
+  transform: translateY(-4px);
+  box-shadow: 0 30px 50px -28px rgba(0, 0, 0, 0.6);
+}
+html .site.site .kladje-card span {
+  margin-top: 12px;
+  font: 500 14px/1.4 var(--sans);
+  font-style: normal;
+  color: var(--ink);
 }
