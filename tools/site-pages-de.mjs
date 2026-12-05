@@ -256,7 +256,10 @@ export const DE = {
           'Hochrechnen nach Gedecken und Stück',
           'Von einer Verkostung für 8 bis zum Dinner für 120, oder von 2 Liter Fond auf 20. Savour rechnet alles um.'
         ],
-        ["Patissier oder Konditor?", "Für Patisserie und Konditorei gibt es eine eigene Seite: [Savour für Patissiers und Konditoren](/de/fuer-patissiers-und-konditoren)."],
+        [
+          'Patissier oder Konditor?',
+          'Für Patisserie und Konditorei gibt es eine eigene Seite: [Savour für Patissiers und Konditoren](/de/fuer-patissiers-und-konditoren).'
+        ],
         [
           'Dein Wissen bleibt',
           'Was du über Jahre aufgebaut hast, steht nicht mehr nur in einem Heft oder in deinem Kopf. Es bleibt, auch wenn du die Küche wechselst.'
@@ -329,7 +332,7 @@ export const DE = {
         [
           'Dein ganzes Rezeptbuch in wenigen Minuten importieren. Rezepte in Ordnern sortieren, zum Beispiel alle Eisrezepte, und diesen ganzen Ordner mit einem Knopfdruck drucken. Rezepte und Ordner mit Kollegen teilen, die selbst Rezepte hinzufügen können.',
           'Und hochrechnen: Ein Rezept ergibt fünfzig Brownies und du brauchst tausend? Savour rechnet. Am Computer, auf dem Tablet und auf dem Handy in der Küche.',
-          'Inzwischen füllt Savour auch die Allergene pro Rezept selbst aus, auch über Grundrezepte. Jeder Posten hat eine MEP-Liste, die die Brigade live abhakt und die du auf einer A4-Seite druckst. Und in der Community stellen sich Köche gegenseitig Fragen. Savour ist da für Köche, Patissiers und Bäcker, Küchenbrigaden, Caterer sowie Bartender und Baristas.'
+          'Inzwischen füllt Savour auch die Allergene pro Rezept selbst aus, auch über Grundrezepte. Jeder Posten hat eine MEP-Liste, die die Brigade live abhakt und die du auf einer A4-Seite druckst. Und in der Community stellen sich Köche gegenseitig Fragen. Savour ist da für Köche, Patissiers und Bäcker, Eismacher, Küchenbrigaden, Caterer sowie Bartender und Baristas.'
         ]
       ],
       [
@@ -395,7 +398,7 @@ export const DE = {
         ],
         [
           'Vergleich: was es kostet',
-          'Paprika: kostenlos bis 50 Rezepte. Paprika 4 ersetzt Paprika 3; Synchronisieren, Teilen und Importieren von Fotos gehören zu Premium, als Abo. Wer Paprika 3 hatte, bekommt kostenlos eine Standard-Version mit unbegrenzt Rezepten und Synchronisieren (geprüft am 12. November 2026; siehe auch [Paprika-Alternative](/de/paprika-alternative)). Meez: keine kostenlose Version, aber 14 Tage Test; Starter ab $19 im Monat (bei Jahreszahlung), Pro ab $89 und Premium ab $179 im Monat, Enterprise individuell. Galley: eine Firmenlizenz plus ein fester Monatsbetrag pro Standort und eine einmalige Einführung, auf Angebot. Savour: kostenlos bis 100 Rezepte, Savour Pro 2,99 € im Monat oder 29 € im Jahr, Küchenteams für 5, 10 oder 25 Personen für 8,99 €, 14,99 € oder 29,99 € im Monat. Neue Konten bekommen 7 Tage Pro gratis, ohne Zahlungsdaten. Beendest du Pro, bleiben alle deine Rezepte erhalten.'
+          'Paprika: kostenlos bis 50 Rezepte. Paprika 4 ersetzt Paprika 3; Synchronisieren, Teilen und Importieren von Fotos gehören zu Premium, als Abo. Wer Paprika 3 hatte, bekommt kostenlos eine Standard-Version mit unbegrenzt Rezepten und Synchronisieren (geprüft am 12. November 2026; siehe auch [Paprika-Alternative](/de/paprika-alternative)). Meez: keine kostenlose Version, aber 14 Tage Test; Starter ab $19 im Monat (bei Jahreszahlung), Pro ab $89 und Premium ab $179 im Monat, Enterprise individuell. Galley: eine Firmenlizenz plus ein fester Monatsbetrag pro Standort und eine einmalige Einführung, auf Angebot. Savour: kostenlos bis 100 Rezepte, Savour Pro 2,99 € im Monat, 8,49 € alle 3 Monate oder 29,99 € im Jahr, Küchenteams für 5, 10 oder 25 Personen für 8,99 €, 14,99 € oder 29,99 € im Monat. Neue Konten bekommen 7 Tage Pro gratis, ohne Zahlungsdaten. Beendest du Pro, bleiben alle deine Rezepte erhalten.'
         ],
         [
           'Welche passt zu dir?',
@@ -706,33 +709,33 @@ export const DE = {
     'en/blog/roadmap': {
       slug: 'de/blog/roadmap',
       title: 'Roadmap: woran wir bei Savour arbeiten',
-      desc: "Neu in Savour: Allergene, die Savour selbst ausfüllt, MEP-Listen und die Community. Danach: Foodcost-Rechner, Menu Engineering und Rezeptverlauf.",
+      desc: 'Neu in Savour: Allergene, die Savour selbst ausfüllt, MEP-Listen und die Community. Danach: Foodcost-Rechner, Menu Engineering und Rezeptverlauf.',
       h1: 'Roadmap: woran wir arbeiten',
       lead: 'Savour wird von einem Koch für Köche gebaut. Das heißt auch: Wir bauen, was die Küche wirklich braucht, nicht was in einer Präsentation gut klingt.',
       sections: [
         [
-          "Neu in Savour",
-          "Allergene pro Rezept, die Savour selbst aus der Savour-Liste ausfüllt, auch über Grundrezepte. MEP-Listen pro Posten, die deine Brigade live abhakt und die du auf einer A4-Seite druckst. Eine Community, in der Köche Fragen stellen und Ideen teilen. Und eigene Seiten für Patissiers und Bäcker, Caterer sowie Bartender und Baristas. Außerdem lernt Savour aus dem, was Köche verbessern, nur wenn „Hilf, den Savour-Leser zu verbessern“ an ist; nichts ändert sich von selbst."
+          'Neu in Savour',
+          'Allergene pro Rezept, die Savour selbst aus der Savour-Liste ausfüllt, auch über Grundrezepte. MEP-Listen pro Posten, die deine Brigade live abhakt und die du auf einer A4-Seite druckst. Eine Community, in der Köche Fragen stellen und Ideen teilen. Und eigene Seiten für Patissiers und Bäcker, Caterer sowie Bartender und Baristas. Außerdem lernt Savour aus dem, was Köche verbessern, nur wenn „Hilf, den Savour-Leser zu verbessern“ an ist; nichts ändert sich von selbst.'
         ],
         [
-          "Foodcost-Rechner",
-          "Sieh, was ein Gericht, eine Portion und dein ganzes Menü kosten, mit den Preisen deines Lieferanten, und was passiert, wenn ein Preis steigt. Das ist die meistgewünschte Funktion und steht ganz oben."
+          'Foodcost-Rechner',
+          'Sieh, was ein Gericht, eine Portion und dein ganzes Menü kosten, mit den Preisen deines Lieferanten, und was passiert, wenn ein Preis steigt. Das ist die meistgewünschte Funktion und steht ganz oben.'
         ],
         [
-          "Menu Engineering",
-          "Welche Gerichte verkaufen sich gut und bringen gut ein? Verknüpft mit deinen Rezepten und Allergenen."
+          'Menu Engineering',
+          'Welche Gerichte verkaufen sich gut und bringen gut ein? Verknüpft mit deinen Rezepten und Allergenen.'
         ],
         [
-          "Verlauf jedes Rezepts",
-          "Sieh, wer was in einem geteilten Rezept geändert hat, und stelle bei Bedarf eine frühere Version wieder her."
+          'Verlauf jedes Rezepts',
+          'Sieh, wer was in einem geteilten Rezept geändert hat, und stelle bei Bedarf eine frühere Version wieder her.'
         ],
         [
-          "Eine eigene App",
-          "Savour läuft im Browser auf Computer, Tablet und Handy, auch offline und auf deinem Startbildschirm. Eine eigene App für iPhone und Android ziehen wir in Betracht. Ob sich das lohnt, hängt davon ab, was Köche davon halten."
+          'Eine eigene App',
+          'Savour läuft im Browser auf Computer, Tablet und Handy, auch offline und auf deinem Startbildschirm. Eine eigene App für iPhone und Android ziehen wir in Betracht. Ob sich das lohnt, hängt davon ab, was Köche davon halten.'
         ],
         [
-          "Wie wir entscheiden",
-          "Wir schauen, was Köche uns sagen und was in der Küche am meisten Zeit spart. Hast du eine Idee oder fehlt dir etwas? Schreib es in die Community oder an contact@savour.page. Wir lesen alles."
+          'Wie wir entscheiden',
+          'Wir schauen, was Köche uns sagen und was in der Küche am meisten Zeit spart. Hast du eine Idee oder fehlt dir etwas? Schreib es in die Community oder an contact@savour.page. Wir lesen alles.'
         ]
       ],
       outro: 'Diese Roadmap ist eine Richtung, kein Versprechen mit Terminen. Wir halten sie hier aktuell.'

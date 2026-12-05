@@ -1126,7 +1126,7 @@ export const FEATURE_RICH = {
       faq: [
         [
           'Wat kost Savour?',
-          'Gratis tot 100 recepten. Savour Pro kost €2,99 per maand of €29,99 per jaar, voor onbeperkt recepten, keukenteams, AI-import en printen met je logo.'
+          'Gratis tot 100 recepten. Savour Pro kost €2,99 per maand, €8,49 per 3 maanden of €29,99 per jaar, voor onbeperkt recepten, keukenteams, AI-import en printen met je logo.'
         ],
         [
           'Is Savour ook voor thuiskoks?',
@@ -1163,7 +1163,7 @@ export const FEATURE_RICH = {
       faq: [
         [
           'What does Savour cost?',
-          'Free up to 100 recipes. Savour Pro costs €2.99 a month or €29.99 a year, for unlimited recipes, kitchen teams, AI import and printing with your logo.'
+          'Free up to 100 recipes. Savour Pro costs €2.99 a month, €8.49 per 3 months or €29.99 a year, for unlimited recipes, kitchen teams, AI import and printing with your logo.'
         ],
         [
           'Is Savour for home cooks too?',
@@ -1197,7 +1197,7 @@ export const FEATURE_RICH = {
       faq: [
         [
           'Was kostet Savour?',
-          'Kostenlos bis 100 Rezepte. Savour Pro kostet 2,99 € pro Monat oder 29,99 € pro Jahr, für unbegrenzt Rezepte, Küchenteams, KI-Import und Drucken mit deinem Logo.'
+          'Kostenlos bis 100 Rezepte. Savour Pro kostet 2,99 € pro Monat, 8,49 € pro 3 Monate oder 29,99 € pro Jahr, für unbegrenzt Rezepte, Küchenteams, KI-Import und Drucken mit deinem Logo.'
         ],
         [
           'Ist Savour auch für Hobbyköche?',
@@ -1234,7 +1234,7 @@ export const FEATURE_RICH = {
       faq: [
         [
           '¿Cuánto cuesta Savour?',
-          'Gratis hasta 100 recetas. Savour Pro cuesta 2,99 € al mes o 29,99 € al año, con recetas ilimitadas, equipos de cocina, importación con IA e impresión con tu logotipo.'
+          'Gratis hasta 100 recetas. Savour Pro cuesta 2,99 € al mes, 8,49 € cada 3 meses o 29,99 € al año, con recetas ilimitadas, equipos de cocina, importación con IA e impresión con tu logotipo.'
         ],
         [
           '¿Savour también es para cocineros caseros?',
@@ -1268,7 +1268,7 @@ export const FEATURE_RICH = {
       faq: [
         [
           'Combien coûte Savour ?',
-          'Gratuit jusqu’à 100 recettes. Savour Pro coûte 2,99 € par mois ou 29,99 € par an, pour des recettes illimitées, des équipes de cuisine, l’import par IA et l’impression avec ton logo.'
+          'Gratuit jusqu’à 100 recettes. Savour Pro coûte 2,99 € par mois, 8,49 € par 3 mois ou 29,99 € par an, pour des recettes illimitées, des équipes de cuisine, l’import par IA et l’impression avec ton logo.'
         ],
         [
           'Savour est-il aussi pour les cuisiniers amateurs ?',

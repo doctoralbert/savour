@@ -521,7 +521,7 @@ export const pages = [
           'Begrippen rond samenwerken:',
           [
             'Keukenteam: een gedeeld receptenboek voor je brigade. Zie [Keukenteams](#keukenteams).',
-            'Eigenaar, editor en viewer: de rollen in een keukenteam. Zie [Rollen](#keukenteam-rollen).',
+            'Eigenaar, sous-chef, kok en werkvloer: de rollen in een keukenteam. Zie [Rollen](#keukenteam-rollen).',
             'Organisatie: een abonnement waarmee je hele team Savour Pro heeft. Zie [Organisaties](#organisatie).',
             'Savour Pro: het betaalde abonnement. Zie [Gratis en Savour Pro](#gratis-en-pro).'
           ]
@@ -572,7 +572,7 @@ export const pages = [
           'Terms around working together:',
           [
             'Kitchen team: a shared recipe book for your brigade. See [Kitchen teams](#keukenteams).',
-            'Owner, editor and viewer: the roles in a kitchen team. See [Roles](#keukenteam-rollen).',
+            'Owner, sous-chef, cook and shop floor: the roles in a kitchen team. See [Roles](#keukenteam-rollen).',
             'Organisation: a plan that gives your whole team Savour Pro. See [Organisations](#organisatie).',
             'Savour Pro: the paid subscription. See [Free and Savour Pro](#gratis-en-pro).'
           ]

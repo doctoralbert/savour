@@ -29,7 +29,7 @@ export const pages = [
         ],
         [
           'Savour Pro',
-          'Savour Pro kost €2,99 per maand of €29,99 per jaar en voegt toe:',
+          'Savour Pro kost €2,99 per maand, €8,49 per 3 maanden of €29,99 per jaar en voegt toe:',
           [
             'Onbeperkt recepten bewaren.',
             'AI voor [foto’s, handschrift en twijfelgevallen](#import-ai), tot 150 imports per maand.',
@@ -45,7 +45,7 @@ export const pages = [
         ],
         [
           'Betalen',
-          'Je betaalt met iDEAL, creditcard, Apple Pay, Google Pay of PayPal. Er wordt geen btw gerekend (kleineondernemersregeling). Opzeggen kan altijd; je houdt Pro tot het einde van de betaalde periode.'
+          'Je betaalt met iDEAL, creditcard, Apple Pay, Google Pay of PayPal. Per maand en per 3 maanden komt er per betaling €0,29 transactiekosten bij, als aparte regel op je factuur; bij een jaarabonnement niet. Heb je al een abonnement, dan houd je je oude prijs. Er wordt geen btw gerekend (kleineondernemersregeling). Opzeggen kan altijd; je houdt Pro tot het einde van de betaalde periode.'
         ],
         [
           'Voor een hele keuken',
@@ -66,7 +66,7 @@ export const pages = [
         ],
         [
           'Savour Pro',
-          'Savour Pro costs €2.99 a month or €29.99 a year and adds:',
+          'Savour Pro costs €2.99 a month, €8.49 per 3 months or €29.99 a year and adds:',
           [
             'Unlimited recipes.',
             'AI for [photos, handwriting and doubtful recipes](#import-ai), up to 150 imports a month.',
@@ -82,7 +82,7 @@ export const pages = [
         ],
         [
           'Paying',
-          'Pay with iDEAL, credit card, Apple Pay, Google Pay or PayPal. No VAT is charged (Dutch small business scheme). Cancel any time; you keep Pro until the end of the paid period.'
+          'Pay with iDEAL, credit card, Apple Pay, Google Pay or PayPal. Monthly and 3-monthly payments add a €0.29 transaction fee per payment, as a separate line on your invoice; yearly plans do not. If you already have a subscription, you keep your old price. No VAT is charged (Dutch small business scheme). Cancel any time; you keep Pro until the end of the paid period.'
         ],
         [
           'For a whole kitchen',
@@ -103,7 +103,7 @@ export const pages = [
       sections: [
         [
           'Wat het is',
-          'Met een organisatie heeft iedereen in je team Savour Pro. Er zijn abonnementen voor 5, 10 of 25 mensen: €8,99, €14,99 of €29,99 per maand.'
+          'Met een organisatie heeft iedereen in je team Savour Pro. Er zijn abonnementen voor 5, 10 of 25 mensen: €8,99, €14,99 of €29,99 per maand, €25,49, €42,49 of €84,99 per 3 maanden, of €89,99, €149,99 of €299,99 per jaar.'
         ],
         [
           'Instellen',
@@ -124,7 +124,7 @@ export const pages = [
       sections: [
         [
           'What it is',
-          'With an organisation everyone in your team has Savour Pro. There are plans for 5, 10 or 25 people: €8.99, €14.99 or €29.99 a month.'
+          'With an organisation everyone in your team has Savour Pro. There are plans for 5, 10 or 25 people: €8.99, €14.99 or €29.99 a month, €25.49, €42.49 or €84.99 per 3 months, or €89.99, €149.99 or €299.99 a year.'
         ],
         [
           'Setting it up',
@@ -153,7 +153,7 @@ export const pages = [
         ],
         [
           'Pro afsluiten',
-          'Kies Savour Pro per maand of per jaar en betaal met iDEAL, creditcard, Apple Pay, Google Pay of PayPal. Je hebt Pro direct na het betalen.'
+          'Kies Savour Pro per maand, per 3 maanden of per jaar en betaal met iDEAL, creditcard, Apple Pay, Google Pay of PayPal. Je hebt Pro direct na het betalen.'
         ],
         [
           'Wijzigen en facturen',
@@ -178,7 +178,7 @@ export const pages = [
         ],
         [
           'Getting Pro',
-          'Choose Savour Pro monthly or yearly and pay with iDEAL, credit card, Apple Pay, Google Pay or PayPal. You have Pro right after paying.'
+          'Choose Savour Pro monthly, every 3 months or yearly and pay with iDEAL, credit card, Apple Pay, Google Pay or PayPal. You have Pro right after paying.'
         ],
         [
           'Changes and invoices',

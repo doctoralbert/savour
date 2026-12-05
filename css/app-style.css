@@ -2377,3 +2377,198 @@ body.savour-werkvloer .app-add-btn {
 .member-choice label:has(input:checked) {
   border-color: var(--gold);
 }
+
+/* ==== App in de nieuwe stijl (2026-12-05), zoals de publieke site ======================================
+   Geen lijnen om kaarten, knoppen en velden: zachte vlakken met een schaduw, ronde hoeken en een gouden
+   gloed op de achtergrond. Lettertypen blijven zoals ze waren (DM Sans, koppen Playfair Display).
+   Alles onder html body #appShell#appShell#appShell, zodat het boven oudere regels wint en de publieke site niet raakt. */
+html body #appShell#appShell#appShell {
+  --app-card: #0f1617;
+  --app-card-shadow: 0 0 0 1px rgba(255, 255, 255, 0.035), 0 22px 48px -30px rgba(0, 0, 0, 0.85);
+  --app-soft: rgba(255, 255, 255, 0.055);
+  --app-soft-2: rgba(255, 255, 255, 0.09);
+  --app-row: rgba(255, 255, 255, 0.06);
+  background: radial-gradient(1100px 520px at 85% -10%, rgba(232, 202, 141, 0.1), transparent 62%),
+    radial-gradient(900px 600px at -10% 40%, rgba(232, 202, 141, 0.06), transparent 60%),
+    radial-gradient(900px 600px at 110% 95%, rgba(232, 202, 141, 0.05), transparent 60%) !important;
+  background-attachment: fixed !important;
+}
+html body.savour-light #appShell#appShell#appShell {
+  --app-card: #ffffff;
+  --app-card-shadow: 0 0 0 1px rgba(40, 30, 10, 0.045), 0 18px 44px -30px rgba(138, 106, 46, 0.32);
+  --app-soft: #f4efe4;
+  --app-soft-2: #ebe3d2;
+  --app-row: #eeeae3;
+  background: radial-gradient(1100px 520px at 85% -10%, rgba(232, 202, 141, 0.3), transparent 62%),
+    radial-gradient(900px 600px at -10% 40%, rgba(232, 202, 141, 0.2), transparent 60%),
+    radial-gradient(900px 600px at 110% 95%, rgba(232, 202, 141, 0.22), transparent 60%), #fff !important;
+  background-attachment: fixed !important;
+}
+/* Het grote kader om de inhoud weg. */
+html body #appShell#appShell#appShell .content {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+/* Kaarten en panelen: vlak met schaduw in plaats van een lijn. */
+html
+  body
+  #appShell#appShell#appShell
+  :is(.section-head.photo-band, .card, [class$='-card'], [class*='-card '], .panel, .settings-section),
+html body .modal:not(#_):not(#_):not(#_) .modalbox {
+  border-color: transparent !important;
+  box-shadow: var(--app-card-shadow, 0 22px 48px -30px rgba(0, 0, 0, 0.85)) !important;
+}
+html body #appShell#appShell#appShell :is(.card, [class$='-card'], [class*='-card '], .panel, .settings-section) {
+  background-color: var(--app-card) !important;
+  border-radius: 18px !important;
+}
+html body #appShell#appShell#appShell .section-head.photo-band {
+  border-radius: 20px !important;
+}
+html body .modal:not(#_):not(#_):not(#_) .modalbox {
+  border-radius: 20px !important;
+}
+/* Knoppen: zacht vlak, geen lijn; goud blijft goud. */
+html body #appShell#appShell#appShell .btn,
+html body .modal:not(#_):not(#_):not(#_) .btn {
+  border-color: transparent !important;
+  border-radius: 10px !important;
+}
+html body #appShell#appShell#appShell .btn:not(.gold):not(.active):not(.is-on):not(.danger),
+html body .modal:not(#_):not(#_):not(#_) .btn:not(.gold):not(.active):not(.is-on):not(.danger) {
+  background-color: var(--app-soft, rgba(255, 255, 255, 0.055)) !important;
+}
+html body #appShell#appShell#appShell .btn:not(.gold):not(.active):not(.is-on):not(.danger):hover,
+html body .modal:not(#_):not(#_):not(#_) .btn:not(.gold):not(.active):not(.is-on):not(.danger):hover {
+  background-color: var(--app-soft-2, rgba(255, 255, 255, 0.09)) !important;
+}
+/* Zoek- en invulvelden. */
+html body #appShell#appShell#appShell :is(#globalSearch, .mobile-recipe-search),
+html
+  body
+  #appShell#appShell#appShell
+  .content
+  :is(
+    input[type='text'],
+    input[type='search'],
+    input[type='email'],
+    input[type='number'],
+    input:not([type]),
+    textarea,
+    select
+  ),
+html
+  body
+  .modal
+  :is(
+    input[type='text'],
+    input[type='search'],
+    input[type='email'],
+    input[type='number'],
+    input:not([type]),
+    textarea,
+    select
+  ) {
+  border-color: transparent !important;
+  border-radius: 10px !important;
+  background-color: var(--app-soft, rgba(255, 255, 255, 0.055)) !important;
+}
+html body #appShell#appShell#appShell :is(input, textarea, select):focus,
+html body .modal:not(#_):not(#_):not(#_) :is(input, textarea, select):focus {
+  box-shadow: var(--sv-focus) !important;
+  outline: none !important;
+}
+/* Uitklapmenu's bovenin. */
+html body #appShell#appShell#appShell :is(.app-nav-drop, .lang-options) {
+  border-color: transparent !important;
+  border-radius: 16px !important;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 24px 60px -20px rgba(0, 0, 0, 0.7) !important;
+}
+html body.savour-light #appShell#appShell#appShell :is(.app-nav-drop, .lang-options) {
+  box-shadow:
+    0 0 0 1px rgba(40, 30, 10, 0.06),
+    0 24px 60px -24px rgba(138, 106, 46, 0.35) !important;
+}
+/* Lijnen tussen blokken en rijen: alleen nog een heel zachte scheiding. */
+html body #appShell#appShell#appShell :is(.folder-chips, .site-foot) {
+  border-color: transparent !important;
+}
+html body #appShell#appShell#appShell #recipeGrid,
+html body #appShell#appShell#appShell #recipeGrid > * {
+  border-color: var(--app-row) !important;
+}
+/* Schermen zelf zonder eigen vlak, zodat de gloed doorloopt. */
+html body #appShell#appShell#appShell .view,
+html body #appShell#appShell#appShell .view > .content {
+  background-color: transparent !important;
+}
+/* Receptpagina: omrekenknoppen, eigen factor, stapnummers, allergenen en het ⋯-menu. */
+html body #appShell#appShell#appShell :is(.rp-multipliers button, .rp-factor-own, .rp-allergens-toggle, .rp-icon-btn) {
+  border-color: transparent !important;
+  border-radius: 10px !important;
+}
+html
+  body
+  #appShell#appShell#appShell
+  :is(.rp-multipliers button:not(.is-on), .rp-factor-own:not(.is-on), .rp-allergens-toggle) {
+  background-color: var(--app-soft) !important;
+}
+html body #appShell#appShell#appShell .rp-factor-own input {
+  border-color: transparent !important;
+  background: transparent !important;
+}
+html body #appShell#appShell#appShell .rp-step-num {
+  border-color: transparent !important;
+  background-color: var(--app-soft) !important;
+}
+html body #appShell#appShell#appShell .rp-menu {
+  border-color: transparent !important;
+  border-radius: 14px !important;
+  box-shadow: var(--app-card-shadow) !important;
+  background-color: var(--app-card) !important;
+}
+html body #appShell#appShell#appShell > .main {
+  background: transparent !important;
+}
+/* Pop-ups staan buiten #appShell: dezelfde kleuren, en keuzerijen als zacht vlak. */
+html body .modal:not(#_):not(#_):not(#_) {
+  --app-card: #0f1617;
+  --app-card-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04), 0 30px 70px -30px rgba(0, 0, 0, 0.9);
+  --app-soft: rgba(255, 255, 255, 0.055);
+  --app-soft-2: rgba(255, 255, 255, 0.09);
+}
+html body.savour-light .modal:not(#_):not(#_):not(#_) {
+  --app-card: #ffffff;
+  --app-card-shadow: 0 0 0 1px rgba(40, 30, 10, 0.05), 0 30px 70px -30px rgba(138, 106, 46, 0.4);
+  --app-soft: #f4efe4;
+  --app-soft-2: #ebe3d2;
+}
+html body .modal:not(#_):not(#_):not(#_) :is([class$='-item'], [class*='-item ']) {
+  border-color: transparent !important;
+  border-radius: 12px !important;
+  background-color: var(--app-soft) !important;
+}
+html body .modal:not(#_):not(#_):not(#_) :is([class$='-item'], [class*='-item ']):hover {
+  background-color: var(--app-soft-2) !important;
+}
+/* Keukenteam-scherm: mappen en MEP-lijsten als kaart, zoekveld als zacht vlak. "Nieuw" blijft gestippeld. */
+html body #appShell#appShell#appShell .kt-folder:not(.is-new) {
+  border-color: transparent !important;
+  border-radius: 18px !important;
+  background-color: var(--app-card) !important;
+  box-shadow: var(--app-card-shadow) !important;
+}
+html body #appShell#appShell#appShell .kt-folder.is-new {
+  border-radius: 18px !important;
+}
+html body #appShell#appShell#appShell .kt-search {
+  border-color: transparent !important;
+  border-radius: 12px !important;
+  background-color: var(--app-soft) !important;
+}
+html body #appShell#appShell#appShell .savour-v13-list {
+  border-color: var(--app-row) !important;
+}

@@ -62,7 +62,7 @@ export const PATISSERIE_POST = {
       ],
       [
         'Wat kost het?',
-        'Gratis tot 100 recepten. [Savour Pro](/savour-pro) kost €2,99 per maand of €29,99 per jaar, met onbeperkt recepten, allergenen, AI voor foto’s en printen met je logo. Nieuwe accounts krijgen 7 dagen Pro gratis. Meer op [Voor patissiers en banketbakkers](/voor-patissiers-en-banketbakkers).'
+        'Gratis tot 100 recepten. [Savour Pro](/savour-pro) kost €2,99 per maand, €8,49 per 3 maanden of €29,99 per jaar, met onbeperkt recepten, allergenen, AI voor foto’s en printen met je logo. Nieuwe accounts krijgen 7 dagen Pro gratis. Meer op [Voor patissiers en banketbakkers](/voor-patissiers-en-banketbakkers).'
       ]
     ],
     outro: 'Deze uitleg beschrijft Savour zoals het nu live staat. Mis je iets in de patisserie? Vertel het in de Community.'
@@ -117,7 +117,7 @@ export const PATISSERIE_POST = {
       ],
       [
         'What does it cost?',
-        'Free up to 100 recipes. [Savour Pro](/en/pro) costs €2.99 per month or €29.99 per year, with unlimited recipes, allergens, AI for photos and printing with your logo. New accounts get 7 days of Pro for free. More on [For pastry chefs and bakers](/en/for-pastry-chefs-and-bakers).'
+        'Free up to 100 recipes. [Savour Pro](/en/pro) costs €2.99 per month, €8.49 per 3 months or €29.99 per year, with unlimited recipes, allergens, AI for photos and printing with your logo. New accounts get 7 days of Pro for free. More on [For pastry chefs and bakers](/en/for-pastry-chefs-and-bakers).'
       ]
     ],
     outro: 'This explains Savour as it is live today. Missing something in pastry? Tell us in the Community.'
@@ -175,7 +175,7 @@ export const PATISSERIE_POST_DE = {
       ],
       [
         'Was kostet es?',
-        'Kostenlos bis 100 Rezepte. [Savour Pro](/de/preise) kostet 2,99 € pro Monat oder 29,99 € pro Jahr, mit unbegrenzt Rezepten, Allergenen, KI für Fotos und Drucken mit deinem Logo. Neue Konten bekommen 7 Tage Pro gratis. Mehr unter [Für Patissiers und Konditoren](/de/fuer-patissiers-und-konditoren).'
+        'Kostenlos bis 100 Rezepte. [Savour Pro](/de/preise) kostet 2,99 € pro Monat, 8,49 € pro 3 Monate oder 29,99 € pro Jahr, mit unbegrenzt Rezepten, Allergenen, KI für Fotos und Drucken mit deinem Logo. Neue Konten bekommen 7 Tage Pro gratis. Mehr unter [Für Patissiers und Konditoren](/de/fuer-patissiers-und-konditoren).'
       ]
     ],
     outro: 'Diese Erklärung beschreibt Savour, wie es jetzt live ist. Fehlt dir etwas in der Patisserie? Sag es in der Community.'
@@ -233,7 +233,7 @@ export const PATISSERIE_POST_ES = {
       ],
       [
         '¿Cuánto cuesta?',
-        'Gratis hasta 100 recetas. [Savour Pro](/es/precios) cuesta 2,99 € al mes o 29,99 € al año, con recetas ilimitadas, alérgenos, IA para fotos e impresión con tu logo. Las cuentas nuevas tienen 7 días de Pro gratis. Más en [Para pasteleros y reposteros](/es/para-pasteleros-y-reposteros).'
+        'Gratis hasta 100 recetas. [Savour Pro](/es/precios) cuesta 2,99 € al mes, 8,49 € cada 3 meses o 29,99 € al año, con recetas ilimitadas, alérgenos, IA para fotos e impresión con tu logo. Las cuentas nuevas tienen 7 días de Pro gratis. Más en [Para pasteleros y reposteros](/es/para-pasteleros-y-reposteros).'
       ]
     ],
     outro: 'Esta explicación describe Savour tal como está ahora. ¿Te falta algo en pastelería? Cuéntalo en la Comunidad.'
@@ -291,7 +291,7 @@ export const PATISSERIE_POST_FR = {
       ],
       [
         'Combien ça coûte ?',
-        'Gratuit jusqu’à 100 recettes. [Savour Pro](/fr/tarifs) coûte 2,99 € par mois ou 29,99 € par an, avec recettes illimitées, allergènes, IA pour les photos et impression avec ton logo. Les nouveaux comptes ont 7 jours de Pro offerts. Plus sur [Pour les pâtissiers et boulangers](/fr/pour-patissiers-et-boulangers).'
+        'Gratuit jusqu’à 100 recettes. [Savour Pro](/fr/tarifs) coûte 2,99 € par mois, 8,49 € par 3 mois ou 29,99 € par an, avec recettes illimitées, allergènes, IA pour les photos et impression avec ton logo. Les nouveaux comptes ont 7 jours de Pro offerts. Plus sur [Pour les pâtissiers et boulangers](/fr/pour-patissiers-et-boulangers).'
       ]
     ],
     outro: 'Cette explication décrit Savour tel qu’il est en ligne aujourd’hui. Il te manque quelque chose en pâtisserie ? Dis-le dans la Communauté.'
