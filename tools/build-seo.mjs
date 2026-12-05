@@ -51,7 +51,12 @@ import { PATISSERIE_AUDIENCE, PATISSERIE_RICH } from './site-patisserie.mjs';
 import { CATERING_AUDIENCE, CATERING_RICH } from './site-catering.mjs';
 import { MEP_POST, MEP_POST_DE, MEP_POST_ES, MEP_POST_FR } from './site-blog-mep.mjs';
 import { BAR_POST, BAR_POST_DE, BAR_POST_ES, BAR_POST_FR } from './site-blog-bar.mjs';
-import { PATISSERIE_POST, PATISSERIE_POST_DE, PATISSERIE_POST_ES, PATISSERIE_POST_FR } from './site-blog-patisserie.mjs';
+import {
+  PATISSERIE_POST,
+  PATISSERIE_POST_DE,
+  PATISSERIE_POST_ES,
+  PATISSERIE_POST_FR
+} from './site-blog-patisserie.mjs';
 import { CATERING_POST, CATERING_POST_DE, CATERING_POST_ES, CATERING_POST_FR } from './site-blog-catering.mjs';
 import {
   ALLERGEN_RULES_POST,
@@ -134,7 +139,19 @@ POSTS.unshift(
   PRICE_POST,
   ALLERGEN_RULES_POST,
   RECIPE_SHEET_POST,
-  CATERING_POST, PATISSERIE_POST, BAR_POST, MEP_POST, FOODCOST_CALC_POST, COMMUNITY_POST, AI_POST, FOODCOST_POST, COST_POST, NUMBERS_POST, ALLERGEN_POST, ...BLOG);
+  CATERING_POST,
+  PATISSERIE_POST,
+  BAR_POST,
+  MEP_POST,
+  FOODCOST_CALC_POST,
+  COMMUNITY_POST,
+  AI_POST,
+  FOODCOST_POST,
+  COST_POST,
+  NUMBERS_POST,
+  ALLERGEN_POST,
+  ...BLOG
+);
 
 const ROOT = new URL('../', import.meta.url);
 
@@ -162,7 +179,8 @@ const ROOT = new URL('../', import.meta.url);
   for (const p of POSTS) if (map[p.en.slug]) p.date = map[p.en.slug];
   // Ingepland: een artikel met een datum na vandaag (Amsterdam) komt nog niet op de site. Testen of covers maken vóór
   // die dag: BLOG_TODAY=2026-11-24 node tools/build-seo.mjs (daarna gewoon opnieuw bouwen zonder BLOG_TODAY).
-  const today = process.env.BLOG_TODAY || new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Amsterdam' }).format(new Date());
+  const today =
+    process.env.BLOG_TODAY || new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Amsterdam' }).format(new Date());
   for (let i = POSTS.length - 1; i >= 0; i--)
     if (POSTS[i].date > today) {
       console.log(`Ingepland, nog niet gepubliceerd: ${POSTS[i].nl.slug} (${POSTS[i].date})`);
@@ -486,7 +504,8 @@ for (const [slug, langs] of Object.entries(BLOG_NU)) {
     POSTS.find(q => q.en.slug === slug),
     `blog ${slug} (tools/site-blog-nu.mjs)`
   );
-  for (const [lang, sec] of Object.entries(langs)) richNeed(p[lang], `${slug} ${lang}`).sections.push(richMap(sec, lang));
+  for (const [lang, sec] of Object.entries(langs))
+    richNeed(p[lang], `${slug} ${lang}`).sections.push(richMap(sec, lang));
 }
 // Afbeeldingen bij de artikelen (tools/blog-beelden/<artikel>.json, getekend met tools/blog-beelden.py): elke afbeelding
 // komt onder de sectie met de Nederlandse kop uit "after", in elke taal op dezelfde plek.
@@ -504,7 +523,8 @@ for (const [slug, langs] of Object.entries(BLOG_NU)) {
       if (i < 0) throw new Error(`tools/blog-beelden/${key}.json: kop "${img.after}" niet gevonden in ${key}`);
       LANGS.forEach((lang, li) => {
         const file = `assets/blog/${key}/${img.name}-${lang}.png`;
-        if (!fs.existsSync(new URL(file, ROOT))) throw new Error(`Afbeelding ontbreekt: ${file} (draai py -3 tools/blog-beelden.py)`);
+        if (!fs.existsSync(new URL(file, ROOT)))
+          throw new Error(`Afbeelding ontbreekt: ${file} (draai py -3 tools/blog-beelden.py)`);
         richNeed(p[lang].sections[i], `${key} sectie ${i} (${lang})`).push({
           shot: `/${file}?v=${fs.statSync(new URL(file, ROOT)).size}`,
           alt: img.alt[li],
@@ -519,46 +539,46 @@ for (const [slug, langs] of Object.entries(BLOG_NU)) {
 // Beschrijving van de keukenfoto's, voor zoekmachines en schermlezers.
 const PHOTO_ALT = {
   patisserieWeegschaal: {
-    nl: "Bloem op de weegschaal tussen suiker, boter, eidooiers en vanille",
-    en: "Flour on the scale between sugar, butter, egg yolks and vanilla",
-    de: "Mehl auf der Waage zwischen Zucker, Butter, Eigelb und Vanille",
-    es: "Harina en la báscula entre azúcar, mantequilla, yemas y vainilla",
-    fr: "De la farine sur la balance entre sucre, beurre, jaunes d’œuf et vanille"
+    nl: 'Bloem op de weegschaal tussen suiker, boter, eidooiers en vanille',
+    en: 'Flour on the scale between sugar, butter, egg yolks and vanilla',
+    de: 'Mehl auf der Waage zwischen Zucker, Butter, Eigelb und Vanille',
+    es: 'Harina en la báscula entre azúcar, mantequilla, yemas y vainilla',
+    fr: 'De la farine sur la balance entre sucre, beurre, jaunes d’œuf et vanille'
   },
   patisserieViennoiserie: {
-    nl: "Croissants en brioches op een bakplaat",
-    en: "Croissants and brioches on a baking tray",
-    de: "Croissants und Brioches auf einem Backblech",
-    es: "Cruasanes y brioches en una bandeja de horno",
-    fr: "Croissants et brioches sur une plaque de cuisson"
+    nl: 'Croissants en brioches op een bakplaat',
+    en: 'Croissants and brioches on a baking tray',
+    de: 'Croissants und Brioches auf einem Backblech',
+    es: 'Cruasanes y brioches en una bandeja de horno',
+    fr: 'Croissants et brioches sur une plaque de cuisson'
   },
   cateringBuffet: {
-    nl: "Gastronormbakken met groenten, vlees en granen voor een event",
-    en: "Gastronorm trays with vegetables, meat and grains for an event",
-    de: "Gastronormbehälter mit Gemüse, Fleisch und Getreide für ein Event",
-    es: "Bandejas gastronorm con verduras, carne y cereales para un evento",
-    fr: "Bacs gastronormes avec légumes, viande et céréales pour un événement"
+    nl: 'Gastronormbakken met groenten, vlees en granen voor een event',
+    en: 'Gastronorm trays with vegetables, meat and grains for an event',
+    de: 'Gastronormbehälter mit Gemüse, Fleisch und Getreide für ein Event',
+    es: 'Bandejas gastronorm con verduras, carne y cereales para un evento',
+    fr: 'Bacs gastronormes avec légumes, viande et céréales pour un événement'
   },
   cateringPass: {
-    nl: "Een kok vinkt een prep-lijst af bij de borden",
-    en: "A cook ticks off a prep list next to the plates",
-    de: "Ein Koch hakt eine MEP-Liste neben den Tellern ab",
-    es: "Un cocinero marca una lista MEP junto a los platos",
-    fr: "Un cuisinier coche une liste MEP à côté des assiettes"
+    nl: 'Een kok vinkt een prep-lijst af bij de borden',
+    en: 'A cook ticks off a prep list next to the plates',
+    de: 'Ein Koch hakt eine MEP-Liste neben den Tellern ab',
+    es: 'Un cocinero marca una lista MEP junto a los platos',
+    fr: 'Un cuisinier coche une liste MEP à côté des assiettes'
   },
   baristaHero: {
-    nl: "Een barista schenkt latte-art in een cappuccino",
-    en: "A barista pours latte art into a cappuccino",
-    de: "Ein Barista gießt Latte Art in einen Cappuccino",
-    es: "Un barista vierte latte art en un capuchino",
-    fr: "Un barista verse un latte art dans un cappuccino"
+    nl: 'Een barista schenkt latte-art in een cappuccino',
+    en: 'A barista pours latte art into a cappuccino',
+    de: 'Ein Barista gießt Latte Art in einen Cappuccino',
+    es: 'Un barista vierte latte art en un capuchino',
+    fr: 'Un barista verse un latte art dans un cappuccino'
   },
   baristaSiropen: {
-    nl: "Siroopflessen met pompjes, havermelk en een iced latte",
-    en: "Syrup bottles with pumps, oat milk and an iced latte",
-    de: "Sirupflaschen mit Pumpen, Hafermilch und ein Iced Latte",
-    es: "Botellas de sirope con dosificador, leche de avena y un iced latte",
-    fr: "Bouteilles de sirop avec pompes, lait d’avoine et un iced latte"
+    nl: 'Siroopflessen met pompjes, havermelk en een iced latte',
+    en: 'Syrup bottles with pumps, oat milk and an iced latte',
+    de: 'Sirupflaschen mit Pumpen, Hafermilch und ein Iced Latte',
+    es: 'Botellas de sirope con dosificador, leche de avena y un iced latte',
+    fr: 'Bouteilles de sirop avec pompes, lait d’avoine et un iced latte'
   },
   barBatch: {
     nl: 'Een bartender schenkt een gebatchte cocktail in flessen',
@@ -1061,6 +1081,29 @@ const SHOT_ALT = {
   es: ['Biblioteca de recetas en Savour en un portátil', 'Pantalla de receta en Savour en un móvil'],
   fr: ['Bibliothèque de recettes Savour sur un ordinateur portable', 'Écran de recette Savour sur un téléphone']
 };
+// Kleine animatie in de telefoon bovenaan de startpagina (css/site.css, .hl): het echte marshmallow-kladje wordt
+// gelezen, het recept verschijnt regel voor regel, de kok tikt op 2× en alle hoeveelheden verdubbelen, en het recept
+// is opgeslagen. De inhoud komt uit hetzelfde recept als het kladje-duo (tools/site-kladje.mjs); 2× is gewoon het dubbele.
+// Wie minder beweging wil (prefers-reduced-motion) ziet de gewone schermafbeelding.
+const HERO_LIVE = {
+  nl: { reading: 'De Savour-lezer leest het kladje', saved: 'Opgeslagen in je receptenboek' },
+  en: { reading: 'The Savour reader reads the note', saved: 'Saved to your recipe book' },
+  de: { reading: 'Der Savour-Leser liest die Notiz', saved: 'In deinem Rezeptbuch gespeichert' },
+  es: { reading: 'El lector de Savour lee la nota', saved: 'Guardado en tu recetario' },
+  fr: { reading: 'Le lecteur Savour lit la note', saved: 'Enregistré dans ton livre de recettes' }
+};
+function heroLive(lang) {
+  const k = KLADJE_REAL[lang];
+  const t = HERO_LIVE[lang];
+  const fmt = n => n.toLocaleString(lang === 'en' ? 'en-GB' : lang);
+  const line = (txt, i) => {
+    const m = String(txt).match(/^(\d+(?:[.,]\d+)?)(.*)$/);
+    if (!m) return `<li style="--i:${i}">${esc(txt)}</li>`;
+    const n = Number(m[1].replace(',', '.'));
+    return `<li style="--i:${i}"><span class="hl-q"><span class="hl-q1">${esc(m[1])}</span><span class="hl-q2">${esc(fmt(n * 2))}</span></span>${esc(m[2])}</li>`;
+  };
+  return `<div class="hl" aria-hidden="true"><div class="hl-bar" translate="no">SAVOUR</div><div class="hl-scan"><img src="/assets/kladjes/marshmallow-kladje.jpg" alt="" width="1100" height="972" loading="lazy"><i class="hl-beam"></i><span class="hl-reading">${esc(t.reading)}</span></div><div class="hl-recipe"><small>${esc(k.meta)}</small><b translate="no">${esc(k.title)}</b><div class="hl-chips"><span>1×</span><span class="hl-c2">2×</span><span>3×</span><span>4×</span></div><em>${esc(k.ingredientsTitle)}</em><ul>${k.ingredients.map(line).join('')}</ul></div><span class="hl-tap"></span><div class="hl-toast">✓ ${esc(t.saved)}</div></div>`;
+}
 // Strook met live cijfers onder de opening; js/site.js vult de getallen via /api/admin?cijfers=1.
 // Zonder antwoord (offline, fout) blijft de strook verborgen: er staan nooit verzonnen getallen.
 const FIGURES = {
@@ -1137,7 +1180,7 @@ function homeBody(lang, inApp) {
   return `<section class="site-hero${HERO_PHOTO ? ' has-photo' : ''}"${HERO_PHOTO ? ` style="--hero-photo:url('${HERO_PHOTO}')"` : ''}><div class="site-wrap">
 <div><h1>${esc(h.h1)}</h1><p class="site-lead">${esc(n.lead)}</p><p class="site-proof">${esc(h.proof)}</p>
 <div class="site-cta-row"><a class="site-btn solid" href="${q}?auth=signup" data-auth="signup">${u.start}</a><a class="site-btn" href="${q}?demo=1" data-demo>${u.demo}</a></div><p class="site-note" style="margin-top:10px">${esc(u.demoNote)}</p></div>
-<div class="hero-shots"><div class="hero-laptop"><img src="/assets/app/bibliotheek-${lang}.jpg" alt="${esc(SHOT_ALT[lang][0])}" width="1440" height="900"></div><div class="hero-phone"><img src="/assets/app/recept-${lang}.jpg" alt="${esc(SHOT_ALT[lang][1])}" width="520" height="1125"></div></div>
+<div class="hero-shots"><div class="hero-laptop"><img src="/assets/app/bibliotheek-${lang}.jpg" alt="${esc(SHOT_ALT[lang][0])}" width="1440" height="900"></div><div class="hero-phone hero-live"><img src="/assets/app/recept-${lang}.jpg" alt="${esc(SHOT_ALT[lang][1])}" width="520" height="1125">${heroLive(lang)}</div></div>
 </div></section>
 <section class="site-section"><div class="site-wrap"><div class="site-two"><h2 class="reveal">${esc(KLADJE_REAL[lang].heading)}</h2><div>${h.story.map(p => `<p>${esc(p)}</p>`).join('')}<p><a class="site-link" href="${href(STORY[lang].slug)}">${esc(h.storyLink)}</a></p></div></div>${kladje(lang, true)}</div></section>
 <section class="site-section tint"><div class="site-wrap"><h2 class="reveal">${esc(h.featuresTitle)}</h2>${rows(REZEPTUR_PAGE[lang] ? [...homeFeatures, { [lang]: { slug: REZEPTUR_PAGE[lang].slug, menu: REZEPTUR_PAGE[lang].crumb, short: REZEPTUR_PAGE[lang].homeLink } }] : homeFeatures, lang)}</div></section>
@@ -1426,7 +1469,7 @@ const BLOG_PHOTO = {
   'receptendatabase-in-de-cloud': 'blogDatabase',
   'receptenmap-laten-overzetten': 'blogLatenOverzetten',
   'receptenmappen-indelen-voorbeelden': 'blogMappenIndelen',
-  'roadmap': 'blogRoadmap',
+  roadmap: 'blogRoadmap',
   'rommelige-receptenmap-ordenen': 'blogOrdenenMetAi',
   'savour-paprika-meez-galley-vergelijken': 'blogVergelijken',
   'standaardrecepturen-in-de-keuken': 'blogStandaardrecepturen',
@@ -1475,7 +1518,8 @@ const PAGE_PHOTO = {
   gids: 'bloemenveld',
   contact: 'pageContact'
 };
-const blogPhoto = (p, n) => p.photo || BLOG_PHOTO[p.nl.slug.replace(/^blog\//, '')] || BLOG_PHOTOS[n % BLOG_PHOTOS.length];
+const blogPhoto = (p, n) =>
+  p.photo || BLOG_PHOTO[p.nl.slug.replace(/^blog\//, '')] || BLOG_PHOTOS[n % BLOG_PHOTOS.length];
 const BLOG_PHOTOS = ['wortels', 'uien', 'keuken', 'eend', 'brigade', 'hout'];
 // Coverafbeelding per blogartikel en taal (tools/blog-afbeeldingen.py): titel, onderwerp en het Savour-logo onderin.
 // In het blogoverzicht en als deelafbeelding, niet bovenaan het artikel zelf. Zonder bestand: geen cover.
