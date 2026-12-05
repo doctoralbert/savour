@@ -1048,6 +1048,8 @@ body.savour-light .print-sheet-frame {
   }
   #appShell .app-site-foot {
     display: block;
+    /* .site krijgt elders de hoogte van een hele pagina; de footer alleen zo hoog als zijn inhoud. */
+    min-height: 0;
     margin-top: 40px;
     background: transparent;
   }
