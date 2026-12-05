@@ -5408,3 +5408,242 @@ html.site-light .fc-kicker {
     display: none;
   }
 }
+
+/* ==== Test (2026-12-05): prijspagina in de lichte modus in een strakkere, zakelijke stijl: wit met blauw,
+   lettertype Inter, geen kaders om de blokken. Alleen op de pagina met de prijskaarten (.pp). Bevalt het, dan
+   gaat de hele site zo. ==== */
+html.site-light .site:has(.pp) {
+  --paper: #ffffff;
+  --paper-2: #f7f8ff;
+  --ink: #030304;
+  --ink-2: #666668;
+  --ink-3: #8b8b90;
+  --line: #eaeaeb;
+  --gold: #3355ff;
+  --gold-soft: #3355ff;
+  --serif: 'Inter', Arial, sans-serif;
+  --sans: 'Inter', Arial, sans-serif;
+  background: #ffffff;
+  font-family: var(--sans);
+}
+html.site-light .site:has(.pp) .site-header {
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom-color: #eaeaeb;
+}
+html.site-light .site:has(.pp) :is(h1, h2, h3, .page-h1) {
+  font-family: var(--sans);
+  font-weight: 600;
+  color: #030304;
+}
+html.site-light .site:has(.pp) .site-btn.solid {
+  background: #030304;
+  border-color: #030304;
+  color: #fff;
+  border-radius: 10px;
+}
+html.site-light .site:has(.pp) .site-btn.solid:hover {
+  background: #3355ff;
+  border-color: #3355ff;
+}
+
+/* Bovenaan: geen foto, gecentreerd, grote strakke kop. */
+html.site-light .site:has(.pp) .site-page-head.has-photo {
+  padding: 88px 0 20px;
+  margin-bottom: 0;
+  text-align: center;
+}
+html.site-light .site:has(.pp) .site-page-head.has-photo::before,
+html.site-light .site:has(.pp) .site-page-head.has-photo::after,
+html.site-light .site:has(.pp) .site-page-head .photo-mark {
+  display: none;
+}
+html.site-light .site:has(.pp) .site-page-head h1 {
+  font-size: clamp(40px, 5.4vw, 64px);
+  line-height: 1.06;
+  letter-spacing: -0.048em;
+  text-shadow: none;
+  color: #030304;
+}
+html.site-light .site:has(.pp) .site-page-head .site-lead {
+  margin: 20px auto 0;
+  max-width: 640px;
+  font-size: 19px;
+  line-height: 1.65;
+  color: #666668;
+}
+
+/* De drie beloftes: geen kaart met kader, maar rustige regels met een vinkje. */
+html.site-light .site:has(.pp) .feat-band {
+  margin-top: 0;
+  padding: 18px 0 12px;
+}
+html.site-light .site:has(.pp) .feat-band ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 36px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+html.site-light .site:has(.pp) .feat-band li,
+html.site-light .site:has(.pp) .feat-band li + li {
+  position: relative;
+  max-width: 260px;
+  padding: 0 0 0 26px;
+  border: 0;
+  text-align: left;
+}
+html.site-light .site:has(.pp) .feat-band li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 3px;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  background: #3355ff;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 4 4L19 6'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 4 4L19 6'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+html.site-light .site:has(.pp) .feat-band li::after {
+  display: none;
+}
+html.site-light .site:has(.pp) .feat-band b {
+  margin: 0 0 2px;
+  font: 600 14px/1.4 var(--sans);
+  color: #030304;
+}
+html.site-light .site:has(.pp) .feat-band span {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #666668;
+}
+
+/* Proefweek: gewone tekst, geen omlijnd blok. */
+html.site-light .site:has(.pp) .site-prose .pro-trial-note {
+  max-width: 680px;
+  margin: 18px auto 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #666668;
+}
+html.site-light .site:has(.pp) .site-prose .pro-trial-note strong {
+  color: #030304;
+}
+
+/* Periodeknop. */
+html.site-light .site:has(.pp) .pp-period {
+  padding: 5px;
+  gap: 2px;
+  border: 0;
+  border-radius: 14px;
+  background: #eef0f6;
+}
+html.site-light .site:has(.pp) .pp-period label {
+  padding: 9px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 550;
+  color: #666668;
+  opacity: 1;
+}
+html.site-light .site:has(.pp) .pp-period label:has(input:checked) {
+  background: #fff;
+  color: #030304;
+  box-shadow: 0 3px 10px rgba(3, 3, 4, 0.06);
+}
+html.site-light .site:has(.pp) .pp-period em,
+html.site-light .site:has(.pp) .pp-period label:has(input:checked) em {
+  color: #3355ff;
+  opacity: 1;
+  letter-spacing: 0.02em;
+}
+
+/* Prijskaarten. */
+html.site-light .site:has(.pp) .pp-cards {
+  gap: 18px;
+}
+html.site-light .site:has(.pp) .pp-card {
+  padding: 30px 24px 26px;
+  border: 1px solid #eaeaeb;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 18px 44px -34px rgba(51, 85, 255, 0.35);
+}
+html.site-light .site:has(.pp) .pp-card.is-featured {
+  border: 2px solid #3355ff;
+  background: #fff;
+  box-shadow: 0 18px 40px -28px rgba(3, 3, 4, 0.22);
+}
+html.site-light .site:has(.pp) .pp-badge {
+  left: 22px;
+  background: #3355ff;
+  color: #fff;
+}
+html.site-light .site:has(.pp) .pp .pp-card h3 {
+  font: 600 22px/1.1 var(--sans);
+  letter-spacing: -0.035em;
+}
+html.site-light .site:has(.pp) .pp .pp-intro {
+  opacity: 1;
+  color: #666668;
+  font-size: 14px;
+}
+html.site-light .site:has(.pp) .pp .pp-amount strong {
+  font: 650 50px/1 var(--sans);
+  letter-spacing: -0.065em;
+  color: #030304;
+}
+html.site-light .site:has(.pp) .pp .pp-amount span,
+html.site-light .site:has(.pp) .pp .pp-bill,
+html.site-light .site:has(.pp) .pp .pp-person {
+  opacity: 1;
+  color: #666668;
+  font-size: 14px;
+}
+html.site-light .site:has(.pp) .pp .pp-save {
+  color: #3355ff;
+}
+html.site-light .site:has(.pp) .pp .pp-features {
+  border-top-color: #eaeaeb;
+  color: #030304;
+}
+html.site-light .site:has(.pp) .pp .pp-features li::before {
+  color: #3355ff;
+}
+
+/* Overige blokken op de pagina: lichte vlakken zonder randen. */
+html.site-light .site:has(.pp) .site-prose .pro-explain p {
+  border: 0;
+  border-radius: 16px;
+  background: #f7f8ff;
+}
+html.site-light .site:has(.pp) .site-faq details {
+  border-color: #eaeaeb;
+}
+html.site-light .site:has(.pp) .site-prose a {
+  color: #3355ff;
+}
+html.site-light .site:has(.pp) :is(.site-logo, .site-mm-logo) {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+@media (max-width: 560px) {
+  html.site-light .site:has(.pp) .pp-period label {
+    padding: 8px 11px;
+    font-size: 13.5px;
+  }
+  html.site-light .site:has(.pp) .site-page-head.has-photo {
+    padding-top: 56px;
+  }
+  html.site-light .site:has(.pp) .feat-band ul {
+    justify-content: flex-start;
+  }
+}
