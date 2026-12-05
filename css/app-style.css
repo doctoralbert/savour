@@ -2243,8 +2243,34 @@ h2.has-help .help-btn {
 body.savour-werkvloer #nav > *:not(#sharedNav):not([data-install-app]):not([onclick="go('settings')"]) {
   display: none !important;
 }
-body.savour-werkvloer .mobile-bottom-nav {
+/* Alleen wat een medewerker nodig heeft: geen eigen recepten toevoegen, geen Pro, geen eigen mappen of categorieën. */
+body.savour-werkvloer #recipes .recipe-page-actions,
+body.savour-werkvloer #recipeProHint,
+body.savour-werkvloer #conceptBar,
+body.savour-werkvloer #startChecklist,
+body.savour-werkvloer #folders .section-head > .btn,
+body.savour-werkvloer #settings [data-settings-tab='plan'],
+body.savour-werkvloer #settings [data-settings-tab='logo'],
+body.savour-werkvloer #settings [data-settings-tab='categories'],
+body.savour-werkvloer #settings [data-settings-tab='cleanup'],
+body.savour-werkvloer #settings .field:has(#accountOrganization),
+body.savour-werkvloer #settings .field:has(#accountEmail),
+body.savour-werkvloer #settings .panel:has([onclick='printAllRecipes()']),
+body.savour-werkvloer #settings .help-reader-panel,
+body.savour-werkvloer #settings .invite-panel {
   display: none !important;
+}
+/* Knoppen onderin op de telefoon (syncWerkvloerMode): de naam van de zaak mag over twee regels. */
+.mobile-bottom-nav[data-floor] button small {
+  white-space: normal;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  text-align: center;
+  line-height: 1.15;
+  hyphens: auto;
+  max-width: 100%;
 }
 
 /* Eigen omrekenknoppen (Instellingen → Weergave en teaminstellingen) */

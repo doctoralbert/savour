@@ -109,34 +109,35 @@ function appMenuData() {
   ];
 }
 
-// Werkvloer: het menu van een medewerker die alleen het keukenteam ziet. Eén knop met de naam van de zaak
-// ("IJsboerinneke receptenmappen") met daaronder de mappen, de MEP-lijsten als het team die gebruikt, en Instellingen.
+// Werkvloer: het menu van een medewerker die alleen het keukenteam ziet. Drie knoppen met de naam van de zaak:
+// "Kasteel Maurick recepten" (de bibliotheek zoals in gewoon Savour), "Kasteel Maurick receptenmappen" en
+// "Kasteel Maurick" (de teampagina). De MEP-lijsten alleen als het team die gebruikt, en Mijn Savour.
 function werkvloerMenuData(m, active, item, showInstall) {
   const mid = escJs(m.id);
+  const direct = (id, title, action, on, ico) => ({
+    id,
+    title,
+    on,
+    direct: action,
+    items: [item(action, title, '', on, ico)]
+  });
   return [
-    {
-      id: 'werkvloer',
-      title: `${m.name} ${t('receptenmappen')}`,
-      intro: t('Alle recepten van de zaak.'),
-      on: ['shared', 'sharedFolderDetail', 'detail'].includes(active),
-      items: [
-        item(`openShared('${mid}')`, t('Alle recepten'), '', active === 'shared', 'book'),
-        ...(m.folders || [])
-          .filter(f => !f.archived)
-          .map(f => item(`openSharedFolder('${mid}','${escJs(f.id)}')`, f.name, '', false, 'folder'))
-      ]
-    },
-    ...(teamMepOn(m)
-      ? [
-          {
-            id: 'tools',
-            title: t('MEP-lijsten'),
-            on: active === 'mep',
-            direct: "go('mep')",
-            items: []
-          }
-        ]
-      : []),
+    direct(
+      'floorRecipes',
+      `${m.name} ${t('recepten')}`,
+      "go('recipes')",
+      ['recipes', 'detail'].includes(active),
+      'book'
+    ),
+    direct(
+      'floorFolders',
+      `${m.name} ${t('receptenmappen')}`,
+      "go('folders')",
+      ['folders', 'sharedFolderDetail'].includes(active),
+      'folder'
+    ),
+    direct('floorTeam', m.name, `openShared('${mid}')`, active === 'shared', 'users'),
+    ...(teamMepOn(m) ? [direct('tools', t('MEP-lijsten'), "go('mep')", active === 'mep', 'list')] : []),
     {
       id: 'mine',
       title: t('Mijn Savour'),
@@ -161,8 +162,10 @@ function appMenuGroupBadge(g) {
 }
 
 function appMenuAccount() {
-  const name = (account?.name || '').trim() || (demoMode ? 'Demo' : currentUser?.email || '');
-  const mail = demoMode ? t('Demo account · niets wordt opgeslagen') : currentUser?.email || '';
+  // Een medewerker met een inlognaam ziet die naam, niet het interne adres (js/features/shared-maps.js).
+  const login = memberLoginLabel(currentUser?.email || '');
+  const name = (account?.name || '').trim() || (demoMode ? 'Demo' : login);
+  const mail = demoMode ? t('Demo account · niets wordt opgeslagen') : login;
   return { name, mail, initial: (name[0] || 'S').toUpperCase(), photo: account?.photo || '' };
 }
 
@@ -193,16 +196,25 @@ function renderAppMenu() {
   const me = appMenuAccount();
   const accountHtml = `<div class="app-mm-account"><button type="button" class="app-mm-me" onclick="go('settings')"><span class="app-mm-avatar" aria-hidden="true">${appMenuAvatar(me)}</span><span><b>${esc(me.name)}</b><small>${esc(me.mail)}</small></span></button><button type="button" class="app-mm-logout" onclick="logout()">${esc(t('Uitloggen'))}</button></div>`;
   const search = `<button type="button" class="app-mm-search" onclick="openMobileSearch()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>${esc(t('Zoek in al je recepten...'))}</button>`;
+  // Een knop zonder uitklaplijst (werkvloer) staat als één regel in het menu.
+  const directHtml = g =>
+    `<div class="app-mm-group is-direct"><ul>${g.items
+      .map(
+        x =>
+          `<li><button type="button" class="${x.active ? 'is-active' : ''}" onclick="${x.action}"><i class="app-mm-ico" aria-hidden="true">${x.icon ? icon(x.icon, { size: 18 }) : ''}</i><b>${esc(x.title)}</b></button></li>`
+      )
+      .join('')}</ul></div>`;
   const groups = appMenuData()
-    .map(
-      g =>
-        `<details class="app-mm-group"><summary>${esc(g.title)}${appMenuBadge(appMenuGroupBadge(g))}</summary><ul>${g.items
-          .filter(x => !x.desk)
-          .map(
-            x =>
-              `<li><button type="button" class="${x.active ? 'is-active' : ''}" onclick="${x.action}"><i class="app-mm-ico" aria-hidden="true">${x.icon ? icon(x.icon, { size: 18 }) : ''}</i><b>${esc(x.title)}${appMenuBadge(x.badge)}</b>${x.note ? `<span>${esc(x.note)}</span>` : ''}</button></li>`
-          )
-          .join('')}</ul></details>`
+    .map(g =>
+      g.direct
+        ? directHtml(g)
+        : `<details class="app-mm-group"><summary>${esc(g.title)}${appMenuBadge(appMenuGroupBadge(g))}</summary><ul>${g.items
+            .filter(x => !x.desk)
+            .map(
+              x =>
+                `<li><button type="button" class="${x.active ? 'is-active' : ''}" onclick="${x.action}"><i class="app-mm-ico" aria-hidden="true">${x.icon ? icon(x.icon, { size: 18 }) : ''}</i><b>${esc(x.title)}${appMenuBadge(x.badge)}</b>${x.note ? `<span>${esc(x.note)}</span>` : ''}</button></li>`
+            )
+            .join('')}</ul></details>`
     )
     .join('');
   const langs = `<div class="app-mm-lang" translate="no">${Object.keys(I18N_LANGUAGES)

@@ -52,20 +52,63 @@ function isWerkvloer() {
   return !!werkvloerTeam();
 }
 
-// Schermen die een werkvloer-lid niet ziet: die openen het keukenteam. Geeft true als go() moet stoppen.
-const WERKVLOER_VIEWS = ['shared', 'sharedFolderDetail', 'detail', 'settings', 'mep'];
+// De recepten van het keukenteam: op de werkvloer is dat "Alle recepten" (js/features/library.js).
+function werkvloerRecipes(m = werkvloerTeam()) {
+  return m ? (m.recipeIds || []).map(rid => findRecipe(rid)).filter(Boolean) : [];
+}
+
+// Schermen die een werkvloer-lid ziet; al het andere (ook Savour Pro) opent de recepten van de zaak.
+// Geeft true als go() moet stoppen.
+const WERKVLOER_VIEWS = ['recipes', 'folders', 'shared', 'sharedFolderDetail', 'detail', 'settings', 'mep'];
 function werkvloerRoute(id) {
   const m = werkvloerTeam();
   if (!m) return false;
   if (WERKVLOER_VIEWS.includes(id) && (id !== 'mep' || teamMepOn(m))) return false;
-  if (id === 'shared') return false;
-  openShared(m.id);
+  go('recipes');
   return true;
 }
 
-// Body-klasse voor de werkvloer (css: body.savour-werkvloer verbergt eigen bibliotheek en bewerken).
+// Werkvloer aan of uit: body-klasse (css: body.savour-werkvloer verbergt eigen bibliotheek, bewerken en Pro) en
+// de knoppen onderin op de telefoon: recepten, receptenmappen, het keukenteam en eventueel de MEP-lijsten.
+let regularBottomNav = '';
 function syncWerkvloerMode() {
-  document.body.classList.toggle('savour-werkvloer', isWerkvloer());
+  const m = werkvloerTeam();
+  document.body.classList.toggle('savour-werkvloer', !!m);
+  const nav = document.querySelector('.mobile-bottom-nav');
+  if (!nav) return;
+  if (!regularBottomNav) regularBottomNav = nav.innerHTML;
+  if (!m) {
+    if (nav.dataset.floor) {
+      nav.innerHTML = regularBottomNav;
+      nav.style.removeProperty('grid-template-columns');
+      delete nav.dataset.floor;
+    }
+    return;
+  }
+  const btn = (action, ico, label) =>
+    `<button type="button" onclick="${action}">${icon(ico, { size: 22 })}<small>${esc(label)}</small></button>`;
+  const items = [
+    btn("go('recipes')", 'book', t('Recepten')),
+    btn("go('folders')", 'folder', t('Receptenmappen')),
+    btn(`openShared('${escJs(m.id)}')`, 'users', m.name),
+    ...(teamMepOn(m) ? [btn("go('mep')", 'list', t('MEP-lijsten'))] : [])
+  ];
+  nav.innerHTML = items.join('');
+  nav.dataset.floor = '1';
+  nav.style.setProperty('grid-template-columns', `repeat(${items.length}, 1fr)`, 'important');
+}
+
+// Werkvloer: de mappen van het keukenteam als overzicht (scherm Receptenmappen, js/features/folders.js).
+function werkvloerFoldersHtml(m) {
+  const mid = escJs(m.id);
+  const active = (m.folders || []).filter(f => !f.archived);
+  if (!active.length) return `<div class="empty">${esc(t('Nog geen mappen in dit keukenteam.'))}</div>`;
+  return `<div class="kt-folder-grid">${active
+    .map(
+      f =>
+        `<div class="kt-folder-wrap"><button type="button" class="kt-folder" onclick="openSharedFolder('${mid}','${escJs(f.id)}')">${icon('folder', { size: 24 })}<span><b>${esc(f.name)}</b><small>${sharedFolderCount(m, f)} ${esc(t('recepten'))}</small></span></button></div>`
+    )
+    .join('')}</div>`;
 }
 
 // MEP-lijsten: de eigenaar kan ze per keukenteam uitzetten (teaminstellingen).

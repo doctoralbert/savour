@@ -81,7 +81,8 @@ function renderRecipeList(list, hostId, countId, context) {
   if ($(countId)) $(countId).textContent = sorted.length + ' ' + (context === 'favorite' ? 'favorieten' : 'recepten');
   host.className = 'savour-v13-list savour-v27-list';
   // Nog helemaal geen recepten (niet: niets gevonden bij zoeken): een welkom met foto en één duidelijke stap.
-  if (context === 'library' && !recipes.length) {
+  // Werkvloer: de lijst zijn de recepten van de zaak, zonder welkomstblok.
+  if (context === 'library' && !recipes.length && !isWerkvloer()) {
     // Lid van het keukenteam van een ander: daar staan de recepten van de keuken. Dat eerst, eigen import daarna.
     const team = (sharedMaps || []).find(m => m.ownerId && m.ownerId !== currentUser?.id);
     if (team) {
@@ -103,7 +104,10 @@ function renderRecipeList(list, hostId, countId, context) {
 function renderRecipes() {
   drawAlphabet('recipeAlphabet', 'library');
   if (!currentUser) return;
-  $('recipes')?.classList.toggle('library-empty', !demoMode && !recipes.length);
+  // Werkvloer: "Kasteel Maurick recepten", de recepten van de zaak (js/features/shared-maps.js).
+  const floor = werkvloerTeam();
+  if ($('recipesTitle')) $('recipesTitle').textContent = floor ? `${floor.name} ${t('recepten')}` : t('Alle recepten');
+  $('recipes')?.classList.toggle('library-empty', !demoMode && !floor && !recipes.length);
   renderStartChecklist();
   renderRecipeProHint();
   renderConceptBar();
@@ -121,7 +125,7 @@ function filteredLibraryRecipes() {
   )
     .toLowerCase()
     .trim();
-  let list = (recipes || []).filter(
+  let list = (isWerkvloer() ? werkvloerRecipes() : recipes || []).filter(
     r =>
       !q ||
       text(r.title).toLowerCase().includes(q) ||
@@ -400,7 +404,18 @@ function renderCategoryBar() {
   const hideIcon = icon('close', { size: 12 });
   const hideCats = chipRowHidden('categories');
   const hideFolders = chipRowHidden('folders');
-  const all = ['Alles', ...categories];
+  // Werkvloer: de categorieën van de recepten van de zaak, niet je eigen lijst.
+  const floor = isWerkvloer();
+  const cats = floor
+    ? [
+        ...new Set(
+          werkvloerRecipes()
+            .map(r => r.category)
+            .filter(Boolean)
+        )
+      ].sort()
+    : categories;
+  const all = ['Alles', ...cats];
   const catRow = hideCats
     ? ''
     : all
@@ -413,10 +428,12 @@ function renderCategoryBar() {
   // Computer (bovenbalk zonder zijbalk): je mappen als snelknoppen onder de categorieën, in één klik open.
   const settings = getCategorySettings();
   const byId = new Map(getOrderedPersonalFolders().map(f => [String(f.id), f]));
-  const chosen = settings.order
-    .map(id => byId.get(String(id)))
-    .filter(Boolean)
-    .filter(f => settings.selected.includes(String(f.id)));
+  const chosen = floor
+    ? []
+    : settings.order
+        .map(id => byId.get(String(id)))
+        .filter(Boolean)
+        .filter(f => settings.selected.includes(String(f.id)));
   const folderRow =
     chosen.length && !hideFolders
       ? `<div class="folder-chips" role="group" aria-label="${esc(t('Recepten mappen'))}"><span>${esc(t('Mappen'))}</span>${chosen

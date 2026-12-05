@@ -215,6 +215,8 @@ async function saveCrop() {
 let settingsTab = 'account';
 
 function showSettingsTab(tab) {
+  // Werkvloer: alleen Account en Weergave (geen abonnement, logo, categorieën of opschonen).
+  if (isWerkvloer() && !['account', 'view'].includes(tab)) tab = 'account';
   settingsTab = tab;
   document.querySelectorAll('#settings [data-settings-tab]').forEach(el => {
     const on = el.dataset.settingsTab === tab;
@@ -242,14 +244,18 @@ function renderSettingsHero() {
   if (!host) return;
   const name = (account.name || '').trim() || account.email || '';
   const photo = account.photo ? `<img src="${esc(account.photo)}" alt="">` : esc((name[0] || 'S').toUpperCase());
+  const floor = werkvloerTeam();
   const plan = demoMode
     ? t('Demo account · niets wordt opgeslagen')
-    : savourPlan.source === 'trial'
-      ? t('Savour Pro · proefweek')
-      : savourPlan.pro
-        ? t('Savour Pro')
-        : t('Gratis');
-  host.innerHTML = `<div class="settings-hero-avatar" aria-hidden="true">${photo}</div><div class="settings-hero-text"><span class="settings-hero-kicker">${esc(t('Mijn account'))}</span><b>${esc(name)}</b><small>${esc(account.email || '')}</small></div><div class="settings-hero-side"><span class="settings-hero-plan${savourPlan.pro ? ' is-pro' : ''}">${esc(plan)}</span><span class="settings-hero-count">${esc(recipes.length === 1 ? t('1 recept') : t(`${recipes.length} recepten`))}</span></div>`;
+    : floor
+      ? floor.name
+      : savourPlan.source === 'trial'
+        ? t('Savour Pro · proefweek')
+        : savourPlan.pro
+          ? t('Savour Pro')
+          : t('Gratis');
+  const count = floor ? werkvloerRecipes(floor).length : recipes.length;
+  host.innerHTML = `<div class="settings-hero-avatar" aria-hidden="true">${photo}</div><div class="settings-hero-text"><span class="settings-hero-kicker">${esc(t('Mijn account'))}</span><b>${esc(name)}</b><small>${esc(memberLoginLabel(account.email || ''))}</small></div><div class="settings-hero-side"><span class="settings-hero-plan${savourPlan.pro ? ' is-pro' : ''}">${esc(plan)}</span><span class="settings-hero-count">${esc(count === 1 ? t('1 recept') : t(`${count} recepten`))}</span></div>`;
   document.querySelectorAll('.settings-tabs [data-settings-tab]').forEach(btn => {
     if (btn.querySelector('.settings-tab-ico')) return;
     const name = SETTINGS_TAB_ICONS[btn.dataset.settingsTab];
@@ -276,6 +282,9 @@ function renderSettings() {
   if ($('helpReader')) $('helpReader').checked = account.helpReader !== false;
   renderPlanSettings();
   renderTitleCleanup();
+  // Werkvloer: de omrekenknoppen komen van het keukenteam; geen eigen knoppen en geen Pro-aanbod.
+  const batchPanel = $('settingsBatchSizes')?.closest('.panel');
+  if (batchPanel) batchPanel.style.display = isWerkvloer() ? 'none' : '';
   if ($('settingsBatchSizes'))
     $('settingsBatchSizes').innerHTML =
       demoMode || isPro()
