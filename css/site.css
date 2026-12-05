@@ -5409,18 +5409,18 @@ html.site-light .fc-kicker {
   }
 }
 
-/* ==== Test (2026-12-05): prijspagina in de lichte modus in een strakkere, zakelijke stijl: wit met blauw,
+/* ==== Test (2026-12-05): prijspagina in de lichte modus in een strakkere, zakelijke stijl: wit met Savour-goud,
    lettertype Inter, geen kaders om de blokken. Alleen op de pagina met de prijskaarten (.pp). Bevalt het, dan
    gaat de hele site zo. ==== */
 html.site-light .site:has(.pp) {
   --paper: #ffffff;
-  --paper-2: #f7f8ff;
+  --paper-2: #faf7f0;
   --ink: #030304;
   --ink-2: #666668;
   --ink-3: #8b8b90;
   --line: #eaeaeb;
-  --gold: #3355ff;
-  --gold-soft: #3355ff;
+  --gold: #8a6a2e;
+  --gold-soft: #e8ca8d;
   --serif: 'Inter', Arial, sans-serif;
   --sans: 'Inter', Arial, sans-serif;
   background: #ffffff;
@@ -5442,8 +5442,9 @@ html.site-light .site:has(.pp) .site-btn.solid {
   border-radius: 10px;
 }
 html.site-light .site:has(.pp) .site-btn.solid:hover {
-  background: #3355ff;
-  border-color: #3355ff;
+  background: #e8ca8d;
+  border-color: #e8ca8d;
+  color: #111;
 }
 
 /* Bovenaan: geen foto, gecentreerd, grote strakke kop. */
@@ -5503,7 +5504,7 @@ html.site-light .site:has(.pp) .feat-band li::before {
   width: 16px;
   height: 16px;
   margin: 0;
-  background: #3355ff;
+  background: #b8913f;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 4 4L19 6'/%3E%3C/svg%3E")
     center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 4 4L19 6'/%3E%3C/svg%3E")
@@ -5545,7 +5546,7 @@ html.site-light .site:has(.pp) .pp-period {
   gap: 2px;
   border: 0;
   border-radius: 14px;
-  background: #eef0f6;
+  background: #f4efe4;
 }
 html.site-light .site:has(.pp) .pp-period label {
   padding: 9px 18px;
@@ -5562,7 +5563,7 @@ html.site-light .site:has(.pp) .pp-period label:has(input:checked) {
 }
 html.site-light .site:has(.pp) .pp-period em,
 html.site-light .site:has(.pp) .pp-period label:has(input:checked) em {
-  color: #3355ff;
+  color: #8a6a2e;
   opacity: 1;
   letter-spacing: 0.02em;
 }
@@ -5576,17 +5577,17 @@ html.site-light .site:has(.pp) .pp-card {
   border: 1px solid #eaeaeb;
   border-radius: 20px;
   background: #fff;
-  box-shadow: 0 18px 44px -34px rgba(51, 85, 255, 0.35);
+  box-shadow: 0 18px 44px -34px rgba(138, 106, 46, 0.3);
 }
 html.site-light .site:has(.pp) .pp-card.is-featured {
-  border: 2px solid #3355ff;
+  border: 2px solid #e8ca8d;
   background: #fff;
   box-shadow: 0 18px 40px -28px rgba(3, 3, 4, 0.22);
 }
 html.site-light .site:has(.pp) .pp-badge {
   left: 22px;
-  background: #3355ff;
-  color: #fff;
+  background: #e8ca8d;
+  color: #111;
 }
 html.site-light .site:has(.pp) .pp .pp-card h3 {
   font: 600 22px/1.1 var(--sans);
@@ -5610,27 +5611,27 @@ html.site-light .site:has(.pp) .pp .pp-person {
   font-size: 14px;
 }
 html.site-light .site:has(.pp) .pp .pp-save {
-  color: #3355ff;
+  color: #8a6a2e;
 }
 html.site-light .site:has(.pp) .pp .pp-features {
   border-top-color: #eaeaeb;
   color: #030304;
 }
 html.site-light .site:has(.pp) .pp .pp-features li::before {
-  color: #3355ff;
+  color: #8a6a2e;
 }
 
 /* Overige blokken op de pagina: lichte vlakken zonder randen. */
 html.site-light .site:has(.pp) .site-prose .pro-explain p {
   border: 0;
   border-radius: 16px;
-  background: #f7f8ff;
+  background: #faf7f0;
 }
 html.site-light .site:has(.pp) .site-faq details {
   border-color: #eaeaeb;
 }
 html.site-light .site:has(.pp) .site-prose a {
-  color: #3355ff;
+  color: #8a6a2e;
 }
 html.site-light .site:has(.pp) :is(.site-logo, .site-mm-logo) {
   font-family: 'Playfair Display', Georgia, serif;
