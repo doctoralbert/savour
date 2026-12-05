@@ -10,7 +10,9 @@ Savour is een receptbeheer-app voor professionele koks (Nederlands). Lees eerst 
 3. **Op elk apparaat**: laptop/desktop (importeren, beheren, printen) én telefoon/tablet in de keuken zijn even belangrijk.
 4. **Snel in de keuken**: weinig klikken, grote leesbare tekst bij het raadplegen.
 5. **Samenwerken**: keukenteams met rollen owner (beheert), editor (voegt toe en bewerkt) en viewer (bekijkt).
-6. **Premium uitstraling**: standaard donker met goud (#e8ca8d), Playfair Display voor koppen. Een licht thema is optioneel (Instellingen); lichte varianten staan onderaan `css/components.css` onder `body.savour-light`. Controleer nieuwe schermen in beide thema's.
+6. **Premium uitstraling**: standaard donker met goud (#e8ca8d). De publieke site (`css/site.css`, laag "Nieuwe stijl")
+   gebruikt Inter, zachte gouden kleurverlopen, kaarten zonder omlijning (alleen schaduw) en gecentreerde koppen zonder
+   foto; het logo blijft Playfair Display. In de app nog Playfair Display voor koppen. Een licht thema is optioneel (Instellingen); lichte varianten staan onderaan `css/components.css` onder `body.savour-light`. Controleer nieuwe schermen in beide thema's.
 
 Verdienmodel: gratis basis + Savour Pro (€2,99 p/m, €8,49 per 3 maanden of €29,99 p/j, via Stripe) + organisaties (in de code nog "team"; 5/10/25 plekken,
 €8,99/€14,99/€29,99 p/m, €25,49/€42,49/€84,99 per 3 maanden, €89,99/€149,99/€299,99 p/j). Per maand en per 3 maanden komt er per betaling
