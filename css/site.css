@@ -6260,3 +6260,15 @@ html.site-light .hl-theme svg:first-child {
 html.site-light .hl-theme svg + svg {
   display: block;
 }
+/* Kruimelpad (Home / Blog) links boven in de paginakop, ook als de kop gecentreerd is. */
+html .site.site .site-page-head .site-crumbs {
+  display: block;
+  width: 100%;
+  margin: -28px 0 34px;
+  text-align: left;
+}
+@media (max-width: 700px) {
+  html .site.site .site-page-head .site-crumbs {
+    margin: -20px 0 24px;
+  }
+}

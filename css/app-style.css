@@ -2241,11 +2241,10 @@ h2.has-help .help-btn {
   }
 }
 
-/* Werkvloer (js/features/shared-maps.js, syncWerkvloerMode): alleen de receptenmappen van de zaak en Instellingen */
-body.savour-werkvloer #nav > *:not(#sharedNav):not([data-install-app]):not([onclick="go('settings')"]) {
-  display: none !important;
-}
+/* Werkvloer (js/features/shared-maps.js, syncWerkvloerMode): hetzelfde menu als gewoon Savour (js/features/app-menu.js). */
 /* Alleen wat een medewerker nodig heeft: geen eigen recepten toevoegen, geen Pro, geen eigen mappen of categorieën. */
+body.savour-werkvloer #categories .category-head-actions,
+body.savour-werkvloer #categories .import-intro,
 body.savour-werkvloer #recipes .recipe-page-actions,
 body.savour-werkvloer #recipeProHint,
 body.savour-werkvloer #conceptBar,
@@ -2571,4 +2570,33 @@ html body #appShell#appShell#appShell .kt-search {
 }
 html body #appShell#appShell#appShell .savour-v13-list {
   border-color: var(--app-row) !important;
+}
+
+/* Categorieën van een keukenteam (js/features/shared-maps.js, teamCategoriesHtml) */
+.team-cat-list {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0;
+}
+.team-cat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--app-soft, rgba(255, 255, 255, 0.05));
+}
+.team-cat > span:first-child {
+  display: flex;
+  flex-direction: column;
+}
+.team-cat > span:last-child {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.kt-cat-chips button svg {
+  vertical-align: -2px;
+  margin-right: 4px;
 }

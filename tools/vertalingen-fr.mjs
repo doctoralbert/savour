@@ -3205,7 +3205,18 @@ export const stringsFr = {
     'Le propriétaire d’une équipe de cuisine décide qui en fait partie et ce que chaque membre peut faire : sous-chef, cuisinier ou atelier. Un membre avec le rôle atelier peut consulter, convertir, imprimer et partager dans Savour les recettes de l’équipe, mais pas les modifier. Le propriétaire peut créer lui-même un compte pour un employé, y compris avec un simple identifiant et un mot de passe qu’il choisit. Il est alors responsable du fait que seul cet employé utilise cet accès, et il le modifie ou y met fin si nécessaire.',
   'Maakt de eigenaar van een keukenteam een account voor een medewerker met alleen een inlognaam, dan bewaren we die inlognaam, het wachtwoord (alleen versleuteld) en bij welk keukenteam het account hoort. Er hoort geen e-mailadres bij en we sturen zo’n account nooit mail. De eigenaar kan de inlognaam en het wachtwoord wijzigen, maar het wachtwoord nooit inzien.':
     'Si le propriétaire d’une équipe de cuisine crée un compte pour un employé avec un simple identifiant, nous conservons cet identifiant, le mot de passe (uniquement chiffré) et l’équipe à laquelle le compte appartient. Aucune adresse e-mail n’y est liée et nous n’envoyons jamais d’e-mail à ce compte. Le propriétaire peut modifier l’identifiant et le mot de passe, mais ne peut jamais voir le mot de passe.',
-  'Laatst bijgewerkt: 5 december 2026.': 'Dernière mise à jour : 5 décembre 2026.'
+  'Laatst bijgewerkt: 5 december 2026.': 'Dernière mise à jour : 5 décembre 2026.',
+  // Werkvloer-menu, gegevens van medewerkers en categorieën in een keukenteam (2026-12-06)
+  'Gegevens wijzigen': 'Modifier les informations',
+  'Gegevens bewaard': 'Informations enregistrées',
+  'Geen categorie': 'Aucune catégorie',
+  'Alle categorieën': 'Toutes les catégories',
+  'Categorie toevoegen': 'Ajouter une catégorie',
+  'Categorie verwijderen?': 'Supprimer la catégorie ?',
+  'De recepten blijven staan, alleen zonder categorie.': 'Les recettes restent, simplement sans catégorie.',
+  'Nog geen categorieën in dit keukenteam.': 'Pas encore de catégories dans cette équipe de cuisine.',
+  'Alle mappen': 'Tous les dossiers',
+  'De categorieën van dit keukenteam. Wie recepten bewerkt, kiest er een in de editor; iedereen kan erop filteren.': 'Les catégories de cette équipe de cuisine. Qui modifie les recettes en choisit une dans l’éditeur ; tout le monde peut filtrer.',
 };
 export const patternsFr = {
   '^(\\d+) recepten uit een eerdere import staan nu bij je concepten$':

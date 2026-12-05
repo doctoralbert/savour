@@ -65,10 +65,11 @@ Ook als blok op het keukenteam-scherm (renderTeamMep). Maken en beheren alleen m
 test: `npm run test:mep`) en `js/features/mep-import.js`; de kok keurt alles goed in het controlescherm. Teksten die Savour opslaat via `mepTr`.
 Publieke pagina in vijf talen: `tools/site-mep-functie.mjs` (/mep-lijsten), met schermen `assets/app/[licht/]mep-*.jpg`; handleiding: eigen hoofdstuk; blog `tools/site-blog-mep.mjs`.
 Doelgroepen (voor-wiepagina's + blog, vijf talen): koks, patissiers en banketbakkers (`tools/site-patisserie.mjs`),
-keukenbrigades, cateraars (`tools/site-catering.mjs`), bartenders en barista's, ijsmakers (`tools/site-ijs.mjs`, /voor-ijsmakers; nog met
-patisseriefoto's tot `assets/keuken/ijs-*.jpg` er zijn). Vakjargon per doelgroep: extra blok uit `tools/site-vakjargon.mjs`. Opdracht en fotoprompts: `docs/opdracht-doelgroepen.md`.
+keukenbrigades, cateraars (`tools/site-catering.mjs`), bartenders en barista's, ijsmakers (`tools/site-ijs.mjs`, /voor-ijsmakers;
+foto's `assets/keuken/ijs-*.jpg`). Vakjargon per doelgroep: extra blok uit `tools/site-vakjargon.mjs`. Opdracht en fotoprompts: `docs/opdracht-doelgroepen.md`.
 Bartenders en barista's: voor-wiepagina `tools/site-bar.mjs` (/voor-bartenders); omrekenen kent dashes, barspoons en oz bij een drank
 (blijft oz, `BAR_LIQUID` in `js/features/scale.js`); cocktails vallen onder Dranken; barproducten: `supabase/2026-11-19-ingredienten-bar.sql`.
+Keukenteam: rollen Sous-chef, Kok en Werkvloer (werkvloer ziet hetzelfde menu, met de recepten en mappen van de zaak; `werkvloerMenuData`). Categorieën per team: `recipes.team_category` + `shared_maps.settings.categories` (`supabase/2026-12-06-keukenteam-categorieen.sql`, `teamCategories`). Gegevens van een medewerker (naam, wachtwoord, inlognaam) wijzigt de eigenaar alleen als hij het account zelf aanmaakte (api/team-invite.js).
 Community: forum voor alle ingelogde accounts (Mijn Savour → Community, `js/features/community.js`,
 `supabase/2026-11-10-community-forum.sql`); naam uit het profiel, nooit e-mail; beheerder verbergt, zet vast, sluit.
 Vercel bouwt alleen `main` en de testtak `savour-3` (`vercel.json` → `git.deploymentEnabled`): opslag en builds sparen.

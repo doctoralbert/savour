@@ -540,6 +540,20 @@ for (const [slug, langs] of Object.entries(BLOG_NU)) {
 
 // Beschrijving van de keukenfoto's, voor zoekmachines en schermlezers.
 const PHOTO_ALT = {
+  ijsVitrine: {
+    nl: 'Een ijsvitrine met bakken pistache, chocolade, stracciatella, frambozensorbet, citroen en hazelnoot',
+    en: 'An ice cream display case with pans of pistachio, chocolate, stracciatella, raspberry sorbet, lemon and hazelnut',
+    de: 'Eine Eisvitrine mit Wannen Pistazie, Schokolade, Stracciatella, Himbeersorbet, Zitrone und Haselnuss',
+    es: 'Una vitrina de helados con cubetas de pistacho, chocolate, stracciatella, sorbete de frambuesa, limón y avellana',
+    fr: 'Une vitrine de glaces avec des bacs pistache, chocolat, stracciatella, sorbet framboise, citron et noisette'
+  },
+  ijsMix: {
+    nl: 'Een kom ijsmix met een staafmixer, een refractometer, suiker, dextrose en room',
+    en: 'A bowl of ice cream mix with a hand blender, a refractometer, sugar, dextrose and cream',
+    de: 'Eine Schüssel Eismischung mit Stabmixer, Refraktometer, Zucker, Dextrose und Sahne',
+    es: 'Un bol de mezcla de helado con batidora de mano, refractómetro, azúcar, dextrosa y nata',
+    fr: 'Un bol de mix à glace avec un mixeur plongeant, un réfractomètre, du sucre, du dextrose et de la crème'
+  },
   patisserieWeegschaal: {
     nl: 'Bloem op de weegschaal tussen suiker, boter, eidooiers en vanille',
     en: 'Flour on the scale between sugar, butter, egg yolks and vanilla',
@@ -867,7 +881,7 @@ const AUDIENCE_DUO = {
   catering: ['cateringBuffet', 'cateringPass'],
   bar: ['barBatch', 'barMep'],
   // Nog geen eigen ijsfoto's (prompts in docs/beelden-gemini.md).
-  ijs: ['patisserieWeegschaal', 'mepPass']
+  ijs: ['ijsVitrine', 'ijsMix']
 };
 const AUDIENCE_FEATURES = {
   chefs: ['digitise', 'scale', 'allergens', 'mep', 'cloud', 'inladen'],
@@ -1435,6 +1449,10 @@ const PHOTOS = {
   mepPass: ['mep-pass.jpg', 'center 55%'],
   // Patisserie, catering en barista (2026-11-20).
   patisserieHero: ['patisserie-hero.jpg', 'center 55%'],
+  // IJsmakers (2026-12-06, Gemini; prompts 20–22 in docs/beelden-gemini.md).
+  ijsHero: ['ijs-hero.jpg', 'center 50%'],
+  ijsVitrine: ['ijs-vitrine.jpg', 'center 60%'],
+  ijsMix: ['ijs-mix.jpg', 'center 55%'],
   patisserieBlog: ['patisserie-blog.jpg', 'center 55%'],
   patisserieWeegschaal: ['patisserie-weegschaal.jpg', 'center 55%'],
   patisserieViennoiserie: ['patisserie-viennoiserie.jpg', 'center 60%'],
@@ -1566,7 +1584,7 @@ const PAGE_PHOTO = {
   'voor-bartenders': 'barSour',
   'voor-patissiers-en-banketbakkers': 'patisserieHero',
   'voor-cateraars': 'cateringHero',
-  'voor-ijsmakers': 'patisserieHero',
+  'voor-ijsmakers': 'ijsHero',
   binnenkort: 'pageBinnenkort',
   'voor-koks': 'pageKoks',
   'voor-keukenbrigades': 'pageBrigade',

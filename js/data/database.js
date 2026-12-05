@@ -487,11 +487,20 @@ async function loadSharedRecipes() {
   let cols =
     'id,user_id,team_id,created_by,title,description,yield_text,ingredients,steps,photo_url,created_at,updated_at';
   let withEditor = true;
+  // team_category bestaat pas na supabase/2026-12-06-keukenteam-categorieen.sql.
+  let withTeamCat = true;
   for (let i = 0; i < ids.length; i += 100) {
     let { data, error } = await supabaseClient
       .from('recipes')
-      .select(withEditor ? cols + ',updated_by,notes,ingredient_links' : cols)
+      .select((withEditor ? cols + ',updated_by,notes,ingredient_links' : cols) + (withTeamCat ? ',team_category' : ''))
       .in('id', ids.slice(i, i + 100));
+    if (error && withTeamCat && /team_category/.test(error.message || '')) {
+      withTeamCat = false;
+      ({ data, error } = await supabaseClient
+        .from('recipes')
+        .select(withEditor ? cols + ',updated_by,notes,ingredient_links' : cols)
+        .in('id', ids.slice(i, i + 100)));
+    }
     if (error && withEditor && /updated_by|notes|ingredient_links/.test(error.message || '')) {
       withEditor = false;
       ({ data, error } = await supabaseClient
@@ -533,6 +542,8 @@ async function loadSharedRecipes() {
     links: r.ingredient_links || {},
     shared: true,
     teamId: r.team_id || null,
+    // Categorie binnen het keukenteam (leeg = geen); de teamnaam blijft in category.
+    teamCategory: r.team_category || '',
     ownerId: r.user_id
   }));
 }
