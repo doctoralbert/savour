@@ -5541,8 +5541,8 @@ html.site-light .site .site-page-head.has-photo::after {
     linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.86) 100%);
 }
 html:not(.site-light) .site .site-page-head.has-photo::after {
-  background: linear-gradient(0deg, #070b0c 0%, rgba(7, 11, 12, 0) 45%),
-    linear-gradient(180deg, rgba(6, 10, 11, 0.74) 0%, rgba(6, 10, 11, 0.8) 100%);
+  background: linear-gradient(0deg, #070b0c 0%, rgba(7, 11, 12, 0) 60%),
+    linear-gradient(180deg, rgba(6, 10, 11, 0.84) 0%, rgba(6, 10, 11, 0.88) 100%);
 }
 html:not(.site-light) .site .site-page-head.has-photo :is(h1, .page-h1) {
   color: #f4efe6;
@@ -5800,4 +5800,51 @@ html .site.site .site-faq details {
 /* Startpagina: Inter is breder dan Playfair, dus de grote kop iets kleiner. */
 html .site.site .site-hero h1 {
   font-size: clamp(36px, 3.9vw, 52px);
+}
+
+/* Cijfers (Over ons): geen gekleurde band met streepjes, maar drie losse kaarten die over de foto heen vallen. */
+html .site.site .feat-facts {
+  position: relative;
+  z-index: 2;
+  margin-top: -34px;
+  padding: 0 0 18px;
+  background: none;
+  color: var(--ink);
+}
+html .site.site .feat-facts dl {
+  gap: 18px;
+}
+html .site.site .feat-facts dl > div,
+html .site.site .feat-facts dl > div + div {
+  padding: 30px 22px 26px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+}
+html .site.site .feat-facts dt {
+  font: 600 52px/1 var(--sans);
+  letter-spacing: -0.05em;
+  color: var(--gold);
+}
+html:not(.site-light) .site .feat-facts dt {
+  color: #e8ca8d;
+}
+html .site.site .feat-facts dd {
+  margin: 10px auto 0;
+  max-width: 230px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+@media (max-width: 600px) {
+  html .site.site .feat-facts {
+    margin-top: -20px;
+  }
+  html .site.site .feat-facts dl {
+    gap: 12px;
+  }
+  html .site.site .feat-facts dt {
+    font-size: 42px;
+  }
 }
