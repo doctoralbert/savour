@@ -442,8 +442,9 @@ function parseRecipeBlock(block) {
   const lines0 = readerLines(block).filter(Boolean);
   // Markeringen van readerPercentSheets: twijfel en notities (zoals "26 brix") voor de beschrijving.
   const doubt = lines0.includes(READER_DOUBT_MARK);
+  const fromSheet = lines0.includes(READER_SHEET_MARK);
   const marked = lines0.filter(l => READER_NOTE_MARK.test(l)).map(l => l.replace(READER_NOTE_MARK, ''));
-  const all = lines0.filter(l => l !== READER_DOUBT_MARK && !READER_NOTE_MARK.test(l));
+  const all = lines0.filter(l => l !== READER_DOUBT_MARK && l !== READER_SHEET_MARK && !READER_NOTE_MARK.test(l));
   if (!all.length) return null;
   if (all.some(l => READER_PART_MARK.test(l))) return parseCompositeBlock(all);
   // Notities over de bron ("(Source: …)", "(No method provided.)") zijn geen ingrediënt of stap.
@@ -563,7 +564,8 @@ function parseRecipeBlock(block) {
   // In Word afgebroken zinnen worden weer één stap.
   const allSteps = readerJoinBrokenSteps([...intro, ...steps].filter(Boolean));
   const name = title || 'Onbenoemd recept';
-  const structured = ((hasIngredientsHeading || hasStepsHeading) && !headingsLookWrong) || cleanWithoutHeadings;
+  const structured =
+    ((hasIngredientsHeading || hasStepsHeading) && !headingsLookWrong) || cleanWithoutHeadings || fromSheet;
   const read = onlyClearSteps
     ? 'high'
     : !ingredients.length
@@ -820,6 +822,8 @@ const READER_PG_HEAD_ONE = /%\s*(?:gram|gr|g)\b\.?/i;
 const READER_PG_TOTAL = /^(?:totaal|total|gesamt|summe)\b([\s\d.,]*)$/i;
 // Markeringen voor parseRecipeBlock: twijfel, en een notitie voor de beschrijving ("26 brix").
 const READER_DOUBT_MARK = '#twijfel';
+// Dit recept komt uit een %-gram-blad: de structuur is zeker, ook als een aantekening eronder op een ingrediënt lijkt.
+const READER_SHEET_MARK = '#blad';
 const READER_NOTE_MARK = /^#note\s+/;
 
 function readerNum(s) {
@@ -956,6 +960,7 @@ function readerPercentSheet(title, body) {
   out.push('Ingrediënten', ...items.map(r => (r.name ? readerPercentLine(r) : r.line)));
   if (total) out.push(`Opbrengst: ${total} g`);
   if (steps.length) out.push('Bereiding', ...steps);
+  out.push(READER_SHEET_MARK);
   if (doubt) out.push(READER_DOUBT_MARK);
   return out;
 }
@@ -1027,44 +1032,76 @@ function readerPercentSideBySide(titles, body) {
 function readerHeaderlessTable(lines, i) {
   const title = lines[i];
   if (!title || !/\p{L}{2}/u.test(title) || readerPercentRow(title) || READER_PG_TOTAL.test(title)) return null;
-  if (READER_PG_HEAD_ONE.test(title) || /[.!?:]$/.test(title)) return null;
+  if (READER_PG_HEAD_ONE.test(title) || /[.!?:]$/.test(title) || /\d\s*$/.test(title)) return null;
+  const single = new RegExp(String.raw`^(\p{L}.*?)\s+(${READER_PG_NUM})$`, 'u');
   const rows = [];
+  let loose = 0; // regels met maar één getal ("inuline 300"): de tabel is dan niet volledig ingevuld
   let j = i + 1;
   for (; j < lines.length; j++) {
     const l = lines[j];
     if (READER_PG_TOTAL.test(l)) break;
-    if (READER_PG_EMPTY.test(l) || READER_PG_ZERO_ROW.test(l)) continue;
+    // Een lege regel midden in de tabel (een lege rij in Excel) als er daarna nog rijen komen.
+    if (!l) {
+      if (!rows.length) break; // de titel staat los: geen tabel eronder
+      const next = lines.slice(j + 1).find(Boolean) || '';
+      if (readerPercentRow(next) || READER_PG_TOTAL.test(next)) continue;
+      break;
+    }
+    if (READER_PG_EMPTY.test(l)) continue;
     const r = readerPercentRow(l);
-    if (!r || r.extra || r.lead) break;
-    rows.push(r);
+    if (r && !r.extra && !r.lead) rows.push(r);
+    else if (single.test(l) && rows.length) loose++;
+    else break;
   }
   const tot = (lines[j] || '').match(
-    new RegExp(String.raw`^(?:totaal|total)\s+(${READER_PG_NUM})\s+(${READER_PG_NUM})$`, 'i')
+    new RegExp(String.raw`^(?:totaal|total)\s+(${READER_PG_NUM})(?:\s+(${READER_PG_NUM}))?$`, 'i')
   );
   if (rows.length < 2 || !tot) return null;
   let end = j + 1;
   while (end < lines.length && lines[end] && !READER_PG_HEAD_ONE.test(lines[end])) end++;
-  const [a, b] = [readerNum(tot[1]), readerNum(tot[2])];
-  if (Math.abs(a - 100) < 0.5) return { end, out: readerPercentSheet(title, lines.slice(i + 1, end)) };
+  const table = lines.slice(i + 1, j).filter(Boolean);
+  const steps = lines.slice(j + 1, end);
+  const [a, b] = [readerNum(tot[1]), readerNum(tot[2] || 0)];
+  if (Math.abs(a - 100) < 0.5 && !loose) return { end, out: readerPercentSheet(title, lines.slice(i + 1, end)) };
   const k = b / a;
   const near = (got, want) => Math.abs(got - want) <= Math.max(1, want * 0.03);
   const sum = rows.reduce((n, r) => n + readerNum(r.pct), 0);
-  if (!(k > 1) || !near(sum, a) || !rows.every(r => near(readerNum(r.qty), readerNum(r.pct) * k))) return null;
+  const twice = !loose && k > 1 && near(sum, a) && rows.every(r => near(readerNum(r.qty), readerNum(r.pct) * k));
+  if (!twice) {
+    // Duidelijk een eigen recept (titel, rijen, totaal), maar de getallen kloppen niet zeker als gram: de regels
+    // blijven staan zoals ze zijn en de kok kijkt mee.
+    const out = [`# ${title}`, 'Ingrediënten', ...table.filter(l => !READER_PG_EMPTY.test(l))];
+    if (steps.length) out.push('Bereiding', ...steps);
+    out.push(`#note ${lines[j]}`, READER_DOUBT_MARK);
+    return { end, out };
+  }
   const out = [`# ${title}`, `#note Tweede kolom: hetzelfde recept voor ${tot[2]} g`, 'Ingrediënten'];
-  for (const l of lines.slice(i + 1, j)) {
+  for (const l of table) {
     const r = readerPercentRow(l);
     if (r) out.push(`${r.pct} g ${r.name}`);
     else if (!READER_PG_EMPTY.test(l)) out.push(l.replace(/\s+0(?:[.,]0+)?$/, ''));
   }
   out.push(`Opbrengst: ${tot[1]} g`);
-  if (end > j + 1) out.push('Bereiding', ...lines.slice(j + 1, end));
+  if (steps.length) out.push('Bereiding', ...steps);
+  out.push(READER_SHEET_MARK);
   return { end, out };
 }
 
+// Een kop zonder %-teken ("lemon merengue gram") is ook een kop als er direct een rij "naam % gram" onder staat.
+function readerPercentHeadFix(lines) {
+  return lines.map((l, i) => {
+    const m = l.match(/^(\p{L}[^\d%]*?)\s+(?:gram|gr)$/iu);
+    if (!m) return l;
+    const next = lines.slice(i + 1).find(Boolean) || '';
+    return readerPercentRow(next) ? `${m[1]} % gram` : l;
+  });
+}
+
 // Alle bladen in een tekst omzetten. Andere tekst blijft precies zoals hij is.
-function readerPercentSheets(lines) {
+function readerPercentSheets(lines0) {
+  const lines = readerPercentHeadFix(lines0);
   const heads = lines.map(l => (l.match(READER_PG_HEAD) || []).length);
-  if (!heads.some(Boolean)) return lines;
+  if (!heads.some(Boolean)) return lines0;
   const out = [];
   // Een tabel zonder kop beëindigt de bereiding van het blad erboven.
   const loose = lines.map((l, i) => (heads[i] ? null : readerHeaderlessTable(lines, i)));
@@ -1087,13 +1124,41 @@ function readerPercentSheets(lines) {
       .split(READER_PG_HEAD)
       .map(t => t.trim())
       .filter(Boolean);
+    const named = n === 1 && titles.length === 1 && /\p{L}/u.test(titles[0]);
     let sheet = null;
-    if (n === 1 && titles.length === 1 && /\p{L}/u.test(titles[0])) sheet = readerPercentSheet(titles[0], body);
+    if (named) sheet = readerPercentSheet(titles[0], body);
     else if (n >= 2 && titles.length === n) sheet = readerPercentSideBySide(titles, body);
+    else if (n === 1 && !titles.length) {
+      // Kop "% gram" zonder naam. Alleen getallen of een leeg sjabloon ("% gram", "totaal"): de namen ontbreken,
+      // daar kan niemand iets mee; weglaten. Wel namen en getallen: een eigen recept waarvan de naam niet is
+      // ingevuld (de kok ziet "Onbenoemd recept" en twijfel).
+      if (!body.some(l => /\p{L}/u.test(l.replace(/^(?:totaal|total)\b/i, '')))) {
+        i = j;
+        continue;
+      }
+      const s = readerPercentSheet('Onbenoemd recept', body);
+      if (s) sheet = [...s.filter(l => l !== READER_DOUBT_MARK), READER_DOUBT_MARK];
+    }
+    if (!sheet && named) {
+      // Wel een naam, geen enkele rij met getallen (alleen namen met 0): een eigen recept zonder hoeveelheden.
+      const names = body.filter(l => l && !READER_PG_EMPTY.test(l) && !READER_PG_TOTAL.test(l));
+      const tot = body.find(l => READER_PG_TOTAL.test(l) && /\d/.test(l));
+      if (names.length && tot) {
+        sheet = [
+          `# ${titles[0]}`,
+          'Ingrediënten',
+          ...names.map(l => l.replace(/\s+0(?:[.,]0+)?$/, '')),
+          `#note ${tot}`,
+          READER_DOUBT_MARK
+        ];
+        const after = body.slice(body.indexOf(tot) + 1).filter(Boolean);
+        if (after.length) sheet.splice(sheet.length - 2, 0, 'Bereiding', ...after);
+      }
+    }
     if (sheet) out.push('', ...sheet, '');
     else {
-      // Geen titel ("% gram" alleen) of geen duidelijke tabel: de kop is nooit een receptnaam. De regels blijven
-      // bij het recept erboven, met twijfel, zodat de kok of de AI meekijkt.
+      // Geen duidelijke tabel: de kop is nooit een receptnaam. De regels blijven bij het recept erboven, met
+      // twijfel, zodat de kok of de AI meekijkt.
       const name = head.replace(READER_PG_HEAD, ' ').replace(/\s+/g, ' ').trim();
       if (/\p{L}{2}/u.test(name) && n === 1) out.push(name);
       out.push(...body.filter(l => !/^0(?:[.,]0+)?(?:\s+0(?:[.,]0+)?)?$/.test(l)), READER_DOUBT_MARK);

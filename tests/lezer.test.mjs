@@ -1400,6 +1400,79 @@ totaal 100 1000 totaal 100 1000`,
     ]
   },
   {
+    name: 'Receptbladen: kop zonder %, recept zonder naam, los sjabloon en een blad zonder hoeveelheden',
+    text: `citroen ijs % gram
+basis ijsmix 90 900
+citroenpasta 10 100
+totaal 1000
+lemon merengue gram
+basis ijsmix 90 900
+lemon pasta 10 100
+totaal 1000
+limoenrasp niet vergeten
+
+% gram
+melk 60 600
+honing 40 400
+totaal 1000
+goede honing gebruiken
+
+% gram
+50
+16,5
+
+% gram
+totaal
+
+carrot cake ijs % gram
+monchou 0
+wortel variegato 0
+totaal 4000`,
+    expect: [
+      { t: 'citroen ijs', y: '1000 g', c: 'high' },
+      { t: 'lemon merengue', y: '1000 g', s: ['limoenrasp niet vergeten'], c: 'high' },
+      { t: 'Onbenoemd recept', y: '1000 g', i: ['600 g melk (60%)', '400 g honing (40%)'], c: 'medium' },
+      { t: 'carrot cake ijs', i: ['monchou', 'wortel variegato'], c: 'medium' }
+    ]
+  },
+  {
+    name: 'Receptblad: aantekeningen die op ingrediënten lijken maken het blad niet onzeker',
+    text: `champagne sorbet % gram
+champagne 25 250
+water 75 750
+totaal 1000
+gelato hot 50
+100 suiker
+400 vlierbloesem ipv`,
+    expect: [{ t: 'champagne sorbet', y: '1000 g', s: 3, c: 'high' }]
+  },
+  {
+    name: 'Tabel zonder kop met een lege rij erin en een rij met maar één getal',
+    text: `basis sorbet % gram
+water 50 500
+suiker 50 500
+totaal 1000
+
+karamel
+glucose 2000 4000
+suiker 6000 12000
+
+boter 1200 2400
+totaal 9200 18400
+180 graden
+
+bessensaus
+bes 3000 6000
+inuline 300
+suiker 1750 3500
+totaal 5050 9800`,
+    expect: [
+      { t: 'basis sorbet', c: 'high' },
+      { t: 'karamel', y: '9200 g', i: ['2000 g glucose', '6000 g suiker', '1200 g boter'], s: ['180 graden'], c: 'high' },
+      { t: 'bessensaus', i: ['bes 3000 6000', 'inuline 300', 'suiker 1750 3500'], c: 'medium' }
+    ]
+  },
+  {
     name: 'Tabel zonder kop in de aantekeningen: twee hoeveelheden van hetzelfde recept',
     text: `basis sorbet % gram
 water 50 500

@@ -532,12 +532,32 @@ function pdfJoinContinuedTables(pages) {
     for (const strip of pages[p]) {
       const lines = strip.text.split('\n');
       const lastHead = lines.map(l => head.test(l)).lastIndexOf(true);
-      if (lastHead < 0 || lines.slice(lastHead + 1).some(l => total.test(l.trim()))) continue;
+      const open = lastHead >= 0 && !lines.slice(lastHead + 1).some(l => total.test(l.trim()));
+      // Of: alleen de titel van een tabel staat nog onderaan de kolom ("amandel krokant"), los van wat erboven
+      // staat; de tabel zelf (zonder kop "% gram") begint bovenaan dezelfde kolom op de volgende pagina.
+      const last = lines[lines.length - 1].trim();
+      const lone =
+        !open &&
+        lines.length >= 2 &&
+        !lines[lines.length - 2].trim() &&
+        /\p{L}{2}/u.test(last) &&
+        !/\d\s*$|[.!?:]$/.test(last) &&
+        !head.test(last) &&
+        !total.test(last) &&
+        last.length <= 60;
+      if (!open && !lone) continue;
       const next = pages[p + 1].find(st => Math.abs(st.x - strip.x) <= 20);
       if (!next) continue;
       const nl = next.text.split('\n');
       let cut = nl.findIndex(l => head.test(l));
       if (cut < 0) cut = nl.length;
+      if (lone) {
+        // Tot de eerste lege regel na het totaal (tabel en aantekeningen eronder).
+        const t = nl.findIndex(l => total.test(l.trim()));
+        const blank = t < 0 ? -1 : nl.findIndex((l, i) => i > t && !l.trim());
+        if (t < 0 || t > cut || nl.slice(0, t).some(l => !l.trim())) continue;
+        cut = Math.min(cut, blank < 0 ? nl.length : blank);
+      }
       const moved = nl.slice(0, cut);
       const first = moved.find(l => l.trim());
       if (!first || !/\d\s*$/.test(first) || !moved.some(l => total.test(l.trim()))) continue;
