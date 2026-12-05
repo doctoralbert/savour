@@ -313,12 +313,11 @@ async function extractImportText(file) {
       pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.5.136/pdf.worker.min.mjs';
       const ab = await file.arrayBuffer();
       const pdf = await pdfjs.getDocument({ data: ab }).promise;
-      const out = [];
-      for (let i = 1; i <= pdf.numPages; i++) {
-        const page = await pdf.getPage(i);
-        out.push(pdfItemsToLines((await page.getTextContent()).items));
-      }
-      return out.join('\n\n');
+      const pages = [];
+      for (let i = 1; i <= pdf.numPages; i++) pages.push((await (await pdf.getPage(i)).getTextContent()).items);
+      return pdfJoinContinuedTables(pdfJoinOverflowPages(pages).map(pdfItemsToStrips))
+        .map(strips => strips.map(st => st.text).join('\n\n'))
+        .join('\n\n');
     } catch (e) {
       throw new Error('PDF kon niet als tekst worden uitgelezen.');
     }
@@ -495,13 +494,90 @@ function htmlToRecipeText(html) {
 }
 
 // PDF-tekststukken naar regels op volgorde van de pagina; een grote verticale witruimte wordt een lege regel.
+// Tabellen naast elkaar (2026-12-05, een geprint Excel-blad met per pagina twee of drie recepten naast elkaar):
+// eerst de linker tabel van boven naar beneden, dan de volgende, in plaats van per regel alles door elkaar
+// ("suiker 10 100 boter 2 20"). Zie pdfColumnCuts.
 function pdfItemsToLines(items) {
+  return pdfItemsToStrips(items)
+    .map(st => st.text)
+    .join('\n\n');
+}
+
+// Zelfde als pdfItemsToLines, maar per kolom (strook) apart, met de linkerkant van die kolom.
+function pdfItemsToStrips(items) {
+  const parts = items.filter(it => it.str && it.str.trim());
+  const cuts = pdfColumnCuts(parts);
+  const strips = cuts.length ? [...cuts, Infinity].map(() => []) : [parts];
+  if (cuts.length)
+    for (const it of parts) {
+      const x = it.transform[4];
+      let s = 0;
+      while (s < cuts.length && x >= cuts[s] - 2) s++;
+      strips[s].push(it);
+    }
+  return strips
+    .map(st => ({ x: Math.min(...st.map(it => it.transform[4])), text: pdfStripLines(st) }))
+    .filter(st => st.text);
+}
+
+// Een tabel die onderaan een kolom begint en bovenaan dezelfde kolom op de volgende pagina doorloopt (2026-12-05,
+// geprint Excel-blad: kop en één regel onderaan de pagina, de rest bovenaan de volgende pagina). De regels bovenaan
+// de volgende pagina, tot de eerstvolgende kop, horen dan direct onder die tabel; anders belanden ze bij het recept
+// dat op de volgende pagina boven die kolom staat. Alleen als de tabel nog geen "totaal" heeft en het vervolg met
+// een rij begint en een totaal heeft.
+function pdfJoinContinuedTables(pages) {
+  const head = /%\s*(?:gram|gr)\b/i;
+  const total = /^(?:totaal|total)\b/i;
+  for (let p = 0; p + 1 < pages.length; p++) {
+    for (const strip of pages[p]) {
+      const lines = strip.text.split('\n');
+      const lastHead = lines.map(l => head.test(l)).lastIndexOf(true);
+      const open = lastHead >= 0 && !lines.slice(lastHead + 1).some(l => total.test(l.trim()));
+      // Of: alleen de titel van een tabel staat nog onderaan de kolom ("amandel krokant"), los van wat erboven
+      // staat; de tabel zelf (zonder kop "% gram") begint bovenaan dezelfde kolom op de volgende pagina.
+      const last = lines[lines.length - 1].trim();
+      const lone =
+        !open &&
+        lines.length >= 2 &&
+        !lines[lines.length - 2].trim() &&
+        /\p{L}{2}/u.test(last) &&
+        !/\d\s*$|[.!?:]$/.test(last) &&
+        !head.test(last) &&
+        !total.test(last) &&
+        last.length <= 60;
+      if (!open && !lone) continue;
+      const next = pages[p + 1].find(st => Math.abs(st.x - strip.x) <= 20);
+      if (!next) continue;
+      const nl = next.text.split('\n');
+      let cut = nl.findIndex(l => head.test(l));
+      if (cut < 0) cut = nl.length;
+      if (lone) {
+        // Tot de eerste lege regel na het totaal (tabel en aantekeningen eronder).
+        const t = nl.findIndex(l => total.test(l.trim()));
+        const blank = t < 0 ? -1 : nl.findIndex((l, i) => i > t && !l.trim());
+        if (t < 0 || t > cut || nl.slice(0, t).some(l => !l.trim())) continue;
+        cut = Math.min(cut, blank < 0 ? nl.length : blank);
+      }
+      const moved = nl.slice(0, cut);
+      const first = moved.find(l => l.trim());
+      if (!first || !/\d\s*$/.test(first) || !moved.some(l => total.test(l.trim()))) continue;
+      strip.text = [...lines, ...moved.filter(l => l.trim())].join('\n');
+      next.text = nl.slice(cut).join('\n').trim();
+    }
+  }
+  return pages.map(strips => strips.filter(st => st.text.trim()));
+}
+
+function pdfStripLines(items) {
   const rows = [];
   for (const it of items) {
     if (!it.str) continue;
     const y = Math.round(it.transform[5]);
     const x = it.transform[4];
-    let row = rows.find(r => Math.abs(r.y - y) <= 3);
+    // Een cel kan net iets hoger of lager staan dan de rest van de rij (Excel): tot bijna de halve letterhoogte
+    // is het dezelfde regel.
+    const near = Math.max(3, (it.height || 10) * 0.45);
+    let row = rows.find(r => Math.abs(r.y - y) <= near);
     if (!row) rows.push((row = { y, parts: [], height: it.height || 10 }));
     row.parts.push({ x, str: it.str });
   }
@@ -519,6 +595,135 @@ function pdfItemsToLines(items) {
     );
   });
   return out.join('\n');
+}
+
+// Waar begint een nieuwe tabel naast de vorige? Op een verticale strook waar (bijna) geen tekst staat, met links
+// ervan vooral getallen (de kolom gram) en rechts vooral woorden (de namen van de volgende tabel). Een gewone
+// tekst met twee kolommen of een tabel met namen en getallen wordt zo niet gesplitst.
+function pdfColumnCuts(items) {
+  if (items.length < 12) return [];
+  const box = it => [it.transform[4], it.transform[4] + (it.width || 0)];
+  const rowsAt = new Map();
+  for (const it of items) {
+    const y = Math.round(it.transform[5] / 3);
+    if (!rowsAt.has(y)) rowsAt.set(y, []);
+    rowsAt.get(y).push(box(it));
+  }
+  const rows = [...rowsAt.values()];
+  const minX = Math.min(...items.map(it => box(it)[0]));
+  const maxX = Math.max(...items.map(it => box(it)[1]));
+  const step = 2;
+  const busy = [];
+  for (let x = minX; x <= maxX; x += step)
+    busy.push(rows.filter(r => r.some(([a, b]) => a < x + step && b > x)).length);
+  const allowed = Math.max(1, Math.floor(rows.length * 0.06));
+  const gaps = [];
+  for (let i = 0; i < busy.length; ) {
+    if (busy[i] > allowed) {
+      i++;
+      continue;
+    }
+    let j = i;
+    while (j < busy.length && busy[j] <= allowed) j++;
+    if ((j - i) * step >= 12) gaps.push([minX + i * step, minX + j * step]);
+    i = j;
+  }
+  const isNum = s => /^[\d.,%\s]+$/.test(s.trim());
+  const isWord = s => /^\p{L}/u.test(s.trim());
+  const bands = [minX, ...gaps.map(g => g[1]), maxX + 1];
+  const inBand = i => items.filter(it => it.transform[4] >= bands[i] - 2 && it.transform[4] < bands[i + 1] - 2);
+  // Waar een tabelkop begint: de titel vlak vóór een los "%" met "gram" erachter ("caramel zeezout % gram").
+  const starts = [];
+  for (const it of items) {
+    if (it.str.trim() !== '%') continue;
+    const y = it.transform[5];
+    const sameRow = items.filter(o => Math.abs(o.transform[5] - y) <= 3 && o !== it);
+    const title = sameRow
+      .filter(o => box(o)[1] <= it.transform[4] + 1 && isWord(o.str))
+      .sort((a, b) => b.transform[4] - a.transform[4])[0];
+    if (title && sameRow.some(o => /^gr(?:am)?$/i.test(o.str.trim()) && o.transform[4] > it.transform[4]))
+      starts.push(title.transform[4]);
+  }
+  const cuts = [];
+  gaps.forEach((g, gi) => {
+    const left = inBand(gi).filter(it => box(it)[1] <= g[0] + 2);
+    const right = inBand(gi + 1);
+    const share = (list, test) => (list.length ? list.filter(it => test(it.str)).length / list.length : 0);
+    const leftEnds = left.filter(it => box(it)[1] > g[0] - 60);
+    const tableStarts = starts.some(x => x >= g[1] - 3 && x <= g[1] + 15) && left.length;
+    if (tableStarts || (right.length >= 2 && share(right, isWord) >= 0.5 && share(leftEnds, isNum) >= 0.5))
+      cuts.push(g[1]);
+  });
+  return cuts;
+}
+
+// Een geprint Excel-blad dat te breed is voor de pagina (2026-12-05): Excel print eerst de linkerhelft (soms over
+// twee pagina's, boven en onder) en daarna de rechterhelft. De kolommen % en gram van de laatste tabellen staan dan
+// op een latere pagina, op precies dezelfde hoogte als de namen. Die getallen (met afgeknipte aantekeningen) zetten
+// we terug naast de namen, voordat de tekst wordt gelezen. Alleen als een pagina begint met zo'n strook (vooral
+// getallen en een kop "% gram" zonder titel) én die regel voor regel past bij een strook namen één of twee
+// pagina's eerder.
+function pdfJoinOverflowPages(pages) {
+  const box = it => [it.transform[4], it.transform[4] + (it.width || 0)];
+  const isNum = s => /^[\d.,%\s]+$/.test(s.trim()) || /^gr(?:am)?$/i.test(s.trim());
+  const out = pages.map(p => p.filter(it => it.str && it.str.trim()));
+  const near = (a, b) => Math.abs(a - b) <= 2.5;
+  const used = new Set();
+  for (let i = 1; i < out.length; i++) {
+    const next = out[i];
+    if (!next.length) continue;
+    const cut = pdfColumnCuts(next)[0] ?? Infinity;
+    const strip = next.filter(it => it.transform[4] < cut - 2);
+    const nums = strip.filter(it => isNum(it.str)).length;
+    const bareHead = strip.some(
+      it =>
+        /^(?:%|gram)$/i.test(it.str.trim()) &&
+        !strip.some(
+          o => near(o.transform[5], it.transform[5]) && box(o)[1] <= it.transform[4] + 1 && /\p{L}/u.test(o.str)
+        )
+    );
+    // Een hele pagina met alleen getallen (de rechterhelft van een eerdere pagina) mag ook zonder kop.
+    const allNums = strip.length === next.length && nums >= strip.length * 0.75;
+    if ((!bareHead && !allNums) || nums < strip.length * 0.75) continue;
+    // Regels met alleen nullen zijn lege sjabloonregels: daar staat ook geen naam naast.
+    const rowYs = [
+      ...new Set(strip.filter(it => isNum(it.str) && !/^[0\s]+$/.test(it.str)).map(it => Math.round(it.transform[5])))
+    ];
+    const headYs = strip.filter(it => it.str.trim() === '%').map(it => it.transform[5]);
+    let best = null;
+    for (let j = i - 1; j >= Math.max(0, i - 8); j--) {
+      if (!out[j].length || used.has(j)) continue;
+      const cuts = pdfColumnCuts(out[j]);
+      const from = cuts.length ? cuts[cuts.length - 1] : -Infinity;
+      const names = out[j].filter(it => it.transform[4] >= from - 2);
+      if (names.filter(it => /\p{L}/u.test(it.str)).length < names.length * 0.45) continue;
+      const nameYs = names.map(it => it.transform[5]);
+      const hits = rowYs.filter(y => nameYs.some(v => near(v, y))).length;
+      // Koppen en totaalregels moeten op dezelfde hoogte staan; dat onderscheidt de juiste pagina van een
+      // pagina die toevallig hetzelfde regelraster heeft.
+      const nameHeads = names.filter(it => /%/.test(it.str)).map(it => it.transform[5]);
+      const nameTotals = names.filter(it => /^\s*(?:totaal|total)\b/i.test(it.str)).map(it => it.transform[5]);
+      const heads = headYs.filter(y => nameHeads.some(v => near(v, y))).length;
+      const score = hits + 3 * heads + 2 * nameTotals.filter(y => rowYs.some(v => near(v, y))).length;
+      if (hits >= rowYs.length * 0.8 && (!best || score > best.score)) best = { j, score };
+    }
+    if (!best) continue;
+    used.add(best.j);
+    const prev = out[best.j];
+    const shift = Math.max(...prev.map(it => box(it)[1])) + 24 - Math.min(...strip.map(it => box(it)[0]));
+    // Een lange aantekening loopt in de print door over de rand: het afgeknipte stuk op de latere pagina staat al
+    // volledig naast de namen en hoeft er niet nog eens bij.
+    const repeated = it =>
+      !isNum(it.str) &&
+      it.str.trim().length >= 6 &&
+      prev.some(o => near(o.transform[5], it.transform[5]) && o.str.trim().endsWith(it.str.trim()));
+    const moved = strip
+      .filter(it => !repeated(it))
+      .map(it => ({ ...it, transform: [...it.transform.slice(0, 4), it.transform[4] + shift, it.transform[5]] }));
+    out[best.j] = [...prev, ...moved];
+    out[i] = next.filter(it => !strip.includes(it));
+  }
+  return out;
 }
 
 // RTF naar tekst. Groepen met opmaakgegevens (lettertypes, kleuren, stijlen, afbeeldingen) worden
