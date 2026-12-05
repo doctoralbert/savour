@@ -5483,24 +5483,42 @@ html.site-light .site .site-btn.solid:hover {
 }
 
 /* Achtergrond van de inhoud: loopt af van wit naar crème (licht) of een vleugje goud (donker). */
+/* Zachte gouden gloed die links en rechts afwisselend over de hele pagina terugkomt. */
 html.site-light .site .site-article {
-  background: linear-gradient(
-    180deg,
-    rgba(250, 245, 235, 0) 0,
-    #fcf8f0 520px,
-    #ffffff 1300px,
-    #fcf8f0 2400px,
-    #faf4e8 100%
-  );
+  background: radial-gradient(620px 420px at 8% 640px, rgba(232, 202, 141, 0.2), transparent 72%),
+    radial-gradient(560px 400px at 94% 1350px, rgba(232, 202, 141, 0.2), transparent 72%),
+    radial-gradient(620px 420px at 6% 2150px, rgba(232, 202, 141, 0.2), transparent 72%),
+    radial-gradient(560px 400px at 92% 2950px, rgba(232, 202, 141, 0.2), transparent 72%),
+    radial-gradient(620px 420px at 10% 3750px, rgba(232, 202, 141, 0.2), transparent 72%),
+    radial-gradient(560px 400px at 90% 4550px, rgba(232, 202, 141, 0.2), transparent 72%),
+    linear-gradient(180deg, rgba(250, 245, 235, 0) 0, #fcf8f0 520px, #ffffff 1300px, #fcf8f0 2400px, #faf4e8 100%);
 }
 html:not(.site-light) .site .site-article {
-  background: linear-gradient(
-    180deg,
-    transparent 0,
-    rgba(232, 202, 141, 0.025) 520px,
-    transparent 1300px,
-    rgba(232, 202, 141, 0.03) 100%
-  );
+  background: radial-gradient(620px 420px at 8% 640px, rgba(232, 202, 141, 0.06), transparent 72%),
+    radial-gradient(560px 400px at 94% 1350px, rgba(232, 202, 141, 0.06), transparent 72%),
+    radial-gradient(620px 420px at 6% 2150px, rgba(232, 202, 141, 0.06), transparent 72%),
+    radial-gradient(560px 400px at 92% 2950px, rgba(232, 202, 141, 0.06), transparent 72%),
+    radial-gradient(620px 420px at 10% 3750px, rgba(232, 202, 141, 0.06), transparent 72%),
+    radial-gradient(560px 400px at 90% 4550px, rgba(232, 202, 141, 0.06), transparent 72%),
+    linear-gradient(
+      180deg,
+      transparent 0,
+      rgba(232, 202, 141, 0.025) 520px,
+      transparent 1300px,
+      rgba(232, 202, 141, 0.03) 100%
+    );
+}
+html.site-light .site .site-section {
+  background-image: radial-gradient(640px 420px at 88% 20%, rgba(232, 202, 141, 0.18), transparent 72%);
+}
+html.site-light .site .site-section:nth-of-type(even) {
+  background-image: radial-gradient(640px 420px at 10% 30%, rgba(232, 202, 141, 0.18), transparent 72%);
+}
+html:not(.site-light) .site .site-section {
+  background-image: radial-gradient(640px 420px at 88% 20%, rgba(232, 202, 141, 0.055), transparent 72%);
+}
+html:not(.site-light) .site .site-section:nth-of-type(even) {
+  background-image: radial-gradient(640px 420px at 10% 30%, rgba(232, 202, 141, 0.055), transparent 72%);
 }
 html .site.site .site-section {
   border-top: 0;
