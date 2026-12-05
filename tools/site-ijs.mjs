@@ -37,7 +37,7 @@ export const IJS_AUDIENCE = {
       ],
       [
         'Iedereen in de zaak dezelfde recepten',
-        'Maak een team voor je zaak (in Savour heet dat een keukenteam) en kies per medewerker wat die mag. Een sous-chef of kok bewerkt mee. Op de werkvloer ziet een medewerker meteen alle recepten van de zaak, kan omrekenen, printen en delen, maar per ongeluk iets veranderen kan niet. Zo draait iedereen dezelfde mix, ook de vakantiekracht in juli.'
+        'Maak een team voor je zaak (in Savour heet dat een keukenteam) en kies per medewerker wat die mag. Een sous-chef bewerkt mee; een kok kijkt mee en heeft daarnaast een eigen receptenboek. Op de werkvloer ziet een medewerker meteen alle recepten van de zaak, kan omrekenen, printen en delen, maar per ongeluk iets veranderen kan niet. Zo draait iedereen dezelfde mix, ook de vakantiekracht in juli.'
       ],
       [
         'Medewerkers zonder e-mailadres',
@@ -72,7 +72,7 @@ export const IJS_AUDIENCE = {
       ],
       [
         'Everyone in the shop on the same recipes',
-        'Create a team for your shop (in Savour it is called a kitchen team) and choose per person what they may do. A sous-chef or cook edits along. On the shop floor a staff member sees all the shop’s recipes straight away and can scale, print and share, but cannot change anything by accident. So everyone churns the same mix, including the summer temp.'
+        'Create a team for your shop (in Savour it is called a kitchen team) and choose per person what they may do. A sous-chef edits along; a cook follows along and also has their own recipe book. On the shop floor a staff member sees all the shop’s recipes straight away and can scale, print and share, but cannot change anything by accident. So everyone churns the same mix, including the summer temp.'
       ],
       [
         'Staff without an email address',
@@ -107,7 +107,7 @@ export const IJS_AUDIENCE = {
       ],
       [
         'Alle im Betrieb mit denselben Rezepten',
-        'Erstelle ein Team für deinen Betrieb (in Savour heißt das Küchenteam) und wähle pro Mitarbeiter, was er darf. Ein Sous-Chef oder Koch bearbeitet mit. Mit der Rolle Arbeitsplatz sieht ein Mitarbeiter sofort alle Rezepte des Betriebs, kann umrechnen, drucken und teilen, aber nichts aus Versehen ändern. So macht jeder dieselbe Mischung, auch die Aushilfe im Juli.'
+        'Erstelle ein Team für deinen Betrieb (in Savour heißt das Küchenteam) und wähle pro Mitarbeiter, was er darf. Ein Sous-Chef bearbeitet mit; ein Koch schaut mit und hat daneben ein eigenes Rezeptbuch. Mit der Rolle Arbeitsplatz sieht ein Mitarbeiter sofort alle Rezepte des Betriebs, kann umrechnen, drucken und teilen, aber nichts aus Versehen ändern. So macht jeder dieselbe Mischung, auch die Aushilfe im Juli.'
       ],
       [
         'Mitarbeiter ohne E-Mail-Adresse',
@@ -142,7 +142,7 @@ export const IJS_AUDIENCE = {
       ],
       [
         'Toda la heladería con las mismas recetas',
-        'Crea un equipo para tu negocio (en Savour se llama equipo de cocina) y elige por persona qué puede hacer. Un segundo de cocina o un cocinero edita contigo. Con el papel Planta, un empleado ve al momento todas las recetas del negocio, puede convertir, imprimir y compartir, pero no puede cambiar nada sin querer. Así todos hacen la misma mezcla, también el refuerzo de julio.'
+        'Crea un equipo para tu negocio (en Savour se llama equipo de cocina) y elige por persona qué puede hacer. Un segundo de cocina edita contigo; un cocinero consulta y además tiene su propio recetario. Con el papel Planta, un empleado ve al momento todas las recetas del negocio, puede convertir, imprimir y compartir, pero no puede cambiar nada sin querer. Así todos hacen la misma mezcla, también el refuerzo de julio.'
       ],
       [
         'Empleados sin correo electrónico',
@@ -177,7 +177,7 @@ export const IJS_AUDIENCE = {
       ],
       [
         'Toute la maison avec les mêmes recettes',
-        'Crée une équipe pour ta maison (dans Savour, cela s’appelle une équipe de cuisine) et choisis pour chaque personne ce qu’elle peut faire. Un second ou un cuisinier modifie avec toi. Avec le rôle Atelier, un employé voit tout de suite toutes les recettes de la maison, peut convertir, imprimer et partager, mais ne peut rien changer par erreur. Ainsi tout le monde turbine le même mix, y compris le renfort de juillet.'
+        'Crée une équipe pour ta maison (dans Savour, cela s’appelle une équipe de cuisine) et choisis pour chaque personne ce qu’elle peut faire. Un sous-chef modifie avec toi ; un cuisinier consulte et a en plus son propre livre de recettes. Avec le rôle Atelier, un employé voit tout de suite toutes les recettes de la maison, peut convertir, imprimer et partager, mais ne peut rien changer par erreur. Ainsi tout le monde turbine le même mix, y compris le renfort de juillet.'
       ],
       [
         'Des employés sans adresse e-mail',
@@ -349,7 +349,7 @@ export const IJS_RICH = {
         'brigade',
         'Une équipe de cuisine dans Savour sur un téléphone, avec le propriétaire et un second',
         'Ton équipe, tes règles',
-        'Invite tes employés ou crée toi-même leur compte, et choisis pour chacun Second, Cuisinier ou Atelier.'
+        'Invite tes employés ou crée toi-même leur compte, et choisis pour chacun Sous-chef, Cuisinier ou Atelier.'
       )
     ],
     faq: [

@@ -48,7 +48,7 @@ export const REZEPTUR_PAGE = {
       ],
       [
         'Was es kostet',
-        'Kostenlos bis 100 Rezepte. Savour Pro kostet 2,99 € im Monat oder 29 € im Jahr: unbegrenzt Rezepte und Rezepturen, die KI für Notizen und Fotos, Küchenteams und Drucken mit Logo. Neue Konten bekommen 7 Tage Pro gratis, ohne Zahlungsdaten. Beendest du Pro, bleiben alle deine Rezepte erhalten. Alle Preise: [Preise](/de/preise).'
+        'Kostenlos bis 100 Rezepte. Savour Pro kostet 2,99 € im Monat, 8,49 € alle 3 Monate oder 29,99 € im Jahr: unbegrenzt Rezepte und Rezepturen, die KI für Notizen und Fotos, Küchenteams und Drucken mit Logo. Neue Konten bekommen 7 Tage Pro gratis, ohne Zahlungsdaten. Beendest du Pro, bleiben alle deine Rezepte erhalten. Alle Preise: [Preise](/de/preise).'
       ]
     ],
     showcase: [
@@ -86,7 +86,7 @@ export const REZEPTUR_PAGE = {
       ],
       [
         'Was kostet eine Rezepturverwaltung Software?',
-        'Savour ist kostenlos bis 100 Rezepte. Savour Pro kostet 2,99 € im Monat oder 29 € im Jahr, für unbegrenzt viele Rezepturen. Für ein Küchenteam gibt es Pakete für 5, 10 oder 25 Personen.'
+        'Savour ist kostenlos bis 100 Rezepte. Savour Pro kostet 2,99 € im Monat, 8,49 € alle 3 Monate oder 29,99 € im Jahr, für unbegrenzt viele Rezepturen. Für ein Küchenteam gibt es Pakete für 5, 10 oder 25 Personen.'
       ],
       [
         'Ist Savour für eine Großküche oder Bäckerei geeignet?',

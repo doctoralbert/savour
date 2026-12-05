@@ -469,7 +469,7 @@ export const pages = [
         ],
         [
           'Dag 5: het team erbij',
-          '[Maak een keukenteam](#keukenteam-maken), zet de basisrecepten erin en [nodig je team uit](#keukenteam-uitnodigen). Geef je sous-chef de rol editor.'
+          '[Maak een keukenteam](#keukenteam-maken), zet de basisrecepten erin en [nodig je team uit](#keukenteam-uitnodigen). Geef je sous-chef de rol sous-chef.'
         ],
         [
           'Dag 6 en 7: in de keuken',
@@ -502,7 +502,7 @@ export const pages = [
         ],
         [
           'Day 5: bring in the team',
-          '[Create a kitchen team](#keukenteam-maken), add the base recipes and [invite your team](#keukenteam-uitnodigen). Give your sous-chef the editor role.'
+          '[Create a kitchen team](#keukenteam-maken), add the base recipes and [invite your team](#keukenteam-uitnodigen). Give your sous-chef the sous-chef role.'
         ],
         [
           'Days 6 and 7: in the kitchen',

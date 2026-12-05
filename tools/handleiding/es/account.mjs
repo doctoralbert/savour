@@ -18,7 +18,7 @@ export const pages = {
       ['Gratis', 'Una cuenta gratuita guarda hasta 100 recetas, importa Word, PDF, texto y exportaciones de otras apps con el lector de Savour, escala, tiene modo cocina, imprime y puede ser miembro de equipos de cocina.'],
       [
         'Savour Pro',
-        'Savour Pro cuesta 2,99 € al mes o 29,99 € al año y añade:',
+        'Savour Pro cuesta 2,99 € al mes, 8,49 € cada 3 meses o 29,99 € al año y añade:',
         [
           'Recetas ilimitadas.',
           'IA para [fotos, letra a mano y casos dudosos](#import-ai), hasta 150 importaciones al mes.',
@@ -29,7 +29,7 @@ export const pages = {
         ]
       ],
       ['La semana de prueba', 'Las cuentas nuevas reciben 7 días de Savour Pro gratis, sin datos de pago. También en la prueba guardas hasta 100 recetas.'],
-      ['Pagar', 'Pagas con iDEAL, tarjeta, Apple Pay, Google Pay o PayPal. No se cobra IVA (régimen neerlandés de pequeñas empresas). Cancela cuando quieras; mantienes Pro hasta el final del periodo pagado.'],
+      ['Pagar', 'Pagas con iDEAL, tarjeta, Apple Pay, Google Pay o PayPal. En los pagos mensuales y trimestrales se suman 0,29 € de gastos de transacción por pago, en una línea aparte de la factura; en el plan anual no. Si ya tienes una suscripción, mantienes tu precio antiguo. No se cobra IVA (régimen neerlandés de pequeñas empresas). Cancela cuando quieras; mantienes Pro hasta el final del periodo pagado.'],
       ['Para toda una cocina', 'Si todos en tu cocina necesitan Pro, elige una [organización](#organisatie). Todos los precios están en [Savour Pro](/savour-pro).']
     ]
   },
@@ -40,7 +40,7 @@ export const pages = {
     desc: 'Savour para toda una cocina: organizaciones de 5, 10 o 25 personas, todas con Savour Pro. Cómo invitar a tu equipo y gestionar las plazas.',
     lead: 'Savour Pro para todos en tu cocina, con una sola suscripción.',
     sections: [
-      ['Qué es', 'Con una organización todos en tu equipo tienen Savour Pro. Hay suscripciones para 5, 10 o 25 personas: 8,99 €, 14,99 € o 29,99 € al mes.'],
+      ['Qué es', 'Con una organización todos en tu equipo tienen Savour Pro. Hay suscripciones para 5, 10 o 25 personas: 8,99 €, 14,99 € o 29,99 € al mes, 25,49 €, 42,49 € o 84,99 € cada 3 meses, o 89,99 €, 149,99 € o 299,99 € al año.'],
       ['Configurarla', 'Elige una organización en la página [Savour Pro](/savour-pro) o ve a Mi cuenta → Savour Pro. Invita allí a tu equipo a las plazas.'],
       ['Organización o equipo de cocina', 'Una organización trata de quién tiene Pro. Un [equipo de cocina](#keukenteams) trata de qué recetas compartís. Para un equipo que comparte recetas basta un propietario con Pro; con una organización todos pueden además leer fotos, crear equipos e imprimir con logo.']
     ]
@@ -53,7 +53,7 @@ export const pages = {
     lead: 'Todo sobre tu suscripción en un sitio: Mi cuenta → Savour Pro.',
     sections: [
       ['Dónde', 'Ve a Mi cuenta → Savour Pro. Ahí ves si tienes Savour Pro, una semana de prueba o una organización, y hasta cuándo.'],
-      ['Contratar Pro', 'Elige Savour Pro mensual o anual y paga con iDEAL, tarjeta, Apple Pay, Google Pay o PayPal. Tienes Pro justo después de pagar.'],
+      ['Contratar Pro', 'Elige Savour Pro mensual, trimestral o anual y paga con iDEAL, tarjeta, Apple Pay, Google Pay o PayPal. Tienes Pro justo después de pagar.'],
       ['Cambios y facturas', 'Elige «Gestionar suscripción» en Savour Pro. Ahí cambias tus datos de pago, ves tus facturas y cancelas.'],
       ['Logo en las impresiones', 'El [logo de tus impresiones](#printen-logo) lo configuras en la pestaña «Logo en las impresiones».']
     ]

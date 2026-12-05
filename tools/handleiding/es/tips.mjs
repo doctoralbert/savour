@@ -167,7 +167,7 @@ export const pages = {
         'Términos sobre trabajar juntos:',
         [
           'Equipo de cocina: un recetario compartido para tu brigada. Ver [Equipos de cocina](#keukenteams).',
-          'Propietario, editor y lector: los roles en un equipo de cocina. Ver [Roles](#keukenteam-rollen).',
+          'Propietario, segundo de cocina, cocinero y planta: los roles en un equipo de cocina. Ver [Roles](#keukenteam-rollen).',
           'Organización: una suscripción con la que todo tu equipo tiene Savour Pro. Ver [Organizaciones](#organisatie).',
           'Savour Pro: la suscripción de pago. Ver [Gratis y Savour Pro](#gratis-en-pro).'
         ]

@@ -48,7 +48,7 @@ export const HOME_NEXT = {
       ['Ook zonder internet', 'Open Savour één keer online; daarna lees je je recepten ook in de koelcel.']
     ],
     faq: [
-      ['Wat kost Savour?', 'Tot 100 recepten is gratis. Savour Pro kost €2,99 per maand of €29,99 per jaar. Nieuwe accounts krijgen 7 dagen Pro gratis, zonder betaalgegevens.'],
+      ['Wat kost Savour?', 'Tot 100 recepten is gratis. Savour Pro kost €2,99 per maand, €8,49 per 3 maanden of €29,99 per jaar. Nieuwe accounts krijgen 7 dagen Pro gratis, zonder betaalgegevens.'],
       ['Kan ik mijn recepten uit Word, PDF of van kladjes overzetten?', 'Ja. De Savour-lezer leest Word, PDF en tekst gratis, ook bestanden met honderden recepten. Foto’s en handgeschreven kladjes leest de AI met Savour Pro. Je controleert elk recept voordat het wordt opgeslagen.'],
       ['Moet mijn hele team betalen?', 'Nee. Meekijken, printen en omrekenen in een keukenteam is gratis. Wie recepten toevoegt of aanpast heeft Savour Pro nodig, of je neemt een teamabonnement voor de hele keuken.'],
       ['Zijn mijn recepten van mij?', 'Ja. Je recepten zijn afgeschermd per account en alleen zichtbaar voor jou en wie je uitnodigt. Een back-up download je wanneer je wilt.'],
@@ -101,7 +101,7 @@ export const HOME_NEXT = {
       ['Works without internet', 'Open Savour online once; after that you can read your recipes in the walk-in fridge too.']
     ],
     faq: [
-      ['What does Savour cost?', 'Up to 100 recipes is free. Savour Pro costs €2.99 per month or €29.99 per year. New accounts get 7 days of Pro free, no payment details needed.'],
+      ['What does Savour cost?', 'Up to 100 recipes is free. Savour Pro costs €2.99 per month, €8.49 per 3 months or €29.99 per year. New accounts get 7 days of Pro free, no payment details needed.'],
       ['Can I bring my recipes from Word, PDF or handwritten notes?', 'Yes. The Savour reader reads Word, PDF and text for free, even files with hundreds of recipes. Photos and handwritten notes are read by the AI with Savour Pro. You check every recipe before it is saved.'],
       ['Does my whole team have to pay?', 'No. Viewing, printing and scaling in a kitchen team is free. Whoever adds or edits recipes needs Savour Pro, or you take a team plan for the whole kitchen.'],
       ['Are my recipes mine?', 'Yes. Your recipes are protected per account and only visible to you and the people you invite. You can download a backup whenever you like.'],
@@ -154,7 +154,7 @@ export const HOME_NEXT = {
       ['Auch ohne Internet', 'Öffne Savour einmal online; danach liest du deine Rezepte auch im Kühlhaus.']
     ],
     faq: [
-      ['Was kostet Savour?', 'Bis zu 100 Rezepte sind kostenlos. Savour Pro kostet 2,99 € pro Monat oder 29,99 € pro Jahr. Neue Konten bekommen 7 Tage Pro kostenlos, ohne Zahlungsdaten.'],
+      ['Was kostet Savour?', 'Bis zu 100 Rezepte sind kostenlos. Savour Pro kostet 2,99 € pro Monat, 8,49 € pro 3 Monate oder 29,99 € pro Jahr. Neue Konten bekommen 7 Tage Pro kostenlos, ohne Zahlungsdaten.'],
       ['Kann ich meine Rezepte und Rezepturen aus Word, PDF oder Notizen übernehmen?', 'Ja. Der Savour-Leser liest Word, PDF und Text kostenlos, auch Dateien mit Hunderten Rezepten und Rezepturen. Fotos und handschriftliche Notizen liest die KI mit Savour Pro. Du prüfst jedes Rezept, bevor es gespeichert wird.'],
       ['Muss mein ganzes Team bezahlen?', 'Nein. Ansehen, drucken und umrechnen im Küchenteam ist kostenlos. Wer Rezepte hinzufügt oder bearbeitet, braucht Savour Pro, oder du nimmst ein Team-Abo für die ganze Küche.'],
       ['Gehören meine Rezepte mir?', 'Ja. Deine Rezepte sind pro Konto geschützt und nur für dich und die Personen sichtbar, die du einlädst. Ein Backup lädst du herunter, wann du willst.'],
@@ -207,7 +207,7 @@ export const HOME_NEXT = {
       ['También sin internet', 'Abre Savour una vez con conexión; después lees tus recetas también en la cámara.']
     ],
     faq: [
-      ['¿Cuánto cuesta Savour?', 'Hasta 100 recetas es gratis. Savour Pro cuesta 2,99 € al mes o 29,99 € al año. Las cuentas nuevas tienen 7 días de Pro gratis, sin datos de pago.'],
+      ['¿Cuánto cuesta Savour?', 'Hasta 100 recetas es gratis. Savour Pro cuesta 2,99 € al mes, 8,49 € cada 3 meses o 29,99 € al año. Las cuentas nuevas tienen 7 días de Pro gratis, sin datos de pago.'],
       ['¿Puedo pasar mis recetas desde Word, PDF o notas a mano?', 'Sí. El lector de Savour lee Word, PDF y texto gratis, también archivos con cientos de recetas. Las fotos y notas a mano las lee la IA con Savour Pro. Revisas cada receta antes de guardarla.'],
       ['¿Tiene que pagar todo mi equipo?', 'No. Ver, imprimir y escalar en un equipo de cocina es gratis. Quien añade o edita recetas necesita Savour Pro, o tomas un plan de equipo para toda la cocina.'],
       ['¿Mis recetas son mías?', 'Sí. Tus recetas están protegidas por cuenta y solo las ves tú y quien invites. Descargas una copia de seguridad cuando quieras.'],
@@ -260,7 +260,7 @@ export const HOME_NEXT = {
       ['Même sans internet', 'Ouvre Savour une fois en ligne ; ensuite tu lis tes recettes même dans la chambre froide.']
     ],
     faq: [
-      ['Combien coûte Savour ?', 'Jusqu’à 100 recettes, c’est gratuit. Savour Pro coûte 2,99 € par mois ou 29,99 € par an. Les nouveaux comptes ont 7 jours de Pro gratuits, sans données de paiement.'],
+      ['Combien coûte Savour ?', 'Jusqu’à 100 recettes, c’est gratuit. Savour Pro coûte 2,99 € par mois, 8,49 € par 3 mois ou 29,99 € par an. Les nouveaux comptes ont 7 jours de Pro gratuits, sans données de paiement.'],
       ['Puis-je reprendre mes recettes depuis Word, PDF ou des notes ?', 'Oui. Le lecteur Savour lit Word, PDF et texte gratuitement, même des fichiers de centaines de recettes. Les photos et notes manuscrites sont lues par l’IA avec Savour Pro. Tu vérifies chaque recette avant qu’elle soit enregistrée.'],
       ['Toute mon équipe doit-elle payer ?', 'Non. Consulter, imprimer et convertir dans une équipe de cuisine est gratuit. Qui ajoute ou modifie des recettes a besoin de Savour Pro, ou tu prends un abonnement équipe pour toute la cuisine.'],
       ['Mes recettes sont-elles à moi ?', 'Oui. Tes recettes sont protégées par compte et visibles seulement par toi et les personnes que tu invites. Tu télécharges une sauvegarde quand tu veux.'],
