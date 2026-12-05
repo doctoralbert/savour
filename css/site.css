@@ -5531,10 +5531,33 @@ html .site.site .site-page-head.has-photo {
   margin-bottom: 0;
   text-align: center;
 }
-html .site.site .site-page-head.has-photo::before,
-html .site.site .site-page-head.has-photo::after,
-html .site.site .site-page-head .photo-mark {
+/* De sfeerfoto staat als brede foto met ronde hoeken onder de kop, met het keurmerk rechtsonder erop. */
+html .site.site .site-page-head.has-photo {
+  position: relative;
+  padding-bottom: 24px;
+}
+html .site.site .site-page-head.has-photo::before {
   display: none;
+}
+html .site.site .site-page-head.has-photo::after {
+  content: '';
+  position: static;
+  display: block;
+  width: min(1100px, calc(100% - 40px));
+  aspect-ratio: 21 / 8;
+  margin: 44px auto 0;
+  border-radius: 22px;
+  /* De foto's hebben links een lege donkere helft (gemaakt voor tekst erover): toon het rechterdeel. */
+  background: var(--page-photo) no-repeat;
+  background-size: 175% auto;
+  background-position: 100% 58%;
+  box-shadow: 0 30px 60px -36px rgba(0, 0, 0, 0.55);
+}
+html .site.site .site-page-head.has-photo .photo-mark {
+  top: auto;
+  bottom: 38px;
+  right: calc((100% - min(1100px, calc(100% - 40px))) / 2 + 14px);
+  background: rgba(6, 10, 11, 0.92);
 }
 html .site.site .site-page-head :is(h1, .page-h1) {
   margin: 0 auto;
@@ -5770,6 +5793,11 @@ html .site.site .site-faq details {
 }
 
 @media (max-width: 560px) {
+  html .site.site .site-page-head.has-photo::after {
+    aspect-ratio: 16 / 10;
+    margin-top: 32px;
+    border-radius: 16px;
+  }
   html .site.site .pp-period label {
     padding: 8px 11px;
     font-size: 13.5px;
