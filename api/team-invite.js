@@ -1,8 +1,11 @@
-// Twee taken (één route, zodat Vercel niet meer functies hoeft te bouwen):
+// Drie taken (één route, zodat Vercel niet meer functies hoeft te bouwen):
 // - standaard: een uitnodigingsmail naar een collega die net aan een teamabonnement is toegevoegd. Alleen de eigenaar
 //   van het abonnement, en alleen voor een adres dat al in het team staat (toevoegen gaat via savour_team_add_member).
 // - action "lid-maken": de eigenaar van een keukenteam maakt zelf een account voor een medewerker (Werkvloer of Kok,
-//   supabase/2026-12-05-werkvloer.sql). Nieuw account: zonder wachtwoord, de medewerker kiest dat via de link in de mail.
+//   supabase/2026-12-05-werkvloer.sql). Met een eigen e-mailadres, of met alleen een inlognaam ("lisa.ijsboerinneke")
+//   voor wie geen e-mail wil of heeft. Het wachtwoord kiest de eigenaar meteen, of de medewerker zelf via de mail.
+// - action "inlog": de eigenaar wijzigt inlognaam en/of wachtwoord, alleen voor medewerkers met een inlognaam die hij zelf
+//   voor dit keukenteam heeft aangemaakt (een echt e-mailaccount van iemand anders kan hij nooit overnemen).
 import { getUserFromRequest } from './_lib/auth.js';
 import {
   select,
@@ -12,24 +15,31 @@ import {
   findUserByEmail,
   passwordLink,
   insertIgnore,
-  update
+  update,
+  createUserWithPassword,
+  updateAuthUser,
+  getAuthUser
 } from './_lib/supabase-admin.js';
-import { sendMail, teamInviteMail, teamMemberMail } from './_lib/mail.js';
+import { sendMail, teamInviteMail, teamMemberMail, LOGIN_NAME_DOMAIN } from './_lib/mail.js';
 import { siteOrigin } from './_lib/origin.js';
 
 // Hooguit zoveel leden per keukenteam via deze route (tegen misbruik; de echte teams zijn veel kleiner).
 const MAX_TEAM_MEMBERS = 60;
+const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+// Inlognaam: kleine letters, cijfers, punt, streepje en liggend streepje; 3 tot 40 tekens.
+const LOGIN = /^[a-z0-9][a-z0-9._-]{1,38}[a-z0-9]$/;
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
   if (!hasServiceRole()) return res.status(503).json({ error: 'Mail is nog niet ingesteld.', code: 'not_configured' });
   const user = await getUserFromRequest(req);
   if (!user) return res.status(401).json({ error: 'Log opnieuw in.' });
+  if (req.body?.action === 'lid-maken') return createMember(req, res, user);
+  if (req.body?.action === 'inlog') return changeMemberLogin(req, res, user);
   const email = String(req.body?.email || '')
     .trim()
     .toLowerCase();
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return res.status(400).json({ error: 'Ongeldig e-mailadres.' });
-  if (req.body?.action === 'lid-maken') return createMember(req, res, user, email);
+  if (!EMAIL.test(email)) return res.status(400).json({ error: 'Ongeldig e-mailadres.' });
   try {
     const [org] = await select(
       'organizations',
@@ -58,29 +68,68 @@ export default async function handler(req, res) {
   }
 }
 
-async function createMember(req, res, user, email) {
+// Het keukenteam van de eigenaar, en of die Pro heeft. Geeft een foutantwoord terug, of { map }.
+async function ownTeam(res, user, mapId) {
+  if (!/^[0-9a-f-]{36}$/i.test(mapId)) return { fail: res.status(400).json({ error: 'Onbekend keukenteam.' }) };
+  const [map] = await select(
+    'shared_maps',
+    `id=eq.${encodeURIComponent(mapId)}&owner_id=eq.${encodeURIComponent(user.id)}&select=id,name`
+  );
+  if (!map)
+    return { fail: res.status(403).json({ error: 'Alleen de eigenaar van dit keukenteam kan leden beheren.' }) };
+  if (!(await rpc('savour_is_pro', { _user: user.id })))
+    return { fail: res.status(403).json({ error: 'Een keukenteam werkt met Savour Pro.', code: 'pro_required' }) };
+  return { map };
+}
+
+function passwordProblem(password) {
+  if (password.length < 8) return 'Kies een wachtwoord van minstens 8 tekens.';
+  if (password.length > 72) return 'Kies een korter wachtwoord (hooguit 72 tekens).';
+  return '';
+}
+
+async function createMember(req, res, user) {
   const mapId = String(req.body?.map_id || '');
   const name = String(req.body?.name || '')
     .trim()
     .slice(0, 80);
   const werkvloer = req.body?.werkvloer !== false;
-  if (!/^[0-9a-f-]{36}$/i.test(mapId)) return res.status(400).json({ error: 'Onbekend keukenteam.' });
+  const password = String(req.body?.password || '');
+  const login = String(req.body?.login || '')
+    .trim()
+    .toLowerCase();
+  let email = String(req.body?.email || '')
+    .trim()
+    .toLowerCase();
+  // Zonder e-mail: een inlognaam, en dan moet de eigenaar het wachtwoord kiezen (er gaat geen mail uit).
+  if (!email) {
+    if (!LOGIN.test(login))
+      return res
+        .status(400)
+        .json({ error: 'Kies een inlognaam van 3 tot 40 tekens: letters, cijfers, punt of streepje.' });
+    if (!password) return res.status(400).json({ error: 'Kies een wachtwoord voor deze medewerker.' });
+    email = `${login}@${LOGIN_NAME_DOMAIN}`;
+  } else if (!EMAIL.test(email) || email.endsWith('@' + LOGIN_NAME_DOMAIN))
+    return res.status(400).json({ error: 'Ongeldig e-mailadres.' });
+  if (password && passwordProblem(password)) return res.status(400).json({ error: passwordProblem(password) });
   if (email === String(user.email || '').toLowerCase())
     return res.status(400).json({ error: 'Dit is je eigen e-mailadres.' });
+  const byLogin = email.endsWith('@' + LOGIN_NAME_DOMAIN);
   try {
-    const [map] = await select(
-      'shared_maps',
-      `id=eq.${encodeURIComponent(mapId)}&owner_id=eq.${encodeURIComponent(user.id)}&select=id,name`
-    );
-    if (!map) return res.status(403).json({ error: 'Alleen de eigenaar van dit keukenteam kan leden aanmaken.' });
-    if (!(await rpc('savour_is_pro', { _user: user.id })))
-      return res.status(403).json({ error: 'Een keukenteam werkt met Savour Pro.', code: 'pro_required' });
+    const { fail, map } = await ownTeam(res, user, mapId);
+    if (fail) return fail;
     const members = await select('shared_map_members', `shared_map_id=eq.${encodeURIComponent(mapId)}&select=user_id`);
     if (members.length >= MAX_TEAM_MEMBERS)
       return res.status(400).json({ error: 'Dit keukenteam heeft het maximale aantal leden.' });
     const found = await findUserByEmail(email);
+    if (found && byLogin) return res.status(409).json({ error: 'Deze inlognaam bestaat al. Kies een andere.' });
     const existed = !!found;
-    const account = found || (await ensureUser(email, name));
+    // Een bestaand account houdt altijd zijn eigen wachtwoord; dat verandert de eigenaar nooit.
+    const account =
+      found ||
+      (password
+        ? await createUserWithPassword(email, password, name, { werkvloer_team: mapId, created_by: user.id })
+        : await ensureUser(email, name));
     const userId = account?.id;
     if (!userId) throw new Error('Account niet aangemaakt.');
     if (members.some(m => m.user_id === userId))
@@ -96,17 +145,82 @@ async function createMember(req, res, user, email) {
       await insertIgnore('shared_map_members', [row], 'shared_map_id,user_id');
     }
     if (name) await update('profiles', `id=eq.${encodeURIComponent(userId)}&name=is.null`, { name }).catch(() => {});
-    const origin = siteOrigin(req);
-    const link = existed ? '' : await passwordLink(email, origin);
-    const [profile] = await select('profiles', `id=eq.${encodeURIComponent(user.id)}&select=name`).catch(() => []);
-    const sent = await sendMail({
-      to: email,
-      replyTo: user.email || undefined,
-      ...teamMemberMail({ team: map.name, inviter: profile?.name || '', link, werkvloer, origin })
-    });
-    return res.status(200).json({ sent, existed, user_id: userId });
+    // Inlognaam: geen mail (er is geen adres). Anders een mail: met wachtwoordlink, of "log in" als het wachtwoord
+    // al gekozen is of het account al bestond.
+    let sent = false;
+    if (!byLogin) {
+      const origin = siteOrigin(req);
+      const link = existed || password ? '' : await passwordLink(email, origin);
+      const [profile] = await select('profiles', `id=eq.${encodeURIComponent(user.id)}&select=name`).catch(() => []);
+      sent = await sendMail({
+        to: email,
+        replyTo: user.email || undefined,
+        ...teamMemberMail({
+          team: map.name,
+          inviter: profile?.name || '',
+          link,
+          werkvloer,
+          origin,
+          passwordFromOwner: !!password && !existed
+        })
+      });
+    }
+    return res.status(200).json({ sent, existed, user_id: userId, login: byLogin ? login : '' });
   } catch (error) {
     console.error('Teamlid aanmaken', error);
     return res.status(500).json({ error: 'Het account kon niet worden aangemaakt.' });
+  }
+}
+
+async function changeMemberLogin(req, res, user) {
+  const mapId = String(req.body?.map_id || '');
+  const userId = String(req.body?.user_id || '');
+  const password = String(req.body?.password || '');
+  const login = String(req.body?.login || '')
+    .trim()
+    .toLowerCase();
+  if (!password && !login) return res.status(400).json({ error: 'Er is niets veranderd.' });
+  if (password && passwordProblem(password)) return res.status(400).json({ error: passwordProblem(password) });
+  if (login && !LOGIN.test(login))
+    return res
+      .status(400)
+      .json({ error: 'Kies een inlognaam van 3 tot 40 tekens: letters, cijfers, punt of streepje.' });
+  if (!/^[0-9a-f-]{36}$/i.test(userId)) return res.status(400).json({ error: 'Onbekende medewerker.' });
+  try {
+    const { fail } = await ownTeam(res, user, mapId);
+    if (fail) return fail;
+    const [member] = await select(
+      'shared_map_members',
+      `shared_map_id=eq.${encodeURIComponent(mapId)}&user_id=eq.${encodeURIComponent(userId)}&select=user_id`
+    );
+    const account = member ? await getAuthUser(userId) : null;
+    const own =
+      account &&
+      String(account.email || '').endsWith('@' + LOGIN_NAME_DOMAIN) &&
+      account.app_metadata?.werkvloer_team === mapId &&
+      account.app_metadata?.created_by === user.id;
+    if (!own)
+      return res.status(403).json({
+        error:
+          'Alleen bij medewerkers met een inlognaam die jij hebt aangemaakt. Anderen kiezen zelf een nieuw wachtwoord.'
+      });
+    const changes = {};
+    if (password) changes.password = password;
+    if (login) {
+      const email = `${login}@${LOGIN_NAME_DOMAIN}`;
+      if (email !== String(account.email).toLowerCase()) {
+        if (await findUserByEmail(email))
+          return res.status(409).json({ error: 'Deze inlognaam bestaat al. Kies een andere.' });
+        Object.assign(changes, { email, email_confirm: true });
+      }
+    }
+    if (Object.keys(changes).length) await updateAuthUser(userId, changes);
+    // De ledenlijst leest het adres uit profiles (get_my_shared_map_members).
+    if (changes.email)
+      await update('profiles', `id=eq.${encodeURIComponent(userId)}`, { email: changes.email }).catch(() => {});
+    return res.status(200).json({ ok: true });
+  } catch (error) {
+    console.error('Inlog medewerker', error);
+    return res.status(500).json({ error: 'De inlog kon niet worden aangepast.' });
   }
 }

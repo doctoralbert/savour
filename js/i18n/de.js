@@ -2,6 +2,42 @@
 window.SAVOUR_I18N = window.SAVOUR_I18N || {};
 window.SAVOUR_I18N.de = {
   strings: {
+    '(mag leeg)': '(optional)',
+    Aanmaken: 'Anlegen',
+    'Account aangemaakt': 'Konto erstellt',
+    'Account aangemaakt. De medewerker kan inloggen met het wachtwoord dat je koos.':
+      'Konto erstellt. Die Person kann sich mit dem Passwort anmelden, das du gewählt hast.',
+    'E-mailadres of inlognaam': 'E-Mail-Adresse oder Benutzername',
+    'Eigen e-mailadres': 'Eigene E-Mail-Adresse',
+    'Geef dit door aan de medewerker. Inloggen kan op savour.page met de inlognaam in plaats van een e-mailadres.':
+      'Gib das an die Person weiter. Anmelden geht auf savour.page mit dem Benutzernamen statt einer E-Mail-Adresse.',
+    'Hiermee logt de medewerker in, in plaats van een e-mailadres.':
+      'Damit meldet sich die Person an, statt mit einer E-Mail-Adresse.',
+    'Inloggen met': 'Anmelden mit',
+    'Inlognaam (geen e-mail nodig)': 'Benutzername (keine E-Mail nötig)',
+    Inlognaam: 'Benutzername',
+    'Kies een inlognaam van 3 tot 40 tekens: letters, cijfers, punt of streepje.':
+      'Wähle einen Benutzernamen mit 3 bis 40 Zeichen: Buchstaben, Ziffern, Punkt oder Bindestrich.',
+    'Kies een wachtwoord van minstens 8 tekens.': 'Wähle ein Passwort mit mindestens 8 Zeichen.',
+    'Leeg laten: de medewerker krijgt een mail en kiest zelf een wachtwoord.':
+      'Leer lassen: Die Person bekommt eine E-Mail und wählt selbst ein Passwort.',
+    'Medewerker aanmaken: met een eigen e-mailadres of alleen een inlognaam. Het wachtwoord kies jij meteen, of de medewerker zelf via de mail. Kies Werkvloer voor iemand die alleen de recepten van de zaak hoeft te zien.':
+      'Mitarbeiter anlegen: mit eigener E-Mail-Adresse oder nur einem Benutzernamen. Das Passwort wählst du sofort, oder die Person selbst per E-Mail. Wähle Arbeitsplatz für jemanden, der nur die Rezepte des Betriebs sehen muss.',
+    'Minstens 8 tekens. Geef het door aan de medewerker; die kan het later zelf veranderen.':
+      'Mindestens 8 Zeichen. Gib es an die Person weiter; sie kann es später selbst ändern.',
+    'Nieuw wachtwoord bewaard. Geef het door aan de medewerker.':
+      'Neues Passwort gespeichert. Gib es an die Person weiter.',
+    'Nieuw wachtwoord voor deze medewerker (minstens 8 tekens)':
+      'Neues Passwort für diese Person (mindestens 8 Zeichen)',
+    'Vraag de eigenaar van je keukenteam om een nieuw wachtwoord.':
+      'Bitte die Eigentümerin oder den Eigentümer deines Küchenteams um ein neues Passwort.',
+    'Wat ziet de medewerker?': 'Was sieht die Person?',
+    'Inlog wijzigen': 'Anmeldung ändern',
+    'Inlog bewaard': 'Anmeldung gespeichert',
+    'Geef dit door aan de medewerker.': 'Gib das an die Person weiter.',
+    'Het huidige wachtwoord kan niemand zien, ook Savour niet. Vul een nieuw in om het te veranderen (minstens 8 tekens).':
+      'Das aktuelle Passwort kann niemand sehen, auch Savour nicht. Gib ein neues ein, um es zu ändern (mindestens 8 Zeichen).',
+    'zoals je het net hebt ingevuld': 'wie du es gerade eingegeben hast',
     'Link gekopieerd. Alleen collega’s in het keukenteam kunnen het recept openen.':
       'Link kopiert. Nur Kolleginnen und Kollegen im Küchenteam können das Rezept öffnen.',
     'Link naar dit recept (alleen voor collega’s in het keukenteam)':
@@ -27,8 +63,6 @@ window.SAVOUR_I18N.de = {
     'Je account en instellingen.': 'Dein Konto und deine Einstellungen.',
     'MEP-lijsten gebruiken in dit keukenteam': 'MEP-Listen in diesem Küchenteam verwenden',
     'Medewerker aanmaken': 'Mitarbeiter anlegen',
-    'Medewerker aanmaken: jij maakt het account, de medewerker krijgt een mail om een wachtwoord te kiezen. Kies Werkvloer voor iemand die alleen de recepten van de zaak hoeft te zien.':
-      'Mitarbeiter anlegen: Du erstellst das Konto, die Person bekommt eine E-Mail, um ein Passwort zu wählen. Wähle Arbeitsplatz für jemanden, der nur die Rezepte des Betriebs sehen muss.',
     'Naam van de medewerker (mag leeg)': 'Name der Person (optional)',
     'Omrekenknoppen bewaard': 'Umrechnungstasten gespeichert',
     Omrekenknoppen: 'Umrechnungstasten',

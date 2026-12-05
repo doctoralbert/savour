@@ -2,6 +2,41 @@
 window.SAVOUR_I18N = window.SAVOUR_I18N || {};
 window.SAVOUR_I18N.es = {
   strings: {
+    '(mag leeg)': '(opcional)',
+    Aanmaken: 'Crear',
+    'Account aangemaakt': 'Cuenta creada',
+    'Account aangemaakt. De medewerker kan inloggen met het wachtwoord dat je koos.':
+      'Cuenta creada. El empleado puede iniciar sesión con la contraseña que elegiste.',
+    'E-mailadres of inlognaam': 'Correo electrónico o nombre de usuario',
+    'Eigen e-mailadres': 'Correo electrónico propio',
+    'Geef dit door aan de medewerker. Inloggen kan op savour.page met de inlognaam in plaats van een e-mailadres.':
+      'Pásaselo al empleado. Inicia sesión en savour.page con el nombre de usuario en lugar de un correo electrónico.',
+    'Hiermee logt de medewerker in, in plaats van een e-mailadres.':
+      'El empleado inicia sesión con esto en lugar de un correo electrónico.',
+    'Inloggen met': 'Iniciar sesión con',
+    'Inlognaam (geen e-mail nodig)': 'Nombre de usuario (sin correo)',
+    Inlognaam: 'Nombre de usuario',
+    'Kies een inlognaam van 3 tot 40 tekens: letters, cijfers, punt of streepje.':
+      'Elige un nombre de usuario de 3 a 40 caracteres: letras, números, punto o guion.',
+    'Kies een wachtwoord van minstens 8 tekens.': 'Elige una contraseña de al menos 8 caracteres.',
+    'Leeg laten: de medewerker krijgt een mail en kiest zelf een wachtwoord.':
+      'Déjalo vacío: el empleado recibe un correo y elige su contraseña.',
+    'Medewerker aanmaken: met een eigen e-mailadres of alleen een inlognaam. Het wachtwoord kies jij meteen, of de medewerker zelf via de mail. Kies Werkvloer voor iemand die alleen de recepten van de zaak hoeft te zien.':
+      'Crear empleado: con su propio correo o solo un nombre de usuario. Tú eliges la contraseña ahora, o el empleado por correo. Elige Planta para alguien que solo necesita ver las recetas del negocio.',
+    'Minstens 8 tekens. Geef het door aan de medewerker; die kan het later zelf veranderen.':
+      'Al menos 8 caracteres. Pásaselo al empleado; puede cambiarla más tarde.',
+    'Nieuw wachtwoord bewaard. Geef het door aan de medewerker.': 'Nueva contraseña guardada. Pásasela al empleado.',
+    'Nieuw wachtwoord voor deze medewerker (minstens 8 tekens)':
+      'Nueva contraseña para este empleado (al menos 8 caracteres)',
+    'Vraag de eigenaar van je keukenteam om een nieuw wachtwoord.':
+      'Pide al propietario de tu equipo de cocina una nueva contraseña.',
+    'Wat ziet de medewerker?': '¿Qué ve el empleado?',
+    'Inlog wijzigen': 'Cambiar inicio de sesión',
+    'Inlog bewaard': 'Inicio de sesión guardado',
+    'Geef dit door aan de medewerker.': 'Pásaselo al empleado.',
+    'Het huidige wachtwoord kan niemand zien, ook Savour niet. Vul een nieuw in om het te veranderen (minstens 8 tekens).':
+      'Nadie puede ver la contraseña actual, ni siquiera Savour. Escribe una nueva para cambiarla (al menos 8 caracteres).',
+    'zoals je het net hebt ingevuld': 'tal como la acabas de introducir',
     'Link gekopieerd. Alleen collega’s in het keukenteam kunnen het recept openen.':
       'Enlace copiado. Solo los compañeros del equipo de cocina pueden abrir la receta.',
     'Link naar dit recept (alleen voor collega’s in het keukenteam)':
@@ -26,8 +61,6 @@ window.SAVOUR_I18N.es = {
     'Je account en instellingen.': 'Tu cuenta y tus ajustes.',
     'MEP-lijsten gebruiken in dit keukenteam': 'Usar listas MEP en este equipo de cocina',
     'Medewerker aanmaken': 'Crear empleado',
-    'Medewerker aanmaken: jij maakt het account, de medewerker krijgt een mail om een wachtwoord te kiezen. Kies Werkvloer voor iemand die alleen de recepten van de zaak hoeft te zien.':
-      'Crear empleado: tú creas la cuenta y el empleado recibe un correo para elegir una contraseña. Elige Planta para alguien que solo necesita ver las recetas del negocio.',
     'Naam van de medewerker (mag leeg)': 'Nombre del empleado (opcional)',
     'Omrekenknoppen bewaard': 'Botones de escalado guardados',
     Omrekenknoppen: 'Botones de escalado',

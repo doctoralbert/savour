@@ -2302,3 +2302,50 @@ body.savour-werkvloer .mobile-bottom-nav {
 body.savour-werkvloer .app-add-btn {
   display: none !important;
 }
+
+/* Medewerker aanmaken (js/features/shared-maps.js, createTeamMember) */
+.member-form {
+  max-width: 520px;
+  position: relative;
+}
+.member-form .field {
+  margin-top: 12px;
+}
+.member-form .field small {
+  display: block;
+  margin-top: 4px;
+}
+.member-group {
+  margin-top: 12px;
+}
+.member-group-label {
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.member-choice {
+  display: grid;
+  gap: 6px;
+}
+.member-choice label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--sv-line);
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 400;
+  margin: 0;
+}
+.member-choice input {
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--gold);
+  flex: none;
+}
+.member-choice label:has(input:checked) {
+  border-color: var(--gold);
+}

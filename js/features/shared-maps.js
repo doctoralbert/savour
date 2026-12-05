@@ -593,11 +593,15 @@ function teamBrigadeHtml(m) {
               ? `<button class="btn small gold" onclick="giveBrigadePro('${mid}','${escJs(x.email)}')">Pro geven</button>`
               : ''
           : '';
+      const editLogin =
+        isOwner && !owner && isLoginNameEmail(x.email)
+          ? `<button class="btn small" onclick="editMemberLogin('${mid}','${escJs(x.userId)}')">${esc(t('Inlog wijzigen'))}</button>`
+          : '';
       const remove =
         isOwner && !owner
           ? `<button class="btn small" onclick="removeSharedMember('${mid}','${escJs(x.userId)}')">Verwijderen</button>`
           : '';
-      return `<div class="member"><div><b>${esc(x.name)}</b><small class="muted member-sub">${esc(x.email || memberRoleLabel(m, x))}${hasPro ? ' · Pro' : ''}</small></div><div class="member-actions">${memberRoleControl(m, x, i)}${proControl}${remove}</div></div>`;
+      return `<div class="member"><div><b>${esc(x.name)}</b><small class="muted member-sub">${esc(memberLoginLabel(x.email) || memberRoleLabel(m, x))}${hasPro ? ' · Pro' : ''}</small></div><div class="member-actions">${memberRoleControl(m, x, i)}${proControl}${editLogin}${remove}</div></div>`;
     })
     .join('');
   let proBlock = '';
@@ -615,7 +619,7 @@ function teamBrigadeHtml(m) {
     proBlock +
     `<div class="team-members">${members}</div>` +
     (isOwner
-      ? `<div class="team-member-add"><button class="btn gold" onclick="createTeamMember('${mid}')">＋ ${esc(t('Medewerker aanmaken'))}</button><button class="btn" onclick="inviteShared('${mid}')">＋ Iemand uitnodigen</button></div><p class="muted team-rights">${esc(t('Medewerker aanmaken: jij maakt het account, de medewerker krijgt een mail om een wachtwoord te kiezen. Kies Werkvloer voor iemand die alleen de recepten van de zaak hoeft te zien.'))}</p>`
+      ? `<div class="team-member-add"><button class="btn gold" onclick="createTeamMember('${mid}')">＋ ${esc(t('Medewerker aanmaken'))}</button><button class="btn" onclick="inviteShared('${mid}')">＋ Iemand uitnodigen</button></div><p class="muted team-rights">${esc(t('Medewerker aanmaken: met een eigen e-mailadres of alleen een inlognaam. Het wachtwoord kies jij meteen, of de medewerker zelf via de mail. Kies Werkvloer voor iemand die alleen de recepten van de zaak hoeft te zien.'))}</p>`
       : `<button class="btn" style="margin-top:12px" onclick="leaveSharedMap('${mid}')">Keukenteam verlaten</button>`) +
     `<p class="muted team-rights">${SHARED_RIGHTS_TEXT}</p>`
   );
@@ -1430,45 +1434,186 @@ function shareInviteEmail(to = '') {
     );
 }
 
-// De eigenaar maakt zelf een account voor een medewerker (api/team-invite.js, actie "lid-maken").
-async function createTeamMember(id) {
+// De eigenaar maakt zelf een account voor een medewerker (api/team-invite.js, actie "lid-maken"). Met een eigen
+// e-mailadres, of alleen een inlognaam (geen e-mail nodig). Het wachtwoord kiest de eigenaar meteen, of bij een
+// e-mailadres de medewerker zelf via de mail.
+let memberFormTeam = null;
+
+function memberLoginSuggestion(name, team) {
+  const slug = v =>
+    String(v || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '')
+      .slice(0, 18);
+  const first = slug(String(name || '').split(/\s+/)[0]);
+  return first ? `${first}.${slug(team)}` : '';
+}
+
+function createTeamMember(id) {
   const m = findSharedMap(id);
   if (!m || !canManageShared(m)) return;
   if (demoMode) return toast(t('In de demo kun je geen accounts aanmaken.'));
-  const email = (await askText(t('E-mailadres van de medewerker'), '', { confirmLabel: t('Volgende') }))?.trim();
-  if (!email) return;
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return toast(t('Vul een geldig e-mailadres in.'));
-  const name = (await askText(t('Naam van de medewerker (mag leeg)'), '', { confirmLabel: t('Volgende') }))?.trim();
-  if (name === undefined) return;
-  const kind = await askChoice(`${t('Wat mag deze medewerker zien?')} (${name || email})`, [
-    {
-      value: 'werkvloer',
-      label: `${t('Werkvloer')}: ${t('alleen de recepten van')} ${m.name}`,
-      primary: true
-    },
-    { value: 'kok', label: `${t('Kok')}: ${t('ook een eigen receptenboek')}` }
-  ]);
-  if (!kind) return;
+  memberFormTeam = m.id;
+  let modal = $('memberModal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.className = 'modal';
+    modal.id = 'memberModal';
+    modal.addEventListener('click', e => e.target === modal && closeMemberForm());
+    document.body.appendChild(modal);
+  }
+  modal.innerHTML = `<form class="modalbox member-form" onsubmit="event.preventDefault();submitMemberForm()" autocomplete="off"><button type="button" class="kt-close" aria-label="${esc(t('Sluiten'))}" onclick="closeMemberForm()">×</button><div class="eyebrow">${esc(m.name)}</div><h2>${esc(t('Medewerker aanmaken'))}</h2>
+<div class="field"><label>${esc(t('Naam'))}</label><input id="memberName" autocomplete="off" oninput="syncMemberLogin()"></div>
+<div class="member-group"><div class="member-group-label">${esc(t('Inloggen met'))}</div><div class="member-choice"><label><input type="radio" name="memberHow" value="login" checked onchange="syncMemberForm()"><span>${esc(t('Inlognaam (geen e-mail nodig)'))}</span></label><label><input type="radio" name="memberHow" value="email" onchange="syncMemberForm()"><span>${esc(t('Eigen e-mailadres'))}</span></label></div></div>
+<div class="field" id="memberLoginField"><label>${esc(t('Inlognaam'))}</label><input id="memberLogin" autocapitalize="none" spellcheck="false" autocomplete="off" oninput="this.dataset.touched='1'"><small class="muted">${esc(t('Hiermee logt de medewerker in, in plaats van een e-mailadres.'))}</small></div>
+<div class="field" id="memberEmailField" hidden><label>${esc(t('E-mailadres'))}</label><input id="memberEmail" type="text" inputmode="email" autocapitalize="none" spellcheck="false" autocomplete="off"></div>
+<div class="field"><label>${esc(t('Wachtwoord'))} <span class="muted" id="memberPasswordHint"></span></label><input id="memberPassword" type="text" autocomplete="new-password" spellcheck="false"><small class="muted" id="memberPasswordNote"></small></div>
+<div class="member-group"><div class="member-group-label">${esc(t('Wat ziet de medewerker?'))}</div><div class="member-choice"><label><input type="radio" name="memberKind" value="werkvloer" checked><span><b>${esc(t('Werkvloer'))}</b> · ${esc(t('alleen de recepten van'))} ${esc(m.name)}</span></label><label><input type="radio" name="memberKind" value="kok"><span><b>${esc(t('Kok'))}</b> · ${esc(t('ook een eigen receptenboek'))}</span></label></div></div>
+<div class="actions"><button type="submit" class="btn gold" id="memberSubmit">${esc(t('Aanmaken'))}</button><button type="button" class="btn" onclick="closeMemberForm()">${esc(t('Annuleren'))}</button></div></form>`;
+  modal.classList.add('open');
+  syncMemberForm();
+  setTimeout(() => $('memberName')?.focus(), 30);
+}
+
+function closeMemberForm() {
+  $('memberModal')?.classList.remove('open');
+}
+
+function memberHow() {
+  return document.querySelector('input[name="memberHow"]:checked')?.value || 'login';
+}
+
+function syncMemberLogin() {
+  const input = $('memberLogin');
+  const m = findSharedMap(memberFormTeam);
+  if (input && !input.dataset.touched) input.value = memberLoginSuggestion($('memberName')?.value, m?.name);
+}
+
+// Inlognaam: wachtwoord verplicht. E-mail: mag leeg, dan kiest de medewerker het zelf via de mail.
+function syncMemberForm() {
+  const byLogin = memberHow() === 'login';
+  $('memberLoginField').hidden = !byLogin;
+  $('memberEmailField').hidden = byLogin;
+  $('memberPasswordHint').textContent = byLogin ? '' : t('(mag leeg)');
+  $('memberPasswordNote').textContent = byLogin
+    ? t('Minstens 8 tekens. Geef het door aan de medewerker; die kan het later zelf veranderen.')
+    : t('Leeg laten: de medewerker krijgt een mail en kiest zelf een wachtwoord.');
+  syncMemberLogin();
+}
+
+async function submitMemberForm() {
+  const m = findSharedMap(memberFormTeam);
+  if (!m) return;
+  const byLogin = memberHow() === 'login';
+  const name = $('memberName').value.trim();
+  const login = $('memberLogin').value.trim().toLowerCase();
+  const email = $('memberEmail').value.trim();
+  const password = $('memberPassword').value;
+  if (byLogin && !/^[a-z0-9][a-z0-9._-]{1,38}[a-z0-9]$/.test(login))
+    return toast(t('Kies een inlognaam van 3 tot 40 tekens: letters, cijfers, punt of streepje.'));
+  if (!byLogin && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return toast(t('Vul een geldig e-mailadres in.'));
+  if ((byLogin || password) && password.length < 8) return toast(t('Kies een wachtwoord van minstens 8 tekens.'));
+  const btn = $('memberSubmit');
+  btn.disabled = true;
   try {
     const result = await proApi('/api/team-invite', {
       action: 'lid-maken',
       map_id: m.id,
-      email,
-      name: name || '',
-      werkvloer: kind === 'werkvloer'
+      name,
+      login: byLogin ? login : '',
+      email: byLogin ? '' : email,
+      password,
+      werkvloer: document.querySelector('input[name="memberKind"]:checked')?.value !== 'kok'
     });
+    closeMemberForm();
     await loadDatabaseState();
-    renderShared(id);
-    toast(
-      result.existed
-        ? t('Toegevoegd. Deze persoon had al een account en kan gewoon inloggen.')
-        : result.sent
-          ? t('Account aangemaakt. De medewerker krijgt een mail om een wachtwoord te kiezen.')
-          : t('Account aangemaakt, maar de mail kon niet worden verstuurd.')
-    );
+    renderShared(m.id);
+    if (result.login)
+      await askConfirm(
+        `${t('Account aangemaakt')}\n\n${t('Inlognaam')}: ${result.login}\n${t('Wachtwoord')}: ${t('zoals je het net hebt ingevuld')}\n\n${t('Geef dit door aan de medewerker. Inloggen kan op savour.page met de inlognaam in plaats van een e-mailadres.')}`,
+        { confirmLabel: t('Klaar') }
+      );
+    else
+      toast(
+        result.existed
+          ? t('Toegevoegd. Deze persoon had al een account en kan gewoon inloggen.')
+          : password
+            ? t('Account aangemaakt. De medewerker kan inloggen met het wachtwoord dat je koos.')
+            : result.sent
+              ? t('Account aangemaakt. De medewerker krijgt een mail om een wachtwoord te kiezen.')
+              : t('Account aangemaakt, maar de mail kon niet worden verstuurd.')
+      );
   } catch (e) {
     toast(e.code === 'not_configured' ? t('Werkvloer is nog niet ingesteld. Probeer het later opnieuw.') : e.message);
+  } finally {
+    btn.disabled = false;
   }
+}
+
+// Inlog van een medewerker met een inlognaam wijzigen (die heeft geen mail om het zelf te herstellen). Het huidige
+// wachtwoord kan niemand zien (alleen versleuteld bewaard); de eigenaar kiest een nieuw en ziet dat dan wel.
+function editMemberLogin(mapId, userId) {
+  const m = findSharedMap(mapId);
+  const x = m?.members?.find(p => String(p.userId) === String(userId));
+  if (!m || !x || !canManageShared(m) || !isLoginNameEmail(x.email)) return;
+  memberFormTeam = m.id;
+  let modal = $('memberModal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.className = 'modal';
+    modal.id = 'memberModal';
+    modal.addEventListener('click', e => e.target === modal && closeMemberForm());
+    document.body.appendChild(modal);
+  }
+  modal.innerHTML = `<form class="modalbox member-form" onsubmit="event.preventDefault();submitMemberLogin('${escJs(m.id)}','${escJs(x.userId)}')" autocomplete="off"><button type="button" class="kt-close" aria-label="${esc(t('Sluiten'))}" onclick="closeMemberForm()">×</button><div class="eyebrow">${esc(m.name)}</div><h2>${esc(x.name || memberLoginLabel(x.email))}</h2>
+<div class="field"><label>${esc(t('Inlognaam'))}</label><input id="memberLogin" autocapitalize="none" spellcheck="false" autocomplete="off" value="${esc(memberLoginLabel(x.email))}"></div>
+<div class="field"><label>${esc(t('Nieuw wachtwoord'))} <span class="muted">${esc(t('(mag leeg)'))}</span></label><input id="memberPassword" type="text" autocomplete="new-password" spellcheck="false"><small class="muted">${esc(t('Het huidige wachtwoord kan niemand zien, ook Savour niet. Vul een nieuw in om het te veranderen (minstens 8 tekens).'))}</small></div>
+<div class="actions"><button type="submit" class="btn gold" id="memberSubmit">${esc(t('Opslaan'))}</button><button type="button" class="btn" onclick="closeMemberForm()">${esc(t('Annuleren'))}</button></div></form>`;
+  modal.classList.add('open');
+  setTimeout(() => $('memberLogin')?.focus(), 30);
+}
+
+async function submitMemberLogin(mapId, userId) {
+  const m = findSharedMap(mapId);
+  const x = m?.members?.find(p => String(p.userId) === String(userId));
+  if (!m || !x) return;
+  const login = $('memberLogin').value.trim().toLowerCase();
+  const password = $('memberPassword').value;
+  const changedLogin = login !== memberLoginLabel(x.email);
+  if (!/^[a-z0-9][a-z0-9._-]{1,38}[a-z0-9]$/.test(login))
+    return toast(t('Kies een inlognaam van 3 tot 40 tekens: letters, cijfers, punt of streepje.'));
+  if (password && password.length < 8) return toast(t('Kies een wachtwoord van minstens 8 tekens.'));
+  if (!changedLogin && !password) return closeMemberForm();
+  const btn = $('memberSubmit');
+  btn.disabled = true;
+  try {
+    await proApi('/api/team-invite', {
+      action: 'inlog',
+      map_id: mapId,
+      user_id: userId,
+      login: changedLogin ? login : '',
+      password
+    });
+    closeMemberForm();
+    await loadDatabaseState();
+    renderShared(mapId);
+    await askConfirm(
+      `${t('Inlog bewaard')}\n\n${t('Inlognaam')}: ${login}${password ? `\n${t('Wachtwoord')}: ${password}` : ''}\n\n${t('Geef dit door aan de medewerker.')}`,
+      { confirmLabel: t('Klaar') }
+    );
+  } catch (e) {
+    toast(e.message);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+// Inlognaam in plaats van het interne adres (lisa.ijsboerinneke@medewerker.savour.page → lisa.ijsboerinneke).
+function memberLoginLabel(email) {
+  const e = String(email || '');
+  return isLoginNameEmail(e) ? e.split('@')[0] : e;
 }
 
 // role: 'editor' (sous-chef), 'viewer' (kok, met eigen bibliotheek) of 'werkvloer' (alleen het keukenteam).
