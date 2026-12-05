@@ -27,7 +27,8 @@ function appMenuData() {
   const install = document.querySelector('[data-install-app]');
   const showInstall = !install || install.style.display !== 'none';
   const admin = typeof adminLinkVisible !== 'undefined' && adminLinkVisible;
-
+  const floor = werkvloerTeam();
+  if (floor) return werkvloerMenuData(floor, active, item, showInstall);
   return [
     {
       id: 'recipes',
@@ -103,6 +104,48 @@ function appMenuData() {
         // Hulp en contact stond alleen in de voettekst; in de keuken zoek je het in het menu.
         item("openPublicInfo('contact')", t('Hulp en contact'), '', false, 'info'),
         ...(admin ? [item("location.href='/admin'", 'Admin', '', false, 'shield')] : [])
+      ]
+    }
+  ];
+}
+
+// Werkvloer: het menu van een medewerker die alleen het keukenteam ziet. Eén knop met de naam van de zaak
+// ("IJsboerinneke receptenmappen") met daaronder de mappen, de MEP-lijsten als het team die gebruikt, en Instellingen.
+function werkvloerMenuData(m, active, item, showInstall) {
+  const mid = escJs(m.id);
+  return [
+    {
+      id: 'werkvloer',
+      title: `${m.name} ${t('receptenmappen')}`,
+      intro: t('Alle recepten van de zaak.'),
+      on: ['shared', 'sharedFolderDetail', 'detail'].includes(active),
+      items: [
+        item(`openShared('${mid}')`, t('Alle recepten'), '', active === 'shared', 'book'),
+        ...(m.folders || [])
+          .filter(f => !f.archived)
+          .map(f => item(`openSharedFolder('${mid}','${escJs(f.id)}')`, f.name, '', false, 'folder'))
+      ]
+    },
+    ...(teamMepOn(m)
+      ? [
+          {
+            id: 'tools',
+            title: t('MEP-lijsten'),
+            on: active === 'mep',
+            direct: "go('mep')",
+            items: []
+          }
+        ]
+      : []),
+    {
+      id: 'mine',
+      title: t('Mijn Savour'),
+      intro: t('Je account en instellingen.'),
+      on: active === 'settings',
+      items: [
+        ...(showInstall ? [item('installApp()', t('App installeren'), '', false, 'download')] : []),
+        item("go('settings')", t('Instellingen'), '', active === 'settings', 'settings'),
+        item("openPublicInfo('contact')", t('Hulp en contact'), '', false, 'info')
       ]
     }
   ];

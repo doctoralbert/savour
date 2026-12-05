@@ -168,6 +168,40 @@ Savour · KvK 89674871 · Nederland · contact@savour.page`;
   return { subject: `Je hebt Savour Pro via ${team || 'je team'}`, html, text };
 }
 
+// Een eigenaar van een keukenteam maakte een account voor een medewerker (api/team-invite.js, actie "lid-maken").
+// link: om een wachtwoord te kiezen (nieuw account), of leeg als het account al bestond (dan gewoon inloggen).
+export function teamMemberMail({ team, inviter, link, werkvloer, origin = 'https://savour.page' }) {
+  const teamName = esc(team || 'je keukenteam');
+  const who = inviter ? esc(inviter.split(' ')[0]) : 'De eigenaar';
+  const whoText = inviter ? inviter.split(' ')[0] : 'De eigenaar';
+  const href = link || `${origin}/?auth=login`;
+  const label = link ? 'Wachtwoord kiezen' : 'Inloggen';
+  const what = werkvloer
+    ? 'Je ziet meteen alle recepten van de zaak: bekijken, omrekenen naar elke batch, printen en delen. Aanpassen doet de eigenaar.'
+    : 'Je ziet de recepten van het keukenteam en hebt daarnaast je eigen receptenboek.';
+  const html = `<!doctype html><html lang="nl"><body style="margin:0;background:#f5f4ef;font-family:Helvetica,Arial,sans-serif;color:#151716">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f4ef;padding:32px 12px"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#0d1314;border-radius:14px;overflow:hidden">
+<tr><td style="padding:34px 34px 8px;text-align:center;font-family:Georgia,serif;letter-spacing:.34em;color:#e8ca8d;font-size:20px">SAVOUR</td></tr>
+<tr><td style="padding:8px 34px 30px;color:#eee8dc;font-size:15px;line-height:1.65">
+<h1 style="font-family:Georgia,serif;font-weight:normal;font-size:26px;color:#eee8dc;margin:18px 0 18px">De recepten van ${teamName}</h1>
+<p style="margin:0 0 14px">${who} heeft een Savour-account voor je klaargezet bij <strong>${teamName}</strong>. ${what}</p>
+<p style="margin:0 0 22px">${link ? 'Kies eerst een eigen wachtwoord. Daarna log je in met dit e-mailadres.' : 'Log in met dit e-mailadres en je eigen wachtwoord.'}</p>
+<p style="margin:0 0 22px;text-align:center"><a href="${esc(href)}" style="display:inline-block;background:#e8ca8d;color:#111;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:bold">${label}</a></p>
+<p style="margin:0;color:#b9c0ba">Tip: zet Savour op je telefoon of tablet in de keuken via "App installeren" in het menu.</p>
+<p style="margin:22px 0 0">Veel kookplezier,<br>Het Savour-team</p>
+</td></tr>
+<tr><td style="padding:16px 34px 26px;border-top:1px solid #243031;color:#87918b;font-size:12px;line-height:1.6">Je ontvangt deze mail omdat de eigenaar van ${teamName} een Savour-account voor dit e-mailadres heeft aangemaakt. Klopt dat niet? Antwoord dan op deze mail.<br>Savour · KvK 89674871 · Nederland · contact@savour.page</td></tr>
+</table></td></tr></table></body></html>`;
+  const text = `${whoText} heeft een Savour-account voor je klaargezet bij ${team || 'je keukenteam'}. ${what}
+
+${link ? 'Kies eerst een eigen wachtwoord' : 'Inloggen'}: ${href}
+
+Het Savour-team
+Savour · KvK 89674871 · Nederland · contact@savour.page`;
+  return { subject: `Je Savour-account bij ${team || 'je keukenteam'}`, html, text };
+}
+
 // Nieuwsbrief uit /admin. {voornaam} wordt per persoon ingevuld. Lege regel = nieuwe alinea, regels met "- " = lijstje.
 export function newsletterMail({ subject, heading, body, buttonLabel, buttonUrl, name, unsubscribeUrl, lang }) {
   const en = lang === 'en';

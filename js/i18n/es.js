@@ -2,6 +2,66 @@
 window.SAVOUR_I18N = window.SAVOUR_I18N || {};
 window.SAVOUR_I18N.es = {
   strings: {
+    'Link gekopieerd. Alleen collega’s in het keukenteam kunnen het recept openen.':
+      'Enlace copiado. Solo los compañeros del equipo de cocina pueden abrir la receta.',
+    'Link naar dit recept (alleen voor collega’s in het keukenteam)':
+      'Enlace a esta receta (solo para compañeros del equipo de cocina)',
+    Sluiten: 'Cerrar',
+    'Account aangemaakt, maar de mail kon niet worden verstuurd.': 'Cuenta creada, pero no se pudo enviar el correo.',
+    'Account aangemaakt. De medewerker krijgt een mail om een wachtwoord te kiezen.':
+      'Cuenta creada. Tu empleado recibirá un correo para elegir una contraseña.',
+    'Alle recepten van de zaak. Bekijken, omrekenen, printen en delen.':
+      'Todas las recetas del negocio. Ver, escalar, imprimir y compartir.',
+    'Alle recepten van de zaak.': 'Todas las recetas del negocio.',
+    'De snelknoppen bij elk recept van dit team. Een factor (2×) of een hoeveelheid (4 kg) voor recepten met een opbrengst in gram of liter.':
+      'Los botones rápidos en cada receta de este equipo. Un factor (2×) o una cantidad (4 kg) para recetas con un rendimiento en gramos o litros.',
+    'Deze knop is er al.': 'Este botón ya existe.',
+    'E-mailadres van de medewerker': 'Correo electrónico del empleado',
+    'Eigen omrekenknoppen kun je instellen met Savour Pro.':
+      'Puedes configurar tus propios botones de escalado con Savour Pro.',
+    'Eigen omrekenknoppen': 'Botones de escalado propios',
+    'Hooguit 8 knoppen.': 'Como máximo 8 botones.',
+    'In de demo kun je geen accounts aanmaken.': 'En la demo no puedes crear cuentas.',
+    'Instelling bewaard': 'Ajuste guardado',
+    'Je account en instellingen.': 'Tu cuenta y tus ajustes.',
+    'MEP-lijsten gebruiken in dit keukenteam': 'Usar listas MEP en este equipo de cocina',
+    'Medewerker aanmaken': 'Crear empleado',
+    'Medewerker aanmaken: jij maakt het account, de medewerker krijgt een mail om een wachtwoord te kiezen. Kies Werkvloer voor iemand die alleen de recepten van de zaak hoeft te zien.':
+      'Crear empleado: tú creas la cuenta y el empleado recibe un correo para elegir una contraseña. Elige Planta para alguien que solo necesita ver las recetas del negocio.',
+    'Naam van de medewerker (mag leeg)': 'Nombre del empleado (opcional)',
+    'Omrekenknoppen bewaard': 'Botones de escalado guardados',
+    Omrekenknoppen: 'Botones de escalado',
+    'Opslaan lukte niet. Probeer het later opnieuw.': 'No se pudo guardar. Inténtalo más tarde.',
+    Standaard: 'Predeterminado',
+    'Toegevoegd. Deze persoon had al een account en kan gewoon inloggen.':
+      'Añadido. Esta persona ya tenía una cuenta y puede iniciar sesión sin más.',
+    'Uit: het team ziet geen MEP-lijsten. Er wordt niets verwijderd.':
+      'Desactivado: el equipo no ve listas MEP. No se elimina nada.',
+    Volgende: 'Siguiente',
+    'Vul een factor in (2×) of een hoeveelheid in g, kg, ml of l (4 kg).':
+      'Introduce un factor (2×) o una cantidad en g, kg, ml o l (4 kg).',
+    'Wat mag deze medewerker zien?': '¿Qué puede ver este empleado?',
+    'Werkvloer is nog niet ingesteld. Probeer het later opnieuw.':
+      'Planta aún no está configurado. Inténtalo más tarde.',
+    Werkvloer: 'Planta',
+    'Werkvloer: ziet alleen de recepten van dit keukenteam, zonder eigen bibliotheek, en kan niets bewerken.':
+      'Planta: solo ve las recetas de este equipo de cocina, sin biblioteca propia, y no puede editar nada.',
+    'alleen de recepten van': 'solo las recetas de',
+    'bijv. 2× of 4 kg': 'p. ej. 2× o 4 kg',
+    nieuw: 'nueva',
+    'ook een eigen receptenboek': 'también un recetario propio',
+    receptenmappen: 'carpetas de recetas',
+    Receptenmappen: 'Carpetas de recetas',
+    standaard: 'predeterminado',
+    'Excel-bestand': 'Archivo Excel',
+    'Excel-bestand (.xlsx)': 'Archivo Excel (.xlsx)',
+    'Bron: Excel-bestand': 'Fuente: archivo Excel',
+    'Excel-bestand kiezen': 'Elegir archivo Excel',
+    'Excel (.xlsx). Elk tabblad wordt een categorie.': 'Excel (.xlsx). Cada hoja se convierte en una categoría.',
+    'Recepten in een werkblad, ook met % en gram. Elk tabblad wordt een categorie.':
+      'Recetas en una hoja de cálculo, también con % y gramos. Cada hoja se convierte en una categoría.',
+    'De snelknoppen bij elk recept. Een factor (2×) of een hoeveelheid (4 kg): die werkt bij recepten met een opbrengst in gram of liter, bijvoorbeeld 1000 g naar 4 kg. Recepten van een keukenteam gebruiken de knoppen van dat team als de eigenaar ze heeft ingesteld.':
+      'Los botones rápidos en cada receta. Un factor (2×) o una cantidad (4 kg): funciona en recetas con un rendimiento en gramos o litros, por ejemplo de 1000 g a 4 kg. Las recetas de un equipo de cocina usan los botones de ese equipo si el propietario los ha configurado.',
     'Reken snel de kostprijs van een gerecht uit.': 'Calcula rápido el coste de un plato.',
     'Snel de kostprijs van een gerecht uitrekenen.': 'Calcular rápido el coste de un plato.',
     'Binnenkort in Savour': 'Próximamente en Savour',
@@ -819,7 +879,6 @@ window.SAVOUR_I18N.es = {
     Annuleren: 'Cancelar',
     Opslaan: 'Guardar',
     'Opslaan…': 'Guardando…',
-    Sluiten: 'Cerrar',
     Doorgaan: 'Continuar',
     Verwijderen: 'Eliminar',
     Verlaten: 'Abandonar',
@@ -1063,7 +1122,6 @@ window.SAVOUR_I18N.es = {
     'Alle recepten': 'Todas las recetas',
     'Recept toevoegen': 'Añadir receta',
     'Recepten mappen': 'Carpetas de recetas',
-    Receptenmappen: 'Carpetas de recetas',
     Keukenteams: 'Equipos de cocina',
     'Recepten map toevoegen': 'Añadir carpeta de recetas',
     'Keukenteam toevoegen': 'Añadir equipo de cocina',

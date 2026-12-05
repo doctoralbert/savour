@@ -276,6 +276,11 @@ function renderSettings() {
   if ($('helpReader')) $('helpReader').checked = account.helpReader !== false;
   renderPlanSettings();
   renderTitleCleanup();
+  if ($('settingsBatchSizes'))
+    $('settingsBatchSizes').innerHTML =
+      demoMode || isPro()
+        ? batchEditorHtml('own')
+        : `<p class="muted">${esc(t('Eigen omrekenknoppen kun je instellen met Savour Pro.'))}</p><button type="button" class="btn small gold" onclick="openPublicInfo('pro')">${esc(t('Bekijk Savour Pro'))}</button>`;
   $('settingsCategories').innerHTML = categories
     .map(
       c =>

@@ -496,7 +496,7 @@
   justify-content: center;
   gap: 10px;
   height: 46px;
-  border: 1px solid var(--line, #243031);
+  border: 1px solid var(--sv-line);
   border-radius: 999px;
   background: #fff;
   color: #111;
@@ -2237,4 +2237,68 @@ h2.has-help .help-btn {
     flex-direction: column;
     align-items: flex-start;
   }
+}
+
+/* Werkvloer (js/features/shared-maps.js, syncWerkvloerMode): alleen de receptenmappen van de zaak en Instellingen */
+body.savour-werkvloer #nav > *:not(#sharedNav):not([data-install-app]):not([onclick="go('settings')"]) {
+  display: none !important;
+}
+body.savour-werkvloer .mobile-bottom-nav {
+  display: none !important;
+}
+
+/* Eigen omrekenknoppen (Instellingen → Weergave en teaminstellingen) */
+.team-setting-wide > div {
+  flex: 1;
+}
+.batch-size-editor {
+  margin-top: 10px;
+}
+.batch-size-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.batch-size-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 4px 12px;
+  border: 1px solid var(--line, #243031);
+  border-radius: 999px;
+  font-weight: 600;
+  color: var(--text);
+}
+.batch-size-chip button {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1;
+  padding: 0 2px;
+  cursor: pointer;
+}
+.batch-size-chip button:hover {
+  color: var(--gold);
+}
+.batch-size-add {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+.batch-size-add input {
+  flex: 1 1 160px;
+  max-width: 220px;
+}
+.team-member-add {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+body.savour-werkvloer .app-add-btn {
+  display: none !important;
 }
