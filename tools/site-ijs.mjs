@@ -1,15 +1,13 @@
 // Voor-wiepagina "Voor ijsmakers" (2026-12-05), in vijf talen. tools/build-seo.mjs zet hem na Patissiers.
-// Aanleiding: een ijszaak die met Savour werkt (naam nooit op de site). Alles klopt met de app:
-// - eigen batchknoppen in kg of als factor bij recepten met een opbrengst in gram (js/features/scale.js,
-//   parseBatchSize; per keukenteam door de eigenaar, per account met Pro);
-// - receptbladen uit Excel met "naam % gram" en "totaal" lezen (Savour-lezer, Excel-import voor iedereen;
-//   het tabblad wordt de categorie; brix gaat naar de beschrijving; twijfel zie je vóór het opslaan);
-// - Werkvloer: per lid Sous-chef, Kok of Werkvloer (supabase/2026-12-05-werkvloer.sql); medewerker met alleen een
-//   inlognaam, wachtwoord door de eigenaar (api/team-invite.js); MEP-lijsten per team uit te zetten;
-// - categorie "IJs & sorbets" (js/data/default-categories.js); allergenen met Pro.
+// Algemeen vakjargon uit de ijsbereiding (basismix, pasteuriseren, rijpen, batchfreezer, harden, vitrine,
+// variegato, inclusies, overrun, stabilisator, dextrose, invertsuiker, brix). Geen details van een bestaande
+// klant: geen vaste opbrengst of vaste batchgroottes noemen. Alles klopt met de app:
+// - omrekenen met de knoppen of een eigen factor (js/features/scale.js); basisrecepten koppelen;
+// - importeren uit Excel, Word, PDF of foto via de Savour-lezer; de kok kijkt alles na vóór het opslaan;
+// - keukenteam met Sous-chef, Kok of Werkvloer; medewerker met alleen een inlognaam (api/team-invite.js);
+// - MEP-lijsten maken met Pro, afvinken voor iedereen; allergenen met Pro.
 // Savour rekent geen PAC, POD of balans uit: dat staat eerlijk in de vragen.
-// Schermen: de bestaande brigade- en importeerschermen. Foto's: nog geen eigen ijsfoto's (prompts in
-// docs/beelden-gemini.md, ijs-*.jpg); tot die er zijn de patisseriefoto's.
+// Foto's: nog geen eigen ijsfoto's (prompts in docs/beelden-gemini.md, ijs-*.jpg); tot die er zijn de patisseriefoto's.
 
 const shot = (name, alt, title, text) => ({ shot: `/assets/app/${name}-{lang}.jpg`, alt, title, text });
 
@@ -17,31 +15,32 @@ export const IJS_AUDIENCE = {
   nl: {
     slug: 'voor-ijsmakers',
     menu: 'IJsmakers',
-    short: 'Je ijsmixen per 1000 g, met één tik naar de batch en je hele zaak met dezelfde recepten.',
+    short:
+      'Van basismix tot vitrine: al je smaken op één plek, makkelijk te vermenigvuldigen en je hele zaak met dezelfde recepten.',
     title: 'Receptenapp voor ijsmakers en ijssalons | Savour',
-    desc: 'Savour voor ijsmakers: al je basismixen, roomijs, sorbets en gelato op één plek, per 1000 g met eigen knoppen naar 4, 8 of 12 kg, receptbladen uit Excel met procenten en gram, en medewerkers die alleen kunnen bekijken.',
+    desc: 'Savour voor ijsmakers en ijssalons: basismixen, roomijs, gelato, sorbetto en semifreddo op één plek, recepten met dezelfde opbrengst die je met één tik vermenigvuldigt, allergenen per smaak en een MEP-lijst van pasteur tot vitrine.',
     h1: 'Voor ijsmakers',
-    lead: 'Een ijsmix is een balans: suikers, vet, droge stof en stabilisator moeten kloppen, elke batch opnieuw. Savour bewaart elk recept precies zoals je het schreef en rekent het met één tik om naar de batch van vandaag.',
+    lead: 'Een ijsmix is een balans van suikers, vet, eiwit en droge stof, met de juiste stabilisator en emulgator. Savour bewaart elk recept precies zoals je het schreef, van de basis tot de variegato, en rekent het om naar de batch die je vandaag draait.',
     sections: [
       [
-        'Al je mixen op één plek',
-        'Basismixen voor wit en geel, roomijs, gelato, sorbets, sauzen en variegati: alles in één receptenboek, ingedeeld zoals jouw zaak werkt. Een map per seizoen, een map voor de vitrine en een voor de basis. Wat in Savour als ijs of sorbet binnenkomt, komt vanzelf onder IJs & sorbets.'
+        'Van basismix tot vitrine',
+        'Witte en gele basis, roomijs, gelato, sorbetto, semifreddo, ijstaarten en coupes, sauzen, variegati en inclusies: alles in één receptenboek, ingedeeld zoals jouw zaak werkt. Een map per seizoen, een voor de vitrine en een voor de basis. Koppel je basismix aan de smaken die erop voortbouwen, dan tellen de allergenen van de basis vanzelf mee.'
       ],
       [
-        'Per 1000 g, met één tik naar de batch',
-        'Schrijf je recepten op 1000 g of op 1 liter mix? Geef ze die opbrengst en kies je eigen knoppen: 2 kg, 4 kg, 8 kg, 12 kg, of een factor als 3×. Eén tik en alle grammen rekenen mee, precies voor de batchfreezer of de pasteur die je vandaag vult. Het originele recept blijft altijd staan. De eigenaar stelt de knoppen in voor het hele team.'
+        'Dezelfde opbrengst, makkelijk vermenigvuldigen',
+        'Zet al je recepten op dezelfde opbrengst, dan vermenigvuldig je ze in Savour met één tik: twee keer, drie keer of met een eigen factor voor wat er vandaag in de batchfreezer moet. Alle grammen rekenen mee, ook de dextrose, de invertsuiker en de stabilisator waar het om een paar gram gaat. Het originele recept blijft altijd staan.'
       ],
       [
-        'Je receptbladen uit Excel',
-        'Staan je recepten in Excel, met per ingrediënt een percentage en een gewicht en onderaan het totaal? De Savour-lezer leest ze gratis in, ook als er meerdere bladen naast elkaar staan of de kolommen op een volgende pagina doorlopen. Elk tabblad wordt een categorie, het totaal wordt de opbrengst en de brix gaat naar de beschrijving. Klopt een gewicht niet bij het percentage, dan twijfelt Savour en zie je dat voordat er iets wordt opgeslagen. Savour verzint nooit een getal.'
+        'Van pasteur tot vitrine in je MEP-lijst',
+        'Pasteuriseren, laten rijpen, draaien, afvullen in bakken, harden in de schokvriezer en de vitrine aanvullen: zet het in een MEP-lijst en je team vinkt af, live op elke telefoon. Zo ziet de volgende ploeg meteen welke mix nog rijpt en welke smaken op moeten. MEP-lijsten maak je met Savour Pro; afvinken kan iedereen.'
+      ],
+      [
+        'Je recepten importeren',
+        'Staan je recepten in Excel, Word, een PDF of in een schrift vol vlekken? De Savour-lezer leest ze in en jij kijkt alles na voordat er iets wordt opgeslagen. Notities als de brix van een sorbet, de rijptijd of de overrun zet je gewoon bij het recept. Savour verzint nooit een getal.'
       ],
       [
         'Iedereen in de zaak dezelfde recepten',
-        'Maak een team voor je zaak (in Savour heet dat een keukenteam) en kies per medewerker wat die mag. Een sous-chef bewerkt mee; een kok kijkt mee en heeft daarnaast een eigen receptenboek. Op de werkvloer ziet een medewerker meteen alle recepten van de zaak, kan omrekenen, printen en delen, maar per ongeluk iets veranderen kan niet. Zo draait iedereen dezelfde mix, ook de vakantiekracht in juli.'
-      ],
-      [
-        'Medewerkers zonder e-mailadres',
-        'Niet elke medewerker heeft of wil een e-mailadres voor het werk. Als eigenaar maak je zelf een account met alleen een inlognaam en kies je meteen een wachtwoord. Vertrekt iemand of is het wachtwoord kwijt, dan wijzig je de inlog zelf. Het team werkt zolang de eigenaar Savour Pro heeft; de medewerkers betalen niets.'
+        'Maak een team voor je zaak (in Savour heet dat een keukenteam) en kies per medewerker wat die mag: Sous-chef bewerkt mee, Kok kijkt mee en heeft een eigen receptenboek, Werkvloer ziet alle recepten van de zaak en kan omrekenen en printen, maar niets per ongeluk veranderen. Heeft iemand geen e-mailadres voor het werk, dan maak je zelf een account met alleen een inlognaam. Zo draait iedereen dezelfde mix, ook de seizoenskracht.'
       ],
       [
         'Allergenen per smaak',
@@ -52,31 +51,32 @@ export const IJS_AUDIENCE = {
   en: {
     slug: 'en/for-ice-cream-makers',
     menu: 'Ice cream makers',
-    short: 'Your mixes per 1000 g, one tap to the batch and your whole shop on the same recipes.',
+    short:
+      'From base mix to display case: all your flavours in one place, easy to multiply, and your whole shop on the same recipes.',
     title: 'Recipe app for ice cream makers and gelato shops | Savour',
-    desc: 'Savour for ice cream makers: all your base mixes, ice creams, sorbets and gelato in one place, per 1000 g with your own buttons to 4, 8 or 12 kg, recipe sheets from Excel with percentages and grams, and staff who can only view.',
+    desc: 'Savour for ice cream makers and gelato shops: base mixes, ice cream, gelato, sorbetto and semifreddo in one place, recipes with the same yield that you multiply with one tap, allergens per flavour and a prep list from pasteuriser to display case.',
     h1: 'For ice cream makers',
-    lead: 'An ice cream mix is a balance: sugars, fat, solids and stabiliser have to be right, batch after batch. Savour keeps every recipe exactly as you wrote it and scales it with one tap to today’s batch.',
+    lead: 'An ice cream mix is a balance of sugars, fat, protein and solids, with the right stabiliser and emulsifier. Savour keeps every recipe exactly as you wrote it, from the base to the variegato, and scales it to the batch you are churning today.',
     sections: [
       [
-        'All your mixes in one place',
-        'White and yellow base mixes, ice cream, gelato, sorbets, sauces and variegates: all in one recipe book, organised the way your shop works. A folder per season, one for the display case and one for your bases. Whatever arrives in Savour as ice cream or sorbet lands under Ice cream & sorbets by itself.'
+        'From base mix to display case',
+        'White and yellow bases, ice cream, gelato, sorbetto, semifreddo, ice cream cakes and sundaes, sauces, variegates and inclusions: all in one recipe book, organised the way your shop works. A folder per season, one for the display case and one for your bases. Link your base mix to the flavours built on it, and the allergens of the base count along automatically.'
       ],
       [
-        'Per 1000 g, one tap to the batch',
-        'Do you write your recipes per 1000 g or per litre of mix? Give them that yield and choose your own buttons: 2 kg, 4 kg, 8 kg, 12 kg, or a factor such as 3×. One tap and every gram follows, exactly for the batch freezer or pasteuriser you are filling today. The original recipe always stays. The owner sets the buttons for the whole team.'
+        'Same yield, easy to multiply',
+        'Give all your recipes the same yield and you multiply them in Savour with one tap: twice, three times or by your own factor for what has to go into the batch freezer today. Every gram follows, including the dextrose, invert sugar and stabiliser where only a few grams matter. The original recipe always stays.'
       ],
       [
-        'Your recipe sheets from Excel',
-        'Are your recipes in Excel, with a percentage and a weight for every ingredient and the total at the bottom? The Savour reader reads them for free, even with several sheets side by side or columns that continue on a later page. Every tab becomes a category, the total becomes the yield and the brix goes into the description. If a weight does not match its percentage, Savour flags a doubt and you see it before anything is saved. Savour never invents a number.'
+        'From pasteuriser to display case on your prep list',
+        'Pasteurising, ageing, churning, filling pans, hardening in the blast freezer and restocking the display case: put it on a prep list and your team ticks it off, live on every phone. The next shift sees at once which mix is still ageing and which flavours are running low. You create prep lists with Savour Pro; anyone can tick them off.'
+      ],
+      [
+        'Import your recipes',
+        'Are your recipes in Excel, Word, a PDF or a stained notebook? The Savour reader reads them in and you check everything before anything is saved. Notes such as the brix of a sorbet, the ageing time or the overrun simply go with the recipe. Savour never invents a number.'
       ],
       [
         'Everyone in the shop on the same recipes',
-        'Create a team for your shop (in Savour it is called a kitchen team) and choose per person what they may do. A sous-chef edits along; a cook follows along and also has their own recipe book. On the shop floor a staff member sees all the shop’s recipes straight away and can scale, print and share, but cannot change anything by accident. So everyone churns the same mix, including the summer temp.'
-      ],
-      [
-        'Staff without an email address',
-        'Not every staff member has or wants a work email address. As the owner you create an account with just a login name and choose a password straight away. If someone leaves or forgets the password, you change the login yourself. The team works as long as the owner has Savour Pro; staff pay nothing.'
+        'Create a team for your shop (in Savour it is called a kitchen team) and choose per person what they may do: a Sous-chef edits along, a Cook follows along and has their own recipe book, Shop floor sees all the shop’s recipes and can scale and print, but cannot change anything by accident. If someone has no work email address, you create an account with just a login name. So everyone churns the same mix, including the seasonal staff.'
       ],
       [
         'Allergens per flavour',
@@ -87,101 +87,104 @@ export const IJS_AUDIENCE = {
   de: {
     slug: 'de/fuer-eismacher',
     menu: 'Eismacher',
-    short: 'Deine Eismischungen pro 1000 g, mit einem Tipp zur Charge und dein ganzer Betrieb mit denselben Rezepten.',
+    short:
+      'Von der Grundmischung bis zur Vitrine: alle Sorten an einem Ort, leicht zu vervielfachen und dein ganzer Betrieb mit denselben Rezepten.',
     title: 'Rezept-App für Eismacher und Eisdielen | Savour',
-    desc: 'Savour für Eismacher: alle Grundmischungen, Milcheis, Sorbets und Gelato an einem Ort, pro 1000 g mit eigenen Tasten auf 4, 8 oder 12 kg, Rezeptblätter aus Excel mit Prozent und Gramm, und Mitarbeiter, die nur ansehen können.',
+    desc: 'Savour für Eismacher und Eisdielen: Grundmischungen, Milcheis, Gelato, Sorbetto und Semifreddo an einem Ort, Rezepte mit derselben Ausbeute, die du mit einem Tipp vervielfachst, Allergene pro Sorte und eine MEP-Liste vom Pasteur bis zur Vitrine.',
     h1: 'Für Eismacher',
-    lead: 'Eine Eismischung ist eine Balance: Zucker, Fett, Trockenmasse und Stabilisator müssen stimmen, bei jeder Charge. Savour bewahrt jedes Rezept genau so, wie du es geschrieben hast, und rechnet es mit einem Tipp auf die Charge von heute um.',
+    lead: 'Eine Eismischung ist eine Balance aus Zucker, Fett, Eiweiß und Trockenmasse, mit dem richtigen Stabilisator und Emulgator. Savour bewahrt jedes Rezept genau so, wie du es geschrieben hast, von der Basis bis zum Variegato, und rechnet es auf die Charge um, die du heute frierst.',
     sections: [
       [
-        'Alle Mischungen an einem Ort',
-        'Grundmischungen für Weiß und Gelb, Milcheis, Gelato, Sorbets, Saucen und Variegati: alles in einem Rezeptbuch, geordnet so, wie dein Betrieb arbeitet. Ein Ordner pro Saison, einer für die Vitrine und einer für die Basis. Was in Savour als Eis oder Sorbet ankommt, landet von selbst unter Eis & Sorbets.'
+        'Von der Grundmischung bis zur Vitrine',
+        'Weiße und gelbe Basis, Milcheis, Gelato, Sorbetto, Semifreddo, Eistorten und Eisbecher, Saucen, Variegati und Einlagen: alles in einem Rezeptbuch, geordnet so, wie dein Betrieb arbeitet. Ein Ordner pro Saison, einer für die Vitrine und einer für die Basis. Verknüpfe deine Grundmischung mit den Sorten, die darauf aufbauen, dann zählen die Allergene der Basis von selbst mit.'
       ],
       [
-        'Pro 1000 g, mit einem Tipp zur Charge',
-        'Schreibst du deine Rezepte auf 1000 g oder 1 Liter Mix? Gib ihnen diese Menge und wähle eigene Tasten: 2 kg, 4 kg, 8 kg, 12 kg oder einen Faktor wie 3×. Ein Tipp und alle Gramm rechnen mit, genau für den Batchfreezer oder Pasteur, den du heute füllst. Das Originalrezept bleibt immer stehen. Der Inhaber legt die Tasten für das ganze Team fest.'
+        'Gleiche Ausbeute, leicht zu vervielfachen',
+        'Gib allen Rezepten dieselbe Ausbeute, dann vervielfachst du sie in Savour mit einem Tipp: doppelt, dreifach oder mit einem eigenen Faktor für das, was heute in den Batchfreezer muss. Alle Gramm rechnen mit, auch Dextrose, Invertzucker und Stabilisator, wo es um wenige Gramm geht. Das Originalrezept bleibt immer stehen.'
       ],
       [
-        'Deine Rezeptblätter aus Excel',
-        'Stehen deine Rezepte in Excel, mit Prozent und Gewicht pro Zutat und der Summe unten? Der Savour-Leser liest sie kostenlos ein, auch wenn mehrere Blätter nebeneinander stehen oder die Spalten auf einer späteren Seite weiterlaufen. Jedes Tabellenblatt wird eine Kategorie, die Summe wird die Menge und der Brix kommt in die Beschreibung. Passt ein Gewicht nicht zum Prozentsatz, zweifelt Savour und du siehst es, bevor etwas gespeichert wird. Savour erfindet nie eine Zahl.'
+        'Vom Pasteur bis zur Vitrine in deiner MEP-Liste',
+        'Pasteurisieren, reifen lassen, frieren, in Wannen abfüllen, im Schockfroster härten und die Vitrine auffüllen: setz es auf eine MEP-Liste und dein Team hakt ab, live auf jedem Handy. So sieht die nächste Schicht sofort, welche Mischung noch reift und welche Sorten nachmüssen. MEP-Listen erstellst du mit Savour Pro; abhaken kann jeder.'
+      ],
+      [
+        'Deine Rezepte importieren',
+        'Stehen deine Rezepte in Excel, Word, einem PDF oder einem fleckigen Heft? Der Savour-Leser liest sie ein und du prüfst alles, bevor etwas gespeichert wird. Notizen wie den Brix eines Sorbets, die Reifezeit oder den Aufschlag schreibst du einfach zum Rezept. Savour erfindet nie eine Zahl.'
       ],
       [
         'Alle im Betrieb mit denselben Rezepten',
-        'Erstelle ein Team für deinen Betrieb (in Savour heißt das Küchenteam) und wähle pro Mitarbeiter, was er darf. Ein Sous-Chef bearbeitet mit; ein Koch schaut mit und hat daneben ein eigenes Rezeptbuch. Mit der Rolle Arbeitsplatz sieht ein Mitarbeiter sofort alle Rezepte des Betriebs, kann umrechnen, drucken und teilen, aber nichts aus Versehen ändern. So macht jeder dieselbe Mischung, auch die Aushilfe im Juli.'
-      ],
-      [
-        'Mitarbeiter ohne E-Mail-Adresse',
-        'Nicht jeder Mitarbeiter hat oder will eine E-Mail-Adresse für die Arbeit. Als Inhaber legst du selbst ein Konto mit nur einem Anmeldenamen an und wählst gleich ein Passwort. Geht jemand oder ist das Passwort weg, änderst du die Anmeldung selbst. Das Team funktioniert, solange der Inhaber Savour Pro hat; die Mitarbeiter zahlen nichts.'
+        'Erstelle ein Team für deinen Betrieb (in Savour heißt das Küchenteam) und wähle pro Person, was sie darf: Sous-Chef bearbeitet mit, Koch schaut mit und hat ein eigenes Rezeptbuch, Arbeitsplatz sieht alle Rezepte des Betriebs und kann umrechnen und drucken, aber nichts aus Versehen ändern. Hat jemand keine dienstliche E-Mail-Adresse, legst du selbst ein Konto mit nur einem Anmeldenamen an. So friert jeder dieselbe Mischung, auch die Saisonkraft.'
       ],
       [
         'Allergene pro Sorte',
-        'Milch und Ei in der Basis, Nüsse in Pistazie und Haselnuss, Erdnuss, Soja, Gluten aus Keksen und Waffeln: Savour sucht bei jeder Zutat die Allergene und zählt sie pro Sorte zusammen, auch über deine Grundmischung. Pasten und Markenprodukte, die je nach Marke abweichen, sind markiert: prüfe das Etikett. Allergene gehören zu Savour Pro.'
+        'Milch und Ei in der Basis, Nüsse in Pistazie und Haselnuss, Erdnuss, Soja, Gluten aus Keksen und Waffeln: Savour sucht die Allergene jeder Zutat heraus und zählt sie pro Sorte zusammen, auch über deine Grundmischung. Pasten und Markenprodukte, die je nach Marke abweichen, werden markiert: prüfe das Etikett. Allergene gehören zu Savour Pro.'
       ]
     ]
   },
   es: {
     slug: 'es/para-heladeros',
     menu: 'Heladeros',
-    short: 'Tus mezclas por 1000 g, de un toque al lote y toda tu heladería con las mismas recetas.',
+    short:
+      'De la base a la vitrina: todos tus sabores en un solo lugar, fáciles de multiplicar y toda tu heladería con las mismas recetas.',
     title: 'App de recetas para heladeros y heladerías | Savour',
-    desc: 'Savour para heladeros: todas tus bases, helados, sorbetes y gelato en un solo lugar, por 1000 g con tus propios botones a 4, 8 o 12 kg, fichas de Excel con porcentajes y gramos, y empleados que solo pueden consultar.',
+    desc: 'Savour para heladeros y heladerías: bases, helados, gelato, sorbetto y semifreddo en un solo lugar, recetas con el mismo rendimiento que multiplicas de un toque, alérgenos por sabor y una lista MEP del pasteurizador a la vitrina.',
     h1: 'Para heladeros',
-    lead: 'Una mezcla de helado es un equilibrio: azúcares, grasa, sólidos y estabilizante tienen que cuadrar, lote tras lote. Savour guarda cada receta tal como la escribiste y la convierte de un toque al lote de hoy.',
+    lead: 'Una mezcla de helado es un equilibrio de azúcares, grasa, proteína y sólidos, con el estabilizante y el emulgente adecuados. Savour guarda cada receta tal como la escribiste, de la base al variegato, y la convierte al lote que mantecas hoy.',
     sections: [
       [
-        'Todas tus mezclas en un lugar',
-        'Bases blancas y amarillas, helado de crema, gelato, sorbetes, salsas y variegatos: todo en un recetario, ordenado como trabaja tu heladería. Una carpeta por temporada, una para la vitrina y otra para las bases. Lo que entra en Savour como helado o sorbete va solo a Helados y sorbetes.'
+        'De la base a la vitrina',
+        'Base blanca y amarilla, helado, gelato, sorbetto, semifreddo, tartas heladas y copas, salsas, variegatos e inclusiones: todo en un recetario, ordenado como trabaja tu heladería. Una carpeta por temporada, una para la vitrina y otra para las bases. Vincula tu base a los sabores que parten de ella y los alérgenos de la base cuentan solos.'
       ],
       [
-        'Por 1000 g, de un toque al lote',
-        '¿Escribes tus recetas por 1000 g o por 1 litro de mezcla? Dales ese rendimiento y elige tus propios botones: 2 kg, 4 kg, 8 kg, 12 kg o un factor como 3×. Un toque y todos los gramos se recalculan, justo para la mantecadora o el pasteurizador que llenas hoy. La receta original siempre se queda. El propietario configura los botones para todo el equipo.'
+        'Mismo rendimiento, fácil de multiplicar',
+        'Da a todas tus recetas el mismo rendimiento y en Savour las multiplicas de un toque: por dos, por tres o por tu propio factor para lo que hoy entra en la mantecadora. Todos los gramos se recalculan, también la dextrosa, el azúcar invertido y el estabilizante donde cuentan pocos gramos. La receta original siempre se queda.'
       ],
       [
-        'Tus fichas desde Excel',
-        '¿Tienes tus recetas en Excel, con un porcentaje y un peso por ingrediente y el total abajo? El lector de Savour las lee gratis, también con varias hojas una al lado de otra o columnas que siguen en una página posterior. Cada pestaña se convierte en una categoría, el total en el rendimiento y los brix van a la descripción. Si un peso no cuadra con su porcentaje, Savour marca la duda y la ves antes de guardar nada. Savour nunca inventa un número.'
+        'Del pasteurizador a la vitrina en tu lista MEP',
+        'Pasteurizar, madurar, mantecar, llenar cubetas, endurecer en el abatidor y reponer la vitrina: ponlo en una lista MEP y tu equipo lo marca, en directo en cada móvil. El siguiente turno ve enseguida qué mezcla sigue madurando y qué sabores faltan. Las listas MEP se crean con Savour Pro; marcarlas puede cualquiera.'
+      ],
+      [
+        'Importa tus recetas',
+        '¿Tienes tus recetas en Excel, Word, un PDF o un cuaderno lleno de manchas? El lector de Savour las lee y tú lo revisas todo antes de guardar nada. Notas como los brix de un sorbete, el tiempo de maduración o el overrun van simplemente con la receta. Savour nunca inventa un número.'
       ],
       [
         'Toda la heladería con las mismas recetas',
-        'Crea un equipo para tu negocio (en Savour se llama equipo de cocina) y elige por persona qué puede hacer. Un segundo de cocina edita contigo; un cocinero consulta y además tiene su propio recetario. Con el papel Planta, un empleado ve al momento todas las recetas del negocio, puede convertir, imprimir y compartir, pero no puede cambiar nada sin querer. Así todos hacen la misma mezcla, también el refuerzo de julio.'
-      ],
-      [
-        'Empleados sin correo electrónico',
-        'No todos los empleados tienen o quieren un correo para el trabajo. Como propietario creas tú mismo una cuenta solo con un nombre de usuario y eliges una contraseña al momento. Si alguien se va o pierde la contraseña, cambias el acceso tú mismo. El equipo funciona mientras el propietario tenga Savour Pro; los empleados no pagan nada.'
+        'Crea un equipo para tu heladería (en Savour se llama equipo de cocina) y elige por persona lo que puede hacer: Segundo de cocina edita, Cocinero consulta y tiene su propio recetario, Planta ve todas las recetas de la heladería y puede convertir e imprimir, pero no cambiar nada sin querer. Si alguien no tiene correo del trabajo, creas tú una cuenta solo con un nombre de usuario. Así todos mantecan la misma mezcla, también el personal de temporada.'
       ],
       [
         'Alérgenos por sabor',
-        'Leche y huevo en la base, frutos de cáscara en el pistacho y la avellana, cacahuete, soja, gluten de galletas y barquillos: Savour busca los alérgenos de cada ingrediente y los suma por sabor, también a través de tu base. Las pastas y los productos que cambian según la marca aparecen marcados: revisa la etiqueta. Los alérgenos forman parte de Savour Pro.'
+        'Leche y huevo en la base, frutos secos en el pistacho y la avellana, cacahuete, soja, gluten de galletas y barquillos: Savour busca los alérgenos de cada ingrediente y los suma por sabor, también a través de tu base. Las pastas y productos que cambian según la marca se marcan: revisa la etiqueta. Los alérgenos forman parte de Savour Pro.'
       ]
     ]
   },
   fr: {
     slug: 'fr/pour-glaciers',
     menu: 'Glaciers',
-    short: 'Tes mix par 1000 g, en un geste vers la fournée et toute ta maison avec les mêmes recettes.',
+    short:
+      'Du mix de base à la vitrine : tous tes parfums au même endroit, faciles à multiplier et toute ta maison avec les mêmes recettes.',
     title: 'Appli de recettes pour glaciers et glaceries | Savour',
-    desc: 'Savour pour les glaciers : tous tes mix de base, crèmes glacées, sorbets et gelato au même endroit, par 1000 g avec tes propres boutons vers 4, 8 ou 12 kg, fiches Excel avec pourcentages et grammes, et des employés qui peuvent seulement consulter.',
+    desc: 'Savour pour les glaciers : mix de base, crèmes glacées, gelato, sorbets et semifreddo au même endroit, des recettes au même rendement que tu multiplies en un geste, les allergènes par parfum et une liste MEP du pasteurisateur à la vitrine.',
     h1: 'Pour les glaciers',
-    lead: 'Un mix de glace est un équilibre : sucres, matière grasse, matière sèche et stabilisant doivent être justes, à chaque fournée. Savour garde chaque recette exactement comme tu l’as écrite et la convertit en un geste pour la fournée du jour.',
+    lead: 'Un mix de glace est un équilibre entre sucres, matière grasse, protéines et extrait sec, avec le bon stabilisant et le bon émulsifiant. Savour garde chaque recette exactement comme tu l’as écrite, de la base au variegato, et la convertit pour le turbinage du jour.',
     sections: [
       [
-        'Tous tes mix au même endroit',
-        'Mix de base blancs et jaunes, crèmes glacées, gelato, sorbets, sauces et variegati : tout dans un seul livre de recettes, classé comme travaille ta maison. Un dossier par saison, un pour la vitrine et un pour les bases. Ce qui arrive dans Savour comme glace ou sorbet se range tout seul sous Glaces et sorbets.'
+        'Du mix de base à la vitrine',
+        'Base blanche et base jaune, crèmes glacées, gelato, sorbets, semifreddo, entremets glacés et coupes, sauces, marbrures et inclusions : tout dans un seul livre de recettes, rangé comme ta maison travaille. Un dossier par saison, un pour la vitrine et un pour les bases. Relie ton mix de base aux parfums qui en partent, et les allergènes de la base comptent d’eux-mêmes.'
       ],
       [
-        'Par 1000 g, en un geste vers la fournée',
-        'Tu écris tes recettes pour 1000 g ou 1 litre de mix ? Donne-leur ce rendement et choisis tes propres boutons : 2 kg, 4 kg, 8 kg, 12 kg, ou un facteur comme 3×. Un geste et tous les grammes suivent, juste pour la turbine ou le pasteurisateur que tu remplis aujourd’hui. La recette d’origine reste toujours. Le propriétaire règle les boutons pour toute l’équipe.'
+        'Même rendement, facile à multiplier',
+        'Donne à toutes tes recettes le même rendement et tu les multiplies dans Savour en un geste : par deux, par trois ou avec ton propre facteur pour ce qui passe aujourd’hui en turbine. Tous les grammes suivent, y compris le dextrose, le sucre inverti et le stabilisant, là où quelques grammes comptent. La recette d’origine reste toujours.'
       ],
       [
-        'Tes fiches depuis Excel',
-        'Tes recettes sont dans Excel, avec un pourcentage et un poids par ingrédient et le total en bas ? Le lecteur Savour les lit gratuitement, même avec plusieurs feuilles côte à côte ou des colonnes qui continuent sur une page suivante. Chaque onglet devient une catégorie, le total devient le rendement et le brix va dans la description. Si un poids ne correspond pas à son pourcentage, Savour signale un doute et tu le vois avant tout enregistrement. Savour n’invente jamais un chiffre.'
+        'Du pasteurisateur à la vitrine dans ta liste MEP',
+        'Pasteuriser, laisser maturer, turbiner, remplir les bacs, durcir en cellule de surgélation et regarnir la vitrine : mets-le dans une liste MEP et ton équipe coche, en direct sur chaque téléphone. L’équipe suivante voit tout de suite quel mix est encore en maturation et quels parfums manquent. Les listes MEP se créent avec Savour Pro ; tout le monde peut cocher.'
+      ],
+      [
+        'Importe tes recettes',
+        'Tes recettes sont dans Excel, Word, un PDF ou un cahier taché ? Le lecteur Savour les lit et tu vérifies tout avant que rien ne soit enregistré. Des notes comme le brix d’un sorbet, le temps de maturation ou le foisonnement vont simplement avec la recette. Savour n’invente jamais un chiffre.'
       ],
       [
         'Toute la maison avec les mêmes recettes',
-        'Crée une équipe pour ta maison (dans Savour, cela s’appelle une équipe de cuisine) et choisis pour chaque personne ce qu’elle peut faire. Un sous-chef modifie avec toi ; un cuisinier consulte et a en plus son propre livre de recettes. Avec le rôle Atelier, un employé voit tout de suite toutes les recettes de la maison, peut convertir, imprimer et partager, mais ne peut rien changer par erreur. Ainsi tout le monde turbine le même mix, y compris le renfort de juillet.'
-      ],
-      [
-        'Des employés sans adresse e-mail',
-        'Tous les employés n’ont pas, ou ne veulent pas, d’adresse e-mail pour le travail. En tant que propriétaire, tu crées toi-même un compte avec un simple identifiant et tu choisis tout de suite un mot de passe. Si quelqu’un part ou oublie son mot de passe, tu modifies l’accès toi-même. L’équipe fonctionne tant que le propriétaire a Savour Pro ; les employés ne paient rien.'
+        'Crée une équipe pour ta maison (dans Savour, cela s’appelle une équipe de cuisine) et choisis pour chacun ce qu’il peut faire : Sous-chef modifie, Cuisinier consulte et a son propre livre de recettes, Atelier voit toutes les recettes de la maison et peut convertir et imprimer, sans rien changer par erreur. Quelqu’un n’a pas d’adresse e-mail professionnelle ? Tu crées toi-même un compte avec un simple identifiant. Ainsi tout le monde turbine le même mix, saisonniers compris.'
       ],
       [
         'Allergènes par parfum',
@@ -194,15 +197,15 @@ export const IJS_AUDIENCE = {
 export const IJS_RICH = {
   nl: {
     benefits: [
-      ['Per 1000 g', 'Eén tik naar 4, 8 of 12 kg, met je eigen knoppen.'],
-      ['Uit Excel', 'Procenten en gram netjes ingelezen, gratis.'],
+      ['Eén opbrengst', 'Al je recepten gelijk, met één tik vermenigvuldigd.'],
+      ['Basis tot vitrine', 'Basismix, smaken, sauzen en variegati in één boek.'],
       ['Werkvloer', 'Medewerkers zien alles en kunnen niets per ongeluk veranderen.']
     ],
     showcase: [
       shot(
         'importeren',
         'Recept toevoegen in Savour op de telefoon: importeren of zelf invoeren',
-        'Je receptbladen in één keer',
+        'Je recepten in één keer',
         'Kies Recept importeren en zet je Excel-, Word- of PDF-bestand erin, ook met honderden recepten tegelijk. Je kijkt alles na voordat het wordt opgeslagen.'
       ),
       shot(
@@ -215,7 +218,7 @@ export const IJS_RICH = {
     faq: [
       [
         'Rekent Savour PAC, POD of de balans van mijn mix uit?',
-        'Nee. Savour bewaart je recept zoals je het schreef, met je percentages, en rekent de hoeveelheden om. De balans maak jij; Savour verandert er niets aan.'
+        'Nee. Savour bewaart je recept zoals je het schreef en rekent de hoeveelheden om. De balans maak jij; Savour verandert er niets aan.'
       ],
       [
         'Heeft elke medewerker Savour Pro nodig?',
@@ -229,15 +232,15 @@ export const IJS_RICH = {
   },
   en: {
     benefits: [
-      ['Per 1000 g', 'One tap to 4, 8 or 12 kg, with your own buttons.'],
-      ['From Excel', 'Percentages and grams read in neatly, for free.'],
+      ['One yield', 'All your recipes alike, multiplied with one tap.'],
+      ['Base to display', 'Base mix, flavours, sauces and variegates in one book.'],
       ['Shop floor', 'Staff see everything and cannot change anything by accident.']
     ],
     showcase: [
       shot(
         'importeren',
         'Adding a recipe in Savour on a phone: import or enter it yourself',
-        'Your recipe sheets in one go',
+        'Your recipes in one go',
         'Choose Import recipe and add your Excel, Word or PDF file, even with hundreds of recipes at once. You check everything before it is saved.'
       ),
       shot(
@@ -250,7 +253,7 @@ export const IJS_RICH = {
     faq: [
       [
         'Does Savour calculate PAC, POD or the balance of my mix?',
-        'No. Savour keeps your recipe as you wrote it, with your percentages, and scales the quantities. You make the balance; Savour changes nothing about it.'
+        'No. Savour keeps your recipe as you wrote it and scales the quantities. You make the balance; Savour changes nothing about it.'
       ],
       [
         'Does every staff member need Savour Pro?',
@@ -264,15 +267,15 @@ export const IJS_RICH = {
   },
   de: {
     benefits: [
-      ['Pro 1000 g', 'Ein Tipp auf 4, 8 oder 12 kg, mit deinen eigenen Tasten.'],
-      ['Aus Excel', 'Prozent und Gramm sauber eingelesen, kostenlos.'],
+      ['Eine Ausbeute', 'Alle Rezepte gleich, mit einem Tipp vervielfacht.'],
+      ['Basis bis Vitrine', 'Grundmischung, Sorten, Saucen und Variegati in einem Buch.'],
       ['Arbeitsplatz', 'Mitarbeiter sehen alles und können nichts aus Versehen ändern.']
     ],
     showcase: [
       shot(
         'importeren',
         'Rezept hinzufügen in Savour auf dem Handy: importieren oder selbst eingeben',
-        'Deine Rezeptblätter auf einmal',
+        'Deine Rezepte auf einmal',
         'Wähle Rezept importieren und füge deine Excel-, Word- oder PDF-Datei hinzu, auch mit Hunderten Rezepten auf einmal. Du prüfst alles, bevor es gespeichert wird.'
       ),
       shot(
@@ -285,7 +288,7 @@ export const IJS_RICH = {
     faq: [
       [
         'Berechnet Savour PAC, POD oder die Balance meiner Mischung?',
-        'Nein. Savour bewahrt dein Rezept so, wie du es geschrieben hast, mit deinen Prozenten, und rechnet die Mengen um. Die Balance machst du; Savour ändert nichts daran.'
+        'Nein. Savour bewahrt dein Rezept so, wie du es geschrieben hast und rechnet die Mengen um. Die Balance machst du; Savour ändert nichts daran.'
       ],
       [
         'Braucht jeder Mitarbeiter Savour Pro?',
@@ -299,15 +302,15 @@ export const IJS_RICH = {
   },
   es: {
     benefits: [
-      ['Por 1000 g', 'De un toque a 4, 8 o 12 kg, con tus propios botones.'],
-      ['Desde Excel', 'Porcentajes y gramos leídos con orden, gratis.'],
+      ['Un rendimiento', 'Todas tus recetas iguales, multiplicadas de un toque.'],
+      ['Base a vitrina', 'Base, sabores, salsas y variegatos en un recetario.'],
       ['Planta', 'Los empleados lo ven todo y no pueden cambiar nada sin querer.']
     ],
     showcase: [
       shot(
         'importeren',
         'Añadir una receta en Savour en el móvil: importar o escribirla tú',
-        'Tus fichas de una vez',
+        'Tus recetas de una vez',
         'Elige Importar receta y añade tu archivo de Excel, Word o PDF, también con cientos de recetas a la vez. Lo revisas todo antes de guardarlo.'
       ),
       shot(
@@ -320,7 +323,7 @@ export const IJS_RICH = {
     faq: [
       [
         '¿Savour calcula el PAC, el POD o el equilibrio de mi mezcla?',
-        'No. Savour guarda tu receta tal como la escribiste, con tus porcentajes, y convierte las cantidades. El equilibrio lo haces tú; Savour no cambia nada.'
+        'No. Savour guarda tu receta tal como la escribiste y convierte las cantidades. El equilibrio lo haces tú; Savour no cambia nada.'
       ],
       [
         '¿Cada empleado necesita Savour Pro?',
@@ -334,15 +337,15 @@ export const IJS_RICH = {
   },
   fr: {
     benefits: [
-      ['Par 1000 g', 'En un geste vers 4, 8 ou 12 kg, avec tes propres boutons.'],
-      ['Depuis Excel', 'Pourcentages et grammes lus proprement, gratuitement.'],
+      ['Un rendement', 'Toutes tes recettes pareilles, multipliées en un geste.'],
+      ['Base à vitrine', 'Mix de base, parfums, sauces et marbrures dans un livre.'],
       ['Atelier', 'Les employés voient tout et ne peuvent rien changer par erreur.']
     ],
     showcase: [
       shot(
         'importeren',
         'Ajouter une recette dans Savour sur un téléphone : importer ou la saisir soi-même',
-        'Tes fiches en une fois',
+        'Tes recettes en une fois',
         'Choisis Importer une recette et ajoute ton fichier Excel, Word ou PDF, même avec des centaines de recettes à la fois. Tu vérifies tout avant l’enregistrement.'
       ),
       shot(
@@ -355,7 +358,7 @@ export const IJS_RICH = {
     faq: [
       [
         'Savour calcule-t-il le PAC, le POD ou l’équilibre de mon mix ?',
-        'Non. Savour garde ta recette comme tu l’as écrite, avec tes pourcentages, et convertit les quantités. L’équilibre, c’est toi qui le fais ; Savour n’y change rien.'
+        'Non. Savour garde ta recette comme tu l’as écrite et convertit les quantités. L’équilibre, c’est toi qui le fais ; Savour n’y change rien.'
       ],
       [
         'Chaque employé a-t-il besoin de Savour Pro ?',
