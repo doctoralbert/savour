@@ -5235,3 +5235,176 @@ html.site-light .fc-kicker {
 .fc-th > span {
   white-space: nowrap;
 }
+
+/* ---- Prijskaarten met periodekeuze (js/features/pro.js, proPlansHtml) ----
+   Maandelijks / per 3 maanden / jaarlijks met keuzerondjes; CSS toont alleen de prijzen van de gekozen periode. */
+.pp {
+  margin: 10px 0 18px;
+}
+.pp-period {
+  display: flex;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto 26px;
+  padding: 5px;
+  gap: 4px;
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.12));
+  border-radius: 999px;
+  background: rgba(127, 127, 127, 0.08);
+}
+.pp-period label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 9px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: inherit;
+  opacity: 0.75;
+}
+.pp-period input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.pp-period label:has(input:checked) {
+  opacity: 1;
+  background: var(--gold-soft, var(--gold, #e8ca8d));
+  color: #111;
+}
+.pp-period label:has(input:focus-visible) {
+  outline: 2px solid var(--gold, #e8ca8d);
+  outline-offset: 2px;
+}
+.pp-period em {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--gold, #e8ca8d);
+}
+.pp-period label:has(input:checked) em {
+  color: #111;
+  opacity: 0.7;
+}
+.pp-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.pp-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 22px 22px;
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.12));
+  border-radius: 16px;
+  background: rgba(127, 127, 127, 0.04);
+}
+.pp-card.is-featured {
+  border-color: var(--gold, #e8ca8d);
+  background: rgba(232, 202, 141, 0.06);
+}
+.pp-badge {
+  position: absolute;
+  top: -12px;
+  left: 20px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--gold-soft, var(--gold, #e8ca8d));
+  color: #111;
+  font-size: 12px;
+  font-weight: 600;
+}
+.pp .pp-card h3 {
+  margin: 0 0 4px;
+  font:
+    400 26px/1.2 'Playfair Display',
+    Georgia,
+    serif;
+}
+.pp .pp-card p {
+  margin: 0;
+}
+.pp .pp-intro {
+  opacity: 0.7;
+  font-size: 15px;
+}
+.pp-price {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 18px;
+}
+.pp:has(input[value='month']:checked) .pp-price:not([data-period='month']),
+.pp:has(input[value='quarter']:checked) .pp-price:not([data-period='quarter']),
+.pp:has(input[value='year']:checked) .pp-price:not([data-period='year']) {
+  display: none;
+}
+.pp-amount {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.pp .pp-amount strong {
+  font:
+    400 44px/1.05 'Playfair Display',
+    Georgia,
+    serif;
+  letter-spacing: -0.01em;
+}
+.pp .pp-amount span {
+  opacity: 0.7;
+  font-size: 15px;
+}
+.pp .pp-bill,
+.pp .pp-person {
+  font-size: 14px;
+  opacity: 0.8;
+}
+.pp .pp-save {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gold, #e8ca8d);
+}
+.pp .pp-price .btn {
+  margin-top: 10px;
+  width: 100%;
+  justify-content: center;
+}
+.pp .pp-features {
+  margin: 20px 0 0;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--line, rgba(255, 255, 255, 0.12));
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  font-size: 14px;
+}
+.pp .pp-features li {
+  position: relative;
+  padding-left: 24px;
+  margin: 0;
+}
+.pp .pp-features li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--gold, #e8ca8d);
+  font-weight: 600;
+}
+@media (max-width: 560px) {
+  .pp-period label {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+  .pp-period em {
+    display: none;
+  }
+}

@@ -37,7 +37,7 @@ export const PAPRIKA_PAGE = {
           rows: [
             ['Gemaakt voor', 'de thuiskok', 'de chef en de brigade'],
             ['Gratis', 'tot 50 recepten', 'tot 100 recepten'],
-            ['Betaald', 'Premium, als abonnement', 'Pro: €2,99 per maand of €29 per jaar'],
+            ['Betaald', 'Premium, als abonnement', 'Pro: €2,99 per maand of €29,99 per jaar'],
             ['Samenwerken', 'gezin en kookboeken delen (Premium)', 'keukenteams met drie rollen'],
             ['Weekmenu en boodschappen', 'ja', 'nee'],
             ['Omrekenen', 'porties', 'couverts en stuks'],
@@ -103,7 +103,7 @@ export const PAPRIKA_PAGE = {
           rows: [
             ['Made for', 'the home cook', 'the chef and the brigade'],
             ['Free', 'up to 50 recipes', 'up to 100 recipes'],
-            ['Paid', 'Premium, as a subscription', 'Pro: €2.99 a month or €29 a year'],
+            ['Paid', 'Premium, as a subscription', 'Pro: €2.99 a month or €29.99 a year'],
             ['Working together', 'family and cookbook sharing (Premium)', 'kitchen teams with three roles'],
             ['Meal plans and groceries', 'yes', 'no'],
             ['Scaling', 'servings', 'covers and pieces'],
@@ -235,7 +235,7 @@ export const PAPRIKA_PAGE = {
           rows: [
             ['Hecha para', 'el cocinero de casa', 'el chef y la brigada'],
             ['Gratis', 'hasta 50 recetas', 'hasta 100 recetas'],
-            ['De pago', 'Premium, como suscripción', 'Pro: 2,99 € al mes o 29 € al año'],
+            ['De pago', 'Premium, como suscripción', 'Pro: 2,99 € al mes o 29,99 € al año'],
             [
               'Trabajar juntos',
               'compartir con la familia y libros de recetas (Premium)',
@@ -305,7 +305,7 @@ export const PAPRIKA_PAGE = {
           rows: [
             ['Fait pour', 'le cuisinier amateur', 'le chef et la brigade'],
             ['Gratuit', 'jusqu’à 50 recettes', 'jusqu’à 100 recettes'],
-            ['Payant', 'Premium, en abonnement', 'Pro : 2,99 € par mois ou 29 € par an'],
+            ['Payant', 'Premium, en abonnement', 'Pro : 2,99 € par mois ou 29,99 € par an'],
             [
               'Travailler ensemble',
               'partage en famille et de livres de recettes (Premium)',

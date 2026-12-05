@@ -222,7 +222,9 @@ async function loadDatabaseState() {
       email: prof.email || currentUser.email || '',
       photo: prof.avatar_url || '',
       // Help de Savour-lezer verbeteren (reader-learning.js): standaard aan, uit te zetten bij Instellingen.
-      helpReader: prof.help_reader !== false
+      helpReader: prof.help_reader !== false,
+      // Eigen batchknoppen (Instellingen → Weergave, Pro): ["2×", "4 kg"]. Leeg = de standaardknoppen.
+      batches: Array.isArray(prof.batch_sizes) ? prof.batch_sizes : null
     };
     applyTheme(prof.theme || currentTheme());
     profileLanguage = prof.language || null;
@@ -368,14 +370,21 @@ async function loadMySharedMapKeys() {
 // Laadt de keukenteams waar de gebruiker eigenaar of lid van is, met submappen, leden (met naam)
 // en de recepten die teamleden erin hebben gezet.
 async function loadSharedMapsState() {
-  const [smsRes, smrRes, smfRes, smfrRes, smmRes, keys] = await Promise.all([
+  const [smsRes, smrRes, smfRes, smfrRes, smmRes, keys, setRes, floorRes] = await Promise.all([
     selectAllRows('shared_maps', 'id,owner_id,name,photo_url,created_at', q => q.order('name')),
     selectAllRows('shared_map_recipes', 'shared_map_id,recipe_id'),
     selectSharedFolders(),
     selectAllRows('shared_folder_recipes', 'shared_folder_id,recipe_id'),
     selectAllRows('shared_map_members', 'shared_map_id,user_id,role,created_at'),
-    loadMySharedMapKeys()
+    loadMySharedMapKeys(),
+    // Teaminstellingen en werkvloer per lid (supabase/2026-12-05-werkvloer.sql). Zonder die SQL: standaard.
+    selectAllRows('shared_maps', 'id,settings'),
+    selectAllRows('shared_map_members', 'shared_map_id,user_id,werkvloer')
   ]);
+  const settingsOf = new Map((setRes.error ? [] : setRes.data || []).map(x => [x.id, x.settings || {}]));
+  const floorRows = floorRes.error ? [] : floorRes.data || [];
+  const onFloor = (mapId, userId) =>
+    floorRows.some(x => x.shared_map_id === mapId && x.user_id === userId && x.werkvloer);
   const loadError = smsRes.error || smrRes.error || smfRes.error || smfrRes.error || smmRes.error;
   if (loadError) throw loadError;
   const sms = smsRes.data || [],
@@ -421,7 +430,8 @@ async function loadSharedMapsState() {
         email: x.email || '',
         role: x.user_id === m.owner_id ? 'owner' : x.role,
         account: true,
-        userId: x.user_id
+        userId: x.user_id,
+        werkvloer: onFloor(m.id, x.user_id)
       }))
       // Eigenaar bovenaan, daarna op naam.
       .sort((a, b) => (a.role === 'owner' ? -1 : b.role === 'owner' ? 1 : a.name.localeCompare(b.name, 'nl')));
@@ -455,6 +465,9 @@ async function loadSharedMapsState() {
       members,
       publicKey: keys[m.id] || '',
       ownerId: m.owner_id,
+      settings: settingsOf.get(m.id) || {},
+      // Werkvloer: jij ziet in dit keukenteam alleen bekijken, omrekenen, printen en delen.
+      werkvloer: m.owner_id !== currentUser.id && onFloor(m.id, currentUser.id),
       // Wanneer jij lid werd (voor de melding "Je bent toegevoegd aan …", js/features/notifications.js).
       joinedAt: memberRows.find(x => x.shared_map_id === m.id && x.user_id === currentUser.id)?.created_at || null
     };

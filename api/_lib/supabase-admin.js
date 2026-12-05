@@ -92,6 +92,25 @@ export function confirmAuthUser(userId) {
   });
 }
 
+// Account met een wachtwoord dat de eigenaar van een keukenteam koos (api/team-invite.js, lid-maken). Meteen bevestigd.
+export function createUserWithPassword(email, password, name, appMetadata = {}) {
+  return adminFetch('/auth/v1/admin/users', {
+    method: 'POST',
+    body: {
+      email: String(email).trim().toLowerCase(),
+      password,
+      email_confirm: true,
+      user_metadata: name ? { name } : {},
+      app_metadata: appMetadata
+    }
+  });
+}
+
+// Inlognaam (e-mail) en/of wachtwoord van een medewerker met een inlognaam wijzigen (zie api/team-invite.js, inlog).
+export function updateAuthUser(userId, changes) {
+  return adminFetch(`/auth/v1/admin/users/${encodeURIComponent(userId)}`, { method: 'PUT', body: changes });
+}
+
 // Instellingen van een account die alleen de server mag zetten (app_metadata), bijv. de eigen apparaten van de beheerder.
 export function updateAppMetadata(userId, appMetadata) {
   return adminFetch(`/auth/v1/admin/users/${encodeURIComponent(userId)}`, {

@@ -1338,6 +1338,164 @@ Kochen und schneiden.`,
       { t: 'Pommes purée', y: '4', i: ['1 kg potatoes', '200 g butter'], s: 1 },
       { t: 'Kartoffelsalat', y: 'für 6 Personen', i: ['1 kg Kartoffeln'], s: 1 }
     ]
+  },
+  {
+    name: 'Receptblad met kolommen % en gram (Excel): sjabloonregels, totaal en bereiding',
+    text: `vanille roomijs 32 brix % gram
+melk 60 2400
+room 20 800
+suiker 15 600
+dextrose 5 200
+0 0
+0 0
+totaal 100 4000
+alles mixen, 85 graden pasteuriseren
+een nacht laten rijpen`,
+    expect: [
+      {
+        t: 'vanille roomijs',
+        d: '32 brix',
+        y: '4000 g',
+        i: ['2400 g melk (60%)', '800 g room (20%)', '600 g suiker (15%)', '200 g dextrose (5%)'],
+        s: 2,
+        c: 'high'
+      }
+    ]
+  },
+  {
+    name: 'Receptblad: productnummer in de naam en een regel zonder hoeveelheid',
+    text: `chocolade ijs % gram
+melk 70 700
+chocolade 811 20 200
+suiker 10 100
+vanille 0
+totaal 100 1000`,
+    expect: [
+      {
+        t: 'chocolade ijs',
+        y: '1000 g',
+        i: ['700 g melk (70%)', '200 g chocolade 811 (20%)', '100 g suiker (10%)', 'vanille'],
+        c: 'high'
+      }
+    ]
+  },
+  {
+    name: 'Receptblad: grammen passen niet bij de percentages, dan twijfelt de lezer',
+    text: `sorbet % gram
+water 50 500
+suiker 30 900
+puree 20 200
+totaal 100 1000`,
+    expect: [{ t: 'sorbet', y: '1000 g', c: 'medium' }]
+  },
+  {
+    name: 'Twee receptbladen naast elkaar',
+    text: `mango sorbet % gram citroen sorbet % gram
+mango 60 600 citroensap 30 300
+suiker 40 400 suiker 70 700
+totaal 100 1000 totaal 100 1000`,
+    expect: [
+      { t: 'mango sorbet', y: '1000 g', i: ['600 g mango (60%)', '400 g suiker (40%)'] },
+      { t: 'citroen sorbet', y: '1000 g', i: ['300 g citroensap (30%)', '700 g suiker (70%)'] }
+    ]
+  },
+  {
+    name: 'Receptbladen: kop zonder %, recept zonder naam, los sjabloon en een blad zonder hoeveelheden',
+    text: `citroen ijs % gram
+basis ijsmix 90 900
+citroenpasta 10 100
+totaal 1000
+lemon merengue gram
+basis ijsmix 90 900
+lemon pasta 10 100
+totaal 1000
+limoenrasp niet vergeten
+
+% gram
+melk 60 600
+honing 40 400
+totaal 1000
+goede honing gebruiken
+
+% gram
+50
+16,5
+
+% gram
+totaal
+
+carrot cake ijs % gram
+monchou 0
+wortel variegato 0
+totaal 4000`,
+    expect: [
+      { t: 'citroen ijs', y: '1000 g', c: 'high' },
+      { t: 'lemon merengue', y: '1000 g', s: ['limoenrasp niet vergeten'], c: 'high' },
+      { t: 'Onbenoemd recept', y: '1000 g', i: ['600 g melk (60%)', '400 g honing (40%)'], c: 'medium' },
+      { t: 'carrot cake ijs', i: ['monchou', 'wortel variegato'], c: 'medium' }
+    ]
+  },
+  {
+    name: 'Receptblad: aantekeningen die op ingrediënten lijken maken het blad niet onzeker',
+    text: `champagne sorbet % gram
+champagne 25 250
+water 75 750
+totaal 1000
+gelato hot 50
+100 suiker
+400 vlierbloesem ipv`,
+    expect: [{ t: 'champagne sorbet', y: '1000 g', s: 3, c: 'high' }]
+  },
+  {
+    name: 'Tabel zonder kop met een lege rij erin en een rij met maar één getal',
+    text: `basis sorbet % gram
+water 50 500
+suiker 50 500
+totaal 1000
+
+karamel
+glucose 2000 4000
+suiker 6000 12000
+
+boter 1200 2400
+totaal 9200 18400
+180 graden
+
+bessensaus
+bes 3000 6000
+inuline 300
+suiker 1750 3500
+totaal 5050 9800`,
+    expect: [
+      { t: 'basis sorbet', c: 'high' },
+      { t: 'karamel', y: '9200 g', i: ['2000 g glucose', '6000 g suiker', '1200 g boter'], s: ['180 graden'], c: 'high' },
+      { t: 'bessensaus', i: ['bes 3000 6000', 'inuline 300', 'suiker 1750 3500'], c: 'medium' }
+    ]
+  },
+  {
+    name: 'Tabel zonder kop in de aantekeningen: twee hoeveelheden van hetzelfde recept',
+    text: `basis sorbet % gram
+water 50 500
+suiker 50 500
+totaal 100 1000
+goed mixen
+
+frambozensaus
+framboos 600 1200
+suiker 400 800
+totaal 1000 2000
+inkoken tot 65 brix`,
+    expect: [
+      { t: 'basis sorbet', y: '1000 g', s: ['goed mixen'], c: 'high' },
+      {
+        t: 'frambozensaus',
+        d: 'Tweede kolom: hetzelfde recept voor 2000 g',
+        y: '1000 g',
+        i: ['600 g framboos', '400 g suiker'],
+        s: ['inkoken tot 65 brix'],
+        c: 'high'
+      }
+    ]
   }
 ];
 
@@ -2007,6 +2165,19 @@ const tidyCases = [
       description: ''
     },
     changed: 4
+  },
+  {
+    name: 'Opgeslagen %-gram-tabel: gram vooraan, totaal naar de beschrijving',
+    from: {
+      ingredients: ['melk 60 2400', 'room 20 800', 'suiker 15 600', 'dextrose 5 200', '0 0', 'totaal 100 4000'],
+      steps: ['mixen']
+    },
+    to: {
+      ingredients: ['2400 g melk (60%)', '800 g room (20%)', '600 g suiker (15%)', '200 g dextrose (5%)'],
+      steps: ['mixen'],
+      description: 'Totaal 4000 g'
+    },
+    changed: 6
   }
 ];
 for (const c of tidyCases) {

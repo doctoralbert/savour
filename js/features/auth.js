@@ -18,6 +18,9 @@ function openAuth(mode) {
         ? t('Gratis tot 100 recepten, en 7 dagen Savour Pro zonder betaalgegevens.')
         : t('Log in om je persoonlijke receptenbibliotheek te openen.');
   $('authSubmit').textContent = mode === 'signup' ? t('Account aanmaken') : t('Inloggen');
+  // Inloggen kan ook met de inlognaam die de eigenaar van een keukenteam voor je maakte.
+  if ($('authLoginLabel'))
+    $('authLoginLabel').textContent = mode === 'signup' ? t('E-mailadres') : t('E-mailadres of inlognaam');
   $('authPassword').autocomplete = mode === 'signup' ? 'new-password' : 'current-password';
   // Vinkjes zoals de vorige keer; bij inloggen het onthouden e-mailadres en, als de browser het mag, het wachtwoord.
   // Bij account aanmaken geen vinkjes: een nieuw account blijft ingelogd en de browser mag het wachtwoord bewaren.
@@ -115,10 +118,30 @@ function closeAuth() {
   $('authModal').classList.remove('open');
 }
 
+// Medewerkers zonder e-mail loggen in met een inlognaam ("lisa.ijsboerinneke"); hun account heeft een adres op dit
+// domein (api/team-invite.js). Zonder @ is het dus een inlognaam.
+const LOGIN_NAME_DOMAIN = 'medewerker.savour.page';
+function loginEmailFrom(value) {
+  const v = String(value || '')
+    .trim()
+    .toLowerCase();
+  return v && !v.includes('@') ? `${v}@${LOGIN_NAME_DOMAIN}` : v;
+}
+function isLoginNameEmail(email) {
+  return String(email || '')
+    .toLowerCase()
+    .endsWith('@' + LOGIN_NAME_DOMAIN);
+}
+
 async function forgotPassword() {
-  const email = $('authEmail').value.trim();
+  const email = loginEmailFrom($('authEmail').value);
   if (!email) {
     toast(t('Vul eerst je e-mailadres in'));
+    return;
+  }
+  // Een inlognaam heeft geen mailadres: de eigenaar van het keukenteam zet een nieuw wachtwoord.
+  if (isLoginNameEmail(email)) {
+    toast(t('Vraag de eigenaar van je keukenteam om een nieuw wachtwoord.'));
     return;
   }
   try {
@@ -137,8 +160,14 @@ function authWelcome(name) {
 }
 
 async function submitAuth() {
-  const email = $('authEmail').value.trim();
+  const typed = $('authEmail').value.trim();
   const password = $('authPassword').value;
+  // Inloggen kan ook met een inlognaam (medewerker zonder e-mail); een nieuw account vraagt altijd een e-mailadres.
+  if (typed && authMode === 'signup' && !typed.includes('@')) {
+    toast(t('Vul een geldig e-mailadres in.'));
+    return;
+  }
+  const email = authMode === 'signup' ? typed : loginEmailFrom(typed);
   // Aanmelden vraagt alleen e-mailadres en wachtwoord; een naam vul je later in bij Mijn account.
   const name = '';
   if (!email || !password) {

@@ -552,7 +552,7 @@ export const HOME = {
     soonTitle: 'Waar we aan werken',
     soonLink: 'Bekijk wat er komt',
     priceTitle: 'Gratis beginnen',
-    price: 'Tot 100 recepten gratis, met de Savour-lezer voor Word, PDF en tekst. Savour Pro kost €2,99 per maand of €29 per jaar: onbeperkt recepten, AI voor handgeschreven kladjes en foto’s, allergenen per recept en je eigen keukenteams. Met een teamabonnement heeft je hele keuken Pro, vanaf €1,20 per persoon.',
+    price: 'Tot 100 recepten gratis, met de Savour-lezer voor Word, PDF en tekst. Savour Pro kost €2,99 per maand of €29,99 per jaar: onbeperkt recepten, AI voor handgeschreven kladjes en foto’s, allergenen per recept en je eigen keukenteams. Met een teamabonnement heeft je hele keuken Pro, vanaf €1,20 per persoon.',
     priceLink: 'Bekijk de prijzen',
     faqTitle: 'Vragen over Savour',
     faq: [
@@ -588,7 +588,7 @@ export const HOME = {
     soonTitle: 'What we are working on',
     soonLink: 'See what is coming',
     priceTitle: 'Start for free',
-    price: 'Up to 100 recipes free, with the Savour reader for Word, PDF and text. Savour Pro costs €2.99 per month or €29 per year: unlimited recipes, AI for handwritten notes and photos, allergens per recipe and your own kitchen teams. With a team subscription your whole kitchen has Pro, from €1.20 per person.',
+    price: 'Up to 100 recipes free, with the Savour reader for Word, PDF and text. Savour Pro costs €2.99 per month or €29.99 per year: unlimited recipes, AI for handwritten notes and photos, allergens per recipe and your own kitchen teams. With a team subscription your whole kitchen has Pro, from €1.20 per person.',
     priceLink: 'See pricing',
     faqTitle: 'Questions about Savour',
     faq: [

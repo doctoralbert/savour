@@ -199,7 +199,7 @@ export const PATISSERIE_RICH = {
     faq: [
       ['Kan ik rekenen met bakkerspercentages?', 'Nee, dat kan Savour niet. Je rekent om op opbrengst, op stuks, met een factor of op een ingrediënt dat je hebt.'],
       ['Kan ik mijn oude schriften overzetten?', 'Ja. Word, PDF en tekst leest de Savour-lezer gratis; foto’s van handgeschreven recepten leest de AI met Savour Pro. Je kijkt alles na voordat het wordt opgeslagen.'],
-      ['Wat kost het?', 'Gratis tot 100 recepten. Savour Pro kost €2,99 per maand of €29 per jaar, met onbeperkt recepten, allergenen, AI-import en printen met je logo. Nieuwe accounts krijgen 7 dagen Pro gratis.']
+      ['Wat kost het?', 'Gratis tot 100 recepten. Savour Pro kost €2,99 per maand of €29,99 per jaar, met onbeperkt recepten, allergenen, AI-import en printen met je logo. Nieuwe accounts krijgen 7 dagen Pro gratis.']
     ]
   },
   en: {
@@ -215,7 +215,7 @@ export const PATISSERIE_RICH = {
     faq: [
       ['Can I work with baker’s percentages?', 'No, Savour cannot do that. You scale by yield, by pieces, by a factor or by an ingredient you have.'],
       ['Can I bring over my old notebooks?', 'Yes. The Savour reader reads Word, PDF and text for free; photos of handwritten recipes are read by the AI with Savour Pro. You check everything before it is saved.'],
-      ['What does it cost?', 'Free up to 100 recipes. Savour Pro costs €2.99 per month or €29 per year, with unlimited recipes, allergens, AI import and printing with your logo. New accounts get 7 days of Pro for free.']
+      ['What does it cost?', 'Free up to 100 recipes. Savour Pro costs €2.99 per month or €29.99 per year, with unlimited recipes, allergens, AI import and printing with your logo. New accounts get 7 days of Pro for free.']
     ]
   },
   de: {
@@ -231,7 +231,7 @@ export const PATISSERIE_RICH = {
     faq: [
       ['Kann ich mit Bäckerprozenten rechnen?', 'Nein, das kann Savour nicht. Du rechnest nach Menge, nach Stück, mit einem Faktor oder nach einer Zutat um, die du hast.'],
       ['Kann ich meine alten Hefte übernehmen?', 'Ja. Word, PDF und Text liest der Savour-Leser kostenlos; Fotos handschriftlicher Rezepte liest die KI mit Savour Pro. Du prüfst alles, bevor es gespeichert wird.'],
-      ['Was kostet es?', 'Kostenlos bis 100 Rezepte. Savour Pro kostet 2,99 € pro Monat oder 29 € pro Jahr, mit unbegrenzt Rezepten, Allergenen, KI-Import und Drucken mit deinem Logo. Neue Konten bekommen 7 Tage Pro gratis.']
+      ['Was kostet es?', 'Kostenlos bis 100 Rezepte. Savour Pro kostet 2,99 € pro Monat oder 29,99 € pro Jahr, mit unbegrenzt Rezepten, Allergenen, KI-Import und Drucken mit deinem Logo. Neue Konten bekommen 7 Tage Pro gratis.']
     ]
   },
   es: {
@@ -247,7 +247,7 @@ export const PATISSERIE_RICH = {
     faq: [
       ['¿Puedo trabajar con porcentajes de panadero?', 'No, Savour no puede hacerlo. Escalas por rendimiento, por unidades, con un factor o según un ingrediente que tienes.'],
       ['¿Puedo pasar mis cuadernos antiguos?', 'Sí. El lector de Savour lee Word, PDF y texto gratis; las fotos de recetas a mano las lee la IA con Savour Pro. Revisas todo antes de guardarlo.'],
-      ['¿Cuánto cuesta?', 'Gratis hasta 100 recetas. Savour Pro cuesta 2,99 € al mes o 29 € al año, con recetas ilimitadas, alérgenos, importación con IA e impresión con tu logo. Las cuentas nuevas tienen 7 días de Pro gratis.']
+      ['¿Cuánto cuesta?', 'Gratis hasta 100 recetas. Savour Pro cuesta 2,99 € al mes o 29,99 € al año, con recetas ilimitadas, alérgenos, importación con IA e impresión con tu logo. Las cuentas nuevas tienen 7 días de Pro gratis.']
     ]
   },
   fr: {
@@ -263,7 +263,7 @@ export const PATISSERIE_RICH = {
     faq: [
       ['Puis-je travailler en pourcentages du boulanger ?', 'Non, Savour ne le permet pas. Tu convertis selon le rendement, à la pièce, avec un facteur ou selon un ingrédient que tu as.'],
       ['Puis-je reprendre mes vieux cahiers ?', 'Oui. Le lecteur Savour lit Word, PDF et texte gratuitement ; les photos de recettes manuscrites sont lues par l’IA avec Savour Pro. Tu vérifies tout avant l’enregistrement.'],
-      ['Combien ça coûte ?', 'Gratuit jusqu’à 100 recettes. Savour Pro coûte 2,99 € par mois ou 29 € par an, avec recettes illimitées, allergènes, import IA et impression avec ton logo. Les nouveaux comptes ont 7 jours de Pro offerts.']
+      ['Combien ça coûte ?', 'Gratuit jusqu’à 100 recettes. Savour Pro coûte 2,99 € par mois ou 29,99 € par an, avec recettes illimitées, allergènes, import IA et impression avec ton logo. Les nouveaux comptes ont 7 jours de Pro offerts.']
     ]
   }
 };
