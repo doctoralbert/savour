@@ -49,6 +49,8 @@ import { MEP_FEATURE, MEP_FEATURE_RICH } from './site-mep-functie.mjs';
 import { BAR_AUDIENCE, BAR_RICH } from './site-bar.mjs';
 import { PATISSERIE_AUDIENCE, PATISSERIE_RICH } from './site-patisserie.mjs';
 import { CATERING_AUDIENCE, CATERING_RICH } from './site-catering.mjs';
+import { IJS_AUDIENCE, IJS_RICH } from './site-ijs.mjs';
+import { AUDIENCE_JARGON } from './site-vakjargon.mjs';
 import { MEP_POST, MEP_POST_DE, MEP_POST_ES, MEP_POST_FR } from './site-blog-mep.mjs';
 import { BAR_POST, BAR_POST_DE, BAR_POST_ES, BAR_POST_FR } from './site-blog-bar.mjs';
 import {
@@ -392,7 +394,9 @@ const blogSlug = { nl: 'blog', en: 'en/blog' };
 // tools/site-catering.mjs, 2026-11-20.
 for (const [id, after, A, R] of [
   ['patisserie', 'chefs', PATISSERIE_AUDIENCE, PATISSERIE_RICH],
-  ['catering', 'brigade', CATERING_AUDIENCE, CATERING_RICH]
+  ['catering', 'brigade', CATERING_AUDIENCE, CATERING_RICH],
+  // IJsmakers (tools/site-ijs.mjs), 2026-12-05: na Patissiers.
+  ['ijs', 'patisserie', IJS_AUDIENCE, IJS_RICH]
 ]) {
   AUDIENCES.splice(AUDIENCES.findIndex(a => a.id === after) + 1, 0, { id, nl: A.nl, en: A.en });
   for (const [l, P] of [
@@ -863,14 +867,17 @@ const AUDIENCE_DUO = {
   brigade: ['wortels', 'eend'],
   patisserie: ['patisserieWeegschaal', 'patisserieViennoiserie'],
   catering: ['cateringBuffet', 'cateringPass'],
-  bar: ['barBatch', 'barMep']
+  bar: ['barBatch', 'barMep'],
+  // Nog geen eigen ijsfoto's (prompts in docs/beelden-gemini.md).
+  ijs: ['patisserieWeegschaal', 'mepPass']
 };
 const AUDIENCE_FEATURES = {
   chefs: ['digitise', 'scale', 'allergens', 'mep', 'cloud', 'inladen'],
   brigade: ['share', 'mep', 'organise', 'allergens', 'print'],
   bar: ['scale', 'digitise', 'share', 'allergens', 'mep'],
   patisserie: ['scale', 'allergens', 'print', 'digitise', 'mep'],
-  catering: ['scale', 'mep', 'allergens', 'share', 'inladen']
+  catering: ['scale', 'mep', 'allergens', 'share', 'inladen'],
+  ijs: ['scale', 'digitise', 'share', 'allergens', 'print']
 };
 // Blog en functie- en voor-wiepagina's verwijzen naar elkaar, beide kanten op: onder een functie- of voor-wiepagina
 // "Uit het blog" met deze artikelen (post-id's), onder een artikel de pagina's die ernaar verwijzen.
@@ -885,6 +892,7 @@ const PAGE_POSTS = {
   bar: ['bar', 'mep'],
   patisserie: ['patisserie', 'allergenen'],
   catering: ['catering', 'mep'],
+  ijs: ['patisserie', 'scaling', 'team', 'allergenen'],
   cloud: ['database', 'offline'],
   inladen: ['overzetten', 'import'],
   roadmap: ['community', 'ai-horeca', 'foodcost', 'roadmap', 'allergenen'],
@@ -1506,6 +1514,7 @@ const PAGE_PHOTO = {
   'voor-bartenders': 'barSour',
   'voor-patissiers-en-banketbakkers': 'patisserieHero',
   'voor-cateraars': 'cateringHero',
+  'voor-ijsmakers': 'patisserieHero',
   binnenkort: 'pageBinnenkort',
   'voor-koks': 'pageKoks',
   'voor-keukenbrigades': 'pageBrigade',
@@ -1733,7 +1742,7 @@ for (const lang of LANGS) {
       body: c =>
         pageTop(c, t.h1, t.lead, PAGE_PHOTO[a.nl.slug]) +
         featureBand(a.id, lang) +
-        `<article class="site-article"><div class="site-wrap site-narrow site-prose">${sectionsHtml(t.sections.slice(0, 2))}${photoDuo(lang, ...(AUDIENCE_DUO[a.id] || ['wortels', 'eend']))}${sectionsHtml(t.sections.slice(2))}${a.id === 'bar' ? photoDuo(lang, 'baristaHero', 'baristaSiropen') : ''}</div></article>${featureShow(a.id, lang)}${featureFaq(a.id, lang)}
+        `<article class="site-article"><div class="site-wrap site-narrow site-prose">${sectionsHtml(t.sections.slice(0, 2))}${photoDuo(lang, ...(AUDIENCE_DUO[a.id] || ['wortels', 'eend']))}${sectionsHtml([...t.sections.slice(2), ...(AUDIENCE_JARGON[a.id]?.[lang] ? [AUDIENCE_JARGON[a.id][lang]] : [])])}${a.id === 'bar' ? photoDuo(lang, 'baristaHero', 'baristaSiropen') : ''}</div></article>${featureShow(a.id, lang)}${featureFaq(a.id, lang)}
 <section class="site-related"><div class="site-wrap site-narrow"><h2>${u.features}</h2>${rows(
           FEATURES.filter(x => (AUDIENCE_FEATURES[a.id] || []).includes(x.id)),
           lang
