@@ -141,7 +141,9 @@ function filteredLibraryRecipes() {
       )
     );
   }
-  if (activeCat) list = list.filter(r => r.category === activeCat);
+  // Werkvloer: de categorie binnen het keukenteam (js/features/shared-maps.js, teamCategories).
+  const floorCats = isWerkvloer();
+  if (activeCat) list = list.filter(r => (floorCats ? r.teamCategory : r.category) === activeCat);
   if (showOnlyConcepts) list = list.filter(r => r.concept);
   return filterByAlphabet(list, 'library');
 }
@@ -190,7 +192,8 @@ ${t('Heb je ze nagekeken? Daarna staan ze gewoon in je receptenboek en kun je ze
 function renderFavorites() {
   drawAlphabet('favoriteAlphabet', 'favorite');
   const list = filterByAlphabet(
-    (favorites || []).map(id => (recipes || []).find(r => String(r.id) === String(id))).filter(Boolean),
+    // Ook favorieten uit een keukenteam (findRecipe zoekt in je eigen en gedeelde recepten).
+    (favorites || []).map(id => findRecipe(id)).filter(Boolean),
     'favorite'
   );
   renderRecipeList(list, 'favoriteGrid', 'favoriteCount', 'favorite');
@@ -404,17 +407,9 @@ function renderCategoryBar() {
   const hideIcon = icon('close', { size: 12 });
   const hideCats = chipRowHidden('categories');
   const hideFolders = chipRowHidden('folders');
-  // Werkvloer: de categorieën van de recepten van de zaak, niet je eigen lijst.
+  // Werkvloer: de categorieën van het keukenteam, niet je eigen lijst.
   const floor = isWerkvloer();
-  const cats = floor
-    ? [
-        ...new Set(
-          werkvloerRecipes()
-            .map(r => r.category)
-            .filter(Boolean)
-        )
-      ].sort()
-    : categories;
+  const cats = floor ? teamCategories(werkvloerTeam()) : categories;
   const all = ['Alles', ...cats];
   const catRow = hideCats
     ? ''

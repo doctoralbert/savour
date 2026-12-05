@@ -4,6 +4,21 @@ function renderCategories() {
   if (!currentUser) return;
   const el = $('categoryPageList');
   if (!el) return;
+  // Werkvloer: de categorieën van het keukenteam, om op te filteren (beheren doet de eigenaar in het team).
+  const floor = werkvloerTeam();
+  if (floor) {
+    const cats = teamCategories(floor);
+    const list = werkvloerRecipes(floor);
+    el.innerHTML = cats.length
+      ? cats
+          .map(
+            c =>
+              `<div class="category-page-item"><div><b>${esc(c)}</b><small>${list.filter(r => r.teamCategory === c).length} ${esc(t('recepten'))}</small></div><div class="category-page-actions"><button class="btn small" onclick="filterCat('${escJs(c)}')">${esc(t('Bekijken'))}</button></div></div>`
+          )
+          .join('')
+      : `<div class="empty">${esc(t('Nog geen categorieën in dit keukenteam.'))}</div>`;
+    return;
+  }
   const translations = categoryTranslationsFor();
   const offer = translations.length
     ? `<div class="panel category-translate"><div><b>${esc(t('Standaardcategorieën in je eigen taal'))}</b><p class="muted" translate="no">${translations.map(x => `${esc(x.from)} → ${esc(x.to)}`).join(' · ')}</p></div><button type="button" class="btn gold small" onclick="runCategoryTranslation()">${esc(t('Vertalen'))}</button></div>`

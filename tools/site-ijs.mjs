@@ -7,7 +7,7 @@
 // - keukenteam met Sous-chef, Kok of Werkvloer; medewerker met alleen een inlognaam (api/team-invite.js);
 // - MEP-lijsten maken met Pro, afvinken voor iedereen; allergenen met Pro.
 // Savour rekent geen PAC, POD of balans uit: dat staat eerlijk in de vragen.
-// Foto's: nog geen eigen ijsfoto's (prompts in docs/beelden-gemini.md, ijs-*.jpg); tot die er zijn de patisseriefoto's.
+// Foto's: assets/keuken/ijs-hero.jpg, ijs-vitrine.jpg en ijs-mix.jpg (Gemini, prompts in docs/beelden-gemini.md).
 
 const shot = (name, alt, title, text) => ({ shot: `/assets/app/${name}-{lang}.jpg`, alt, title, text });
 

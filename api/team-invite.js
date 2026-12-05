@@ -4,8 +4,9 @@
 // - action "lid-maken": de eigenaar van een keukenteam maakt zelf een account voor een medewerker (Werkvloer of Kok,
 //   supabase/2026-12-05-werkvloer.sql). Met een eigen e-mailadres, of met alleen een inlognaam ("lisa.ijsboerinneke")
 //   voor wie geen e-mail wil of heeft. Het wachtwoord kiest de eigenaar meteen, of de medewerker zelf via de mail.
-// - action "inlog": de eigenaar wijzigt inlognaam en/of wachtwoord, alleen voor medewerkers met een inlognaam die hij zelf
-//   voor dit keukenteam heeft aangemaakt (een echt e-mailaccount van iemand anders kan hij nooit overnemen).
+// - action "inlog": de eigenaar wijzigt naam, wachtwoord en (bij een inlognaam) de inlognaam, alleen voor medewerkers
+//   die hij zelf voor dit keukenteam heeft aangemaakt (app_metadata.created_by). Een account dat iemand zelf al had,
+//   kan hij nooit overnemen: dat wijzigt die persoon zelf.
 import { getUserFromRequest } from './_lib/auth.js';
 import {
   select,
@@ -132,6 +133,10 @@ async function createMember(req, res, user) {
         : await ensureUser(email, name));
     const userId = account?.id;
     if (!userId) throw new Error('Account niet aangemaakt.');
+    // Nieuw account met een e-mailadres: onthouden dat de eigenaar het maakte, zodat hij later naam en wachtwoord
+    // kan wijzigen (action "inlog"). Een bestaand account blijft van de persoon zelf.
+    if (!found && !password)
+      await updateAuthUser(userId, { app_metadata: { werkvloer_team: mapId, created_by: user.id } }).catch(() => {});
     if (members.some(m => m.user_id === userId))
       return res.status(409).json({ error: 'Deze persoon zit al in dit keukenteam.' });
     const row = { shared_map_id: mapId, user_id: userId, role: 'viewer', werkvloer };
@@ -179,7 +184,8 @@ async function changeMemberLogin(req, res, user) {
   const login = String(req.body?.login || '')
     .trim()
     .toLowerCase();
-  if (!password && !login) return res.status(400).json({ error: 'Er is niets veranderd.' });
+  const name = req.body?.name == null ? null : String(req.body.name).trim().slice(0, 80);
+  if (!password && !login && !name) return res.status(400).json({ error: 'Er is niets veranderd.' });
   if (password && passwordProblem(password)) return res.status(400).json({ error: passwordProblem(password) });
   if (login && !LOGIN.test(login))
     return res
@@ -194,19 +200,16 @@ async function changeMemberLogin(req, res, user) {
       `shared_map_id=eq.${encodeURIComponent(mapId)}&user_id=eq.${encodeURIComponent(userId)}&select=user_id`
     );
     const account = member ? await getAuthUser(userId) : null;
-    const own =
-      account &&
-      String(account.email || '').endsWith('@' + LOGIN_NAME_DOMAIN) &&
-      account.app_metadata?.werkvloer_team === mapId &&
-      account.app_metadata?.created_by === user.id;
+    const own = account && account.app_metadata?.created_by === user.id;
     if (!own)
       return res.status(403).json({
         error:
-          'Alleen bij medewerkers met een inlognaam die jij hebt aangemaakt. Anderen kiezen zelf een nieuw wachtwoord.'
+          'Deze medewerker had al een eigen Savour-account. Naam en wachtwoord wijzigt die zelf (Instellingen of Wachtwoord vergeten).'
       });
+    const byLogin = String(account.email || '').endsWith('@' + LOGIN_NAME_DOMAIN);
     const changes = {};
     if (password) changes.password = password;
-    if (login) {
+    if (login && byLogin) {
       const email = `${login}@${LOGIN_NAME_DOMAIN}`;
       if (email !== String(account.email).toLowerCase()) {
         if (await findUserByEmail(email))
@@ -218,6 +221,7 @@ async function changeMemberLogin(req, res, user) {
     // De ledenlijst leest het adres uit profiles (get_my_shared_map_members).
     if (changes.email)
       await update('profiles', `id=eq.${encodeURIComponent(userId)}`, { email: changes.email }).catch(() => {});
+    if (name) await update('profiles', `id=eq.${encodeURIComponent(userId)}`, { name });
     return res.status(200).json({ ok: true });
   } catch (error) {
     console.error('Inlog medewerker', error);

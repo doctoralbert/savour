@@ -28,7 +28,16 @@ function mountEditorInline() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function renderEditorCategories(selected) {
+// team: het keukenteam van het recept; dan de categorieën van dat team (js/features/shared-maps.js), met
+// "Geen categorie" als lege keuze.
+function renderEditorCategories(selected, team = null) {
+  if (team) {
+    const opts = [['', t('Geen categorie')], ...teamCategories(team).map(c => [c, c])];
+    $('fCategory').innerHTML = opts
+      .map(([v, l]) => `<option value="${esc(v)}" ${v === selected ? 'selected' : ''}>${esc(l)}</option>`)
+      .join('');
+    return;
+  }
   let vals = [...new Set(['Eigen recepten', ...categories])];
   $('fCategory').innerHTML = vals
     .map(c => `<option value="${esc(c)}" ${c === selected ? 'selected' : ''}>${esc(c)}</option>`)
@@ -252,7 +261,9 @@ function fillEditor(r, title = 'Nieuw recept') {
   $('editorTitle').textContent = title;
   $('fTitle').value = r?.title || '';
   $('fYield').value = r?.yield || '';
-  renderEditorCategories(r?.category || 'Eigen recepten');
+  const team = r?.teamId ? findSharedMap(r.teamId) : null;
+  if (team) renderEditorCategories(r.teamCategory || '', team);
+  else renderEditorCategories(r?.category || 'Eigen recepten');
   // Trefwoordvoorstel alleen bij een nieuw recept; een bestaand recept houdt zijn categorie.
   $('fCategory').dataset.manual = r?.id ? '1' : '';
   $('fCategory').dataset.base = r?.category || 'Eigen recepten';
@@ -411,9 +422,13 @@ function persistRecipe(approve = false) {
           category_id: categoryId,
           photo_url: photo || null
         };
-        if (teamId) delete payload.category_id;
+        if (teamId) {
+          delete payload.category_id;
+          // Categorie binnen het keukenteam (supabase/2026-12-06-keukenteam-categorieen.sql).
+          payload.team_category = $('fCategory').value || null;
+        }
         if (approve && old?.concept) payload.status = null;
-        const result = currentId
+        let result = currentId
           ? teamId
             ? await supabaseClient.from('recipes').update(payload).eq('id', currentId).eq('team_id', teamId)
             : await supabaseClient.from('recipes').update(payload).eq('id', currentId).eq('user_id', currentUser.id)
@@ -422,6 +437,11 @@ function persistRecipe(approve = false) {
               .insert({ ...payload, user_id: currentUser.id })
               .select('id')
               .single();
+        // Zonder de SQL van de teamcategorieën: bewaren zonder categorie, zoals voorheen.
+        if (result.error && teamId && /team_category/.test(result.error.message || '')) {
+          delete payload.team_category;
+          result = await supabaseClient.from('recipes').update(payload).eq('id', currentId).eq('team_id', teamId);
+        }
         if (result.error) throw result.error;
         return currentId || result.data?.id;
       };

@@ -9206,7 +9206,18 @@ export const strings = [
     'Last updated: 5 December 2026.',
     'Zuletzt aktualisiert: 5. Dezember 2026.',
     'Última actualización: 5 de diciembre de 2026.'
-  ]
+  ],
+  // Werkvloer-menu, gegevens van medewerkers en categorieën in een keukenteam (2026-12-06)
+  ['Gegevens wijzigen', 'Change details', 'Daten ändern', 'Cambiar datos'],
+  ['Gegevens bewaard', 'Details saved', 'Daten gespeichert', 'Datos guardados'],
+  ['Geen categorie', 'No category', 'Keine Kategorie', 'Sin categoría'],
+  ['Alle categorieën', 'All categories', 'Alle Kategorien', 'Todas las categorías'],
+  ['Categorie toevoegen', 'Add category', 'Kategorie hinzufügen', 'Añadir categoría'],
+  ['Categorie verwijderen?', 'Delete category?', 'Kategorie löschen?', '¿Eliminar categoría?'],
+  ['De recepten blijven staan, alleen zonder categorie.', 'The recipes stay, just without a category.', 'Die Rezepte bleiben, nur ohne Kategorie.', 'Las recetas se quedan, solo sin categoría.'],
+  ['Nog geen categorieën in dit keukenteam.', 'No categories in this kitchen team yet.', 'Noch keine Kategorien in diesem Küchenteam.', 'Aún no hay categorías en este equipo de cocina.'],
+  ['Alle mappen', 'All folders', 'Alle Ordner', 'Todas las carpetas'],
+  ['De categorieën van dit keukenteam. Wie recepten bewerkt, kiest er een in de editor; iedereen kan erop filteren.', 'The categories of this kitchen team. Whoever edits recipes picks one in the editor; everyone can filter by them.', 'Die Kategorien dieses Küchenteams. Wer Rezepte bearbeitet, wählt eine im Editor; alle können danach filtern.', 'Las categorías de este equipo de cocina. Quien edita recetas elige una en el editor; todos pueden filtrar por ellas.']
 ];
 
 // Teksten met een variabel deel. [regex (Nederlands), Engels, Duits, Spaans]; $1, $2 = het variabele deel.
@@ -10245,5 +10256,5 @@ export const patterns = [
     'The original of $1 recipes could not be saved',
     'Das Original von $1 Rezepten konnte nicht gespeichert werden',
     'No se pudo guardar el original de $1 recetas'
-  ]
+  ],
 ];

@@ -82,7 +82,7 @@ export default async function handler(req, res) {
       // Import service: de aanvraag staat op betaald en de klant kan aanleveren. Geen bedankmail: de accounts
       // krijgen pas een mail als de beheerder de organisatie vrijgeeft (api/admin.js).
       const intakeId = obj.metadata?.intake_id || sub.metadata?.intake_id;
-      if (intakeId && /^d+$/.test(intakeId))
+      if (intakeId && /^\d+$/.test(intakeId))
         await update('recipe_intakes', `id=eq.${intakeId}&status=eq.goedgekeurd`, {
           status: 'betaald',
           paid_at: new Date().toISOString()
