@@ -10,7 +10,7 @@ Savour is een receptbeheer-app voor professionele koks (Nederlands). Lees eerst 
 3. **Op elk apparaat**: laptop/desktop (importeren, beheren, printen) én telefoon/tablet in de keuken zijn even belangrijk.
 4. **Snel in de keuken**: weinig klikken, grote leesbare tekst bij het raadplegen.
 5. **Samenwerken**: keukenteams met rollen owner (beheert), editor (voegt toe en bewerkt) en viewer (bekijkt).
-6. **Premium uitstraling**: standaard donker met goud (#e8ca8d). De publieke site (`css/site.css`, laag "Nieuwe stijl")
+6. **Premium uitstraling**: standaard donker met goud (#e8ca8d). De publieke site (`css/site.css`, laag "Nieuwe stijl"; het menu bovenin blijft DM Sans)
    gebruikt Inter, zachte gouden kleurverlopen, kaarten zonder omlijning (alleen schaduw) en gecentreerde koppen zonder
    foto; het logo blijft Playfair Display. In de app nog Playfair Display voor koppen. Een licht thema is optioneel (Instellingen); lichte varianten staan onderaan `css/components.css` onder `body.savour-light`. Controleer nieuwe schermen in beide thema's.
 
@@ -65,7 +65,8 @@ Ook als blok op het keukenteam-scherm (renderTeamMep). Maken en beheren alleen m
 test: `npm run test:mep`) en `js/features/mep-import.js`; de kok keurt alles goed in het controlescherm. Teksten die Savour opslaat via `mepTr`.
 Publieke pagina in vijf talen: `tools/site-mep-functie.mjs` (/mep-lijsten), met schermen `assets/app/[licht/]mep-*.jpg`; handleiding: eigen hoofdstuk; blog `tools/site-blog-mep.mjs`.
 Doelgroepen (voor-wiepagina's + blog, vijf talen): koks, patissiers en banketbakkers (`tools/site-patisserie.mjs`),
-keukenbrigades, cateraars (`tools/site-catering.mjs`), bartenders en barista's. Opdracht en fotoprompts: `docs/opdracht-doelgroepen.md`.
+keukenbrigades, cateraars (`tools/site-catering.mjs`), bartenders en barista's, ijsmakers (`tools/site-ijs.mjs`, /voor-ijsmakers; nog met
+patisseriefoto's tot `assets/keuken/ijs-*.jpg` er zijn). Vakjargon per doelgroep: extra blok uit `tools/site-vakjargon.mjs`. Opdracht en fotoprompts: `docs/opdracht-doelgroepen.md`.
 Bartenders en barista's: voor-wiepagina `tools/site-bar.mjs` (/voor-bartenders); omrekenen kent dashes, barspoons en oz bij een drank
 (blijft oz, `BAR_LIQUID` in `js/features/scale.js`); cocktails vallen onder Dranken; barproducten: `supabase/2026-11-19-ingredienten-bar.sql`.
 Community: forum voor alle ingelogde accounts (Mijn Savour → Community, `js/features/community.js`,
