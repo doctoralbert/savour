@@ -108,6 +108,11 @@ if (
     localStorage.setItem(PRO_INTENT_KEY, new URLSearchParams(location.search).get('plan'));
   } catch (e) {}
 }
+// Terug van Stripe met de terugknop: de browser toont de pagina uit zijn geheugen, met de prijsknoppen nog
+// uitgeschakeld door choosePro. Dan weer aanzetten, anders lijkt er niets te gebeuren.
+window.addEventListener('pageshow', e => {
+  if (e.persisted) document.querySelectorAll('[data-pro-choose]').forEach(b => (b.disabled = false));
+});
 // ?demo=1&recept=demo-marshmallow: de demo openen op dat demorecept (link bij het kladje op de startpagina).
 window.__demoRecipe = /^demo-[a-z-]+$/.test(new URLSearchParams(location.search).get('recept') || '')
   ? new URLSearchParams(location.search).get('recept')

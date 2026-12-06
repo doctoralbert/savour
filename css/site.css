@@ -5168,6 +5168,21 @@ html.site-light .fc-kicker {
   border-radius: 16px;
   background: rgba(127, 127, 127, 0.04);
 }
+/* Alle kaarten delen dezelfde rijen (titel, intro, prijs, lijst), zodat de knoppen op één hoogte staan, ook als
+   Savour Pro geen regel "per persoon" heeft. De knop zakt naar de onderkant van het prijsblok. */
+.pp-card {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 4;
+  row-gap: 0;
+  align-content: start;
+}
+.pp .pp-price > :nth-last-child(2) {
+  margin-bottom: 10px;
+}
+.pp .pp-price > .btn:last-child {
+  margin-top: auto;
+}
 .pp-card.is-featured {
   border-color: var(--gold, #e8ca8d);
   background: rgba(232, 202, 141, 0.06);
