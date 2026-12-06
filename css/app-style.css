@@ -2409,6 +2409,63 @@ html body #appShell#appShell#appShell .content {
   background: transparent !important;
   box-shadow: none !important;
 }
+/* Op laptop en desktop wel het kader om de pagina, zoals altijd (css/app-nav.css "Overal hetzelfde kader"):
+   bibliotheek, recept, editor, mappen, importeren, informatiepagina's. Mijn account heeft eigen kaarten. */
+@media (min-width: 761px) {
+  html
+    body
+    #appShell#appShell#appShell
+    :is(
+      #recipes,
+      #favorites,
+      #categories,
+      #folders,
+      #folderManage,
+      #folderDetail,
+      #sharedManage,
+      #products,
+      #import,
+      #batchImport,
+      #detail,
+      #editor,
+      #sharedFolderDetail,
+      #sharedMapManage,
+      #exampleView,
+      .public-info-view
+    )
+    > .content {
+    border: 1px solid var(--app-frame-line, rgba(255, 255, 255, 0.07)) !important;
+    border-radius: 20px !important;
+    background: linear-gradient(145deg, #0d1516, #081011) !important;
+    box-shadow: 0 24px 60px -36px rgba(0, 0, 0, 0.7) !important;
+  }
+  html
+    body.savour-light
+    #appShell#appShell#appShell
+    :is(
+      #recipes,
+      #favorites,
+      #categories,
+      #folders,
+      #folderManage,
+      #folderDetail,
+      #sharedManage,
+      #products,
+      #import,
+      #batchImport,
+      #detail,
+      #editor,
+      #sharedFolderDetail,
+      #sharedMapManage,
+      #exampleView,
+      .public-info-view
+    )
+    > .content {
+    border-color: #e3ddd1 !important;
+    background: #fff !important;
+    box-shadow: 0 24px 60px -40px rgba(60, 45, 20, 0.35) !important;
+  }
+}
 /* Kaarten en panelen: vlak met schaduw in plaats van een lijn. */
 html
   body
@@ -2515,7 +2572,8 @@ html
   :is(.rp-multipliers button:not(.is-on), .rp-factor-own:not(.is-on), .rp-allergens-toggle) {
   background-color: var(--app-soft) !important;
 }
-html body #appShell#appShell#appShell .rp-factor-own input {
+html body #appShell#appShell#appShell .rp-factor-own input:not(#_),
+html body #appShell#appShell#appShell .rp-factor-own input:not(#_):focus {
   border-color: transparent !important;
   background: transparent !important;
 }
@@ -2738,4 +2796,39 @@ html body #appShell#appShell#appShell :is(.mobile-recipe-search, .kt-search) inp
   background: transparent !important;
   box-shadow: none !important;
   outline: none !important;
+}
+
+/* Informatiepagina's in de app (Savour Pro, contact, privacy, ...): even breed als de andere pagina's, met het
+   gewone kader; lopende tekst blijft goed leesbaar. */
+@media (min-width: 761px) {
+  html body #appShell#appShell#appShell .view.public-info-view {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  html
+    body
+    #appShell#appShell#appShell
+    .public-info-view
+    .info-page
+    :is(p, ul, ol):not([class*='pro']):not([class*='plan']) {
+    max-width: 820px;
+  }
+}
+
+/* Zoekvelden: het teken ⌕ stond scheef en klein; in plaats daarvan hetzelfde vergrootglas als bij het keukenteam. */
+html body :is(.search, .mobile-recipe-search, .products-search) > span:first-child:not(#_) {
+  display: inline-block;
+  flex: none;
+  width: 17px;
+  height: 17px;
+  padding: 0;
+  font-size: 0;
+  line-height: 0;
+  color: inherit;
+  background: currentColor;
+  opacity: 0.75;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
 }
