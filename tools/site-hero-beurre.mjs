@@ -2,8 +2,20 @@
 // demo (js/data/demo-recipes.js, key 'beurre'), met de knoppen en koppen zoals de app ze in elke taal toont
 // (tools/vertalingen.mjs). Per ingrediënt: [aantal, eenheid, rest]; bij 2× rekent Savour alleen het getal om
 // (gecontroleerd met scaleIngredient in de demo: "2 sjalotten" → "4 sjalotten", "250 gram" → "500 gram").
+// all/find/library: de bibliotheek zoals in de demo (alfabetisch, de eerste zeven recepten), voor de telefoon.
 export const HERO_BEURRE = {
   nl: {
+    all: 'Alle recepten',
+    find: 'Zoek in al je recepten...',
+    library: [
+      'Beurre blanc',
+      'Beurre noisette',
+      'Bloemkoolcrème',
+      'Brioche',
+      'Chocolademousse',
+      'Citroengel',
+      'Crème anglaise'
+    ],
     cat: 'Sauzen',
     yieldLabel: 'Opbrengst',
     yieldUnit: 'personen',
@@ -37,6 +49,17 @@ export const HERO_BEURRE = {
     }
   },
   en: {
+    all: 'All recipes',
+    find: 'Search all your recipes...',
+    library: [
+      'Beurre blanc',
+      'Brioche',
+      'Brown butter',
+      'Buttermilk ice cream',
+      'Cauliflower purée',
+      'Chocolate mousse',
+      'Crème anglaise'
+    ],
     cat: 'Sauces',
     yieldLabel: 'Yield',
     yieldUnit: 'portions',
@@ -70,6 +93,17 @@ export const HERO_BEURRE = {
     }
   },
   de: {
+    all: 'Alle Rezepte',
+    find: 'In allen Rezepten suchen...',
+    library: [
+      'Beurre blanc',
+      'Blumenkohlcreme',
+      'Brioche',
+      'Buttermilcheis',
+      'Dashi-Vinaigrette',
+      'Eingelegte rote Zwiebeln',
+      'Entenjus'
+    ],
     cat: 'Saucen',
     yieldLabel: 'Ergibt',
     yieldUnit: 'Personen',
@@ -103,6 +137,17 @@ export const HERO_BEURRE = {
     }
   },
   es: {
+    all: 'Todas las recetas',
+    find: 'Buscar en todas tus recetas...',
+    library: [
+      'Aceite de hierbas',
+      'Beurre blanc',
+      'Bisque de gambas',
+      'Brioche',
+      'Caldo de verduras',
+      'Cebolla roja encurtida',
+      'Crema de coliflor'
+    ],
     cat: 'Salsas',
     yieldLabel: 'Rendimiento',
     yieldUnit: 'personas',
@@ -136,6 +181,17 @@ export const HERO_BEURRE = {
     }
   },
   fr: {
+    all: 'Toutes les recettes',
+    find: 'Rechercher dans toutes tes recettes...',
+    library: [
+      'Beurre blanc',
+      'Beurre noisette',
+      'Bisque de crevettes',
+      'Bouillon de légumes',
+      'Brioche',
+      'Crème anglaise',
+      'Crème de chou-fleur'
+    ],
     cat: 'Sauces',
     yieldLabel: 'Rendement',
     yieldUnit: 'personnes',

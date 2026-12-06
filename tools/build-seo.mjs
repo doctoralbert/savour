@@ -1103,9 +1103,10 @@ const SHOT_ALT = {
   es: ['Biblioteca de recetas en Savour en un portátil', 'Pantalla de receta en Savour en un móvil'],
   fr: ['Bibliothèque de recettes Savour sur un ordinateur portable', 'Écran de recette Savour sur un téléphone']
 };
-// Animatie bovenaan de startpagina (css/site.css, .hl en .hd): het beurre blanc uit de demo op de telefoon én op de
-// laptop. De kok tikt op de telefoon op 2×, alle hoeveelheden en de opbrengst verdubbelen, en een tel later staat
-// de laptop ook op 2× (hetzelfde account, live); daarna terug naar 1×. Alleen het omrekenen, niets anders beweegt.
+// Animatie bovenaan de startpagina (css/site.css, .hl en .hd): op de laptop de echte receptenbibliotheek
+// (schermafbeelding). Je zoekt "Beurre blanc", klikt het aan, het recept opent en je rekent om naar 2×; de telefoon
+// gaat mee naar hetzelfde recept en rekent mee (hetzelfde account, live). Een paar tellen later staan beide weer
+// in de bibliotheek.
 // Inhoud: tools/site-hero-beurre.mjs. Wie minder beweging wil (prefers-reduced-motion) ziet de schermafbeeldingen.
 const HERO_LIVE = {
   nl: {
@@ -1167,12 +1168,18 @@ function heroMeta(lang) {
   const y = `${esc(r.yieldLabel)} <span class="hl-y">${hlQty(4)}</span> ${esc(r.yieldUnit)}`;
   return esc(HERO_LIVE[lang].meta).replace('{y}', y).replace('{i}', r.ingredients.length).replace('{s}', 4);
 }
+// De bibliotheek op de telefoon, zoals in de app: titel, knop, zoekveld en de eerste recepten.
+function hlLibrary(lang) {
+  const r = HERO_BEURRE[lang];
+  const rows = r.library.map((x, i) => `<li><span>${String(i + 1).padStart(3, '0')}</span>${esc(x)}</li>`).join('');
+  return `<div class="hl-lib"><b>${esc(r.all)}</b><span class="hl-lib-add">${esc(r.ui.add)}</span><span class="hl-lib-find">${esc(r.find)}</span><ul>${rows}</ul></div>`;
+}
 function heroLive(lang) {
   const r = HERO_BEURRE[lang];
   const t = HERO_LIVE[lang];
   const acts = ['cook', 'edit', 'print', 'share', 'star', 'more'].map(x => `<span>${hlSvg(x)}</span>`).join('');
   const nav = ['book', 'folder', 'team', 'plus'].map((x, i) => `<span>${hlSvg(x)}${esc(t.nav[i])}</span>`).join('');
-  return `<div class="hl" aria-hidden="true"><div class="hl-bar"><span class="hl-logo" translate="no">SAVOUR</span><span class="hl-lang">${lang.toUpperCase()}</span><span class="hl-ico hl-theme">${hlSvg('moon')}${hlSvg('sun')}</span><span class="hl-menu">${hlSvg('menu')}</span></div><div class="hl-recipe"><span class="hl-back">${esc(t.back)}</span><small>${esc(r.cat)}</small><b translate="no">Beurre blanc</b><span class="hl-meta">${heroMeta(lang)}</span><div class="hl-acts">${acts}</div><div class="hl-chips"><span>½×</span><span class="hl-c1">1×<i class="hl-tap"></i></span><span class="hl-c2">2×<i class="hl-tap"></i></span><span>5×</span><span>10×</span><span>×</span></div><em>${esc(r.ui.ingredients)}</em><ul>${r.ingredients.map(hlLine).join('')}</ul></div><div class="hl-nav">${nav}</div></div>`;
+  return `<div class="hl" aria-hidden="true"><div class="hl-bar"><span class="hl-logo" translate="no">SAVOUR</span><span class="hl-lang">${lang.toUpperCase()}</span><span class="hl-ico hl-theme">${hlSvg('moon')}${hlSvg('sun')}</span><span class="hl-menu">${hlSvg('menu')}</span></div>${hlLibrary(lang)}<div class="hl-recipe"><span class="hl-back">${esc(t.back)}</span><small>${esc(r.cat)}</small><b translate="no">Beurre blanc</b><span class="hl-meta">${heroMeta(lang)}</span><div class="hl-acts">${acts}</div><div class="hl-chips"><span>½×</span><span class="hl-c1">1×</span><span class="hl-c2">2×</span><span>5×</span><span>10×</span><span>×</span></div><em>${esc(r.ui.ingredients)}</em><ul>${r.ingredients.map(hlLine).join('')}</ul></div><div class="hl-nav">${nav}</div></div>`;
 }
 // Hetzelfde recept op de laptop: de receptpagina van Savour op een groot scherm.
 function heroDesk(lang) {
@@ -1191,7 +1198,9 @@ function heroDesk(lang) {
     .map(([i, l]) => `<span>${hlSvg(i)}${l ? esc(l) : ''}</span>`)
     .join('');
   const steps = r.steps.map((x, i) => `<li><i>${i + 1}</i><span>${esc(x)}</span></li>`).join('');
-  return `<div class="hd" aria-hidden="true"><div class="hd-bar"><span class="hd-logo" translate="no">SAVOUR</span><span class="hd-nav">${nav}</span><span class="hd-search">${esc(u.search)}</span><span class="hd-add">+ ${esc(u.add)}</span><span class="hd-moon hl-theme">${hlSvg('moon')}${hlSvg('sun')}</span><span class="hd-lang">${lang.toUpperCase()}</span><span class="hd-me"><i>D</i>${esc(u.mine)}</span></div><div class="hd-page"><span class="hd-back">${esc(t.back)}</span><small>${esc(r.cat)}</small><b translate="no">Beurre blanc</b><span class="hd-meta">${heroMeta(lang)}</span><div class="hd-acts">${acts}</div><div class="hd-scale"><em>${esc(u.convert)}</em><span>½×</span><span class="hl-c1">1×</span><span class="hl-c2">2×</span><span>5×</span><span>10×</span><span class="hd-orig">↺ ${esc(u.original)}</span></div><div class="hd-cols"><div><h4>${esc(u.ingredients)}</h4><ul>${r.ingredients.map(hlLine).join('')}</ul></div><div><h4>${esc(u.method)}</h4><ol>${steps}</ol></div></div></div></div>`;
+  const arrow =
+    '<svg viewBox="0 0 24 24"><path d="M5 3l14 8.5-6.2 1.3 3.6 6.6-2.6 1.4-3.6-6.6L5.5 18z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/></svg>';
+  return `<div class="hd-wrap" aria-hidden="true"><div class="hd-lib"><span class="hd-find"><span class="hd-typed">Beurre blanc</span><i class="hd-caret"></i></span><div class="hd-filter"><div class="hd-row"><span>001</span><b>Beurre blanc</b><em>★</em><i>›</i></div></div></div><div class="hd"><div class="hd-bar"><span class="hd-logo" translate="no">SAVOUR</span><span class="hd-nav">${nav}</span><span class="hd-search">${esc(u.search)}</span><span class="hd-add">+ ${esc(u.add)}</span><span class="hd-moon hl-theme">${hlSvg('moon')}${hlSvg('sun')}</span><span class="hd-lang">${lang.toUpperCase()}</span><span class="hd-me"><i>D</i>${esc(u.mine)}</span></div><div class="hd-page"><span class="hd-back">${esc(t.back)}</span><small>${esc(r.cat)}</small><b translate="no">Beurre blanc</b><span class="hd-meta">${heroMeta(lang)}</span><div class="hd-acts">${acts}</div><div class="hd-scale"><em>${esc(u.convert)}</em><span>½×</span><span class="hl-c1">1×</span><span class="hl-c2">2×</span><span>5×</span><span>10×</span><span class="hd-orig">↺ ${esc(u.original)}</span></div><div class="hd-cols"><div><h4>${esc(u.ingredients)}</h4><ul>${r.ingredients.map(hlLine).join('')}</ul></div><div><h4>${esc(u.method)}</h4><ol>${steps}</ol></div></div></div></div><span class="hd-cursor">${arrow}</span></div>`;
 }
 // Strook met live cijfers onder de opening; js/site.js vult de getallen via /api/admin?cijfers=1.
 // Zonder antwoord (offline, fout) blijft de strook verborgen: er staan nooit verzonnen getallen.
