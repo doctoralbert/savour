@@ -579,7 +579,8 @@ function parseRecipeBlock(block) {
   // begrijpt; zijn het alle regels, dan weet hij het niet. Een "totaal" zonder getal of een twijfel uit een
   // %-gram-blad maakt het recept ook nooit zeker.
   const numbersOnly = ingredients.filter(l => !/\p{L}/u.test(l)).length;
-  const looseTotal = ingredients.some(l => /^(?:totaal|total)$/i.test(l.trim()));
+  // Ook een regel "totaal 100 1000" die tussen de ingrediënten blijft staan (dagrapport 06-12-2026).
+  const looseTotal = ingredients.some(l => /^(?:totaal|total|gesamt|summe)(?:$|[\s:]+[\d.,\s]*$)/i.test(l.trim()));
   const confidence =
     numbersOnly && numbersOnly === ingredients.length
       ? 'low'
@@ -860,6 +861,28 @@ function readerPercentRow(l) {
   return null;
 }
 
+// Twee ingrediënten op één regel ("inuline 3 30 kaneel 2,5 25", dagrapport 06-12-2026): wat achter de eerste rij
+// staat is zelf een volledige rij "naam % gram". Dan zijn het aparte ingrediënten, nooit een opmerking.
+// Geeft de rijen terug (één rij als er niets te splitsen is). Elk getal blijft precies zoals het er staat.
+function readerPercentSplit(r) {
+  const out = [r];
+  let last = r;
+  while (last.extra) {
+    const next = readerPercentRow(last.extra);
+    if (!next || next.lead || !/\p{L}{2}/u.test(next.name)) break;
+    last.extra = '';
+    out.push(next);
+    last = next;
+  }
+  return out;
+}
+
+// Tellen de percentages op tot meer dan 100 (op een afronding na)? Dan klopt het blad niet zeker.
+function readerPercentTooMuch(rows) {
+  const sum = rows.reduce((n, r) => n + (readerNum(r.pct) || 0), 0);
+  return sum > 100.5;
+}
+
 // Een productnummer in de naam ("melkchocolade 823 16,7 1670", "wpc 80 1,1 44"): drie getallen op een rij. Eerst
 // leest de lezer het eerste getal als percentage; past "823 hoort bij de naam" beter bij de rest van de tabel
 // (grammen = vast veelvoud van het percentage), dan wordt het zo gelezen. Een aantekening "1" achter een kloppende
@@ -933,7 +956,7 @@ function readerPercentSheet(title, body) {
       continue;
     }
     if (r) {
-      items.push(r);
+      items.push(...readerPercentSplit(r));
       continue;
     }
     const zero = l.match(READER_PG_ZERO_ROW);
@@ -952,6 +975,8 @@ function readerPercentSheet(title, body) {
   if (!rows.length) return null;
   readerPercentProductCodes(rows, total);
   if (!readerPercentTable(rows)) doubt = true;
+  // Percentages samen boven 100 (60 + 20 + 30 bij totaal 100): de getallen blijven staan, de kok kijkt mee.
+  if (readerPercentTooMuch(rows)) doubt = true;
   // Bereiding met tabelresten ("cmc 50 100 guargom 14 28 totaal 100 200"): de lezer weet het niet zeker.
   const rowsInLine = l =>
     (l.match(new RegExp(String.raw`\p{L}[\p{L}()\s]*\s${READER_PG_NUM}\s+${READER_PG_NUM}(?=\s|$)`, 'gu')) || [])
@@ -1088,23 +1113,84 @@ function readerHeaderlessTable(lines, i) {
 }
 
 // Een kop zonder %-teken ("lemon merengue gram") is ook een kop als er direct een rij "naam % gram" onder staat.
+// Niet bij twee hoeveelheidskolommen ("citroen sorbet gram gram"): dan is geen van beide een percentage
+// (dagrapport 06-12-2026), zie readerTwoQtyHead.
 function readerPercentHeadFix(lines) {
   return lines.map((l, i) => {
     const m = l.match(/^(\p{L}[^\d%]*?)\s+(?:gram|gr)$/iu);
-    if (!m) return l;
+    if (!m || readerTwoQtyHead(l)) return l;
     const next = lines.slice(i + 1).find(Boolean) || '';
     return readerPercentRow(next) ? `${m[1]} % gram` : l;
   });
+}
+
+// ---- Receptbladen met twee hoeveelheidskolommen zonder %-teken (dagrapport 06-12-2026) ----
+//
+// "citroen sorbet gram gram" of "aardbeien sorbet 5 liter 10 liter", met rijen "water 120 240" en "totaal 1220 2440":
+// hetzelfde recept in twee hoeveelheden. Alleen een kop met een %-teken maakt van de eerste kolom een percentage;
+// hier is er geen percentage. De eerste kolom wordt de hoeveelheid (in gram, zoals de rijen in zo'n blad), de
+// tweede kolom komt getal voor getal in de beschrijving. Geen getal wordt verzonnen of omgerekend. De kok kijkt
+// altijd mee (#twijfel): de eenheid staat niet bij de getallen zelf.
+const READER_TQ_UNIT = String.raw`(?:gram|gr|g|kilo|kg|liter|ltr|l)\b\.?`;
+const READER_TQ_HEAD = new RegExp(
+  String.raw`^(\p{L}.*?)\s+((?:${READER_PG_NUM}\s*)?${READER_TQ_UNIT})\s+((?:${READER_PG_NUM}\s*)?${READER_TQ_UNIT})$`,
+  'iu'
+);
+
+// Kop met twee hoeveelheidskolommen: { title, first, second } of null. De titel moet een woord zijn dat geen eenheid is.
+function readerTwoQtyHead(l) {
+  const m = String(l || '').match(READER_TQ_HEAD);
+  if (!m || l.includes('%')) return null;
+  const title = m[1].trim();
+  if (!/\p{L}{2}/u.test(title) || new RegExp(String.raw`(?:^|\s)${READER_TQ_UNIT}$`, 'iu').test(title)) return null;
+  return { title, first: m[2].trim(), second: m[3].trim() };
+}
+
+// Het blad onder zo'n kop: rijen "naam getal getal" tot "totaal getal getal", daarna de bereiding.
+// Geeft regels in de vorm die de lezer kent, of null als het geen duidelijke tabel is.
+function readerTwoQtySheet(head, body) {
+  const lines = body.filter(Boolean);
+  const end = lines.findIndex(l => READER_PG_TOTAL.test(l) && /\d/.test(l));
+  if (end < 2) return null;
+  const tot = lines[end].match(new RegExp(String.raw`^\S+\s+(${READER_PG_NUM})\s+(${READER_PG_NUM})$`));
+  if (!tot) return null;
+  const rows = [];
+  for (const l of lines.slice(0, end)) {
+    if (READER_PG_EMPTY.test(l)) continue; // lege sjabloonregel "0 0"
+    const r = readerPercentRow(l);
+    if (!r || r.lead || r.extra || READER_PG_TOTAL.test(r.name)) return null;
+    rows.push(r);
+  }
+  if (rows.length < 2) return null;
+  const withNumber = /\d/.test(head.first);
+  const second = rows.map(r => `${r.qty} g ${r.name}`).join(', ');
+  const out = [`# ${head.title}`];
+  if (withNumber) out.push(`#note Eerste hoeveelheid: ${head.first}`);
+  out.push(
+    `#note Tweede hoeveelheid${/\d/.test(head.second) ? ` (${head.second})` : ''}: ${second}; totaal ${tot[2]} g`,
+    'Ingrediënten',
+    ...rows.map(r => `${r.pct} g ${r.name}`),
+    `Opbrengst: ${tot[1]} g`
+  );
+  const steps = lines.slice(end + 1).filter(l => !/^(?:totaal|total|[.,·]+)$/i.test(l));
+  if (steps.length) out.push('Bereiding', ...steps);
+  out.push(READER_SHEET_MARK, READER_DOUBT_MARK);
+  return out;
 }
 
 // Alle bladen in een tekst omzetten. Andere tekst blijft precies zoals hij is.
 function readerPercentSheets(lines0) {
   const lines = readerPercentHeadFix(lines0);
   const heads = lines.map(l => (l.match(READER_PG_HEAD) || []).length);
-  if (!heads.some(Boolean)) return lines0;
+  // Kop met twee hoeveelheidskolommen, alleen als er direct een rij "naam getal getal" onder staat.
+  const twoQty = lines.map((l, i) => {
+    const h = readerTwoQtyHead(l);
+    return h && readerPercentRow(lines.slice(i + 1).find(Boolean) || '') ? h : null;
+  });
+  if (!heads.some(Boolean) && !twoQty.some(Boolean)) return lines0;
   const out = [];
   // Een tabel zonder kop beëindigt de bereiding van het blad erboven.
-  const loose = lines.map((l, i) => (heads[i] ? null : readerHeaderlessTable(lines, i)));
+  const loose = lines.map((l, i) => (heads[i] || twoQty[i] ? null : readerHeaderlessTable(lines, i)));
   for (let i = 0; i < lines.length; ) {
     const n = heads[i];
     if (loose[i]) {
@@ -1112,12 +1198,21 @@ function readerPercentSheets(lines0) {
       i = loose[i].end;
       continue;
     }
+    if (twoQty[i]) {
+      let j = i + 1;
+      while (j < lines.length && !heads[j] && !twoQty[j] && !loose[j]) j++;
+      const sheet = readerTwoQtySheet(twoQty[i], lines.slice(i + 1, j));
+      // Geen duidelijke tabel: de regels blijven zoals ze zijn, met twijfel.
+      out.push('', ...(sheet || [...lines.slice(i, j), READER_DOUBT_MARK]), '');
+      i = j;
+      continue;
+    }
     if (!n) {
       out.push(lines[i++]);
       continue;
     }
     let j = i + 1;
-    while (j < lines.length && !heads[j] && !loose[j]) j++;
+    while (j < lines.length && !heads[j] && !twoQty[j] && !loose[j]) j++;
     const body = lines.slice(i + 1, j);
     const head = lines[i];
     const titles = head
@@ -1377,24 +1472,38 @@ function readerAllergenNote(codes, sample = '') {
 }
 
 // Zie tidyRecipeLines: een opgeslagen %-gram-tabel omzetten. Geeft null als het geen duidelijke tabel is.
+// Dezelfde regels als de lezer (dagrapport 06-12-2026): twee ingrediënten op één regel worden twee regels, en
+// zonder kop weet Savour alleen dat het percentages zijn als ze samen op 100 uitkomen (of op minder, bij een
+// regel "totaal 100 ..."). "water 120 240" uit een blad met twee gramkolommen wordt dus nooit "240 g water (120%)".
 function readerPercentTidy(list) {
   const lines = list.map(l => readerClean(String(l ?? '')));
   const rows = lines
     .map(l => readerPercentRow(l))
-    .filter(r => r && !r.lead && !r.extra && !/^(?:totaal|total)$/i.test(r.name));
+    .filter(r => r && !r.lead && !/^(?:totaal|total)$/i.test(r.name))
+    .flatMap(r => readerPercentSplit({ ...r }))
+    .filter(r => !r.extra);
   if (rows.length < 3 || rows.length < lines.filter(Boolean).length * 0.6 || !readerPercentTable(rows)) return null;
+  const sum = rows.reduce((n, r) => n + (readerNum(r.pct) || 0), 0);
+  const totalPct = lines
+    .map(l => (READER_PG_TOTAL.test(l) ? l.match(/\d+(?:[.,]\d+)?/g) : null))
+    .find(nums => nums && nums.length === 2);
+  const hundred =
+    Math.abs(sum - 100) <= 1 || (totalPct && Math.abs(readerNum(totalPct[0]) - 100) < 0.5 && sum <= 100.5);
+  if (!hundred) return null;
   const out = [];
   const notes = [];
   let changed = 0;
   for (const l of lines) {
     const total = l.match(READER_PG_TOTAL);
     const r = readerPercentRow(l);
+    const split = r && !r.lead ? readerPercentSplit({ ...r }) : [];
     if (total && /\d/.test(l)) {
       const nums = l.match(/\d+(?:[.,]\d+)?/g);
       notes.push(`Totaal ${nums[nums.length - 1]} g`);
     } else if (READER_PG_EMPTY.test(l) || /^(?:totaal|total)$/i.test(l)) {
       // lege sjabloonregel
-    } else if (r && !r.lead && !r.extra && readerNum(r.qty)) out.push(readerPercentLine(r));
+    } else if (split.length && split.every(x => !x.extra && readerNum(x.qty)))
+      out.push(...split.map(readerPercentLine));
     else {
       out.push(l);
       continue;
@@ -1402,6 +1511,40 @@ function readerPercentTidy(list) {
     changed++;
   }
   return { lines: out, notes, changed };
+}
+
+// Al opgeslagen met de oude lezer (vóór 06-12-2026): "30 g inuline (3%; kaneel 2,5 25)" (een tweede ingrediënt in
+// de opmerking) wordt twee regels; en een blad met twee gramkolommen dat als "240 g water (120%)" werd gelezen
+// (de percentages samen ver boven 100) verliest de verzonnen percentages: de grammen blijven, de andere kolom
+// gaat naar de beschrijving. Geen getal verandert.
+function readerPercentTidyOld(list) {
+  const PCT_LINE = new RegExp(String.raw`^(${READER_PG_NUM}) g (\p{L}.*?) \((${READER_PG_NUM})%(?:; (.+))?\)$`, 'u');
+  let changed = 0;
+  let lines = [];
+  for (const raw of list) {
+    const l = readerClean(String(raw ?? ''));
+    const m = l.match(PCT_LINE);
+    const rest = m && m[4] ? readerPercentSplit({ name: '', pct: '', qty: '', extra: m[4] }).slice(1) : [];
+    if (rest.length && rest.every(x => !x.extra && readerNum(x.qty))) {
+      lines.push(`${m[1]} g ${m[2]} (${m[3]}%)`, ...rest.map(readerPercentLine));
+      changed++;
+    } else lines.push(raw);
+  }
+  const notes = [];
+  const parsed = lines.map(l => readerClean(String(l ?? '')).match(PCT_LINE));
+  const pct = parsed.filter(m => m && !m[4]);
+  const sum = pct.reduce((n, m) => n + readerNum(m[3]), 0);
+  const filled = lines.filter(l => readerClean(String(l ?? ''))).length;
+  if (pct.length >= 2 && pct.length >= filled * 0.6 && sum > 150) {
+    const ratios = pct.map(m => readerNum(m[1]) / readerNum(m[3]));
+    const k = ratios[0];
+    if (k > 1 && ratios.every(x => Math.abs(x - k) <= k * 0.03)) {
+      notes.push(`Kolom ernaast in het blad: ${pct.map(m => `${m[3]} g ${m[2]}`).join(', ')}`);
+      lines = lines.map((l, i) => (parsed[i] && !parsed[i][4] ? `${parsed[i][1]} g ${parsed[i][2]}` : l));
+      changed += pct.length;
+    }
+  }
+  return { lines, notes, changed };
 }
 
 function tidyRecipeLines(recipe, options = {}) {
@@ -1437,6 +1580,12 @@ function tidyRecipeLines(recipe, options = {}) {
   // Regels uit een %-gram-blad die al zo zijn opgeslagen of zo uit de AI kwamen ("suiker 15 600"): zelfde vorm als
   // de lezer ("600 g suiker (15%)"), zodat omrekenen werkt. Alleen als de grammen overal hetzelfde veelvoud van het
   // percentage zijn; "totaal 100 4000" gaat naar de beschrijving, lege sjabloonregels "0 0" gaan weg.
+  const old = readerPercentTidyOld(ingredientsIn);
+  if (old.changed) {
+    ingredientsIn = old.lines;
+    changed += old.changed;
+    notes.push(...old.notes);
+  }
   const sheet = readerPercentTidy(ingredientsIn);
   if (sheet) {
     ingredientsIn = sheet.lines;

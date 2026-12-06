@@ -326,8 +326,9 @@ let centralIndex = new Map();
 let centralForeign = new Map();
 // De hele Savour-lijst in de taal van de kok, om door te bladeren (Allergenen → Ingrediënten → Hele Savour-lijst).
 let centralRows = [];
+// Cremodan en emulgator (dagrapport 06-12-2026): stabilisator- en emulgatormixen verschillen per merk (soms soja).
 const BRAND_DEPENDENT =
-  /gelatine|galatine|soja\s?saus|sojasaus|soy sauce|ketjap|kecap|chocolade|chocolat|schokolade|couverture|bouillon|fond($|\s)|worst|vleeswaren|pesto|mayonaise|mayo($|\s)|paneermeel|panko|curry\s?pasta|kerriepasta|oestersaus|vissaus|fish sauce|worcester/;
+  /cremodan|emulgator|gelatine|galatine|soja\s?saus|sojasaus|soy sauce|ketjap|kecap|chocolade|chocolat|schokolade|couverture|bouillon|fond($|\s)|worst|vleeswaren|pesto|mayonaise|mayo($|\s)|paneermeel|panko|curry\s?pasta|kerriepasta|oestersaus|vissaus|fish sauce|worcester/;
 function setCentralList(rows) {
   centralIndex = new Map();
   centralForeign = new Map();
@@ -412,14 +413,20 @@ function singularsOf(last) {
 // ("abrikozensorbet", "apricot jam", "Aprikosenmarmelade", "coulis d'abricot", "mermelada de albaricoque").
 // Bij deze vormen komen geen allergenen bij: meteen zeker. Bij mousse, crème, ijs en saus vaak wel (melk, ei):
 // dan een voorstel dat de kok nakijkt.
+// "coelie" is hoe veel ijsmakers coulis schrijven ("framboos coelie", dagrapport 06-12-2026).
 const DERIVED_SURE = (
-  'jam confituur gel gelei coulis sorbet sorbetijs puree purée compote siroop stroop sap chips poeder pulp nectar ' +
+  'jam confituur gel gelei coulis coelie sorbet sorbetijs puree purée compote siroop stroop sap chips poeder pulp nectar ' +
   'jelly juice syrup powder ' +
   'marmelade konfitüre konfiture gelee püree mus kompott sirup saft pulver ' +
   'mermelada confitura sorbete gelatina puré compota sirope almíbar zumo jugo ' +
   'confiture gelée sirop jus poudre'
 ).split(' ');
-const DERIVED_CHECK = 'mousse crème creme ijs roomijs saus sauce soße sosse eis helado crema salsa glace'.split(' ');
+// Variegato, sorbetmix en (smaak)pasta (dagrapport 06-12-2026): "amarena variegato" → Amarenakers, "pandan smaakpasta"
+// → Pandan. Daar zit vaak meer in (suiker, glucose, soms melk): een voorstel dat de kok nakijkt.
+const DERIVED_CHECK = (
+  'mousse crème creme ijs roomijs saus sauce soße sosse eis helado crema salsa glace ' +
+  'variegato sorbetmix smaakpasta pasta'
+).split(' ');
 const DERIVED_LINK = new Set('van de d del della di du des von vom aus of à a la al au aux le les'.split(' '));
 function centralDerived(key, index = centralIndex) {
   const words = key.split(' ').filter(Boolean);
@@ -1091,7 +1098,8 @@ const BRAND_TYPICAL = [
   [/curry\s?pasta|kerriepasta/, ['schaaldieren', 'vis']],
   [/oestersaus/, ['weekdieren', 'soja', 'gluten']],
   [/vissaus|fish sauce/, ['vis']],
-  [/worcester/, ['vis', 'gluten']]
+  [/worcester/, ['vis', 'gluten']],
+  [/emulgator/, ['soja']]
 ];
 function brandTypical(key) {
   return BRAND_TYPICAL.filter(([re]) => re.test(key)).flatMap(([, codes]) => codes);
