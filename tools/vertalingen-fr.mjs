@@ -3218,10 +3218,7 @@ export const stringsFr = {
   'Alle mappen': 'Tous les dossiers',
   'De categorieën van dit keukenteam. Wie recepten bewerkt, kiest er een in de editor; iedereen kan erop filteren.':
     'Les catégories de cette équipe de cuisine. Qui modifie les recettes en choisit une dans l’éditeur ; tout le monde peut filtrer.',
-  'Begin nu gratis.': 'Commence gratuitement maintenant.',
-  'Begin nu met Savour Pro.': 'Commence maintenant avec Savour Pro.',
-  'Onbeperkt recepten, AI die je kladjes leest en je eigen keukenteam. Per jaar ben je het voordeligst uit.':
-    'Recettes illimitées, une IA qui lit tes notes et ta propre équipe de cuisine. L’annuel est le plus avantageux.'
+  'Nu beginnen': 'Commencer maintenant'
 };
 export const patternsFr = {
   '^(\\d+) recepten uit een eerdere import staan nu bij je concepten$':

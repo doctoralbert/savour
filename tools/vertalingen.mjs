@@ -9233,19 +9233,7 @@ export const strings = [
     'Die Kategorien dieses Küchenteams. Wer Rezepte bearbeitet, wählt eine im Editor; alle können danach filtern.',
     'Las categorías de este equipo de cocina. Quien edita recetas elige una en el editor; todos pueden filtrar por ellas.'
   ],
-  ['Begin nu gratis.', 'Start now for free.', 'Jetzt kostenlos starten.', 'Empieza ahora gratis.'],
-  [
-    'Begin nu met Savour Pro.',
-    'Start with Savour Pro now.',
-    'Jetzt mit Savour Pro starten.',
-    'Empieza ahora con Savour Pro.'
-  ],
-  [
-    'Onbeperkt recepten, AI die je kladjes leest en je eigen keukenteam. Per jaar ben je het voordeligst uit.',
-    'Unlimited recipes, AI that reads your notes and your own kitchen team. Yearly is the best value.',
-    'Unbegrenzt Rezepte, KI, die deine Notizen liest, und dein eigenes Küchenteam. Jährlich ist am günstigsten.',
-    'Recetas ilimitadas, IA que lee tus notas y tu propio equipo de cocina. Anual es lo más económico.'
-  ]
+  ['Nu beginnen', 'Start now', 'Jetzt starten', 'Empieza ahora']
 ];
 
 // Teksten met een variabel deel. [regex (Nederlands), Engels, Duits, Spaans]; $1, $2 = het variabele deel.
