@@ -2722,17 +2722,17 @@ body.savour-light .folder-team-tag {
 
 /* Zoekbalken met een eigen vlak (bibliotheek op de telefoon, keukenteam): één vlak, het invoerveld zelf zonder
    eigen achtergrond of rand; de gouden focusrand op het hele vlak. */
-html body #appShell#appShell#appShell :is(.mobile-recipe-search, .kt-search) {
+html body #appShell#appShell#appShell :is(.mobile-recipe-search, .kt-search):not(#_) {
   border-color: transparent !important;
   border-radius: 12px !important;
   background-color: var(--app-soft, rgba(255, 255, 255, 0.055)) !important;
   box-shadow: none !important;
 }
-html body #appShell#appShell#appShell :is(.mobile-recipe-search, .kt-search):focus-within {
+html body #appShell#appShell#appShell :is(.mobile-recipe-search, .kt-search):not(#_):focus-within {
   box-shadow: var(--sv-focus) !important;
 }
-html body #appShell#appShell#appShell :is(.mobile-recipe-search, .kt-search) input,
-html body #appShell#appShell#appShell :is(.mobile-recipe-search, .kt-search) input:focus {
+html body #appShell#appShell#appShell :is(.mobile-recipe-search, .kt-search) input:not(#_),
+html body #appShell#appShell#appShell :is(.mobile-recipe-search, .kt-search) input:not(#_):focus {
   border: 0 !important;
   border-radius: 0 !important;
   background: transparent !important;

@@ -10,6 +10,7 @@ import { strings, patterns } from './vertalingen.mjs';
 import { UI, KLADJE, FEATURES, AUDIENCES, STORY, HOME, POSTS } from './site-content.mjs';
 import { EXTRA_LANGS } from './site-content-extra.mjs';
 import { KLADJE_REAL } from './site-kladje.mjs';
+import { HERO_BEURRE } from './site-hero-beurre.mjs';
 import { BLOG } from './site-blog.mjs';
 import { TEMP_POSTS_DE } from './site-blog-temperaturen-de.mjs';
 import {
@@ -450,7 +451,7 @@ for (const [id, extra] of Object.entries(VERDIEPING)) {
   if (!p) throw new Error('Blog kerntemperaturen niet gevonden');
   for (const lang of HOME_LANGS) p[lang].sections.unshift(TEMP_QUICK[lang]);
 }
-// Uitgebreide opmaak per blogartikel (tools/site-blog-rich.mjs): In het kort, blokken bij secties en extra secties.
+// Uitgebreide opmaak per blogartikel (tools/site-blog-rich.mjs): korte intro (brief), blokken bij secties en extra secties.
 // In de teksten staan links als code, zodat ze in elke taal naar het goede adres gaan: @post:<Engels adres>,
 // @feature:<id>, @service, @list en @demo; {lang} in een pad wordt de taal ("/assets/app/mappen-{lang}.jpg").
 const richNeed = (v, what) => {
@@ -658,7 +659,6 @@ const postDate = (p, lang) =>
   p.date
     ? `<time datetime="${p.date}">${new Date(p.date).toLocaleDateString(LOCALE[lang], { day: 'numeric', month: 'long', year: 'numeric' })}</time>`
     : '';
-const BRIEF = { nl: 'In het kort', en: 'In short', de: 'Kurz gesagt', es: 'En resumen', fr: 'En bref' };
 const MORE = { nl: 'Lees ook', en: 'Read next', de: 'Weiterlesen', es: 'Sigue leyendo', fr: 'À lire aussi' };
 // Leestijd: alle tekst van het artikel, 200 woorden per minuut.
 const readMinutes = t => {
@@ -1103,44 +1103,34 @@ const SHOT_ALT = {
   es: ['Biblioteca de recetas en Savour en un portátil', 'Pantalla de receta en Savour en un móvil'],
   fr: ['Bibliothèque de recettes Savour sur un ordinateur portable', 'Écran de recette Savour sur un téléphone']
 };
-// Kleine animatie in de telefoon bovenaan de startpagina (css/site.css, .hl): het echte marshmallow-kladje wordt
-// gelezen, het recept verschijnt regel voor regel, de kok tikt op 2× en alle hoeveelheden verdubbelen, en het recept
-// is opgeslagen. De inhoud komt uit hetzelfde recept als het kladje-duo (tools/site-kladje.mjs); 2× is gewoon het dubbele.
-// Wie minder beweging wil (prefers-reduced-motion) ziet de gewone schermafbeelding.
+// Animatie bovenaan de startpagina (css/site.css, .hl en .hd): het beurre blanc uit de demo op de telefoon én op de
+// laptop. De kok tikt op de telefoon op 2×, alle hoeveelheden en de opbrengst verdubbelen, en een tel later staat
+// de laptop ook op 2× (hetzelfde account, live); daarna terug naar 1×. Alleen het omrekenen, niets anders beweegt.
+// Inhoud: tools/site-hero-beurre.mjs. Wie minder beweging wil (prefers-reduced-motion) ziet de schermafbeeldingen.
 const HERO_LIVE = {
   nl: {
-    reading: 'De Savour-lezer leest het kladje',
-    saved: 'Opgeslagen in je receptenboek',
     back: '← Terug',
-    meta: '{i} ingrediënten · {s} stappen',
+    meta: '{y} · {i} ingrediënten · {s} stappen',
     nav: ['Recepten', 'Receptenmappen', 'Keukenteams', 'Recept toevoegen']
   },
   en: {
-    reading: 'The Savour reader reads the note',
-    saved: 'Saved to your recipe book',
     back: '← Back',
-    meta: '{i} ingredients · {s} steps',
+    meta: '{y} · {i} ingredients · {s} steps',
     nav: ['Recipes', 'Recipe folders', 'Kitchen teams', 'Add recipe']
   },
   de: {
-    reading: 'Der Savour-Leser liest die Notiz',
-    saved: 'In deinem Rezeptbuch gespeichert',
     back: '← Zurück',
-    meta: '{i} Zutaten · {s} Schritte',
+    meta: '{y} · {i} Zutaten · {s} Schritte',
     nav: ['Rezepte', 'Rezeptordner', 'Küchenteams', 'Rezept hinzufügen']
   },
   es: {
-    reading: 'El lector de Savour lee la nota',
-    saved: 'Guardado en tu recetario',
     back: '← Volver',
-    meta: '{i} ingredientes · {s} pasos',
+    meta: '{y} · {i} ingredientes · {s} pasos',
     nav: ['Recetas', 'Carpetas de recetas', 'Equipos de cocina', 'Añadir receta']
   },
   fr: {
-    reading: 'Le lecteur Savour lit la note',
-    saved: 'Enregistré dans ton livre de recettes',
     back: '← Retour',
-    meta: '{i} ingrédients · {s} étapes',
+    meta: '{y} · {i} ingrédients · {s} étapes',
     nav: ['Recettes', 'Dossiers de recettes', 'Équipes de cuisine', 'Ajouter une recette']
   }
 };
@@ -1164,21 +1154,44 @@ const HL_ICON = {
   plus: '<path d="M12 4.5v15M4.5 12h15"/>'
 };
 const hlSvg = k => `<svg viewBox="0 0 24 24">${HL_ICON[k]}</svg>`;
+// Getal dat meerekent: 1× en 2× op dezelfde plek (css .hl-q).
+const hlQty = n => `<span class="hl-q"><span class="hl-q1">${n}</span><span class="hl-q2">${n * 2}</span></span>`;
+// Ingrediëntregel zoals in de app: hoeveelheid en eenheid vet.
+const hlLine = ([n, unit, rest]) =>
+  n
+    ? `<li><span><strong>${hlQty(n)}${unit ? ' ' + esc(unit) : ''}</strong> ${esc(rest)}</span></li>`
+    : `<li><span>${esc(rest)}</span></li>`;
+// "Opbrengst 4 personen · 6 ingrediënten · 4 stappen", met het getal van de opbrengst meerekenend.
+function heroMeta(lang) {
+  const r = HERO_BEURRE[lang];
+  const y = `${esc(r.yieldLabel)} <span class="hl-y">${hlQty(4)}</span> ${esc(r.yieldUnit)}`;
+  return esc(HERO_LIVE[lang].meta).replace('{y}', y).replace('{i}', r.ingredients.length).replace('{s}', 4);
+}
 function heroLive(lang) {
-  const k = KLADJE_REAL[lang];
+  const r = HERO_BEURRE[lang];
   const t = HERO_LIVE[lang];
-  const fmt = n => n.toLocaleString(lang === 'en' ? 'en-GB' : lang);
-  // Hoeveelheid en eenheid vet, zoals in de app ("300 g eiwit"); bij 2× verdubbelt het getal.
-  const line = (txt, i) => {
-    const m = String(txt).match(/^(\d+(?:[.,]\d+)?)(\s*(?:kg|g|ml|cl|dl|l)\b)?(.*)$/);
-    if (!m) return `<li style="--i:${i}">${esc(txt)}</li>`;
-    const n = Number(m[1].replace(',', '.'));
-    return `<li style="--i:${i}"><span><strong><span class="hl-q"><span class="hl-q1">${esc(m[1])}</span><span class="hl-q2">${esc(fmt(n * 2))}</span></span>${esc(m[2] || '')}</strong>${esc(m[3])}</span></li>`;
-  };
-  const meta = t.meta.replace('{i}', k.ingredients.length).replace('{s}', (k.steps || []).length);
   const acts = ['cook', 'edit', 'print', 'share', 'star', 'more'].map(x => `<span>${hlSvg(x)}</span>`).join('');
   const nav = ['book', 'folder', 'team', 'plus'].map((x, i) => `<span>${hlSvg(x)}${esc(t.nav[i])}</span>`).join('');
-  return `<div class="hl" aria-hidden="true"><div class="hl-bar"><span class="hl-logo" translate="no">SAVOUR</span><span class="hl-lang">${lang.toUpperCase()}</span><span class="hl-ico hl-theme">${hlSvg('moon')}${hlSvg('sun')}</span><span class="hl-menu">${hlSvg('menu')}</span></div><div class="hl-scan"><img src="/assets/kladjes/marshmallow-kladje.jpg" alt="" width="1100" height="972" loading="lazy"><i class="hl-beam"></i><span class="hl-reading">${esc(t.reading)}</span></div><div class="hl-recipe"><span class="hl-back">${esc(t.back)}</span><small>${esc(k.meta)}</small><b translate="no">${esc(k.title)}</b><span class="hl-meta">${esc(meta)}</span><div class="hl-acts">${acts}</div><div class="hl-chips"><span>½×</span><span class="hl-c1">1×</span><span class="hl-c2">2×<i class="hl-tap"></i></span><span>5×</span><span>10×</span><span>×</span></div><em>${esc(k.ingredientsTitle)}</em><ul>${k.ingredients.map(line).join('')}</ul></div><div class="hl-toast">✓ ${esc(t.saved)}</div><div class="hl-nav">${nav}</div></div>`;
+  return `<div class="hl" aria-hidden="true"><div class="hl-bar"><span class="hl-logo" translate="no">SAVOUR</span><span class="hl-lang">${lang.toUpperCase()}</span><span class="hl-ico hl-theme">${hlSvg('moon')}${hlSvg('sun')}</span><span class="hl-menu">${hlSvg('menu')}</span></div><div class="hl-recipe"><span class="hl-back">${esc(t.back)}</span><small>${esc(r.cat)}</small><b translate="no">Beurre blanc</b><span class="hl-meta">${heroMeta(lang)}</span><div class="hl-acts">${acts}</div><div class="hl-chips"><span>½×</span><span class="hl-c1">1×<i class="hl-tap"></i></span><span class="hl-c2">2×<i class="hl-tap"></i></span><span>5×</span><span>10×</span><span>×</span></div><em>${esc(r.ui.ingredients)}</em><ul>${r.ingredients.map(hlLine).join('')}</ul></div><div class="hl-nav">${nav}</div></div>`;
+}
+// Hetzelfde recept op de laptop: de receptpagina van Savour op een groot scherm.
+function heroDesk(lang) {
+  const r = HERO_BEURRE[lang];
+  const u = r.ui;
+  const t = HERO_LIVE[lang];
+  const nav = u.nav.map(x => `<span>${esc(x)}</span>`).join('');
+  const acts = [
+    ['cook', u.cook],
+    ['edit', u.edit],
+    ['print', u.print],
+    ['share', u.share],
+    ['star', ''],
+    ['more', '']
+  ]
+    .map(([i, l]) => `<span>${hlSvg(i)}${l ? esc(l) : ''}</span>`)
+    .join('');
+  const steps = r.steps.map((x, i) => `<li><i>${i + 1}</i><span>${esc(x)}</span></li>`).join('');
+  return `<div class="hd" aria-hidden="true"><div class="hd-bar"><span class="hd-logo" translate="no">SAVOUR</span><span class="hd-nav">${nav}</span><span class="hd-search">${esc(u.search)}</span><span class="hd-add">+ ${esc(u.add)}</span><span class="hd-moon hl-theme">${hlSvg('moon')}${hlSvg('sun')}</span><span class="hd-lang">${lang.toUpperCase()}</span><span class="hd-me"><i>D</i>${esc(u.mine)}</span></div><div class="hd-page"><span class="hd-back">${esc(t.back)}</span><small>${esc(r.cat)}</small><b translate="no">Beurre blanc</b><span class="hd-meta">${heroMeta(lang)}</span><div class="hd-acts">${acts}</div><div class="hd-scale"><em>${esc(u.convert)}</em><span>½×</span><span class="hl-c1">1×</span><span class="hl-c2">2×</span><span>5×</span><span>10×</span><span class="hd-orig">↺ ${esc(u.original)}</span></div><div class="hd-cols"><div><h4>${esc(u.ingredients)}</h4><ul>${r.ingredients.map(hlLine).join('')}</ul></div><div><h4>${esc(u.method)}</h4><ol>${steps}</ol></div></div></div></div>`;
 }
 // Strook met live cijfers onder de opening; js/site.js vult de getallen via /api/admin?cijfers=1.
 // Zonder antwoord (offline, fout) blijft de strook verborgen: er staan nooit verzonnen getallen.
@@ -1256,7 +1269,7 @@ function homeBody(lang, inApp) {
   return `<section class="site-hero${HERO_PHOTO ? ' has-photo' : ''}"${HERO_PHOTO ? ` style="--hero-photo:url('${HERO_PHOTO}')"` : ''}><div class="site-wrap">
 <div><h1>${esc(h.h1)}</h1><p class="site-lead">${esc(n.lead)}</p><p class="site-proof">${esc(h.proof)}</p>
 <div class="site-cta-row"><a class="site-btn solid" href="${q}?auth=signup" data-auth="signup">${u.start}</a><a class="site-btn" href="${q}?demo=1" data-demo>${u.demo}</a></div><p class="site-note" style="margin-top:10px">${esc(u.demoNote)}</p></div>
-<div class="hero-shots"><div class="hero-laptop"><img src="/assets/app/bibliotheek-${lang}.jpg" alt="${esc(SHOT_ALT[lang][0])}" width="1440" height="900"></div><div class="hero-phone hero-live"><img src="/assets/app/recept-${lang}.jpg" alt="${esc(SHOT_ALT[lang][1])}" width="520" height="1125">${heroLive(lang)}</div></div>
+<div class="hero-shots"><div class="hero-laptop hero-live-desk"><img src="/assets/app/bibliotheek-${lang}.jpg" alt="${esc(SHOT_ALT[lang][0])}" width="1440" height="900">${heroDesk(lang)}</div><div class="hero-phone hero-live"><img src="/assets/app/recept-${lang}.jpg" alt="${esc(SHOT_ALT[lang][1])}" width="520" height="1125">${heroLive(lang)}</div><span class="hero-sync-pill" aria-hidden="true"><i></i>${esc(HERO_BEURRE[lang].ui.sync)}</span></div>
 </div></section>
 <section class="site-section"><div class="site-wrap"><div class="site-two"><h2 class="reveal">${esc(KLADJE_REAL[lang].heading)}</h2><div>${h.story.map(p => `<p>${esc(p)}</p>`).join('')}<p><a class="site-link" href="${href(STORY[lang].slug)}">${esc(h.storyLink)}</a></p></div></div>${kladje(lang, true)}</div></section>
 <section class="site-section tint"><div class="site-wrap"><h2 class="reveal">${esc(h.featuresTitle)}</h2>${rows(REZEPTUR_PAGE[lang] ? [...homeFeatures, { [lang]: { slug: REZEPTUR_PAGE[lang].slug, menu: REZEPTUR_PAGE[lang].crumb, short: REZEPTUR_PAGE[lang].homeLink } }] : homeFeatures, lang)}</div></section>
@@ -1971,7 +1984,7 @@ for (const lang of LANGS) {
       ],
       body: c =>
         pageTop(c, t.h1, t.lead, blogPhoto(p, n), true) +
-        `<article class="site-article"><div class="site-wrap site-prose post-body"><p class="site-meta">${date} · ${BY_AUTHOR[lang]} ${BLOG_AUTHOR}${p.rich ? ` · ${readMinutes(t)} ${READ_TIME[lang]}` : ''}</p>${t.brief ? `<section class="post-brief"><h2>${esc(BRIEF[lang])}</h2><ul>${t.brief.map(b => `<li>${proseText(b)}</li>`).join('')}</ul></section>` : ''}${sectionsHtml(t.sections)}<p><em>${esc(t.outro)}</em></p>${p.rich ? moreReading(n, lang) : ''}</div></article>${postPages(p, lang)}`
+        `<article class="site-article"><div class="site-wrap site-prose post-body"><p class="site-meta">${date} · ${BY_AUTHOR[lang]} ${BLOG_AUTHOR}${p.rich ? ` · ${readMinutes(t)} ${READ_TIME[lang]}` : ''}</p>${t.brief ? `<p class="post-intro">${t.brief.map(b => proseText(b)).join(' ')}</p>` : ''}${sectionsHtml(t.sections)}<p><em>${esc(t.outro)}</em></p>${p.rich ? moreReading(n, lang) : ''}</div></article>${postPages(p, lang)}`
     });
   }
   // Ingrediëntenlijst met allergenen (tools/site-blog-allergenen.mjs); js/site.js laadt en doorzoekt de lijst.
