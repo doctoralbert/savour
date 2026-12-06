@@ -111,6 +111,12 @@ function go(id) {
   }
   // Werkvloer: alleen de recepten van het keukenteam (js/features/shared-maps.js, werkvloerRoute).
   if (werkvloerRoute(id)) return;
+  // Mappen en keukenteams beheren (welke in het menu staan en in welke volgorde) staat in Instellingen → Menu.
+  if (id === 'folderManage' || id === 'sharedManage') {
+    go('settings');
+    showSettingsTab('menu');
+    return;
+  }
   if (document.body.classList.contains('mobile-menu-open')) toggleMobileMenu(false);
   // Naar een ander scherm: de balk bovenin weer laten zien.
   document.querySelector('#appShell .topbar')?.classList.remove('is-hidden');
@@ -300,17 +306,26 @@ function closeSharedChooser() {
 // Kiezer voor de eigen receptenmappen (onderste menu op de telefoon).
 function openFolderChooser() {
   const own = getOrderedPersonalFolders().filter(f => !f.system);
-  if (!own.length) {
+  // Ook de mappen van je keukenteams, met de naam van het team erbij.
+  const teamFolders = teamFolderEntries();
+  if (!own.length && !teamFolders.length) {
     if (showsExampleFolder()) openExample('folder');
     else newFolder();
     return;
   }
-  $('folderChooserList').innerHTML = own
-    .map(
-      f =>
-        `<button class="shared-chooser-item" onclick="closeFolderChooser();openFolder('${escJs(f.id)}')"><span class="chooser-ico">${icon('folder')}</span><span><b>${esc(f.name)}</b><small>${folderCount(f)} recepten</small></span><strong>${icon('chevron')}</strong></button>`
-    )
-    .join('');
+  $('folderChooserList').innerHTML =
+    own
+      .map(
+        f =>
+          `<button class="shared-chooser-item" onclick="closeFolderChooser();openFolder('${escJs(f.id)}')"><span class="chooser-ico">${icon('folder')}</span><span><b>${esc(f.name)}</b><small>${folderCount(f)} recepten</small></span><strong>${icon('chevron')}</strong></button>`
+      )
+      .join('') +
+    teamFolders
+      .map(
+        ({ m, f }) =>
+          `<button class="shared-chooser-item is-team" onclick="closeFolderChooser();openSharedFolder('${escJs(m.id)}','${escJs(f.id)}')"><span class="chooser-ico">${icon('users')}</span><span><b>${esc(f.name)}</b><small>${esc(teamFolderLabel(m))} · ${sharedFolderCount(m, f)} ${esc(t('recepten'))}</small></span><strong>${icon('chevron')}</strong></button>`
+      )
+      .join('');
   $('folderChooserModal').classList.add('open');
 }
 

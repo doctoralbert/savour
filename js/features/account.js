@@ -218,6 +218,11 @@ function showSettingsTab(tab) {
   // Werkvloer: alleen Account en Weergave (geen abonnement, logo, categorieën of opschonen).
   if (isWerkvloer() && !['account', 'view'].includes(tab)) tab = 'account';
   settingsTab = tab;
+  // Menu: de mappen en keukenteams in het menu, met hun volgorde (js/features/folders.js, shared-maps.js).
+  if (tab === 'menu') {
+    renderFolderManage();
+    renderSharedManage();
+  }
   document.querySelectorAll('#settings [data-settings-tab]').forEach(el => {
     const on = el.dataset.settingsTab === tab;
     if (el.classList.contains('settings-pane')) el.hidden = !on;
@@ -236,6 +241,7 @@ const SETTINGS_TAB_ICONS = {
   plan: 'sparkle',
   logo: 'print',
   view: 'moon',
+  menu: 'list',
   categories: 'tag',
   cleanup: 'undo'
 };

@@ -52,6 +52,10 @@ function appMenuData() {
         ...chosen.map(f =>
           item(`filterFolderCategory('${escJs(f.id)}')`, f.name, count(folderCount(f)), false, 'folder')
         ),
+        // Mappen van je keukenteams, met de naam van het team erbij.
+        ...teamFolderEntries().map(({ m, f }) =>
+          item(`openSharedFolder('${escJs(m.id)}','${escJs(f.id)}')`, f.name, teamFolderLabel(m), false, 'users')
+        ),
         item("go('folderManage')", t('Mappen beheren'), '', false, 'settings'),
         item('newFolder()', t('Recepten map toevoegen'), '', false, 'folderPlus')
       ]
