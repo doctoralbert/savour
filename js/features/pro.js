@@ -358,8 +358,8 @@ function proPlansHtml(paid) {
     return `<div class="pp-card${featured ? ' is-featured' : ''}">${featured ? `<span class="pp-badge">${esc('Meest gekozen')}</span>` : ''}<h3>${esc(title)}</h3><p class="pp-intro">${seats ? `${num(seats)} ${txt('personen')}` : txt(intro)}</p>${PLAN_PERIODS.map(p => priceBlock(family, seats, p, featured)).join('')}<ul class="pp-features">${list.map(f => `<li>${txt(f)}</li>`).join('')}</ul></div>`;
   };
   const cards = [
-    card('', 'Savour Pro', 'Voor jezelf', 0, false),
-    ...TEAM_PLANS.map(t => card(t.id, `Team ${t.seats}`, '', t.seats, t.seats === 10))
+    card('', 'Savour Pro', 'Voor jezelf', 0, true),
+    ...TEAM_PLANS.map(t => card(t.id, `Team ${t.seats}`, '', t.seats, false))
   ].join('');
   return `<div class="pp">${toggle}<div class="pp-cards">${cards}</div></div>`;
 }
@@ -386,11 +386,18 @@ function renderProPage(host) {
       : isPro()
         ? `<div class="pro-current"><b>Je hebt Savour Pro.</b> <span>${savourPlan.used} van ${savourPlan.limit} AI-imports gebruikt ${aiUsagePeriod()}.</span></div>`
         : '';
-  // "Nieuw bij Savour?" alleen voor wie nog geen account heeft (de website); ingelogd staat de eigen stand erboven.
+  // "Begin nu" bovenaan: wie nog geen account heeft (de website) begint gratis met de proefweek; ingelogd zonder
+  // betaald Pro kiest Savour Pro per jaar; wie al betaalt ziet alleen de eigen stand.
   const loggedIn = typeof currentUser !== 'undefined' && !!currentUser;
+  const start = loggedIn
+    ? paid
+      ? ''
+      : `<div class="pro-start"><p class="pro-trial-note"><strong>Begin nu met Savour Pro.</strong> <span>Onbeperkt recepten, AI die je kladjes leest en je eigen keukenteam. Per jaar ben je het voordeligst uit.</span></p><button type="button" class="btn gold" onclick="choosePro('year')">Kies jaarlijks</button></div>`
+    : '';
   host.innerHTML =
     current +
-    `<p class="pro-trial-note"${loggedIn ? ' hidden' : ''}><strong>Nieuw bij Savour?</strong> Je probeert Savour Pro ${TRIAL_DAYS} dagen gratis, zonder betaalgegevens: AI-import en keukenteams, tot ${FREE_RECIPE_LIMIT} recepten. <span>In de proefweek leest de AI tot 15 imports.</span> <span>Een keukenteam uit je proefperiode blijft bewaard, maar werkt daarna pas weer met Savour Pro.</span> <span>In de proefweek kan een keukenteam hooguit 10 recepten hebben.</span></p>
+    start +
+    `<div class="pro-start"${loggedIn ? ' hidden' : ''}><p class="pro-trial-note"><strong>Begin nu gratis.</strong> Je probeert Savour Pro ${TRIAL_DAYS} dagen gratis, zonder betaalgegevens: AI-import en keukenteams, tot ${FREE_RECIPE_LIMIT} recepten. <span>In de proefweek leest de AI tot 15 imports.</span> <span>Een keukenteam uit je proefperiode blijft bewaard, maar werkt daarna pas weer met Savour Pro.</span> <span>In de proefweek kan een keukenteam hooguit 10 recepten hebben.</span></p><a class="btn gold site-btn solid" href="/?auth=signup" onclick="if (typeof openAuth === 'function') { event.preventDefault(); openAuth('signup'); }">Gratis beginnen</a></div>
     ${proPlansHtml(paid)}
     <p class="pro-pay muted">Betalen met iDEAL, creditcard, Apple Pay, Google Pay of PayPal. Per maand en per 3 maanden komt er per betaling €0,29 transactiekosten bij; per jaar niet. Er wordt geen btw gerekend (kleineondernemersregeling). Opzeggen kan altijd; je houdt Pro tot het einde van de betaalde periode.</p>
     <h2 id="proBrigade">Savour voor je hele team</h2>

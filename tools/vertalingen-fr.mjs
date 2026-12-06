@@ -3216,7 +3216,12 @@ export const stringsFr = {
   'De recepten blijven staan, alleen zonder categorie.': 'Les recettes restent, simplement sans catégorie.',
   'Nog geen categorieën in dit keukenteam.': 'Pas encore de catégories dans cette équipe de cuisine.',
   'Alle mappen': 'Tous les dossiers',
-  'De categorieën van dit keukenteam. Wie recepten bewerkt, kiest er een in de editor; iedereen kan erop filteren.': 'Les catégories de cette équipe de cuisine. Qui modifie les recettes en choisit une dans l’éditeur ; tout le monde peut filtrer.',
+  'De categorieën van dit keukenteam. Wie recepten bewerkt, kiest er een in de editor; iedereen kan erop filteren.':
+    'Les catégories de cette équipe de cuisine. Qui modifie les recettes en choisit une dans l’éditeur ; tout le monde peut filtrer.',
+  'Begin nu gratis.': 'Commence gratuitement maintenant.',
+  'Begin nu met Savour Pro.': 'Commence maintenant avec Savour Pro.',
+  'Onbeperkt recepten, AI die je kladjes leest en je eigen keukenteam. Per jaar ben je het voordeligst uit.':
+    'Recettes illimitées, une IA qui lit tes notes et ta propre équipe de cuisine. L’annuel est le plus avantageux.'
 };
 export const patternsFr = {
   '^(\\d+) recepten uit een eerdere import staan nu bij je concepten$':

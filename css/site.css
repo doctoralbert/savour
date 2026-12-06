@@ -997,6 +997,20 @@
 
 /* Prijzen en bestaande informatiepagina's (inhoud uit de app) */
 .site-prose .pro-current,
+/* Prijspagina: "Begin nu gratis" met de knop eronder (js/features/pro.js). */
+.site-prose .pro-start:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 28px;
+}
+.site-prose .pro-start .pro-trial-note {
+  margin: 0;
+}
+.site-prose .pro-start .site-btn {
+  text-decoration: none;
+}
 .site-prose .pro-trial-note {
   padding: 14px 18px;
   border: 1px solid var(--line);
