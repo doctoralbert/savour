@@ -109,6 +109,8 @@ function go(id) {
     openPublicInfo(id);
     return;
   }
+  // Werkvloer: alleen de recepten van het keukenteam (js/features/shared-maps.js, werkvloerRoute).
+  if (werkvloerRoute(id)) return;
   if (document.body.classList.contains('mobile-menu-open')) toggleMobileMenu(false);
   // Naar een ander scherm: de balk bovenin weer laten zien.
   document.querySelector('#appShell .topbar')?.classList.remove('is-hidden');

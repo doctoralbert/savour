@@ -11,6 +11,14 @@ function folderCard(f) {
 // Savour 3.0 v4 final behaviour overrides
 function renderFolders() {
   if (!currentUser) return;
+  // Werkvloer: "Kasteel Maurick receptenmappen", de mappen van de zaak (js/features/shared-maps.js).
+  const floor = werkvloerTeam();
+  if ($('foldersTitle'))
+    $('foldersTitle').textContent = floor ? `${floor.name} ${t('receptenmappen')}` : t('Recepten mappen');
+  if (floor) {
+    $('folderOverview').innerHTML = werkvloerFoldersHtml(floor);
+    return;
+  }
   const pf = getOrderedPersonalFolders().filter(f => !f.system);
   $('folderOverview').innerHTML =
     `<div class="panel" style="margin-bottom:14px"><p class="muted" style="margin:0;line-height:1.6">Organiseer je eigen recepten in mappen zoals jij werkt. De alfabetische A–Z-weergave vind je rechtstreeks in Alle recepten.</p></div><div class="folders">${pf.map(folderCard).join('')}</div>`;

@@ -95,7 +95,8 @@ async function loadMep(force = false) {
       sections.push(...s.data);
       items.push(...it.data);
     }
-    mepLists = lists || [];
+    // Lijsten van een keukenteam waar de eigenaar MEP-lijsten heeft uitgezet, blijven bewaard maar uit beeld.
+    mepLists = (lists || []).filter(l => !l.team_id || teamMepOn(findSharedMap(l.team_id)));
     mepCards = cards;
     mepSections = sections;
     mepItems = items;
@@ -218,7 +219,7 @@ function mepTeam(l) {
 // Keukenteams waarin je een lijst mag maken.
 function mepTeamsForNew() {
   if (demoMode) return [];
-  return (sharedMaps || []).filter(m => !m.locked && canEditShared(m));
+  return (sharedMaps || []).filter(m => !m.locked && canEditShared(m) && teamMepOn(m));
 }
 
 // ---- Scherm ----
@@ -1501,7 +1502,9 @@ function renderMepOverview() {
   // Knoppen in de fotoband, zoals bij Alle recepten.
   const headActions = $('mepHeadActions');
   if (headActions)
-    headActions.innerHTML = `<button type="button" class="btn small gold" onclick="newMepList()">${icon('plus')}${esc(t('Nieuwe MEP-lijst'))}</button><button type="button" class="btn small" onclick="openMepImport()">${icon('download')}${esc(t('Importeren'))}</button>`;
+    headActions.innerHTML = isWerkvloer()
+      ? ''
+      : `<button type="button" class="btn small gold" onclick="newMepList()">${icon('plus')}${esc(t('Nieuwe MEP-lijst'))}</button><button type="button" class="btn small" onclick="openMepImport()">${icon('download')}${esc(t('Importeren'))}</button>`;
   const active = mepLists.filter(l => !l.archived);
   const archived = mepLists.filter(l => l.archived);
   const groups = [];

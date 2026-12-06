@@ -25,6 +25,13 @@ const IMPORT_SOURCES = {
     accept: '.pdf,application/pdf',
     test: /\.pdf$/i
   },
+  excel: {
+    option: 'importOptionExcel',
+    label: 'Excel-bestand',
+    types: 'Excel (.xlsx). Elk tabblad wordt een categorie.',
+    accept: '.xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    test: /\.xlsx$/i
+  },
   photo: {
     option: 'importOptionPhoto',
     label: "Foto's",
@@ -53,8 +60,8 @@ const IMPORT_SOURCES = {
     label: 'Alle bestanden door elkaar',
     types: 'Word, PDF, foto’s en andere tekstbestanden, ook een hele map.',
     accept:
-      '.doc,.docx,.pdf,.txt,.md,.rtf,.odt,.html,.htm,.csv,.json,.pages,.paprikarecipes,.paprikarecipe,.melarecipes,.melarecipe,.zip,.mcb,.crumb,.mx2,.mxp,.fdx,.fdxz,.enex,.yml,.yaml,.xml,image/jpeg,image/png,image/webp',
-    test: /\.(docx?|pdf|txt|md|rtf|odt|html?|csv|json|pages|paprikarecipes|paprikarecipe|melarecipes|melarecipe|zip|mcb|crumb|mx2|mxp|fdx|fdxz|enex|ya?ml|xml|jpe?g|png|webp)$/i
+      '.doc,.docx,.xlsx,.pdf,.txt,.md,.rtf,.odt,.html,.htm,.csv,.json,.pages,.paprikarecipes,.paprikarecipe,.melarecipes,.melarecipe,.zip,.mcb,.crumb,.mx2,.mxp,.fdx,.fdxz,.enex,.yml,.yaml,.xml,image/jpeg,image/png,image/webp',
+    test: /\.(docx?|xlsx|pdf|txt|md|rtf|odt|html?|csv|json|pages|paprikarecipes|paprikarecipe|melarecipes|melarecipe|zip|mcb|crumb|mx2|mxp|fdx|fdxz|enex|ya?ml|xml|jpe?g|png|webp)$/i
   }
 };
 const IMPORT_ALLOWED = IMPORT_SOURCES.all.test;
@@ -108,7 +115,7 @@ function selectImportSource(type) {
 const welcomeKey = () => `savour_welcome_${currentUser?.id}`;
 
 async function welcomeNewUser() {
-  if (demoMode || !currentUser || recipes.length) return;
+  if (demoMode || !currentUser || recipes.length || isWerkvloer()) return;
   try {
     if (localStorage.getItem(welcomeKey())) return;
   } catch {
@@ -323,6 +330,166 @@ async function extractImportText(file) {
     }
   }
   return '';
+}
+
+// ---- Excel (.xlsx) ----
+
+// Alle bladen van een werkboek als cellen { row, col, text, bold }, in de volgorde van het werkboek. Getallen
+// zoals Excel ze toont: een cel met procentopmaak (0,15) wordt "15", afrondingsruis (0,1500000002) valt weg.
+// Ook gebruikt door de MEP-import (mepReadXlsx).
+async function readXlsxSheets(file) {
+  await ensureJSZip();
+  const zip = await JSZip.loadAsync(await file.arrayBuffer());
+  const xml = async path => {
+    const f = zip.file(path);
+    return f ? new DOMParser().parseFromString(await f.async('string'), 'application/xml') : null;
+  };
+  const byTag = (doc, tag) => [...(doc?.getElementsByTagName(tag) || [])];
+  const shared = byTag(await xml('xl/sharedStrings.xml'), 'si').map(si =>
+    byTag(si, 't')
+      .map(x => x.textContent)
+      .join('')
+  );
+  const styles = await xml('xl/styles.xml');
+  const fontsEl = byTag(styles, 'fonts')[0];
+  const fonts = fontsEl ? [...fontsEl.children].map(f => f.getElementsByTagName('b').length > 0) : [];
+  const percentFmt = new Set([9, 10]);
+  for (const nf of byTag(styles, 'numFmt'))
+    if (/%/.test(String(nf.getAttribute('formatCode') || '').replace(/"[^"]*"/g, '')))
+      percentFmt.add(Number(nf.getAttribute('numFmtId')));
+  const xfsEl = byTag(styles, 'cellXfs')[0];
+  const xfs = xfsEl
+    ? [...xfsEl.children].map(x => ({
+        bold: !!fonts[Number(x.getAttribute('fontId') || 0)],
+        percent: percentFmt.has(Number(x.getAttribute('numFmtId') || 0))
+      }))
+    : [];
+  const number = (raw, percent) => {
+    const n = Number(raw);
+    if (!Number.isFinite(n)) return raw;
+    const v = Math.round((percent ? n * 100 : n) * 1e6) / 1e6;
+    return String(v).replace('.', ',');
+  };
+  const wb = await xml('xl/workbook.xml');
+  const rels = await xml('xl/_rels/workbook.xml.rels');
+  const target = new Map(byTag(rels, 'Relationship').map(r => [r.getAttribute('Id'), r.getAttribute('Target')]));
+  const sheets = [];
+  for (const sh of byTag(wb, 'sheet')) {
+    if (sh.getAttribute('state') === 'hidden' || sh.getAttribute('state') === 'veryHidden') continue;
+    const rid =
+      sh.getAttribute('r:id') ||
+      sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id');
+    let path = String(target.get(rid) || '').replace(/^\//, '');
+    if (!path.startsWith('xl/')) path = 'xl/' + path;
+    const doc = await xml(path);
+    const cells = [];
+    for (const c of byTag(doc, 'c')) {
+      const m = String(c.getAttribute('r') || '').match(/^([A-Z]+)(\d+)$/);
+      if (!m) continue;
+      const v = c.getElementsByTagName('v')[0];
+      const type = c.getAttribute('t');
+      const xf = xfs[Number(c.getAttribute('s') || 0)] || {};
+      let text = '';
+      if (type === 's' && v) text = shared[Number(v.textContent)] || '';
+      else if (type === 'inlineStr')
+        text = byTag(c, 't')
+          .map(x => x.textContent)
+          .join('');
+      else if (type === 'str' || type === 'e' || type === 'b') text = v ? v.textContent : '';
+      else if (v) text = number(v.textContent, xf.percent);
+      if (!String(text).trim()) continue;
+      cells.push({ row: Number(m[2]), col: mepColNumber(m[1]), text, bold: !!xf.bold });
+    }
+    if (cells.length) sheets.push({ name: sh.getAttribute('name') || '', cells });
+  }
+  return sheets;
+}
+
+// Een blad als tekst voor de Savour-lezer. Tabellen naast elkaar (gescheiden door een lege kolom) worden
+// onder elkaar gezet, zodat elk recept een eigen blok is; per rij staan de cellen met een spatie ertussen
+// ("suiker 15 600"), zoals bij een PDF. Lege rijen blijven één lege regel.
+function xlsxSheetText(cells) {
+  const used = [...new Set(cells.map(c => c.col))].sort((a, b) => a - b);
+  const bands = [];
+  for (const col of used) {
+    const last = bands[bands.length - 1];
+    if (last && col === last[last.length - 1] + 1) last.push(col);
+    else bands.push([col]);
+  }
+  return bands
+    .map(band => {
+      const inBand = cells.filter(c => band.includes(c.col));
+      const rows = new Map();
+      for (const c of inBand) {
+        if (!rows.has(c.row)) rows.set(c.row, []);
+        rows.get(c.row).push(c);
+      }
+      const nums = [...rows.keys()].sort((a, b) => a - b);
+      const lines = [];
+      nums.forEach((r, i) => {
+        if (i && r > nums[i - 1] + 1) lines.push('');
+        lines.push(
+          rows
+            .get(r)
+            .sort((a, b) => a.col - b.col)
+            .map(c => String(c.text).replace(/\s+/g, ' ').trim())
+            .join(' ')
+        );
+      });
+      return lines.join('\n');
+    })
+    .join('\n\n\n');
+}
+
+// Een blad als CSV (voor exports met kolommen titel / ingrediënten / bereiding).
+function xlsxSheetCsv(cells) {
+  const rows = new Map();
+  for (const c of cells) {
+    if (!rows.has(c.row)) rows.set(c.row, []);
+    rows.get(c.row)[c.col - 1] = c.text;
+  }
+  const quote = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  return [...rows.keys()]
+    .sort((a, b) => a - b)
+    .map(r => Array.from(rows.get(r), quote).join(','))
+    .join('\n');
+}
+
+// Naam van een blad als categorie: "Sorbets" wel, "Blad1" of "Sheet1" niet.
+function xlsxSheetCategory(name) {
+  const n = String(name || '').trim();
+  if (!n || /^(blad|sheet|tabelle|hoja|feuil|foglio)\s*\d*$/i.test(n)) return '';
+  return n.slice(0, 60);
+}
+
+// Recepten uit Excel: per blad eerst als kolommen-export, anders door de Savour-lezer (met de AI bij twijfel,
+// net als bij Word en PDF). Het tabblad wordt de categorie (behalve Blad1 en dergelijke); bestaat die nog niet, dan maakt Savour hem pas bij
+// opslaan (de kok ziet "nieuwe categorie" in het controlescherm en kan een andere kiezen).
+async function importXlsxFile(file) {
+  const sheets = await readXlsxSheets(file);
+  if (!sheets.length) throw new Error(t('Dit Excel-bestand is leeg.'));
+  const drafts = [];
+  for (const sheet of sheets) {
+    const extra = { sourceFile: sheets.length > 1 ? `${file.name} · ${sheet.name}` : file.name };
+    let found = recipesFromCsv(xlsxSheetCsv(sheet.cells), extra);
+    if (!found?.length) {
+      const text = xlsxSheetText(sheet.cells);
+      if (!text.trim()) continue;
+      found = applyImportFixes(await readTextRecipes(file, text), text).map(d => ({ ...d, ...extra }));
+    }
+    const cat = xlsxSheetCategory(sheet.name);
+    const known = cat && categories.find(c => c.toLowerCase() === cat.toLowerCase());
+    for (const d of found) {
+      // Het tabblad is de eigen indeling van de kok en gaat voor op trefwoorden (bijv. Sorbets, Roomijs).
+      if (cat) {
+        d.category = known || cat;
+        if (!known) d._newCategory = true;
+      }
+      drafts.push(d);
+    }
+  }
+  if (!drafts.length) throw new Error(t('In dit bestand zijn geen recepten gevonden.'));
+  return drafts;
 }
 
 // ---- Bestanden omzetten naar regels voor de lezer ----
@@ -1109,10 +1276,28 @@ function batchRecipeRow(r, categoryIdByName) {
   };
 }
 
-async function categoryIdsByName() {
+// Id per categorienaam. Staan er concepten bij met een categorie die nog niet bestaat (een tabblad uit Excel,
+// zichtbaar als "nieuw" in het controlescherm), dan maakt Savour die categorie nu aan.
+async function categoryIdsByName(drafts = []) {
   const { data, error } = await supabaseClient.from('categories').select('id,name').eq('user_id', currentUser.id);
   if (error) throw error;
-  return new Map((data || []).map(c => [c.name, c.id]));
+  const map = new Map((data || []).map(c => [c.name, c.id]));
+  const missing = [...new Set(drafts.filter(d => d?._newCategory && d.category).map(d => d.category))].filter(
+    name => !map.has(name)
+  );
+  if (missing.length) {
+    const { data: made, error: addError } = await supabaseClient
+      .from('categories')
+      .insert(missing.map(name => ({ user_id: currentUser.id, name })))
+      .select('id,name');
+    if (addError) console.warn('Nieuwe categorieën', addError);
+    for (const c of made || []) {
+      map.set(c.name, c.id);
+      if (!categories.includes(c.name)) categories.push(c.name);
+    }
+    if (made?.length) renderCategoryBar();
+  }
+  return map;
 }
 
 function conceptsOn() {
@@ -1137,7 +1322,7 @@ async function storeBatchAsConcepts() {
   if (!todo.length) return 0;
   let stored = 0;
   try {
-    const categoryIdByName = await categoryIdsByName();
+    const categoryIdByName = await categoryIdsByName(todo);
     for (let start = 0; start < todo.length; start += 50) {
       const block = todo.slice(start, start + 50);
       const { data, error } = await supabaseClient
@@ -1196,7 +1381,7 @@ async function syncBatchConcepts() {
   if (!changed.length) return;
   let categoryIdByName;
   try {
-    categoryIdByName = await categoryIdsByName();
+    categoryIdByName = await categoryIdsByName(changed);
   } catch {
     return;
   }
@@ -2051,6 +2236,7 @@ async function readImportFile(file) {
   if (/\.(jpe?g|png|webp)$/i.test(name)) return importImageFile(file);
   if (APP_EXPORT_EXT.test(name)) return importAppExport(file);
   if (/\.json$/i.test(name)) return importJsonFile(file);
+  if (/\.xlsx$/i.test(name)) return importXlsxFile(file);
   return importTextFile(file);
 }
 
@@ -2360,12 +2546,19 @@ function renderBatchDrafts() {
   $('batchCount').innerHTML = batchDrafts.length
     ? `<span class="import-result"><b>${batchDrafts.length === 1 ? '1 recept gevonden' : `${batchDrafts.length} recepten gevonden`}</b><span class="${toCheck ? 'is-check' : 'is-ok'}">${toCheck ? `${toCheck} om na te kijken` : 'Alles duidelijk gelezen'}</span></span>`
     : '';
-  const catOptions = ['Eigen recepten', ...categories];
+  // Een categorie uit een Excel-tabblad die nog niet bestaat staat er ook bij (wordt bij opslaan gemaakt).
+  const catOptions = [
+    'Eigen recepten',
+    ...categories,
+    ...new Set(
+      batchDrafts.filter(r => r._newCategory && r.category && !categories.includes(r.category)).map(r => r.category)
+    )
+  ];
   $('batchRecipeGrid').innerHTML =
     batchDrafts
       .map(
         (r, i) =>
-          `<article class="batch-recipe" data-batch-card="${i}"><div class="batch-recipe-head"><div><span class="batch-chip">Recept ${i + 1}</span>${r._conceptId ? ` <span class="batch-chip concept-chip">${esc(t('Concept'))}</span>` : ''}${batchEmpty(r) ? ' <span class="batch-chip batch-chip-warn">Geen ingrediënten gevonden</span>' : ''}${r._maybeIncomplete ? ' <span class="batch-chip batch-chip-warn">Mogelijk onvolledig</span>' : r._withoutAi ? ' <span class="batch-chip batch-chip-warn">Zonder AI · controleren</span>' : r._needsReview || r._unclear?.length ? ' <span class="batch-chip batch-chip-warn">Controleren</span>' : ''}${r._byAi ? ' <span class="batch-chip">AI</span>' : ''}<h3>${esc(r.title)}</h3></div><button type="button" class="batch-remove-btn" title="Recept verwijderen" aria-label="Recept ${i + 1} verwijderen" onclick="removeBatchDraft(${i})">×</button></div>${r.photo ? `<img class="batch-photo" src="${esc(r.photo)}" alt=""><button type="button" class="btn small batch-rotate" onclick="rotateBatchPhoto(${i})">↻ Draai foto</button>` : ''}${r._unclear?.length ? `<div class="batch-unclear"><b>Niet goed leesbaar, controleer:</b><ul translate="no">${r._unclear.map(u => `<li>${esc(u)}</li>`).join('')}</ul></div>` : ''}${batchLineChecksHtml(r, i)}<small>${r.ingredients.length} ingrediënten · ${r.steps.length} stappen${r.sourceFile ? ` · ${esc(r.sourceFile)}` : ''}</small>${batchAllergenCodesHtml(r, i)}${r._stepOnly?.length ? `<small class="batch-fixes">${t('Staat alleen in de bereiding, niet bij de ingrediënten gezet:')} <span translate="no">${r._stepOnly.map(esc).join(' · ')}</span></small>` : ''}${r._fixes?.length ? `<small class="batch-fixes">Automatisch verbeterd: <span translate="no">${r._fixes.map(f => `${esc(f.from)} → ${esc(f.to)}`).join(' · ')}</span></small>` : ''}${r._transcription?.length ? `<details class="batch-transcript"><summary>Zo las de AI het</summary><pre translate="no">${esc(r._transcription.join('\n'))}</pre>${r._model ? `<small>Gelezen met <span translate="no">${esc(r._model)}</span></small>` : ''}</details>` : ''}<div class="field" style="margin-top:12px"><label>Titel</label><input data-batch-title="${i}" value="${esc(r.title)}"></div><div class="field" style="margin-top:10px"><label>Ingrediënten</label><textarea class="batch-text" rows="${batchRows(r.ingredients)}" data-batch-ingredients="${i}">${esc(r.ingredients.join('\n'))}</textarea></div><div class="field" style="margin-top:10px"><label>Bereiding</label><textarea class="batch-text" rows="${batchRows(r.steps)}" data-batch-steps="${i}">${esc(r.steps.join('\n'))}</textarea></div><div class="field" style="margin-top:10px"><label>Opbrengst</label><input data-batch-yield="${i}" value="${esc(r.yield || '')}"></div><div class="field" style="margin-top:10px"><label>Categorie</label><select data-batch-category="${i}" onchange="batchDrafts[${i}]._categoryChosen=true;scheduleConceptSync()">${catOptions.map(c => `<option value="${esc(c)}" ${String(r.category || 'Eigen recepten') === String(c) ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></div>${r._conceptId && batchDrafts.length > 1 ? `<div class="batch-approve"><button type="button" class="btn small gold" onclick="approveBatchDraft(${i})">${esc(t('Goedkeuren'))}</button></div>` : ''}</article>`
+          `<article class="batch-recipe" data-batch-card="${i}"><div class="batch-recipe-head"><div><span class="batch-chip">Recept ${i + 1}</span>${r._conceptId ? ` <span class="batch-chip concept-chip">${esc(t('Concept'))}</span>` : ''}${batchEmpty(r) ? ' <span class="batch-chip batch-chip-warn">Geen ingrediënten gevonden</span>' : ''}${r._maybeIncomplete ? ' <span class="batch-chip batch-chip-warn">Mogelijk onvolledig</span>' : r._withoutAi ? ' <span class="batch-chip batch-chip-warn">Zonder AI · controleren</span>' : r._needsReview || r._unclear?.length ? ' <span class="batch-chip batch-chip-warn">Controleren</span>' : ''}${r._byAi ? ' <span class="batch-chip">AI</span>' : ''}<h3>${esc(r.title)}</h3></div><button type="button" class="batch-remove-btn" title="Recept verwijderen" aria-label="Recept ${i + 1} verwijderen" onclick="removeBatchDraft(${i})">×</button></div>${r.photo ? `<img class="batch-photo" src="${esc(r.photo)}" alt=""><button type="button" class="btn small batch-rotate" onclick="rotateBatchPhoto(${i})">↻ Draai foto</button>` : ''}${r._unclear?.length ? `<div class="batch-unclear"><b>Niet goed leesbaar, controleer:</b><ul translate="no">${r._unclear.map(u => `<li>${esc(u)}</li>`).join('')}</ul></div>` : ''}${batchLineChecksHtml(r, i)}<small>${r.ingredients.length} ingrediënten · ${r.steps.length} stappen${r.sourceFile ? ` · ${esc(r.sourceFile)}` : ''}</small>${batchAllergenCodesHtml(r, i)}${r._stepOnly?.length ? `<small class="batch-fixes">${t('Staat alleen in de bereiding, niet bij de ingrediënten gezet:')} <span translate="no">${r._stepOnly.map(esc).join(' · ')}</span></small>` : ''}${r._fixes?.length ? `<small class="batch-fixes">Automatisch verbeterd: <span translate="no">${r._fixes.map(f => `${esc(f.from)} → ${esc(f.to)}`).join(' · ')}</span></small>` : ''}${r._transcription?.length ? `<details class="batch-transcript"><summary>Zo las de AI het</summary><pre translate="no">${esc(r._transcription.join('\n'))}</pre>${r._model ? `<small>Gelezen met <span translate="no">${esc(r._model)}</span></small>` : ''}</details>` : ''}<div class="field" style="margin-top:12px"><label>Titel</label><input data-batch-title="${i}" value="${esc(r.title)}"></div><div class="field" style="margin-top:10px"><label>Ingrediënten</label><textarea class="batch-text" rows="${batchRows(r.ingredients)}" data-batch-ingredients="${i}">${esc(r.ingredients.join('\n'))}</textarea></div><div class="field" style="margin-top:10px"><label>Bereiding</label><textarea class="batch-text" rows="${batchRows(r.steps)}" data-batch-steps="${i}">${esc(r.steps.join('\n'))}</textarea></div><div class="field" style="margin-top:10px"><label>Opbrengst</label><input data-batch-yield="${i}" value="${esc(r.yield || '')}"></div><div class="field" style="margin-top:10px"><label>Categorie</label><select data-batch-category="${i}" onchange="batchDrafts[${i}]._categoryChosen=true;scheduleConceptSync()">${catOptions.map(c => `<option value="${esc(c)}" ${String(r.category || 'Eigen recepten') === String(c) ? 'selected' : ''}>${esc(c)}${categories.includes(c) || c === 'Eigen recepten' ? '' : ` (${esc(t('nieuw'))})`}</option>`).join('')}</select></div>${r._conceptId && batchDrafts.length > 1 ? `<div class="batch-approve"><button type="button" class="btn small gold" onclick="approveBatchDraft(${i})">${esc(t('Goedkeuren'))}</button></div>` : ''}</article>`
       )
       .join('') ||
     `<div class="empty" style="grid-column:1/-1">${esc(batchDrafts.emptiedByCook ? t('Je hebt alle recepten weggehaald. Er wordt niets opgeslagen.') : t('Geen afzonderlijke recepten herkend.'))}</div>`;
@@ -2626,7 +2819,7 @@ async function persistBatchRecipes() {
   const savedDrafts = [];
   try {
     // Categorieën één keer ophalen in plaats van per recept.
-    const categoryIdByName = await categoryIdsByName();
+    const categoryIdByName = await categoryIdsByName(batchDrafts);
     const rowFor = r => batchRecipeRow(r, categoryIdByName);
     // Concepten: bijwerken met wat de kok nu ziet en goedkeuren (status leeg). Het kladje en de herkomst staan er al.
     const concepts = queue.filter(d => d._conceptId);

@@ -587,12 +587,61 @@ const RECIPE_FACTORS = [
   [5, '5×'],
   [10, '10×']
 ];
-function recipeMultipliersHtml(handler = 'setRecipeFactor') {
-  return `<div class="rp-multipliers" role="group" aria-label="${esc(t('Omrekenen'))}">${RECIPE_FACTORS.map(
-    ([f, label]) => `<button type="button" data-factor="${f}" onclick="${handler}(${f})">${label}</button>`
-  ).join(
-    ''
-  )}<label class="rp-factor-own" title="${esc(t('Eigen factor'))}"><input inputmode="decimal" autocomplete="off" aria-label="${esc(t('Eigen factor'))}" onchange="setOwnFactor(this, '${handler}')" onkeydown="if (event.key === 'Enter') this.blur()"><span aria-hidden="true">×</span></label></div>`;
+function recipeMultipliersHtml(handler = 'setRecipeFactor', r = null) {
+  return `<div class="rp-multipliers" role="group" aria-label="${esc(t('Omrekenen'))}">${recipeBatchButtons(r)
+    .map(([f, label]) => `<button type="button" data-factor="${f}" onclick="${handler}(${f})">${esc(label)}</button>`)
+    .join(
+      ''
+    )}<label class="rp-factor-own" title="${esc(t('Eigen factor'))}"><input inputmode="decimal" autocomplete="off" aria-label="${esc(t('Eigen factor'))}" onchange="setOwnFactor(this, '${handler}')" onkeydown="if (event.key === 'Enter') this.blur()"><span aria-hidden="true">×</span></label></div>`;
+}
+
+// Eigen batchknoppen: een factor ("2×", "0,5") of een hoeveelheid ("4 kg", "500 g", "2 l"). Een hoeveelheid werkt
+// alleen bij een recept met een opbrengst in gewicht of inhoud (1000 g → 4 kg is 4×); anders blijft die knop weg.
+// Volgorde: bij een recept van een keukenteam de knoppen van dat team, anders die van jezelf (Pro), anders de standaard.
+function parseBatchSize(text) {
+  const s = String(text || '')
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, ' ');
+  const f = s.match(/^(\d+(?:[.,]\d+)?|½|¼)\s*[×x]?$/);
+  if (f) {
+    const value = f[1] === '½' ? 0.5 : f[1] === '¼' ? 0.25 : parseAmount(f[1]);
+    return value > 0 && value <= 1000 ? { factor: value, label: `${formatNumber(value)}×` } : null;
+  }
+  const m = s.match(/^(\d+(?:[.,]\d+)?)\s*([a-z]+)$/);
+  const unit = m && UNIT_INFO.get(m[2]);
+  if (!unit || !['mass', 'volume'].includes(unit.family)) return null;
+  const value = parseAmount(m[1]);
+  if (!(value > 0)) return null;
+  return { amount: value * unit.base, family: unit.family, label: `${formatNumber(value)} ${m[2]}` };
+}
+
+// De lijst die geldt voor recept r (strings), of null voor de standaard.
+function batchSizesFor(r) {
+  const team = r && typeof teamOfRecipe === 'function' ? teamOfRecipe(r) : null;
+  const teamList = team?.settings?.batches;
+  if (Array.isArray(teamList) && teamList.length) return teamList;
+  const own = typeof account !== 'undefined' ? account?.batches : null;
+  if (Array.isArray(own) && own.length && (typeof isPro !== 'function' || demoMode || isPro())) return own;
+  return null;
+}
+
+function recipeBatchButtons(r) {
+  const list = batchSizesFor(r);
+  if (!list) return RECIPE_FACTORS;
+  const base = r ? parseYield(r.yield) : null;
+  const baseUnit = base && UNIT_INFO.get(base.unit);
+  const out = [];
+  for (const item of list) {
+    const b = parseBatchSize(item);
+    if (!b) continue;
+    if (b.factor) out.push([b.factor, b.label]);
+    else if (baseUnit && baseUnit.family === b.family && base.value > 0) {
+      const factor = Math.round((b.amount / (base.value * baseUnit.base)) * 1e6) / 1e6;
+      out.push([factor, b.label]);
+    }
+  }
+  return out.length ? out : RECIPE_FACTORS;
 }
 
 // Eigen factor uit het vakje: leeg is terug naar het origineel.
@@ -645,4 +694,81 @@ function printScaledRecipe() {
   };
   const map = recipes.some(x => x.id === r.id) ? null : sharedMaps.find(m => m.recipeIds.includes(r.id));
   openPrintBundle([scaled], { mapId: map?.id || null });
+}
+
+// ---- Eigen batchknoppen instellen ----
+// scope 'own' = jouw account (Instellingen → Weergave, Pro); anders het id van een keukenteam (alleen de eigenaar).
+function batchListOf(scope) {
+  if (scope === 'own') return Array.isArray(account.batches) ? account.batches : [];
+  const m = findSharedMap(scope);
+  return Array.isArray(m?.settings?.batches) ? m.settings.batches : [];
+}
+
+function batchEditorHtml(scope) {
+  const list = batchListOf(scope);
+  const shown = list.length ? list : RECIPE_FACTORS.map(([, label]) => label);
+  const chips = shown
+    .map(
+      (b, i) =>
+        `<span class="batch-size-chip" translate="no">${esc(b)}${list.length ? `<button type="button" aria-label="${esc(t('Verwijderen'))}" onclick="removeBatchSize('${escJs(scope)}', ${i})">×</button>` : ''}</span>`
+    )
+    .join('');
+  return `<div class="batch-size-editor" data-batch-scope="${esc(scope)}"><div class="batch-size-chips">${chips}${list.length ? '' : `<small class="muted">${esc(t('standaard'))}</small>`}</div><div class="batch-size-add"><input id="batchSizeInput-${esc(scope)}" placeholder="${esc(t('bijv. 2× of 4 kg'))}" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();addBatchSize('${escJs(scope)}')}"><button type="button" class="btn small" onclick="addBatchSize('${escJs(scope)}')">${esc(t('Toevoegen'))}</button>${list.length ? `<button type="button" class="btn small" onclick="resetBatchSizes('${escJs(scope)}')">${esc(t('Standaard'))}</button>` : ''}</div></div>`;
+}
+
+async function addBatchSize(scope) {
+  const input = document.getElementById(`batchSizeInput-${scope}`);
+  const value = String(input?.value || '').trim();
+  if (!value) return;
+  const b = parseBatchSize(value);
+  if (!b) return toast(t('Vul een factor in (2×) of een hoeveelheid in g, kg, ml of l (4 kg).'));
+  const list = batchListOf(scope).slice();
+  if (list.length >= 8) return toast(t('Hooguit 8 knoppen.'));
+  if (list.some(x => parseBatchSize(x)?.label === b.label)) return toast(t('Deze knop is er al.'));
+  list.push(b.label);
+  await saveBatchSizes(scope, list);
+}
+
+async function removeBatchSize(scope, i) {
+  const list = batchListOf(scope).slice();
+  list.splice(i, 1);
+  await saveBatchSizes(scope, list);
+}
+
+async function resetBatchSizes(scope) {
+  await saveBatchSizes(scope, []);
+}
+
+async function saveBatchSizes(scope, list) {
+  const value = list.length ? list : null;
+  // Demo: alleen in deze sessie, niets opslaan.
+  if (demoMode) {
+    if (scope === 'own') account.batches = value;
+    else if (findSharedMap(scope))
+      findSharedMap(scope).settings = { ...(findSharedMap(scope).settings || {}), batches: value };
+    return scope === 'own' ? renderSettings() : renderTeamSettings(scope);
+  }
+  if (scope === 'own') {
+    if (!isPro()) return askForPro(t('Eigen omrekenknoppen'));
+    const { error } = await supabaseClient.from('profiles').update({ batch_sizes: value }).eq('id', currentUser.id);
+    if (error) {
+      console.warn(error);
+      return toast(t('Opslaan lukte niet. Probeer het later opnieuw.'));
+    }
+    account.batches = value;
+    renderSettings();
+  } else {
+    const m = findSharedMap(scope);
+    if (!m || !canManageShared(m)) return;
+    const settings = { ...(m.settings || {}), batches: value };
+    if (!value) delete settings.batches;
+    const { error } = await supabaseClient.from('shared_maps').update({ settings }).eq('id', m.id);
+    if (error) {
+      console.warn(error);
+      return toast(t('Opslaan lukte niet. Probeer het later opnieuw.'));
+    }
+    m.settings = settings;
+    renderTeamSettings(m.id);
+  }
+  toast(t('Omrekenknoppen bewaard'));
 }
