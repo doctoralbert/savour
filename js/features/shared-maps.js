@@ -125,6 +125,17 @@ function werkvloerFoldersHtml(m) {
     .join('')}</div>`;
 }
 
+// Mappen van je keukenteams, om naast je eigen mappen te tonen (Receptenmappen, menu, telefoonknop). Altijd met de
+// naam van het team erbij, zodat duidelijk is dat de map van het team is. In de volgorde van Instellingen → Menu.
+function teamFolderEntries() {
+  return getOrderedSharedMaps()
+    .filter(m => !m.locked)
+    .flatMap(m => (m.folders || []).filter(f => !f.archived).map(f => ({ m, f })));
+}
+function teamFolderLabel(m) {
+  return `${t('Keukenteam')} · ${m.name}`;
+}
+
 // MEP-lijsten: de eigenaar kan ze per keukenteam uitzetten (teaminstellingen).
 function teamMepOn(m) {
   return m?.settings?.mep !== false;
@@ -687,26 +698,35 @@ function renderShared(id) {
       ? `<button class="btn compact-action kt-tool kt-new-folder-phone" onclick="newSharedFolder('${mid}')" aria-label="Receptenmap toevoegen" title="Receptenmap toevoegen">${icon('folderPlus')}<span>Nieuwe map</span></button><button class="btn gold compact-action kt-add-desktop" onclick="openSharedRecipePicker('${mid}')">＋<span>Recept toevoegen</span></button>`
       : '');
 
-  const folderTile = f =>
-    `<div class="kt-folder-wrap"><button type="button" class="kt-folder" onclick="openSharedFolder('${mid}','${escJs(f.id)}')"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><span><b>${esc(f.name)}</b><small>${sharedFolderCount(m, f)} recepten</small></span></button>${sharedFolderCount(m, f) ? `<button type="button" class="kt-folder-print" title="Map printen" aria-label="Map printen" onclick="printSharedFolder('${mid}','${escJs(f.id)}')">${icon('print', { size: 18 })}</button>` : ''}</div>`;
-  const folders =
-    `<section class="kt-folders" aria-label="Mappen"><div class="kt-section-head"><h2>Mappen</h2><div class="kt-section-links">${canEdit ? `<button type="button" class="kt-link kt-new-folder" onclick="newSharedFolder('${mid}')">＋ Receptenmap toevoegen</button>` : ''}${canEdit && m.folders.length && sharedFoldersManageable ? `<button type="button" class="kt-link" onclick="openSharedFolderManage('${mid}')">Mappen beheren</button>` : ''}</div></div>` +
-    (active.length || canEdit
-      ? `<div class="kt-folder-grid">${active.map(folderTile).join('')}${canEdit && !active.length ? `<button type="button" class="kt-folder is-new" onclick="newSharedFolder('${mid}')"><span class="kt-plus" aria-hidden="true">＋</span><span><b>Receptenmap toevoegen</b><small>Bijv. per partie of menu</small></span></button>` : ''}</div>`
-      : '<p class="muted">Nog geen mappen in dit keukenteam.</p>') +
-    (archived.length
-      ? `<details class="shared-folder-archive"><summary>Archief (${archived.length})</summary><div class="shared-folder-list">${archived.map(f => sharedFolderCard(m, f)).join('')}</div></details>`
+  // Mappen staan als knoppen boven de lijst (geen tegels meer, 2026-12-06); toevoegen, printen en het archief erbij.
+  const folderOn = active.find(f => String(f.id) === String(window.sharedFolderFilter));
+  const folderLinks =
+    (canEdit
+      ? `<button type="button" class="kt-link kt-new-folder" onclick="newSharedFolder('${mid}')">＋ ${esc(t('Receptenmap toevoegen'))}</button>`
       : '') +
-    '</section>';
-
-  const chips = active.length
-    ? `<div class="kt-chips" role="group" aria-label="Filter op map"><button type="button" class="${window.sharedFolderFilter ? '' : 'is-on'}" onclick="filterTeamFolder('')">Alles</button>${active
-        .map(
-          f =>
-            `<button type="button" class="${String(window.sharedFolderFilter) === String(f.id) ? 'is-on' : ''}" onclick="filterTeamFolder('${escJs(f.id)}')">${esc(f.name)}</button>`
-        )
-        .join('')}</div>`
+    (canEdit && m.folders.length && sharedFoldersManageable
+      ? `<button type="button" class="kt-link" onclick="openSharedFolderManage('${mid}')">${esc(t('Mappen beheren'))}</button>`
+      : '') +
+    (folderOn && sharedFolderCount(m, folderOn)
+      ? `<button type="button" class="kt-link" onclick="printSharedFolder('${mid}','${escJs(folderOn.id)}')">${icon('print', { size: 15 })} ${esc(t('Map printen'))}</button>`
+      : '');
+  const archive = archived.length
+    ? `<details class="shared-folder-archive"><summary>Archief (${archived.length})</summary><div class="shared-folder-list">${archived.map(f => sharedFolderCard(m, f)).join('')}</div></details>`
     : '';
+
+  const chips =
+    active.length || folderLinks
+      ? `<div class="kt-chips" role="group" aria-label="Filter op map">${
+          active.length
+            ? `<button type="button" class="${window.sharedFolderFilter ? '' : 'is-on'}" onclick="filterTeamFolder('')">Alles</button>`
+            : ''
+        }${active
+          .map(
+            f =>
+              `<button type="button" class="${String(window.sharedFolderFilter) === String(f.id) ? 'is-on' : ''}" onclick="filterTeamFolder('${escJs(f.id)}')">${icon('folder', { size: 13 })}${esc(f.name)}</button>`
+          )
+          .join('')}${folderLinks ? `<span class="kt-chip-links">${folderLinks}</span>` : ''}</div>${archive}`
+      : archive;
   const cats = teamCategories(m);
   if (window.sharedCategoryFilter && !cats.includes(window.sharedCategoryFilter)) window.sharedCategoryFilter = '';
   const catChips = cats.length
@@ -718,7 +738,10 @@ function renderShared(id) {
         .join('')}</div>`
     : '';
   const library =
-    `<section class="kt-library" aria-label="Receptenbibliotheek"><div class="kt-section-head"><h2>Receptenbibliotheek</h2><span class="muted" id="ktLibCount"></span></div>` +
+    `<section class="kt-library" aria-label="Receptenbibliotheek"><div class="kt-section-head kt-lib-head"><h2>Receptenbibliotheek</h2><div class="kt-lib-side">${
+      // MEP-lijsten van dit team (js/features/mep.js) als korte knoppen naast de kop.
+      teamMepOn(m) ? teamMepHtml(m) : ''
+    }<span class="muted" id="ktLibCount"></span></div></div>` +
     `<label class="kt-search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input type="search" id="ktSearch" placeholder="Zoek in ${all.length} recepten" aria-label="Zoek in de receptenbibliotheek" value="${esc(window.sharedSearch || '')}" oninput="filterTeamSearch(this.value)"></label>` +
     chips +
     catChips +
@@ -731,9 +754,6 @@ function renderShared(id) {
   $('sharedWrap').innerHTML =
     `${teamTrialBanner(m)}<div class="panel team-page kt"><div class="folder-detail-head shared-main-head kt-head"><div><div class="eyebrow shared-eyebrow">${floor ? esc(t('Receptenmappen')) : `Keukenteam ${helpButton('shared')}`}</div><h1>${esc(m.name)}</h1><p class="muted kt-sub">${floor ? esc(t('Alle recepten van de zaak. Bekijken, omrekenen, printen en delen.')) : 'Eén receptenboek voor de hele brigade.'}</p></div><div class="shared-map-actions kt-actions">${actions}</div></div>` +
     (floor ? '' : sharedProNoticeHtml(m)) +
-    `<div class="kt-overview">${folders}</div>` +
-    // MEP-lijsten van dit team (js/features/mep.js): per post hoeveel er vandaag klaar staat.
-    (teamMepOn(m) ? teamMepHtml(m) : '') +
     library +
     (isOwner || floor
       ? ''

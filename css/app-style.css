@@ -2600,3 +2600,142 @@ html body #appShell#appShell#appShell .savour-v13-list {
   vertical-align: -2px;
   margin-right: 4px;
 }
+
+/* Keukenteam: MEP-lijsten als korte knoppen naast de kop Receptenbibliotheek, mappen als knoppen boven de lijst
+   (js/features/shared-maps.js renderShared, js/features/mep.js renderTeamMep). */
+.kt-lib-head {
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+.kt-lib-side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px 14px;
+  margin-left: auto;
+}
+.kt-mep {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.kt-mep:empty {
+  display: none;
+}
+.kt-mep-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.kt-mep-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--app-soft, rgba(255, 255, 255, 0.06));
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.kt-mep-chip:hover {
+  background: var(--app-soft-2, rgba(255, 255, 255, 0.1));
+}
+.kt-mep-chip b {
+  font-weight: 600;
+}
+.kt-mep-chip small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.kt-mep-chip.is-new {
+  min-width: 34px;
+  justify-content: center;
+  color: var(--gold);
+}
+.kt-chips button svg {
+  vertical-align: -2px;
+  margin-right: 4px;
+}
+.kt-chip-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-left: auto;
+  align-items: center;
+}
+@media (max-width: 700px) {
+  .kt-lib-side {
+    margin-left: 0;
+    justify-content: flex-start;
+    width: 100%;
+  }
+}
+
+/* Instellingen → Menu: kop met knop (mappen en keukenteams in het menu, volgorde) */
+.settings-menu-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.settings-menu-head h3 {
+  margin: 0;
+}
+
+/* Receptenmappen: mappen van je keukenteams onder je eigen mappen, met de naam van het team (js/features/folders.js) */
+.team-folders-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 26px 0 12px;
+  font-size: 18px;
+}
+.team-folders-title svg {
+  color: var(--gold);
+}
+.folder.is-team {
+  position: relative;
+}
+.folder-team-tag {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(232, 202, 141, 0.14);
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 600;
+}
+body.savour-light .folder-team-tag {
+  background: rgba(138, 106, 46, 0.12);
+  color: #8a6a2e;
+}
+
+/* Zoekbalken met een eigen vlak (bibliotheek op de telefoon, keukenteam): één vlak, het invoerveld zelf zonder
+   eigen achtergrond of rand; de gouden focusrand op het hele vlak. */
+html body #appShell#appShell#appShell :is(.mobile-recipe-search, .kt-search) {
+  border-color: transparent !important;
+  border-radius: 12px !important;
+  background-color: var(--app-soft, rgba(255, 255, 255, 0.055)) !important;
+  box-shadow: none !important;
+}
+html body #appShell#appShell#appShell :is(.mobile-recipe-search, .kt-search):focus-within {
+  box-shadow: var(--sv-focus) !important;
+}
+html body #appShell#appShell#appShell :is(.mobile-recipe-search, .kt-search) input,
+html body #appShell#appShell#appShell :is(.mobile-recipe-search, .kt-search) input:focus {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
