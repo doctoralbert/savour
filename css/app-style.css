@@ -2832,32 +2832,3 @@ html body :is(.search, .mobile-recipe-search, .products-search) > span:first-chi
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E")
     center / contain no-repeat;
 }
-
-/* Prijspagina: "Begin nu" bovenaan, met de knop ernaast (js/features/pro.js, renderProPage). */
-.pro-start:not([hidden]) {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  margin: 0 0 22px;
-  padding: 18px 22px;
-  border-radius: 16px;
-  background: color-mix(in srgb, #e8ca8d 10%, transparent);
-  box-shadow: 0 18px 40px -28px rgba(0, 0, 0, 0.6);
-}
-.pro-start .pro-trial-note {
-  flex: 1;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  background: none !important;
-}
-.pro-start .btn {
-  flex: none;
-  white-space: nowrap;
-}
-@media (max-width: 640px) {
-  .pro-start:not([hidden]) {
-    flex-direction: column;
-    align-items: stretch;
-  }
-}

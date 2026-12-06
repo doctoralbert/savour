@@ -256,7 +256,8 @@ async function resumeProIntent() {
     plan = localStorage.getItem(PRO_INTENT_KEY) || '';
     localStorage.removeItem(PRO_INTENT_KEY);
   } catch (e) {}
-  if (plan && currentUser && (plan.startsWith('team') || !isPro())) await choosePro(plan);
+  const paid = ['subscription', 'gift', 'team_owner', 'team_member'].includes(savourPlan.source);
+  if (plan && currentUser && (plan.startsWith('team') || !paid)) await choosePro(plan);
 }
 
 // Terug van Stripe (?pro=success of ?pro=portal). De betaling komt via de webhook binnen; even opnieuw kijken.
@@ -307,7 +308,6 @@ let proPlansCount = 0;
 function proPlansHtml(paid) {
   const name = `ppPeriod${++proPlansCount}`;
   const label = { month: 'Maandelijks', quarter: 'Per 3 maanden', year: 'Jaarlijks' };
-  const choose = { month: 'Kies maandelijks', quarter: 'Kies per 3 maanden', year: 'Kies jaarlijks' };
   const num = v => `<span class="pp-num">${esc(v)}</span>`;
   const txt = v => `<span>${esc(v)}</span>`;
   const toggle = `<div class="pp-period" role="radiogroup" aria-label="${esc('Betaalperiode')}">${PLAN_PERIODS.map(
@@ -347,10 +347,13 @@ function proPlansHtml(paid) {
     const person = seats
       ? `<p class="pp-person">${num(centsEuro(perMonth / seats))} ${txt('per persoon per maand')}</p>`
       : '';
-    const button =
-      paid || proPlanAvailable(plan)
-        ? `<button type="button" class="btn${featured ? ' gold' : ''}" data-pro-choose onclick="choosePro('${plan}')">${esc(paid ? 'Abonnement beheren' : choose[p])}</button>`
-        : '';
+    // Betaald: abonnement beheren. Anders "Nu beginnen": een link, zodat hij ook op de losse prijspagina werkt
+    // (/?auth=signup&plan=...: account maken en daarna meteen afrekenen, js/main.js en resumeProIntent).
+    const button = !(paid || proPlanAvailable(plan))
+      ? ''
+      : paid
+        ? `<button type="button" class="btn${featured ? ' gold' : ''}" data-pro-choose onclick="choosePro('${plan}')">${esc('Abonnement beheren')}</button>`
+        : `<a class="btn site-btn${featured ? ' gold solid' : ''}" data-pro-choose href="/?auth=signup&amp;plan=${plan}" onclick="if (typeof choosePro === 'function') { event.preventDefault(); choosePro('${plan}'); }">${esc('Nu beginnen')}</a>`;
     return `<div class="pp-price" data-period="${p}"><div class="pp-amount"><strong>${esc(centsEuro(perMonth))}</strong>${txt('per maand')}</div><p class="pp-bill">${bill}</p>${save}${person}${button}</div>`;
   };
   const card = (family, title, intro, seats, featured) => {
@@ -386,18 +389,11 @@ function renderProPage(host) {
       : isPro()
         ? `<div class="pro-current"><b>Je hebt Savour Pro.</b> <span>${savourPlan.used} van ${savourPlan.limit} AI-imports gebruikt ${aiUsagePeriod()}.</span></div>`
         : '';
-  // "Begin nu" bovenaan: wie nog geen account heeft (de website) begint gratis met de proefweek; ingelogd zonder
-  // betaald Pro kiest Savour Pro per jaar; wie al betaalt ziet alleen de eigen stand.
+  // "Nieuw bij Savour?" alleen voor wie nog geen account heeft (de website); ingelogd staat de eigen stand erboven.
   const loggedIn = typeof currentUser !== 'undefined' && !!currentUser;
-  const start = loggedIn
-    ? paid
-      ? ''
-      : `<div class="pro-start"><p class="pro-trial-note"><strong>Begin nu met Savour Pro.</strong> <span>Onbeperkt recepten, AI die je kladjes leest en je eigen keukenteam. Per jaar ben je het voordeligst uit.</span></p><button type="button" class="btn gold" onclick="choosePro('year')">Kies jaarlijks</button></div>`
-    : '';
   host.innerHTML =
     current +
-    start +
-    `<div class="pro-start"${loggedIn ? ' hidden' : ''}><p class="pro-trial-note"><strong>Begin nu gratis.</strong> Je probeert Savour Pro ${TRIAL_DAYS} dagen gratis, zonder betaalgegevens: AI-import en keukenteams, tot ${FREE_RECIPE_LIMIT} recepten. <span>In de proefweek leest de AI tot 15 imports.</span> <span>Een keukenteam uit je proefperiode blijft bewaard, maar werkt daarna pas weer met Savour Pro.</span> <span>In de proefweek kan een keukenteam hooguit 10 recepten hebben.</span></p><a class="btn gold site-btn solid" href="/?auth=signup" onclick="if (typeof openAuth === 'function') { event.preventDefault(); openAuth('signup'); }">Gratis beginnen</a></div>
+    `<p class="pro-trial-note"${loggedIn ? ' hidden' : ''}><strong>Nieuw bij Savour?</strong> Je probeert Savour Pro ${TRIAL_DAYS} dagen gratis, zonder betaalgegevens: AI-import en keukenteams, tot ${FREE_RECIPE_LIMIT} recepten. <span>In de proefweek leest de AI tot 15 imports.</span> <span>Een keukenteam uit je proefperiode blijft bewaard, maar werkt daarna pas weer met Savour Pro.</span> <span>In de proefweek kan een keukenteam hooguit 10 recepten hebben.</span></p>
     ${proPlansHtml(paid)}
     <p class="pro-pay muted">Betalen met iDEAL, creditcard, Apple Pay, Google Pay of PayPal. Per maand en per 3 maanden komt er per betaling €0,29 transactiekosten bij; per jaar niet. Er wordt geen btw gerekend (kleineondernemersregeling). Opzeggen kan altijd; je houdt Pro tot het einde van de betaalde periode.</p>
     <h2 id="proBrigade">Savour voor je hele team</h2>

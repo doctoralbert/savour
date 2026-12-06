@@ -97,6 +97,17 @@ window.__authRoute = ['login', 'signup'].includes(new URLSearchParams(location.s
   ? new URLSearchParams(location.search).get('auth')
   : null;
 window.__demoRoute = new URLSearchParams(location.search).get('demo') === '1';
+// ?plan=year (of team10_month, ...): "Nu beginnen" op de losse prijspagina. Onthouden, zodat Savour na het
+// aanmaken van het account of inloggen meteen naar afrekenen gaat (resumeProIntent in js/features/pro.js).
+if (
+  /^(month|quarter|year|team(5|10|25)_(month|quarter|year))$/.test(
+    new URLSearchParams(location.search).get('plan') || ''
+  )
+) {
+  try {
+    localStorage.setItem(PRO_INTENT_KEY, new URLSearchParams(location.search).get('plan'));
+  } catch (e) {}
+}
 // ?demo=1&recept=demo-marshmallow: de demo openen op dat demorecept (link bij het kladje op de startpagina).
 window.__demoRecipe = /^demo-[a-z-]+$/.test(new URLSearchParams(location.search).get('recept') || '')
   ? new URLSearchParams(location.search).get('recept')
