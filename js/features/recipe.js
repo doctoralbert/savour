@@ -112,9 +112,9 @@ function openRecipe(id, context = 'library') {
       `<button type="button" onclick="openIngredientLinks()">${icon('book')}Ingrediënt koppelen aan recept</button>`,
     own && `<button type="button" onclick="openFolderModal('${rid}')">${icon('folderPlus')}Toevoegen aan map</button>`,
     // Uit een keukenteam: een eigen kopie in je eigen receptenboek (Savour Pro; copyTeamRecipe vraagt anders om Pro).
-    !own &&
+    // Ook voor wie het teamrecept mag bewerken (dan is own waar).
+    (r.teamId || (!own && (context === 'shared' || context === 'sharedFolder'))) &&
       !isWerkvloer() &&
-      (context === 'shared' || context === 'sharedFolder') &&
       `<button type="button" onclick="copyTeamRecipe('${rid}')">${icon('plus')}Kopie naar mijn recepten</button>`,
     ingredients.length &&
       productsVisible(productScopeOf(r)) &&

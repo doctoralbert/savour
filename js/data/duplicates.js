@@ -19,7 +19,8 @@ function recipeFingerprint(r) {
   ].join('|');
 }
 
-function findDuplicateRecipe(title, ingredients, steps, yieldText, excludeId = null) {
+// pool: de recepten om mee te vergelijken (standaard je eigen bibliotheek).
+function findDuplicateRecipe(title, ingredients, steps, yieldText, excludeId = null, pool = recipes) {
   const fp = recipeFingerprint({ title, ingredients, steps, yield: yieldText });
-  return recipes.find(r => String(r.id) !== String(excludeId ?? '') && recipeFingerprint(r) === fp) || null;
+  return (pool || []).find(r => String(r.id) !== String(excludeId ?? '') && recipeFingerprint(r) === fp) || null;
 }

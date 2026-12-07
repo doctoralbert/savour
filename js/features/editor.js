@@ -361,7 +361,11 @@ async function saveRecipe(approve = false) {
     .map(x => x.trim())
     .filter(Boolean);
   const yieldText = $('fYield').value.trim();
-  const duplicate = findDuplicateRecipe(title, ingredients, steps, yieldText, currentId);
+  // Dubbel alleen binnen dezelfde plek: een teamrecept naast de andere recepten van dat team, een eigen recept naast
+  // je eigen recepten. Je eigen kopie van een teamrecept mag dus gewoon hetzelfde zijn.
+  const editing = currentId ? findRecipe(currentId) : null;
+  const pool = editing?.teamId ? sharedRecipes.filter(r => String(r.teamId) === String(editing.teamId)) : recipes;
+  const duplicate = findDuplicateRecipe(title, ingredients, steps, yieldText, currentId, pool);
   if (duplicate) {
     toast(`Dit recept bestaat al: “${duplicate.title}”`);
     return;
