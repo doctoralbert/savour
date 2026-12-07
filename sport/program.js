@@ -1,229 +1,337 @@
-// Trainingsschema: 4 trainingen per week, thuis, zonder sportschool. Gericht op vetverlies met behoud van spieren.
-// Opbouw in drie fases (8 weken). Elke oefening heeft een "ladder": van makkelijk naar zwaar. De app onthoudt per
-// oefening op welke trede je zit; haal je alle sets aan de bovenkant van de herhalingen met nog 2 tot 3 herhalingen
-// over, dan ga je een trede omhoog (dubbele progressie).
+// Krachtschema sportschool: 4 trainingen per week op woensdag t/m zaterdag, om en om onderlichaam en bovenlichaam.
+// Voor iemand die licht ervaren is (bankdrukken ±75 kg) en vet wil verliezen terwijl hij sterker wordt.
+// Opbouw in blokken van 8 weken: 3 weken instap, 4 weken opbouw, 1 lichte week (deload). Daarna begint het blok
+// opnieuw met de zwaardere gewichten. Progressie per oefening: dubbele progressie (eerst de bovenkant van de
+// herhalingen halen in alle sets, dan zwaarder).
 
+// kind: main = basisoefening (zwaar, lange rust), acc = hulpoefening, arm = kleine spieren en buik.
+// from + ratio: startgewicht afleiden van een ingevulde max (1 herhaling). inc = stap in kg als je zwaarder mag.
 const EXERCISES = {
   squat: {
     name: 'Squat',
+    kind: 'main',
+    reps: '5-8',
+    rest: 180,
+    inc: 2.5,
+    from: 'squat',
     ladder: [
-      { n: 'Squat naar een stoel', t: 'Ga zitten tot je billen de stoel raken, sta direct weer op. Knieën in de richting van je tenen.' },
-      { n: 'Squat met eigen gewicht', t: 'Voeten op heupbreedte, borst omhoog, zak tot je dijen ongeveer horizontaal zijn.' },
-      { n: 'Squat met 3 tellen zakken', t: 'Zak in 3 tellen, 1 tel stil onderin, krachtig omhoog.' },
-      { n: 'Squat met rugzak', t: 'Rugzak met boeken of flessen water tegen je borst. Zelfde techniek.' },
-      { n: 'Bulgaarse split squat', t: 'Achterste voet op een stoel of bank. Zak recht naar beneden. Per been.' },
+      { n: 'Back squat (stang)', t: 'Stang op je bovenrug, voeten op schouderbreedte. Zak tot je heupen onder je knieën zijn, borst omhoog, knieën mee met je tenen.' },
+      { n: 'Hack squat (machine)', t: 'Als het squatrek bezet is. Voeten midden op het plateau, diep zakken, gecontroleerd.' },
+      { n: 'Goblet squat (dumbbell)', t: 'Dumbbell tegen je borst. Rechte rug, diep zitten.' },
     ],
   },
-  pushup: {
-    name: 'Push-up',
+  bench: {
+    name: 'Bankdrukken',
+    kind: 'main',
+    reps: '5-8',
+    rest: 180,
+    inc: 2.5,
+    from: 'bench',
     ladder: [
-      { n: 'Push-up tegen het aanrecht', t: 'Handen op de rand van het aanrecht, lichaam in een rechte lijn, borst naar de rand.' },
-      { n: 'Push-up op een bank of tafel', t: 'Lager steunpunt = zwaarder. Ellebogen schuin naar achteren, niet wijd.' },
-      { n: 'Push-up op je knieën', t: 'Rechte lijn van knieën tot hoofd. Borst bijna naar de grond.' },
-      { n: 'Push-up', t: 'Romp strak als een plank, borst bijna naar de grond, volledig uitduwen.' },
-      { n: 'Push-up met 3 tellen zakken', t: 'Zak langzaam in 3 tellen, duw explosief omhoog.' },
-      { n: 'Push-up voeten verhoogd', t: 'Voeten op een stoel. Zwaarder voor borst en schouders.' },
+      { n: 'Bankdrukken (stang)', t: 'Schouderbladen naar achteren en omlaag, voeten stevig op de grond. Stang naar je onderste borst, 1 tel stil, krachtig omhoog. Gebruik de veiligheidsstangen of een spotter.' },
+      { n: 'Bankdrukken met dumbbells', t: 'Zelfde houding, dumbbells tot naast je borst. Gewicht per dumbbell.' },
+      { n: 'Chest press (machine)', t: 'Handgrepen op borsthoogte, schouderbladen tegen de rugleuning.' },
     ],
   },
-  hinge: {
-    name: 'Bilbrug',
+  deadlift: {
+    name: 'Deadlift',
+    kind: 'main',
+    reps: '4-6',
+    rest: 180,
+    inc: 5,
+    from: 'deadlift',
     ladder: [
-      { n: 'Glute bridge', t: 'Op je rug, knieën gebogen. Duw je heupen omhoog met je billen, niet met je onderrug.' },
-      { n: 'Glute bridge, 2 tellen vasthouden', t: 'Bovenin 2 tellen je billen aanspannen.' },
-      { n: 'Hip thrust tegen de bank', t: 'Schouderbladen tegen de bank, heupen omhoog tot een rechte lijn.' },
-      { n: 'Eenbenige glute bridge', t: 'Eén voet op de grond, het andere been omhoog. Per been.' },
-      { n: 'Eenbenige hip thrust', t: 'Schouders tegen de bank, op één been. Per been.' },
+      { n: 'Deadlift (stang)', t: 'Stang boven het midden van je voet, rug recht en strak, duw de grond weg. Rustig terug, niet laten vallen.' },
+      { n: 'Trap bar deadlift', t: 'In de zeshoekige stang. Makkelijker voor je onderrug, zelfde kracht.' },
+    ],
+  },
+  ohp: {
+    name: 'Schouderdrukken',
+    kind: 'acc',
+    reps: '6-10',
+    rest: 150,
+    inc: 2.5,
+    from: 'ohp',
+    ladder: [
+      { n: 'Overhead press (stang, staand)', t: 'Billen en buik aanspannen, stang vanaf je borst recht omhoog, hoofd door je armen naar voren.' },
+      { n: 'Schouderdrukken met dumbbells (zittend)', t: 'Rugleuning bijna rechtop. Gewicht per dumbbell.' },
+      { n: 'Shoulder press (machine)', t: 'Handgrepen op schouderhoogte, recht omhoog.' },
+    ],
+  },
+  rdl: {
+    name: 'Roemeense deadlift',
+    kind: 'acc',
+    reps: '8-10',
+    rest: 120,
+    inc: 2.5,
+    from: 'deadlift',
+    ratio: 0.7,
+    ladder: [
+      { n: 'Roemeense deadlift (stang)', t: 'Knieën licht gebogen, heupen naar achteren tot je een flinke rek in je hamstrings voelt. Rug recht.' },
+      { n: 'Roemeense deadlift (dumbbells)', t: 'Zelfde beweging met twee dumbbells. Gewicht per dumbbell.' },
+    ],
+  },
+  legpress: {
+    name: 'Leg press',
+    kind: 'acc',
+    reps: '10-12',
+    rest: 120,
+    inc: 5,
+    ladder: [{ n: 'Leg press', t: 'Voeten op heupbreedte midden op het plateau. Diep zakken zonder dat je onderrug loskomt.' }],
+  },
+  legcurl: {
+    name: 'Leg curl',
+    kind: 'acc',
+    reps: '10-15',
+    rest: 90,
+    inc: 2.5,
+    ladder: [
+      { n: 'Leg curl zittend', t: 'Knieën in lijn met het draaipunt. Rustig terug, 2 tellen.' },
+      { n: 'Leg curl liggend', t: 'Heupen op de bank houden.' },
+    ],
+  },
+  legext: {
+    name: 'Leg extension',
+    kind: 'acc',
+    reps: '12-15',
+    rest: 90,
+    inc: 2.5,
+    ladder: [{ n: 'Leg extension', t: 'Bovenin 1 tel vasthouden, rustig zakken.' }],
+  },
+  split: {
+    name: 'Bulgaarse split squat',
+    kind: 'acc',
+    reps: '8-10',
+    rest: 120,
+    inc: 2,
+    ladder: [
+      { n: 'Bulgaarse split squat (dumbbells)', t: 'Achterste voet op een bank. Zak recht naar beneden. Gewicht per dumbbell, herhalingen per been.' },
+      { n: 'Lopende lunges (dumbbells)', t: 'Grote stappen, achterste knie bijna op de grond. Herhalingen per been.' },
+    ],
+  },
+  hipthrust: {
+    name: 'Hip thrust',
+    kind: 'acc',
+    reps: '8-12',
+    rest: 120,
+    inc: 5,
+    ladder: [
+      { n: 'Hip thrust (stang)', t: 'Schouders tegen de bank, stang op je heupen (met kussen). Duw omhoog tot een rechte lijn, 1 tel billen aanspannen.' },
+      { n: 'Hip thrust (machine)', t: 'Zelfde beweging in de machine.' },
+    ],
+  },
+  calf: {
+    name: 'Kuiten',
+    kind: 'arm',
+    reps: '10-15',
+    rest: 60,
+    inc: 5,
+    ladder: [
+      { n: 'Kuitheffen staand (machine)', t: 'Diep zakken, 1 tel rek onderin, helemaal op je tenen.' },
+      { n: 'Kuitheffen op de leg press', t: 'Alleen je voorvoeten op het plateau.' },
     ],
   },
   row: {
-    name: 'Rug (trekken)',
+    name: 'Roeien',
+    kind: 'acc',
+    reps: '8-10',
+    rest: 120,
+    inc: 2.5,
+    from: 'bench',
+    ratio: 0.75,
     ladder: [
-      { n: 'Y-raise op je buik', t: 'Op je buik, armen in een Y. Til armen en borst een paar centimeter op, schouderbladen naar achteren.' },
-      { n: 'Rugzak-row, twee handen', t: 'Voorovergebogen met rechte rug, trek een zware rugzak naar je navel.' },
-      { n: 'Eenarmige rugzak-row', t: 'Eén hand op een stoel, trek de rugzak met de andere arm naar je heup. Per arm.' },
-      { n: 'Tafel-row, knieën gebogen', t: 'Alleen onder een zware, stevige tafel. Trek je borst naar de rand.' },
-      { n: 'Tafel-row, benen gestrekt', t: 'Zelfde, met gestrekte benen: zwaarder.' },
+      { n: 'Barbell row', t: 'Voorovergebogen met rechte rug, stang naar je navel trekken, ellebogen langs je lichaam.' },
+      { n: 'Chest-supported row (machine of schuine bank)', t: 'Borst tegen de steun, trek je ellebogen naar achteren. Spaart je onderrug.' },
     ],
   },
-  core: {
+  cablerow: {
+    name: 'Kabelroeien',
+    kind: 'acc',
+    reps: '10-12',
+    rest: 90,
+    inc: 2.5,
+    ladder: [{ n: 'Kabelroeien zittend', t: 'Rechtop zitten, handgreep naar je buik, schouderbladen samen. Rustig terug.' }],
+  },
+  pulldown: {
+    name: 'Latpulldown',
+    kind: 'acc',
+    reps: '8-12',
+    rest: 90,
+    inc: 2.5,
+    ladder: [
+      { n: 'Latpulldown', t: 'Stang naar je bovenborst, borst omhoog, ellebogen naar beneden en achteren.' },
+      { n: 'Pull-ups (eventueel assisted)', t: "Kin boven de stang. Bij de assisted machine: kilo's = hulp, dus minder kilo's is zwaarder." },
+    ],
+  },
+  inclinedb: {
+    name: 'Schuin drukken',
+    kind: 'acc',
+    reps: '8-10',
+    rest: 120,
+    inc: 2,
+    ladder: [
+      { n: 'Schuin bankdrukken met dumbbells', t: 'Bank op ±30 graden. Dumbbells tot naast je borst. Gewicht per dumbbell.' },
+      { n: 'Incline chest press (machine)', t: 'Zelfde hoek in de machine.' },
+    ],
+  },
+  lateral: {
+    name: 'Zijwaarts heffen',
+    kind: 'arm',
+    reps: '12-15',
+    rest: 60,
+    inc: 1,
+    ladder: [
+      { n: 'Lateral raise (dumbbells)', t: 'Armen licht gebogen, til tot schouderhoogte, rustig zakken. Gewicht per dumbbell.' },
+      { n: 'Lateral raise (kabel)', t: 'Eén arm tegelijk, kabel laag. Herhalingen per arm.' },
+    ],
+  },
+  facepull: {
+    name: 'Face pull',
+    kind: 'arm',
+    reps: '12-15',
+    rest: 60,
+    inc: 2.5,
+    ladder: [{ n: 'Face pull (kabel, touw)', t: 'Kabel op ooghoogte, touw naar je gezicht, handen uit elkaar. Goed voor je schouders bij veel drukken.' }],
+  },
+  curl: {
+    name: 'Biceps',
+    kind: 'arm',
+    reps: '10-12',
+    rest: 60,
+    inc: 1,
+    ladder: [
+      { n: 'Biceps curl (dumbbells)', t: 'Ellebogen stil naast je lichaam, niet zwaaien. Gewicht per dumbbell.' },
+      { n: 'EZ-bar curl', t: 'Zelfde, met de gebogen stang.' },
+    ],
+  },
+  triceps: {
+    name: 'Triceps',
+    kind: 'arm',
+    reps: '10-12',
+    rest: 60,
+    inc: 2.5,
+    ladder: [
+      { n: 'Triceps pushdown (kabel)', t: 'Ellebogen tegen je zij, helemaal uitstrekken.' },
+      { n: 'Overhead triceps extension (kabel)', t: 'Met je rug naar de kabel, armen boven je hoofd uitstrekken.' },
+    ],
+  },
+  abs: {
     name: 'Buik',
+    kind: 'arm',
+    reps: '10-15',
+    rest: 60,
+    inc: 2.5,
     ladder: [
-      { n: 'Dead bug', t: 'Op je rug, onderrug tegen de grond. Strek langzaam tegenovergestelde arm en been.', time: true },
-      { n: 'Plank op je knieën', t: 'Op ellebogen en knieën, rechte lijn, buik aangespannen.', time: true },
-      { n: 'Plank', t: 'Op ellebogen en tenen. Billen aanspannen, niet doorhangen.', time: true },
-      { n: 'Plank met schoudertikken', t: 'In opdruk-houding, tik om en om je schouder aan zonder te kantelen.', time: true },
-    ],
-  },
-  lunge: {
-    name: 'Lunge',
-    ladder: [
-      { n: 'Achterwaartse lunge met steun', t: 'Hand aan een stoel of muur. Stap naar achteren, zak recht naar beneden. Per been.' },
-      { n: 'Achterwaartse lunge', t: 'Zonder steun. Voorste knie boven je voet. Per been.' },
-      { n: 'Split squat', t: 'Voeten blijven staan in spreidstand, zak en kom omhoog. Per been.' },
-      { n: 'Bulgaarse split squat', t: 'Achterste voet op een stoel. Per been.' },
-      { n: 'Bulgaarse split squat met rugzak', t: 'Zelfde, met rugzak op. Per been.' },
-    ],
-  },
-  slhinge: {
-    name: 'Achterkant benen',
-    ladder: [
-      { n: 'Good morning', t: 'Handen achter je hoofd, knieën licht gebogen. Buig voorover vanuit je heupen met rechte rug.' },
-      { n: 'Eenbenige RDL met steun', t: 'Hand aan de muur. Kantel voorover op één been, ander been naar achteren. Per been.' },
-      { n: 'Eenbenige RDL', t: 'Zonder steun, rustig en gecontroleerd. Per been.' },
-      { n: 'Eenbenige RDL met rugzak', t: 'Rugzak in de hand aan de kant van het standbeen. Per been.' },
-    ],
-  },
-  shoulder: {
-    name: 'Schouders',
-    ladder: [
-      { n: 'Wall slides', t: 'Rug en armen tegen de muur, schuif je armen omhoog en omlaag.' },
-      { n: 'Pike push-up op een bank', t: 'Handen op de grond, voeten op de bank, heupen hoog. Hoofd naar de grond.' },
-      { n: 'Pike push-up', t: 'Handen en voeten op de grond, heupen hoog, hoofd richting de grond.' },
-    ],
-  },
-  stepup: {
-    name: 'Step-up',
-    ladder: [
-      { n: 'Step-up op de traptrede', t: 'Stap op met één been, duw jezelf omhoog met dat been. Per been.' },
-      { n: 'Step-up op een stevige stoel', t: 'Hoger = zwaarder. Alleen een stoel die niet kan wegglijden. Per been.' },
-      { n: 'Step-up met rugzak', t: 'Zelfde, met rugzak op. Per been.' },
-    ],
-  },
-  sideplank: {
-    name: 'Zijkant romp',
-    ladder: [
-      { n: 'Zijplank op je knieën', t: 'Op je onderarm en knie, heupen omhoog. Per kant.', time: true },
-      { n: 'Zijplank', t: 'Op onderarm en voeten. Per kant.', time: true },
-      { n: 'Zijplank met heupdips', t: 'Laat je heup zakken en duw hem weer omhoog. Per kant.', time: true },
-    ],
-  },
-  back: {
-    name: 'Onderrug',
-    ladder: [
-      { n: 'Superman', t: 'Op je buik, til armen en benen een klein stukje op, 2 tellen vast.' },
-      { n: 'Y-T-W op je buik', t: 'Armen om en om in een Y, T en W, steeds schouderbladen samen.' },
+      { n: 'Cable crunch', t: 'Op je knieën, touw naast je hoofd, rol je romp naar beneden met je buikspieren.' },
+      { n: 'Hanging knee raise', t: 'Hangend aan de stang, knieën naar je borst, niet zwaaien. Lukt het makkelijk: benen gestrekt.' },
     ],
   },
 };
 
-// Fases. Week 1 begint op de startdatum (standaard woensdag 9 december 2026).
+// Blok van 8 weken. Week 9 = week 1 van het volgende blok, met je zwaardere gewichten.
+// mainSets/accSets/armSets: aantal sets per soort oefening.
 const PHASES = [
   {
     id: 1,
-    name: 'Fundament',
-    weeks: [1, 2],
-    sets: 2,
-    reps: '8-12',
-    secs: '20-30',
-    rpe: 'Licht tot matig: nog 4 herhalingen over',
-    rest: 75,
-    finisher: true,
-    finisherRounds: 4,
-    goal: 'Wennen, techniek leren, zonder spierpijn de week door. Afmaken is belangrijker dan zwaar.',
+    name: 'Instap',
+    weeks: [1, 2, 3],
+    mainSets: 3,
+    accSets: 3,
+    armSets: 2,
+    rpe: 'Nog 2 tot 3 herhalingen over (RIR 2-3)',
+    goal: 'Techniek strak, gewichten vinden. Elke training probeer je iets meer dan de vorige keer.',
   },
   {
     id: 2,
     name: 'Opbouw',
-    weeks: [3, 4, 5],
-    sets: 3,
-    reps: '8-15',
-    secs: '30-45',
-    rpe: 'Pittig: nog 2 tot 3 herhalingen over',
-    rest: 75,
-    finisher: true,
-    goal: 'Meer volume. Als je alle sets bovenin de herhalingen haalt: een trede zwaarder.',
+    weeks: [4, 5, 6, 7],
+    mainSets: 4,
+    accSets: 3,
+    armSets: 3,
+    rpe: 'Nog 1 tot 2 herhalingen over (RIR 1-2), laatste set mag zwaar',
+    goal: 'Meer sets, dichter bij je grens. Hier word je het sterkst.',
   },
   {
     id: 3,
-    name: 'Sterker',
-    weeks: [6, 7, 8],
-    sets: 3,
-    reps: '6-12',
-    secs: '40-60',
-    rpe: 'Zwaar: nog 1 tot 2 herhalingen over',
-    rest: 90,
-    finisher: true,
-    goal: 'Zwaardere varianten, laatste set dicht bij je max. Week 8 sluit je af met een korte test.',
+    name: 'Lichte week',
+    weeks: [8],
+    mainSets: 2,
+    accSets: 2,
+    armSets: 2,
+    deload: true,
+    rpe: 'Rustig: ±90% van je gewicht, nog 3 tot 4 herhalingen over',
+    goal: 'Herstel. Je lichaam bouwt nu op wat je 7 weken getraind hebt. Volgende week begint een nieuw blok, zwaarder dan dit.',
   },
 ];
 
-// Vier trainingen op vier dagen achter elkaar (wo t/m za): om en om onderlichaam en bovenlichaam. Zo traint elke
-// spiergroep 2× per week met 48 uur herstel ertussen. Elke training eindigt met een kort intervalblok (vetverbranding);
-// zaterdag het langste. Zondag t/m dinsdag (met de kinderen): een uur wandelen.
+// Vier trainingen, woensdag t/m zaterdag. Elke spiergroep 2× per week, 48 uur herstel ertussen.
+// Op de bovenlichaam-dagen 10 minuten intervallen op de fiets of roeimachine (vetverbranding, stoort je benen het minst).
 const SESSIONS = {
   A: {
     id: 'A',
     name: 'Onder A',
-    sub: 'Benen, billen en buik + korte intervallen',
-    minutes: 40,
-    exercises: ['squat', 'hinge', 'stepup', 'core'],
+    sub: 'Squat-dag: benen, billen, buik',
+    minutes: 55,
+    exercises: ['squat', 'rdl', 'legpress', 'legcurl', 'calf', 'abs'],
   },
   B: {
     id: 'B',
     name: 'Boven A',
-    sub: 'Borst, rug en schouders + korte intervallen',
-    minutes: 40,
-    exercises: ['pushup', 'row', 'shoulder', 'sideplank'],
+    sub: 'Bankdruk-dag: borst, rug, schouders + 10 min intervallen',
+    minutes: 60,
+    exercises: ['bench', 'row', 'ohp', 'pulldown', 'lateral', 'triceps'],
+    cardioBlock: true,
   },
   C: {
     id: 'C',
     name: 'Onder B',
-    sub: 'Benen op één been, billen + korte intervallen',
-    minutes: 40,
-    exercises: ['lunge', 'slhinge', 'squat', 'back'],
+    sub: 'Deadlift-dag: achterkant benen, billen, buik',
+    minutes: 55,
+    exercises: ['deadlift', 'split', 'hipthrust', 'legext', 'legcurl', 'abs'],
   },
   D: {
     id: 'D',
-    name: 'Boven B + conditie',
-    sub: 'Bovenlichaam en het langste intervalblok van de week',
-    minutes: 45,
-    exercises: ['pushup', 'row', 'shoulder', 'core'],
+    name: 'Boven B',
+    sub: 'Rug en schuin drukken, armen + 10 min intervallen',
+    minutes: 60,
+    exercises: ['inclinedb', 'pulldown', 'cablerow', 'lateral', 'facepull', 'curl'],
     cardioBlock: true,
   },
 };
 
-// Zaterdag: intervalblok na de kracht, binnen of buiten (traplopen, joggen, knieheffen, fietsen).
-// "hard" = je kunt nog maar een paar woorden zeggen; "rustig" = gewoon kunnen praten.
+// Intervallen na de bovenlichaam-trainingen: fiets, roeimachine of crosstrainer.
+// "hard" = je kunt nog maar een paar woorden zeggen; "rustig" = gewoon doortrappen.
 const CARDIO = {
   1: { label: '6 × 30 sec hard / 60 sec rustig', rounds: 6, work: 30, rest: 60, workName: 'Hard' },
-  2: { label: '8 × 30 sec hard / 60 sec rustig', rounds: 8, work: 30, rest: 60, workName: 'Hard' },
-  3: { label: '8 × 40 sec hard / 40 sec rustig', rounds: 8, work: 40, rest: 40, workName: 'Hard' },
-  4: { label: '10 × 40 sec hard / 40 sec rustig', rounds: 10, work: 40, rest: 40, workName: 'Hard' },
-  5: { label: '6 × 1 min hard / 1 min rustig', rounds: 6, work: 60, rest: 60, workName: 'Hard' },
-  6: { label: '7 × 1 min hard / 1 min rustig', rounds: 7, work: 60, rest: 60, workName: 'Hard' },
-  7: { label: '4 × 2 min hard / 1 min rustig', rounds: 4, work: 120, rest: 60, workName: 'Hard' },
-  8: { label: '5 × 2 min hard / 1 min rustig', rounds: 5, work: 120, rest: 60, workName: 'Hard' },
-};
-
-// Finisher na elke krachttraining (fase 1: 4 rondes, daarna 6): kort en intens, zonder springen als je dat liever niet doet.
-const FINISHER = {
-  label: '20 sec hard / 40 sec rustig',
-  // Op zaterdag vervangen door het langere conditieblok (CARDIO).
-  rounds: 6,
-  work: 20,
-  rest: 40,
-  options: 'Kies één: snelle knieheffen op de plek, jumping jacks, squat naar tenen, of mountain climbers.',
+  2: { label: '7 × 30 sec hard / 60 sec rustig', rounds: 7, work: 30, rest: 60, workName: 'Hard' },
+  3: { label: '8 × 30 sec hard / 45 sec rustig', rounds: 8, work: 30, rest: 45, workName: 'Hard' },
+  4: { label: '8 × 40 sec hard / 40 sec rustig', rounds: 8, work: 40, rest: 40, workName: 'Hard' },
+  5: { label: '9 × 40 sec hard / 40 sec rustig', rounds: 9, work: 40, rest: 40, workName: 'Hard' },
+  6: { label: '6 × 1 min hard / 1 min rustig', rounds: 6, work: 60, rest: 60, workName: 'Hard' },
+  7: { label: '7 × 1 min hard / 1 min rustig', rounds: 7, work: 60, rest: 60, workName: 'Hard' },
+  8: { label: '10 min rustig fietsen (lichte week)', rounds: 1, work: 600, rest: 0, workName: 'Rustig fietsen' },
 };
 
 const WARMUP = [
-  '1 min op de plek lopen of trap op en af',
-  '10 × armen draaien naar voren en naar achteren',
-  '10 × heupen draaien',
-  '10 × squat naar een stoel, rustig',
-  '5 × push-up tegen de muur',
+  '5 min fietsen of roeien, rustig tot je warm bent',
+  '10 × armen draaien, 10 × heupen draaien',
+  'Bij de eerste oefening: opwarmsets met lichter gewicht (staan bij de oefening)',
 ];
 
-const COOLDOWN = 'Rustig uitwandelen en 2 minuten wat je stijf voelt losmaken. Daarna: douchen en een ontbijt met eiwit.';
+const COOLDOWN = 'Even uitlopen, douchen en een maaltijd met eiwit (bijvoorbeeld kwark, eieren of kip) binnen een paar uur.';
 
 const MINIMUM = {
   title: 'Minimale versie',
-  text: 'Slechte ochtend? Doe 1 ronde van de training van vandaag, of 10 minuten buiten wandelen. Dat telt als een geslaagde dag. Volgende keer pak je het schema gewoon weer op.',
+  text: 'Slechte ochtend? Doe alleen de eerste basisoefening en ga dan naar huis. Dat telt. Volgende keer pak je het schema weer op.',
 };
 
-// Standaard: dagen van de week (0 = zondag) met de training. Wo t/m za; zo t/m di een uur wandelen met de kinderen.
+// Dagen van de week (0 = zondag). Wo t/m za trainen; zo t/m di een uur wandelen met de kinderen.
 const DEFAULT_DAYS = { 3: 'A', 4: 'B', 5: 'C', 6: 'D' };
 
+// Week binnen het blok van 8 (week 9 = week 1 van blok 2).
+function blockWeek(week) {
+  return ((Math.max(week, 1) - 1) % 8) + 1;
+}
 function phaseForWeek(week) {
-  const w = Math.min(Math.max(week, 1), 8);
-  return PHASES.find(p => p.weeks.includes(w)) || PHASES[2];
+  return PHASES.find(p => p.weeks.includes(blockWeek(week))) || PHASES[0];
 }
