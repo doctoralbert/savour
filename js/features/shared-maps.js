@@ -143,9 +143,17 @@ function teamMepOn(m) {
 
 // Categorieën van een keukenteam (supabase/2026-12-06-keukenteam-categorieen.sql): de lijst van de eigenaar
 // (settings.categories) plus wat al bij een recept van het team staat, op alfabet.
+// Alle categorieën van een teamrecept (de eerste is de hoofdcategorie, teamCategory). Zonder de SQL van
+// 2026-12-07 alleen teamCategory.
+function recipeTeamCats(r) {
+  if (!r) return [];
+  const list = r.teamCategoryList?.length ? r.teamCategoryList : r.teamCategory ? [r.teamCategory] : [];
+  return [...new Set(list)];
+}
+
 function teamCategories(m) {
   if (!m) return [];
-  const used = (m.recipeIds || []).map(rid => findRecipe(rid)?.teamCategory).filter(Boolean);
+  const used = (m.recipeIds || []).flatMap(rid => recipeTeamCats(findRecipe(rid)));
   return [...new Set([...(m.settings?.categories || []), ...used])].sort((a, b) =>
     a.localeCompare(b, 'nl', { sensitivity: 'base' })
   );
@@ -155,7 +163,7 @@ function teamCategories(m) {
 function teamCategoriesHtml(m) {
   const mid = escJs(m.id);
   const cats = teamCategories(m);
-  const n = c => (m.recipeIds || []).filter(rid => findRecipe(rid)?.teamCategory === c).length;
+  const n = c => (m.recipeIds || []).filter(rid => recipeTeamCats(findRecipe(rid)).includes(c)).length;
   return `<div class="team-setting team-setting-wide"><div><b>${esc(t('Categorieën'))}</b><span class="muted">${esc(t('De categorieën van dit keukenteam. Wie recepten bewerkt, kiest er een in de editor; iedereen kan erop filteren.'))}</span><div class="team-cat-list">${cats
     .map(
       c =>
@@ -199,7 +207,7 @@ async function renameTeamCategory(mapId, oldName) {
 async function removeTeamCategory(mapId, name) {
   const m = findSharedMap(mapId);
   if (!m || !canManageShared(m)) return;
-  const n = (m.recipeIds || []).filter(rid => findRecipe(rid)?.teamCategory === name).length;
+  const n = (m.recipeIds || []).filter(rid => recipeTeamCats(findRecipe(rid)).includes(name)).length;
   const ok = await askConfirm(
     n
       ? `${t('Categorie verwijderen?')}\n\n${name}: ${n} ${t('recepten')}. ${t('De recepten blijven staan, alleen zonder categorie.')}`
@@ -215,23 +223,54 @@ async function removeTeamCategory(mapId, name) {
   renderTeamSettings(mapId);
 }
 
-// Categorie van alle teamrecepten met oldName op next zetten (null = geen categorie).
+// Categorie oldName bij alle teamrecepten vervangen door next (null = categorie eraf). Een recept met meer
+// categorieën houdt de andere; team_category blijft de eerste van de lijst.
 async function setTeamRecipeCategory(m, oldName, next) {
-  const hits = (m.recipeIds || []).map(rid => findRecipe(rid)).filter(r => r?.teamCategory === oldName);
+  const hits = (m.recipeIds || []).map(rid => findRecipe(rid)).filter(r => recipeTeamCats(r).includes(oldName));
   if (!hits.length) return true;
+  const changes = hits.map(r => {
+    const list = [
+      ...new Set(
+        recipeTeamCats(r)
+          .map(c => (c === oldName ? next : c))
+          .filter(Boolean)
+      )
+    ];
+    return { r, list };
+  });
   if (!demoMode) {
-    const { error } = await supabaseClient
-      .from('recipes')
-      .update({ team_category: next })
-      .eq('team_id', m.id)
-      .eq('team_category', oldName);
-    if (error) {
-      console.warn(error);
+    let failed = null;
+    if (teamCategoryListReady) {
+      // Per recept, want elk recept kan een andere lijst hebben (tien tegelijk).
+      for (let i = 0; i < changes.length && !failed; i += 10) {
+        const results = await Promise.all(
+          changes.slice(i, i + 10).map(({ r, list }) =>
+            supabaseClient
+              .from('recipes')
+              .update({ team_category: list[0] || null, team_categories: list.length ? list : null })
+              .eq('id', r.id)
+              .eq('team_id', m.id)
+          )
+        );
+        failed = results.find(x => x.error)?.error || null;
+      }
+    } else {
+      ({ error: failed } = await supabaseClient
+        .from('recipes')
+        .update({ team_category: next })
+        .eq('team_id', m.id)
+        .eq('team_category', oldName));
+    }
+    if (failed) {
+      console.warn(failed);
       toast(t('Opslaan lukte niet. Probeer het later opnieuw.'));
       return false;
     }
   }
-  hits.forEach(r => (r.teamCategory = next || ''));
+  changes.forEach(({ r, list }) => {
+    r.teamCategory = list[0] || '';
+    r.teamCategoryList = list;
+  });
   return true;
 }
 
@@ -612,7 +651,10 @@ function teamLibraryList(m) {
     .trim();
   const searched = q ? base.filter(r => q.split(/\s+/).every(w => teamSearchText(r).includes(w))) : base;
   const cat = window.sharedCategoryFilter;
-  return filterRecipesByLetter(cat ? searched.filter(r => r.teamCategory === cat) : searched, window.sharedAlphabet);
+  return filterRecipesByLetter(
+    cat ? searched.filter(r => recipeTeamCats(r).includes(cat)) : searched,
+    window.sharedAlphabet
+  );
 }
 
 // Alleen de lijst opnieuw tekenen, zodat het zoekveld de focus houdt tijdens het typen.
@@ -853,6 +895,8 @@ function renderTeamSettings(id) {
 async function setTeamSetting(id, key, value) {
   const m = findSharedMap(id);
   if (!m || !canManageShared(m)) return;
+  // Konden de instellingen niet worden gelezen, dan zou bewaren de andere instellingen wissen.
+  if (!demoMode && m.settingsLoaded === false) return toast(t('Opslaan lukte niet. Probeer het later opnieuw.'));
   const settings = { ...(m.settings || {}), [key]: value };
   if (key === 'mep' && value) delete settings.mep;
   if (demoMode) {
@@ -1083,12 +1127,24 @@ async function saveSharedMapSelection() {
   if (!(await teamHasRoomFor(findSharedMap(id), chosen.length))) return;
   // In de proefweek één voor één: de database telt per keer, zo komt er nooit een 11e recept bij.
   const step = Number.isFinite(teamRoomLeft(findSharedMap(id))) ? 1 : 50;
+  // De kopie neemt ook de notities en je eigen categorieën mee. Een categorie die het team al heeft (ook met
+  // andere hoofdletters) krijgt de naam van het team; een nieuwe verschijnt vanzelf in de lijst (teamCategories).
+  const teamCats = teamCategories(findSharedMap(id));
+  const asTeamCat = c => teamCats.find(x => x.toLowerCase() === c.toLowerCase()) || c.slice(0, 60);
+  const catsOf = r => [
+    ...new Set(
+      recipeOwnCats(r)
+        .filter(c => c && c !== 'Eigen recepten')
+        .map(asTeamCat)
+    )
+  ];
+  let withCats = true;
   for (let i = 0; i < chosen.length; i += step) {
     const block = chosen.slice(i, i + step);
-    let { data: copies, error } = await supabaseClient
-      .from('recipes')
-      .insert(
-        block.map(r => ({
+    const rowsFor = () =>
+      block.map(r => {
+        const cats = catsOf(r).slice(0, 20);
+        const row = {
           user_id: currentUser.id,
           team_id: id,
           title: r.title,
@@ -1096,10 +1152,19 @@ async function saveSharedMapSelection() {
           yield_text: r.yield || null,
           ingredients: r.ingredients || [],
           steps: r.steps || [],
+          notes: r.notes || '',
           photo_url: r.photo || null
-        }))
-      )
-      .select('id');
+        };
+        if (withCats)
+          Object.assign(row, { team_category: cats[0] || null, team_categories: cats.length ? cats : null });
+        return row;
+      });
+    let { data: copies, error } = await supabaseClient.from('recipes').insert(rowsFor()).select('id');
+    // Zonder de SQL van de teamcategorieën: kopiëren zonder categorie, zoals voorheen.
+    if (error && withCats && /team_categor/.test(error.message || '')) {
+      withCats = false;
+      ({ data: copies, error } = await supabaseClient.from('recipes').insert(rowsFor()).select('id'));
+    }
     if (!error && copies?.length)
       ({ error } = await supabaseClient
         .from('shared_map_recipes')
@@ -1652,7 +1717,7 @@ function createTeamMember(id) {
     modal = document.createElement('div');
     modal.className = 'modal';
     modal.id = 'memberModal';
-    modal.addEventListener('click', e => e.target === modal && closeMemberForm());
+    // Geen sluiten bij een klik naast het venster: dan zou ingevuld werk verdwijnen (× of Annuleren sluit).
     document.body.appendChild(modal);
   }
   modal.innerHTML = `<form class="modalbox member-form" onsubmit="event.preventDefault();submitMemberForm()" autocomplete="off"><button type="button" class="kt-close" aria-label="${esc(t('Sluiten'))}" onclick="closeMemberForm()">×</button><div class="eyebrow">${esc(m.name)}</div><h2>${esc(t('Medewerker aanmaken'))}</h2>
@@ -1757,7 +1822,7 @@ function editMemberLogin(mapId, userId) {
     modal = document.createElement('div');
     modal.className = 'modal';
     modal.id = 'memberModal';
-    modal.addEventListener('click', e => e.target === modal && closeMemberForm());
+    // Geen sluiten bij een klik naast het venster: dan zou ingevuld werk verdwijnen (× of Annuleren sluit).
     document.body.appendChild(modal);
   }
   modal.innerHTML = `<form class="modalbox member-form" onsubmit="event.preventDefault();submitMemberLogin('${escJs(m.id)}','${escJs(x.userId)}')" autocomplete="off"><button type="button" class="kt-close" aria-label="${esc(t('Sluiten'))}" onclick="closeMemberForm()">×</button><div class="eyebrow">${esc(m.name)}</div><h2>${esc(x.name || memberLoginLabel(x.email))}</h2>

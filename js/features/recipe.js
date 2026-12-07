@@ -38,6 +38,14 @@ function closeSourceModal() {
   $('sourceImage').removeAttribute('src');
 }
 
+// Regel boven de titel: in welke categorie(ën) het recept staat. Teamrecept: de naam van het team en de
+// categorieën in dat team (recipeTeamCats); eigen recept: je eigen categorieën (recipeOwnCats).
+function recipeEyebrow(r, own) {
+  if (r.teamId) return [r.category || 'Keukenteam', ...recipeTeamCats(r)].join(' · ');
+  if (own) return recipeOwnCats(r).join(' · ');
+  return r.category || 'Gedeeld recept';
+}
+
 function openRecipe(id, context = 'library') {
   // Alleen vanuit een lijst onthouden (niet als je van het ene recept naar het andere gaat).
   if (!$('detail')?.classList.contains('active')) recipeReturnScroll = window.scrollY;
@@ -138,7 +146,7 @@ function openRecipe(id, context = 'library') {
     ${r.photo ? `<img class="rp-photo" src="${esc(r.photo)}" alt="">` : ''}
     <header class="rp-head">
       ${own && r.concept ? `<div class="concept-banner"><span class="concept-label">${esc(t('Concept'))}</span><span class="concept-banner-text">${esc(t('Dit recept is een concept. Controleer het en keur het goed; daarna kun je het delen, printen en exporteren.'))}</span><span class="concept-bar-actions"><button type="button" class="btn small gold" onclick="approveConceptRecipe('${rid}')">${esc(t('Goedkeuren'))}</button><button type="button" class="btn small" onclick="editRecipe('${rid}')">${esc(t('Bewerken'))}</button></span></div>` : ''}
-      <div class="eyebrow">${esc(r.category || (own ? 'Eigen recepten' : 'Gedeeld recept'))}</div>
+      <div class="eyebrow">${esc(recipeEyebrow(r, own))}</div>
       <h1 class="rp-title">${esc(r.title)}</h1>
       ${meta.length ? `<p class="rp-meta">${meta.map(x => '<span>' + x + '</span>').join(' · ')}</p>` : ''}
       ${own ? '' : r.example ? '<p class="rp-note">Voorbeeldrecept. Zo ziet een recept er in Savour uit.</p>' : r.linkSlug ? `<p class="rp-note rp-note-link">${icon('share', { size: 16 })}<span>${r.allowCopy ? 'Gedeeld recept. Voeg het toe aan je eigen recepten om het aan te passen.' : 'Gedeeld recept. Je kunt het bekijken, omrekenen en printen; alleen de maker kan het aanpassen.'}</span></p>` : `<p class="rp-note">Gedeeld door een gebruiker. Alleen de maker van het recept kan het bewerken.</p>`}

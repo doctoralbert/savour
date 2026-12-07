@@ -29,19 +29,55 @@ function mountEditorInline() {
 }
 
 // team: het keukenteam van het recept; dan de categorieën van dat team (js/features/shared-maps.js), met
-// "Geen categorie" als lege keuze.
-function renderEditorCategories(selected, team = null) {
+// "Geen categorie" als lege keuze. extra: de andere categorieën waar het recept ook in staat.
+function renderEditorCategories(selected, team = null, extra = []) {
   if (team) {
     const opts = [['', t('Geen categorie')], ...teamCategories(team).map(c => [c, c])];
     $('fCategory').innerHTML = opts
       .map(([v, l]) => `<option value="${esc(v)}" ${v === selected ? 'selected' : ''}>${esc(l)}</option>`)
       .join('');
+    $('fCategory').dataset.team = team.id;
+    renderEditorTeamExtras(extra);
     return;
   }
+  delete $('fCategory').dataset.team;
   let vals = [...new Set(['Eigen recepten', ...categories])];
   $('fCategory').innerHTML = vals
     .map(c => `<option value="${esc(c)}" ${c === selected ? 'selected' : ''}>${esc(c)}</option>`)
     .join('');
+  renderEditorTeamExtras(extra);
+}
+
+// "Ook in" met de andere categorieën, zodat een recept in meer categorieën kan staan: bij een teamrecept die
+// van het team (supabase/2026-12-07-teamrecept-meer-categorieen.sql), anders je eigen
+// (supabase/2026-12-08-eigen-recept-meer-categorieen.sql). checked: de aangevinkte; zonder argument blijven de
+// huidige vinkjes staan (na het kiezen van een andere hoofdcategorie).
+function renderEditorTeamExtras(checked) {
+  const box = $('fTeamCats');
+  if (!box) return;
+  const team = $('fCategory').dataset.team ? findSharedMap($('fCategory').dataset.team) : null;
+  const main = $('fCategory').value;
+  const on = checked || editorTeamExtras();
+  const others = team
+    ? teamCategoryListReady && main
+      ? teamCategories(team).filter(c => c !== main)
+      : []
+    : ownCategoryListReady && main && main !== 'Eigen recepten'
+      ? categories.filter(c => c !== main && c !== 'Eigen recepten')
+      : [];
+  box.hidden = !others.length;
+  box.innerHTML = others.length
+    ? `<span class="muted">${esc(t('Ook in'))}</span>${others
+        .map(
+          c =>
+            `<label class="team-extra-cat"><input type="checkbox" value="${esc(c)}"${on.includes(c) ? ' checked' : ''}> ${esc(c)}</label>`
+        )
+        .join('')}`
+    : '';
+}
+
+function editorTeamExtras() {
+  return [...document.querySelectorAll('#fTeamCats input:checked')].map(x => x.value);
 }
 
 function previewPhoto(input) {
@@ -262,8 +298,8 @@ function fillEditor(r, title = 'Nieuw recept') {
   $('fTitle').value = r?.title || '';
   $('fYield').value = r?.yield || '';
   const team = r?.teamId ? findSharedMap(r.teamId) : null;
-  if (team) renderEditorCategories(r.teamCategory || '', team);
-  else renderEditorCategories(r?.category || 'Eigen recepten');
+  if (team) renderEditorCategories(r.teamCategory || '', team, recipeTeamCats(r).slice(1));
+  else renderEditorCategories(r?.category || 'Eigen recepten', null, r?.extraCategories || []);
   // Trefwoordvoorstel alleen bij een nieuw recept; een bestaand recept houdt zijn categorie.
   $('fCategory').dataset.manual = r?.id ? '1' : '';
   $('fCategory').dataset.base = r?.category || 'Eigen recepten';
@@ -400,15 +436,19 @@ function persistRecipe(approve = false) {
       // Recept van een keukenteam: geen persoonlijke categorie, en bewaren mag via de rechten in het team.
       const teamId = old?.teamId || null;
       let categoryId = null;
+      // Ook in: de andere eigen categorieën als id's (supabase/2026-12-08-eigen-recept-meer-categorieen.sql).
+      let extraIds = [];
       if (!teamId && categoryName && categoryName !== 'Eigen recepten') {
-        const { data: cat, error } = await supabaseClient
+        const extras = editorTeamExtras().filter(c => c !== categoryName);
+        const { data: cats, error } = await supabaseClient
           .from('categories')
-          .select('id')
+          .select('id,name')
           .eq('user_id', currentUser.id)
-          .eq('name', categoryName)
-          .maybeSingle();
+          .in('name', [categoryName, ...extras]);
         if (error) throw error;
-        categoryId = cat?.id || null;
+        const idOf = n => (cats || []).find(c => c.name === n)?.id || null;
+        categoryId = idOf(categoryName);
+        extraIds = [...new Set(extras.map(idOf).filter(Boolean))].slice(0, 20);
       }
       let photo = old?.photo || window.__aiImportedPhoto || '';
       const file = $('fPhoto').files[0];
@@ -424,9 +464,17 @@ function persistRecipe(approve = false) {
         };
         if (teamId) {
           delete payload.category_id;
-          // Categorie binnen het keukenteam (supabase/2026-12-06-keukenteam-categorieen.sql).
+          // Categorie binnen het keukenteam (supabase/2026-12-06-keukenteam-categorieen.sql), en alle
+          // categorieën als lijst, de hoofdcategorie eerst (2026-12-07-teamrecept-meer-categorieen.sql).
           payload.team_category = $('fCategory').value || null;
+          if (teamCategoryListReady) {
+            const all = payload.team_category
+              ? [...new Set([payload.team_category, ...editorTeamExtras()])].slice(0, 20)
+              : [];
+            payload.team_categories = all.length ? all : null;
+          }
         }
+        if (!teamId && ownCategoryListReady) payload.extra_category_ids = extraIds.length ? extraIds : null;
         if (approve && old?.concept) payload.status = null;
         let result = currentId
           ? teamId
@@ -437,7 +485,12 @@ function persistRecipe(approve = false) {
               .insert({ ...payload, user_id: currentUser.id })
               .select('id')
               .single();
-        // Zonder de SQL van de teamcategorieën: bewaren zonder categorie, zoals voorheen.
+        // Zonder de SQL van meer categorieën: alleen de hoofdcategorie; zonder de SQL van de teamcategorieën:
+        // bewaren zonder categorie, zoals voorheen.
+        if (result.error && teamId && /team_categories/.test(result.error.message || '')) {
+          delete payload.team_categories;
+          result = await supabaseClient.from('recipes').update(payload).eq('id', currentId).eq('team_id', teamId);
+        }
         if (result.error && teamId && /team_category/.test(result.error.message || '')) {
           delete payload.team_category;
           result = await supabaseClient.from('recipes').update(payload).eq('id', currentId).eq('team_id', teamId);

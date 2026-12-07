@@ -2654,6 +2654,29 @@ html body #appShell#appShell#appShell .savour-v13-list {
   gap: 6px;
   flex-wrap: wrap;
 }
+/* Editor, teamrecept: "Ook in" met de andere categorieën (een recept kan in meer categorieën staan). */
+.team-extra-cats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin-top: 8px;
+  font-size: 14px;
+}
+.team-extra-cats[hidden] {
+  display: none;
+}
+.team-extra-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.team-extra-cat input {
+  width: auto;
+  margin: 0;
+  accent-color: var(--sv-gold, #e8ca8d);
+}
 .kt-cat-chips button svg {
   vertical-align: -2px;
   margin-right: 4px;

@@ -1,5 +1,12 @@
 // Receptcategorieën beheren.
 
+// Alle eigen categorieën van een recept: de hoofdcategorie eerst, dan "Ook in"
+// (supabase/2026-12-08-eigen-recept-meer-categorieen.sql). Voor teamrecepten: recipeTeamCats.
+function recipeOwnCats(r) {
+  if (!r) return [];
+  return [...new Set([r.category || 'Eigen recepten', ...(r.extraCategories || [])])];
+}
+
 function renderCategories() {
   if (!currentUser) return;
   const el = $('categoryPageList');
@@ -13,7 +20,7 @@ function renderCategories() {
       ? cats
           .map(
             c =>
-              `<div class="category-page-item"><div><b>${esc(c)}</b><small>${list.filter(r => r.teamCategory === c).length} ${esc(t('recepten'))}</small></div><div class="category-page-actions"><button class="btn small" onclick="filterCat('${escJs(c)}')">${esc(t('Bekijken'))}</button></div></div>`
+              `<div class="category-page-item"><div><b>${esc(c)}</b><small>${list.filter(r => recipeTeamCats(r).includes(c)).length} ${esc(t('recepten'))}</small></div><div class="category-page-actions"><button class="btn small" onclick="filterCat('${escJs(c)}')">${esc(t('Bekijken'))}</button></div></div>`
           )
           .join('')
       : `<div class="empty">${esc(t('Nog geen categorieën in dit keukenteam.'))}</div>`;
@@ -29,7 +36,7 @@ function renderCategories() {
       ? categories
           .map(
             c =>
-              `<div class="category-page-item"><div><b>${esc(c)}</b><small>${recipes.filter(r => r.category === c).length} recepten</small>${
+              `<div class="category-page-item"><div><b>${esc(c)}</b><small>${recipes.filter(r => recipeOwnCats(r).includes(c)).length} recepten</small>${
                 keywordsOf(c).length
                   ? `<div class="category-keywords" translate="no">${keywordsOf(c)
                       .map(k => `<span>${esc(k)}</span>`)
