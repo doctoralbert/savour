@@ -322,6 +322,9 @@ async function startDatabaseSession(user) {
       }
       refreshSidebar();
       updateProfileHeader();
+      // De bibliotheek staat klaar: meteen tonen. Uitnodigingen, de terugkeer van Stripe en de rest hieronder lopen
+      // daarna; anders blijft het laadscherm staan tot alles klaar is (2026-12-07, merkbaar trager met veel recepten).
+      document.body.classList.remove('auth-restoring', 'auth-booting');
       // Kwam de gebruiker binnen via een gedeelde receptlink (/r/...)? Dan dat recept openen (alleen-lezen).
       if (window.__publicRecipeRoute) await openLinkRecipe(window.__publicRecipeRoute);
       // Kwam de gebruiker binnen via een uitnodigingslink? Dan nu lid worden en de map openen.
