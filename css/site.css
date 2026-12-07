@@ -5811,7 +5811,7 @@ html .site.site .site-mm span.site-mm-logo {
     visibility: hidden;
   }
   .hd {
-    --hl-d: 18s;
+    --hl-d: 20s;
     --hl-bg: #0b1112;
     --hl-bar: #0f1617;
     --hl-ink: #f1ece2;
@@ -5832,7 +5832,7 @@ html .site.site .site-mm span.site-mm-logo {
   }
   /* Telefoon: kleuren uit de app (donker; licht hieronder). */
   .hl {
-    --hl-d: 18s;
+    --hl-d: 20s;
     --a-bg: radial-gradient(circle at 75% 0, #1a2521 0, #060a0b 38%, #030506 100%);
     --a-ink: #f2eee4;
     --a-meta: #b9beb7;
@@ -5900,7 +5900,7 @@ html .site.site .site-mm span.site-mm-logo {
     --a-tap: rgba(138, 106, 34, 0.3);
   }
   .hd-wrap {
-    --hl-d: 18s;
+    --hl-d: 20s;
     position: absolute;
     inset: 10px;
     display: block;
@@ -6273,7 +6273,7 @@ html .site.site .site-mm span.site-mm-logo {
   .hl-chips {
     display: grid;
     grid-template-columns: repeat(5, 1fr) 1.15fr;
-    gap: 0.8cqw;
+    gap: 0 0.8cqw;
     margin-top: 2.13cqw;
     padding-bottom: 8.27cqw;
     border-bottom: 1px solid var(--a-line);
@@ -6291,10 +6291,75 @@ html .site.site .site-mm span.site-mm-logo {
     font-size: 3.2cqw;
     font-weight: 600;
   }
-  .hl-chips span:last-child {
-    justify-items: end;
+  .hl-chips .hl-own {
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.53cqw;
     padding-right: 1.87cqw;
     color: var(--a-meta);
+    animation: hl-own var(--hl-d) infinite;
+  }
+  .hl-own b {
+    color: var(--a-ink);
+    font-weight: 600;
+  }
+  /* Na het omrekenen: "× 4  ↺ Origineel" onder de knoppen (de rest schuift 34 px op, zoals in de app). */
+  .hl-fx {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 2.13cqw;
+    height: 0;
+    overflow: hidden;
+    animation: hl-fx var(--hl-d) infinite;
+  }
+  .hl-fx > * {
+    flex: none;
+    margin-top: 3.73cqw;
+  }
+  .hl-fx b {
+    color: var(--a-gold);
+    font-size: 3.73cqw;
+    font-weight: 600;
+  }
+  .hl-fx span {
+    display: flex;
+    align-items: center;
+    gap: 1.07cqw;
+    padding: 0 2.13cqw;
+    color: var(--a-meta);
+    font-size: 3.73cqw;
+  }
+  .hl-fx svg {
+    width: 4.27cqw;
+    height: 4.27cqw;
+  }
+  /* Hoeveelheden bij 1× en bij 4×: de andere staat op lettergrootte 0. --fs is de grootte op die plek. */
+  .hl {
+    --fs: 4cqw;
+  }
+  .hl-cook li {
+    --fs: 4.8cqw;
+  }
+  .hl-own {
+    --fs: 4.27cqw;
+  }
+  .hl-x4 {
+    font-size: 0;
+    animation: hl-x4 var(--hl-d) infinite;
+  }
+  .hl-x1 {
+    animation: hl-x1 var(--hl-d) infinite;
+  }
+  .hl-meta .hl-x4 {
+    color: var(--a-gold);
+    font-weight: 600;
+  }
+  /* Laptop: dezelfde vinkjes, tegelijk met de telefoon. */
+  .hd-cols ul li::before {
+    box-sizing: border-box;
   }
   :is(.hl-recipe, .hl-cook) em {
     display: block;
@@ -6372,7 +6437,7 @@ html .site.site .site-mm span.site-mm-logo {
     height: 4.8cqw;
   }
   /* Een tik van de kok: een gouden kring op de plek waar de vinger komt. */
-  :is(.hl-go, .hl-cookbtn, .hl-close, .hl .hl-back, .hl-cook .hl-cb)::after {
+  :is(.hl-cookbtn, .hl-close, .hl .hl-back, .hl-cook .hl-own, .hl-cook .hl-cb)::after {
     content: '';
     position: absolute;
     left: 50%;
@@ -6385,9 +6450,6 @@ html .site.site .site-mm span.site-mm-logo {
     opacity: 0;
     pointer-events: none;
     animation: hl-tap var(--hl-d) infinite;
-  }
-  .hl-go::after {
-    left: 40%;
   }
   /* ---- Laptop: zoeken in de echte bibliotheek (posities uit de schermafbeelding, 1cqw = 14,4 px) ---- */
   .hd-lib {
@@ -6749,9 +6811,10 @@ html .site.site .site-mm span.site-mm-logo {
     display: none;
   }
 }
-/* Tijdlijn (18 s): 0–5% bibliotheek · 5–15% laptop typt "Beurre blanc" · 18% lijst gefilterd · 23% klik, 24,5% recept
-   op de laptop · 27% telefoon tikt het recept aan · 32% tik op Kookmodus · 37, 41, 45, 49, 53, 57% ingrediënten afvinken ·
-   61% Kookmodus sluiten · 65,5% Terug op de telefoon · 70% Terug op de laptop · tot 100% rustig de bibliotheek. */
+/* Tijdlijn (20 s): 0–4% bibliotheek · 5–14% laptop typt "Beurre blanc" · 16,5% lijst gefilterd · 21% klik:
+   22.5% laptop en telefoon openen samen het recept · 27% tik op Kookmodus · 32% tik op Eigen factor, 4× ·
+   37, 41, 45, 49, 53, 57% afvinken (telefoon en laptop tegelijk) · 61% Kookmodus sluiten · 65% Terug op de
+   telefoon · 71% Terug op de laptop · tot 100% rustig de bibliotheek. */
 @keyframes hd-find {
   0%,
   3.9% {
@@ -6772,7 +6835,7 @@ html .site.site .site-mm span.site-mm-logo {
     clip-path: inset(0 100% 0 0);
     animation-timing-function: steps(12, end);
   }
-  15%,
+  14%,
   100% {
     clip-path: inset(0 0 0 0);
   }
@@ -6780,21 +6843,21 @@ html .site.site .site-mm span.site-mm-logo {
 @keyframes hd-caret {
   0%,
   3.9%,
-  18%,
+  17%,
   100% {
     opacity: 0;
   }
   4%,
-  17.9% {
+  16.9% {
     opacity: 1;
   }
 }
 @keyframes hd-filter {
   0%,
-  17% {
+  15.5% {
     opacity: 0;
   }
-  18.5%,
+  16.5%,
   71.9% {
     opacity: 1;
   }
@@ -6805,30 +6868,30 @@ html .site.site .site-mm span.site-mm-logo {
 }
 @keyframes hd-row {
   0%,
-  20% {
+  19% {
     background: transparent;
   }
-  21.5%,
-  24% {
+  20%,
+  22.4% {
     background: rgba(232, 202, 141, 0.12);
   }
-  25%,
+  22.5%,
   100% {
     background: transparent;
   }
 }
 @keyframes hd-show {
   0%,
-  23.9% {
+  22.4% {
     opacity: 0;
     transform: translateY(1.2cqw);
   }
-  25%,
-  70.9% {
+  23.1%,
+  71.9% {
     opacity: 1;
     transform: none;
   }
-  71%,
+  72%,
   100% {
     opacity: 0;
     transform: none;
@@ -6841,22 +6904,22 @@ html .site.site .site-mm span.site-mm-logo {
     top: 47cqw;
   }
   7%,
-  16% {
+  15% {
     left: 24cqw;
     top: 22.4cqw;
   }
-  21%,
-  24% {
+  19%,
+  21.5% {
     left: 13cqw;
     top: 38.5cqw;
   }
-  31%,
+  28%,
   64% {
     left: 46cqw;
     top: 36cqw;
   }
-  68.5%,
-  71% {
+  69%,
+  71.5% {
     left: 4.8cqw;
     top: 8.3cqw;
   }
@@ -6873,22 +6936,22 @@ html .site.site .site-mm span.site-mm-logo {
     transform: none;
   }
   4%,
-  22.5% {
+  20.5% {
     opacity: 1;
     transform: none;
   }
-  23% {
+  21% {
     transform: scale(0.8);
   }
-  24%,
-  69.5% {
+  22%,
+  70.5% {
     opacity: 1;
     transform: none;
   }
-  70% {
+  71% {
     transform: scale(0.8);
   }
-  71%,
+  72%,
   76% {
     opacity: 1;
     transform: none;
@@ -6902,50 +6965,50 @@ html .site.site .site-mm span.site-mm-logo {
 /* Telefoon: schermen wisselen meteen, zoals in de app. */
 @keyframes hl-lib {
   0%,
-  27.9% {
+  22.4% {
     visibility: visible;
   }
-  28%,
-  65.9% {
+  22.5%,
+  66.4% {
     visibility: hidden;
   }
-  66%,
+  66.5%,
   100% {
     visibility: visible;
   }
 }
 @keyframes hl-rec {
   0%,
-  27.9% {
+  22.4% {
     visibility: hidden;
   }
-  28%,
-  32.9% {
+  22.5%,
+  28.4% {
     visibility: visible;
   }
-  33%,
-  61.9% {
+  28.5%,
+  62.4% {
     visibility: hidden;
   }
-  62%,
-  65.9% {
+  62.5%,
+  66.4% {
     visibility: visible;
   }
-  66%,
+  66.5%,
   100% {
     visibility: hidden;
   }
 }
 @keyframes hl-cook {
   0%,
-  32.9% {
+  28.4% {
     visibility: hidden;
   }
-  33%,
-  61.9% {
+  28.5%,
+  62.4% {
     visibility: visible;
   }
-  62%,
+  62.5%,
   100% {
     visibility: hidden;
   }
@@ -6953,16 +7016,76 @@ html .site.site .site-mm span.site-mm-logo {
 /* In de kookmodus verdwijnen de balk bovenin en het menu onderin. */
 @keyframes hl-chrome {
   0%,
-  32.9% {
+  28.4% {
     visibility: visible;
   }
-  33%,
-  61.9% {
+  28.5%,
+  62.4% {
     visibility: hidden;
   }
-  62%,
+  62.5%,
   100% {
     visibility: visible;
+  }
+}
+/* Omgerekend naar 4× van het tikken op Eigen factor tot terug in de bibliotheek. */
+@keyframes hl-x1 {
+  0%,
+  33.4% {
+    font-size: var(--fs);
+  }
+  33.5%,
+  66.4% {
+    font-size: 0;
+  }
+  66.5%,
+  100% {
+    font-size: var(--fs);
+  }
+}
+@keyframes hl-x4 {
+  0%,
+  33.4% {
+    font-size: 0;
+  }
+  33.5%,
+  66.4% {
+    font-size: var(--fs);
+  }
+  66.5%,
+  100% {
+    font-size: 0;
+  }
+}
+@keyframes hl-fx {
+  0%,
+  33.4% {
+    height: 0;
+  }
+  33.5%,
+  66.4% {
+    height: 9.07cqw;
+  }
+  66.5%,
+  100% {
+    height: 0;
+  }
+}
+@keyframes hl-own {
+  0%,
+  33.4% {
+    background: var(--a-btn);
+    color: var(--a-meta);
+  }
+  33.5%,
+  66.4% {
+    background: transparent;
+    color: var(--a-gold);
+  }
+  66.5%,
+  100% {
+    background: var(--a-btn);
+    color: var(--a-meta);
   }
 }
 /* Een tik: kort een gouden kring. Het moment staat in animation-delay (deel van de ronde). */
@@ -6985,35 +7108,35 @@ html .site.site .site-mm span.site-mm-logo {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hl-go::after {
-    animation-delay: 4.86s;
-  }
   .hl-cookbtn::after {
-    animation-delay: 5.76s;
+    animation-delay: 5.4s;
+  }
+  .hl-cook .hl-own::after {
+    animation-delay: 6.4s;
   }
   .hl-close::after {
-    animation-delay: 10.98s;
+    animation-delay: 12.2s;
   }
   .hl .hl-recipe .hl-back::after {
-    animation-delay: 11.79s;
+    animation-delay: 13s;
   }
   .hl-cook .hl-k1 .hl-cb::after {
-    animation-delay: 6.66s;
+    animation-delay: 7.4s;
   }
   .hl-cook .hl-k2 .hl-cb::after {
-    animation-delay: 7.38s;
+    animation-delay: 8.2s;
   }
   .hl-cook .hl-k3 .hl-cb::after {
-    animation-delay: 8.1s;
+    animation-delay: 9s;
   }
   .hl-cook .hl-k4 .hl-cb::after {
-    animation-delay: 8.82s;
+    animation-delay: 9.8s;
   }
   .hl-cook .hl-k5 .hl-cb::after {
-    animation-delay: 9.54s;
+    animation-delay: 10.6s;
   }
   .hl-cook .hl-k6 .hl-cb::after {
-    animation-delay: 10.26s;
+    animation-delay: 11.4s;
   }
   .hl .hl-k1 .hl-cb {
     animation: hl-c1 var(--hl-d) infinite;
@@ -7021,11 +7144,23 @@ html .site.site .site-mm span.site-mm-logo {
   .hl .hl-k1 > span {
     animation: hl-s1 var(--hl-d) infinite;
   }
+  .hd-cols .hd-k1::before {
+    animation: hd-c1 var(--hl-d) infinite;
+  }
+  .hd-cols .hd-k1 > span {
+    animation: hl-s1d var(--hl-d) infinite;
+  }
   .hl .hl-k2 .hl-cb {
     animation: hl-c2 var(--hl-d) infinite;
   }
   .hl .hl-k2 > span {
     animation: hl-s2 var(--hl-d) infinite;
+  }
+  .hd-cols .hd-k2::before {
+    animation: hd-c2 var(--hl-d) infinite;
+  }
+  .hd-cols .hd-k2 > span {
+    animation: hl-s2d var(--hl-d) infinite;
   }
   .hl .hl-k3 .hl-cb {
     animation: hl-c3 var(--hl-d) infinite;
@@ -7033,11 +7168,23 @@ html .site.site .site-mm span.site-mm-logo {
   .hl .hl-k3 > span {
     animation: hl-s3 var(--hl-d) infinite;
   }
+  .hd-cols .hd-k3::before {
+    animation: hd-c3 var(--hl-d) infinite;
+  }
+  .hd-cols .hd-k3 > span {
+    animation: hl-s3d var(--hl-d) infinite;
+  }
   .hl .hl-k4 .hl-cb {
     animation: hl-c4 var(--hl-d) infinite;
   }
   .hl .hl-k4 > span {
     animation: hl-s4 var(--hl-d) infinite;
+  }
+  .hd-cols .hd-k4::before {
+    animation: hd-c4 var(--hl-d) infinite;
+  }
+  .hd-cols .hd-k4 > span {
+    animation: hl-s4d var(--hl-d) infinite;
   }
   .hl .hl-k5 .hl-cb {
     animation: hl-c5 var(--hl-d) infinite;
@@ -7045,191 +7192,467 @@ html .site.site .site-mm span.site-mm-logo {
   .hl .hl-k5 > span {
     animation: hl-s5 var(--hl-d) infinite;
   }
+  .hd-cols .hd-k5::before {
+    animation: hd-c5 var(--hl-d) infinite;
+  }
+  .hd-cols .hd-k5 > span {
+    animation: hl-s5d var(--hl-d) infinite;
+  }
   .hl .hl-k6 .hl-cb {
     animation: hl-c6 var(--hl-d) infinite;
   }
   .hl .hl-k6 > span {
     animation: hl-s6 var(--hl-d) infinite;
   }
+  .hd-cols .hd-k6::before {
+    animation: hd-c6 var(--hl-d) infinite;
+  }
+  .hd-cols .hd-k6 > span {
+    animation: hl-s6d var(--hl-d) infinite;
+  }
 }
 @keyframes hl-c1 {
   0%,
-  37.3%,
-  67%,
-  100% {
+  37.3% {
     background: transparent;
     border-color: var(--a-cb);
     box-shadow: none;
   }
   37.4%,
-  66.9% {
+  66.4% {
     background: var(--a-cb-on);
     border-color: var(--a-cb-on);
     box-shadow: inset 0 0 0 0.8cqw var(--a-cb-ring);
+  }
+  66.5%,
+  100% {
+    background: transparent;
+    border-color: var(--a-cb);
+    box-shadow: none;
   }
 }
 @keyframes hl-s1 {
   0%,
-  37.3%,
-  67%,
-  100% {
+  37.3% {
     opacity: 1;
     text-decoration-line: none;
   }
   37.4%,
-  66.9% {
+  66.4% {
     opacity: 0.45;
     text-decoration-line: line-through;
+  }
+  66.5%,
+  100% {
+    opacity: 1;
+    text-decoration-line: none;
+  }
+}
+@keyframes hd-c1 {
+  0%,
+  37.3% {
+    background: transparent;
+    border-color: var(--hl-btn-line);
+    box-shadow: none;
+  }
+  37.4%,
+  71.9% {
+    background: var(--hl-gold);
+    border-color: var(--hl-gold);
+    box-shadow: inset 0 0 0 0.22cqw var(--hl-bg);
+  }
+  72%,
+  100% {
+    background: transparent;
+    border-color: var(--hl-btn-line);
+    box-shadow: none;
+  }
+}
+@keyframes hl-s1d {
+  0%,
+  37.3% {
+    opacity: 1;
+    text-decoration-line: none;
+  }
+  37.4%,
+  71.9% {
+    opacity: 0.45;
+    text-decoration-line: line-through;
+  }
+  72%,
+  100% {
+    opacity: 1;
+    text-decoration-line: none;
   }
 }
 @keyframes hl-c2 {
   0%,
-  41.3%,
-  67%,
-  100% {
+  41.3% {
     background: transparent;
     border-color: var(--a-cb);
     box-shadow: none;
   }
   41.4%,
-  66.9% {
+  66.4% {
     background: var(--a-cb-on);
     border-color: var(--a-cb-on);
     box-shadow: inset 0 0 0 0.8cqw var(--a-cb-ring);
+  }
+  66.5%,
+  100% {
+    background: transparent;
+    border-color: var(--a-cb);
+    box-shadow: none;
   }
 }
 @keyframes hl-s2 {
   0%,
-  41.3%,
-  67%,
-  100% {
+  41.3% {
     opacity: 1;
     text-decoration-line: none;
   }
   41.4%,
-  66.9% {
+  66.4% {
     opacity: 0.45;
     text-decoration-line: line-through;
+  }
+  66.5%,
+  100% {
+    opacity: 1;
+    text-decoration-line: none;
+  }
+}
+@keyframes hd-c2 {
+  0%,
+  41.3% {
+    background: transparent;
+    border-color: var(--hl-btn-line);
+    box-shadow: none;
+  }
+  41.4%,
+  71.9% {
+    background: var(--hl-gold);
+    border-color: var(--hl-gold);
+    box-shadow: inset 0 0 0 0.22cqw var(--hl-bg);
+  }
+  72%,
+  100% {
+    background: transparent;
+    border-color: var(--hl-btn-line);
+    box-shadow: none;
+  }
+}
+@keyframes hl-s2d {
+  0%,
+  41.3% {
+    opacity: 1;
+    text-decoration-line: none;
+  }
+  41.4%,
+  71.9% {
+    opacity: 0.45;
+    text-decoration-line: line-through;
+  }
+  72%,
+  100% {
+    opacity: 1;
+    text-decoration-line: none;
   }
 }
 @keyframes hl-c3 {
   0%,
-  45.3%,
-  67%,
-  100% {
+  45.3% {
     background: transparent;
     border-color: var(--a-cb);
     box-shadow: none;
   }
   45.4%,
-  66.9% {
+  66.4% {
     background: var(--a-cb-on);
     border-color: var(--a-cb-on);
     box-shadow: inset 0 0 0 0.8cqw var(--a-cb-ring);
+  }
+  66.5%,
+  100% {
+    background: transparent;
+    border-color: var(--a-cb);
+    box-shadow: none;
   }
 }
 @keyframes hl-s3 {
   0%,
-  45.3%,
-  67%,
-  100% {
+  45.3% {
     opacity: 1;
     text-decoration-line: none;
   }
   45.4%,
-  66.9% {
+  66.4% {
     opacity: 0.45;
     text-decoration-line: line-through;
+  }
+  66.5%,
+  100% {
+    opacity: 1;
+    text-decoration-line: none;
+  }
+}
+@keyframes hd-c3 {
+  0%,
+  45.3% {
+    background: transparent;
+    border-color: var(--hl-btn-line);
+    box-shadow: none;
+  }
+  45.4%,
+  71.9% {
+    background: var(--hl-gold);
+    border-color: var(--hl-gold);
+    box-shadow: inset 0 0 0 0.22cqw var(--hl-bg);
+  }
+  72%,
+  100% {
+    background: transparent;
+    border-color: var(--hl-btn-line);
+    box-shadow: none;
+  }
+}
+@keyframes hl-s3d {
+  0%,
+  45.3% {
+    opacity: 1;
+    text-decoration-line: none;
+  }
+  45.4%,
+  71.9% {
+    opacity: 0.45;
+    text-decoration-line: line-through;
+  }
+  72%,
+  100% {
+    opacity: 1;
+    text-decoration-line: none;
   }
 }
 @keyframes hl-c4 {
   0%,
-  49.3%,
-  67%,
-  100% {
+  49.3% {
     background: transparent;
     border-color: var(--a-cb);
     box-shadow: none;
   }
   49.4%,
-  66.9% {
+  66.4% {
     background: var(--a-cb-on);
     border-color: var(--a-cb-on);
     box-shadow: inset 0 0 0 0.8cqw var(--a-cb-ring);
+  }
+  66.5%,
+  100% {
+    background: transparent;
+    border-color: var(--a-cb);
+    box-shadow: none;
   }
 }
 @keyframes hl-s4 {
   0%,
-  49.3%,
-  67%,
-  100% {
+  49.3% {
     opacity: 1;
     text-decoration-line: none;
   }
   49.4%,
-  66.9% {
+  66.4% {
     opacity: 0.45;
     text-decoration-line: line-through;
+  }
+  66.5%,
+  100% {
+    opacity: 1;
+    text-decoration-line: none;
+  }
+}
+@keyframes hd-c4 {
+  0%,
+  49.3% {
+    background: transparent;
+    border-color: var(--hl-btn-line);
+    box-shadow: none;
+  }
+  49.4%,
+  71.9% {
+    background: var(--hl-gold);
+    border-color: var(--hl-gold);
+    box-shadow: inset 0 0 0 0.22cqw var(--hl-bg);
+  }
+  72%,
+  100% {
+    background: transparent;
+    border-color: var(--hl-btn-line);
+    box-shadow: none;
+  }
+}
+@keyframes hl-s4d {
+  0%,
+  49.3% {
+    opacity: 1;
+    text-decoration-line: none;
+  }
+  49.4%,
+  71.9% {
+    opacity: 0.45;
+    text-decoration-line: line-through;
+  }
+  72%,
+  100% {
+    opacity: 1;
+    text-decoration-line: none;
   }
 }
 @keyframes hl-c5 {
   0%,
-  53.3%,
-  67%,
-  100% {
+  53.3% {
     background: transparent;
     border-color: var(--a-cb);
     box-shadow: none;
   }
   53.4%,
-  66.9% {
+  66.4% {
     background: var(--a-cb-on);
     border-color: var(--a-cb-on);
     box-shadow: inset 0 0 0 0.8cqw var(--a-cb-ring);
+  }
+  66.5%,
+  100% {
+    background: transparent;
+    border-color: var(--a-cb);
+    box-shadow: none;
   }
 }
 @keyframes hl-s5 {
   0%,
-  53.3%,
-  67%,
-  100% {
+  53.3% {
     opacity: 1;
     text-decoration-line: none;
   }
   53.4%,
-  66.9% {
+  66.4% {
     opacity: 0.45;
     text-decoration-line: line-through;
+  }
+  66.5%,
+  100% {
+    opacity: 1;
+    text-decoration-line: none;
+  }
+}
+@keyframes hd-c5 {
+  0%,
+  53.3% {
+    background: transparent;
+    border-color: var(--hl-btn-line);
+    box-shadow: none;
+  }
+  53.4%,
+  71.9% {
+    background: var(--hl-gold);
+    border-color: var(--hl-gold);
+    box-shadow: inset 0 0 0 0.22cqw var(--hl-bg);
+  }
+  72%,
+  100% {
+    background: transparent;
+    border-color: var(--hl-btn-line);
+    box-shadow: none;
+  }
+}
+@keyframes hl-s5d {
+  0%,
+  53.3% {
+    opacity: 1;
+    text-decoration-line: none;
+  }
+  53.4%,
+  71.9% {
+    opacity: 0.45;
+    text-decoration-line: line-through;
+  }
+  72%,
+  100% {
+    opacity: 1;
+    text-decoration-line: none;
   }
 }
 @keyframes hl-c6 {
   0%,
-  57.3%,
-  67%,
-  100% {
+  57.3% {
     background: transparent;
     border-color: var(--a-cb);
     box-shadow: none;
   }
   57.4%,
-  66.9% {
+  66.4% {
     background: var(--a-cb-on);
     border-color: var(--a-cb-on);
     box-shadow: inset 0 0 0 0.8cqw var(--a-cb-ring);
   }
+  66.5%,
+  100% {
+    background: transparent;
+    border-color: var(--a-cb);
+    box-shadow: none;
+  }
 }
 @keyframes hl-s6 {
   0%,
-  57.3%,
-  67%,
-  100% {
+  57.3% {
     opacity: 1;
     text-decoration-line: none;
   }
   57.4%,
-  66.9% {
+  66.4% {
     opacity: 0.45;
     text-decoration-line: line-through;
+  }
+  66.5%,
+  100% {
+    opacity: 1;
+    text-decoration-line: none;
+  }
+}
+@keyframes hd-c6 {
+  0%,
+  57.3% {
+    background: transparent;
+    border-color: var(--hl-btn-line);
+    box-shadow: none;
+  }
+  57.4%,
+  71.9% {
+    background: var(--hl-gold);
+    border-color: var(--hl-gold);
+    box-shadow: inset 0 0 0 0.22cqw var(--hl-bg);
+  }
+  72%,
+  100% {
+    background: transparent;
+    border-color: var(--hl-btn-line);
+    box-shadow: none;
+  }
+}
+@keyframes hl-s6d {
+  0%,
+  57.3% {
+    opacity: 1;
+    text-decoration-line: none;
+  }
+  57.4%,
+  71.9% {
+    opacity: 0.45;
+    text-decoration-line: line-through;
+  }
+  72%,
+  100% {
+    opacity: 1;
+    text-decoration-line: none;
   }
 }
 /* Themaknop in de levende telefoon: maan in donker, zon in licht (zoals in de app). */

@@ -4,6 +4,8 @@
 // (gecontroleerd met scaleIngredient in de demo: "2 sjalotten" → "4 sjalotten", "250 gram" → "500 gram").
 // all/find/library: de bibliotheek zoals in de demo (alfabetisch zoals de app sorteert, de eerste dertien recepten;
 // 1 = favoriet, gouden ster), met het aantal, de knop "Alle" boven de letters en "Kookmodus sluiten" voor de telefoon.
+// x4: de hoeveelheden bij Eigen factor 4, precies zoals de app ze in de demo toont (de app rekent eenheden soms om:
+// 5 eetlepels × 4 = 300 ml, in het Engels 1 ¼ cups).
 export const HERO_BEURRE = {
   nl: {
     all: 'Alle recepten',
@@ -29,6 +31,7 @@ export const HERO_BEURRE = {
     cat: 'Sauzen',
     yieldLabel: 'Opbrengst',
     yieldUnit: 'personen',
+    x4: ['8', '4 deciliter', '300 ml', '1000 gram', '', ''],
     ingredients: [
       [2, '', 'sjalotten, fijngesnipperd'],
       [1, 'deciliter', 'droge witte wijn'],
@@ -83,6 +86,7 @@ export const HERO_BEURRE = {
     cat: 'Sauces',
     yieldLabel: 'Yield',
     yieldUnit: 'portions',
+    x4: ['8', '4 decilitre', '1 ¼ cups', '1000 grams', '', ''],
     ingredients: [
       [2, '', 'shallots, finely chopped'],
       [1, 'decilitre', 'dry white wine'],
@@ -137,6 +141,7 @@ export const HERO_BEURRE = {
     cat: 'Saucen',
     yieldLabel: 'Ergibt',
     yieldUnit: 'Personen',
+    x4: ['8', '4 Deziliter', '300 ml', '1000 Gramm', '', ''],
     ingredients: [
       [2, '', 'Schalotten, fein gewürfelt'],
       [1, 'Deziliter', 'trockener Weißwein'],
@@ -191,6 +196,7 @@ export const HERO_BEURRE = {
     cat: 'Salsas',
     yieldLabel: 'Rendimiento',
     yieldUnit: 'personas',
+    x4: ['8', '4 decilitro', '300 ml', '1000 gramos', '', ''],
     ingredients: [
       [2, '', 'chalotas, picadas finas'],
       [1, 'decilitro', 'de vino blanco seco'],
@@ -245,6 +251,7 @@ export const HERO_BEURRE = {
     cat: 'Sauces',
     yieldLabel: 'Rendement',
     yieldUnit: 'personnes',
+    x4: ['8', '4 décilitre', '300 ml', '1000 grammes', '', ''],
     ingredients: [
       [2, '', 'échalotes, finement ciselées'],
       [1, 'décilitre', 'de vin blanc sec'],
