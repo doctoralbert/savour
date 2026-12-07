@@ -3560,6 +3560,6 @@ export const patternsFr = {
   '^Het origineel van (\\d+) recepten kon niet worden bewaard$': 'L’original de $1 recettes n’a pas pu être enregistré',
   'Geen andere categorie': 'Aucune autre catégorie',
   'Ongeldig e-mailadres.': 'Adresse e-mail invalide.',
-  'Vul je een e-mailadres in, dan logt de medewerker voortaan daarmee in in plaats van met de inlognaam.':
-    'Si tu saisis une adresse e-mail, le collaborateur se connectera désormais avec celle-ci au lieu du nom d’utilisateur.'
+  'Met een inlognaam en een e-mailadres kan de medewerker met allebei inloggen.':
+    'Avec un nom d’utilisateur et une adresse e-mail, le collaborateur peut se connecter avec l’un ou l’autre.'
 };

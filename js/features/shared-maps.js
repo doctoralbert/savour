@@ -1816,6 +1816,7 @@ function editMemberLogin(mapId, userId) {
   const x = m?.members?.find(p => String(p.userId) === String(userId));
   if (!m || !x || !canManageShared(m)) return;
   const byLogin = isLoginNameEmail(x.email);
+  const loginName = memberLoginName(x);
   memberFormTeam = m.id;
   let modal = $('memberModal');
   if (!modal) {
@@ -1827,8 +1828,8 @@ function editMemberLogin(mapId, userId) {
   }
   modal.innerHTML = `<form class="modalbox member-form" onsubmit="event.preventDefault();submitMemberLogin('${escJs(m.id)}','${escJs(x.userId)}')" autocomplete="off"><button type="button" class="kt-close" aria-label="${esc(t('Sluiten'))}" onclick="closeMemberForm()">×</button><div class="eyebrow">${esc(m.name)}</div><h2>${esc(x.name || memberLoginLabel(x.email))}</h2>
 <div class="field"><label>${esc(t('Naam'))}</label><input id="memberName" autocomplete="off" value="${esc(x.name || '')}"></div>
-${byLogin ? `<div class="field"><label>${esc(t('Inlognaam'))}</label><input id="memberLogin" autocapitalize="none" spellcheck="false" autocomplete="off" value="${esc(memberLoginLabel(x.email))}"></div>` : ''}
-<div class="field"><label>${esc(t('E-mailadres'))}${byLogin ? ` <span class="muted">${esc(t('(mag leeg)'))}</span>` : ''}</label><input id="memberEmail" type="email" autocapitalize="none" spellcheck="false" autocomplete="off" value="${esc(byLogin ? '' : x.email || '')}">${byLogin ? `<small class="muted">${esc(t('Vul je een e-mailadres in, dan logt de medewerker voortaan daarmee in in plaats van met de inlognaam.'))}</small>` : ''}</div>
+<div class="field"><label>${esc(t('Inlognaam'))}${byLogin ? '' : ` <span class="muted">${esc(t('(mag leeg)'))}</span>`}</label><input id="memberLogin" autocapitalize="none" spellcheck="false" autocomplete="off" value="${esc(loginName)}"></div>
+<div class="field"><label>${esc(t('E-mailadres'))}${byLogin ? ` <span class="muted">${esc(t('(mag leeg)'))}</span>` : ''}</label><input id="memberEmail" type="email" autocapitalize="none" spellcheck="false" autocomplete="off" value="${esc(byLogin ? '' : x.email || '')}"><small class="muted">${esc(t('Met een inlognaam en een e-mailadres kan de medewerker met allebei inloggen.'))}</small></div>
 <div class="field"><label>${esc(t('Nieuw wachtwoord'))} <span class="muted">${esc(t('(mag leeg)'))}</span></label><input id="memberPassword" type="text" autocomplete="new-password" spellcheck="false"><small class="muted">${esc(t('Het huidige wachtwoord kan niemand zien, ook Savour niet. Vul een nieuw in om het te veranderen (minstens 8 tekens).'))}</small></div>
 <div class="actions"><button type="submit" class="btn gold" id="memberSubmit">${esc(t('Opslaan'))}</button><button type="button" class="btn" onclick="closeMemberForm()">${esc(t('Annuleren'))}</button></div></form>`;
   modal.classList.add('open');
@@ -1840,15 +1841,16 @@ async function submitMemberLogin(mapId, userId) {
   const x = m?.members?.find(p => String(p.userId) === String(userId));
   if (!m || !x) return;
   const byLogin = isLoginNameEmail(x.email);
-  const login = byLogin ? $('memberLogin').value.trim().toLowerCase() : '';
+  const currentLogin = memberLoginName(x);
+  const login = ($('memberLogin')?.value || '').trim().toLowerCase();
   const name = $('memberName').value.trim();
   const password = $('memberPassword').value;
   const email = ($('memberEmail')?.value || '').trim().toLowerCase();
   const changedEmail = !!email && email !== (byLogin ? '' : String(x.email || '').toLowerCase());
-  const changedLogin = !changedEmail && byLogin && login !== memberLoginLabel(x.email);
+  const changedLogin = !!login && login !== currentLogin;
   const changedName = !!name && name !== (x.name || '');
   if (changedEmail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return toast(t('Ongeldig e-mailadres.'));
-  if (byLogin && !changedEmail && !/^[a-z0-9][a-z0-9._-]{1,38}[a-z0-9]$/.test(login))
+  if ((login || (byLogin && !changedEmail)) && !/^[a-z0-9][a-z0-9._-]{1,38}[a-z0-9]$/.test(login))
     return toast(t('Kies een inlognaam van 3 tot 40 tekens: letters, cijfers, punt of streepje.'));
   if (password && password.length < 8) return toast(t('Kies een wachtwoord van minstens 8 tekens.'));
   if (!changedEmail && !changedLogin && !changedName && !password) return closeMemberForm();
@@ -1867,11 +1869,14 @@ async function submitMemberLogin(mapId, userId) {
     closeMemberForm();
     await loadDatabaseState();
     renderShared(mapId);
-    const loginLine = changedEmail
-      ? `${t('E-mailadres')}: ${email}`
-      : byLogin
-        ? `${t('Inlognaam')}: ${login}`
-        : x.email;
+    const finalEmail = changedEmail ? email : byLogin ? '' : x.email;
+    const finalLogin = login || currentLogin;
+    const loginLine = [
+      finalLogin && `${t('Inlognaam')}: ${finalLogin}`,
+      finalEmail && `${t('E-mailadres')}: ${finalEmail}`
+    ]
+      .filter(Boolean)
+      .join('\n');
     await askConfirm(
       `${t('Gegevens bewaard')}\n\n${loginLine}${password ? `\n${t('Wachtwoord')}: ${password}` : ''}\n\n${t('Geef dit door aan de medewerker.')}`,
       { confirmLabel: t('Klaar') }
@@ -1881,6 +1886,12 @@ async function submitMemberLogin(mapId, userId) {
   } finally {
     btn.disabled = false;
   }
+}
+
+// De inlognaam van een medewerker: uit het interne adres, of de gekoppelde inlognaam bij een eigen e-mailadres
+// (app_metadata.login_name, via get_my_shared_map_members).
+function memberLoginName(x) {
+  return isLoginNameEmail(x?.email) ? memberLoginLabel(x.email) : x?.loginName || '';
 }
 
 // Inlognaam in plaats van het interne adres (lisa.ijsboerinneke@medewerker.savour.page → lisa.ijsboerinneke).

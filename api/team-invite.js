@@ -7,7 +7,10 @@
 // - action "inlog": de eigenaar wijzigt naam, wachtwoord en (bij een inlognaam) de inlognaam, alleen voor medewerkers
 //   die hij zelf voor dit keukenteam heeft aangemaakt (app_metadata.created_by). Een account dat iemand zelf al had,
 //   kan hij nooit overnemen: dat wijzigt die persoon zelf.
-import { getUserFromRequest } from './_lib/auth.js';
+// - action "inlognaam" (zonder inloggen): een medewerker met een inlognaam én een eigen e-mailadres logt in met de
+//   inlognaam. Het account heeft dan het e-mailadres; de inlognaam staat in app_metadata.login_name. De server geeft
+//   het adres alleen terug als het wachtwoord klopt (supabase/2026-12-08-teamleden-naam-uit-account.sql).
+import { getUserFromRequest, passwordMatches } from './_lib/auth.js';
 import {
   select,
   hasServiceRole,
@@ -33,6 +36,7 @@ const LOGIN = /^[a-z0-9][a-z0-9._-]{1,38}[a-z0-9]$/;
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
   if (!hasServiceRole()) return res.status(503).json({ error: 'Mail is nog niet ingesteld.', code: 'not_configured' });
+  if (req.body?.action === 'inlognaam') return loginNameEmail(req, res);
   const user = await getUserFromRequest(req);
   if (!user) return res.status(401).json({ error: 'Log opnieuw in.' });
   if (req.body?.action === 'lid-maken') return createMember(req, res, user);
@@ -83,6 +87,43 @@ async function ownTeam(res, user, mapId) {
   return { map };
 }
 
+// Het e-mailadres van het account met deze inlognaam (app_metadata.login_name), of null. Zonder de SQL: null.
+async function emailOfLoginName(login) {
+  const email = await rpc('savour_login_name_email', { _login: login }).catch(() => null);
+  return typeof email === 'string' && email ? email.toLowerCase() : null;
+}
+
+// Is deze inlognaam vrij (of al van dit account)? Zowel het interne adres login@medewerker... als een gekoppelde
+// inlognaam van een account met een eigen e-mailadres tellen.
+async function loginNameFree(login, userId = null) {
+  const direct = await findUserByEmail(`${login}@${LOGIN_NAME_DOMAIN}`);
+  if (direct && direct.id !== userId) return false;
+  const linked = await emailOfLoginName(login);
+  if (!linked) return true;
+  const owner = await findUserByEmail(linked);
+  return !!owner && owner.id === userId;
+}
+
+// Inloggen met een inlognaam bij een account dat een e-mailadres heeft: geeft dat adres terug als het wachtwoord
+// klopt; daarna logt de app gewoon in met adres en wachtwoord (js/features/auth.js). Altijd dezelfde foutmelding,
+// zodat niemand kan uitproberen welke inlognamen bestaan.
+async function loginNameEmail(req, res) {
+  const login = String(req.body?.login || '')
+    .trim()
+    .toLowerCase();
+  const password = String(req.body?.password || '');
+  const wrong = () => res.status(401).json({ error: 'Invalid login credentials' });
+  if (!LOGIN.test(login) || !password || password.length > 72) return wrong();
+  try {
+    const email = await emailOfLoginName(login);
+    if (!email || !(await passwordMatches(email, password))) return wrong();
+    return res.status(200).json({ email });
+  } catch (error) {
+    console.error('Inlognaam opzoeken', error);
+    return wrong();
+  }
+}
+
 function passwordProblem(password) {
   if (password.length < 8) return 'Kies een wachtwoord van minstens 8 tekens.';
   if (password.length > 72) return 'Kies een korter wachtwoord (hooguit 72 tekens).';
@@ -123,7 +164,8 @@ async function createMember(req, res, user) {
     if (members.length >= MAX_TEAM_MEMBERS)
       return res.status(400).json({ error: 'Dit keukenteam heeft het maximale aantal leden.' });
     const found = await findUserByEmail(email);
-    if (found && byLogin) return res.status(409).json({ error: 'Deze inlognaam bestaat al. Kies een andere.' });
+    if (byLogin && (found || !(await loginNameFree(login))))
+      return res.status(409).json({ error: 'Deze inlognaam bestaat al. Kies een andere.' });
     const existed = !!found;
     // Een bestaand account houdt altijd zijn eigen wachtwoord; dat verandert de eigenaar nooit.
     const account =
@@ -218,21 +260,27 @@ async function changeMemberLogin(req, res, user) {
         error:
           'Deze medewerker had al een eigen Savour-account. Naam en wachtwoord wijzigt die zelf (Instellingen of Wachtwoord vergeten).'
       });
-    const byLogin = String(account.email || '').endsWith('@' + LOGIN_NAME_DOMAIN);
+    // Inlognaam en e-mailadres naast elkaar: zonder eigen adres is het account login@medewerker...; met een eigen
+    // adres is het account dat adres en blijft de inlognaam in app_metadata.login_name, zodat beide werken.
+    const currentEmail = String(account.email || '').toLowerCase();
+    const byLogin = currentEmail.endsWith('@' + LOGIN_NAME_DOMAIN);
+    const currentLogin = byLogin ? currentEmail.split('@')[0] : String(account.app_metadata?.login_name || '');
+    const nextLogin = login || currentLogin;
+    if (login && login !== currentLogin && !(await loginNameFree(login, userId)))
+      return res.status(409).json({ error: 'Deze inlognaam bestaat al. Kies een andere.' });
     const changes = {};
     if (password) changes.password = password;
-    if (newEmail && newEmail !== String(account.email || '').toLowerCase()) {
+    if (newEmail && newEmail !== currentEmail) {
       if (await findUserByEmail(newEmail))
         return res.status(409).json({ error: 'Er is al een Savour-account met dit e-mailadres.' });
       Object.assign(changes, { email: newEmail, email_confirm: true });
-    } else if (login && byLogin) {
-      const email = `${login}@${LOGIN_NAME_DOMAIN}`;
-      if (email !== String(account.email).toLowerCase()) {
-        if (await findUserByEmail(email))
-          return res.status(409).json({ error: 'Deze inlognaam bestaat al. Kies een andere.' });
-        Object.assign(changes, { email, email_confirm: true });
-      }
+    } else if (byLogin && nextLogin !== currentLogin) {
+      Object.assign(changes, { email: `${nextLogin}@${LOGIN_NAME_DOMAIN}`, email_confirm: true });
     }
+    // Eigen adres (nu of straks): de inlognaam bewaren als tweede manier om in te loggen.
+    const ownEmail = !!changes.email && !changes.email.endsWith('@' + LOGIN_NAME_DOMAIN) ? true : !byLogin;
+    if (ownEmail && nextLogin && nextLogin !== String(account.app_metadata?.login_name || ''))
+      changes.app_metadata = { ...(account.app_metadata || {}), login_name: nextLogin };
     if (Object.keys(changes).length) await updateAuthUser(userId, changes);
     // De ledenlijst leest het adres uit profiles (get_my_shared_map_members).
     if (changes.email)
