@@ -117,7 +117,8 @@ const PHASES = [
     secs: '20-30',
     rpe: 'Licht tot matig: nog 4 herhalingen over',
     rest: 75,
-    finisher: false,
+    finisher: true,
+    finisherRounds: 4,
     goal: 'Wennen, techniek leren, zonder spierpijn de week door. Afmaken is belangrijker dan zwaar.',
   },
   {
@@ -192,9 +193,9 @@ const CARDIO = {
   8: { label: '4 × 4 min hard / 3 min rustig', rounds: 4, work: 240, rest: 180, workName: 'Hard (4×4)' },
 };
 
-// Finisher na kracht in fase 2 en 3: kort en intens, zonder springen als je dat liever niet doet.
+// Finisher na elke krachttraining (fase 1: 4 rondes, daarna 6): kort en intens, zonder springen als je dat liever niet doet.
 const FINISHER = {
-  label: '6 × 20 sec hard / 40 sec rustig',
+  label: '20 sec hard / 40 sec rustig',
   rounds: 6,
   work: 20,
   rest: 40,

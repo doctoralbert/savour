@@ -236,7 +236,12 @@ function logMinimal() {
   render();
 }
 function logWalk() {
-  addLog({ session: 'W', name: 'Wandeling', min: 30, rpe: 3 });
+  sheet(`<h2>Hoe lang heb je gewandeld?</h2><div class="three">${[20, 30, 45, 60]
+    .map(m => `<button class="btn ghost" onclick="closeSheet();saveWalk(${m})">${m} min</button>`)
+    .join('')}</div><button class="btn link" onclick="closeSheet()">Annuleren</button>`);
+}
+function saveWalk(m) {
+  addLog({ session: 'W', name: 'Wandeling', min: m, rpe: 3 });
   toast('Wandeling genoteerd.');
   render();
 }
@@ -291,7 +296,7 @@ function viewPlan() {
         <p class="small muted">Hard = je kunt nog maar een paar woorden zeggen. Rustig = je kunt gewoon praten. Joggen gaat niet? Stevig bergop of de trap op wandelen, of fietsen: werkt net zo goed.</p>`;
     } else {
       html += `<p class="small muted">Warming-up 5 min · daarna:</p><ul class="exlist">${s.exercises.map(ex => exerciseLine(ex, ph)).join('')}</ul>`;
-      if (ph.finisher) html += `<p class="small"><b>Finisher:</b> ${FINISHER.label}. ${FINISHER.options}</p>`;
+      if (ph.finisher) html += `<p class="small"><b>Finisher:</b> ${ph.finisherRounds || FINISHER.rounds} × ${FINISHER.label}. ${FINISHER.options}</p>`;
     }
     html += `<button class="btn ghost" onclick="startWorkout('${s.id}')">Start ${s.name}</button></section>`;
   });
@@ -331,12 +336,13 @@ function startWorkout(id) {
     s.exercises.forEach(ex => steps.push({ type: 'ex', ex, done: 0 }));
     if (ph.finisher) {
       const segs = [];
-      for (let i = 0; i < FINISHER.rounds; i++) {
-        segs.push({ name: `Hard (${i + 1}/${FINISHER.rounds})`, secs: FINISHER.work, hard: true });
+      const fr = ph.finisherRounds || FINISHER.rounds;
+      for (let i = 0; i < fr; i++) {
+        segs.push({ name: `Hard (${i + 1}/${fr})`, secs: FINISHER.work, hard: true });
         segs.push({ name: 'Rustig', secs: FINISHER.rest });
       }
       segs.pop();
-      steps.push({ type: 'timer', title: 'Finisher: ' + FINISHER.label, note: FINISHER.options, segs, optional: true });
+      steps.push({ type: 'timer', title: `Finisher: ${fr} × ${FINISHER.label}`, note: FINISHER.options, segs, optional: true });
     }
   }
   steps.push({ type: 'finish' });
@@ -584,8 +590,15 @@ function viewAlarm() {
     ${
       android
         ? `<a class="btn ghost" href="${androidAlarmIntent(addMin(t, 5), 'Reserve: sporten!')}">Reservewekker ${addMin(t, 5)} zetten in Klok</a>`
-        : `<p class="small muted">iPhone: open Klok → Wekker → + en kies ${addMin(t, 5)}. Tip: in de app Opdrachten kun je een automatisering maken die deze pagina opent als je de wekker uitzet.</p>`
-    }</section>`;
+        : `<p class="small muted">iPhone: open Klok → Wekker → + en kies ${addMin(t, 5)}.</p>`
+    }</section>
+    <section class="card"><p class="kicker">iPhone: echte Klok-wekker + deze app</p>
+    <p>Wil je liever de gewone Klok-wekker (werkt altijd, ook vergrendeld)? Laat je iPhone dan na het uitzetten meteen het ochtendscherm met je training openen:</p>
+    <ol class="plain small"><li>Open de app <b>Opdrachten</b> → tab <b>Automatisering</b> → <b>+</b>.</li>
+    <li>Kies <b>Wekker</b> → <b>Wordt gestopt</b> → kies je wekker(s) of "Elke wekker".</li>
+    <li>Zet <b>Voer onmiddellijk uit</b> aan → Volgende.</li>
+    <li>Nieuwe lege opdracht → actie <b>Open URL's</b> → <code>https://savour.page/sport/?wake=1</code></li></ol>
+    <p class="small muted">Dat opent in Safari (niet in de beginscherm-app) en werkt het best als je telefoon al ontgrendeld is. Tip: kies in Klok een rustig geluid zoals "Opgang" en zet je telefoon buiten handbereik.</p></section>`;
   return html;
 }
 function addMin(t, m) {
@@ -681,6 +694,16 @@ function wakeDone() {
   save();
 }
 
+// Geopend door de iPhone-automatisering na het uitzetten van de Klok-wekker: meteen het ochtendscherm, fel licht.
+function showMorning() {
+  const el = $('#night');
+  el.style.background = Wake.sunriseColor(1);
+  el.style.color = '';
+  el.className = 'open light';
+  wakeDone();
+  history.replaceState(null, '', location.pathname);
+}
+
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && Wake.state !== 'off') {
     Wake.requestLock();
@@ -708,8 +731,11 @@ function viewProgress() {
     else break;
   }
   if (weekCount >= 3) streak++;
+  const weekMin = S.log.filter(l => l.date >= mk).reduce((a, l) => a + (+l.min || 0), 0);
   let html = `<header class="top"><h1>Voortgang</h1></header>
-    <section class="card stats"><div><b>${weekCount}/4</b><span>deze week</span></div><div><b>${total}</b><span>trainingen totaal</span></div><div><b>${streak}</b><span>weken op rij (3+)</span></div></section>`;
+    <section class="card stats"><div><b>${weekCount}/4</b><span>deze week</span></div><div><b>${total}</b><span>trainingen totaal</span></div><div><b>${streak}</b><span>weken op rij (3+)</span></div></section>
+    <section class="card"><p class="kicker">Beweegminuten deze week</p><div class="meter"><i style="width:${Math.min(100, (weekMin / 250) * 100)}%"></i></div>
+    <p class="small muted">${weekMin} van 250 minuten (trainingen + wandelingen). Boven 250 minuten per week is in onderzoek het verschil voor afvallen het duidelijkst.</p></section>`;
 
   // Gewicht
   const ws = [...S.weights].sort((a, b) => (a.date < b.date ? -1 : 1));
@@ -780,12 +806,12 @@ function importData(f) {
 function viewInfo() {
   return `<header class="top"><h1>Waarom zo</h1><p class="muted">Het schema en de wekker, kort uitgelegd</p></header>
   <section class="card"><p class="kicker">Afvallen</p>
-    <p><b>Afvallen gebeurt vooral in de keuken; sporten zorgt dat het vet is dat verdwijnt, niet je spieren.</b> Bij minder eten verlies je ook spiermassa, tenzij je krachttraining doet. Daarom 3× kracht en 1× conditie per week.</p>
-    <ul class="plain"><li>Kracht + conditie samen geeft meer vetverlies en behoud van spieren dan alleen één van beide.</li>
-    <li>Intervallen en rustig duurwerk werken ongeveer even goed voor vetverlies; intervallen kosten minder tijd, dat past bij jouw ochtend.</li>
-    <li>Elke dag lopen (stappen) verbrandt meer dan je denkt en is goed voor je humeur. Daarom wandelen op de andere dagen.</li>
-    <li>Eet bij elke maaltijd eiwit (ongeveer 1,6 gram per kilo lichaamsgewicht per dag) en groente. Klein tekort, geen crashdieet.</li>
-    <li>Slaap telt mee: met te weinig slaap eet je meer en verlies je meer spieren.</li></ul></section>
+    <p><b>Afvallen gebeurt vooral in de keuken; sporten zorgt dat het vet is dat verdwijnt, niet je spieren.</b> Daarom kracht én conditie.</p>
+    <ul class="plain"><li><b>Kracht + conditie samen</b> werkt het best voor je lichaamssamenstelling: conditie verbrandt meer vet, kracht houdt en bouwt spieren. Samen geeft het beide.</li>
+    <li><b>3× kracht, hele lichaam</b>: elke spiergroep 2 tot 3 keer per week. Hoeveel sets je in totaal doet telt het meest; vanaf fase 2 zit je op ongeveer 10 sets per spiergroep per week.</li>
+    <li><b>Intervallen</b> (zondag en de finisher na elke krachttraining) geven ongeveer evenveel of iets meer vetverlies dan rustig duurwerk, in minder tijd. Dat past bij jouw ochtend.</li>
+    <li><b>Wandelen op de andere dagen</b>: zo kom je boven 250 beweegminuten per week. Daarboven is het effect op afvallen in onderzoek het duidelijkst.</li>
+    <li><b>Eten</b>: elke maaltijd eiwit (ongeveer 1,6 gram per kilo per dag) en groente, een klein tekort, geen crashdieet. <b>Slaap</b>: met te weinig slaap eet je meer.</li></ul></section>
   <section class="card"><p class="kicker">De opbouw</p>
     <p>Elke oefening heeft treden van makkelijk naar zwaar. Je traint steeds op een niveau waarbij je nog 1 tot 4 herhalingen over hebt. Lukt het makkelijk: een trede omhoog. Zo word je sterker zonder sportschool, en zonder dat het te veel wordt op een dag dat je je minder voelt.</p></section>
   <section class="card"><p class="kicker">De wekker</p>
@@ -803,9 +829,13 @@ function viewInfo() {
     <p class="small">iPhone: in Safari op Deel tikken → "Zet op beginscherm". Android: in Chrome het menu ⋮ → "App installeren". Dan opent hij zonder adresbalk, ook offline.</p></section>
   <section class="card small muted"><p class="kicker">Bronnen</p>
     <ul class="plain">
-    <li><a href="https://pubmed.ncbi.nlm.nih.gov/36981649/" target="_blank" rel="noopener">Kracht + duurtraining en lichaamssamenstelling (meta-analyse)</a></li>
-    <li><a href="https://www.frontiersin.org/articles/10.3389/fnut.2025.1579024/full" target="_blank" rel="noopener">Trainingsvormen bij overgewicht, systematische review 2025</a></li>
-    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12107660/" target="_blank" rel="noopener">Intervallen vs. duurtraining voor vetverlies</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/23019316/" target="_blank" rel="noopener">Willis e.a. 2012: kracht, conditie of beide bij overgewicht</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/30765340/" target="_blank" rel="noopener">Viana e.a. 2019: intervallen vs. duurtraining voor vetverlies (meta-analyse)</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/28401638/" target="_blank" rel="noopener">Wewege e.a. 2017: intervallen vs. duurtraining bij overgewicht</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/27102172/" target="_blank" rel="noopener">Schoenfeld e.a. 2016: hoe vaak per week per spiergroep</a></li>
+    <li><a href="https://sportrxiv.org/index.php/server/preprint/view/460" target="_blank" rel="noopener">Pelland e.a.: aantal sets en frequentie (meta-regressie)</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/19127177/" target="_blank" rel="noopener">ACSM 2009: hoeveel beweging voor afvallen</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/28698222/" target="_blank" rel="noopener">Morton e.a. 2018: eiwit en krachttraining</a></li>
     <li><a href="https://pubmed.ncbi.nlm.nih.gov/20653451/" target="_blank" rel="noopener">Kunstmatige dageraad en slaapdronkenheid</a></li>
     <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10969141/" target="_blank" rel="noopener">Licht- en geluidwekker in de slaapkamer</a></li>
     </ul></section>`;
@@ -832,8 +862,10 @@ function closeSheet() {
 // ---------- Start ----------
 if (location.pathname === '/sport') history.replaceState(null, '', '/sport/' + location.search + location.hash);
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sport/sw.js', { scope: '/sport/' }).catch(() => {});
-const startView = new URLSearchParams(location.search).get('v');
+const params = new URLSearchParams(location.search);
+const startView = params.get('v');
 go(['today', 'plan', 'alarm', 'progress', 'info'].includes(startView) ? startView : 'today');
+if (params.has('wake')) showMorning();
 // Elke minuut opnieuw tekenen (datum en wekker blijven kloppen), behalve tijdens training of nacht.
 setInterval(() => {
   if (!W && Wake.state === 'off' && !document.querySelector('#sheet.open') && !['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName)) render();
