@@ -2,7 +2,8 @@
   "git": {
     "deploymentEnabled": {
       "concepten": false,
-      "desktopmenu": false
+      "desktopmenu": false,
+      "sport": false
     }
   },
   "functions": {

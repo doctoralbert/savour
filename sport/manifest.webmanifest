@@ -1,0 +1,17 @@
+{
+  "name": "Sport · ochtendschema",
+  "short_name": "Sport",
+  "description": "Trainingsschema 4x per week, ochtendroutine en lichtwekker.",
+  "lang": "nl",
+  "start_url": "/sport/",
+  "scope": "/sport/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f0d0b",
+  "theme_color": "#0f0d0b",
+  "icons": [
+    { "src": "/sport/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/sport/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/sport/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
