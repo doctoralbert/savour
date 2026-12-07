@@ -1888,3 +1888,18 @@ body.savour-light .notif-btn[aria-expanded='true'] {
 body.savour-light .notif-panel {
   box-shadow: 0 18px 40px rgba(21, 23, 22, 0.14);
 }
+
+/* Prijskaarten (css/site.css, .pp) in het lichte thema: rustige randen en donkerder goud voor leesbaarheid. */
+body.savour-light .pp-card,
+body.savour-light .pp-period,
+body.savour-light .pp .pp-features {
+  border-color: rgba(0, 0, 0, 0.12);
+}
+body.savour-light .pp-card.is-featured {
+  border-color: #c9a75e;
+}
+body.savour-light .pp .pp-features li::before,
+body.savour-light .pp .pp-save,
+body.savour-light .pp-period em {
+  color: #8f6f33;
+}

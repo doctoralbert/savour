@@ -69,7 +69,7 @@ export const BAR_POST = {
       ],
       [
         'Wat kost het?',
-        'Gratis tot 100 recepten, met de Savour-lezer. [Savour Pro](/savour-pro) kost €2,99 per maand of €29 per jaar: onbeperkt recepten, teams, AI voor foto’s en allergenen. Nieuwe accounts krijgen 7 dagen Pro gratis. Meer over Savour aan de bar lees je op [Voor bartenders](/voor-bartenders).'
+        'Gratis tot 100 recepten, met de Savour-lezer. [Savour Pro](/savour-pro) kost €2,99 per maand, €8,49 per 3 maanden of €29,99 per jaar: onbeperkt recepten, teams, AI voor foto’s en allergenen. Nieuwe accounts krijgen 7 dagen Pro gratis. Meer over Savour aan de bar lees je op [Voor bartenders](/voor-bartenders).'
       ]
     ],
     outro: 'Deze uitleg beschrijft Savour zoals het nu live staat. Mis je iets aan de bar? Vertel het in de Community; we lezen alles.'
@@ -130,7 +130,7 @@ export const BAR_POST = {
       ],
       [
         'What does it cost?',
-        'Free up to 100 recipes, with the Savour reader. [Savour Pro](/en/pro) costs €2.99 per month or €29 per year: unlimited recipes, teams, AI for photos and allergens. New accounts get 7 days of Pro for free. Read more about Savour behind the bar on [For bartenders](/en/for-bartenders).'
+        'Free up to 100 recipes, with the Savour reader. [Savour Pro](/en/pro) costs €2.99 per month, €8.49 per 3 months or €29.99 per year: unlimited recipes, teams, AI for photos and allergens. New accounts get 7 days of Pro for free. Read more about Savour behind the bar on [For bartenders](/en/for-bartenders).'
       ]
     ],
     outro: 'This explains Savour as it is live today. Missing something behind the bar? Tell us in the Community; we read everything.'
@@ -194,7 +194,7 @@ export const BAR_POST_DE = {
       ],
       [
         'Was kostet es?',
-        'Kostenlos bis 100 Rezepte, mit dem Savour-Leser. [Savour Pro](/de/preise) kostet 2,99 € pro Monat oder 29 € pro Jahr: unbegrenzt Rezepte, Teams, KI für Fotos und Allergene. Neue Konten bekommen 7 Tage Pro gratis. Mehr über Savour hinter der Bar unter [Für Bartender](/de/fuer-bartender).'
+        'Kostenlos bis 100 Rezepte, mit dem Savour-Leser. [Savour Pro](/de/preise) kostet 2,99 € pro Monat, 8,49 € pro 3 Monate oder 29,99 € pro Jahr: unbegrenzt Rezepte, Teams, KI für Fotos und Allergene. Neue Konten bekommen 7 Tage Pro gratis. Mehr über Savour hinter der Bar unter [Für Bartender](/de/fuer-bartender).'
       ]
     ],
     outro: 'Diese Erklärung beschreibt Savour, wie es jetzt live ist. Fehlt dir etwas hinter der Bar? Sag es in der Community; wir lesen alles.'
@@ -258,7 +258,7 @@ export const BAR_POST_ES = {
       ],
       [
         '¿Cuánto cuesta?',
-        'Gratis hasta 100 recetas, con el lector de Savour. [Savour Pro](/es/precios) cuesta 2,99 € al mes o 29 € al año: recetas ilimitadas, equipos, IA para fotos y alérgenos. Las cuentas nuevas tienen 7 días de Pro gratis. Lee más sobre Savour en la barra en [Para bartenders](/es/para-bartenders).'
+        'Gratis hasta 100 recetas, con el lector de Savour. [Savour Pro](/es/precios) cuesta 2,99 € al mes, 8,49 € cada 3 meses o 29,99 € al año: recetas ilimitadas, equipos, IA para fotos y alérgenos. Las cuentas nuevas tienen 7 días de Pro gratis. Lee más sobre Savour en la barra en [Para bartenders](/es/para-bartenders).'
       ]
     ],
     outro: 'Esta explicación describe Savour tal como está ahora. ¿Te falta algo en la barra? Cuéntalo en la Comunidad; lo leemos todo.'
@@ -322,7 +322,7 @@ export const BAR_POST_FR = {
       ],
       [
         'Combien ça coûte ?',
-        'Gratuit jusqu’à 100 recettes, avec le lecteur Savour. [Savour Pro](/fr/tarifs) coûte 2,99 € par mois ou 29 € par an : recettes illimitées, équipes, IA pour les photos et allergènes. Les nouveaux comptes ont 7 jours de Pro offerts. Plus sur Savour au bar dans [Pour les bartenders](/fr/pour-bartenders).'
+        'Gratuit jusqu’à 100 recettes, avec le lecteur Savour. [Savour Pro](/fr/tarifs) coûte 2,99 € par mois, 8,49 € par 3 mois ou 29,99 € par an : recettes illimitées, équipes, IA pour les photos et allergènes. Les nouveaux comptes ont 7 jours de Pro offerts. Plus sur Savour au bar dans [Pour les bartenders](/fr/pour-bartenders).'
       ]
     ],
     outro: 'Cette explication décrit Savour tel qu’il est en ligne aujourd’hui. Il te manque quelque chose au bar ? Dis-le dans la Communauté ; nous lisons tout.'

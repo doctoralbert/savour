@@ -28,7 +28,7 @@ function appMenuData() {
   const showInstall = !install || install.style.display !== 'none';
   const admin = typeof adminLinkVisible !== 'undefined' && adminLinkVisible;
   const floor = werkvloerTeam();
-  if (floor) return werkvloerMenuData(floor, active, item, showInstall);
+  if (floor) return werkvloerMenuData(floor, active, item, count, showInstall);
   return [
     {
       id: 'recipes',
@@ -52,6 +52,10 @@ function appMenuData() {
         ...chosen.map(f =>
           item(`filterFolderCategory('${escJs(f.id)}')`, f.name, count(folderCount(f)), false, 'folder')
         ),
+        // Mappen van je keukenteams, met de naam van het team erbij.
+        ...teamFolderEntries().map(({ m, f }) =>
+          item(`openSharedFolder('${escJs(m.id)}','${escJs(f.id)}')`, f.name, teamFolderLabel(m), false, 'users')
+        ),
         item("go('folderManage')", t('Mappen beheren'), '', false, 'settings'),
         item('newFolder()', t('Recepten map toevoegen'), '', false, 'folderPlus')
       ]
@@ -67,27 +71,7 @@ function appMenuData() {
         item('newSharedMap()', t('Keukenteam maken'), '', false, 'userPlus')
       ]
     },
-    {
-      // Tools voor in de keuken: MEP-lijsten (js/features/mep.js), Allergenen (js/features/products.js) en
-      // Foodcost (js/features/foodcost-screens.js).
-      id: 'tools',
-      title: t('Tools'),
-      intro: t('Hulpmiddelen voor in de keuken.'),
-      on: ['products', 'mep', 'foodcost'].includes(active),
-      items: [
-        item("go('mep')", t('MEP-lijsten'), t('Per post, met couverts en afvinken.'), active === 'mep', 'list'),
-        item("go('products')", t('Allergenen'), t('De 14 allergenen bij elk recept.'), active === 'products', 'leaf'),
-        item(
-          "go('foodcost')",
-          t('Foodcost'),
-          foodcostTestOn()
-            ? t('Kostprijs per gerecht en per menu.')
-            : t('Snel de kostprijs van een gerecht uitrekenen.'),
-          active === 'foodcost',
-          'chart'
-        )
-      ]
-    },
+    appMenuTools(active, item, true),
     {
       id: 'mine',
       title: t('Mijn Savour'),
@@ -109,43 +93,78 @@ function appMenuData() {
   ];
 }
 
-// Werkvloer: het menu van een medewerker die alleen het keukenteam ziet. Drie knoppen met de naam van de zaak:
-// "Kasteel Maurick recepten" (de bibliotheek zoals in gewoon Savour), "Kasteel Maurick receptenmappen" en
-// "Kasteel Maurick" (de teampagina). De MEP-lijsten alleen als het team die gebruikt, en Mijn Savour.
-function werkvloerMenuData(m, active, item, showInstall) {
+// Tools voor in de keuken: MEP-lijsten (js/features/mep.js), Allergenen (js/features/products.js) en Foodcost
+// (js/features/foodcost-screens.js). mep: false als het keukenteam van een werkvloer-lid de MEP-lijsten uitzette.
+function appMenuTools(active, item, mep) {
+  return {
+    id: 'tools',
+    title: t('Tools'),
+    intro: t('Hulpmiddelen voor in de keuken.'),
+    on: ['products', 'mep', 'foodcost'].includes(active),
+    items: [
+      ...(mep
+        ? [item("go('mep')", t('MEP-lijsten'), t('Per post, met couverts en afvinken.'), active === 'mep', 'list')]
+        : []),
+      item("go('products')", t('Allergenen'), t('De 14 allergenen bij elk recept.'), active === 'products', 'leaf'),
+      item(
+        "go('foodcost')",
+        t('Foodcost'),
+        foodcostTestOn() ? t('Kostprijs per gerecht en per menu.') : t('Snel de kostprijs van een gerecht uitrekenen.'),
+        active === 'foodcost',
+        'chart'
+      )
+    ]
+  };
+}
+
+// Werkvloer: hetzelfde menu als gewoon Savour (Recepten, Mappen, Keukenteams, Tools, Mijn Savour), maar Recepten en
+// Mappen openen de recepten en mappen van de zaak. Geen eigen recepten toevoegen, geen mappen of teams beheren en
+// geen Pro: dat hoort bij de eigenaar.
+function werkvloerMenuData(m, active, item, count, showInstall) {
   const mid = escJs(m.id);
-  const direct = (id, title, action, on, ico) => ({
-    id,
-    title,
-    on,
-    direct: action,
-    items: [item(action, title, '', on, ico)]
-  });
+  const folders = (m.folders || []).filter(f => !f.archived);
   return [
-    direct(
-      'floorRecipes',
-      `${m.name} ${t('recepten')}`,
-      "go('recipes')",
-      ['recipes', 'detail'].includes(active),
-      'book'
-    ),
-    direct(
-      'floorFolders',
-      `${m.name} ${t('receptenmappen')}`,
-      "go('folders')",
-      ['folders', 'sharedFolderDetail'].includes(active),
-      'folder'
-    ),
-    direct('floorTeam', m.name, `openShared('${mid}')`, active === 'shared', 'users'),
-    ...(teamMepOn(m) ? [direct('tools', t('MEP-lijsten'), "go('mep')", active === 'mep', 'list')] : []),
+    {
+      id: 'recipes',
+      title: t('Recepten'),
+      intro: `${m.name} ${t('recepten')}`,
+      on: ['recipes', 'favorites', 'categories', 'detail'].includes(active),
+      items: [
+        item("go('recipes')", t('Alle recepten'), count(werkvloerRecipes(m).length), active === 'recipes', 'book'),
+        item("go('favorites')", t('Favorieten'), '', active === 'favorites', 'star'),
+        item("go('categories')", t('Categorieën'), '', active === 'categories', 'tag')
+      ]
+    },
+    {
+      id: 'folders',
+      title: t('Recepten mappen'),
+      short: t('Mappen'),
+      intro: `${m.name} ${t('receptenmappen')}`,
+      on: ['folders', 'sharedFolderDetail'].includes(active),
+      items: [
+        ...folders.map(f =>
+          item(`openSharedFolder('${mid}','${escJs(f.id)}')`, f.name, count(sharedFolderCount(m, f)), false, 'folder')
+        ),
+        item("go('folders')", t('Alle mappen'), '', active === 'folders', 'folder')
+      ]
+    },
+    {
+      id: 'teams',
+      title: t('Keukenteams'),
+      intro: t('Eén receptenboek voor je hele brigade.'),
+      on: active === 'shared',
+      items: [item(`openShared('${mid}')`, m.name, '', active === 'shared', 'users')]
+    },
+    appMenuTools(active, item, teamMepOn(m)),
     {
       id: 'mine',
       title: t('Mijn Savour'),
       intro: t('Je account en instellingen.'),
-      on: active === 'settings',
+      on: ['settings', 'community'].includes(active),
       items: [
         ...(showInstall ? [item('installApp()', t('App installeren'), '', false, 'download')] : []),
         item("go('settings')", t('Instellingen'), '', active === 'settings', 'settings'),
+        { ...item("go('community')", t('Community'), '', active === 'community', 'chat'), badge: communityUnread },
         item("openPublicInfo('contact')", t('Hulp en contact'), '', false, 'info')
       ]
     }

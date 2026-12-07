@@ -1807,7 +1807,7 @@ function toggleMepCookMode(on) {
 // Lijst; "terug" brengt je weer bij het keukenteam.
 
 function teamMepHtml(m) {
-  return `<section class="kt-mep" id="ktMep" data-team="${esc(m.id)}" aria-label="${esc(t('MEP-lijsten'))}"></section>`;
+  return `<div class="kt-mep" id="ktMep" data-team="${esc(m.id)}" role="group" aria-label="${esc(t('MEP-lijsten'))}"></div>`;
 }
 
 async function renderTeamMep(m) {
@@ -1852,14 +1852,11 @@ async function renderTeamMep(m) {
     .map(l => {
       const total = mepItems.filter(i => i.list_id === l.id).length;
       const done = doneBy[l.id] || 0;
-      return `<button type="button" class="kt-folder kt-mep-list" onclick="openMepFromTeam('${escJs(l.id)}','${mid}')">${icon('list', { size: 24 })}<span><b translate="no">${esc(l.name)}</b><small><span>${done} ${esc(t('van'))} ${total} ${esc(t('klaar'))}</span> · <span>${esc(t('vandaag'))}</span></small></span></button>`;
+      return `<button type="button" class="kt-mep-chip" onclick="openMepFromTeam('${escJs(l.id)}','${mid}')" title="${esc(`${done} ${t('van')} ${total} ${t('klaar')} · ${t('vandaag')}`)}">${icon('list', { size: 15 })}<b translate="no">${esc(l.name)}</b><small>${done}/${total}</small></button>`;
     })
     .join('');
-  host.innerHTML = `<div class="kt-section-head"><h2>${esc(t('MEP-lijsten'))}</h2><div class="kt-section-links">${canNew ? `<button type="button" class="kt-link" onclick="newMepList('${mid}')"><span aria-hidden="true">＋</span>&nbsp;<span>${esc(t('Nieuwe MEP-lijst'))}</span></button>` : ''}</div></div>${
-    rows
-      ? `<div class="kt-folder-grid">${rows}</div>`
-      : `<div class="kt-folder-grid"><button type="button" class="kt-folder is-new" onclick="newMepList('${mid}')"><span class="kt-plus" aria-hidden="true">＋</span><span><b>${esc(t('Nieuwe MEP-lijst'))}</b><small>${esc(t('De lijst van een post, voor het hele team'))}</small></span></button></div>`
-  }`;
+  // Korte knoppen naast de kop Receptenbibliotheek (js/features/shared-maps.js): per lijst wat vandaag klaar is.
+  host.innerHTML = `<span class="kt-mep-label">${esc(t('MEP-lijsten'))}</span>${rows}${canNew ? `<button type="button" class="kt-mep-chip is-new" onclick="newMepList('${mid}')" aria-label="${esc(t('Nieuwe MEP-lijst'))}" title="${esc(t('Nieuwe MEP-lijst'))}">＋</button>` : ''}`;
 }
 
 function openMepFromTeam(listId, teamId) {

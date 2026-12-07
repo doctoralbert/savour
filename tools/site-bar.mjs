@@ -219,7 +219,7 @@ export const BAR_RICH = {
     faq: [
       ['Werkt Savour met ounces?', 'Ja. Savour rekent oz, cl, ml, dashes en barspoons om. Ounces bij een drank blijven ounces.'],
       ['Is Savour niet alleen voor koks?', 'Savour is gemaakt in de keuken, maar een spec is ook een recept. In de app heet een team wel een keukenteam; voor je bar werkt het precies hetzelfde.'],
-      ['Wat kost het?', 'Gratis tot 100 recepten. Savour Pro kost €2,99 per maand of €29 per jaar, met onbeperkt recepten, teams, AI-import en allergenen. Nieuwe accounts krijgen 7 dagen Pro gratis.']
+      ['Wat kost het?', 'Gratis tot 100 recepten. Savour Pro kost €2,99 per maand, €8,49 per 3 maanden of €29,99 per jaar, met onbeperkt recepten, teams, AI-import en allergenen. Nieuwe accounts krijgen 7 dagen Pro gratis.']
     ]
   },
   en: {
@@ -235,7 +235,7 @@ export const BAR_RICH = {
     faq: [
       ['Does Savour work with ounces?', 'Yes. Savour converts oz, cl, ml, dashes and barspoons. Ounces in a drink stay ounces.'],
       ['Isn’t Savour just for cooks?', 'Savour was made in the kitchen, but a spec is a recipe too. In the app a team is called a kitchen team; for your bar it works exactly the same.'],
-      ['What does it cost?', 'Free up to 100 recipes. Savour Pro costs €2.99 per month or €29 per year, with unlimited recipes, teams, AI import and allergens. New accounts get 7 days of Pro for free.']
+      ['What does it cost?', 'Free up to 100 recipes. Savour Pro costs €2.99 per month, €8.49 per 3 months or €29.99 per year, with unlimited recipes, teams, AI import and allergens. New accounts get 7 days of Pro for free.']
     ]
   },
   de: {
@@ -251,7 +251,7 @@ export const BAR_RICH = {
     faq: [
       ['Funktioniert Savour mit Unzen?', 'Ja. Savour rechnet oz, cl, ml, Dashes und Barspoons um. Unzen bei einem Drink bleiben Unzen.'],
       ['Ist Savour nicht nur für Köche?', 'Savour ist in der Küche entstanden, aber eine Spec ist auch ein Rezept. In der App heißt ein Team Küchenteam; für deine Bar funktioniert es genauso.'],
-      ['Was kostet es?', 'Kostenlos bis 100 Rezepte. Savour Pro kostet 2,99 € pro Monat oder 29 € pro Jahr, mit unbegrenzt Rezepten, Teams, KI-Import und Allergenen. Neue Konten bekommen 7 Tage Pro gratis.']
+      ['Was kostet es?', 'Kostenlos bis 100 Rezepte. Savour Pro kostet 2,99 € pro Monat, 8,49 € pro 3 Monate oder 29,99 € pro Jahr, mit unbegrenzt Rezepten, Teams, KI-Import und Allergenen. Neue Konten bekommen 7 Tage Pro gratis.']
     ]
   },
   es: {
@@ -267,7 +267,7 @@ export const BAR_RICH = {
     faq: [
       ['¿Savour funciona con onzas?', 'Sí. Savour convierte oz, cl, ml, dashes y barspoons. Las onzas en una bebida siguen siendo onzas.'],
       ['¿Savour no es solo para cocineros?', 'Savour nació en la cocina, pero una spec también es una receta. En la app un equipo se llama equipo de cocina; para tu barra funciona igual.'],
-      ['¿Cuánto cuesta?', 'Gratis hasta 100 recetas. Savour Pro cuesta 2,99 € al mes o 29 € al año, con recetas ilimitadas, equipos, importación con IA y alérgenos. Las cuentas nuevas tienen 7 días de Pro gratis.']
+      ['¿Cuánto cuesta?', 'Gratis hasta 100 recetas. Savour Pro cuesta 2,99 € al mes, 8,49 € cada 3 meses o 29,99 € al año, con recetas ilimitadas, equipos, importación con IA y alérgenos. Las cuentas nuevas tienen 7 días de Pro gratis.']
     ]
   },
   fr: {
@@ -283,7 +283,7 @@ export const BAR_RICH = {
     faq: [
       ['Savour fonctionne-t-il en onces ?', 'Oui. Savour convertit oz, cl, ml, dashes et barspoons. Les onces dans une boisson restent des onces.'],
       ['Savour n’est-il pas réservé aux cuisiniers ?', 'Savour est né en cuisine, mais une spec est aussi une recette. Dans l’appli, une équipe s’appelle une équipe de cuisine ; pour ton bar, cela marche pareil.'],
-      ['Combien ça coûte ?', 'Gratuit jusqu’à 100 recettes. Savour Pro coûte 2,99 € par mois ou 29 € par an, avec recettes illimitées, équipes, import IA et allergènes. Les nouveaux comptes ont 7 jours de Pro offerts.']
+      ['Combien ça coûte ?', 'Gratuit jusqu’à 100 recettes. Savour Pro coûte 2,99 € par mois, 8,49 € par 3 mois ou 29,99 € par an, avec recettes illimitées, équipes, import IA et allergènes. Les nouveaux comptes ont 7 jours de Pro offerts.']
     ]
   }
 };

@@ -10,10 +10,14 @@ Savour is een receptbeheer-app voor professionele koks (Nederlands). Lees eerst 
 3. **Op elk apparaat**: laptop/desktop (importeren, beheren, printen) én telefoon/tablet in de keuken zijn even belangrijk.
 4. **Snel in de keuken**: weinig klikken, grote leesbare tekst bij het raadplegen.
 5. **Samenwerken**: keukenteams met rollen owner (beheert), editor (voegt toe en bewerkt) en viewer (bekijkt).
-6. **Premium uitstraling**: standaard donker met goud (#e8ca8d), Playfair Display voor koppen. Een licht thema is optioneel (Instellingen); lichte varianten staan onderaan `css/components.css` onder `body.savour-light`. Controleer nieuwe schermen in beide thema's.
+6. **Premium uitstraling**: standaard donker met goud (#e8ca8d). De publieke site (`css/site.css`, laag "Nieuwe stijl"; het menu bovenin blijft DM Sans)
+   gebruikt Inter, zachte gouden kleurverlopen, kaarten zonder omlijning (alleen schaduw) en gecentreerde koppen zonder
+   foto; het logo blijft Playfair Display. In de app nog Playfair Display voor koppen. Een licht thema is optioneel (Instellingen); lichte varianten staan onderaan `css/components.css` onder `body.savour-light`. Controleer nieuwe schermen in beide thema's.
 
-Verdienmodel: gratis basis + Savour Pro (€2,99 p/m of €29 p/j, via Stripe) + organisaties (in de code nog "team"; 5/10/25 plekken,
-€8,99/€14,99/€29,99 p/m). Gratis = tot 100 recepten, Savour-lezer, lid van keukenteams (alleen bekijken, printen en omrekenen; toevoegen en bewerken
+Verdienmodel: gratis basis + Savour Pro (€2,99 p/m, €8,49 per 3 maanden of €29,99 p/j, via Stripe) + organisaties (in de code nog "team"; 5/10/25 plekken,
+€8,99/€14,99/€29,99 p/m, €25,49/€42,49/€84,99 per 3 maanden, €89,99/€149,99/€299,99 p/j). Per maand en per 3 maanden komt er per betaling
+€0,29 transactiekosten bij (aparte regel op de Stripe-factuur). Prijzen staan op twee plekken: `PLAN_PRICES` in `api/_lib/stripe.js` en
+`PLAN_CENTS` in `js/features/pro.js`; lopende abonnementen houden hun oude prijs. Prijspagina: `proPlansHtml` (maand / 3 maanden / jaar). Gratis = tot 100 recepten, Savour-lezer, lid van keukenteams (alleen bekijken, printen en omrekenen; toevoegen en bewerken
 in een team vraagt zelf Pro, ook als sous-chef of eigenaar: `supabase/2026-11-09-keukenteam-bewerken-alleen-met-pro.sql`, `canEditShared`). Pro = onbeperkt
 recepten, zelf keukenteams maken, AI-import (max. 150 per maand), printen met het logo van je restaurant
 (`js/features/print.js`, `supabase/2026-10-24-logo-op-prints.sql`; bij een team geldt het logo van de eigenaar). Nieuwe accounts: 7 dagen Pro gratis, maar ook dan tot 100 recepten
@@ -61,9 +65,11 @@ Ook als blok op het keukenteam-scherm (renderTeamMep). Maken en beheren alleen m
 test: `npm run test:mep`) en `js/features/mep-import.js`; de kok keurt alles goed in het controlescherm. Teksten die Savour opslaat via `mepTr`.
 Publieke pagina in vijf talen: `tools/site-mep-functie.mjs` (/mep-lijsten), met schermen `assets/app/[licht/]mep-*.jpg`; handleiding: eigen hoofdstuk; blog `tools/site-blog-mep.mjs`.
 Doelgroepen (voor-wiepagina's + blog, vijf talen): koks, patissiers en banketbakkers (`tools/site-patisserie.mjs`),
-keukenbrigades, cateraars (`tools/site-catering.mjs`), bartenders en barista's. Opdracht en fotoprompts: `docs/opdracht-doelgroepen.md`.
+keukenbrigades, cateraars (`tools/site-catering.mjs`), bartenders en barista's, ijsmakers (`tools/site-ijs.mjs`, /voor-ijsmakers;
+foto's `assets/keuken/ijs-*.jpg`). Vakjargon per doelgroep: extra blok uit `tools/site-vakjargon.mjs`. Opdracht en fotoprompts: `docs/opdracht-doelgroepen.md`.
 Bartenders en barista's: voor-wiepagina `tools/site-bar.mjs` (/voor-bartenders); omrekenen kent dashes, barspoons en oz bij een drank
 (blijft oz, `BAR_LIQUID` in `js/features/scale.js`); cocktails vallen onder Dranken; barproducten: `supabase/2026-11-19-ingredienten-bar.sql`.
+Keukenteam: rollen Sous-chef, Kok en Werkvloer (werkvloer ziet hetzelfde menu, met de recepten en mappen van de zaak; `werkvloerMenuData`). Categorieën per team: `recipes.team_category` + `shared_maps.settings.categories` (`supabase/2026-12-06-keukenteam-categorieen.sql`, `teamCategories`). Gegevens van een medewerker (naam, wachtwoord, inlognaam) wijzigt de eigenaar alleen als hij het account zelf aanmaakte (api/team-invite.js).
 Community: forum voor alle ingelogde accounts (Mijn Savour → Community, `js/features/community.js`,
 `supabase/2026-11-10-community-forum.sql`); naam uit het profiel, nooit e-mail; beheerder verbergt, zet vast, sluit.
 Vercel bouwt alleen `main` en de testtak `savour-3` (`vercel.json` → `git.deploymentEnabled`): opslag en builds sparen.

@@ -13,7 +13,7 @@ import {
 } from './_lib/supabase-admin.js';
 import { sendMail } from './_lib/mail.js';
 import { intakeMail } from './_lib/intake-mail.js';
-import { stripe, hasStripe, priceFor } from './_lib/stripe.js';
+import { stripe, hasStripe, lineItemsFor } from './_lib/stripe.js';
 import { siteOrigin } from './_lib/origin.js';
 import {
   INTAKE_BUCKET as BUCKET,
@@ -155,8 +155,9 @@ async function checkout(intake, body, origin) {
     throw Object.assign(new Error('Deze aanvraag is nog niet klaar om te betalen.'), { status: 409 });
   const seats = [5, 10, 25].includes(Number(body.seats)) ? Number(body.seats) : intake.seats || 5;
   const plan = `team${seats}_year`;
-  const price = priceFor(plan);
-  if (!price) throw Object.assign(new Error(`Betalen is nog niet ingesteld (prijs Team ${seats}).`), { status: 503 });
+  const planItems = await lineItemsFor(plan);
+  if (!planItems)
+    throw Object.assign(new Error(`Betalen is nog niet ingesteld (prijs Team ${seats}).`), { status: 503 });
   const ownerId = intake.owner_id;
 
   const [existing] = await select('organizations', `owner_id=eq.${encodeURIComponent(ownerId)}&select=*`);
@@ -186,7 +187,7 @@ async function checkout(intake, body, origin) {
   }
 
   const cents = intake.price_cents ?? PACKAGES[intake.package]?.cents ?? 0;
-  const line_items = [{ price, quantity: 1 }];
+  const line_items = [...planItems];
   if (cents > 0)
     line_items.push({
       quantity: 1,
@@ -203,7 +204,9 @@ async function checkout(intake, body, origin) {
     client_reference_id: ownerId,
     line_items,
     metadata: { intake_id: String(intake.id) },
-    subscription_data: { metadata: { user_id: ownerId, organization_id: org?.id, intake_id: String(intake.id) } },
+    subscription_data: {
+      metadata: { user_id: ownerId, organization_id: org?.id, intake_id: String(intake.id), plan }
+    },
     allow_promotion_codes: 'true',
     locale: intake.language === 'en' ? 'en' : intake.language,
     // Stripe vult {CHECKOUT_SESSION_ID} zelf in; daarmee controleren we de betaling bij terugkomst (zie paidCheck).

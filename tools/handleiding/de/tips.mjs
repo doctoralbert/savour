@@ -167,7 +167,7 @@ export const pages = {
         'Begriffe rund ums Zusammenarbeiten:',
         [
           'Küchenteam: ein gemeinsames Rezeptbuch für deine Brigade. Siehe [Küchenteams](#keukenteams).',
-          'Eigentümer, Editor und Viewer: die Rollen in einem Küchenteam. Siehe [Rollen](#keukenteam-rollen).',
+          'Eigentümer, Sous-Chef, Koch und Arbeitsplatz: die Rollen in einem Küchenteam. Siehe [Rollen](#keukenteam-rollen).',
           'Organisation: ein Abo, mit dem dein ganzes Team Savour Pro hat. Siehe [Organisationen](#organisatie).',
           'Savour Pro: das kostenpflichtige Abo. Siehe [Kostenlos und Savour Pro](#gratis-en-pro).'
         ]
