@@ -469,6 +469,8 @@ async function loadSharedMapsState() {
       publicKey: keys[m.id] || '',
       ownerId: m.owner_id,
       settings: settingsOf.get(m.id) || {},
+      // Niet kunnen lezen (bv. geen leesrecht op de kolom): dan ook niet bewaren, anders wist één instelling de rest.
+      settingsLoaded: !setRes.error,
       // Werkvloer: jij ziet in dit keukenteam alleen bekijken, omrekenen, printen en delen.
       werkvloer: m.owner_id !== currentUser.id && onFloor(m.id, currentUser.id),
       // Wanneer jij lid werd (voor de melding "Je bent toegevoegd aan …", js/features/notifications.js).

@@ -895,6 +895,8 @@ function renderTeamSettings(id) {
 async function setTeamSetting(id, key, value) {
   const m = findSharedMap(id);
   if (!m || !canManageShared(m)) return;
+  // Konden de instellingen niet worden gelezen, dan zou bewaren de andere instellingen wissen.
+  if (!demoMode && m.settingsLoaded === false) return toast(t('Opslaan lukte niet. Probeer het later opnieuw.'));
   const settings = { ...(m.settings || {}), [key]: value };
   if (key === 'mep' && value) delete settings.mep;
   if (demoMode) {
