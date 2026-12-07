@@ -1,6 +1,7 @@
 // Service worker van de sport-app: werkt ook zonder internet. Eerst het netwerk, anders de bewaarde versie.
-const CACHE = 'sport-v6';
-const FILES = ['/sport/', '/sport/app.css?v=6', '/sport/program.js?v=6', '/sport/alarm.js?v=6', '/sport/app.js?v=6', '/sport/manifest.webmanifest', '/sport/icon.svg', '/sport/icon-192.png'];
+const CACHE = 'sport-v7';
+const FILES = ['/sport/', '/sport/app.css?v=7', '/sport/program.js?v=7', '/sport/alarm.js?v=7', '/sport/food.js?v=7',
+  '/sport/app.js?v=7', '/sport/manifest.webmanifest', '/sport/icon.svg', '/sport/icon-192.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).catch(() => {}).then(() => self.skipWaiting()));

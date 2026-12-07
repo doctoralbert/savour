@@ -748,3 +748,51 @@ code {
   text-decoration: none;
   color: var(--sun2);
 }
+
+/* Voeding */
+.sub {
+  margin: 14px 0 2px;
+  font-weight: 700;
+  color: var(--sun2);
+  font-size: 14px;
+}
+.seg {
+  display: flex;
+  gap: 6px;
+  margin: 10px 0 4px;
+}
+.seg button {
+  flex: 1;
+  padding: 9px 4px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+.seg button.on {
+  background: var(--sun2);
+  border-color: var(--sun2);
+  color: #1a1410;
+}
+.meals .mname {
+  font-weight: 700;
+}
+.meals li.static {
+  cursor: default;
+}
+.meals li.now {
+  background: rgba(255, 190, 110, 0.1);
+  border-radius: 10px;
+  padding-left: 6px;
+  outline: 1px solid var(--sun);
+}
+.meals li.on .mname,
+.meals li.on {
+  text-decoration: line-through;
+}
+.meals li.now .box {
+  border-color: var(--sun);
+}

@@ -240,6 +240,7 @@ function render() {
   const main = $('#main');
   if (view === 'today') main.innerHTML = viewToday();
   if (view === 'plan') main.innerHTML = viewPlan();
+  if (view === 'food') main.innerHTML = viewFood();
   if (view === 'alarm') main.innerHTML = viewAlarm();
   if (view === 'progress') main.innerHTML = viewProgress();
   if (view === 'info') main.innerHTML = viewInfo();
@@ -251,14 +252,15 @@ const ROUTINE = [
   ['8.40', 'Sporttas (lag al klaar) mee, naar de sportschool'],
   ['8.50', 'Trainen, ± 55 minuten. Telefoon alleen voor de app'],
   ['9.50', 'Douchen en aankleden'],
-  ['10.10', 'Ontbijt met eiwit, lunch en water mee'],
+  ['10.10', 'Ontbijt: Brinta met melk en banaan. Water en een appel of kwark mee'],
   ['10.30', 'In de auto naar je werk'],
 ];
 const ROUTINE_FREE = [
   ['8.30', 'Opstaan, gordijnen open, glas water'],
-  ['', 'Ontbijt met eiwit'],
+  ['9.45', 'Ontbijt volgens het dagmenu (tabblad Eten)'],
   ['', 'Een uur wandelen met de kinderen'],
-  ['', 'Di: boodschappen en eten voor de werkdagen plannen'],
+  ['20.30', 'Avondsnack, daarna keuken dicht'],
+  ['', 'Boodschappen alleen van de lijst (tabblad Eten)'],
 ];
 function isWorkday(d) {
   return [3, 4, 5, 6].includes(d.getDay());
@@ -317,6 +319,8 @@ function viewToday() {
   html += '</section>';
 
   html += `<section class="card">${weekStrip()}</section>`;
+
+  html += foodTodayCard();
 
   // Wekker
   html += '<section class="card">';
@@ -1027,7 +1031,7 @@ if (location.pathname === '/sport') history.replaceState(null, '', '/sport/' + l
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sport/sw.js', { scope: '/sport/' }).catch(() => {});
 const params = new URLSearchParams(location.search);
 const startView = params.get('v');
-go(['today', 'plan', 'alarm', 'progress', 'info'].includes(startView) ? startView : 'today');
+go(['today', 'plan', 'food', 'alarm', 'progress', 'info'].includes(startView) ? startView : 'today');
 if (params.has('wake')) showMorning();
 // Elke minuut opnieuw tekenen (datum en wekker blijven kloppen), behalve tijdens training of nacht.
 setInterval(() => {
