@@ -147,55 +147,58 @@ const PHASES = [
   },
 ];
 
-// Vier trainingen. A, B en C zijn kracht voor je hele lichaam (spieren behouden en opbouwen terwijl je afvalt),
-// D is conditie met intervallen (hart en longen, extra calorieën).
+// Vier trainingen op vier dagen achter elkaar (wo t/m za): om en om onderlichaam en bovenlichaam. Zo traint elke
+// spiergroep 2× per week met 48 uur herstel ertussen. Elke training eindigt met een kort intervalblok (vetverbranding);
+// zaterdag het langste. Zondag t/m dinsdag (met de kinderen): een uur wandelen.
 const SESSIONS = {
   A: {
     id: 'A',
-    name: 'Kracht A',
-    sub: 'Hele lichaam, nadruk op benen',
-    minutes: 35,
-    exercises: ['squat', 'pushup', 'hinge', 'row', 'core'],
+    name: 'Onder A',
+    sub: 'Benen, billen en buik + korte intervallen',
+    minutes: 40,
+    exercises: ['squat', 'hinge', 'stepup', 'core'],
   },
   B: {
     id: 'B',
-    name: 'Kracht B',
-    sub: 'Hele lichaam, op één been',
-    minutes: 35,
-    exercises: ['lunge', 'shoulder', 'slhinge', 'row', 'sideplank'],
+    name: 'Boven A',
+    sub: 'Borst, rug en schouders + korte intervallen',
+    minutes: 40,
+    exercises: ['pushup', 'row', 'shoulder', 'sideplank'],
   },
   C: {
     id: 'C',
-    name: 'Kracht C',
-    sub: 'Hele lichaam + korte finisher',
+    name: 'Onder B',
+    sub: 'Benen op één been, billen + korte intervallen',
     minutes: 40,
-    exercises: ['stepup', 'pushup', 'hinge', 'back', 'core'],
+    exercises: ['lunge', 'slhinge', 'squat', 'back'],
   },
   D: {
     id: 'D',
-    name: 'Conditie',
-    sub: 'Intervallen buiten (wandelen, joggen of fietsen)',
-    minutes: 40,
-    cardio: true,
+    name: 'Boven B + conditie',
+    sub: 'Bovenlichaam en het langste intervalblok van de week',
+    minutes: 45,
+    exercises: ['pushup', 'row', 'shoulder', 'core'],
+    cardioBlock: true,
   },
 };
 
-// Intervallen per week. "hard" = je kunt nog maar een paar woorden zeggen; "rustig" = gewoon kunnen praten.
-// Wie niet kan of wil joggen: stevig bergop of trap op wandelen, of fietsen.
+// Zaterdag: intervalblok na de kracht, binnen of buiten (traplopen, joggen, knieheffen, fietsen).
+// "hard" = je kunt nog maar een paar woorden zeggen; "rustig" = gewoon kunnen praten.
 const CARDIO = {
-  1: { label: '6 × 1 min vlot / 2 min wandelen', rounds: 6, work: 60, rest: 120, workName: 'Vlot (stevig wandelen of rustig joggen)' },
-  2: { label: '8 × 1 min vlot / 2 min wandelen', rounds: 8, work: 60, rest: 120, workName: 'Vlot (rustig joggen)' },
-  3: { label: '8 × 1 min hard / 1 min rustig', rounds: 8, work: 60, rest: 60, workName: 'Hard' },
-  4: { label: '10 × 1 min hard / 1 min rustig', rounds: 10, work: 60, rest: 60, workName: 'Hard' },
-  5: { label: '5 × 2 min hard / 1 min rustig', rounds: 5, work: 120, rest: 60, workName: 'Hard' },
-  6: { label: '4 × 3 min hard / 2 min rustig', rounds: 4, work: 180, rest: 120, workName: 'Hard' },
-  7: { label: '4 × 4 min hard / 3 min rustig', rounds: 4, work: 240, rest: 180, workName: 'Hard (4×4)' },
-  8: { label: '4 × 4 min hard / 3 min rustig', rounds: 4, work: 240, rest: 180, workName: 'Hard (4×4)' },
+  1: { label: '6 × 30 sec hard / 60 sec rustig', rounds: 6, work: 30, rest: 60, workName: 'Hard' },
+  2: { label: '8 × 30 sec hard / 60 sec rustig', rounds: 8, work: 30, rest: 60, workName: 'Hard' },
+  3: { label: '8 × 40 sec hard / 40 sec rustig', rounds: 8, work: 40, rest: 40, workName: 'Hard' },
+  4: { label: '10 × 40 sec hard / 40 sec rustig', rounds: 10, work: 40, rest: 40, workName: 'Hard' },
+  5: { label: '6 × 1 min hard / 1 min rustig', rounds: 6, work: 60, rest: 60, workName: 'Hard' },
+  6: { label: '7 × 1 min hard / 1 min rustig', rounds: 7, work: 60, rest: 60, workName: 'Hard' },
+  7: { label: '4 × 2 min hard / 1 min rustig', rounds: 4, work: 120, rest: 60, workName: 'Hard' },
+  8: { label: '5 × 2 min hard / 1 min rustig', rounds: 5, work: 120, rest: 60, workName: 'Hard' },
 };
 
 // Finisher na elke krachttraining (fase 1: 4 rondes, daarna 6): kort en intens, zonder springen als je dat liever niet doet.
 const FINISHER = {
   label: '20 sec hard / 40 sec rustig',
+  // Op zaterdag vervangen door het langere conditieblok (CARDIO).
   rounds: 6,
   work: 20,
   rest: 40,
@@ -217,8 +220,8 @@ const MINIMUM = {
   text: 'Slechte ochtend? Doe 1 ronde van de training van vandaag, of 10 minuten buiten wandelen. Dat telt als een geslaagde dag. Volgende keer pak je het schema gewoon weer op.',
 };
 
-// Standaard: dagen van de week (0 = zondag) met de training. Wo, vr, zo, ma; dag ertussen = wandelen.
-const DEFAULT_DAYS = { 3: 'A', 5: 'B', 0: 'D', 1: 'C' };
+// Standaard: dagen van de week (0 = zondag) met de training. Wo t/m za; zo t/m di een uur wandelen met de kinderen.
+const DEFAULT_DAYS = { 3: 'A', 4: 'B', 5: 'C', 6: 'D' };
 
 function phaseForWeek(week) {
   const w = Math.min(Math.max(week, 1), 8);

@@ -11,6 +11,9 @@ const DEFAULTS = {
   levels: {},
   log: [],
   weights: [],
+  schema: 2,
+  walkMin: 60,
+  lifts: {},
   routine: {},
   alarmOn: true,
   alarmTimes: { 0: '08:30', 1: '08:30', 2: '08:30', 3: '08:30', 4: '08:30', 5: '08:30', 6: '08:30' },
@@ -32,6 +35,12 @@ function load() {
   }
 }
 let S = load();
+// Schema 2 (7 dec): alle trainingen op wo t/m za, zo t/m di wandelen met de kinderen.
+if ((S.schema || 1) < 2) {
+  S.days = { ...DEFAULT_DAYS };
+  S.schema = 2;
+  localStorage.setItem(KEY, JSON.stringify(S));
+}
 function save() {
   localStorage.setItem(KEY, JSON.stringify(S));
 }
@@ -70,6 +79,86 @@ function level(ex) {
 function fmtSecs(s) {
   s = Math.max(0, Math.round(s));
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+
+// ---------- Gewichten en herhalingen per oefening ----------
+// Dubbele progressie: eerst meer herhalingen tot de bovenkant van de range bij alle sets, dan zwaarder.
+const INC = { squat: 2.5, lunge: 2.5, hinge: 2.5, slhinge: 2.5, stepup: 2.5 }; // benen: grotere stap
+function kgTxt(v) {
+  return String(Math.round(v * 10) / 10).replace('.', ',');
+}
+function range(ph, time) {
+  return (time ? ph.secs : ph.reps).split('-').map(Number);
+}
+function lastLift(ex) {
+  const arr = S.lifts[ex] || [];
+  return arr[arr.length - 1] || null;
+}
+function setsTxt(entry, time) {
+  const unit = time ? ' sec' : '';
+  return entry.sets.map(x => (x.kg ? `${kgTxt(x.kg)} kg × ${x.reps}${unit}` : `${x.reps}${unit}`)).join(', ');
+}
+// Score om twee keer te vergelijken: met gewicht kilo × herhalingen, zonder gewicht het totaal aantal herhalingen.
+function score(sets) {
+  const kg = sets.some(x => x.kg > 0);
+  return sets.reduce((a, x) => a + (kg ? (x.kg || 0) * x.reps : x.reps), 0);
+}
+function bestKg(ex) {
+  return Math.max(0, ...(S.lifts[ex] || []).flatMap(x => x.sets.map(y => y.kg || 0)));
+}
+// Doel om vandaag te verslaan: precies wat je vorige keer deed, plus een klein beetje.
+function goalTxt(ex, ph) {
+  const a = advice(ex, ph);
+  if (!a) return 'Eerste keer met deze variant: noteer wat je doet, dat is je startpunt.';
+  if (a.kind === 'up') return a.kg > 0 ? `Doel: ${kgTxt(a.next)} kg. Nieuw gewicht = nieuwe uitdaging!` : a.text;
+  if (a.kind === 'down') return a.text;
+  const tot = a.last.sets.reduce((x, y) => x + y.reps, 0);
+  return a.kg > 0 ? `Doel: vorige keer verslaan. ${kgTxt(a.kg)} kg en samen meer dan ${tot} herhalingen.` : `Doel: vorige keer verslaan. Samen meer dan ${tot} ${EXERCISES[ex].ladder[a.last.lv].time ? 'seconden' : 'herhalingen'}.`;
+}
+// Vergelijk een afgeronde oefening met de keer ervoor (zelfde variant).
+function compareLast(ex, sets, lv) {
+  const arr = S.lifts[ex] || [];
+  const prev = [...arr].reverse().find(x => x.lv === lv);
+  const kgNow = Math.max(0, ...sets.map(x => x.kg || 0));
+  const record = kgNow > 0 && kgNow > bestKg(ex);
+  if (!prev) return { kind: 'first', text: 'Startpunt genoteerd. Volgende keer ga je dit verslaan.', record: false };
+  const a = score(prev.sets);
+  const b = score(sets);
+  if (record) return { kind: 'beat', text: `Nieuw record: ${kgTxt(kgNow)} kg! 🏆`, record: true };
+  if (b > a) return { kind: 'beat', text: `Sterker dan vorige keer (+${kgTxt(b - a)}${sets.some(x => x.kg > 0) ? ' kg totaal' : ''}) 💪`, record: false };
+  if (b === a) return { kind: 'same', text: 'Precies gelijk aan vorige keer. Volgende keer één herhaling meer!', record: false };
+  return { kind: 'less', text: 'Iets minder dan vorige keer. Geeft niks: een mindere dag hoort erbij, volgende keer weer aanvallen.', record: false };
+}
+
+// Advies voor de volgende keer op basis van de vorige keer met dezelfde variant.
+function advice(ex, ph) {
+  const last = lastLift(ex);
+  const lv = level(ex);
+  const step = EXERCISES[ex].ladder[lv];
+  if (!last || last.lv !== lv) return null;
+  const [lo, hi] = range(ph, step.time);
+  const kg = Math.max(...last.sets.map(x => x.kg || 0));
+  const inc = INC[ex] || 1;
+  const top = last.sets.every(x => x.reps >= hi);
+  const low = last.sets.filter(x => x.reps < lo).length;
+  let kind, text, next = kg;
+  if (top) {
+    kind = 'up';
+    if (kg > 0) {
+      next = kg + inc;
+      text = `Pak zwaarder: ${kgTxt(next)} kg (+${kgTxt(inc)} kg). Reken op wat minder herhalingen, dat is goed.`;
+    } else text = step.time ? 'Je haalt de volle tijd: kies de zwaardere variant (+) of houd een rugzak vast.' : 'Alle sets bovenin: kies de zwaardere variant (+) of neem een rugzak als gewicht.';
+  } else if (low >= 2) {
+    kind = 'down';
+    if (kg > 0) {
+      next = Math.max(0, kg - inc);
+      text = `Was te zwaar: probeer ${kgTxt(next)} kg en haal minstens ${lo} per set.`;
+    } else text = 'Was te zwaar: kies de makkelijkere variant (−) en haal minstens ' + lo + ' per set.';
+  } else {
+    kind = 'same';
+    text = kg > 0 ? `Zelfde gewicht (${kgTxt(kg)} kg), probeer per set 1 herhaling meer. Bij ${hi} in alle sets: zwaarder.` : `Zelfde variant, probeer per set 1 ${step.time ? 'paar seconden' : 'herhaling'} meer.`;
+  }
+  return { kind, text, next, last, kg };
 }
 
 // ---------- Geluid en spraak tijdens de training ----------
@@ -127,9 +216,9 @@ const ROUTINE = [
 ];
 const ROUTINE_FREE = [
   ['8.30', 'Opstaan, gordijnen open, glas water'],
-  ['8.45', 'Naar buiten: training van vandaag of 30 tot 45 min wandelen'],
-  ['9.30', 'Douchen en rustig ontbijten (met eiwit)'],
-  ['10.00', 'Zo of di: boodschappen en eten voor de werkdagen plannen'],
+  ['', 'Ontbijt met eiwit'],
+  ['', 'Een uur wandelen met de kinderen'],
+  ['', 'Di: boodschappen en eten voor de werkdagen plannen'],
 ];
 function isWorkday(d) {
   return [3, 4, 5, 6].includes(d.getDay());
@@ -174,14 +263,14 @@ function viewToday() {
     html += `<p class="kicker">Vandaag gedaan</p><h2>✓ ${esc(done.map(l => l.name).join(', '))}</h2>
       <p>Goed bezig. Rest van de dag: gewoon in beweging blijven, doel ${S.steps.toLocaleString('nl-NL')} stappen.</p>`;
   } else if (s) {
-    const detail = s.cardio ? CARDIO[Math.min(Math.max(w, 1), 8)].label : `${ph.sets} sets × ${ph.reps} · ${s.exercises.length} oefeningen`;
+    const detail = `${ph.sets} sets × ${ph.reps} · ${s.exercises.length} oefeningen`;
     html += `<p class="kicker">Training van vandaag</p><h2>${s.name}</h2><p class="muted">${s.sub}</p>
-      <p class="big">± ${s.minutes} min · ${detail}</p>
+      <p class="big">± ${s.minutes} min · ${detail}</p>${todayGoal(s)}
       <button class="btn primary" onclick="startWorkout('${s.id}')">Start training</button>
       <button class="btn ghost" onclick="logMinimal()">Slechte ochtend: minimale versie gedaan</button>`;
   } else {
-    html += `<p class="kicker">Actieve rustdag</p><h2>Wandelen</h2>
-      <p>Geen training vandaag. Wel: 20 tot 40 minuten wandelen en richting ${S.steps.toLocaleString('nl-NL')} stappen. Herstel hoort bij het schema.</p>
+    html += `<p class="kicker">Dag met de kinderen</p><h2>Een uur wandelen</h2>
+      <p>Geen training vandaag. Wel: een uur wandelen met de kinderen. Dat telt mee voor je beweegminuten, en je spieren herstellen voor woensdag.</p>
       <button class="btn ghost" onclick="logWalk()">Wandeling gedaan</button>
       <button class="btn link" onclick="pickWorkout()">Toch een training doen</button>`;
   }
@@ -205,13 +294,26 @@ function viewToday() {
   const k = dkey(now);
   const list = isWorkday(now) ? ROUTINE : ROUTINE_FREE;
   const checked = S.routine[k] || [];
-  html += `<section class="card"><p class="kicker">Ochtendroutine ${isWorkday(now) ? 'werkdag' : 'vrije dag'}</p><ul class="checks">`;
+  html += `<section class="card"><p class="kicker">Ochtendroutine ${isWorkday(now) ? 'werkdag' : 'dag met de kinderen'}</p><ul class="checks">`;
   list.forEach(([t, txt], i) => {
     html += `<li class="${checked.includes(i) ? 'on' : ''}" onclick="toggleRoutine(${i})"><span class="box"></span><b>${t}</b> ${txt}</li>`;
   });
   html += '</ul>';
   html += `<p class="muted small">${checked.length}/${list.length} gedaan. ${MINIMUM.text}</p></section>`;
   return html;
+}
+
+function todayGoal(s) {
+  const prev = [...S.log].reverse().find(l => l.session === s.id && l.beat);
+  const lines = s.exercises
+    .map(ex => {
+      const a = advice(ex, phaseForWeek(Math.max(weekNo(), 1)));
+      if (!a) return '';
+      const step = EXERCISES[ex].ladder[level(ex)];
+      return `<li>${esc(step.n)}: ${a.kind === 'up' && a.kg > 0 ? `<b>${kgTxt(a.next)} kg</b>` : a.kind === 'up' ? '<b>zwaardere variant</b>' : `meer dan ${esc(setsTxt(a.last, step.time))}`}</li>`;
+    })
+    .join('');
+  return `<div class="advbox up"><p><b>🎯 Doel: sterker dan vorige keer</b>${prev ? ` <span class="muted small">(vorige ${s.name}: ${prev.beat.beat}/${prev.beat.of} verbeterd)</span>` : ''}</p>${lines ? `<ul class="plain small">${lines}</ul>` : '<p class="small muted">Eerste keer: wat je vandaag doet is je startpunt.</p>'}</div>`;
 }
 
 function toggleRoutine(i) {
@@ -236,7 +338,7 @@ function logMinimal() {
   render();
 }
 function logWalk() {
-  sheet(`<h2>Hoe lang heb je gewandeld?</h2><div class="three">${[20, 30, 45, 60]
+  sheet(`<h2>Hoe lang heb je gewandeld?</h2><div class="three">${[30, 45, 60, 90]
     .map(m => `<button class="btn ghost" onclick="closeSheet();saveWalk(${m})">${m} min</button>`)
     .join('')}</div><button class="btn link" onclick="closeSheet()">Annuleren</button>`);
 }
@@ -259,8 +361,13 @@ function exerciseLine(ex, ph) {
   const step = e.ladder[lv];
   const amount = step.time ? `${ph.secs} sec` : `${ph.reps}`;
   return `<li><div><b>${esc(step.n)}</b><span class="muted"> · ${ph.sets} × ${amount}</span>
-    <p class="small muted">${esc(step.t)}</p></div>
+    <p class="small muted">${esc(step.t)}</p>${adviceLine(ex, ph)}</div>
     <div class="lv"><button onclick="setLevel('${ex}',-1)" aria-label="Makkelijker">−</button><span>${lv + 1}/${e.ladder.length}</span><button onclick="setLevel('${ex}',1)" aria-label="Zwaarder">+</button></div></li>`;
+}
+function adviceLine(ex, ph) {
+  const a = advice(ex, ph);
+  if (!a) return '';
+  return `<p class="small adv ${a.kind}">Laatst: ${esc(setsTxt(a.last, EXERCISES[ex].ladder[a.last.lv].time))} → ${esc(a.text)}</p>`;
 }
 function setLevel(ex, d) {
   S.levels[ex] = Math.max(0, Math.min(EXERCISES[ex].ladder.length - 1, level(ex) + d));
@@ -285,19 +392,14 @@ function viewPlan() {
       ${Object.values(SESSIONS).map(s => `<option value="${s.id}" ${id === s.id ? 'selected' : ''}>${s.name}</option>`).join('')}
     </select></li>`;
   });
-  html += `</ul><p class="small muted">Tip: zet nooit twee keer dezelfde krachttraining op een rij. Conditie (D) past het best op een vrije dag: die duurt het langst.</p></section>`;
+  html += `</ul><p class="small muted">Om en om onder- en bovenlichaam, zodat elke spiergroep 48 uur herstelt. Zondag t/m dinsdag: een uur wandelen met de kinderen, dat telt mee.</p></section>`;
 
   // Trainingen
   Object.values(SESSIONS).forEach(s => {
     html += `<section class="card"><p class="kicker">${s.id} · ± ${s.minutes} min</p><h3>${s.name}</h3><p class="muted">${s.sub}</p>`;
-    if (s.cardio) {
-      const c = CARDIO[Math.min(w, 8)];
-      html += `<ol class="plain"><li>5 min rustig wandelen (warm worden)</li><li><b>${c.label}</b> · ${c.workName}</li><li>5 min uitwandelen</li></ol>
-        <p class="small muted">Hard = je kunt nog maar een paar woorden zeggen. Rustig = je kunt gewoon praten. Joggen gaat niet? Stevig bergop of de trap op wandelen, of fietsen: werkt net zo goed.</p>`;
-    } else {
-      html += `<p class="small muted">Warming-up 5 min · daarna:</p><ul class="exlist">${s.exercises.map(ex => exerciseLine(ex, ph)).join('')}</ul>`;
-      if (ph.finisher) html += `<p class="small"><b>Finisher:</b> ${ph.finisherRounds || FINISHER.rounds} × ${FINISHER.label}. ${FINISHER.options}</p>`;
-    }
+    html += `<p class="small muted">Warming-up 5 min · daarna:</p><ul class="exlist">${s.exercises.map(ex => exerciseLine(ex, ph)).join('')}</ul>`;
+    if (s.cardioBlock) html += `<p class="small"><b>Conditie:</b> ${CARDIO[Math.min(w, 8)].label}. Hard = nog maar een paar woorden kunnen zeggen.</p>`;
+    else if (ph.finisher) html += `<p class="small"><b>Finisher:</b> ${ph.finisherRounds || FINISHER.rounds} × ${FINISHER.label}. ${FINISHER.options}</p>`;
     html += `<button class="btn ghost" onclick="startWorkout('${s.id}')">Start ${s.name}</button></section>`;
   });
 
@@ -321,20 +423,19 @@ function startWorkout(id) {
   const w = Math.max(weekNo(), 1);
   const ph = phaseForWeek(w);
   const steps = [];
-  if (s.cardio) {
-    const c = CARDIO[Math.min(w, 8)];
-    const segs = [{ name: 'Warm worden: rustig wandelen', secs: 300 }];
-    for (let i = 0; i < c.rounds; i++) {
-      segs.push({ name: `${c.workName} (${i + 1}/${c.rounds})`, secs: c.work, hard: true });
-      segs.push({ name: 'Rustig', secs: c.rest });
-    }
-    segs.pop();
-    segs.push({ name: 'Uitwandelen', secs: 300 });
-    steps.push({ type: 'timer', title: c.label, segs });
-  } else {
+  {
     steps.push({ type: 'warmup' });
-    s.exercises.forEach(ex => steps.push({ type: 'ex', ex, done: 0 }));
-    if (ph.finisher) {
+    s.exercises.forEach(ex => steps.push({ type: 'ex', ex, sets: [] }));
+    if (s.cardioBlock) {
+      const c = CARDIO[Math.min(w, 8)];
+      const segs = [];
+      for (let i = 0; i < c.rounds; i++) {
+        segs.push({ name: `${c.workName} (${i + 1}/${c.rounds})`, secs: c.work, hard: true });
+        segs.push({ name: 'Rustig', secs: c.rest });
+      }
+      segs.pop();
+      steps.push({ type: 'timer', title: 'Conditie: ' + c.label, note: 'Binnen: traplopen, knieheffen of jumping jacks. Buiten: joggen of sprintjes bergop.', segs });
+    } else if (ph.finisher) {
       const segs = [];
       const fr = ph.finisherRounds || FINISHER.rounds;
       for (let i = 0; i < fr; i++) {
@@ -384,20 +485,33 @@ function drawStep() {
     const e = EXERCISES[st.ex];
     const lv = level(st.ex);
     const step = e.ladder[lv];
+    const unit = step.time ? 'sec' : 'herhalingen';
     const amount = step.time ? `${W.ph.secs} sec` : `${W.ph.reps} herhalingen`;
+    const a = advice(st.ex, W.ph);
+    const done = st.sets.length;
     html += `<p class="kicker">${e.name} · trede ${lv + 1}/${e.ladder.length}</p><h2>${esc(step.n)}</h2><p>${esc(step.t)}</p>
-      <p class="big">${W.ph.sets} sets × ${amount}</p><p class="small muted">${W.ph.rpe}</p>
-      <div class="sets">${Array.from({ length: W.ph.sets }, (_, i) => `<span class="${i < st.done ? 'on' : ''}">${i + 1}</span>`).join('')}</div>`;
+      <p class="big">${W.ph.sets} sets × ${amount}</p><p class="small muted">${W.ph.rpe}</p>`;
+    if (done < W.ph.sets) html += `<div class="advbox ${a ? a.kind : 'same'}">${a ? `<p class="small muted">Vorige keer: ${esc(setsTxt(a.last, step.time))}</p>` : ''}<p><b>🎯 ${esc(goalTxt(st.ex, W.ph))}</b></p></div>`;
+    html += `<ul class="setlist">${Array.from({ length: W.ph.sets }, (_, i) => {
+      const x = st.sets[i];
+      return `<li class="${x ? 'on' : ''}"><span>${i + 1}</span>${x ? (x.kg ? `${kgTxt(x.kg)} kg × ${x.reps} ${unit}` : `${x.reps} ${unit}`) : ''}</li>`;
+    }).join('')}</ul>`;
     if (W.rest) {
       html += `<div class="rest"><p>Rust</p><b id="restT">${fmtSecs(W.rest.left)}</b><button class="btn link" onclick="skipRest()">Rust overslaan</button></div>`;
-    } else if (st.done < W.ph.sets) {
+    } else if (done < W.ph.sets) {
+      const prev = st.sets[done - 1];
+      const kgVal = prev ? prev.kg : a && a.next ? a.next : '';
       if (step.time) html += `<button class="btn ghost" onclick="holdTimer()">⏱ Tijd starten</button>`;
-      html += `<button class="btn primary" onclick="setDone()">Set ${st.done + 1} klaar</button>`;
+      html += `<div class="inputs"><label>Gewicht (kg)<input id="inKg" type="number" step="0.5" min="0" inputmode="decimal" placeholder="geen" value="${kgVal ? String(kgVal) : ''}"></label>
+        <label>${step.time ? 'Seconden' : 'Herhalingen'}<input id="inReps" type="number" min="0" inputmode="numeric" placeholder="${range(W.ph, step.time).join('-')}" value="${prev ? prev.reps : ''}"></label></div>
+        <p class="small muted">Gewicht leeg laten = zonder extra gewicht. Rugzak? Weeg hem één keer op de weegschaal.</p>
+        <button class="btn primary" onclick="setDone()">Set ${done + 1} opslaan</button>`;
     } else {
-      html += `<p class="kicker">Hoe ging het?</p><div class="three">
-        <button class="btn ghost" onclick="rate(-1)">Te zwaar</button>
-        <button class="btn ghost" onclick="rate(0)">Precies goed</button>
-        <button class="btn ghost" onclick="rate(1)">Te makkelijk</button></div>`;
+      const now = advice(st.ex, W.ph);
+      const r = st.result || {};
+      html += `<div class="result ${r.kind}"><b>${esc(r.text || '')}</b></div>
+        <div class="advbox ${now ? now.kind : ''}"><p class="kicker">Volgende keer</p><p><b>${now ? esc(now.text) : ''}</b></p></div>
+        <button class="btn primary" onclick="nextStep()">Volgende oefening</button>`;
     }
     html += `<div class="lvrow"><button class="btn link" onclick="setLevel('${st.ex}',-1);drawStep()">− makkelijkere variant</button><button class="btn link" onclick="setLevel('${st.ex}',1);drawStep()">zwaardere variant +</button></div>`;
   } else if (st.type === 'timer') {
@@ -416,7 +530,14 @@ function drawStep() {
     }
   } else if (st.type === 'finish') {
     const mins = Math.max(1, Math.round((Date.now() - W.t0) / 60000));
-    html += `<p class="kicker">Klaar!</p><h2>Training gedaan 💪</h2><p>${mins} minuten. Hoe zwaar was het in totaal?</p>
+    const exs = W.steps.filter(x => x.type === 'ex' && x.result);
+    const beat = exs.filter(x => x.result.kind === 'beat').length;
+    const recs = exs.filter(x => x.result.record).length;
+    W.beat = exs.some(x => x.result.kind !== 'first') ? { beat, of: exs.filter(x => x.result.kind !== 'first').length, recs } : null;
+    let sum = '';
+    if (exs.length && exs.every(x => x.result.kind === 'first')) sum = 'Je startpunt staat erin. Vanaf de volgende keer ga je jezelf verslaan.';
+    else if (exs.length) sum = `Sterker dan vorige keer bij <b>${beat} van ${exs.filter(x => x.result.kind !== 'first').length}</b> oefeningen${recs ? ` en ${recs} ${recs === 1 ? 'nieuw record' : 'nieuwe records'} 🏆` : ''}. ${beat >= exs.length / 2 ? 'Zo word je elke week sterker!' : 'Volgende keer pak je er meer.'}`;
+    html += `<p class="kicker">Klaar!</p><h2>Training gedaan 💪</h2>${sum ? `<div class="result beat"><b>${sum}</b></div>` : ''}<p>${mins} ${mins === 1 ? 'minuut' : 'minuten'}. Hoe zwaar was het in totaal?</p>
       <input type="range" min="1" max="10" value="7" id="rpe" oninput="$('#rpeV').textContent=this.value"><p class="center">Zwaarte <b id="rpeV">7</b>/10</p>
       <textarea id="note" placeholder="Notitie (optioneel): hoe voelde je je?"></textarea>
       <button class="btn primary" onclick="finishWorkout(${mins})">Opslaan</button>
@@ -428,9 +549,27 @@ function drawStep() {
 
 function setDone() {
   const st = W.steps[W.i];
-  st.done++;
+  const reps = parseInt($('#inReps').value, 10);
+  const kg = parseFloat(String($('#inKg').value || '0').replace(',', '.')) || 0;
+  if (!(reps > 0)) {
+    $('#inReps').classList.add('shake');
+    setTimeout(() => $('#inReps')?.classList.remove('shake'), 400);
+    return toast('Vul in hoeveel je er deed.');
+  }
+  st.sets.push({ kg: Math.max(0, kg), reps });
   beep(660, 0.1, 0.3);
-  if (st.done < W.ph.sets) {
+  if (st.sets.length >= W.ph.sets) {
+    // Oefening klaar: vergelijken met vorige keer, dan bewaren voor het advies van de volgende keer
+    st.result = compareLast(st.ex, st.sets, level(st.ex));
+    if (st.result.kind === 'beat') {
+      beep(784, 0.15, 0.4);
+      setTimeout(() => beep(1046, 0.3, 0.4), 160);
+      if (navigator.vibrate) navigator.vibrate([80, 60, 80]);
+    }
+    S.lifts[st.ex] = [...(S.lifts[st.ex] || []), { date: dkey(), lv: level(st.ex), sets: st.sets }].slice(-30);
+    save();
+  }
+  if (st.sets.length < W.ph.sets) {
     W.rest = { left: W.ph.rest, end: Date.now() + W.ph.rest * 1000 };
     tickRest();
   }
@@ -477,19 +616,6 @@ function holdTimer() {
     }
   }, 200);
 }
-function rate(d) {
-  const st = W.steps[W.i];
-  const e = EXERCISES[st.ex];
-  if (d > 0 && level(st.ex) < e.ladder.length - 1) {
-    setLevel(st.ex, 1);
-    toast(`Volgende keer: ${e.ladder[level(st.ex)].n}`);
-  } else if (d < 0 && level(st.ex) > 0) {
-    setLevel(st.ex, -1);
-    toast(`Volgende keer: ${e.ladder[level(st.ex)].n}`);
-  }
-  nextStep();
-}
-
 // Intervaltimer
 function runTimer() {
   const st = W.steps[W.i];
@@ -549,7 +675,7 @@ function stopTimer() {
   clearInterval(W.restTimer);
 }
 function finishWorkout(mins) {
-  addLog({ session: W.s.id, name: W.s.name, min: mins, rpe: +$('#rpe').value, note: $('#note').value.trim(), week: W.w });
+  addLog({ session: W.s.id, name: W.s.name, min: mins, rpe: +$('#rpe').value, note: $('#note').value.trim(), week: W.w, beat: W.beat });
   closeWorkout();
   toast('Opgeslagen. Trots op je!');
 }
@@ -745,6 +871,18 @@ function viewProgress() {
     ${ws.length ? `<p class="small muted">Start ${String(ws[0].kg).replace('.', ',')} kg · nu ${String(ws[ws.length - 1].kg).replace('.', ',')} kg (${diffKg(ws)})</p>` : '<p class="small muted">Het gewicht schommelt per dag. Kijk naar de lijn over weken, niet naar één meting.</p>'}
   </section>`;
 
+  const liftKeys = Object.keys(S.lifts).filter(k => EXERCISES[k] && S.lifts[k].length);
+  if (liftKeys.length) {
+    html += '<section class="card"><p class="kicker">Kracht: laatste keer en beste</p><ul class="log">';
+    liftKeys.forEach(k => {
+      const arr = S.lifts[k];
+      const last = arr[arr.length - 1];
+      const step = EXERCISES[k].ladder[last.lv];
+      const best = Math.max(...arr.filter(x => x.lv === last.lv).flatMap(x => x.sets.map(y => y.kg || 0)));
+      html += `<li><b>${esc(step.n)}</b><span class="muted"> · ${niceDate(parseKey(last.date))}</span><p class="small">${esc(setsTxt(last, step.time))}${best ? ` · zwaarste: ${kgTxt(best)} kg` : ''}</p></li>`;
+    });
+    html += '</ul></section>';
+  }
   html += '<section class="card"><p class="kicker">Logboek</p>';
   if (!S.log.length) html += '<p class="muted">Nog niets. Je eerste training komt hier te staan.</p>';
   html += '<ul class="log">';
@@ -752,7 +890,7 @@ function viewProgress() {
     .reverse()
     .slice(0, 40)
     .forEach(l => {
-      html += `<li><b>${esc(l.name)}</b><span class="muted"> · ${niceDate(parseKey(l.date))} · ${l.min} min · zwaarte ${l.rpe}/10</span>${l.note ? `<p class="small">${esc(l.note)}</p>` : ''}</li>`;
+      html += `<li><b>${esc(l.name)}</b><span class="muted"> · ${niceDate(parseKey(l.date))} · ${l.min} min · zwaarte ${l.rpe}/10${l.beat ? ` · ${l.beat.beat}/${l.beat.of} sterker` : ''}</span>${l.note ? `<p class="small">${esc(l.note)}</p>` : ''}</li>`;
     });
   html += `</ul></section>
     <section class="card"><p class="kicker">Gegevens</p><p class="small muted">Alles staat alleen op deze telefoon. Maak af en toe een back-up.</p>
@@ -808,9 +946,10 @@ function viewInfo() {
   <section class="card"><p class="kicker">Afvallen</p>
     <p><b>Afvallen gebeurt vooral in de keuken; sporten zorgt dat het vet is dat verdwijnt, niet je spieren.</b> Daarom kracht én conditie.</p>
     <ul class="plain"><li><b>Kracht + conditie samen</b> werkt het best voor je lichaamssamenstelling: conditie verbrandt meer vet, kracht houdt en bouwt spieren. Samen geeft het beide.</li>
-    <li><b>3× kracht, hele lichaam</b>: elke spiergroep 2 tot 3 keer per week. Hoeveel sets je in totaal doet telt het meest; vanaf fase 2 zit je op ongeveer 10 sets per spiergroep per week.</li>
-    <li><b>Intervallen</b> (zondag en de finisher na elke krachttraining) geven ongeveer evenveel of iets meer vetverlies dan rustig duurwerk, in minder tijd. Dat past bij jouw ochtend.</li>
-    <li><b>Wandelen op de andere dagen</b>: zo kom je boven 250 beweegminuten per week. Daarboven is het effect op afvallen in onderzoek het duidelijkst.</li>
+    <li><b>4× kracht op wo t/m za, om en om onder- en bovenlichaam</b>: elke spiergroep 2 keer per week met 48 uur herstel. Hoeveel sets je in totaal doet telt het meest; vanaf fase 2 zit je op ongeveer 10 sets per spiergroep per week.</li>
+    <li><b>Elke training zwaarder</b>: je noteert gewicht en herhalingen, en de app geeft je elke keer een doel om te verslaan. Steeds iets meer vragen van je spieren (progressieve overbelasting) is wat je sterker maakt.</li>
+    <li><b>Intervallen</b> (na elke krachttraining, zaterdag het langst) geven ongeveer evenveel of iets meer vetverlies dan rustig duurwerk, in minder tijd. Dat past bij jouw ochtend.</li>
+    <li><b>Een uur wandelen met de kinderen</b> op zo, ma en di: samen met de trainingen kom je ruim boven 250 beweegminuten per week. Daarboven is het effect op afvallen in onderzoek het duidelijkst.</li>
     <li><b>Eten</b>: elke maaltijd eiwit (ongeveer 1,6 gram per kilo per dag) en groente, een klein tekort, geen crashdieet. <b>Slaap</b>: met te weinig slaap eet je meer.</li></ul></section>
   <section class="card"><p class="kicker">De opbouw</p>
     <p>Elke oefening heeft treden van makkelijk naar zwaar. Je traint steeds op een niveau waarbij je nog 1 tot 4 herhalingen over hebt. Lukt het makkelijk: een trede omhoog. Zo word je sterker zonder sportschool, en zonder dat het te veel wordt op een dag dat je je minder voelt.</p></section>
