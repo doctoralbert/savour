@@ -138,6 +138,13 @@ async function loadOwnRecipeRows() {
   const cols =
     'id,title,description,yield_text,ingredients,steps,photo_url,category_id,created_at,updated_at,notes,ingredient_links';
   const own = q => q.eq('user_id', currentUser.id).is('team_id', null).order('title', { ascending: true });
+  // Met de extra categorieën als die kolom er al is (supabase/2026-12-08-eigen-recept-meer-categorieen.sql).
+  const withExtra = await selectAllRows('recipes', cols + ',status,extra_category_ids', own);
+  ownCategoryListReady = !withExtra.error;
+  if (!withExtra.error) {
+    conceptsAvailable = true;
+    return withExtra;
+  }
   const res = await selectAllRows('recipes', cols + ',status', own);
   if (!res.error) {
     conceptsAvailable = true;
@@ -190,6 +197,12 @@ async function loadDatabaseState() {
     steps: Array.isArray(r.steps) ? r.steps : [],
     category: catMap[r.category_id] || 'Eigen recepten',
     categoryId: r.category_id || null,
+    // Ook in: de andere eigen categorieën (namen; verwijderde categorieën vallen weg). Zie recipeOwnCats.
+    extraCategories: [
+      ...new Set(
+        (Array.isArray(r.extra_category_ids) ? r.extra_category_ids : []).map(id => catMap[id]).filter(Boolean)
+      )
+    ].filter(n => n !== catMap[r.category_id]),
     photo: r.photo_url || '',
     createdAt: r.created_at || '',
     updatedAt: r.updated_at || '',

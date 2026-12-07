@@ -1127,12 +1127,24 @@ async function saveSharedMapSelection() {
   if (!(await teamHasRoomFor(findSharedMap(id), chosen.length))) return;
   // In de proefweek één voor één: de database telt per keer, zo komt er nooit een 11e recept bij.
   const step = Number.isFinite(teamRoomLeft(findSharedMap(id))) ? 1 : 50;
+  // De kopie neemt ook de notities en je eigen categorieën mee. Een categorie die het team al heeft (ook met
+  // andere hoofdletters) krijgt de naam van het team; een nieuwe verschijnt vanzelf in de lijst (teamCategories).
+  const teamCats = teamCategories(findSharedMap(id));
+  const asTeamCat = c => teamCats.find(x => x.toLowerCase() === c.toLowerCase()) || c.slice(0, 60);
+  const catsOf = r => [
+    ...new Set(
+      recipeOwnCats(r)
+        .filter(c => c && c !== 'Eigen recepten')
+        .map(asTeamCat)
+    )
+  ];
+  let withCats = true;
   for (let i = 0; i < chosen.length; i += step) {
     const block = chosen.slice(i, i + step);
-    let { data: copies, error } = await supabaseClient
-      .from('recipes')
-      .insert(
-        block.map(r => ({
+    const rowsFor = () =>
+      block.map(r => {
+        const cats = catsOf(r).slice(0, 20);
+        const row = {
           user_id: currentUser.id,
           team_id: id,
           title: r.title,
@@ -1140,10 +1152,19 @@ async function saveSharedMapSelection() {
           yield_text: r.yield || null,
           ingredients: r.ingredients || [],
           steps: r.steps || [],
+          notes: r.notes || '',
           photo_url: r.photo || null
-        }))
-      )
-      .select('id');
+        };
+        if (withCats)
+          Object.assign(row, { team_category: cats[0] || null, team_categories: cats.length ? cats : null });
+        return row;
+      });
+    let { data: copies, error } = await supabaseClient.from('recipes').insert(rowsFor()).select('id');
+    // Zonder de SQL van de teamcategorieën: kopiëren zonder categorie, zoals voorheen.
+    if (error && withCats && /team_categor/.test(error.message || '')) {
+      withCats = false;
+      ({ data: copies, error } = await supabaseClient.from('recipes').insert(rowsFor()).select('id'));
+    }
     if (!error && copies?.length)
       ({ error } = await supabaseClient
         .from('shared_map_recipes')

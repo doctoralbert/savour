@@ -3220,6 +3220,8 @@ window.SAVOUR_I18N.fr = {
     'Gegevens bewaard': 'Informations enregistrées',
     'Geen categorie': 'Aucune catégorie',
     'Ook in': 'Aussi dans',
+    'Recepten aanpassen': 'Modifier les recettes',
+    'Categorieën aanpassen': 'Modifier les catégories',
     'Alle categorieën': 'Toutes les catégories',
     'Categorie toevoegen': 'Ajouter une catégorie',
     'Categorie verwijderen?': 'Supprimer la catégorie ?',

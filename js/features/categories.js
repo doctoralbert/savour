@@ -1,5 +1,12 @@
 // Receptcategorieën beheren.
 
+// Alle eigen categorieën van een recept: de hoofdcategorie eerst, dan "Ook in"
+// (supabase/2026-12-08-eigen-recept-meer-categorieen.sql). Voor teamrecepten: recipeTeamCats.
+function recipeOwnCats(r) {
+  if (!r) return [];
+  return [...new Set([r.category || 'Eigen recepten', ...(r.extraCategories || [])])];
+}
+
 function renderCategories() {
   if (!currentUser) return;
   const el = $('categoryPageList');
@@ -29,7 +36,7 @@ function renderCategories() {
       ? categories
           .map(
             c =>
-              `<div class="category-page-item"><div><b>${esc(c)}</b><small>${recipes.filter(r => r.category === c).length} recepten</small>${
+              `<div class="category-page-item"><div><b>${esc(c)}</b><small>${recipes.filter(r => recipeOwnCats(r).includes(c)).length} recepten</small>${
                 keywordsOf(c).length
                   ? `<div class="category-keywords" translate="no">${keywordsOf(c)
                       .map(k => `<span>${esc(k)}</span>`)
