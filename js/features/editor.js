@@ -361,7 +361,9 @@ async function saveRecipe(approve = false) {
     .map(x => x.trim())
     .filter(Boolean);
   const yieldText = $('fYield').value.trim();
-  const duplicate = findDuplicateRecipe(title, ingredients, steps, yieldText, currentId);
+  // Alleen een nieuw recept wordt tegengehouden als het precies zo al bestaat (een dubbele klik of twee keer
+  // dezelfde invoer). Een bestaand recept aanpassen en bewaren mag altijd, ook als er ergens een gelijk recept is.
+  const duplicate = !currentId && findDuplicateRecipe(title, ingredients, steps, yieldText);
   if (duplicate) {
     toast(`Dit recept bestaat al: “${duplicate.title}”`);
     return;

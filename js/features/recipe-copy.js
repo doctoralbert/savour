@@ -213,6 +213,7 @@ async function insertRecipeCopy(r) {
       yield_text: r.yield || null,
       ingredients: r.ingredients || [],
       steps: r.steps || [],
+      notes: r.notes || '',
       category_id: null,
       photo_url: r.photo || null
     })
