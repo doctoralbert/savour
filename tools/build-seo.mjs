@@ -1102,15 +1102,16 @@ const SHOT_ALT = {
   fr: ['Bibliothèque de recettes Savour sur un ordinateur portable', 'Écran de recette Savour sur un téléphone']
 };
 // Animatie bovenaan de startpagina (css/site.css, .hl en .hd): op de laptop de echte receptenbibliotheek
-// (schermafbeelding). Je zoekt "Beurre blanc", klikt het aan, het recept opent en je rekent om naar 2×; de telefoon
-// gaat mee naar hetzelfde recept en rekent mee (hetzelfde account, live). Een paar tellen later staan beide weer
-// in de bibliotheek.
-// Inhoud: tools/site-hero-beurre.mjs. Wie minder beweging wil (prefers-reduced-motion) ziet de schermafbeeldingen.
+// (schermafbeelding). Je zoekt "Beurre blanc" en klikt het aan: het recept opent. Op de telefoon (een 1-op-1 kopie
+// van de app op een telefoon van 375 px breed) tikt de kok hetzelfde recept aan, start de kookmodus, vinkt de
+// ingrediënten één voor één af, sluit de kookmodus en tikt op Terug. Daarna gaat ook de laptop terug naar de
+// bibliotheek en begint alles opnieuw. Afvinken gebeurt alleen op de telefoon: dat gaat in de app niet live mee.
+// Inhoud: tools/site-hero-beurre.mjs (dezelfde demo als in de app). Wie minder beweging wil ziet de schermafbeeldingen.
 const HERO_LIVE = {
   nl: {
     back: '← Terug',
     meta: '{y} · {i} ingrediënten · {s} stappen',
-    nav: ['Recepten', 'Receptenmappen', 'Keukenteams', 'Recept toevoegen']
+    nav: ['Recepten', 'Recepten­mappen', 'Keukenteams', 'Recept toevoegen']
   },
   en: {
     back: '← Back',
@@ -1120,7 +1121,7 @@ const HERO_LIVE = {
   de: {
     back: '← Zurück',
     meta: '{y} · {i} Zutaten · {s} Schritte',
-    nav: ['Rezepte', 'Rezeptordner', 'Küchenteams', 'Rezept hinzufügen']
+    nav: ['Rezepte', 'Rezept­ordner', 'Küchenteams', 'Rezept hinzufügen']
   },
   es: {
     back: '← Volver',
@@ -1133,51 +1134,77 @@ const HERO_LIVE = {
     nav: ['Recettes', 'Dossiers de recettes', 'Équipes de cuisine', 'Ajouter une recette']
   }
 };
-// Lijnpictogrammen zoals in de app (24×24): kookmodus, bewerken, printen, delen, favoriet, meer; thema, menu;
-// menu onderin: recepten, mappen, keukenteams, toevoegen.
+// Pictogrammen precies zoals in de app (24×24, lijndikte 1,75): kookmodus, bewerken, printen, delen, favoriet;
+// thema; menu onderin: recepten, mappen, keukenteams, toevoegen; kruisje van "Kookmodus sluiten".
 const HL_ICON = {
-  cook: '<path d="M7 12.5a4 4 0 1 1 2.2-7.4A4 4 0 0 1 16.8 6a3.5 3.5 0 1 1 .2 6.5V18H7z"/><path d="M7 15h10"/>',
-  edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
-  print: '<path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="2"/><path d="M7 14h10v6H7z"/>',
+  cook: '<path d="M6 13h12v6a1 1 0 01-1 1H7a1 1 0 01-1-1v-6z"/><path d="M9 13V9.5A3 3 0 015 6.6 3 3 0 019.6 4a3 3 0 014.8 0A3 3 0 0119 6.6a3 3 0 01-4 2.9V13"/>',
+  edit: '<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/>',
+  print: '<path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/>',
   share:
-    '<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.3 10.8l7.4-4M8.3 13.2l7.4 4"/>',
-  star: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="currentColor"/>',
+    '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.6M8.2 13.2l7.6 4.6"/>',
+  star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="currentColor"/>',
   more: '<circle cx="6" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="18" cy="12" r="1.2" fill="currentColor"/>',
-  moon: '<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z" fill="currentColor"/>',
+  moon: '<path d="M20 14.5A8 8 0 019.5 4 7 7 0 1020 14.5z"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
-  menu: '<path d="M3 6.5h18M3 12h18M3 17.5h18"/>',
-  book: '<path d="M6 3.5h12v17H6z"/><path d="M9 3.5v17M11.5 8h4"/>',
-  folder:
-    '<path d="M3.5 6.5a1.5 1.5 0 0 1 1.5-1.5h4.5l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z"/>',
-  team: '<circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.6-3 2.8-5 5.5-5s4.9 2 5.5 5"/><path d="M15 5.8a3 3 0 0 1 0 5.4M17 14.3c2 .6 3.2 2.2 3.5 4.7"/>',
-  plus: '<path d="M12 4.5v15M4.5 12h15"/>'
+  book: '<path d="M5 4.5A1.5 1.5 0 016.5 3H19v16H6.5A1.5 1.5 0 005 20.5v-16z"/><path d="M5 20.5A1.5 1.5 0 016.5 22H19"/><path d="M9 7h6"/>',
+  folder: '<path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/>',
+  team: '<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0111 0"/><path d="M15.5 5.6a3 3 0 010 5.8M17 19a5.2 5.2 0 00-2.2-4.2"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  close: '<path d="M6 6l12 12M18 6L6 18"/>'
 };
 const hlSvg = k => `<svg viewBox="0 0 24 24">${HL_ICON[k]}</svg>`;
-// Getal dat meerekent: 1× en 2× op dezelfde plek (css .hl-q).
-const hlQty = n => `<span class="hl-q"><span class="hl-q1">${n}</span><span class="hl-q2">${n * 2}</span></span>`;
-// Ingrediëntregel zoals in de app: hoeveelheid en eenheid vet.
-const hlLine = ([n, unit, rest]) =>
-  n
-    ? `<li><span><strong>${hlQty(n)}${unit ? ' ' + esc(unit) : ''}</strong> ${esc(rest)}</span></li>`
-    : `<li><span>${esc(rest)}</span></li>`;
-// "Opbrengst 4 personen · 6 ingrediënten · 4 stappen", met het getal van de opbrengst meerekenend.
+// Ingrediëntregel zoals in de app: vakje, hoeveelheid en eenheid vet. Nummer i voor het afvinken (css .hl-k1 …).
+const hlLine = ([n, unit, rest], i) =>
+  `<li class="hl-k${i + 1}"><i class="hl-cb"></i><span>${n ? `<strong>${n}${unit ? ' ' + esc(unit) : ''}</strong> ` : ''}${esc(rest)}</span></li>`;
+// "Opbrengst 4 personen · 6 ingrediënten · 4 stappen", zoals de app het onder de titel zet.
 function heroMeta(lang) {
   const r = HERO_BEURRE[lang];
-  const y = `${esc(r.yieldLabel)} <span class="hl-y">${hlQty(4)}</span> ${esc(r.yieldUnit)}`;
-  return esc(HERO_LIVE[lang].meta).replace('{y}', y).replace('{i}', r.ingredients.length).replace('{s}', 4);
+  const y = `${esc(r.yieldLabel)} 4 ${esc(r.yieldUnit)}`;
+  return esc(HERO_LIVE[lang].meta)
+    .replace('{y}', y)
+    .replace('{i}', r.ingredients.length)
+    .replace('{s}', r.steps.length);
 }
-// De bibliotheek op de telefoon, zoals in de app: titel, knop, zoekveld en de eerste recepten.
+// Omrekenknoppen zoals in de app; geen ervan staat aan.
+const HL_CHIPS = '<span>½×</span><span>1×</span><span>2×</span><span>5×</span><span>10×</span><span>×</span>';
+// De bibliotheek op de telefoon, zoals in de app: kop met uitleg-i, aantal, knoppen, zoekveld, letters en de lijst.
 function hlLibrary(lang) {
   const r = HERO_BEURRE[lang];
-  const rows = r.library.map((x, i) => `<li><span>${String(i + 1).padStart(3, '0')}</span>${esc(x)}</li>`).join('');
-  return `<div class="hl-lib"><b>${esc(r.all)}</b><span class="hl-lib-add">${esc(r.ui.add)}</span><span class="hl-lib-find">${esc(r.find)}</span><ul>${rows}</ul></div>`;
+  const rows = r.library
+    .map(
+      ([title, fav], i) =>
+        `<li${title === 'Beurre blanc' ? ' class="hl-go"' : ''}><span>${String(i + 1).padStart(3, '0')}</span><b>${esc(title)}</b><em>${fav ? '★' : '☆'}</em><i>›</i></li>`
+    )
+    .join('');
+  const letters = 'ABCDEFGHIJKLM'
+    .split('')
+    .map(x => `<span>${x}</span>`)
+    .join('');
+  return `<div class="hl-lib"><b class="hl-h">${esc(r.all)}<i>i</i></b><span class="hl-count">${esc(r.count)}</span><span class="hl-btns"><span>${esc(r.ui.add)}</span><span>⋯</span></span><span class="hl-find"><i></i>${esc(r.find)}</span><span class="hl-alpha"><b>${esc(r.alle)}</b>${letters}<i></i></span><ul class="hl-rows">${rows}</ul></div>`;
 }
 function heroLive(lang) {
   const r = HERO_BEURRE[lang];
   const t = HERO_LIVE[lang];
-  const acts = ['cook', 'edit', 'print', 'share', 'star', 'more'].map(x => `<span>${hlSvg(x)}</span>`).join('');
-  const nav = ['book', 'folder', 'team', 'plus'].map((x, i) => `<span>${hlSvg(x)}${esc(t.nav[i])}</span>`).join('');
-  return `<div class="hl" aria-hidden="true"><div class="hl-bar"><span class="hl-logo" translate="no">SAVOUR</span><span class="hl-lang">${lang.toUpperCase()}</span><span class="hl-ico hl-theme">${hlSvg('moon')}${hlSvg('sun')}</span><span class="hl-menu">${hlSvg('menu')}</span></div>${hlLibrary(lang)}<div class="hl-recipe"><span class="hl-back">${esc(t.back)}</span><small>${esc(r.cat)}</small><b translate="no">Beurre blanc</b><span class="hl-meta">${heroMeta(lang)}</span><div class="hl-acts">${acts}</div><div class="hl-chips"><span>½×</span><span class="hl-c1">1×</span><span class="hl-c2">2×</span><span>5×</span><span>10×</span><span>×</span></div><em>${esc(r.ui.ingredients)}</em><ul>${r.ingredients.map(hlLine).join('')}</ul></div><div class="hl-nav">${nav}</div></div>`;
+  const acts =
+    `<span class="hl-cookbtn">${hlSvg('cook')}${esc(r.ui.cook)}</span>` +
+    ['edit', 'print', 'share', 'star']
+      .map(x => `<span${x === 'star' ? ' class="hl-on"' : ''}>${hlSvg(x)}</span>`)
+      .join('') +
+    `<span>${hlSvg('more')}</span>`;
+  const nav = ['book', 'folder', 'team', 'plus']
+    .map((x, i) => `<span>${hlSvg(x)}<i>${esc(t.nav[i])}</i></span>`)
+    .join('');
+  const ings = r.ingredients.map(hlLine).join('');
+  const head = `<small>${esc(r.cat)}</small><b translate="no">Beurre blanc</b><span class="hl-meta">${heroMeta(lang)}</span>`;
+  return (
+    `<div class="hl" aria-hidden="true">` +
+    `<div class="hl-bar"><span class="hl-logo" translate="no">SAVOUR</span><span class="hl-lang">${lang.toUpperCase()}</span><span class="hl-theme">${hlSvg('moon')}${hlSvg('sun')}</span><span class="hl-menu"><i></i><i></i><i></i></span></div>` +
+    hlLibrary(lang) +
+    `<div class="hl-recipe"><span class="hl-back">${esc(t.back)}</span>${head}<div class="hl-acts">${acts}</div><div class="hl-chips">${HL_CHIPS}</div><em>${esc(r.ui.ingredients)}</em><ul>${ings}</ul><em>${esc(r.ui.method)}</em></div>` +
+    `<div class="hl-nav">${nav}</div>` +
+    `<div class="hl-cook">${head}<div class="hl-chips">${HL_CHIPS}</div><em>${esc(r.ui.ingredients)}</em><ul>${ings}</ul><span class="hl-close">${hlSvg('close')}${esc(r.closeCook)}</span></div>` +
+    `</div>`
+  );
 }
 // Hetzelfde recept op de laptop: de receptpagina van Savour op een groot scherm.
 function heroDesk(lang) {
@@ -1196,9 +1223,15 @@ function heroDesk(lang) {
     .map(([i, l]) => `<span>${hlSvg(i)}${l ? esc(l) : ''}</span>`)
     .join('');
   const steps = r.steps.map((x, i) => `<li><i>${i + 1}</i><span>${esc(x)}</span></li>`).join('');
+  const ings = r.ingredients
+    .map(
+      ([n, unit, rest]) =>
+        `<li><span>${n ? `<strong>${n}${unit ? ' ' + esc(unit) : ''}</strong> ` : ''}${esc(rest)}</span></li>`
+    )
+    .join('');
   const arrow =
     '<svg viewBox="0 0 24 24"><path d="M5 3l14 8.5-6.2 1.3 3.6 6.6-2.6 1.4-3.6-6.6L5.5 18z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/></svg>';
-  return `<div class="hd-wrap" aria-hidden="true"><div class="hd-lib"><span class="hd-find"><span class="hd-typed">Beurre blanc</span><i class="hd-caret"></i></span><div class="hd-filter"><div class="hd-row"><span>001</span><b>Beurre blanc</b><em>★</em><i>›</i></div></div></div><div class="hd"><div class="hd-bar"><span class="hd-logo" translate="no">SAVOUR</span><span class="hd-nav">${nav}</span><span class="hd-search">${esc(u.search)}</span><span class="hd-add">+ ${esc(u.add)}</span><span class="hd-moon hl-theme">${hlSvg('moon')}${hlSvg('sun')}</span><span class="hd-lang">${lang.toUpperCase()}</span><span class="hd-me"><i>D</i>${esc(u.mine)}</span></div><div class="hd-page"><span class="hd-back">${esc(t.back)}</span><small>${esc(r.cat)}</small><b translate="no">Beurre blanc</b><span class="hd-meta">${heroMeta(lang)}</span><div class="hd-acts">${acts}</div><div class="hd-scale"><em>${esc(u.convert)}</em><span>½×</span><span class="hl-c1">1×</span><span class="hl-c2">2×</span><span>5×</span><span>10×</span><span class="hd-orig">↺ ${esc(u.original)}</span></div><div class="hd-cols"><div><h4>${esc(u.ingredients)}</h4><ul>${r.ingredients.map(hlLine).join('')}</ul></div><div><h4>${esc(u.method)}</h4><ol>${steps}</ol></div></div></div></div><span class="hd-cursor">${arrow}</span></div>`;
+  return `<div class="hd-wrap" aria-hidden="true"><div class="hd-lib"><span class="hd-find"><span class="hd-typed">Beurre blanc</span><i class="hd-caret"></i></span><div class="hd-filter"><div class="hd-row"><span>001</span><b>Beurre blanc</b><em>★</em><i>›</i></div></div></div><div class="hd"><div class="hd-bar"><span class="hd-logo" translate="no">SAVOUR</span><span class="hd-nav">${nav}</span><span class="hd-search">${esc(u.search)}</span><span class="hd-add">+ ${esc(u.add)}</span><span class="hd-moon hl-theme">${hlSvg('moon')}${hlSvg('sun')}</span><span class="hd-lang">${lang.toUpperCase()}</span><span class="hd-me"><i>D</i>${esc(u.mine)}</span></div><div class="hd-page"><span class="hd-back">${esc(t.back)}</span><small>${esc(r.cat)}</small><b translate="no">Beurre blanc</b><span class="hd-meta">${heroMeta(lang)}</span><div class="hd-acts">${acts}</div><div class="hd-scale"><em>${esc(u.convert)}</em><span>½×</span><span>1×</span><span>2×</span><span>5×</span><span>10×</span><span class="hd-orig">↺ ${esc(u.original)}</span></div><div class="hd-cols"><div><h4>${esc(u.ingredients)}</h4><ul>${ings}</ul></div><div><h4>${esc(u.method)}</h4><ol>${steps}</ol></div></div></div></div><span class="hd-cursor">${arrow}</span></div>`;
 }
 // Strook met live cijfers onder de opening; js/site.js vult de getallen via /api/admin?cijfers=1.
 // Zonder antwoord (offline, fout) blijft de strook verborgen: er staan nooit verzonnen getallen.
