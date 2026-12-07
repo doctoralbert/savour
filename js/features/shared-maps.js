@@ -1696,7 +1696,7 @@ function createTeamMember(id) {
     modal = document.createElement('div');
     modal.className = 'modal';
     modal.id = 'memberModal';
-    modal.addEventListener('click', e => e.target === modal && closeMemberForm());
+    // Geen sluiten bij een klik naast het venster: dan zou ingevuld werk verdwijnen (× of Annuleren sluit).
     document.body.appendChild(modal);
   }
   modal.innerHTML = `<form class="modalbox member-form" onsubmit="event.preventDefault();submitMemberForm()" autocomplete="off"><button type="button" class="kt-close" aria-label="${esc(t('Sluiten'))}" onclick="closeMemberForm()">×</button><div class="eyebrow">${esc(m.name)}</div><h2>${esc(t('Medewerker aanmaken'))}</h2>
@@ -1801,7 +1801,7 @@ function editMemberLogin(mapId, userId) {
     modal = document.createElement('div');
     modal.className = 'modal';
     modal.id = 'memberModal';
-    modal.addEventListener('click', e => e.target === modal && closeMemberForm());
+    // Geen sluiten bij een klik naast het venster: dan zou ingevuld werk verdwijnen (× of Annuleren sluit).
     document.body.appendChild(modal);
   }
   modal.innerHTML = `<form class="modalbox member-form" onsubmit="event.preventDefault();submitMemberLogin('${escJs(m.id)}','${escJs(x.userId)}')" autocomplete="off"><button type="button" class="kt-close" aria-label="${esc(t('Sluiten'))}" onclick="closeMemberForm()">×</button><div class="eyebrow">${esc(m.name)}</div><h2>${esc(x.name || memberLoginLabel(x.email))}</h2>

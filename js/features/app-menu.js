@@ -56,7 +56,6 @@ function appMenuData() {
         ...teamFolderEntries().map(({ m, f }) =>
           item(`openSharedFolder('${escJs(m.id)}','${escJs(f.id)}')`, f.name, teamFolderLabel(m), false, 'users')
         ),
-        item("go('folderManage')", t('Mappen beheren'), '', false, 'settings'),
         item('newFolder()', t('Recepten map toevoegen'), '', false, 'folderPlus')
       ]
     },
@@ -67,7 +66,6 @@ function appMenuData() {
       on: ['shared', 'sharedManage', 'sharedFolderDetail', 'sharedMapManage'].includes(active),
       items: [
         ...teams.map(m => item(`openShared('${escJs(m.id)}')`, m.name, '', false, 'users')),
-        item("go('sharedManage')", t('Keukenteams beheren'), '', false, 'settings'),
         item('newSharedMap()', t('Keukenteam maken'), '', false, 'userPlus')
       ]
     },
