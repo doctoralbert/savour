@@ -490,13 +490,23 @@ async function loadSharedRecipes() {
   let cols =
     'id,user_id,team_id,created_by,title,description,yield_text,ingredients,steps,photo_url,created_at,updated_at';
   let withEditor = true;
-  // team_category bestaat pas na supabase/2026-12-06-keukenteam-categorieen.sql.
+  // team_category bestaat pas na supabase/2026-12-06-keukenteam-categorieen.sql, team_categories (meer
+  // categorieën per recept) pas na supabase/2026-12-07-teamrecept-meer-categorieen.sql.
   let withTeamCat = true;
+  let withTeamCats = true;
   for (let i = 0; i < ids.length; i += 100) {
+    const teamCols = () => (withTeamCat ? ',team_category' + (withTeamCats ? ',team_categories' : '') : '');
     let { data, error } = await supabaseClient
       .from('recipes')
-      .select((withEditor ? cols + ',updated_by,notes,ingredient_links' : cols) + (withTeamCat ? ',team_category' : ''))
+      .select((withEditor ? cols + ',updated_by,notes,ingredient_links' : cols) + teamCols())
       .in('id', ids.slice(i, i + 100));
+    if (error && withTeamCats && /team_categories/.test(error.message || '')) {
+      withTeamCats = false;
+      ({ data, error } = await supabaseClient
+        .from('recipes')
+        .select((withEditor ? cols + ',updated_by,notes,ingredient_links' : cols) + teamCols())
+        .in('id', ids.slice(i, i + 100)));
+    }
     if (error && withTeamCat && /team_category/.test(error.message || '')) {
       withTeamCat = false;
       ({ data, error } = await supabaseClient
@@ -517,6 +527,7 @@ async function loadSharedRecipes() {
     }
     rows.push(...(data || []));
   }
+  teamCategoryListReady = withTeamCat && withTeamCats;
   const authorName = userId => {
     if (String(userId) === String(currentUser?.id)) return account?.name || 'Jij';
     for (const m of sharedMaps) {
@@ -545,8 +556,16 @@ async function loadSharedRecipes() {
     links: r.ingredient_links || {},
     shared: true,
     teamId: r.team_id || null,
-    // Categorie binnen het keukenteam (leeg = geen); de teamnaam blijft in category.
+    // Categorie binnen het keukenteam (leeg = geen); de teamnaam blijft in category. Een recept kan in meer
+    // categorieën staan (teamCategoryList, de eerste is teamCategory); zie recipeTeamCats.
     teamCategory: r.team_category || '',
+    // team_category gaat voor: een oudere versie van Savour past alleen die aan.
+    teamCategoryList: r.team_category
+      ? [
+          r.team_category,
+          ...(Array.isArray(r.team_categories) ? r.team_categories : []).filter(c => c && c !== r.team_category)
+        ]
+      : [],
     ownerId: r.user_id
   }));
 }

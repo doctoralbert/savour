@@ -13,7 +13,7 @@ function renderCategories() {
       ? cats
           .map(
             c =>
-              `<div class="category-page-item"><div><b>${esc(c)}</b><small>${list.filter(r => r.teamCategory === c).length} ${esc(t('recepten'))}</small></div><div class="category-page-actions"><button class="btn small" onclick="filterCat('${escJs(c)}')">${esc(t('Bekijken'))}</button></div></div>`
+              `<div class="category-page-item"><div><b>${esc(c)}</b><small>${list.filter(r => recipeTeamCats(r).includes(c)).length} ${esc(t('recepten'))}</small></div><div class="category-page-actions"><button class="btn small" onclick="filterCat('${escJs(c)}')">${esc(t('Bekijken'))}</button></div></div>`
           )
           .join('')
       : `<div class="empty">${esc(t('Nog geen categorieën in dit keukenteam.'))}</div>`;

@@ -143,7 +143,8 @@ function filteredLibraryRecipes() {
   }
   // Werkvloer: de categorie binnen het keukenteam (js/features/shared-maps.js, teamCategories).
   const floorCats = isWerkvloer();
-  if (activeCat) list = list.filter(r => (floorCats ? r.teamCategory : r.category) === activeCat);
+  if (activeCat)
+    list = list.filter(r => (floorCats ? recipeTeamCats(r).includes(activeCat) : r.category === activeCat));
   if (showOnlyConcepts) list = list.filter(r => r.concept);
   return filterByAlphabet(list, 'library');
 }

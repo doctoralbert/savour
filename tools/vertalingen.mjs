@@ -9211,6 +9211,8 @@ export const strings = [
   ['Gegevens wijzigen', 'Change details', 'Daten ändern', 'Cambiar datos'],
   ['Gegevens bewaard', 'Details saved', 'Daten gespeichert', 'Datos guardados'],
   ['Geen categorie', 'No category', 'Keine Kategorie', 'Sin categoría'],
+  // Een teamrecept in meer categorieën (2026-12-07)
+  ['Ook in', 'Also in', 'Auch in', 'También en'],
   ['Alle categorieën', 'All categories', 'Alle Kategorien', 'Todas las categorías'],
   ['Categorie toevoegen', 'Add category', 'Kategorie hinzufügen', 'Añadir categoría'],
   ['Categorie verwijderen?', 'Delete category?', 'Kategorie löschen?', '¿Eliminar categoría?'],

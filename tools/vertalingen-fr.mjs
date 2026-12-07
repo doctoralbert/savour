@@ -3210,6 +3210,7 @@ export const stringsFr = {
   'Gegevens wijzigen': 'Modifier les informations',
   'Gegevens bewaard': 'Informations enregistrées',
   'Geen categorie': 'Aucune catégorie',
+  'Ook in': 'Aussi dans',
   'Alle categorieën': 'Toutes les catégories',
   'Categorie toevoegen': 'Ajouter une catégorie',
   'Categorie verwijderen?': 'Supprimer la catégorie ?',

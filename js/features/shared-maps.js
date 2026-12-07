@@ -143,9 +143,17 @@ function teamMepOn(m) {
 
 // Categorieën van een keukenteam (supabase/2026-12-06-keukenteam-categorieen.sql): de lijst van de eigenaar
 // (settings.categories) plus wat al bij een recept van het team staat, op alfabet.
+// Alle categorieën van een teamrecept (de eerste is de hoofdcategorie, teamCategory). Zonder de SQL van
+// 2026-12-07 alleen teamCategory.
+function recipeTeamCats(r) {
+  if (!r) return [];
+  const list = r.teamCategoryList?.length ? r.teamCategoryList : r.teamCategory ? [r.teamCategory] : [];
+  return [...new Set(list)];
+}
+
 function teamCategories(m) {
   if (!m) return [];
-  const used = (m.recipeIds || []).map(rid => findRecipe(rid)?.teamCategory).filter(Boolean);
+  const used = (m.recipeIds || []).flatMap(rid => recipeTeamCats(findRecipe(rid)));
   return [...new Set([...(m.settings?.categories || []), ...used])].sort((a, b) =>
     a.localeCompare(b, 'nl', { sensitivity: 'base' })
   );
@@ -155,7 +163,7 @@ function teamCategories(m) {
 function teamCategoriesHtml(m) {
   const mid = escJs(m.id);
   const cats = teamCategories(m);
-  const n = c => (m.recipeIds || []).filter(rid => findRecipe(rid)?.teamCategory === c).length;
+  const n = c => (m.recipeIds || []).filter(rid => recipeTeamCats(findRecipe(rid)).includes(c)).length;
   return `<div class="team-setting team-setting-wide"><div><b>${esc(t('Categorieën'))}</b><span class="muted">${esc(t('De categorieën van dit keukenteam. Wie recepten bewerkt, kiest er een in de editor; iedereen kan erop filteren.'))}</span><div class="team-cat-list">${cats
     .map(
       c =>
@@ -199,7 +207,7 @@ async function renameTeamCategory(mapId, oldName) {
 async function removeTeamCategory(mapId, name) {
   const m = findSharedMap(mapId);
   if (!m || !canManageShared(m)) return;
-  const n = (m.recipeIds || []).filter(rid => findRecipe(rid)?.teamCategory === name).length;
+  const n = (m.recipeIds || []).filter(rid => recipeTeamCats(findRecipe(rid)).includes(name)).length;
   const ok = await askConfirm(
     n
       ? `${t('Categorie verwijderen?')}\n\n${name}: ${n} ${t('recepten')}. ${t('De recepten blijven staan, alleen zonder categorie.')}`
@@ -215,23 +223,54 @@ async function removeTeamCategory(mapId, name) {
   renderTeamSettings(mapId);
 }
 
-// Categorie van alle teamrecepten met oldName op next zetten (null = geen categorie).
+// Categorie oldName bij alle teamrecepten vervangen door next (null = categorie eraf). Een recept met meer
+// categorieën houdt de andere; team_category blijft de eerste van de lijst.
 async function setTeamRecipeCategory(m, oldName, next) {
-  const hits = (m.recipeIds || []).map(rid => findRecipe(rid)).filter(r => r?.teamCategory === oldName);
+  const hits = (m.recipeIds || []).map(rid => findRecipe(rid)).filter(r => recipeTeamCats(r).includes(oldName));
   if (!hits.length) return true;
+  const changes = hits.map(r => {
+    const list = [
+      ...new Set(
+        recipeTeamCats(r)
+          .map(c => (c === oldName ? next : c))
+          .filter(Boolean)
+      )
+    ];
+    return { r, list };
+  });
   if (!demoMode) {
-    const { error } = await supabaseClient
-      .from('recipes')
-      .update({ team_category: next })
-      .eq('team_id', m.id)
-      .eq('team_category', oldName);
-    if (error) {
-      console.warn(error);
+    let failed = null;
+    if (teamCategoryListReady) {
+      // Per recept, want elk recept kan een andere lijst hebben (tien tegelijk).
+      for (let i = 0; i < changes.length && !failed; i += 10) {
+        const results = await Promise.all(
+          changes.slice(i, i + 10).map(({ r, list }) =>
+            supabaseClient
+              .from('recipes')
+              .update({ team_category: list[0] || null, team_categories: list.length ? list : null })
+              .eq('id', r.id)
+              .eq('team_id', m.id)
+          )
+        );
+        failed = results.find(x => x.error)?.error || null;
+      }
+    } else {
+      ({ error: failed } = await supabaseClient
+        .from('recipes')
+        .update({ team_category: next })
+        .eq('team_id', m.id)
+        .eq('team_category', oldName));
+    }
+    if (failed) {
+      console.warn(failed);
       toast(t('Opslaan lukte niet. Probeer het later opnieuw.'));
       return false;
     }
   }
-  hits.forEach(r => (r.teamCategory = next || ''));
+  changes.forEach(({ r, list }) => {
+    r.teamCategory = list[0] || '';
+    r.teamCategoryList = list;
+  });
   return true;
 }
 
@@ -612,7 +651,10 @@ function teamLibraryList(m) {
     .trim();
   const searched = q ? base.filter(r => q.split(/\s+/).every(w => teamSearchText(r).includes(w))) : base;
   const cat = window.sharedCategoryFilter;
-  return filterRecipesByLetter(cat ? searched.filter(r => r.teamCategory === cat) : searched, window.sharedAlphabet);
+  return filterRecipesByLetter(
+    cat ? searched.filter(r => recipeTeamCats(r).includes(cat)) : searched,
+    window.sharedAlphabet
+  );
 }
 
 // Alleen de lijst opnieuw tekenen, zodat het zoekveld de focus houdt tijdens het typen.
