@@ -295,14 +295,6 @@
   text-overflow: ellipsis;
   letter-spacing: 0.005em;
 }
-/* Categorie achter de titel van een teamrecept (rowCategoryHtml). */
-.savour-row-cat {
-  margin-left: 10px;
-  font-size: var(--sv-fs-xs);
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  color: #8f9a93;
-}
 .savour-v13-arrow {
   font-family: var(--sv-font);
   text-align: right;
@@ -854,9 +846,6 @@ body.savour-light .savour-v13-row {
 }
 body.savour-light .savour-v13-row:hover {
   background: #f3f1ea !important;
-}
-body.savour-light .savour-row-cat {
-  color: #7a756b;
 }
 body.savour-light .savour-v13-number {
   color: #8a8f88 !important;

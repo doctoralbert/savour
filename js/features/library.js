@@ -60,7 +60,6 @@ function recipeRowHtml(r, i, context) {
     String(i + 1).padStart(3, '0') +
     '</span><span class="savour-v13-name">' +
     esc(title) +
-    rowCategoryHtml(r) +
     (r.concept ? ' <span class="concept-label">' + esc(t('Concept · nog controleren')) + '</span>' : '') +
     '</span><button class="savour-v27-favorite" title="' +
     (fav ? 'Verwijder uit favorieten' : 'Toevoegen aan favorieten') +

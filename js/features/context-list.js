@@ -35,12 +35,6 @@ function contextAlphabetHtml(selected, handler) {
   );
 }
 
-// Teamrecept: de categorieën in het keukenteam achter de titel, rustig grijs (recipeTeamCats).
-function rowCategoryHtml(r) {
-  const cats = r?.teamId ? recipeTeamCats(r) : [];
-  return cats.length ? '<span class="savour-row-cat" translate="no">' + esc(cats.join(' · ')) + '</span>' : '';
-}
-
 // removeFn: naam van de functie die een recept uit deze map haalt; dan staat er een kruisje achter elk recept.
 function contextRecipeRowsHtml(list, context, removeFn = '') {
   const removeLabel = esc(t('Uit deze map halen'));
@@ -66,7 +60,6 @@ function contextRecipeRowsHtml(list, context, removeFn = '') {
         String(i + 1).padStart(3, '0') +
         '</span><span class="savour-v13-name">' +
         esc(recipeTitleOf(r)) +
-        rowCategoryHtml(r) +
         '</span>' +
         remove +
         '<span class="savour-v13-arrow">›</span></div>'
