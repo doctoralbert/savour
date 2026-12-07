@@ -67,13 +67,22 @@ function renderEditorTeamExtras(checked) {
       : [];
   box.hidden = !others.length;
   box.innerHTML = others.length
-    ? `<span class="muted">${esc(t('Ook in'))}</span>${others
+    ? `<details class="team-extra-drop"><summary><span class="team-extra-label">${esc(t('Ook in'))}</span><span id="fTeamCatsSummary" class="team-extra-summary"></span></summary><div class="team-extra-list">${others
         .map(
           c =>
-            `<label class="team-extra-cat"><input type="checkbox" value="${esc(c)}"${on.includes(c) ? ' checked' : ''}> ${esc(c)}</label>`
+            `<label class="team-extra-cat"><input type="checkbox" value="${esc(c)}"${on.includes(c) ? ' checked' : ''} onchange="updateEditorTeamExtrasSummary()"><span>${esc(c)}</span></label>`
         )
-        .join('')}`
+        .join('')}</div></details>`
     : '';
+  updateEditorTeamExtrasSummary();
+}
+
+// Tekst op het dichte uitvouwmenu "Ook in": de gekozen categorieën, of "geen".
+function updateEditorTeamExtrasSummary() {
+  const el = $('fTeamCatsSummary');
+  if (!el) return;
+  const on = editorTeamExtras();
+  el.textContent = on.length ? on.join(', ') : t('Geen andere categorie');
 }
 
 function editorTeamExtras() {

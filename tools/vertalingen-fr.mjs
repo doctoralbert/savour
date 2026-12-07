@@ -3557,5 +3557,9 @@ export const patternsFr = {
     '$1 importations IA sur $2 utilisées pendant la semaine d’essai. Le lecteur Savour lit d’abord tout, gratuitement. L’IA ne vérifie automatiquement que ce dont il n’est pas sûr : seul cela compte. Pendant l’essai, tu conserves jusqu’à $3 recettes (il en reste $4).',
   '^In de proefweek kun je (\\d+) AI-imports doen. Met Savour Pro heb je er (\\d+) per maand; de Savour-lezer blijft gratis werken.$':
     'Pendant la semaine d’essai, tu peux faire $1 importations IA. Avec Savour Pro, tu en as $2 par mois ; le lecteur Savour continue de fonctionner gratuitement.',
-  '^Het origineel van (\\d+) recepten kon niet worden bewaard$': 'L’original de $1 recettes n’a pas pu être enregistré'
+  '^Het origineel van (\\d+) recepten kon niet worden bewaard$': 'L’original de $1 recettes n’a pas pu être enregistré',
+  'Geen andere categorie': 'Aucune autre catégorie',
+  'Ongeldig e-mailadres.': 'Adresse e-mail invalide.',
+  'Vul je een e-mailadres in, dan logt de medewerker voortaan daarmee in in plaats van met de inlognaam.':
+    'Si tu saisis une adresse e-mail, le collaborateur se connectera désormais avec celle-ci au lieu du nom d’utilisateur.'
 };

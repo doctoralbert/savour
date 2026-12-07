@@ -1827,7 +1827,8 @@ function editMemberLogin(mapId, userId) {
   }
   modal.innerHTML = `<form class="modalbox member-form" onsubmit="event.preventDefault();submitMemberLogin('${escJs(m.id)}','${escJs(x.userId)}')" autocomplete="off"><button type="button" class="kt-close" aria-label="${esc(t('Sluiten'))}" onclick="closeMemberForm()">×</button><div class="eyebrow">${esc(m.name)}</div><h2>${esc(x.name || memberLoginLabel(x.email))}</h2>
 <div class="field"><label>${esc(t('Naam'))}</label><input id="memberName" autocomplete="off" value="${esc(x.name || '')}"></div>
-${byLogin ? `<div class="field"><label>${esc(t('Inlognaam'))}</label><input id="memberLogin" autocapitalize="none" spellcheck="false" autocomplete="off" value="${esc(memberLoginLabel(x.email))}"></div>` : `<div class="field"><label>${esc(t('E-mailadres'))}</label><input value="${esc(x.email || '')}" disabled></div>`}
+${byLogin ? `<div class="field"><label>${esc(t('Inlognaam'))}</label><input id="memberLogin" autocapitalize="none" spellcheck="false" autocomplete="off" value="${esc(memberLoginLabel(x.email))}"></div>` : ''}
+<div class="field"><label>${esc(t('E-mailadres'))}${byLogin ? ` <span class="muted">${esc(t('(mag leeg)'))}</span>` : ''}</label><input id="memberEmail" type="email" autocapitalize="none" spellcheck="false" autocomplete="off" value="${esc(byLogin ? '' : x.email || '')}">${byLogin ? `<small class="muted">${esc(t('Vul je een e-mailadres in, dan logt de medewerker voortaan daarmee in in plaats van met de inlognaam.'))}</small>` : ''}</div>
 <div class="field"><label>${esc(t('Nieuw wachtwoord'))} <span class="muted">${esc(t('(mag leeg)'))}</span></label><input id="memberPassword" type="text" autocomplete="new-password" spellcheck="false"><small class="muted">${esc(t('Het huidige wachtwoord kan niemand zien, ook Savour niet. Vul een nieuw in om het te veranderen (minstens 8 tekens).'))}</small></div>
 <div class="actions"><button type="submit" class="btn gold" id="memberSubmit">${esc(t('Opslaan'))}</button><button type="button" class="btn" onclick="closeMemberForm()">${esc(t('Annuleren'))}</button></div></form>`;
   modal.classList.add('open');
@@ -1842,12 +1843,15 @@ async function submitMemberLogin(mapId, userId) {
   const login = byLogin ? $('memberLogin').value.trim().toLowerCase() : '';
   const name = $('memberName').value.trim();
   const password = $('memberPassword').value;
-  const changedLogin = byLogin && login !== memberLoginLabel(x.email);
+  const email = ($('memberEmail')?.value || '').trim().toLowerCase();
+  const changedEmail = !!email && email !== (byLogin ? '' : String(x.email || '').toLowerCase());
+  const changedLogin = !changedEmail && byLogin && login !== memberLoginLabel(x.email);
   const changedName = !!name && name !== (x.name || '');
-  if (byLogin && !/^[a-z0-9][a-z0-9._-]{1,38}[a-z0-9]$/.test(login))
+  if (changedEmail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return toast(t('Ongeldig e-mailadres.'));
+  if (byLogin && !changedEmail && !/^[a-z0-9][a-z0-9._-]{1,38}[a-z0-9]$/.test(login))
     return toast(t('Kies een inlognaam van 3 tot 40 tekens: letters, cijfers, punt of streepje.'));
   if (password && password.length < 8) return toast(t('Kies een wachtwoord van minstens 8 tekens.'));
-  if (!changedLogin && !changedName && !password) return closeMemberForm();
+  if (!changedEmail && !changedLogin && !changedName && !password) return closeMemberForm();
   const btn = $('memberSubmit');
   btn.disabled = true;
   try {
@@ -1856,14 +1860,20 @@ async function submitMemberLogin(mapId, userId) {
       map_id: mapId,
       user_id: userId,
       login: changedLogin ? login : '',
+      ...(changedEmail ? { email } : {}),
       ...(changedName ? { name } : {}),
       password
     });
     closeMemberForm();
     await loadDatabaseState();
     renderShared(mapId);
+    const loginLine = changedEmail
+      ? `${t('E-mailadres')}: ${email}`
+      : byLogin
+        ? `${t('Inlognaam')}: ${login}`
+        : x.email;
     await askConfirm(
-      `${t('Gegevens bewaard')}\n\n${byLogin ? `${t('Inlognaam')}: ${login}` : x.email}${password ? `\n${t('Wachtwoord')}: ${password}` : ''}\n\n${t('Geef dit door aan de medewerker.')}`,
+      `${t('Gegevens bewaard')}\n\n${loginLine}${password ? `\n${t('Wachtwoord')}: ${password}` : ''}\n\n${t('Geef dit door aan de medewerker.')}`,
       { confirmLabel: t('Klaar') }
     );
   } catch (e) {

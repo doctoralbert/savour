@@ -149,7 +149,11 @@ async function createMember(req, res, user) {
       delete row.werkvloer;
       await insertIgnore('shared_map_members', [row], 'shared_map_id,user_id');
     }
+    // Profiel meteen compleet (naam en adres), zodat de ledenlijst de medewerker direct goed toont.
+    await insertIgnore('profiles', [{ id: userId, email, ...(name ? { name } : {}) }], 'id').catch(() => {});
     if (name) await update('profiles', `id=eq.${encodeURIComponent(userId)}&name=is.null`, { name }).catch(() => {});
+    if (!existed)
+      await update('profiles', `id=eq.${encodeURIComponent(userId)}&email=is.null`, { email }).catch(() => {});
     // Inlognaam: geen mail (er is geen adres). Anders een mail: met wachtwoordlink, of "log in" als het wachtwoord
     // al gekozen is of het account al bestond.
     let sent = false;
@@ -185,8 +189,16 @@ async function changeMemberLogin(req, res, user) {
     .trim()
     .toLowerCase();
   const name = req.body?.name == null ? null : String(req.body.name).trim().slice(0, 80);
-  if (!password && !login && !name) return res.status(400).json({ error: 'Er is niets veranderd.' });
+  // Een (nieuw) eigen e-mailadres: ook voor een account met alleen een inlognaam; daarna logt die met het adres in.
+  const newEmail = String(req.body?.email || '')
+    .trim()
+    .toLowerCase();
+  if (!password && !login && !name && !newEmail) return res.status(400).json({ error: 'Er is niets veranderd.' });
   if (password && passwordProblem(password)) return res.status(400).json({ error: passwordProblem(password) });
+  if (newEmail && (!EMAIL.test(newEmail) || newEmail.endsWith('@' + LOGIN_NAME_DOMAIN)))
+    return res.status(400).json({ error: 'Ongeldig e-mailadres.' });
+  if (newEmail && newEmail === String(user.email || '').toLowerCase())
+    return res.status(400).json({ error: 'Dit is je eigen e-mailadres.' });
   if (login && !LOGIN.test(login))
     return res
       .status(400)
@@ -209,7 +221,11 @@ async function changeMemberLogin(req, res, user) {
     const byLogin = String(account.email || '').endsWith('@' + LOGIN_NAME_DOMAIN);
     const changes = {};
     if (password) changes.password = password;
-    if (login && byLogin) {
+    if (newEmail && newEmail !== String(account.email || '').toLowerCase()) {
+      if (await findUserByEmail(newEmail))
+        return res.status(409).json({ error: 'Er is al een Savour-account met dit e-mailadres.' });
+      Object.assign(changes, { email: newEmail, email_confirm: true });
+    } else if (login && byLogin) {
       const email = `${login}@${LOGIN_NAME_DOMAIN}`;
       if (email !== String(account.email).toLowerCase()) {
         if (await findUserByEmail(email))
