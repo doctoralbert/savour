@@ -191,6 +191,11 @@ function advice(ex, ph) {
   }
   return { kind, text, next, last, kg };
 }
+// Link naar uitlegvideo's (YouTube-zoekopdracht in het Engels: daar zijn de meeste en beste filmpjes).
+function videoLink(step) {
+  if (!step.q) return '';
+  return `<a class="vid" href="https://www.youtube.com/results?search_query=${encodeURIComponent(step.q)}" target="_blank" rel="noopener">▶ Bekijk hoe het moet</a>`;
+}
 // Opwarmsets voor een basisoefening richting het werkgewicht.
 function warmupSets(kg) {
   if (!kg || kg < 40) return '';
@@ -396,7 +401,7 @@ function exerciseLine(ex, ph) {
   const step = e.ladder[lv];
   const r = rx(ex, ph);
   return `<li><div><b>${esc(step.n)}</b><span class="muted"> · ${r.sets} × ${r.reps}</span>
-    <p class="small muted">${esc(step.t)}</p>${adviceLine(ex, ph)}</div>
+    <p class="small muted">${esc(step.t)} ${videoLink(step)}</p>${adviceLine(ex, ph)}</div>
     ${e.ladder.length > 1 ? `<div class="lv"><button onclick="setLevel('${ex}',-1)" aria-label="Vorige variant">‹</button><span>${lv + 1}/${e.ladder.length}</span><button onclick="setLevel('${ex}',1)" aria-label="Volgende variant">›</button></div>` : ''}</li>`;
 }
 function adviceLine(ex, ph) {
@@ -431,7 +436,7 @@ function viewPlan() {
       ${Object.values(SESSIONS).map(s => `<option value="${s.id}" ${id === s.id ? 'selected' : ''}>${s.name}</option>`).join('')}
     </select></li>`;
   });
-  html += `</ul><p class="small muted">Om en om onder- en bovenlichaam, zodat elke spiergroep 48 uur herstelt. Zondag t/m dinsdag: een uur wandelen met de kinderen, dat telt mee.</p></section>`;
+  html += `</ul><p class="small muted">Nadruk op bovenlichaam: borst en rug op wo en vr, armen en schouders ook op za. Zondag t/m dinsdag: een uur wandelen met de kinderen, dat telt mee.</p></section>`;
 
   // Trainingen
   Object.values(SESSIONS).forEach(s => {
@@ -519,7 +524,7 @@ function drawStep() {
     const a = advice(st.ex, W.ph);
     const done = st.sets.length;
     const target = W.ph.deload ? round25((a ? a.kg : startKg(st.ex)) * 0.9) : a ? a.next : startKg(st.ex);
-    html += `<p class="kicker">${e.name}${e.ladder.length > 1 ? ` · variant ${lv + 1}/${e.ladder.length}` : ''}</p><h2>${esc(step.n)}</h2><p>${esc(step.t)}</p>
+    html += `<p class="kicker">${e.name}${e.ladder.length > 1 ? ` · variant ${lv + 1}/${e.ladder.length}` : ''}</p><h2>${esc(step.n)}</h2><p>${esc(step.t)}</p>${videoLink(step)}
       <p class="big">${r.sets} sets × ${r.reps} herhalingen · rust ${fmtSecs(r.rest)}</p><p class="small muted">${W.ph.rpe}</p>`;
     if (done < r.sets) html += `<div class="advbox ${a ? a.kind : 'same'}">${a ? `<p class="small muted">Vorige keer: ${esc(setsTxt(a.last))}</p>` : ''}<p><b>🎯 ${esc(goalTxt(st.ex, W.ph))}</b></p></div>`;
     if (e.kind === 'main' && done === 0 && target) html += `<p class="small muted">${warmupSets(target)}</p>`;
@@ -957,7 +962,7 @@ function importData(f) {
 function viewInfo() {
   return `<header class="top"><h1>Waarom zo</h1><p class="muted">Het schema en de wekker, kort uitgelegd</p></header>
   <section class="card"><p class="kicker">Het schema</p>
-    <ul class="plain"><li><b>4× per week, boven/onder</b> (wo onder, do boven, vr onder, za boven): elke spiergroep 2× per week met 48 uur herstel. Bij gelijke hoeveelheid werk is 2× per week beter dan 1×.</li>
+    <ul class="plain"><li><b>4× per week, nadruk op bovenlichaam</b>: wo boven A, do onder, vr boven B, za armen en schouders. Borst en rug 2× per week met 48 uur herstel, schouders en armen 3×. Onderlichaam 1× zwaar (knievriendelijk) plus hip thrust op zaterdag.</li>
     <li><b>Hoeveel sets telt het meest</b>: ongeveer 10 tot 16 zware sets per spiergroep per week. Meer sets geeft meer groei, met afnemende winst.</li>
     <li><b>Knievriendelijk onderlichaam</b>: geen squat of deadlift. Wel hip thrust en Roemeense deadlift (je knie buigt nauwelijks), leg press alleen in het pijnvrije bereik, en sterke heupen en hamstrings die je knie ontlasten.</li>
     <li><b>Zwaar én genoeg herhalingen</b>: basisoefeningen 5 tot 10 herhalingen voor kracht, hulpoefeningen 8 tot 15 voor spiermassa. Steeds 1 tot 3 herhalingen van je grens.</li>

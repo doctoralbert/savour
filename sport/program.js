@@ -15,9 +15,9 @@ const EXERCISES = {
     inc: 2.5,
     from: 'bench',
     ladder: [
-      { n: 'Bankdrukken (stang)', t: 'Schouderbladen naar achteren en omlaag, voeten stevig op de grond. Stang naar je onderste borst, 1 tel stil, krachtig omhoog. Gebruik de veiligheidsstangen of een spotter.' },
-      { n: 'Bankdrukken met dumbbells', t: 'Zelfde houding, dumbbells tot naast je borst. Gewicht per dumbbell.' },
-      { n: 'Chest press (machine)', t: 'Handgrepen op borsthoogte, schouderbladen tegen de rugleuning.' },
+      { n: 'Bankdrukken (stang)', t: 'Schouderbladen naar achteren en omlaag, voeten stevig op de grond. Stang naar je onderste borst, 1 tel stil, krachtig omhoog. Gebruik de veiligheidsstangen of een spotter.', q: 'barbell bench press form' },
+      { n: 'Bankdrukken met dumbbells', t: 'Zelfde houding, dumbbells tot naast je borst. Gewicht per dumbbell.', q: 'dumbbell bench press form' },
+      { n: 'Chest press (machine)', t: 'Handgrepen op borsthoogte, schouderbladen tegen de rugleuning.', q: 'chest press machine how to' },
     ],
   },
   ohp: {
@@ -28,9 +28,9 @@ const EXERCISES = {
     inc: 2.5,
     from: 'ohp',
     ladder: [
-      { n: 'Overhead press (stang, staand)', t: 'Billen en buik aanspannen, stang vanaf je borst recht omhoog, hoofd door je armen naar voren.' },
-      { n: 'Schouderdrukken met dumbbells (zittend)', t: 'Rugleuning bijna rechtop. Gewicht per dumbbell.' },
-      { n: 'Shoulder press (machine)', t: 'Handgrepen op schouderhoogte, recht omhoog.' },
+      { n: 'Overhead press (stang, staand)', t: 'Billen en buik aanspannen, stang vanaf je borst recht omhoog, hoofd door je armen naar voren.', q: 'standing barbell overhead press form' },
+      { n: 'Schouderdrukken met dumbbells (zittend)', t: 'Rugleuning bijna rechtop. Gewicht per dumbbell.', q: 'seated dumbbell shoulder press form' },
+      { n: 'Shoulder press (machine)', t: 'Handgrepen op schouderhoogte, recht omhoog.', q: 'shoulder press machine how to' },
     ],
   },
   rdl: {
@@ -40,8 +40,8 @@ const EXERCISES = {
     rest: 150,
     inc: 2.5,
     ladder: [
-      { n: 'Roemeense deadlift (stang)', t: 'Je knieën blijven licht gebogen en bewegen nauwelijks: het werk zit in je heupen. Heupen naar achteren tot je flinke rek in je hamstrings voelt, rug recht. Stang langs je benen.' },
-      { n: 'Roemeense deadlift (dumbbells)', t: 'Zelfde beweging met twee dumbbells. Gewicht per dumbbell.' },
+      { n: 'Roemeense deadlift (stang)', t: 'Je knieën blijven licht gebogen en bewegen nauwelijks: het werk zit in je heupen. Heupen naar achteren tot je flinke rek in je hamstrings voelt, rug recht. Stang langs je benen.', q: 'barbell romanian deadlift form' },
+      { n: 'Roemeense deadlift (dumbbells)', t: 'Zelfde beweging met twee dumbbells. Gewicht per dumbbell.', q: 'dumbbell romanian deadlift form' },
     ],
   },
   legpress: {
@@ -51,9 +51,9 @@ const EXERCISES = {
     rest: 120,
     inc: 5,
     ladder: [
-      { n: 'Leg press, voeten hoog', t: 'Voeten hoog en breed op het plateau: minder druk op je knieën. Zak alleen zo diep als pijnvrij gaat (vaak tot knieën op 90 graden).' },
-      { n: 'Leg extension, beperkt bereik', t: 'Licht gewicht, rustig. Alleen het deel van de beweging dat pijnvrij is.' },
-      { n: 'Spanish squat (isometrisch, band)', t: 'Band achter je knieën om een paal, leun achterover en zak een stukje. 30 tot 45 seconden vasthouden telt als 1 set; vul seconden in als herhalingen. Vaak goed voor gevoelige knieën.' },
+      { n: 'Leg press, voeten hoog', t: 'Voeten hoog en breed op het plateau: minder druk op je knieën. Zak alleen zo diep als pijnvrij gaat (vaak tot knieën op 90 graden).', q: 'leg press high foot placement glutes' },
+      { n: 'Leg extension, beperkt bereik', t: 'Licht gewicht, rustig. Alleen het deel van de beweging dat pijnvrij is.', q: 'leg extension machine how to' },
+      { n: 'Spanish squat (isometrisch, band)', t: 'Band achter je knieën om een paal, leun achterover en zak een stukje. 30 tot 45 seconden vasthouden telt als 1 set; vul seconden in als herhalingen. Vaak goed voor gevoelige knieën.', q: 'spanish squat isometric knee' },
     ],
   },
   legcurl: {
@@ -63,8 +63,8 @@ const EXERCISES = {
     rest: 90,
     inc: 2.5,
     ladder: [
-      { n: 'Leg curl zittend', t: 'Knieën in lijn met het draaipunt. Rustig terug, 2 tellen.' },
-      { n: 'Leg curl liggend', t: 'Heupen op de bank houden.' },
+      { n: 'Leg curl zittend', t: 'Knieën in lijn met het draaipunt. Rustig terug, 2 tellen.', q: 'seated leg curl machine how to' },
+      { n: 'Leg curl liggend', t: 'Heupen op de bank houden.', q: 'lying leg curl machine how to' },
     ],
   },
 
@@ -76,8 +76,8 @@ const EXERCISES = {
     rest: 150,
     inc: 5,
     ladder: [
-      { n: 'Hip thrust (stang)', t: 'Schouders tegen de bank, stang op je heupen (met kussen). Duw omhoog tot een rechte lijn, 1 tel billen aanspannen.' },
-      { n: 'Hip thrust (machine)', t: 'Zelfde beweging in de machine.' },
+      { n: 'Hip thrust (stang)', t: 'Schouders tegen de bank, stang op je heupen (met kussen). Duw omhoog tot een rechte lijn, 1 tel billen aanspannen.', q: 'barbell hip thrust form' },
+      { n: 'Hip thrust (machine)', t: 'Zelfde beweging in de machine.', q: 'hip thrust machine how to' },
     ],
   },
   backext: {
@@ -87,8 +87,8 @@ const EXERCISES = {
     rest: 90,
     inc: 2.5,
     ladder: [
-      { n: 'Back extension 45 graden (billen)', t: 'Heupen net boven het kussen, rug licht gebold, kom omhoog door je billen aan te spannen. Gewicht tegen je borst als het makkelijk wordt.' },
-      { n: 'Cable pull-through', t: 'Met je rug naar de kabel, touw tussen je benen, heupen naar achteren en krachtig naar voren.' },
+      { n: 'Back extension 45 graden (billen)', t: 'Heupen net boven het kussen, rug licht gebold, kom omhoog door je billen aan te spannen. Gewicht tegen je borst als het makkelijk wordt.', q: '45 degree back extension glute focus' },
+      { n: 'Cable pull-through', t: 'Met je rug naar de kabel, touw tussen je benen, heupen naar achteren en krachtig naar voren.', q: 'cable pull through form' },
     ],
   },
   abductor: {
@@ -98,8 +98,8 @@ const EXERCISES = {
     rest: 60,
     inc: 5,
     ladder: [
-      { n: 'Hip abduction (machine)', t: 'Knieën naar buiten duwen, 1 tel vasthouden. Sterke heupen helpen je knieën stabiel te houden.' },
-      { n: 'Zijwaarts lopen met band', t: 'Band boven je knieën, licht door de knieën, 15 stappen per kant telt als 1 set.' },
+      { n: 'Hip abduction (machine)', t: 'Knieën naar buiten duwen, 1 tel vasthouden. Sterke heupen helpen je knieën stabiel te houden.', q: 'hip abduction machine how to' },
+      { n: 'Zijwaarts lopen met band', t: 'Band boven je knieën, licht door de knieën, 15 stappen per kant telt als 1 set.', q: 'banded lateral walk' },
     ],
   },
   calf: {
@@ -109,8 +109,8 @@ const EXERCISES = {
     rest: 60,
     inc: 5,
     ladder: [
-      { n: 'Kuitheffen staand (machine)', t: 'Diep zakken, 1 tel rek onderin, helemaal op je tenen.' },
-      { n: 'Kuitheffen op de leg press', t: 'Alleen je voorvoeten op het plateau.' },
+      { n: 'Kuitheffen staand (machine)', t: 'Diep zakken, 1 tel rek onderin, helemaal op je tenen.', q: 'standing calf raise machine form' },
+      { n: 'Kuitheffen op de leg press', t: 'Alleen je voorvoeten op het plateau.', q: 'calf raise on leg press' },
     ],
   },
   row: {
@@ -122,8 +122,8 @@ const EXERCISES = {
     from: 'bench',
     ratio: 0.75,
     ladder: [
-      { n: 'Barbell row', t: 'Voorovergebogen met rechte rug, stang naar je navel trekken, ellebogen langs je lichaam.' },
-      { n: 'Chest-supported row (machine of schuine bank)', t: 'Borst tegen de steun, trek je ellebogen naar achteren. Spaart je onderrug.' },
+      { n: 'Barbell row', t: 'Voorovergebogen met rechte rug, stang naar je navel trekken, ellebogen langs je lichaam.', q: 'barbell row form' },
+      { n: 'Chest-supported row (machine of schuine bank)', t: 'Borst tegen de steun, trek je ellebogen naar achteren. Spaart je onderrug.', q: 'chest supported row form' },
     ],
   },
   cablerow: {
@@ -132,7 +132,7 @@ const EXERCISES = {
     reps: '10-12',
     rest: 90,
     inc: 2.5,
-    ladder: [{ n: 'Kabelroeien zittend', t: 'Rechtop zitten, handgreep naar je buik, schouderbladen samen. Rustig terug.' }],
+    ladder: [{ n: 'Kabelroeien zittend', t: 'Rechtop zitten, handgreep naar je buik, schouderbladen samen. Rustig terug.', q: 'seated cable row form' }],
   },
   pulldown: {
     name: 'Latpulldown',
@@ -141,8 +141,8 @@ const EXERCISES = {
     rest: 90,
     inc: 2.5,
     ladder: [
-      { n: 'Latpulldown', t: 'Stang naar je bovenborst, borst omhoog, ellebogen naar beneden en achteren.' },
-      { n: 'Pull-ups (eventueel assisted)', t: "Kin boven de stang. Bij de assisted machine: kilo's = hulp, dus minder kilo's is zwaarder." },
+      { n: 'Latpulldown', t: 'Stang naar je bovenborst, borst omhoog, ellebogen naar beneden en achteren.', q: 'lat pulldown form' },
+      { n: 'Pull-ups (eventueel assisted)', t: "Kin boven de stang. Bij de assisted machine: kilo's = hulp, dus minder kilo's is zwaarder.", q: 'assisted pull up machine how to' },
     ],
   },
   inclinedb: {
@@ -152,9 +152,36 @@ const EXERCISES = {
     rest: 120,
     inc: 2,
     ladder: [
-      { n: 'Schuin bankdrukken met dumbbells', t: 'Bank op ±30 graden. Dumbbells tot naast je borst. Gewicht per dumbbell.' },
-      { n: 'Incline chest press (machine)', t: 'Zelfde hoek in de machine.' },
+      { n: 'Schuin bankdrukken met dumbbells', t: 'Bank op ±30 graden. Dumbbells tot naast je borst. Gewicht per dumbbell.', q: 'incline dumbbell press form' },
+      { n: 'Incline chest press (machine)', t: 'Zelfde hoek in de machine.', q: 'incline chest press machine how to' },
     ],
+  },
+  fly: {
+    name: 'Borst (fly)',
+    kind: 'acc',
+    reps: '10-15',
+    rest: 90,
+    inc: 2.5,
+    ladder: [
+      { n: 'Cable fly (kabel)', t: 'Kabels op schouderhoogte, armen licht gebogen, breng je handen voor je borst samen. Rustig terug tot je rek voelt.', q: 'cable chest fly form' },
+      { n: 'Pec deck (machine)', t: 'Ellebogen licht gebogen, armen naar elkaar toe, 1 tel knijpen.', q: 'pec deck machine how to' },
+    ],
+  },
+  reardelt: {
+    name: 'Achterkant schouders',
+    kind: 'arm',
+    reps: '12-15',
+    rest: 60,
+    inc: 1,
+    ladder: [{ n: 'Reverse fly (machine of dumbbells)', t: 'Op de pec deck met je borst naar het kussen, of voorovergebogen met dumbbells. Armen wijd naar achteren.', q: 'rear delt reverse fly form' }],
+  },
+  hammer: {
+    name: 'Hamer curl',
+    kind: 'arm',
+    reps: '10-12',
+    rest: 60,
+    inc: 1,
+    ladder: [{ n: 'Hammer curl (dumbbells)', t: 'Duimen omhoog, ellebogen stil. Traint ook je onderarmen. Gewicht per dumbbell.', q: 'dumbbell hammer curl form' }],
   },
   lateral: {
     name: 'Zijwaarts heffen',
@@ -163,8 +190,8 @@ const EXERCISES = {
     rest: 60,
     inc: 1,
     ladder: [
-      { n: 'Lateral raise (dumbbells)', t: 'Armen licht gebogen, til tot schouderhoogte, rustig zakken. Gewicht per dumbbell.' },
-      { n: 'Lateral raise (kabel)', t: 'Eén arm tegelijk, kabel laag. Herhalingen per arm.' },
+      { n: 'Lateral raise (dumbbells)', t: 'Armen licht gebogen, til tot schouderhoogte, rustig zakken. Gewicht per dumbbell.', q: 'dumbbell lateral raise form' },
+      { n: 'Lateral raise (kabel)', t: 'Eén arm tegelijk, kabel laag. Herhalingen per arm.', q: 'cable lateral raise form' },
     ],
   },
   facepull: {
@@ -173,7 +200,7 @@ const EXERCISES = {
     reps: '12-15',
     rest: 60,
     inc: 2.5,
-    ladder: [{ n: 'Face pull (kabel, touw)', t: 'Kabel op ooghoogte, touw naar je gezicht, handen uit elkaar. Goed voor je schouders bij veel drukken.' }],
+    ladder: [{ n: 'Face pull (kabel, touw)', t: 'Kabel op ooghoogte, touw naar je gezicht, handen uit elkaar. Goed voor je schouders bij veel drukken.', q: 'cable face pull form' }],
   },
   curl: {
     name: 'Biceps',
@@ -182,8 +209,8 @@ const EXERCISES = {
     rest: 60,
     inc: 1,
     ladder: [
-      { n: 'Biceps curl (dumbbells)', t: 'Ellebogen stil naast je lichaam, niet zwaaien. Gewicht per dumbbell.' },
-      { n: 'EZ-bar curl', t: 'Zelfde, met de gebogen stang.' },
+      { n: 'Biceps curl (dumbbells)', t: 'Ellebogen stil naast je lichaam, niet zwaaien. Gewicht per dumbbell.', q: 'dumbbell biceps curl form' },
+      { n: 'EZ-bar curl', t: 'Zelfde, met de gebogen stang.', q: 'ez bar curl form' },
     ],
   },
   triceps: {
@@ -193,8 +220,8 @@ const EXERCISES = {
     rest: 60,
     inc: 2.5,
     ladder: [
-      { n: 'Triceps pushdown (kabel)', t: 'Ellebogen tegen je zij, helemaal uitstrekken.' },
-      { n: 'Overhead triceps extension (kabel)', t: 'Met je rug naar de kabel, armen boven je hoofd uitstrekken.' },
+      { n: 'Triceps pushdown (kabel)', t: 'Ellebogen tegen je zij, helemaal uitstrekken.', q: 'cable triceps pushdown form' },
+      { n: 'Overhead triceps extension (kabel)', t: 'Met je rug naar de kabel, armen boven je hoofd uitstrekken.', q: 'cable overhead triceps extension form' },
     ],
   },
   abs: {
@@ -204,8 +231,8 @@ const EXERCISES = {
     rest: 60,
     inc: 2.5,
     ladder: [
-      { n: 'Cable crunch', t: 'Op je knieën, touw naast je hoofd, rol je romp naar beneden met je buikspieren.' },
-      { n: 'Hanging knee raise', t: 'Hangend aan de stang, knieën naar je borst, niet zwaaien. Lukt het makkelijk: benen gestrekt.' },
+      { n: 'Cable crunch', t: 'Op je knieën, touw naast je hoofd, rol je romp naar beneden met je buikspieren.', q: 'cable crunch form' },
+      { n: 'Hanging knee raise', t: 'Hangend aan de stang, knieën naar je borst, niet zwaaien. Lukt het makkelijk: benen gestrekt.', q: 'hanging knee raise form' },
     ],
   },
 };
@@ -246,38 +273,40 @@ const PHASES = [
   },
 ];
 
-// Vier trainingen, woensdag t/m zaterdag. Elke spiergroep 2× per week, 48 uur herstel ertussen.
+// Vier trainingen, woensdag t/m zaterdag, met de nadruk op het bovenlichaam: borst en rug 2× per week (wo en vr,
+// 48 uur ertussen), schouders en armen 3×, onderlichaam 1× knievriendelijk plus hip thrust op zaterdag.
 // Onderlichaam zonder squat en deadlift (slechte knie): heup-oefeningen waarbij de knie weinig buigt, en leg press
 // alleen in het pijnvrije bereik. Op de bovenlichaam-dagen 10 minuten intervallen op de fiets of crosstrainer.
 const SESSIONS = {
   A: {
     id: 'A',
-    name: 'Onder A',
-    sub: 'Hip thrust-dag: billen, benen, buik (knievriendelijk)',
-    minutes: 50,
-    exercises: ['hipthrust', 'legpress', 'backext', 'legcurl', 'calf', 'abs'],
-  },
-  B: {
-    id: 'B',
     name: 'Boven A',
-    sub: 'Bankdruk-dag: borst, rug, schouders + 10 min intervallen',
+    sub: 'Bankdruk-dag: borst, schouders, rug, triceps + 10 min intervallen',
     minutes: 60,
     exercises: ['bench', 'row', 'ohp', 'pulldown', 'lateral', 'triceps'],
     cardioBlock: true,
   },
+  B: {
+    id: 'B',
+    name: 'Onder',
+    sub: 'Billen, achterkant benen, buik (knievriendelijk)',
+    minutes: 50,
+    exercises: ['hipthrust', 'rdl', 'legpress', 'legcurl', 'calf', 'abs'],
+  },
   C: {
     id: 'C',
-    name: 'Onder B',
-    sub: 'Roemeense deadlift-dag: achterkant benen, billen, buik (knievriendelijk)',
-    minutes: 50,
-    exercises: ['rdl', 'legpress', 'abductor', 'legcurl', 'abs'],
+    name: 'Boven B',
+    sub: 'Rug en schuin drukken, borst, biceps + 10 min intervallen',
+    minutes: 60,
+    exercises: ['inclinedb', 'pulldown', 'cablerow', 'fly', 'facepull', 'curl'],
+    cardioBlock: true,
   },
   D: {
     id: 'D',
-    name: 'Boven B',
-    sub: 'Rug en schuin drukken, armen + 10 min intervallen',
-    minutes: 60,
-    exercises: ['inclinedb', 'pulldown', 'cablerow', 'lateral', 'facepull', 'curl'],
+    name: 'Armen & schouders',
+    sub: 'Schouders, biceps, triceps, billen + 10 min intervallen',
+    minutes: 50,
+    exercises: ['lateral', 'reardelt', 'hammer', 'triceps', 'hipthrust', 'abs'],
     cardioBlock: true,
   },
 };

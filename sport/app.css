@@ -741,3 +741,10 @@ code {
 .result.less {
   color: var(--muted);
 }
+.vid {
+  display: inline-block;
+  margin: 4px 0;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--sun2);
+}
