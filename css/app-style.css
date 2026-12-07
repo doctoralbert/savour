@@ -2926,3 +2926,88 @@ html body :is(.search, .mobile-recipe-search, .products-search) > span:first-chi
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E")
     center / contain no-repeat;
 }
+
+/* Keukenteam: mappen als kaartjes in een eigen rij "Mappen" (js/features/shared-maps.js renderShared), zodat ze niet
+   op de categorie-knopjes lijken. Een kaartje opent de map als eigen pagina. Op de telefoon swipe je opzij. */
+.kt-folders {
+  margin: 4px 0 14px;
+}
+.kt-folders-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-bottom: 8px;
+}
+.kt-folders-title {
+  font-size: var(--sv-fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sv-text-3);
+}
+.kt-folders-head .kt-chip-links {
+  margin-left: auto;
+}
+.kt-folder-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+}
+.kt-folder-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--sv-surface-2);
+  color: var(--sv-text);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+  transition:
+    box-shadow 0.15s,
+    transform 0.15s;
+}
+.kt-folder-card:hover {
+  box-shadow:
+    0 0 0 1px var(--sv-gold),
+    0 4px 14px rgba(0, 0, 0, 0.2);
+}
+.kt-folder-card svg {
+  flex: 0 0 auto;
+  color: var(--sv-gold);
+}
+.kt-folder-card > span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.kt-folder-card b {
+  font-size: 15px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kt-folder-card small {
+  color: var(--sv-text-2);
+  font-size: var(--sv-fs-sm);
+}
+@media (max-width: 760px) {
+  .kt-folder-strip {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 -2px;
+    padding: 2px;
+  }
+  .kt-folder-strip::-webkit-scrollbar {
+    display: none;
+  }
+  .kt-folder-card {
+    flex: 0 0 min(220px, 70%);
+  }
+}

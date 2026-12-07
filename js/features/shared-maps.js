@@ -708,8 +708,8 @@ function renderShared(id) {
   if (!['home', 'brigade', 'instellingen'].includes(currentTeamTab)) currentTeamTab = 'home';
   if (floor) currentTeamTab = 'home';
   if (currentTeamTab === 'instellingen' && !isOwner) currentTeamTab = 'home';
-  if (window.sharedFolderFilter && !m.folders.some(f => String(f.id) === String(window.sharedFolderFilter)))
-    window.sharedFolderFilter = '';
+  // Mappen openen als eigen pagina (kaartjes boven de lijst); de lijst zelf filtert niet meer op een map.
+  window.sharedFolderFilter = '';
   $('sharedTitle').textContent = m.name;
   const photoInput = `<input type="file" accept="image/*" onchange="saveSharedPhoto('${mid}',this)" style="display:none">`;
 
@@ -740,17 +740,14 @@ function renderShared(id) {
       ? `<button class="btn compact-action kt-tool kt-new-folder-phone" onclick="newSharedFolder('${mid}')" aria-label="Receptenmap toevoegen" title="Receptenmap toevoegen">${icon('folderPlus')}<span>Nieuwe map</span></button><button class="btn gold compact-action kt-add-desktop" onclick="openSharedRecipePicker('${mid}')">＋<span>Recept toevoegen</span></button>`
       : '');
 
-  // Mappen staan als knoppen boven de lijst (geen tegels meer, 2026-12-06); toevoegen, printen en het archief erbij.
-  const folderOn = active.find(f => String(f.id) === String(window.sharedFolderFilter));
+  // Mappen als kaartjes (map-icoon, naam, aantal) in een eigen rij "Mappen", zodat ze niet op de categorie-knopjes
+  // lijken: een categorie filtert de lijst, een map opent als eigen pagina (openSharedFolder, met printen en terug).
   const folderLinks =
     (canEdit
       ? `<button type="button" class="kt-link kt-new-folder" onclick="newSharedFolder('${mid}')">＋ ${esc(t('Receptenmap toevoegen'))}</button>`
       : '') +
     (canEdit && m.folders.length && sharedFoldersManageable
       ? `<button type="button" class="kt-link" onclick="openSharedFolderManage('${mid}')">${esc(t('Mappen beheren'))}</button>`
-      : '') +
-    (folderOn && sharedFolderCount(m, folderOn)
-      ? `<button type="button" class="kt-link" onclick="printSharedFolder('${mid}','${escJs(folderOn.id)}')">${icon('print', { size: 15 })} ${esc(t('Map printen'))}</button>`
       : '');
   const archive = archived.length
     ? `<details class="shared-folder-archive"><summary>Archief (${archived.length})</summary><div class="shared-folder-list">${archived.map(f => sharedFolderCard(m, f)).join('')}</div></details>`
@@ -758,16 +755,16 @@ function renderShared(id) {
 
   const chips =
     active.length || folderLinks
-      ? `<div class="kt-chips" role="group" aria-label="Filter op map">${
+      ? `<div class="kt-folders" role="group" aria-label="${esc(t('Mappen'))}"><div class="kt-folders-head"><span class="kt-folders-title">${esc(t('Mappen'))}</span>${folderLinks ? `<span class="kt-chip-links">${folderLinks}</span>` : ''}</div>${
           active.length
-            ? `<button type="button" class="${window.sharedFolderFilter ? '' : 'is-on'}" onclick="filterTeamFolder('')">Alles</button>`
+            ? `<div class="kt-folder-strip">${active
+                .map(
+                  f =>
+                    `<button type="button" class="kt-folder-card" onclick="openSharedFolder('${mid}','${escJs(f.id)}')">${icon('folder', { size: 20 })}<span><b>${esc(f.name)}</b><small>${sharedFolderCount(m, f)} ${esc(t('recepten'))}</small></span></button>`
+                )
+                .join('')}</div>`
             : ''
-        }${active
-          .map(
-            f =>
-              `<button type="button" class="${String(window.sharedFolderFilter) === String(f.id) ? 'is-on' : ''}" onclick="filterTeamFolder('${escJs(f.id)}')">${icon('folder', { size: 13 })}${esc(f.name)}</button>`
-          )
-          .join('')}${folderLinks ? `<span class="kt-chip-links">${folderLinks}</span>` : ''}</div>${archive}`
+        }</div>${archive}`
       : archive;
   const cats = teamCategories(m);
   if (window.sharedCategoryFilter && !cats.includes(window.sharedCategoryFilter)) window.sharedCategoryFilter = '';
