@@ -418,7 +418,7 @@ function viewPlan() {
     <p class="small muted">Basisoefening ${ph.mainSets} sets · overige ${ph.accSets} sets · kleine spieren ${ph.armSets} sets · zwaarte: ${ph.rpe}</p>
     <div class="phases">${PHASES.map(p => `<div class="${p.id === ph.id ? 'on' : ''}"><b>${p.name}</b><span>week ${p.weeks[0]}${p.weeks.length > 1 ? '-' + p.weeks[p.weeks.length - 1] : ''}</span></div>`).join('')}</div></section>
     <section class="card"><p class="kicker">Jouw maxen (1 herhaling)</p><p class="small muted">Hieruit rekent de app je startgewichten uit. Weet je het niet? Leeg laten: dan zoek je de eerste keer zelf een gewicht.</p>
-    ${[['bench', 'Bankdrukken'], ['squat', 'Squat'], ['deadlift', 'Deadlift'], ['ohp', 'Overhead press']]
+    ${[['bench', 'Bankdrukken'], ['ohp', 'Overhead press']]
       .map(([k, n]) => `<label class="row">${n} <span class="row"><input type="number" step="2.5" inputmode="decimal" style="max-width:100px" value="${S.maxes[k] || ''}" onchange="S.maxes['${k}']=parseFloat(this.value.replace(',','.'))||0;save()"> kg</span></label>`)
       .join('')}</section>`;
 
@@ -437,7 +437,7 @@ function viewPlan() {
   Object.values(SESSIONS).forEach(s => {
     html += `<section class="card"><p class="kicker">${s.id} · ± ${s.minutes} min</p><h3>${s.name}</h3><p class="muted">${s.sub}</p>`;
     html += `<p class="small muted">Warming-up 5 min · daarna:</p><ul class="exlist">${s.exercises.map(ex => exerciseLine(ex, ph)).join('')}</ul>`;
-    if (s.cardioBlock) html += `<p class="small"><b>Intervallen (fiets of roeier):</b> ${CARDIO[blockWeek(w)].label}. Hard = nog maar een paar woorden kunnen zeggen.</p>`;
+    if (s.cardioBlock) html += `<p class="small"><b>Intervallen (fiets of crosstrainer):</b> ${CARDIO[blockWeek(w)].label}. Hard = nog maar een paar woorden kunnen zeggen.</p>`;
     html += `<button class="btn ghost" onclick="startWorkout('${s.id}')">Start ${s.name}</button></section>`;
   });
 
@@ -959,12 +959,13 @@ function viewInfo() {
   <section class="card"><p class="kicker">Het schema</p>
     <ul class="plain"><li><b>4× per week, boven/onder</b> (wo onder, do boven, vr onder, za boven): elke spiergroep 2× per week met 48 uur herstel. Bij gelijke hoeveelheid werk is 2× per week beter dan 1×.</li>
     <li><b>Hoeveel sets telt het meest</b>: ongeveer 10 tot 16 zware sets per spiergroep per week. Meer sets geeft meer groei, met afnemende winst.</li>
-    <li><b>Zwaar én genoeg herhalingen</b>: basisoefeningen 4 tot 8 herhalingen voor kracht, hulpoefeningen 8 tot 15 voor spiermassa. Steeds 1 tot 3 herhalingen van je grens.</li>
+    <li><b>Knievriendelijk onderlichaam</b>: geen squat of deadlift. Wel hip thrust en Roemeense deadlift (je knie buigt nauwelijks), leg press alleen in het pijnvrije bereik, en sterke heupen en hamstrings die je knie ontlasten.</li>
+    <li><b>Zwaar én genoeg herhalingen</b>: basisoefeningen 5 tot 10 herhalingen voor kracht, hulpoefeningen 8 tot 15 voor spiermassa. Steeds 1 tot 3 herhalingen van je grens.</li>
     <li><b>Elke training zwaarder</b>: meer gewicht of meer herhalingen dan vorige keer (progressieve overbelasting). De app houdt het bij en geeft je elk keer een doel.</li>
     <li><b>Lichte week na 7 weken</b>: zo blijf je herstellen en kun je in het volgende blok weer zwaarder.</li></ul></section>
   <section class="card"><p class="kicker">Afvallen terwijl je sterker wordt</p>
     <ul class="plain"><li><b>Zwaar blijven tillen</b> terwijl je minder eet: zo verlies je vet en geen spieren.</li>
-    <li><b>Intervallen op de fiets of roeier</b> na de bovenlichaam-trainingen: extra verbranding in weinig tijd, en fietsen stoort je beentraining het minst.</li>
+    <li><b>Intervallen op de fiets of crosstrainer</b> na de bovenlichaam-trainingen: extra verbranding in weinig tijd, en meestal goed te doen met een gevoelige knie.</li>
     <li><b>Een uur wandelen met de kinderen</b> op zo, ma en di: samen met de trainingen ruim boven 250 beweegminuten per week.</li>
     <li><b>Eten</b>: ongeveer 1,6 tot 2 gram eiwit per kilo per dag, een tekort van 300 tot 500 kcal. Verlies je meer dan 1% gewicht per week, eet dan iets meer: anders gaat je kracht achteruit.</li></ul></section>
   <section class="card"><p class="kicker">De wekker</p>
@@ -976,7 +977,8 @@ function viewInfo() {
     <p class="small muted"><b>Eerlijk over de grenzen:</b> een website kan geen wekker afspelen als de app dicht is of de telefoon vergrendeld; dat kan alleen een gewone app. Ook "slimme" wekkers die je slaapfase meten zijn met een telefoon onbetrouwbaar, daarom zit dat er niet in. Gebruik de nachtkastje-modus en zet altijd een reservewekker in je klok-app.</p></section>
   <section class="card"><p class="kicker">Aannames</p>
     <ul class="plain"><li>75 kg bankdrukken is je max voor 1 herhaling. Was het je werkgewicht voor meer herhalingen? Vul dan bij Schema een hogere max in.</li>
-    <li>Je max voor squat, deadlift en overhead press weet de app nog niet: de eerste keer zoek je zelf je gewicht, daarna rekent de app verder.</li>
+    <li>Je knie: pijn tot ongeveer 3 op 10 tijdens een oefening is meestal oké, zolang het de volgende ochtend niet erger is. Wordt het erger, kies een andere variant of sla de oefening over. Weet je niet precies wat er met je knie is? Laat een fysiotherapeut ernaar kijken: die kan het schema dan precies op jouw knie afstemmen.</li>
+    <li>Je max voor overhead press weet de app nog niet: de eerste keer zoek je zelf je gewicht, daarna rekent de app verder.</li>
     <li>De sportschool is dichtbij (± 10 minuten), zodat je om 10.30 in de auto zit.</li>
     <li>Geen blessures. Pijn (niet: spierpijn)? Stop met die oefening en kies een andere variant.</li>
     <li>Voel je je langere tijd somber of niet goed? Praat erover met iemand, bijvoorbeeld je huisarts.</li></ul></section>

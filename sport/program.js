@@ -7,19 +7,6 @@
 // kind: main = basisoefening (zwaar, lange rust), acc = hulpoefening, arm = kleine spieren en buik.
 // from + ratio: startgewicht afleiden van een ingevulde max (1 herhaling). inc = stap in kg als je zwaarder mag.
 const EXERCISES = {
-  squat: {
-    name: 'Squat',
-    kind: 'main',
-    reps: '5-8',
-    rest: 180,
-    inc: 2.5,
-    from: 'squat',
-    ladder: [
-      { n: 'Back squat (stang)', t: 'Stang op je bovenrug, voeten op schouderbreedte. Zak tot je heupen onder je knieën zijn, borst omhoog, knieën mee met je tenen.' },
-      { n: 'Hack squat (machine)', t: 'Als het squatrek bezet is. Voeten midden op het plateau, diep zakken, gecontroleerd.' },
-      { n: 'Goblet squat (dumbbell)', t: 'Dumbbell tegen je borst. Rechte rug, diep zitten.' },
-    ],
-  },
   bench: {
     name: 'Bankdrukken',
     kind: 'main',
@@ -31,18 +18,6 @@ const EXERCISES = {
       { n: 'Bankdrukken (stang)', t: 'Schouderbladen naar achteren en omlaag, voeten stevig op de grond. Stang naar je onderste borst, 1 tel stil, krachtig omhoog. Gebruik de veiligheidsstangen of een spotter.' },
       { n: 'Bankdrukken met dumbbells', t: 'Zelfde houding, dumbbells tot naast je borst. Gewicht per dumbbell.' },
       { n: 'Chest press (machine)', t: 'Handgrepen op borsthoogte, schouderbladen tegen de rugleuning.' },
-    ],
-  },
-  deadlift: {
-    name: 'Deadlift',
-    kind: 'main',
-    reps: '4-6',
-    rest: 180,
-    inc: 5,
-    from: 'deadlift',
-    ladder: [
-      { n: 'Deadlift (stang)', t: 'Stang boven het midden van je voet, rug recht en strak, duw de grond weg. Rustig terug, niet laten vallen.' },
-      { n: 'Trap bar deadlift', t: 'In de zeshoekige stang. Makkelijker voor je onderrug, zelfde kracht.' },
     ],
   },
   ohp: {
@@ -60,14 +35,12 @@ const EXERCISES = {
   },
   rdl: {
     name: 'Roemeense deadlift',
-    kind: 'acc',
-    reps: '8-10',
-    rest: 120,
+    kind: 'main',
+    reps: '6-10',
+    rest: 150,
     inc: 2.5,
-    from: 'deadlift',
-    ratio: 0.7,
     ladder: [
-      { n: 'Roemeense deadlift (stang)', t: 'Knieën licht gebogen, heupen naar achteren tot je een flinke rek in je hamstrings voelt. Rug recht.' },
+      { n: 'Roemeense deadlift (stang)', t: 'Je knieën blijven licht gebogen en bewegen nauwelijks: het werk zit in je heupen. Heupen naar achteren tot je flinke rek in je hamstrings voelt, rug recht. Stang langs je benen.' },
       { n: 'Roemeense deadlift (dumbbells)', t: 'Zelfde beweging met twee dumbbells. Gewicht per dumbbell.' },
     ],
   },
@@ -77,7 +50,11 @@ const EXERCISES = {
     reps: '10-12',
     rest: 120,
     inc: 5,
-    ladder: [{ n: 'Leg press', t: 'Voeten op heupbreedte midden op het plateau. Diep zakken zonder dat je onderrug loskomt.' }],
+    ladder: [
+      { n: 'Leg press, voeten hoog', t: 'Voeten hoog en breed op het plateau: minder druk op je knieën. Zak alleen zo diep als pijnvrij gaat (vaak tot knieën op 90 graden).' },
+      { n: 'Leg extension, beperkt bereik', t: 'Licht gewicht, rustig. Alleen het deel van de beweging dat pijnvrij is.' },
+      { n: 'Spanish squat (isometrisch, band)', t: 'Band achter je knieën om een paal, leun achterover en zak een stukje. 30 tot 45 seconden vasthouden telt als 1 set; vul seconden in als herhalingen. Vaak goed voor gevoelige knieën.' },
+    ],
   },
   legcurl: {
     name: 'Leg curl',
@@ -90,34 +67,39 @@ const EXERCISES = {
       { n: 'Leg curl liggend', t: 'Heupen op de bank houden.' },
     ],
   },
-  legext: {
-    name: 'Leg extension',
-    kind: 'acc',
-    reps: '12-15',
-    rest: 90,
-    inc: 2.5,
-    ladder: [{ n: 'Leg extension', t: 'Bovenin 1 tel vasthouden, rustig zakken.' }],
-  },
-  split: {
-    name: 'Bulgaarse split squat',
-    kind: 'acc',
-    reps: '8-10',
-    rest: 120,
-    inc: 2,
-    ladder: [
-      { n: 'Bulgaarse split squat (dumbbells)', t: 'Achterste voet op een bank. Zak recht naar beneden. Gewicht per dumbbell, herhalingen per been.' },
-      { n: 'Lopende lunges (dumbbells)', t: 'Grote stappen, achterste knie bijna op de grond. Herhalingen per been.' },
-    ],
-  },
+
+
   hipthrust: {
     name: 'Hip thrust',
-    kind: 'acc',
-    reps: '8-12',
-    rest: 120,
+    kind: 'main',
+    reps: '6-10',
+    rest: 150,
     inc: 5,
     ladder: [
       { n: 'Hip thrust (stang)', t: 'Schouders tegen de bank, stang op je heupen (met kussen). Duw omhoog tot een rechte lijn, 1 tel billen aanspannen.' },
       { n: 'Hip thrust (machine)', t: 'Zelfde beweging in de machine.' },
+    ],
+  },
+  backext: {
+    name: 'Rugstrekken',
+    kind: 'acc',
+    reps: '10-15',
+    rest: 90,
+    inc: 2.5,
+    ladder: [
+      { n: 'Back extension 45 graden (billen)', t: 'Heupen net boven het kussen, rug licht gebold, kom omhoog door je billen aan te spannen. Gewicht tegen je borst als het makkelijk wordt.' },
+      { n: 'Cable pull-through', t: 'Met je rug naar de kabel, touw tussen je benen, heupen naar achteren en krachtig naar voren.' },
+    ],
+  },
+  abductor: {
+    name: 'Heupen (zijkant)',
+    kind: 'arm',
+    reps: '12-15',
+    rest: 60,
+    inc: 5,
+    ladder: [
+      { n: 'Hip abduction (machine)', t: 'Knieën naar buiten duwen, 1 tel vasthouden. Sterke heupen helpen je knieën stabiel te houden.' },
+      { n: 'Zijwaarts lopen met band', t: 'Band boven je knieën, licht door de knieën, 15 stappen per kant telt als 1 set.' },
     ],
   },
   calf: {
@@ -265,14 +247,15 @@ const PHASES = [
 ];
 
 // Vier trainingen, woensdag t/m zaterdag. Elke spiergroep 2× per week, 48 uur herstel ertussen.
-// Op de bovenlichaam-dagen 10 minuten intervallen op de fiets of roeimachine (vetverbranding, stoort je benen het minst).
+// Onderlichaam zonder squat en deadlift (slechte knie): heup-oefeningen waarbij de knie weinig buigt, en leg press
+// alleen in het pijnvrije bereik. Op de bovenlichaam-dagen 10 minuten intervallen op de fiets of crosstrainer.
 const SESSIONS = {
   A: {
     id: 'A',
     name: 'Onder A',
-    sub: 'Squat-dag: benen, billen, buik',
-    minutes: 55,
-    exercises: ['squat', 'rdl', 'legpress', 'legcurl', 'calf', 'abs'],
+    sub: 'Hip thrust-dag: billen, benen, buik (knievriendelijk)',
+    minutes: 50,
+    exercises: ['hipthrust', 'legpress', 'backext', 'legcurl', 'calf', 'abs'],
   },
   B: {
     id: 'B',
@@ -285,9 +268,9 @@ const SESSIONS = {
   C: {
     id: 'C',
     name: 'Onder B',
-    sub: 'Deadlift-dag: achterkant benen, billen, buik',
-    minutes: 55,
-    exercises: ['deadlift', 'split', 'hipthrust', 'legext', 'legcurl', 'abs'],
+    sub: 'Roemeense deadlift-dag: achterkant benen, billen, buik (knievriendelijk)',
+    minutes: 50,
+    exercises: ['rdl', 'legpress', 'abductor', 'legcurl', 'abs'],
   },
   D: {
     id: 'D',
@@ -299,7 +282,7 @@ const SESSIONS = {
   },
 };
 
-// Intervallen na de bovenlichaam-trainingen: fiets, roeimachine of crosstrainer.
+// Intervallen na de bovenlichaam-trainingen: fiets of crosstrainer (roeien buigt je knieën diep, liever niet).
 // "hard" = je kunt nog maar een paar woorden zeggen; "rustig" = gewoon doortrappen.
 const CARDIO = {
   1: { label: '6 × 30 sec hard / 60 sec rustig', rounds: 6, work: 30, rest: 60, workName: 'Hard' },
@@ -313,7 +296,7 @@ const CARDIO = {
 };
 
 const WARMUP = [
-  '5 min fietsen of roeien, rustig tot je warm bent',
+  '5 min fietsen, rustig tot je warm bent (ook goed om je knie los te maken)',
   '10 × armen draaien, 10 × heupen draaien',
   'Bij de eerste oefening: opwarmsets met lichter gewicht (staan bij de oefening)',
 ];
