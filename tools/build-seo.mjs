@@ -754,10 +754,43 @@ const FORM_TEXT = {
     "L'envoi a échoué. Écris-nous directement à contact@savour.page."
   ]
 };
-function contactForm(lang) {
+// "Praat met een expert" op de startpagina: venster met hetzelfde contactformulier (naar contact@savour.page).
+const EXPERT = {
+  nl: {
+    btn: 'Praat met een expert',
+    note: 'Stel je vraag over Savour of je recepten. Je bericht gaat naar contact@savour.page; we antwoorden per mail.',
+    subject: 'Vraag aan een expert'
+  },
+  en: {
+    btn: 'Talk to an expert',
+    note: 'Ask your question about Savour or your recipes. Your message goes to contact@savour.page; we reply by email.',
+    subject: 'Question for an expert'
+  },
+  de: {
+    btn: 'Mit einem Experten sprechen',
+    note: 'Stell deine Frage zu Savour oder deinen Rezepten. Deine Nachricht geht an contact@savour.page; wir antworten per E-Mail.',
+    subject: 'Frage an einen Experten'
+  },
+  es: {
+    btn: 'Habla con un experto',
+    note: 'Haz tu pregunta sobre Savour o tus recetas. Tu mensaje llega a contact@savour.page; te respondemos por correo.',
+    subject: 'Pregunta para un experto'
+  },
+  fr: {
+    btn: 'Parler à un expert',
+    note: 'Pose ta question sur Savour ou tes recettes. Ton message arrive à contact@savour.page ; nous répondons par e-mail.',
+    subject: 'Question pour un expert'
+  }
+};
+function expertDialog(lang) {
+  const e = EXPERT[lang];
+  return `<div class="svc-dialog" id="expertDialog" hidden><div class="svc-dialog-box" role="dialog" aria-modal="true" aria-labelledby="expertDialogTitle"><button type="button" class="svc-dialog-close" data-svc-close aria-label="${esc(UI[lang].close)}">×</button><h2 id="expertDialogTitle">${esc(e.btn)}</h2><p class="svc-dialog-note">${esc(e.note)}</p>${contactForm(lang, e.subject)}</div></div>`;
+}
+// Contactformulier. Met subject (venster op de startpagina): zonder kop, onderwerp al ingevuld.
+function contactForm(lang, subjectValue) {
   const [title, name, email, subject, message, placeholder, send, busy, ok, fail] = FORM_TEXT[lang];
   const f = (id, label, input) => `<div class="site-field"><label for="${id}">${label}</label>${input}</div>`;
-  return `<h2>${title}</h2><form class="site-form" data-contact-form data-busy="${esc(busy)}" data-ok="${esc(ok)}" data-fail="${esc(fail)}" novalidate>${f('cfName', name, '<input id="cfName" name="name" autocomplete="name" required maxlength="120">')}${f('cfEmail', email, '<input id="cfEmail" name="email" type="email" autocomplete="email" required maxlength="240">')}${f('cfSubject', subject, '<input id="cfSubject" name="subject" required maxlength="180">')}${f('cfMessage', message, `<textarea id="cfMessage" name="message" rows="6" required maxlength="12000" placeholder="${esc(placeholder)}"></textarea>`)}<div class="site-form-trap" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div><div class="site-form-row"><button class="site-btn solid" type="submit">${send}</button><span class="site-form-status" aria-live="polite"></span></div></form>`;
+  return `${subjectValue ? '' : `<h2>${title}</h2>`}<form class="site-form" data-contact-form data-busy="${esc(busy)}" data-ok="${esc(ok)}" data-fail="${esc(fail)}" novalidate>${f('cfName', name, '<input id="cfName" name="name" autocomplete="name" required maxlength="120">')}${f('cfEmail', email, '<input id="cfEmail" name="email" type="email" autocomplete="email" required maxlength="240">')}${f('cfSubject', subject, `<input id="cfSubject" name="subject" required maxlength="180"${subjectValue ? ` value="${esc(subjectValue)}"` : ''}>`)}${f('cfMessage', message, `<textarea id="cfMessage" name="message" rows="6" required maxlength="12000" placeholder="${esc(placeholder)}"></textarea>`)}<div class="site-form-trap" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div><div class="site-form-row"><button class="site-btn solid" type="submit">${send}</button><span class="site-form-status" aria-live="polite"></span></div></form>`;
 }
 const homePath = lang => (lang === 'nl' ? '/' : '/' + lang);
 const LANG_LABEL = { nl: 'NL', en: 'EN', de: 'DE', es: 'ES', fr: 'FR' };
@@ -1104,10 +1137,10 @@ const SHOT_ALT = {
   fr: ['Bibliothèque de recettes Savour sur un ordinateur portable', 'Écran de recette Savour sur un téléphone']
 };
 // Animatie bovenaan de startpagina (css/site.css, .hl en .hd): op de laptop de echte receptenbibliotheek
-// (schermafbeelding). Je zoekt "Beurre blanc" en klikt het aan: het recept opent. Op de telefoon (een 1-op-1 kopie
-// van de app op een telefoon van 375 px breed) tikt de kok hetzelfde recept aan, start de kookmodus, vinkt de
-// ingrediënten één voor één af, sluit de kookmodus en tikt op Terug. Daarna gaat ook de laptop terug naar de
-// bibliotheek en begint alles opnieuw. Afvinken gebeurt alleen op de telefoon: dat gaat in de app niet live mee.
+// (schermafbeelding). Je zoekt "Beurre blanc" en klikt het aan: laptop en telefoon (een 1-op-1 kopie van de app op
+// een telefoon van 375 px breed) openen tegelijk het recept. Op de telefoon start de kok de kookmodus, rekent om
+// naar 4× (Eigen factor) en vinkt de ingrediënten één voor één af; de laptop vinkt tegelijk mee (de laptop blijft
+// op 1×). Daarna sluit de kok de kookmodus en tikt op Terug, de laptop klikt ook op Terug en alles begint opnieuw.
 // Inhoud: tools/site-hero-beurre.mjs (dezelfde demo als in de app). Wie minder beweging wil ziet de schermafbeeldingen.
 const HERO_LIVE = {
   nl: {
@@ -1156,19 +1189,24 @@ const HL_ICON = {
 };
 const hlSvg = k => `<svg viewBox="0 0 24 24">${HL_ICON[k]}</svg>`;
 // Ingrediëntregel zoals in de app: vakje, hoeveelheid en eenheid vet. Nummer i voor het afvinken (css .hl-k1 …).
-const hlLine = ([n, unit, rest], i) =>
-  `<li class="hl-k${i + 1}"><i class="hl-cb"></i><span>${n ? `<strong>${n}${unit ? ' ' + esc(unit) : ''}</strong> ` : ''}${esc(rest)}</span></li>`;
+const hlLine = (r, [n, unit, rest], i) =>
+  `<li class="hl-k${i + 1}"><i class="hl-cb"></i><span>${n ? `<strong><span class="hl-x1">${n}${unit ? ' ' + esc(unit) : ''}</span><span class="hl-x4">${esc(r.x4[i])}</span></strong> ` : ''}${esc(rest)}</span></li>`;
 // "Opbrengst 4 personen · 6 ingrediënten · 4 stappen", zoals de app het onder de titel zet.
-function heroMeta(lang) {
+function heroMeta(lang, scaled) {
   const r = HERO_BEURRE[lang];
-  const y = `${esc(r.yieldLabel)} 4 ${esc(r.yieldUnit)}`;
+  const u = esc(r.yieldUnit);
+  const y = scaled
+    ? `${esc(r.yieldLabel)} <span class="hl-x1">4 ${u}</span><b class="hl-x4">16 ${u}</b>`
+    : `${esc(r.yieldLabel)} 4 ${u}`;
   return esc(HERO_LIVE[lang].meta)
     .replace('{y}', y)
     .replace('{i}', r.ingredients.length)
     .replace('{s}', r.steps.length);
 }
-// Omrekenknoppen zoals in de app; geen ervan staat aan.
-const HL_CHIPS = '<span>½×</span><span>1×</span><span>2×</span><span>5×</span><span>10×</span><span>×</span>';
+// Omrekenknoppen zoals in de app. In het laatste vakje (Eigen factor) tikt de kok 4; daaronder verschijnt dan
+// "× 4  ↺ Origineel", zoals in de app.
+const hlChips = lang =>
+  `<div class="hl-chips"><span>½×</span><span>1×</span><span>2×</span><span>5×</span><span>10×</span><span class="hl-own"><b class="hl-x4">4</b>×</span><div class="hl-fx"><b>× 4</b><span><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg>${esc(HERO_BEURRE[lang].ui.original)}</span></div></div>`;
 // De bibliotheek op de telefoon, zoals in de app: kop met uitleg-i, aantal, knoppen, zoekveld, letters en de lijst.
 function hlLibrary(lang) {
   const r = HERO_BEURRE[lang];
@@ -1196,15 +1234,15 @@ function heroLive(lang) {
   const nav = ['book', 'folder', 'team', 'plus']
     .map((x, i) => `<span>${hlSvg(x)}<i>${esc(t.nav[i])}</i></span>`)
     .join('');
-  const ings = r.ingredients.map(hlLine).join('');
-  const head = `<small>${esc(r.cat)}</small><b translate="no">Beurre blanc</b><span class="hl-meta">${heroMeta(lang)}</span>`;
+  const ings = r.ingredients.map((x, i) => hlLine(r, x, i)).join('');
+  const head = `<small>${esc(r.cat)}</small><b translate="no">Beurre blanc</b><span class="hl-meta">${heroMeta(lang, true)}</span>`;
   return (
     `<div class="hl" aria-hidden="true">` +
     `<div class="hl-bar"><span class="hl-logo" translate="no">SAVOUR</span><span class="hl-lang">${lang.toUpperCase()}</span><span class="hl-theme">${hlSvg('moon')}${hlSvg('sun')}</span><span class="hl-menu"><i></i><i></i><i></i></span></div>` +
     hlLibrary(lang) +
-    `<div class="hl-recipe"><span class="hl-back">${esc(t.back)}</span>${head}<div class="hl-acts">${acts}</div><div class="hl-chips">${HL_CHIPS}</div><em>${esc(r.ui.ingredients)}</em><ul>${ings}</ul><em>${esc(r.ui.method)}</em></div>` +
+    `<div class="hl-recipe"><span class="hl-back">${esc(t.back)}</span>${head}<div class="hl-acts">${acts}</div>${hlChips(lang)}<em>${esc(r.ui.ingredients)}</em><ul>${ings}</ul><em>${esc(r.ui.method)}</em></div>` +
     `<div class="hl-nav">${nav}</div>` +
-    `<div class="hl-cook">${head}<div class="hl-chips">${HL_CHIPS}</div><em>${esc(r.ui.ingredients)}</em><ul>${ings}</ul><span class="hl-close">${hlSvg('close')}${esc(r.closeCook)}</span></div>` +
+    `<div class="hl-cook">${head}${hlChips(lang)}<em>${esc(r.ui.ingredients)}</em><ul>${ings}</ul><span class="hl-close">${hlSvg('close')}${esc(r.closeCook)}</span></div>` +
     `</div>`
   );
 }
@@ -1227,8 +1265,8 @@ function heroDesk(lang) {
   const steps = r.steps.map((x, i) => `<li><i>${i + 1}</i><span>${esc(x)}</span></li>`).join('');
   const ings = r.ingredients
     .map(
-      ([n, unit, rest]) =>
-        `<li><span>${n ? `<strong>${n}${unit ? ' ' + esc(unit) : ''}</strong> ` : ''}${esc(rest)}</span></li>`
+      ([n, unit, rest], i) =>
+        `<li class="hd-k${i + 1}"><span>${n ? `<strong>${n}${unit ? ' ' + esc(unit) : ''}</strong> ` : ''}${esc(rest)}</span></li>`
     )
     .join('');
   const arrow =
@@ -1310,9 +1348,9 @@ function homeBody(lang, inApp) {
     `<div class="home-plan${x.featured ? ' is-featured' : ''}"><h3>${esc(x.name)}</h3><p class="home-plan-price"><strong>${esc(x.price)}</strong>${x.per ? `<span>${esc(x.per)}</span>` : ''}</p>${x.note ? `<p class="home-plan-note">${esc(x.note)}</p>` : ''}<ul>${x.points.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`;
   return `<section class="site-hero${HERO_PHOTO ? ' has-photo' : ''}"${HERO_PHOTO ? ` style="--hero-photo:url('${HERO_PHOTO}')"` : ''}><div class="site-wrap">
 <div><h1>${esc(h.h1)}</h1><p class="site-lead">${esc(n.lead)}</p><p class="site-proof">${esc(h.proof)}</p>
-<div class="site-cta-row"><a class="site-btn solid" href="${q}?auth=signup" data-auth="signup">${u.start}</a><a class="site-btn" href="${q}?demo=1" data-demo>${u.demo}</a></div><p class="site-note" style="margin-top:10px">${esc(u.demoNote)}</p></div>
+<div class="site-cta-row"><a class="site-btn solid" href="${q}?demo=1" data-demo>${u.demo}</a><button type="button" class="site-btn" data-expert-open>${esc(EXPERT[lang].btn)}</button></div><p class="site-note" style="margin-top:10px">${esc(u.demoNote)}</p></div>
 <div class="hero-shots"><div class="hero-laptop hero-live-desk"><img src="/assets/app/bibliotheek-${lang}.jpg" alt="${esc(SHOT_ALT[lang][0])}" width="1440" height="900">${heroDesk(lang)}</div><div class="hero-phone hero-live"><img src="/assets/app/recept-${lang}.jpg" alt="${esc(SHOT_ALT[lang][1])}" width="520" height="1125">${heroLive(lang)}</div><span class="hero-sync-pill" aria-hidden="true"><i></i>${esc(HERO_BEURRE[lang].ui.sync)}</span></div>
-</div></section>
+</div></section>${expertDialog(lang)}
 <section class="site-section"><div class="site-wrap"><div class="site-two"><h2 class="reveal">${esc(KLADJE_REAL[lang].heading)}</h2><div>${h.story.map(p => `<p>${esc(p)}</p>`).join('')}<p><a class="site-link" href="${href(STORY[lang].slug)}">${esc(h.storyLink)}</a></p></div></div>${kladje(lang, true)}</div></section>
 <section class="site-section tint"><div class="site-wrap"><h2 class="reveal">${esc(h.featuresTitle)}</h2>${rows(REZEPTUR_PAGE[lang] ? [...homeFeatures, { [lang]: { slug: REZEPTUR_PAGE[lang].slug, menu: REZEPTUR_PAGE[lang].crumb, short: REZEPTUR_PAGE[lang].homeLink } }] : homeFeatures, lang)}</div></section>
 <section class="site-section"><div class="site-wrap"><h2 class="reveal">${esc(n.teamTitle)}</h2><ol class="home-steps">${n.team.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ol></div></section>
