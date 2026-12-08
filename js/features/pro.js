@@ -461,12 +461,12 @@ function renderProNav() {
   }
 }
 
-// Bezette plekken van Savour Zakelijk, overal dezelfde telling: jij, de mensen met Pro en de werkvloer-accounts
-// (teamBrigade in js/features/shared-maps.js). Zonder gekoppeld keukenteam: jij en de mensen met Pro.
+// Bezette plekken van Savour Zakelijk: het getal uit de database (savour_my_plan → team.seats_used, telt de
+// eigenaar, de mensen met Pro en de werkvloer-accounts; supabase/2026-12-08-plekken-uit-database.sql).
+// Zolang die SQL niet gedraaid is: de eigenaar en de mensen met Pro, zoals voorheen.
 function teamSeatsUsed(team = savourPlan.team) {
-  const m = team?.team_id && typeof findSharedMap === 'function' ? findSharedMap(team.team_id) : null;
-  const b = m ? teamBrigade(m) : null;
-  return b?.linked ? b.used : (team?.members || []).length + 1;
+  const n = Number(team?.seats_used);
+  return Number.isFinite(n) && n > 0 ? n : (team?.members || []).length + 1;
 }
 
 // "Mijn team": naar het tabblad Team van het keukenteam waar het abonnement bij hoort.
