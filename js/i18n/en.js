@@ -2568,7 +2568,7 @@ window.SAVOUR_I18N.en = {
     "Gegevens bewaard": "Details saved",
     "Geen categorie": "No category",
     "Ook in": "Also in",
-    "Recepten aanpassen": "Edit recipes",
+    "Recepten verwijderen": "Delete recipes",
     "Categorieën aanpassen": "Edit categories",
     "Alle categorieën": "All categories",
     "Categorie toevoegen": "Add category",

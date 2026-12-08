@@ -3211,7 +3211,7 @@ export const stringsFr = {
   'Gegevens bewaard': 'Informations enregistrées',
   'Geen categorie': 'Aucune catégorie',
   'Ook in': 'Aussi dans',
-  'Recepten aanpassen': 'Modifier les recettes',
+  'Recepten verwijderen': 'Supprimer des recettes',
   'Categorieën aanpassen': 'Modifier les catégories',
   'Alle categorieën': 'Toutes les catégories',
   'Categorie toevoegen': 'Ajouter une catégorie',

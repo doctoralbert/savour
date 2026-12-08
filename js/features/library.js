@@ -209,7 +209,7 @@ function visibleRecipeList() {
 
 // ---- Meerdere recepten tegelijk verwijderen ----
 
-// Opent het verwijdervenster met de recepten die nu in de lijst zichtbaar zijn ("Recepten aanpassen" in de
+// Opent het verwijdervenster met de recepten die nu in de lijst zichtbaar zijn ("Recepten verwijderen" in de
 // bibliotheek, naast "Categorieën aanpassen").
 function openBulkDeleteModal() {
   bulkSelectedIds.clear();
