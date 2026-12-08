@@ -2,6 +2,8 @@
 window.SAVOUR_I18N = window.SAVOUR_I18N || {};
 window.SAVOUR_I18N.en = {
   strings: {
+    "Hier ziet de medewerker de gegevens van het werkvloer-account.": "This is where the staff member sees the details of the shop floor account.",
+    "Naam en wachtwoord van het werkvloer-account wijzig je als eigenaar in het keukenteam, bij Brigade → Gegevens wijzigen.": "As the owner, you change the name and password of the shop floor account in the kitchen team, under Brigade → Change details.",
     "Pro via de zaak": "Pro through the business",
     "Alle Pro-plekken zijn bezet. Geef eerst een plek vrij.": "All Pro seats are taken. Free up a seat first.",
     "Foto bovenaan het keukenteam": "Photo at the top of the kitchen team",
