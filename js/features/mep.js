@@ -631,7 +631,7 @@ function mepNewRowLeave(sectionId, form, e) {
 
 // Enter: bewaren en door naar de volgende lege regel.
 function mepNewRowKey(sectionId, form, e) {
-  if (e.key !== 'Enter') return;
+  if (e.key !== 'Enter' || e.target.closest('button')) return;
   e.preventDefault();
   if (!form.dataset.started) return;
   saveMepNewRow(sectionId, form, true);
@@ -671,7 +671,10 @@ async function saveMepNewRow(sectionId, form, tell = false) {
       position: mepItemsOf(sectionId).length
     };
     ok = await mepInsert('mep_items', row);
-    if (ok) form.dataset.item = row.id;
+    if (ok) {
+      form.dataset.item = row.id;
+      mepNewRowSaved(sectionId, form);
+    }
   } else {
     ok = await mepUpdate('mep_items', form.dataset.item, fields);
   }
@@ -681,6 +684,25 @@ async function saveMepNewRow(sectionId, form, tell = false) {
     form._again = false;
     saveMepNewRow(sectionId, form);
   }
+}
+
+// Een nieuwe regel is bewaard: meteen Koppelen en verwijderen erbij, net als bij de andere regels.
+// Zonder dit verschenen die pas na het wisselen van pagina (de regel bleef tot dan een invulregel).
+function mepNewRowSaved(sectionId, form) {
+  if (form.querySelector('.mep-link-btn')) return;
+  const iid = escJs(form.dataset.item);
+  form.insertAdjacentHTML(
+    'beforeend',
+    `<button type="button" class="mep-link-btn" onclick="linkMepNewRow('${escJs(sectionId)}', this)">${icon('book')}${esc(t('Koppelen'))}</button><span class="mep-item-tools"><button type="button" class="mep-icon mep-danger" onclick="deleteMepItem('${iid}')" aria-label="${esc(t('Onderdeel verwijderen'))}" title="${esc(t('Onderdeel verwijderen'))}">${icon('trash')}</button></span>`
+  );
+}
+
+// Koppelen vanaf een nieuwe regel: eerst bewaren wat er nog getypt werd, dan het recept kiezen.
+async function linkMepNewRow(sectionId, btn) {
+  const form = btn.closest('form');
+  while (form._saving) await new Promise(r => setTimeout(r, 50));
+  await saveMepNewRow(sectionId, form);
+  if (form.dataset.item) linkMepRecipe(form.dataset.item);
 }
 
 async function setMepItem(id, field, input) {
