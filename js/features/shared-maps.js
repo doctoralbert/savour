@@ -25,7 +25,8 @@ function sharedRoleCanEdit(m) {
 
 // Melding op de teampagina voor wie de rol wel heeft, maar Savour Pro niet.
 function sharedProNoticeHtml(m) {
-  if (!sharedRoleCanEdit(m) || canEditShared(m)) return '';
+  // Niet op de werkvloer (ook niet bij Bekijk als medewerker): daar is bewerken bewust uit, niet door een abonnement.
+  if (isWerkvloer() || !sharedRoleCanEdit(m) || canEditShared(m)) return '';
   return `<div class="kt-pro-notice"><div><b>${esc(t('Bekijken met een gratis account'))}</b><span>${esc(t('Je bent sous-chef of eigenaar in dit keukenteam. Recepten toevoegen, aanpassen en mappen beheren kan met Savour Pro, of met Savour Zakelijk van je keuken.'))}</span></div><button type="button" class="btn small gold" onclick="openPublicInfo('pro')">${esc(t('Bekijk Savour Pro'))}</button></div>`;
 }
 
@@ -749,8 +750,10 @@ function renderShared(id) {
     return;
   }
   const canEdit = canEditShared(m);
-  const isOwner = isSharedMapOwner(m);
-  const floor = !!m.werkvloer;
+  // Bekijk als medewerker: de eigenaar ziet het team zoals de werkvloer, zonder Brigade en Instellingen.
+  const preview = String(werkvloerPreviewId) === String(m.id);
+  const isOwner = isSharedMapOwner(m) && !preview;
+  const floor = !!m.werkvloer || preview;
   const mid = escJs(m.id);
   if (!['home', 'brigade', 'instellingen'].includes(currentTeamTab)) currentTeamTab = 'home';
   if (floor) currentTeamTab = 'home';
