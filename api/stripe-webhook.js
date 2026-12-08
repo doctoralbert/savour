@@ -7,6 +7,7 @@ import { stripe, verifyStripeSignature, readRawBody, planForSubscription, TEAM_S
 import { upsertSubscription, findSubscriptionByCustomer, update, select } from './_lib/supabase-admin.js';
 import { sendMail, thankYouMail } from './_lib/mail.js';
 import { applyPendingReferralDays } from './_lib/referral-reward.js';
+import { notifySubscriptionChange } from './_lib/abonnement-melding.js';
 
 // De ruwe body is nodig voor de handtekening, dus niet automatisch laten omzetten.
 export const config = { api: { bodyParser: false } };
@@ -61,6 +62,21 @@ async function sendThankYou(session, sub, userId) {
   }
 }
 
+// Wat is er met de opzegging gebeurd? 'opgezegd', 'teruggedraaid', 'afgelopen' of null (iets anders veranderd).
+function subscriptionChangeKind(event, obj) {
+  if (event.type === 'customer.subscription.deleted') return 'afgelopen';
+  if (event.type !== 'customer.subscription.updated') return null;
+  const prev = event.data?.previous_attributes || {};
+  if (!('cancel_at_period_end' in prev) && !('cancel_at' in prev)) return null;
+  const was =
+    !!(prev.cancel_at_period_end ?? obj.cancel_at_period_end) ||
+    !!('cancel_at' in prev ? prev.cancel_at : obj.cancel_at);
+  const now = !!obj.cancel_at_period_end || !!obj.cancel_at;
+  if (now && !was) return 'opgezegd';
+  if (!now && was) return 'teruggedraaid';
+  return null;
+}
+
 async function userIdFor(sub) {
   if (sub.metadata?.user_id) return sub.metadata.user_id;
   const row = await findSubscriptionByCustomer(sub.customer);
@@ -88,6 +104,8 @@ export default async function handler(req, res) {
           paid_at: new Date().toISOString()
         });
       else await sendThankYou(obj, sub, userId);
+      // Melding aan de eigenaar (contact@savour.page): er is een abonnement afgesloten.
+      await notifySubscriptionChange('nieuw', { sub, userId, session: obj, intake: !!intakeId });
     } else if (event.type?.startsWith('customer.subscription.')) {
       // Meldingen kunnen dubbel of in de verkeerde volgorde komen: daarom de actuele stand bij Stripe opvragen.
       const sub = await stripe(`subscriptions/${obj.id}`, null, 'GET').catch(() => obj);
@@ -96,6 +114,10 @@ export default async function handler(req, res) {
       // Abonnement afgelopen: bewaarde cadeau-dagen voor het uitnodigen van collega's laten ingaan.
       if (sub.status === 'canceled' && userId && !sub.metadata?.organization_id)
         await applyPendingReferralDays(userId).catch(e => console.error('Cadeau-dagen collega', e));
+      // Melding aan de eigenaar bij opzeggen, intrekken van een opzegging en het echte einde. Alleen als deze
+      // melding de opzegging zelf verandert (previous_attributes), zodat andere wijzigingen geen mail geven.
+      const kind = subscriptionChangeKind(event, obj);
+      if (kind) await notifySubscriptionChange(kind, { sub, userId });
     }
     return res.status(200).json({ received: true });
   } catch (error) {
