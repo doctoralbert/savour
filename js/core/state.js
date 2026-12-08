@@ -89,5 +89,7 @@ window.savourAlphabet = { library: '', favorite: '' };
 window.folderAlphabet = '';
 window.sharedAlphabet = '';
 window.sharedFolderAlphabet = '';
+// Terug vanuit een recept: de lijst houdt dan zijn letter, zoekwoord en categorie (js/features/navigation.js, go).
+let keepListFilters = false;
 // Laatst aangeklikte rij in het verwijdervenster, voor selecteren met Shift.
 window.bulkLastIndex = null;

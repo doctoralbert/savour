@@ -121,6 +121,9 @@ function go(id) {
   // Naar een ander scherm: de balk bovenin weer laten zien.
   document.querySelector('#appShell .topbar')?.classList.remove('is-hidden');
   closeAppNav();
+  // Opnieuw naar een receptenlijst: altijd alle recepten, niet nog gefilterd op een letter, categorie of zoekwoord
+  // van eerder (nieuwe gebruikers dachten dan dat ze recepten kwijt waren). Terug vanuit een recept houdt ze wel.
+  if (LIST_VIEWS.includes(id) && !keepListFilters) resetListFilters();
   // "Alle recepten" toont altijd de volledige bibliotheek, zonder mapfilter of conceptfilter.
   if (id === 'recipes') {
     activeFolderCategory = '';
@@ -267,7 +270,27 @@ function syncRecipeSearch(v) {
   renderRecipes();
 }
 
+// Schermen met een receptenlijst en filters (beginletter, categorie, zoeken in het keukenteam).
+const LIST_VIEWS = ['recipes', 'favorites', 'folderDetail', 'shared', 'sharedFolderDetail'];
+function resetListFilters() {
+  window.savourAlphabet = { library: '', favorite: '' };
+  window.folderAlphabet = '';
+  window.sharedAlphabet = '';
+  window.sharedFolderAlphabet = '';
+  window.sharedSearch = '';
+  window.sharedCategoryFilter = '';
+  activeCat = '';
+}
+
 function backFromRecipe() {
+  keepListFilters = true;
+  try {
+    backToRecipeList();
+  } finally {
+    keepListFilters = false;
+  }
+}
+function backToRecipeList() {
   const view = recipeReturnView || 'recipes';
   if (view === 'sharedFolderDetail') {
     currentShared = recipeReturnShared;

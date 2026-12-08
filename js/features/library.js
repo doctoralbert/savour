@@ -444,9 +444,10 @@ function renderCategoryBar() {
 }
 
 function filterCat(c) {
+  go('recipes');
   activeCat = c;
   activeFolderCategory = '';
-  go('recipes');
+  renderRecipes();
 }
 
 async function toggleFavorite(id) {
