@@ -86,7 +86,8 @@ let savourPlan = { ...EMPTY_PLAN };
 
 // Een werkvloer-account hoort bij een zaak met Savour Pro: het krijgt nooit een Pro-melding (js/features/shared-maps.js).
 function isPro() {
-  return !!savourPlan.pro || isWerkvloer();
+  // typeof: tools/build-seo.mjs bouwt de Pro-pagina zonder js/features/shared-maps.js.
+  return !!savourPlan.pro || (typeof isWerkvloer === 'function' && isWerkvloer());
 }
 
 // Hoeveel eigen recepten mag deze gebruiker nog toevoegen? Infinity met betaald Pro (niet in de proefperiode).
