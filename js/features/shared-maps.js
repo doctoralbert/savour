@@ -929,9 +929,12 @@ function renderShared(id) {
     ? `<details class="shared-folder-archive"><summary>Archief (${archived.length})</summary><div class="shared-folder-list">${archived.map(f => sharedFolderCard(m, f)).join('')}</div></details>`
     : '';
 
-  const chips =
+  // Rechts in dezelfde rij: de MEP-lijsten van het team als kaartjes in dezelfde stijl (js/features/mep.js,
+  // renderTeamMep), zodat koks ze makkelijk vinden.
+  const mepCol = teamMepOn(m) ? teamMepHtml(m) : '';
+  const folderCol =
     active.length || folderLinks
-      ? `<div class="kt-folders" role="group" aria-label="${esc(t('Mappen'))}"><div class="kt-folders-head"><span class="kt-folders-title">${esc(t('Mappen'))}</span>${folderLinks ? `<span class="kt-chip-links">${folderLinks}</span>` : ''}</div>${
+      ? `<div class="kt-folders-col" role="group" aria-label="${esc(t('Mappen'))}"><div class="kt-folders-head"><span class="kt-folders-title">${esc(t('Mappen'))}</span>${folderLinks ? `<span class="kt-chip-links">${folderLinks}</span>` : ''}</div>${
           active.length
             ? `<div class="kt-folder-strip">${active
                 .map(
@@ -940,8 +943,9 @@ function renderShared(id) {
                 )
                 .join('')}</div>`
             : ''
-        }</div>${archive}`
-      : archive;
+        }</div>`
+      : '';
+  const chips = (folderCol || mepCol ? `<div class="kt-folders">${folderCol}${mepCol}</div>` : '') + archive;
   const cats = teamCategories(m);
   if (window.sharedCategoryFilter && !cats.includes(window.sharedCategoryFilter)) window.sharedCategoryFilter = '';
   const catChips = cats.length
@@ -953,10 +957,7 @@ function renderShared(id) {
         .join('')}</div>`
     : '';
   const library =
-    `<section class="kt-library" aria-label="Receptenbibliotheek"><div class="kt-section-head kt-lib-head"><h2>Receptenbibliotheek</h2><div class="kt-lib-side">${
-      // MEP-lijsten van dit team (js/features/mep.js) als korte knoppen naast de kop.
-      teamMepOn(m) ? teamMepHtml(m) : ''
-    }<span class="muted" id="ktLibCount"></span></div></div>` +
+    `<section class="kt-library" aria-label="Receptenbibliotheek"><div class="kt-section-head kt-lib-head"><h2>Receptenbibliotheek</h2><div class="kt-lib-side"><span class="muted" id="ktLibCount"></span></div></div>` +
     `<label class="kt-search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input type="search" id="ktSearch" placeholder="Zoek in ${all.length} recepten" aria-label="Zoek in de receptenbibliotheek" value="${esc(window.sharedSearch || '')}" oninput="filterTeamSearch(this.value)"></label>` +
     chips +
     catChips +
