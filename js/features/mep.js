@@ -1712,7 +1712,7 @@ async function renderMepList() {
       (empty
         ? `<div class="mep-empty"><p>${esc(t('Deze lijst heeft nog geen onderdelen.'))}</p>${can ? `<button type="button" class="btn" onclick="setMepMode('bewerken')">${icon('edit')}${esc(t('Lijst bewerken'))}</button>` : ''}</div>`
         : `<article class="mep-page" id="mepPage"><div class="mep-page-bar"><div class="mep-modes mep-filter" role="group" aria-label="${esc(t('Tonen'))}"><button type="button" id="mepFilterAll" onclick="setMepTodoOnly(false)">${esc(t('Alles'))}</button><button type="button" id="mepFilterTodo" onclick="setMepTodoOnly(true)">${esc(t('Alleen wat nog moet'))}</button></div><span id="mepLive" class="mep-live" role="status"></span></div><div id="mepCost"></div><div class="mep-page-body" id="mepPageBody"></div></article>`);
-    setViewPhoto($('mepBand'), 'mep:' + l.id, team?.photo);
+    setViewPhoto($('mepBand'), 'mep:' + l.id, team?.photo, team?.photo && teamPhotoPos(team));
     renderMepPageBody();
     mepStartLive(l.id);
     return;
@@ -1734,7 +1734,7 @@ async function renderMepList() {
     (card
       ? renderMepCard(l, card, true)
       : `<form class="mep-add-section" onsubmit="event.preventDefault();addMepSection('')"><input id="mepNewSection" maxlength="160" placeholder="${esc(t('Nieuw kopje, bijvoorbeeld een gang of gerecht'))}" autocomplete="off"><button type="submit" class="btn">${icon('plus')}${esc(t('Kopje toevoegen'))}</button></form>`);
-  setViewPhoto($('mepBand'), 'mep:' + l.id, team?.photo);
+  setViewPhoto($('mepBand'), 'mep:' + l.id, team?.photo, team?.photo && teamPhotoPos(team));
 }
 
 // ---- Lijst: hokjes per onderdeel, per kaart één kolom van boven naar beneden ----

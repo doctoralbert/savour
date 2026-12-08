@@ -2,14 +2,12 @@
 window.SAVOUR_I18N = window.SAVOUR_I18N || {};
 window.SAVOUR_I18N.fr = {
   strings: {
+    "Foto bovenaan het keukenteam": "Photo en haut de l’équipe de cuisine",
+    "Sleep de foto naar de juiste plek. Zo staat hij bovenaan het keukenteam en bij je medewerkers boven de recepten.": "Fais glisser la photo au bon endroit. Elle s’affiche ainsi en haut de l’équipe de cuisine et au-dessus des recettes de ton équipe.",
+    "Staat bovenaan het keukenteam en bij je medewerkers boven de recepten.": "S’affiche en haut de l’équipe de cuisine et au-dessus des recettes de ton équipe.",
+    "Plek aanpassen": "Ajuster la position",
     "Hier staan alle recepten van de zaak. Zoek op naam of kies een categorie.": "Toutes les recettes de l’établissement sont ici. Cherche par nom ou choisis une catégorie.",
-    "Logo op de werkvloer": "Logo pour l’équipe",
-    "Je logo staat groot bovenaan de recepten van je medewerkers. Schuif het op de juiste plek; het voorbeeld laat zien hoe het eruitziet.": "Ton logo s’affiche en grand au-dessus des recettes de ton équipe. Place-le où tu veux ; l’aperçu montre le résultat.",
-    "Stel eerst een logo in bij Logo op prints.": "Configure d’abord un logo dans Logo sur les impressions.",
     "Grootte": "Taille",
-    "Links – rechts": "Gauche – droite",
-    "Boven – onder": "Haut – bas",
-    "Achtergrond": "Arrière-plan",
     "In het midden": "Centrer",
     "(mag leeg)": "(facultatif)",
     "Aanmaken": "Créer",

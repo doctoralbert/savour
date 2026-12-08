@@ -95,132 +95,6 @@ function werkvloerRecipes(m = werkvloerTeam()) {
   return m ? (m.recipeIds || []).map(rid => findRecipe(rid)).filter(Boolean) : [];
 }
 
-// ---- Logo van de zaak bovenaan de werkvloer ----
-// Het logo is hetzelfde als op de prints (Instellingen → Logo op prints, savour_print_brand). De eigenaar kiest bij het
-// keukenteam (Instellingen → Logo op de werkvloer) hoe groot het staat, waar in het kader en op welke achtergrond;
-// dat staat in shared_maps.settings.floorLogo. Zonder logo blijft de gewone fotoband.
-const teamLogoCache = {};
-async function loadTeamLogo(m) {
-  if (!m) return '';
-  const key = String(m.id);
-  if (key in teamLogoCache) return teamLogoCache[key];
-  const brand = demoMode ? printBrandOwn || null : await fetchPrintBrand(m.id);
-  teamLogoCache[key] = brand?.logo || '';
-  return teamLogoCache[key];
-}
-function teamLogoPos(m) {
-  const p = { x: 50, y: 50, zoom: 100, bg: 'dark', ...(m?.settings?.floorLogo || {}) };
-  const num = (v, lo, hi, d) => (Number.isFinite(Number(v)) ? Math.min(hi, Math.max(lo, Number(v))) : d);
-  return {
-    x: num(p.x, 0, 100, 50),
-    y: num(p.y, 0, 100, 50),
-    zoom: num(p.zoom, 40, 250, 100),
-    bg: ['dark', 'light'].includes(p.bg) ? p.bg : 'dark'
-  };
-}
-// Het kader met het logo, zoals het op de werkvloer staat (ook gebruikt voor het voorbeeld bij de instellingen).
-function teamLogoFrameHtml(logo, pos, id = '') {
-  const style = `object-position:${pos.x}% ${pos.y}%;transform-origin:${pos.x}% ${pos.y}%;transform:scale(${pos.zoom / 100})`;
-  return `<div class="floor-logo floor-logo-${pos.bg}"${id ? ` id="${esc(id)}"` : ''}>${logo ? `<img src="${esc(logo)}" alt="" style="${style}">` : ''}</div>`;
-}
-// De kop van "Alle recepten" op de werkvloer: groot logo en korte uitleg (js/features/library.js).
-function renderWerkvloerHead(floor) {
-  const head = document.querySelector('#recipes .recipe-page-head');
-  if (!head) return;
-  let intro = $('werkvloerIntro');
-  let slot = $('werkvloerLogo');
-  if (!floor) {
-    head.classList.remove('werkvloer-head', 'has-floor-logo');
-    intro?.remove();
-    slot?.remove();
-    return;
-  }
-  head.classList.add('werkvloer-head');
-  if (!intro) {
-    intro = document.createElement('p');
-    intro.id = 'werkvloerIntro';
-    intro.className = 'muted werkvloer-intro';
-    $('recipeCount')?.after(intro);
-  }
-  intro.textContent = t('Hier staan alle recepten van de zaak. Zoek op naam of kies een categorie.');
-  const logo = teamLogoCache[String(floor.id)];
-  if (logo === undefined) {
-    loadTeamLogo(floor).then(() => werkvloerTeam() === floor && renderWerkvloerHead(floor));
-    return;
-  }
-  head.classList.toggle('has-floor-logo', !!logo);
-  if (!logo) return slot?.remove();
-  if (!slot) {
-    slot = document.createElement('div');
-    slot.id = 'werkvloerLogo';
-    slot.className = 'werkvloer-logo-slot';
-    head.append(slot);
-  }
-  slot.innerHTML = teamLogoFrameHtml(logo, teamLogoPos(floor));
-}
-
-// Instellingen van het keukenteam: logo op de werkvloer, met een voorbeeld van de kop zoals de medewerker hem ziet.
-function teamFloorLogoHtml(m) {
-  const mid = escJs(m.id);
-  const pos = teamLogoPos(m);
-  const logo = teamLogoCache[String(m.id)];
-  if (logo === undefined) {
-    loadTeamLogo(m).then(() => {
-      const host = $(`teamFloorLogo-${m.id}`);
-      if (host) host.outerHTML = teamFloorLogoHtml(m);
-    });
-  }
-  const title = `<div><b>${esc(t('Logo op de werkvloer'))}</b><span class="muted">${esc(t('Je logo staat groot bovenaan de recepten van je medewerkers. Schuif het op de juiste plek; het voorbeeld laat zien hoe het eruitziet.'))}</span>`;
-  if (!logo)
-    return `<div class="team-setting team-setting-wide" id="teamFloorLogo-${esc(m.id)}">${title}${logo === undefined ? '' : `<span class="muted">${esc(t('Stel eerst een logo in bij Logo op prints.'))}</span>`}</div>${logo === undefined ? '' : `<button class="btn" onclick="go('settings');showSettingsTab('logo')">${esc(t('Logo instellen'))}</button>`}</div>`;
-  const range = (key, label, min, max) =>
-    `<label class="floor-logo-range"><span>${esc(t(label))}</span><input type="range" min="${min}" max="${max}" value="${pos[key]}" data-floor-logo="${key}" oninput="previewTeamFloorLogo('${mid}')"></label>`;
-  const bg = ['dark', 'light']
-    .map(
-      b =>
-        `<button type="button" class="${pos.bg === b ? 'is-on' : ''}" data-floor-bg="${b}" onclick="setTeamFloorLogoBg('${mid}', '${b}')">${esc(t(b === 'dark' ? 'Donker' : 'Licht'))}</button>`
-    )
-    .join('');
-  return `<div class="team-setting team-setting-wide" id="teamFloorLogo-${esc(m.id)}">${title}<div class="floor-logo-editor"><div class="floor-logo-preview" aria-label="${esc(t('Voorbeeld'))}"><div class="floor-logo-preview-text"><b translate="no">${esc(m.name)} ${esc(t('recepten'))}</b><small>${esc(t('Hier staan alle recepten van de zaak. Zoek op naam of kies een categorie.'))}</small></div>${teamLogoFrameHtml(logo, pos, `teamFloorLogoFrame-${m.id}`)}</div><div class="floor-logo-controls">${range('zoom', 'Grootte', 40, 250)}${range('x', 'Links – rechts', 0, 100)}${range('y', 'Boven – onder', 0, 100)}<div class="floor-logo-bg"><span>${esc(t('Achtergrond'))}</span><div class="mep-modes">${bg}</div></div><div class="actions"><button type="button" class="btn small" onclick="centerTeamFloorLogo('${mid}')">${esc(t('In het midden'))}</button><button type="button" class="btn small gold" onclick="saveTeamFloorLogo('${mid}')">${esc(t('Opslaan'))}</button></div></div></div></div></div>`;
-}
-// Wat er nu in de schuifjes staat (nog niet bewaard).
-function teamFloorLogoDraft(id) {
-  const host = $(`teamFloorLogo-${id}`);
-  const m = findSharedMap(id);
-  if (!host || !m) return null;
-  const pos = teamLogoPos(m);
-  host.querySelectorAll('[data-floor-logo]').forEach(i => (pos[i.dataset.floorLogo] = Number(i.value)));
-  pos.bg = host.querySelector('[data-floor-bg].is-on')?.dataset.floorBg || pos.bg;
-  return pos;
-}
-function previewTeamFloorLogo(id) {
-  const pos = teamFloorLogoDraft(id);
-  const frame = $(`teamFloorLogoFrame-${id}`);
-  if (!pos || !frame) return;
-  frame.className = `floor-logo floor-logo-${pos.bg}`;
-  const img = frame.querySelector('img');
-  if (img) {
-    img.style.objectPosition = `${pos.x}% ${pos.y}%`;
-    img.style.transformOrigin = `${pos.x}% ${pos.y}%`;
-    img.style.transform = `scale(${pos.zoom / 100})`;
-  }
-}
-function setTeamFloorLogoBg(id, bg) {
-  $(`teamFloorLogo-${id}`)
-    ?.querySelectorAll('[data-floor-bg]')
-    .forEach(b => b.classList.toggle('is-on', b.dataset.floorBg === bg));
-  previewTeamFloorLogo(id);
-}
-function centerTeamFloorLogo(id) {
-  const host = $(`teamFloorLogo-${id}`);
-  host?.querySelectorAll('[data-floor-logo="x"], [data-floor-logo="y"]').forEach(i => (i.value = 50));
-  previewTeamFloorLogo(id);
-}
-async function saveTeamFloorLogo(id) {
-  const pos = teamFloorLogoDraft(id);
-  if (pos) await setTeamSetting(id, 'floorLogo', pos);
-}
-
 // Schermen die een werkvloer-lid ziet (hetzelfde menu als gewoon Savour, js/features/app-menu.js); toevoegen,
 // bewerken, beheren en Savour Pro openen de recepten van de zaak. Allergenen en Foodcost (ingrediëntenlijst, prijzen)
 // horen bij de eigenaar en zijn er op de werkvloer niet. Geeft true als go() moet stoppen.
@@ -745,36 +619,158 @@ function closeSharedFolderModal() {
   $('newSharedFolderModal').classList.remove('open');
 }
 
+// Foto bovenaan het keukenteam. Na het kiezen opent een venster met het kader zoals de foto bovenaan staat: de
+// eigenaar sleept de foto op de juiste plek en maakt hem eventueel groter. Plek en grootte staan in
+// shared_maps.settings.photoPos; dezelfde foto staat op de werkvloer boven de recepten en de mappen.
 async function saveSharedPhoto(mapId, input) {
-  if (!currentUser || !input?.files?.[0]) return;
-  const m = sharedMaps.find(x => String(x.id) === String(mapId));
-  if (!m || String(m.ownerId) !== String(currentUser.id)) {
+  if ((!currentUser && !demoMode) || !input?.files?.[0]) return;
+  const m = findSharedMap(mapId);
+  if (!m || !(demoMode || isSharedMapOwner(m))) {
     toast(t('Je hebt geen rechten om de foto te wijzigen'));
     return;
   }
-  // Verkleind tot max. 2000px JPEG, zodat de foto de database niet onnodig zwaar maakt.
+  // Verkleind tot max. 1600px JPEG, zodat de foto de database niet onnodig zwaar maakt.
   let photo;
   try {
     photo = await compressPhoto(input.files[0], 1600);
   } catch {
     toast(t('Foto kon niet worden gelezen'));
+    return;
+  } finally {
     input.value = '';
+  }
+  openTeamPhotoEditor(mapId, photo, true);
+}
+
+function teamPhotoPos(m) {
+  const p = m?.settings?.photoPos || {};
+  const num = (v, lo, hi, d) => (Number.isFinite(Number(v)) ? Math.min(hi, Math.max(lo, Number(v))) : d);
+  return { x: num(p.x, 0, 100, 50), y: num(p.y, 0, 100, 55), zoom: num(p.zoom, 100, 250, 100) };
+}
+
+// Het venster: zelfde kader als de fotoband (foto rechts, titel links), slepen en een schuif voor de grootte.
+let teamPhotoDraft = null;
+function openTeamPhotoEditor(mapId, photo, isNew = false) {
+  const m = findSharedMap(mapId);
+  if (!m || !photo) return;
+  teamPhotoDraft = { mapId: String(m.id), photo, isNew, pos: isNew ? { x: 50, y: 55, zoom: 100 } : teamPhotoPos(m) };
+  $('teamPhotoEditor')?.remove();
+  document.body.insertAdjacentHTML(
+    'beforeend',
+    `<div class="modal sv-dialog open" id="teamPhotoEditor" role="dialog" aria-modal="true" aria-labelledby="teamPhotoTitle"><div class="sv-dialog-box team-photo-box"><button type="button" class="sv-dialog-close" onclick="closeTeamPhotoEditor()" aria-label="${esc(t('Sluiten'))}" title="${esc(t('Sluiten'))}">×</button><h2 class="sv-dialog-title" id="teamPhotoTitle">${esc(t('Foto bovenaan het keukenteam'))}</h2><p class="sv-dialog-text">${esc(t('Sleep de foto naar de juiste plek. Zo staat hij bovenaan het keukenteam en bij je medewerkers boven de recepten.'))}</p><div class="team-photo-frame" id="teamPhotoFrame"><div class="team-photo-frame-text"><span>${esc(t('Keukenteam'))}</span><b translate="no">${esc(m.name)}</b></div></div><label class="team-photo-zoom"><span>${esc(t('Grootte'))}</span><input type="range" min="100" max="250" value="${teamPhotoDraft.pos.zoom}" oninput="setTeamPhotoZoom(this.value)"></label><div class="sv-dialog-actions"><button type="button" class="btn" onclick="centerTeamPhoto()">${esc(t('In het midden'))}</button><button type="button" class="btn" onclick="closeTeamPhotoEditor()">${esc(t('Annuleren'))}</button><button type="button" class="btn gold" onclick="saveTeamPhoto()">${esc(t('Opslaan'))}</button></div></div></div>`
+  );
+  const frame = $('teamPhotoFrame');
+  frame.style.setProperty('--view-photo', `url("${String(photo).replace(/["\\]/g, '')}")`);
+  drawTeamPhotoDraft();
+  // Slepen met muis of vinger. Hoe ver de foto meeschuift hangt af van hoeveel er buiten het kader valt.
+  const img = new Image();
+  img.src = photo;
+  let start = null;
+  frame.addEventListener('pointerdown', e => {
+    start = { x: e.clientX, y: e.clientY, pos: { ...teamPhotoDraft.pos } };
+    frame.setPointerCapture(e.pointerId);
+    frame.classList.add('is-dragging');
+  });
+  frame.addEventListener('pointermove', e => {
+    if (!start || !img.naturalWidth) return;
+    const area = frame.getBoundingClientRect();
+    const aw = area.width * 0.62 + 24;
+    const ah = area.height + 24;
+    const scale = Math.max(aw / img.naturalWidth, ah / img.naturalHeight);
+    const z = start.pos.zoom / 100;
+    const overX = Math.max(1, img.naturalWidth * scale - aw);
+    const overY = Math.max(1, img.naturalHeight * scale - ah);
+    const clamp = v => Math.min(100, Math.max(0, Math.round(v)));
+    teamPhotoDraft.pos.x = clamp(start.pos.x - ((e.clientX - start.x) / overX / z) * 100);
+    teamPhotoDraft.pos.y = clamp(start.pos.y - ((e.clientY - start.y) / overY / z) * 100);
+    drawTeamPhotoDraft();
+  });
+  const stop = () => {
+    start = null;
+    frame.classList.remove('is-dragging');
+  };
+  frame.addEventListener('pointerup', stop);
+  frame.addEventListener('pointercancel', stop);
+}
+function drawTeamPhotoDraft() {
+  const frame = $('teamPhotoFrame');
+  if (frame && teamPhotoDraft) setPhotoPosVars(frame, teamPhotoDraft.pos);
+}
+// De plek en grootte als CSS-variabelen op een fotoband (css/components.css, .photo-band::before).
+function setPhotoPosVars(el, pos) {
+  if (!el) return;
+  if (!pos) {
+    el.style.removeProperty('--view-photo-pos');
+    el.style.removeProperty('--view-photo-zoom');
     return;
   }
-  const { error } = await supabaseClient
-    .from('shared_maps')
-    .update({ photo_url: photo })
-    .eq('id', mapId)
-    .eq('owner_id', currentUser.id);
-  if (error) {
-    console.error('saveSharedPhoto', error);
-    toast(error.message || t('Foto kon niet worden opgeslagen'));
-    return;
+  el.style.setProperty('--view-photo-pos', `${pos.x}% ${pos.y}%`);
+  el.style.setProperty('--view-photo-zoom', String(pos.zoom / 100));
+}
+function setTeamPhotoZoom(value) {
+  if (!teamPhotoDraft) return;
+  teamPhotoDraft.pos.zoom = Number(value) || 100;
+  drawTeamPhotoDraft();
+}
+function centerTeamPhoto() {
+  if (!teamPhotoDraft) return;
+  teamPhotoDraft.pos.x = 50;
+  teamPhotoDraft.pos.y = 50;
+  drawTeamPhotoDraft();
+}
+function closeTeamPhotoEditor() {
+  teamPhotoDraft = null;
+  $('teamPhotoEditor')?.remove();
+}
+async function saveTeamPhoto() {
+  const d = teamPhotoDraft;
+  const m = d && findSharedMap(d.mapId);
+  if (!m) return closeTeamPhotoEditor();
+  // Konden de instellingen niet worden gelezen, dan zou bewaren de andere instellingen wissen.
+  if (!demoMode && m.settingsLoaded === false) return toast(t('Opslaan lukte niet. Probeer het later opnieuw.'));
+  const settings = { ...(m.settings || {}), photoPos: d.pos };
+  const patch = { settings };
+  if (d.isNew) patch.photo_url = d.photo;
+  if (!demoMode) {
+    const { error } = await supabaseClient
+      .from('shared_maps')
+      .update(patch)
+      .eq('id', m.id)
+      .eq('owner_id', currentUser.id);
+    if (error) {
+      console.error('saveTeamPhoto', error);
+      return toast(error.message || t('Foto kon niet worden opgeslagen'));
+    }
   }
-  await loadDatabaseState();
-  currentShared = String(mapId);
-  renderShared(mapId);
+  m.settings = settings;
+  if (d.isNew) m.photo = d.photo;
+  closeTeamPhotoEditor();
+  currentShared = String(m.id);
+  renderShared(m.id);
   toast(t('Foto opgeslagen'));
+}
+
+// Werkvloer: de foto van het keukenteam bovenaan "Alle recepten", met een korte uitleg (js/features/library.js).
+function renderWerkvloerHead(floor) {
+  const head = document.querySelector('#recipes .recipe-page-head');
+  if (!head) return;
+  let intro = $('werkvloerIntro');
+  head.classList.toggle('werkvloer-head', !!floor);
+  head.classList.toggle('team-photo-head', !!floor?.photo);
+  if (!floor || !floor.photo) {
+    head.style.removeProperty('--view-photo');
+    setPhotoPosVars(head, null);
+  } else {
+    setViewPhoto(head, 'werkvloer', floor.photo, teamPhotoPos(floor));
+  }
+  if (!floor) return intro?.remove();
+  if (!intro) {
+    intro = document.createElement('p');
+    intro.id = 'werkvloerIntro';
+    intro.className = 'muted werkvloer-intro';
+    $('recipeCount')?.after(intro);
+  }
+  intro.textContent = t('Hier staan alle recepten van de zaak. Zoek op naam of kies een categorie.');
 }
 
 function openSharedFolder(mapId, folderId) {
@@ -980,7 +976,13 @@ function renderShared(id) {
   renderTeamLibrary();
   if (teamMepOn(m)) renderTeamMep(m);
   // Fotoband met de eigen foto van het keukenteam (of een keukenfoto).
-  setViewPhoto(document.querySelector('#sharedWrap .shared-main-head'), 'gedeeld:' + m.id, m.photo);
+  setViewPhoto(
+    document.querySelector('#sharedWrap .shared-main-head'),
+    'gedeeld:' + m.id,
+    m.photo,
+    m.photo && teamPhotoPos(m)
+  );
+  document.querySelector('#sharedWrap .shared-main-head')?.classList.toggle('team-photo-head', floor && !!m.photo);
 }
 
 // Team: wie er in het keukenteam zit, met rol en (bij Savour Zakelijk) Pro.
@@ -1039,12 +1041,11 @@ function teamSettingsHtml(m, photoInput) {
   return (
     `<div class="team-settings">` +
     `<div class="team-setting"><div><b>Naam</b><span class="muted">${esc(m.name)}</span></div><button class="btn" onclick="renameSharedMap('${mid}')">Naam wijzigen</button></div>` +
-    `<div class="team-setting"><div><b>Foto</b><span class="muted">Staat bovenaan het keukenteam.</span></div><label class="btn">${m.photo ? 'Foto wijzigen' : 'Foto toevoegen'}${photoInput}</label></div>` +
+    `<div class="team-setting"><div><b>Foto</b><span class="muted">${esc(t('Staat bovenaan het keukenteam en bij je medewerkers boven de recepten.'))}</span></div><div class="team-setting-actions">${m.photo ? `<button class="btn" onclick="openTeamPhotoEditor('${mid}', findSharedMap('${mid}')?.photo)">${esc(t('Plek aanpassen'))}</button>` : ''}<label class="btn">${m.photo ? 'Foto wijzigen' : 'Foto toevoegen'}${photoInput}</label></div></div>` +
     (m.publicKey
       ? `<div class="team-setting"><div><b>Uitnodigingslink</b><span class="muted sharelink">https://savour.page/join/${esc(m.publicKey)}</span></div><button class="btn" onclick="inviteShared('${mid}')">Link delen</button></div>`
       : '') +
     `<div class="team-setting"><div><b>Logo op prints</b><span class="muted">Het logo van je zaak bovenaan elke print, voor het hele team.</span><label class="print-option" data-team-logo-row="${esc(m.id)}" hidden><input type="checkbox" data-team-logo="${esc(m.id)}" onchange="setTeamPrintLogo('${mid}', this.checked, this)"><span>Logo op de prints van dit keukenteam</span></label></div><button class="btn" onclick="go('settings');showSettingsTab('logo')">Logo instellen</button></div>` +
-    teamFloorLogoHtml(m) +
     `<div id="teamSettingsExtra-${esc(m.id)}">${teamSettingsExtraHtml(m)}</div>` +
     teamProSettingHtml(m) +
     `<div class="team-setting danger"><div><b>Keukenteam verwijderen</b><span class="muted">Alle recepten en mappen van dit keukenteam worden voor iedereen verwijderd.</span></div><button class="btn danger-action" onclick="deleteSharedMap('${mid}')">Verwijderen</button></div>` +
@@ -1220,7 +1221,17 @@ function renderSharedFolderDetail() {
     (window.sharedFolderAlphabet ? ' · ' + window.sharedFolderAlphabet : '') +
     '</span></div>' +
     body;
-  setViewPhoto(document.querySelector('#sharedFolderDetailWrap .shared-folder-head'), 'gedeeldemap:' + f.id);
+  // Werkvloer: ook in een map de foto van de zaak.
+  const floorPhoto = werkvloerTeam()?.photo ? m : null;
+  setViewPhoto(
+    document.querySelector('#sharedFolderDetailWrap .shared-folder-head'),
+    'gedeeldemap:' + f.id,
+    floorPhoto?.photo,
+    floorPhoto && teamPhotoPos(floorPhoto)
+  );
+  document
+    .querySelector('#sharedFolderDetailWrap .shared-folder-head')
+    ?.classList.toggle('team-photo-head', !!floorPhoto);
 }
 
 function openSharedRecipePicker(id) {
