@@ -1478,7 +1478,8 @@ function renderMepCost() {
     return;
   }
   const day = typeof mepDay !== 'undefined' ? mepDay : null;
-  if (!day || !mepOpenId) {
+  // Kostprijzen zijn voor de eigenaar, niet voor de werkvloer.
+  if (!day || !mepOpenId || isWerkvloer()) {
     host.innerHTML = '';
     return;
   }
