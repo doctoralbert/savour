@@ -457,8 +457,16 @@ function renderProNav() {
   if (teamBtn) {
     // Alleen bij een lopend abonnement Savour Zakelijk (eigenaar) of als lid van een team.
     teamBtn.style.display = team?.active ? '' : 'none';
-    $('navTeamCount').textContent = team?.owner ? `${(team.members || []).length + 1}/${team.seats}` : '';
+    $('navTeamCount').textContent = team?.owner ? `${teamSeatsUsed(team)}/${team.seats}` : '';
   }
+}
+
+// Bezette plekken van Savour Zakelijk, overal dezelfde telling: jij, de mensen met Pro en de werkvloer-accounts
+// (teamBrigade in js/features/shared-maps.js). Zonder gekoppeld keukenteam: jij en de mensen met Pro.
+function teamSeatsUsed(team = savourPlan.team) {
+  const m = team?.team_id && typeof findSharedMap === 'function' ? findSharedMap(team.team_id) : null;
+  const b = m ? teamBrigade(m) : null;
+  return b?.linked ? b.used : (team?.members || []).length + 1;
 }
 
 // "Mijn team": naar het tabblad Team van het keukenteam waar het abonnement bij hoort.
@@ -591,7 +599,7 @@ function renderTeamManager(team) {
   // Gestopt abonnement Savour Zakelijk: niet doen alsof het nog loopt.
   if (!team.active)
     return `<div class="team-manager" id="teamManager"><h4>Je team</h4><p class="muted">Je Zakelijk ${esc(team.seats)} is gestopt. Je team heeft geen Pro meer via dit abonnement; je eigen Pro en je keukenteams blijven gewoon staan.</p><button class="btn gold" onclick="openBrigadePlans()">Savour Zakelijk opnieuw nemen</button></div>`;
-  const used = (team.members || []).length + 1;
+  const used = teamSeatsUsed(team);
   const linked = team.team_id && findSharedMap(team.team_id);
   if (linked)
     return `<div class="team-manager" id="teamManager"><h4>Je team</h4><p class="muted">${used} van ${team.seats} plekken met Pro, in keukenteam ${esc(linked.name)}. Mensen toevoegen en Pro geven doe je in het keukenteam, op het tabblad Team.</p><button class="btn gold" onclick="openTeamNav()">Naar het team</button></div>`;
@@ -622,7 +630,7 @@ function renderRecipeProHint() {
   } catch {}
   // Teameigenaar die nog niemand heeft toegevoegd: herinnering om collega's toe te voegen.
   const team = savourPlan.team;
-  if (!demoMode && team?.owner && team.active && !(team.members || []).length && Date.now() - hiddenAt > 7 * 86400000) {
+  if (!demoMode && team?.owner && team.active && teamSeatsUsed(team) <= 1 && Date.now() - hiddenAt > 7 * 86400000) {
     host.innerHTML = `<div class="recipe-pro-hint"><b>Je team</b><span>1 van ${esc(team.seats)} plekken in gebruik. Voeg je collega's toe: zij krijgen een uitnodiging en hebben direct Savour Pro.</span><button class="btn small gold" onclick="openTeamNav()">Collega's toevoegen</button><button class="recipe-pro-hint-close" aria-label="Verbergen" title="Verbergen" onclick="hideRecipeProHint()">×</button></div>`;
     return;
   }
