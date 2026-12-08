@@ -245,11 +245,24 @@ const SETTINGS_TAB_ICONS = {
   categories: 'tag',
   cleanup: 'undo'
 };
+// Bekijk als medewerker: het werkvloer-lid van het team dat de eigenaar bekijkt (niet de eigenaar zelf).
+function werkvloerPreviewMember() {
+  if (!werkvloerPreviewId) return null;
+  const m = werkvloerTeam();
+  return (m?.members || []).find(x => x.werkvloer && String(x.userId) !== String(m.ownerId)) || null;
+}
 function renderSettingsHero() {
   const host = $('settingsHero');
   if (!host) return;
-  const name = (account.name || '').trim() || account.email || '';
-  const photo = account.photo ? `<img src="${esc(account.photo)}" alt="">` : esc((name[0] || 'S').toUpperCase());
+  // Tijdens "Bekijk als medewerker" staat hier het werkvloer-account, nooit de naam of het e-mailadres van de eigenaar.
+  const preview = !!werkvloerPreviewId;
+  const worker = werkvloerPreviewMember();
+  const email = preview ? worker?.email || '' : account.email || '';
+  const name = preview
+    ? (worker?.name || '').trim() || memberLoginLabel(email) || t('Werkvloer')
+    : (account.name || '').trim() || account.email || '';
+  const photo =
+    !preview && account.photo ? `<img src="${esc(account.photo)}" alt="">` : esc((name[0] || 'S').toUpperCase());
   const floor = werkvloerTeam();
   const plan = demoMode
     ? t('Demo account · niets wordt opgeslagen')
@@ -261,7 +274,7 @@ function renderSettingsHero() {
           ? t('Savour Pro')
           : t('Gratis');
   const count = floor ? werkvloerRecipes(floor).length : recipes.length;
-  host.innerHTML = `<div class="settings-hero-avatar" aria-hidden="true">${photo}</div><div class="settings-hero-text"><span class="settings-hero-kicker">${esc(t('Mijn account'))}</span><b>${esc(name)}</b><small>${esc(memberLoginLabel(account.email || ''))}</small></div><div class="settings-hero-side"><span class="settings-hero-plan${savourPlan.pro ? ' is-pro' : ''}">${esc(plan)}</span><span class="settings-hero-count">${esc(count === 1 ? t('1 recept') : t(`${count} recepten`))}</span></div>`;
+  host.innerHTML = `<div class="settings-hero-avatar" aria-hidden="true">${photo}</div><div class="settings-hero-text"><span class="settings-hero-kicker">${esc(t('Mijn account'))}</span><b>${esc(name)}</b><small>${esc(memberLoginLabel(email))}</small></div><div class="settings-hero-side"><span class="settings-hero-plan${savourPlan.pro ? ' is-pro' : ''}">${esc(plan)}</span><span class="settings-hero-count">${esc(count === 1 ? t('1 recept') : t(`${count} recepten`))}</span></div>`;
   document.querySelectorAll('.settings-tabs [data-settings-tab]').forEach(btn => {
     if (btn.querySelector('.settings-tab-ico')) return;
     const name = SETTINGS_TAB_ICONS[btn.dataset.settingsTab];
@@ -285,6 +298,7 @@ function renderSettings() {
     ? `<img src="${esc(account.photo)}" alt="Profielfoto">`
     : (account.name || 'M').charAt(0).toUpperCase();
   renderSettingsHero();
+  renderWerkvloerAccountNote();
   if ($('helpReader')) $('helpReader').checked = account.helpReader !== false;
   renderPlanSettings();
   renderTitleCleanup();
@@ -302,6 +316,38 @@ function renderSettings() {
         `<div class="member"><div><b>${esc(c)}</b></div><div style="display:flex;gap:7px;justify-content:flex-end"><button class="btn small" onclick="renameCategory('${escJs(c)}')">Naam wijzigen</button><button class="btn small" onclick="removeCategory('${escJs(c)}')">Verwijderen</button></div></div>`
     )
     .join('');
+}
+
+// Bekijk als medewerker: in Account staan dan niet de gegevens van de eigenaar (naam, e-mail, wachtwoord,
+// uitloggen), maar alleen een uitleg. De gegevens van het werkvloer-account wijzigt de eigenaar bij Brigade.
+function renderWerkvloerAccountNote() {
+  const pane = document.querySelector('#settings .settings-pane[data-settings-tab="account"]');
+  if (!pane) return;
+  const preview = !!werkvloerPreviewId;
+  // Alleen wat hier verborgen werd komt terug; "Savour als app" blijft gewoon staan.
+  if (preview)
+    pane
+      .querySelectorAll(':scope > .panel:not(#werkvloerAccountNote):not([data-install-app]):not([hidden])')
+      .forEach(p => {
+        p.hidden = true;
+        p.dataset.floorHidden = '1';
+      });
+  else
+    pane.querySelectorAll(':scope > .panel[data-floor-hidden]').forEach(p => {
+      p.hidden = false;
+      delete p.dataset.floorHidden;
+    });
+  let note = $('werkvloerAccountNote');
+  if (!preview) return note?.remove();
+  if (!note) {
+    note = document.createElement('div');
+    note.id = 'werkvloerAccountNote';
+    note.className = 'panel';
+    note.style.maxWidth = '900px';
+    pane.prepend(note);
+  }
+  const login = memberLoginLabel(werkvloerPreviewMember()?.email || '');
+  note.innerHTML = `<h3>${esc(t('Account'))}</h3><p class="muted">${esc(t('Hier ziet de medewerker de gegevens van het werkvloer-account.'))}${login ? ` ${esc(t('Inlognaam'))}: <b>${esc(login)}</b>.` : ''}</p><p class="muted">${esc(t('Naam en wachtwoord van het werkvloer-account wijzig je als eigenaar in het keukenteam, bij Brigade → Gegevens wijzigen.'))}</p><div class="actions"><button type="button" class="btn gold" onclick="stopWerkvloerPreview()">${esc(t('Terug naar mijn Savour'))}</button></div>`;
 }
 
 // ---- Receptnamen opschonen: nummers uit een receptenboek ("10.Asperges koken") ----

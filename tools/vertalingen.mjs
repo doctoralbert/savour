@@ -1,6 +1,18 @@
 // Brontabel voor de vertalingen: [Nederlands, Engels, Duits, Spaans].
 export const strings = [
   // ---- Foto van het keukenteam en werkvloer (2026-12-08) ----
+  [
+    'Hier ziet de medewerker de gegevens van het werkvloer-account.',
+    'This is where the staff member sees the details of the shop floor account.',
+    'Hier sieht der Mitarbeiter die Daten des Arbeitsplatz-Kontos.',
+    'Aquí el empleado ve los datos de la cuenta de planta.'
+  ],
+  [
+    'Naam en wachtwoord van het werkvloer-account wijzig je als eigenaar in het keukenteam, bij Brigade → Gegevens wijzigen.',
+    'As the owner, you change the name and password of the shop floor account in the kitchen team, under Brigade → Change details.',
+    'Name und Passwort des Arbeitsplatz-Kontos änderst du als Inhaber im Küchenteam unter Brigade → Daten ändern.',
+    'Como propietario, cambias el nombre y la contraseña de la cuenta de planta en el equipo de cocina, en Brigada → Cambiar datos.'
+  ],
   ['Pro via de zaak', 'Pro through the business', 'Pro über den Betrieb', 'Pro a través del negocio'],
   [
     'Alle Pro-plekken zijn bezet. Geef eerst een plek vrij.',
