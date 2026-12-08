@@ -59,11 +59,16 @@ function accountType(user, sub, ownOrg, memberOrg) {
   if (running(sub))
     return {
       type: 'pro',
-      label: `Pro · ${sub.plan === 'year' ? 'jaar' : 'maand'}${sub.cancel_at_period_end ? ' (opgezegd)' : ''}`,
+      label: `Pro · ${{ year: 'jaar', quarter: '3 maanden' }[sub.plan] || 'maand'}${sub.cancel_at_period_end ? ' (opgezegd)' : ''}`,
       until: sub.current_period_end
     };
+  // Ook een opgezegde organisatie herkenbaar maken (loopt door tot de einddatum).
   if (running(ownOrg))
-    return { type: 'team', label: `Team ${ownOrg.seats} · eigenaar`, until: ownOrg.current_period_end };
+    return {
+      type: 'team',
+      label: `Team ${ownOrg.seats} · eigenaar${ownOrg.cancel_at_period_end ? ' (opgezegd)' : ''}`,
+      until: ownOrg.current_period_end
+    };
   if (running(memberOrg)) return { type: 'team', label: `Team · ${memberOrg.name}` };
   const trialEnd = new Date(new Date(user.created_at).getTime() + 7 * 86400000);
   if (trialEnd > new Date()) return { type: 'trial', label: 'Proef', until: trialEnd.toISOString() };
