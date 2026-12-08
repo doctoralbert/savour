@@ -1,5 +1,5 @@
 // Drie taken (één route, zodat Vercel niet meer functies hoeft te bouwen):
-// - standaard: een uitnodigingsmail naar een collega die net aan een teamabonnement is toegevoegd. Alleen de eigenaar
+// - standaard: een uitnodigingsmail naar een collega die net aan Savour Zakelijk is toegevoegd. Alleen de eigenaar
 //   van het abonnement, en alleen voor een adres dat al in het team staat (toevoegen gaat via savour_team_add_member).
 // - action "lid-maken": de eigenaar van een keukenteam maakt zelf een account voor een medewerker (Werkvloer of Kok,
 //   supabase/2026-12-05-werkvloer.sql). Met een eigen e-mailadres, of met alleen een inlognaam ("lisa.ijsboerinneke")
@@ -124,6 +124,22 @@ async function loginNameEmail(req, res) {
   }
 }
 
+// Heeft deze eigenaar een lopend jaarabonnement Savour Zakelijk?
+async function hasYearlyBusiness(userId) {
+  const orgs = await select(
+    'organizations',
+    `owner_id=eq.${encodeURIComponent(userId)}&select=plan,status,current_period_end`
+  ).catch(() => []);
+  const now = Date.now();
+  // Zelfde regel als savour_org_active in de database.
+  return (orgs || []).some(
+    o =>
+      String(o.plan || '').endsWith('_year') &&
+      ['active', 'trialing', 'past_due'].includes(o.status) &&
+      (!o.current_period_end || new Date(o.current_period_end).getTime() > now)
+  );
+}
+
 function passwordProblem(password) {
   if (password.length < 8) return 'Kies een wachtwoord van minstens 8 tekens.';
   if (password.length > 72) return 'Kies een korter wachtwoord (hooguit 72 tekens).';
@@ -160,6 +176,14 @@ async function createMember(req, res, user) {
   try {
     const { fail, map } = await ownTeam(res, user, mapId);
     if (fail) return fail;
+    // Werkvloer-accounts horen bij een jaarabonnement Savour Zakelijk (in de code: organisatie, plan team*_year).
+    // Bestaande werkvloer-leden blijven werken; dit geldt voor nieuwe. Ook de database controleert het
+    // (supabase/2026-12-08-werkvloer-alleen-zakelijk-jaar.sql).
+    if (werkvloer && !(await hasYearlyBusiness(user.id)))
+      return res.status(403).json({
+        error: 'Werkvloer-accounts horen bij een jaarabonnement Savour Zakelijk 5, 10 of 25.',
+        code: 'needs_business_year'
+      });
     const members = await select('shared_map_members', `shared_map_id=eq.${encodeURIComponent(mapId)}&select=user_id`);
     if (members.length >= MAX_TEAM_MEMBERS)
       return res.status(400).json({ error: 'Dit keukenteam heeft het maximale aantal leden.' });

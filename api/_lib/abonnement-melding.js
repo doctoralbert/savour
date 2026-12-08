@@ -13,12 +13,12 @@ const esc = v =>
 
 const PERIOD_NAME = { month: 'per maand', quarter: 'per 3 maanden', year: 'per jaar' };
 
-// "Savour Pro per maand", "Organisatie 5 plekken per jaar".
+// "Savour Pro per maand", "Savour Zakelijk 5 plekken per jaar".
 function planName(plan) {
   const p = String(plan || '');
   const team = p.match(/^(team\d+)_/);
   const period = PERIOD_NAME[periodOf(p)] || '';
-  if (team) return `Organisatie ${TEAM_SEATS[team[1]]} plekken ${period}`.trim();
+  if (team) return `Savour Zakelijk ${TEAM_SEATS[team[1]]} plekken ${period}`.trim();
   return p ? `Savour Pro ${period}`.trim() : 'Onbekend abonnement';
 }
 

@@ -100,10 +100,10 @@ export const BLOG_NU = {
     fr: ['Rien ne se perd à l’import', `Rien ne se perd non plus en route vers ta base de données : chaque fichier importé et chaque résultat de l’IA est conservé, et ce qui n’est pas encore enregistré, Savour te le propose à nouveau. Les recettes déjà présentes ne sont jamais enregistrées deux fois en silence.`]
   },
   'en/blog/have-your-recipe-folder-moved-over': {
-    nl: ['De allergenen staan er meteen bij', `Met Savour Pro of een teamabonnement vult Savour na het inladen de allergenen van je recepten zelf in, ook via basisrecepten. Wat Savour niet kent, staat klaar onder Nakijken. [Allergenen per recept](${ALL}).`],
-    en: ['The allergens are there straight away', `With Savour Pro or a team plan, Savour fills in the allergens of your recipes itself after the import, including through base recipes. Whatever Savour does not know is ready under To check. [Allergens per recipe](${ALL}).`],
-    de: ['Die Allergene sind sofort da', `Mit Savour Pro oder einem Team-Abo füllt Savour nach dem Einladen die Allergene deiner Rezepte selbst aus, auch über Grundrezepte. Was Savour nicht kennt, steht unter Prüfen bereit. [Allergene pro Rezept](${ALL}).`],
-    es: ['Los alérgenos están desde el primer momento', `Con Savour Pro o un plan de equipo, Savour rellena por sí mismo los alérgenos de tus recetas tras la carga, también a través de recetas base. Lo que Savour no conoce queda en Revisar. [Alérgenos por receta](${ALL}).`],
+    nl: ['De allergenen staan er meteen bij', `Met Savour Pro of Savour Zakelijk vult Savour na het inladen de allergenen van je recepten zelf in, ook via basisrecepten. Wat Savour niet kent, staat klaar onder Nakijken. [Allergenen per recept](${ALL}).`],
+    en: ['The allergens are there straight away', `With Savour Pro or Savour Business, Savour fills in the allergens of your recipes itself after the import, including through base recipes. Whatever Savour does not know is ready under To check. [Allergens per recipe](${ALL}).`],
+    de: ['Die Allergene sind sofort da', `Mit Savour Pro oder Savour Business füllt Savour nach dem Einladen die Allergene deiner Rezepte selbst aus, auch über Grundrezepte. Was Savour nicht kennt, steht unter Prüfen bereit. [Allergene pro Rezept](${ALL}).`],
+    es: ['Los alérgenos están desde el primer momento', `Con Savour Pro o Savour Empresa, Savour rellena por sí mismo los alérgenos de tus recetas tras la carga, también a través de recetas base. Lo que Savour no conoce queda en Revisar. [Alérgenos por receta](${ALL}).`],
     fr: ['Les allergènes sont là tout de suite', `Avec Savour Pro ou un abonnement d’équipe, Savour remplit lui-même les allergènes de tes recettes après le chargement, y compris via les recettes de base. Ce que Savour ne connaît pas t’attend sous À vérifier. [Allergènes par recette](${ALL}).`]
   },
   'en/blog/sorting-out-a-messy-recipe-folder': {

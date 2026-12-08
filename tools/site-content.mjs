@@ -663,7 +663,7 @@ export const AUDIENCES = [
         ],
         [
           'Nieuwe mensen sneller ingewerkt',
-          'Stagiairs en nieuwe koks lezen hoe het hier gedaan wordt, in plaats van het te moeten vragen tijdens de service. Lid zijn van een keukenteam is gratis; met een teamabonnement krijgt iedereen Savour Pro.'
+          'Stagiairs en nieuwe koks lezen hoe het hier gedaan wordt, in plaats van het te moeten vragen tijdens de service. Lid zijn van een keukenteam is gratis; met Savour Zakelijk krijgt iedereen Savour Pro.'
         ]
       ]
     },
@@ -690,7 +690,7 @@ export const AUDIENCES = [
         ],
         [
           'New people up to speed faster',
-          'Interns and new cooks read how things are done here, instead of having to ask during service. Being a member of a kitchen team is free; with a team plan everyone gets Savour Pro.'
+          'Interns and new cooks read how things are done here, instead of having to ask during service. Being a member of a kitchen team is free; with Savour Business everyone gets Savour Pro.'
         ]
       ]
     }
@@ -846,7 +846,7 @@ export const HOME = {
     soonLink: 'Bekijk wat er komt',
     priceTitle: 'Gratis beginnen',
     price:
-      'Tot 100 recepten gratis, met de Savour-lezer voor Word, PDF en tekst. Savour Pro kost €2,99 per maand, €8,49 per 3 maanden of €29,99 per jaar: onbeperkt recepten, AI voor handgeschreven kladjes en foto’s, allergenen per recept en je eigen keukenteams. Met een teamabonnement heeft je hele keuken Pro, vanaf €1,20 per persoon.',
+      'Tot 100 recepten gratis, met de Savour-lezer voor Word, PDF en tekst. Savour Pro kost €2,99 per maand, €8,49 per 3 maanden of €29,99 per jaar: onbeperkt recepten, AI voor handgeschreven kladjes en foto’s, allergenen per recept en je eigen keukenteams. Met Savour Zakelijk heeft je hele keuken Pro, vanaf €1,20 per persoon.',
     priceLink: 'Bekijk de prijzen',
     faqTitle: 'Vragen over Savour',
     faq: [

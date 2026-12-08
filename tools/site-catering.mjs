@@ -1,7 +1,7 @@
 // Voor-wiepagina "Cateraars en eventbedrijven" (2026-11-20), in vijf talen. tools/build-seo.mjs zet hem na
 // Keukenbrigades. Alles klopt met de app: omrekenen (js/features/scale.js), MEP-lijsten met couverts per kaart, live
 // afvinken, offline en printen op één A4 (js/features/mep.js), allergenen via basisrecepten (js/features/products.js),
-// keukenteams, teamabonnementen 5/10/25 plekken (prijzen in js/features/pro.js; groter: op aanvraag) en de
+// keukenteams, abonnementen Savour Zakelijk 5/10/25 plekken (prijzen in js/features/pro.js; groter: op aanvraag) en de
 // import service (tools/site-service.mjs). Schermen: gazpacho naar 120 personen (catering-batch) en de MEP-schermen.
 
 const shot = (name, alt, title, text) => ({ shot: `/assets/app/${name}-{lang}.jpg`, alt, title, text });
@@ -33,7 +33,7 @@ export const CATERING_AUDIENCE = {
         'Vaste koks, oproepkrachten en een tweede locatie werken uit dezelfde recepten. Maak een keukenteam per keuken of per event en nodig iedereen uit op het e-mailadres; meekijken, printen en omrekenen kan met een gratis account. Wat jij aanpast, ziet het hele team meteen.'
       ],
       [
-        'Iedereen Pro met een teamabonnement',
+        'Iedereen Pro met Savour Zakelijk',
         'Moet iedereen in je keuken recepten kunnen toevoegen en bewerken? Kies een abonnement voor 5, 10 of 25 personen (€8,99, €14,99 of €29,99 per maand). Groter, of meerdere vestigingen? Dan maken we een prijs op maat.'
       ],
       [
@@ -68,7 +68,7 @@ export const CATERING_AUDIENCE = {
         'Regular cooks, freelancers and a second location work from the same recipes. Create a kitchen team per kitchen or per event and invite everyone by email; viewing, printing and scaling work with a free account. What you change, the whole team sees straight away.'
       ],
       [
-        'Everyone on Pro with a team plan',
+        'Everyone on Pro with Savour Business',
         'Should everyone in your kitchen be able to add and edit recipes? Choose a plan for 5, 10 or 25 people (€8.99, €14.99 or €29.99 per month). Bigger, or several locations? Then we make a price to measure.'
       ],
       [
@@ -103,7 +103,7 @@ export const CATERING_AUDIENCE = {
         'Feste Köche, Aushilfen und ein zweiter Standort arbeiten mit denselben Rezepten. Leg ein Küchenteam pro Küche oder pro Event an und lade alle per E-Mail ein; ansehen, drucken und umrechnen geht mit einem kostenlosen Konto. Was du änderst, sieht das ganze Team sofort.'
       ],
       [
-        'Alle mit Pro dank Team-Abo',
+        'Alle mit Pro dank Savour Business',
         'Sollen alle in deiner Küche Rezepte hinzufügen und bearbeiten können? Wähle ein Abo für 5, 10 oder 25 Personen (8,99 €, 14,99 € oder 29,99 € pro Monat). Größer oder mehrere Standorte? Dann machen wir einen Preis nach Maß.'
       ],
       [
@@ -138,7 +138,7 @@ export const CATERING_AUDIENCE = {
         'Cocineros fijos, extras y un segundo local trabajan con las mismas recetas. Crea un equipo de cocina por cocina o por evento e invita a todos por correo; ver, imprimir y convertir funciona con una cuenta gratuita. Lo que cambias, todo el equipo lo ve al instante.'
       ],
       [
-        'Todos con Pro gracias a un plan de equipo',
+        'Todos con Pro gracias a Savour Empresa',
         '¿Todos en tu cocina deben poder añadir y editar recetas? Elige una suscripción para 5, 10 o 25 personas (8,99 €, 14,99 € o 29,99 € al mes). ¿Más grande o varios locales? Entonces hacemos un precio a medida.'
       ],
       [
@@ -212,7 +212,7 @@ export const CATERING_RICH = {
       ],
       [
         'Moeten oproepkrachten betalen?',
-        'Nee. Meekijken, printen en omrekenen in een keukenteam is gratis. Wie recepten toevoegt of bewerkt, heeft Savour Pro nodig, of je neemt een teamabonnement.'
+        'Nee. Meekijken, printen en omrekenen in een keukenteam is gratis. Wie recepten toevoegt of bewerkt, heeft Savour Pro nodig, of je neemt Savour Zakelijk.'
       ],
       ['Kan Savour ook kostprijzen berekenen?', 'Nog niet. Een foodcost calculator staat op [Binnenkort](/binnenkort).']
     ]
@@ -244,7 +244,7 @@ export const CATERING_RICH = {
       ],
       [
         'Do freelancers have to pay?',
-        'No. Viewing, printing and scaling in a kitchen team is free. Whoever adds or edits recipes needs Savour Pro, or you take a team plan.'
+        'No. Viewing, printing and scaling in a kitchen team is free. Whoever adds or edits recipes needs Savour Pro, or you take Savour Business.'
       ],
       ['Can Savour calculate costs?', 'Not yet. A food cost calculator is on [Coming soon](/en/roadmap).']
     ]
@@ -276,7 +276,7 @@ export const CATERING_RICH = {
       ],
       [
         'Müssen Aushilfen bezahlen?',
-        'Nein. Ansehen, Drucken und Umrechnen in einem Küchenteam ist kostenlos. Wer Rezepte hinzufügt oder bearbeitet, braucht Savour Pro, oder du nimmst ein Team-Abo.'
+        'Nein. Ansehen, Drucken und Umrechnen in einem Küchenteam ist kostenlos. Wer Rezepte hinzufügt oder bearbeitet, braucht Savour Pro, oder du nimmst Savour Business.'
       ],
       ['Kann Savour Kosten berechnen?', 'Noch nicht. Ein Foodcost-Rechner steht unter [Demnächst](/de/demnaechst).']
     ]
@@ -308,7 +308,7 @@ export const CATERING_RICH = {
       ],
       [
         '¿Tienen que pagar los extras?',
-        'No. Ver, imprimir y convertir en un equipo de cocina es gratis. Quien añade o edita recetas necesita Savour Pro, o eliges un plan de equipo.'
+        'No. Ver, imprimir y convertir en un equipo de cocina es gratis. Quien añade o edita recetas necesita Savour Pro, o eliges Savour Empresa.'
       ],
       ['¿Savour calcula costes?', 'Todavía no. Una calculadora de food cost está en [Próximamente](/es/proximamente).']
     ]

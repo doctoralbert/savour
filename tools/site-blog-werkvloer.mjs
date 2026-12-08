@@ -75,11 +75,11 @@ export const WERKVLOER_POST = {
       ],
       [
         'Wat kost het?',
-        'Een keukenteam maken en medewerkers aanmaken hoort bij [Savour Pro](/savour-pro). Een medewerker op de werkvloer heeft geen eigen abonnement nodig. Het keukenteam werkt zolang jij Pro hebt. Stop je, dan gaat het op slot en blijft alles bewaard. Nieuwe accounts krijgen 7 dagen Pro gratis, zodat je het eerst rustig kunt inrichten.'
+        'Werkvloer-accounts horen bij een jaarabonnement [Savour Zakelijk](/savour-pro) 5, 10 of 25. Alleen Savour Pro is daarvoor niet genoeg. Een medewerker op de werkvloer heeft geen eigen abonnement nodig. Stopt je abonnement, dan gaat het keukenteam op slot en blijft alles bewaard. Alles over de functie staat op [Werkvloer-accounts](/werkvloer-accounts).'
       ],
       [
         'We richten het graag samen met je in',
-        'Een werkvloer werkt pas echt als alles vanaf de eerste dag klopt. Daar zijn we nooit te beroerd voor: we kijken persoonlijk mee tot alles van A tot Z goed staat, van het overzetten van je recepten tot de categorieën, de mappen en de omrekenknoppen van jouw zaak. [Neem contact op](/contact) of laat je recepten [voor je inladen](/recepten-laten-inladen). Meer over werken met je team lees je op [Recepten delen](/recepten-delen) en [Voor ijsmakers](/voor-ijsmakers).'
+        'Een werkvloer werkt pas echt als alles vanaf de eerste dag klopt. Daar zijn we nooit te beroerd voor: we kijken persoonlijk mee tot alles van A tot Z goed staat, van het overzetten van je recepten tot de categorieën, de mappen, de omrekenknoppen en de accounts van jouw zaak. Dat persoonlijke inrichten hoort bij de [import service](/recepten-laten-inladen); de eerste 5 keukens laden we gratis in. [Neem contact op](/contact) als je eerst wilt overleggen. Meer over werken met je team lees je op [Recepten delen](/recepten-delen) en [Voor ijsmakers](/voor-ijsmakers).'
       ]
     ],
     outro:
@@ -147,11 +147,11 @@ export const WERKVLOER_POST = {
       ],
       [
         'What does it cost?',
-        'Creating a kitchen team and staff accounts is part of [Savour Pro](/en/pro). A staff member on the shop floor does not need a subscription of their own. The kitchen team works as long as you have Pro. If you stop, it is locked and everything is kept. New accounts get 7 days of Pro free, so you can set it up at your own pace first.'
+        'Shop floor accounts come with a yearly [Savour Business](/en/pro) 5, 10 or 25 plan. Savour Pro alone is not enough for them. A staff member on the shop floor does not need a subscription of their own. If your plan stops, the kitchen team is locked and everything is kept. Everything about the feature is on [Shop floor accounts](/en/shop-floor-accounts).'
       ],
       [
         'We are happy to set it up with you',
-        'A shop floor only really works when everything is right from day one. We never mind going the extra mile: we personally check with you until everything is right from A to Z, from moving your recipes to the categories, folders and scaling buttons of your business. [Get in touch](/en/contact) or have your recipes [imported for you](/en/recipe-import-service). Read more about working with your team on [Share recipes](/en/share-recipes) and [For ice cream makers](/en/for-ice-cream-makers).'
+        'A shop floor only really works when everything is right from day one. We never mind going the extra mile: we personally check with you until everything is right from A to Z, from moving your recipes to the categories, folders, scaling buttons and accounts of your business. That personal setup is part of the [import service](/en/recipe-import-service); the first 5 kitchens are imported for free. [Get in touch](/en/contact) if you would like to talk it through first. Read more about working with your team on [Share recipes](/en/share-recipes) and [For ice cream makers](/en/for-ice-cream-makers).'
       ]
     ],
     outro: 'This explains the shop floor account as it is live now. Missing something for your business? Let us know.'
@@ -221,11 +221,11 @@ export const WERKVLOER_POST_DE = {
       ],
       [
         'Was kostet es?',
-        'Ein Küchenteam und Mitarbeiterkonten anlegen gehört zu [Savour Pro](/de/preise). Ein Mitarbeiter am Arbeitsplatz braucht kein eigenes Abo. Das Küchenteam funktioniert, solange du Pro hast. Hörst du auf, wird es gesperrt und alles bleibt gespeichert. Neue Konten bekommen 7 Tage Pro gratis, damit du zuerst in Ruhe einrichten kannst.'
+        'Mitarbeiterkonten gehören zu einem Jahres-Abo [Savour Business](/de/preise) 5, 10 oder 25. Savour Pro allein reicht dafür nicht. Ein Mitarbeiter am Arbeitsplatz braucht kein eigenes Abo. Endet dein Abo, wird das Küchenteam gesperrt und alles bleibt gespeichert. Alles über die Funktion steht unter [Mitarbeiterkonten](/de/mitarbeiterkonten).'
       ],
       [
         'Wir richten es gern mit dir ein',
-        'Ein Arbeitsplatz funktioniert erst richtig, wenn vom ersten Tag an alles stimmt. Dafür ist uns kein Aufwand zu groß: Wir schauen persönlich mit dir, bis alles von A bis Z passt, von der Übernahme deiner Rezepte bis zu den Kategorien, Ordnern und Umrechnungstasten deines Betriebs. [Nimm Kontakt auf](/de/kontakt) oder lass deine Rezepte [für dich einpflegen](/de/rezepte-einpflegen-lassen). Mehr zur Arbeit mit deinem Team liest du unter [Rezepte teilen](/de/rezepte-teilen) und [Für Eismacher](/de/fuer-eismacher).'
+        'Ein Arbeitsplatz funktioniert erst richtig, wenn vom ersten Tag an alles stimmt. Dafür ist uns kein Aufwand zu groß: Wir schauen persönlich mit dir, bis alles von A bis Z passt, von der Übernahme deiner Rezepte bis zu den Kategorien, Ordnern, Umrechnungstasten und Konten deines Betriebs. Dieses persönliche Einrichten gehört zum [Import-Service](/de/rezepte-einpflegen-lassen); die ersten 5 Küchen pflegen wir kostenlos ein. [Nimm Kontakt auf](/de/kontakt), wenn du es erst besprechen willst. Mehr zur Arbeit mit deinem Team liest du unter [Rezepte teilen](/de/rezepte-teilen) und [Für Eismacher](/de/fuer-eismacher).'
       ]
     ],
     outro:
@@ -296,11 +296,11 @@ export const WERKVLOER_POST_ES = {
       ],
       [
         '¿Cuánto cuesta?',
-        'Crear un equipo de cocina y cuentas de personal forma parte de [Savour Pro](/es/precios). Un empleado en planta no necesita suscripción propia. El equipo de cocina funciona mientras tengas Pro. Si lo dejas, se bloquea y todo se conserva. Las cuentas nuevas reciben 7 días de Pro gratis, para que primero lo configures con calma.'
+        'Las cuentas de personal van con un plan anual [Savour Empresa](/es/precios) 5, 10 o 25. Solo Savour Pro no basta para ellas. Un empleado en planta no necesita suscripción propia. Si tu plan termina, el equipo de cocina se bloquea y todo se conserva. Todo sobre la función está en [Cuentas de personal](/es/cuentas-de-personal).'
       ],
       [
         'Lo configuramos contigo encantados',
-        'Una cuenta de personal solo funciona de verdad cuando todo está bien desde el primer día. Para eso no nos importa el esfuerzo: lo revisamos personalmente contigo hasta que todo esté bien de la A a la Z, desde pasar tus recetas hasta las categorías, carpetas y botones de escalado de tu negocio. [Ponte en contacto](/es/contacto) o deja que [carguemos tus recetas](/es/servicio-de-carga-de-recetas). Más sobre trabajar en equipo en [Compartir recetas](/es/compartir-recetas) y [Para heladeros](/es/para-heladeros).'
+        'Una cuenta de personal solo funciona de verdad cuando todo está bien desde el primer día. Para eso no nos importa el esfuerzo: lo revisamos personalmente contigo hasta que todo esté bien de la A a la Z, desde pasar tus recetas hasta las categorías, carpetas, botones de escalado y cuentas de tu negocio. Esa configuración personal forma parte del [servicio de importación](/es/servicio-de-carga-de-recetas); las primeras 5 cocinas las cargamos gratis. [Ponte en contacto](/es/contacto) si prefieres hablarlo antes. Más sobre trabajar en equipo en [Compartir recetas](/es/compartir-recetas) y [Para heladeros](/es/para-heladeros).'
       ]
     ],
     outro:
@@ -371,11 +371,11 @@ export const WERKVLOER_POST_FR = {
       ],
       [
         'Combien ça coûte ?',
-        'Créer une équipe de cuisine et des comptes du personnel fait partie de [Savour Pro](/fr/tarifs). Un collaborateur en atelier n’a pas besoin de son propre abonnement. L’équipe de cuisine fonctionne tant que tu as Pro. Si tu arrêtes, elle est verrouillée et tout est conservé. Les nouveaux comptes reçoivent 7 jours de Pro gratuits, pour tout configurer d’abord en toute tranquillité.'
+        'Les comptes du personnel font partie d’un abonnement annuel [Savour Entreprise](/fr/tarifs) 5, 10 ou 25. Savour Pro seul ne suffit pas. Un collaborateur en atelier n’a pas besoin de son propre abonnement. Si ton abonnement s’arrête, l’équipe de cuisine est verrouillée et tout est conservé. Tout sur la fonction se trouve sur [Comptes du personnel](/fr/comptes-du-personnel).'
       ],
       [
         'On le configure volontiers avec toi',
-        'Un compte du personnel ne fonctionne vraiment que si tout est juste dès le premier jour. Pour cela, aucun effort ne nous coûte : on vérifie personnellement avec toi jusqu’à ce que tout soit parfait de A à Z, du transfert de tes recettes aux catégories, dossiers et boutons de conversion de ton établissement. [Contacte-nous](/fr/contact) ou fais [importer tes recettes pour toi](/fr/service-importation-recettes). Pour en savoir plus sur le travail en équipe : [Partager des recettes](/fr/partager-recettes) et [Pour les glaciers](/fr/pour-glaciers).'
+        'Un compte du personnel ne fonctionne vraiment que si tout est juste dès le premier jour. Pour cela, aucun effort ne nous coûte : on vérifie personnellement avec toi jusqu’à ce que tout soit parfait de A à Z, du transfert de tes recettes aux catégories, dossiers, boutons de conversion et comptes de ton établissement. Cette configuration personnelle fait partie du [service d’importation](/fr/service-importation-recettes) ; nous chargeons gratuitement les 5 premières cuisines. [Contacte-nous](/fr/contact) si tu veux d’abord en parler. Pour en savoir plus sur le travail en équipe : [Partager des recettes](/fr/partager-recettes) et [Pour les glaciers](/fr/pour-glaciers).'
       ]
     ],
     outro:

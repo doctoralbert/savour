@@ -1156,7 +1156,7 @@ export const stringsFr = {
     'Avec un compte gratuit, tu peux consulter, imprimer et adapter les recettes d’une équipe de cuisine ; ajouter et modifier des recettes est possible avec Savour Pro.',
   'Recepten toevoegen en bewerken in een keukenteam': 'Ajouter et modifier des recettes dans une équipe de cuisine',
   'Bekijken met een gratis account': 'Consulter avec un compte gratuit',
-  'Je bent sous-chef of eigenaar in dit keukenteam. Recepten toevoegen, aanpassen en mappen beheren kan met Savour Pro, of met een teamabonnement van je keuken.':
+  'Je bent sous-chef of eigenaar in dit keukenteam. Recepten toevoegen, aanpassen en mappen beheren kan met Savour Pro, of met Savour Zakelijk van je keuken.':
     'Tu es sous-chef ou propriétaire dans cette équipe de cuisine. Ajouter et modifier des recettes et gérer les dossiers est possible avec Savour Pro, ou avec un abonnement d’équipe de ta cuisine.',
   'Mijn Savour': 'Mon Savour',
   'Je hele receptenboek, je favorieten en de categorieën.':
@@ -1568,7 +1568,7 @@ export const stringsFr = {
   'Je probeert Savour Pro 7 dagen gratis, zonder betaalgegevens: AI-import en keukenteams, tot 100 recepten.':
     "Essaie Savour Pro gratuitement pendant 7 jours, sans données de paiement : importation IA et équipes de cuisine, jusqu'à 100 recettes.",
   'Savour voor je hele team': 'Savour pour toute ton équipe',
-  "Met een teamabonnement krijgt iedereen in je keuken Savour Pro. Hoe groter je team, hoe lager de prijs per persoon. Je nodigt je collega's uit op hun e-mailadres en kunt plekken altijd aan iemand anders geven.":
+  "Met Savour Zakelijk krijgt iedereen in je keuken Savour Pro. Hoe groter je team, hoe lager de prijs per persoon. Je nodigt je collega's uit op hun e-mailadres en kunt plekken altijd aan iemand anders geven.":
     "Avec un abonnement d'équipe, tout le monde dans ta cuisine a Savour Pro. Plus ton équipe est grande, plus le prix par personne est bas. Tu invites tes collègues par e-mail et tu peux toujours donner une place à quelqu'un d'autre.",
   'Meest gekozen': 'Le plus populaire',
   'Groter dan 25 personen of meerdere vestigingen? Neem contact op voor een prijs op maat.':
@@ -1587,7 +1587,7 @@ export const stringsFr = {
   'Je houdt al je recepten en keukenteams. Je kunt alleen geen nieuwe recepten meer toevoegen boven de 100 en geen nieuwe keukenteams maken.':
     'Tu gardes toutes tes recettes et équipes de cuisine. Tu ne peux simplement plus ajouter de recettes au-delà de 100 ni créer de nouvelles équipes de cuisine.',
   'Moeten mijn teamleden ook betalen?': 'Mes membres doivent-ils payer aussi ?',
-  'Nee. Lid zijn van een keukenteam is gratis. Wil je dat iedereen in je keuken Pro heeft, kies dan een teamabonnement.':
+  'Nee. Lid zijn van een keukenteam is gratis. Wil je dat iedereen in je keuken Pro heeft, kies dan Savour Zakelijk.':
     "Non. Être membre d'une équipe de cuisine est gratuit. Si tu veux que tout le monde dans ta cuisine ait Pro, choisis un abonnement d'équipe.",
   'Elke foto, gescande pagina of elk deel van een bestand dat de AI leest (ongeveer 8 recepten per deel). Wat de Savour-lezer zelf zeker leest, telt niet mee.':
     "Chaque photo, page scannée ou partie de fichier lue par l'IA (environ 8 recettes par partie). Ce que le lecteur Savour lit avec certitude ne compte pas.",
@@ -1642,7 +1642,7 @@ export const stringsFr = {
   'Zet bij elk recept onderdelen met allergenen duidelijk in de ingrediëntenlijst, ook als ze uit een ander basisrecept komen. Vermeld bij een samengesteld gerecht welke basisrecepten erin zitten, zodat je bij een vraag van een gast snel kunt nagaan wat er precies in zit.':
     "Pour chaque recette, indique clairement dans les ingrédients les composants contenant des allergènes, même s'ils viennent d'une autre recette de base. Pour un plat composé, note les recettes de base qu'il contient, afin de vérifier rapidement ce qu'il contient exactement quand un client le demande.",
   '8. Gratis account en Savour Pro': '8. Compte gratuit et Savour Pro',
-  'Een gratis account bevat tot 100 recepten. Nieuwe accounts krijgen eenmalig 7 dagen Savour Pro zonder kosten, met ook dan maximaal 100 recepten en 15 AI-imports; daarna gaat het account vanzelf terug naar gratis, zonder dat er iets wordt afgeschreven. Savour Pro is een betaald abonnement per maand, per 3 maanden of per jaar, voor één persoon of als teamabonnement met een vast aantal plekken, dat automatisch wordt verlengd tot je het opzegt. Opzeggen kan op elk moment via Mijn account; je houdt Savour Pro tot het einde van de betaalde periode. Na afloop blijven al je recepten en keukenteams bewaard. Savour Pro bevat maximaal 150 AI-imports per persoon per maand. Betalingen worden verwerkt door Stripe.':
+  'Een gratis account bevat tot 100 recepten. Nieuwe accounts krijgen eenmalig 7 dagen Savour Pro zonder kosten, met ook dan maximaal 100 recepten en 15 AI-imports; daarna gaat het account vanzelf terug naar gratis, zonder dat er iets wordt afgeschreven. Savour Pro is een betaald abonnement per maand, per 3 maanden of per jaar, voor één persoon of als Savour Zakelijk met een vast aantal plekken, dat automatisch wordt verlengd tot je het opzegt. Opzeggen kan op elk moment via Mijn account; je houdt Savour Pro tot het einde van de betaalde periode. Na afloop blijven al je recepten en keukenteams bewaard. Savour Pro bevat maximaal 150 AI-imports per persoon per maand. Betalingen worden verwerkt door Stripe.':
     "Un compte gratuit comprend jusqu'à 100 recettes. Les nouveaux comptes reçoivent une seule fois 7 jours de Savour Pro sans frais, également limités à 100 recettes et 15 importations IA ; ensuite, le compte repasse automatiquement en gratuit, sans frais. Savour Pro est un abonnement payant mensuel, trimestriel ou annuel, pour une personne ou sous forme d'abonnement d'équipe avec un nombre fixe de places, renouvelé automatiquement jusqu'à la résiliation. Tu peux résilier à tout moment via Mon compte ; tu gardes Savour Pro jusqu'à la fin de la période payée. Ensuite, toutes tes recettes et équipes de cuisine sont conservées. Savour Pro comprend jusqu'à 150 importations IA par personne et par mois. Les paiements sont traités par Stripe.",
   '9. Over de aanbieder': '9. À propos du prestataire',
   'Savour is een Nederlandse onderneming. Je bereikt ons via contact@savour.page. Op deze voorwaarden is Nederlands recht van toepassing.':
@@ -1710,7 +1710,7 @@ export const stringsFr = {
   'Met notities': 'Avec les notes',
   'Map printen': 'Imprimer le dossier',
   'Savour Pro voor iedereen': 'Savour Pro pour tous',
-  "Met een teamabonnement krijgt iedereen in je keuken Savour Pro: onbeperkt recepten, AI voor handgeschreven kladjes, eigen keukenteams en je logo op prints. Jij regelt het abonnement; je collega's betalen niets en houden hun eigen account.":
+  "Met Savour Zakelijk krijgt iedereen in je keuken Savour Pro: onbeperkt recepten, AI voor handgeschreven kladjes, eigen keukenteams en je logo op prints. Jij regelt het abonnement; je collega's betalen niets en houden hun eigen account.":
     "Avec un abonnement d'équipe, tout le monde dans ta cuisine a Savour Pro : recettes illimitées, IA pour les notes manuscrites, équipes de cuisine personnelles et ton logo sur les impressions. Tu gères l'abonnement ; tes collègues ne paient rien et gardent leur propre compte.",
   'Plekken beheren': 'Gérer les places',
   '＋ Deel toevoegen': '＋ Ajouter une partie',
@@ -1771,19 +1771,19 @@ export const stringsFr = {
   '＋ Teamlid uitnodigen': '＋ Inviter un membre',
   'Je team heeft geen Pro meer via dit abonnement. Je eigen recepten en dit keukenteam blijven gewoon staan.':
     "Ton équipe n'a plus Pro par cet abonnement. Tes propres recettes et cette équipe de cuisine restent telles quelles.",
-  'Team opnieuw nemen': 'Reprendre Équipe',
-  'Team kiezen': 'Choisir Équipe',
-  'Jij hebt Savour Pro. Met Team 5, 10 of 25 krijgt iedereen in dit keukenteam Savour Pro: onbeperkt recepten en AI voor kladjes.':
-    'Tu as Savour Pro. Avec Équipe 5, 10 ou 25, tout le monde dans cette équipe de cuisine a Savour Pro : recettes illimitées et IA pour les notes.',
-  'Met Team 5, 10 of 25 krijgt iedereen in dit keukenteam Savour Pro: onbeperkt recepten en AI voor kladjes.':
-    'Avec Équipe 5, 10 ou 25, tout le monde dans cette équipe de cuisine a Savour Pro : recettes illimitées et IA pour les notes.',
+  'Savour Zakelijk opnieuw nemen': 'Reprendre Savour Entreprise',
+  'Savour Zakelijk kiezen': 'Choisir Savour Entreprise',
+  'Jij hebt Savour Pro. Met Savour Zakelijk 5, 10 of 25 krijgt iedereen in dit keukenteam Savour Pro: onbeperkt recepten en AI voor kladjes.':
+    'Tu as Savour Pro. Avec Savour Entreprise 5, 10 ou 25, tout le monde dans cette équipe de cuisine a Savour Pro : recettes illimitées et IA pour les notes.',
+  'Met Savour Zakelijk 5, 10 of 25 krijgt iedereen in dit keukenteam Savour Pro: onbeperkt recepten en AI voor kladjes.':
+    'Avec Savour Entreprise 5, 10 ou 25, tout le monde dans cette équipe de cuisine a Savour Pro : recettes illimitées et IA pour les notes.',
   'Alle recepten en mappen van dit keukenteam worden voor iedereen verwijderd. Je persoonlijke recepten blijven behouden.':
     'Toutes les recettes et tous les dossiers de cette équipe de cuisine sont supprimés pour tout le monde. Tes recettes personnelles sont conservées.',
-  'Je teamabonnement wordt losgekoppeld en de Pro-plekken komen vrij. Je kunt het daarna aan een ander of nieuw keukenteam koppelen.':
+  'Je abonnement Savour Zakelijk wordt losgekoppeld en de Pro-plekken komen vrij. Je kunt het daarna aan een ander of nieuw keukenteam koppelen.':
     "Ton abonnement d'équipe est dissocié et les places Pro sont libérées. Tu peux ensuite le lier à une autre équipe de cuisine ou à une nouvelle.",
-  'Een teamabonnement hoort bij één keukenteam. Wil je ook hier Pro voor iedereen, neem dan een tweede abonnement of verwijder eerst dat keukenteam.':
+  'Savour Zakelijk hoort bij één keukenteam. Wil je ook hier Pro voor iedereen, neem dan een tweede abonnement of verwijder eerst dat keukenteam.':
     "Un abonnement d'équipe appartient à une seule équipe de cuisine. Tu veux Pro pour tout le monde ici aussi ? Prends un second abonnement ou supprime d'abord cette équipe de cuisine.",
-  'Je teamabonnement hoort al bij een ander keukenteam':
+  'Je abonnement Savour Zakelijk hoort al bij een ander keukenteam':
     "Ton abonnement d'équipe appartient déjà à une autre équipe de cuisine",
   'Nog geen keukenteam. Maak er een met “Keukenteam maken”, of word lid via een uitnodiging.':
     "Pas encore d'équipe de cuisine. Crées-en une avec « Créer une équipe de cuisine » ou rejoins-en une via une invitation.",
@@ -1794,8 +1794,8 @@ export const stringsFr = {
   'Pro-plek vrijgeven': 'Libérer la place Pro',
   'Pro geven': 'Donner Pro',
   'Pro voor je hele team': 'Pro pour toute ton équipe',
-  'Met Team 5, 10 of 25 heeft iedereen in dit keukenteam Savour Pro: onbeperkt recepten en AI voor kladjes.':
-    'Avec Équipe 5, 10 ou 25, tout le monde dans cette équipe de cuisine a Savour Pro : recettes illimitées et IA pour les notes.',
+  'Met Savour Zakelijk 5, 10 of 25 heeft iedereen in dit keukenteam Savour Pro: onbeperkt recepten en AI voor kladjes.':
+    'Avec Savour Entreprise 5, 10 ou 25, tout le monde dans cette équipe de cuisine a Savour Pro : recettes illimitées et IA pour les notes.',
   'Bekijk Team': 'Voir Équipe',
   'Keukenteam verlaten': "Quitter l'équipe de cuisine",
   'De eigenaar beheert het keukenteam en het team. Een sous-chef met Savour Pro voegt recepten en mappen toe en bewerkt ze. Een kok bekijkt, print en rekent om. Recepten in het keukenteam blijven van het keukenteam, ook als iemand vertrekt.':
@@ -1811,7 +1811,7 @@ export const stringsFr = {
   'Alle recepten en mappen van dit keukenteam worden voor iedereen verwijderd.':
     'Toutes les recettes et tous les dossiers de cette équipe de cuisine sont supprimés pour tout le monde.',
   'Naar het team': "Aller à l'équipe",
-  'Koppel je teamabonnement aan een keukenteam. Dan beheer je daar je team en geef je Pro.':
+  'Koppel je abonnement Savour Zakelijk aan een keukenteam. Dan beheer je daar je team en geef je Pro.':
     "Lie ton abonnement d'équipe à une équipe de cuisine. Tu y gères ensuite ton équipe et tu donnes Pro.",
   'Koppel het aan dit keukenteam, dan krijgt je team hier Pro.':
     'Lie-le à cette équipe de cuisine et ton équipe aura Pro ici.',
@@ -1824,7 +1824,7 @@ export const stringsFr = {
   'Pro geven lukte niet': 'Impossible de donner Pro',
   'Vrijgeven lukte niet': 'Impossible de libérer la place',
   'Koppelen lukte niet': 'Impossible de lier',
-  'Je teamabonnement hoort nu bij dit keukenteam':
+  'Je abonnement Savour Zakelijk hoort nu bij dit keukenteam':
     "Ton abonnement d'équipe appartient maintenant à cette équipe de cuisine",
   'Een keukenteam maken kan met Savour Pro': 'Créer une équipe de cuisine fait partie de Savour Pro',
   'Keukenteam kon niet worden aangemaakt': "L'équipe de cuisine n'a pas pu être créée",
@@ -2036,7 +2036,7 @@ export const stringsFr = {
   'Printen en downloaden': 'Imprimer et télécharger',
   'Print al je recepten in één keer in de printopmaak van Savour. Met Savour Pro download je ze ook naar Word of als back-up.':
     "Imprime toutes tes recettes d'un coup dans la mise en page Savour. Avec Savour Pro, tu les télécharges aussi en Word ou en sauvegarde.",
-  'Bekijk of beheer je Savour Pro of teamabonnement, nodig je team uit en stel het logo voor je prints in.':
+  'Bekijk of beheer je Savour Pro of Savour Zakelijk, nodig je team uit en stel het logo voor je prints in.':
     "Consulte ou gère ton abonnement Savour Pro ou d'équipe, invite ton équipe et définis le logo de tes impressions.",
   'Kies het donkere of lichte thema; je keuze wordt bewaard in je account.':
     'Choisis le thème sombre ou clair ; ton choix est enregistré dans ton compte.',
@@ -2305,7 +2305,7 @@ export const stringsFr = {
   'Met een gratis account bewaar je tot 100 recepten, importeer je Word, PDF en tekst met de Savour-lezer en ben je lid van de keukenteams van anderen. Nieuwe accounts proberen daarnaast 7 dagen Savour Pro gratis, zonder betaalgegevens; ook dan bewaar je tot 100 recepten.':
     "Avec un compte gratuit, tu conserves jusqu'à 100 recettes, tu importes Word, PDF et texte avec le lecteur Savour et tu peux être membre d'équipes de cuisine. Les nouveaux comptes essaient aussi Savour Pro gratuitement pendant 7 jours, sans données de paiement ; pendant cette période aussi, tu conserves jusqu'à 100 recettes.",
   'Wat krijg ik met Savour Pro?': "Qu'est-ce que j'obtiens avec Savour Pro ?",
-  "Onbeperkt recepten, zelf keukenteams maken en je team uitnodigen, en AI-import van foto's, handgeschreven en gescande recepten. Voor een hele keuken is er een teamabonnement: hoe groter het team, hoe lager de prijs per persoon.":
+  "Onbeperkt recepten, zelf keukenteams maken en je team uitnodigen, en AI-import van foto's, handgeschreven en gescande recepten. Voor een hele keuken is er Savour Zakelijk: hoe groter het team, hoe lager de prijs per persoon.":
     "Des recettes illimitées, la création de tes propres équipes de cuisine avec invitations, et l'importation IA de photos et de recettes manuscrites et scannées. Pour toute une cuisine, il existe un abonnement d'équipe : plus l'équipe est grande, plus le prix par personne est bas.",
   'Wat gebeurt er met mijn recepten als ik stop met Pro?': "Que deviennent mes recettes si j'arrête Pro ?",
   'Die blijven allemaal staan, net als je keukenteams. Je kunt alleen geen nieuwe recepten boven de 100 toevoegen en geen nieuwe keukenteams maken.':
@@ -2755,7 +2755,7 @@ export const stringsFr = {
   'of met je e-mailadres': 'ou avec ton adresse e-mail',
   'Inloggen is mislukt. Probeer het opnieuw of gebruik je e-mailadres.':
     'La connexion a échoué. Réessaie ou utilise ton adresse e-mail.',
-  'Bekijk of beheer je Savour Pro of teamabonnement en nodig je team uit.':
+  'Bekijk of beheer je Savour Pro of Savour Zakelijk en nodig je team uit.':
     'Consulte ou gère ton Savour Pro ou ton abonnement d’équipe et invite ton équipe.',
   'Zet het logo en de naam van je restaurant op je prints. Kies of het logo op je eigen prints staat; per keukenteam zet je het aan of uit in de instellingen van dat keukenteam.':
     'Mets le logo et le nom de ton restaurant sur tes impressions. Choisis si le logo figure sur tes propres impressions ; pour chaque équipe de cuisine, tu l’actives ou le désactives dans ses paramètres.',
@@ -3179,7 +3179,7 @@ export const stringsFr = {
     'Gratuit jusqu’à 100 recettes, et 7 jours de Savour Pro sans données de paiement.',
   'Kies hoe je een recept wilt toevoegen: importeren uit een bestand of foto, of zelf invoeren.':
     'Choisis comment ajouter une recette : l’importer depuis un fichier ou une photo, ou la saisir toi-même.',
-  Teamabonnement: 'Abonnement d’équipe',
+  'Savour Zakelijk': 'Savour Entreprise',
   'Een gedeeld receptenboek voor je brigade. De eigenaar heeft Savour Pro. Leden kijken gratis mee, printen en rekenen om; wie recepten toevoegt of bewerkt, heeft zelf Pro nodig.':
     'Un livre de recettes partagé pour ta brigade. Le propriétaire a Savour Pro. Les membres consultent, impriment et convertissent gratuitement ; celui qui ajoute ou modifie des recettes a besoin de Pro.',
   'Savour Pro voor iedereen in je keuken, zodat iedereen recepten kan toevoegen en bewerken. Voor 5, 10 of 25 personen.':
@@ -3221,7 +3221,22 @@ export const stringsFr = {
   'Alle mappen': 'Tous les dossiers',
   'De categorieën van dit keukenteam. Wie recepten bewerkt, kiest er een in de editor; iedereen kan erop filteren.':
     'Les catégories de cette équipe de cuisine. Qui modifie les recettes en choisit une dans l’éditeur ; tout le monde peut filtrer.',
-  'Nu beginnen': 'Commencer maintenant'
+  'Nu beginnen': 'Commencer maintenant',
+  // ---- Werkvloer en Savour Zakelijk (2026-12-08) ----
+  'Bekijk als medewerker': 'Voir comme un collaborateur',
+  'Als medewerker': 'Comme collaborateur',
+  'Zo ziet een werkvloer-account Savour: alleen bekijken, omrekenen en printen.': 'Voici comment un compte du personnel voit Savour : seulement consulter, convertir et imprimer.',
+  'Terug naar mijn Savour': 'Retour à mon Savour',
+  'Werkvloer-accounts horen bij een jaarabonnement Savour Zakelijk 5, 10 of 25.': 'Les comptes du personnel font partie d’un abonnement annuel Savour Entreprise 5, 10 ou 25.',
+  'Bekijk Savour Zakelijk': 'Voir Savour Entreprise',
+  'Klik op Doorgaan om in te loggen met deze eenmalige link.': 'Clique sur Continuer pour te connecter avec ce lien à usage unique.',
+  'Werkvloer-accounts voor je medewerkers (bij een jaarabonnement)': 'Comptes du personnel pour tes collaborateurs (avec un abonnement annuel)',
+  'Werkvloer-accounts': 'Comptes du personnel',
+  'Bij een jaarabonnement Savour Zakelijk maak je zelf accounts voor je medewerkers, ook zonder e-mailadres. Ze zien alleen de recepten die jij in het keukenteam zet en kunnen omrekenen en printen, maar niets veranderen. De omrekenknoppen stel je in op de maten van je zaak.': 'Avec un abonnement annuel Savour Entreprise, tu crées toi-même des comptes pour ton personnel, même sans adresse e-mail. Ils ne voient que les recettes que tu mets dans l’équipe de cuisine et peuvent convertir et imprimer, mais rien modifier. Tu règles les boutons de conversion sur les tailles de ton établissement.',
+  'Meer over werkvloer-accounts': 'En savoir plus sur les comptes du personnel',
+  'Wat zijn werkvloer-accounts?': 'Que sont les comptes du personnel ?',
+  'Accounts die je als eigenaar zelf aanmaakt voor je medewerkers, met een inlognaam of een e-mailadres. Een medewerker ziet alleen de recepten van je keukenteam en kan ze omrekenen, printen en in de kookmodus lezen, maar niets veranderen. Werkvloer-accounts horen bij een jaarabonnement Savour Zakelijk 5, 10 of 25.': 'Des comptes que tu crées toi-même en tant que propriétaire pour ton personnel, avec un nom d’utilisateur ou une adresse e-mail. Un collaborateur ne voit que les recettes de ton équipe de cuisine et peut les convertir, les imprimer et les lire en mode cuisine, mais rien modifier. Les comptes du personnel font partie d’un abonnement annuel Savour Entreprise 5, 10 ou 25.',
+  'Wil je dat wij alles voor je inrichten? Dat hoort bij de import service.': 'Tu veux qu’on configure tout pour toi ? Cela fait partie du service d’importation.'
 };
 export const patternsFr = {
   '^(\\d+) recepten uit een eerdere import staan nu bij je concepten$':
@@ -3304,13 +3319,13 @@ export const patternsFr = {
   '^(\\d+) van (\\d+) gedaan$': '$1 sur $2 fait',
   '^(€[\\d,.]+) per maand$': '$1 par mois',
   '^(€[\\d,.]+) per persoon$': '$1 par personne',
-  '^Team (\\d+): (\\d+) van (\\d+) plekken met Pro\\.$': 'Équipe $1 : $2 places sur $3 avec Pro.',
-  '^Je Team (\\d+) hoort bij (.+)\\.$': 'Ton Équipe $1 appartient à $2.',
-  '^Je hebt Team (\\d+)\\.$': 'Tu as Équipe $1.',
+  '^Zakelijk (\\d+): (\\d+) van (\\d+) plekken met Pro\\.$': 'Entreprise $1 : $2 places sur $3 avec Pro.',
+  '^Je Zakelijk (\\d+) hoort bij (.+)\\.$': 'Ton Entreprise $1 appartient à $2.',
+  '^Je hebt Zakelijk (\\d+)\\.$': 'Tu as Entreprise $1.',
   '^Jij telt zelf als eerste plek mee\\. Een plek geef je altijd door aan iemand anders\\. Jaarlijks betalen kan ook: (.+) per jaar\\.$':
     "Tu comptes toi-même comme première place. Tu peux toujours passer une place à quelqu'un d'autre. Le paiement annuel est aussi possible : $1 par an.",
   '^(\\d+) in de brigade$': '$1 dans la brigade',
-  '^Team (\\d+) · nog (\\d+) Pro-plekken vrij$': 'Équipe $1 · encore $2 places Pro libres',
+  '^Zakelijk (\\d+) · nog (\\d+) Pro-plekken vrij$': 'Entreprise $1 · encore $2 places Pro libres',
   '^Voor (.+) · nog (\\d+) Pro-plekken vrij$': 'Pour $1 · encore $2 places Pro libres',
   '^Voor (.+)$': 'Pour $1',
   '^Zoek in (\\d+) recepten$': 'Rechercher dans $1 recettes',
@@ -3320,16 +3335,16 @@ export const patternsFr = {
   '^(.+) · (\\d+) min geleden$': '$1 · il y a $2 min',
   '^(.+) · (\\d+) u geleden$': '$1 · il y a $2 h',
   '^(.+) · (\\d+) dagen geleden$': '$1 · il y a $2 jours',
-  '^Je Team (\\d+) is gestopt\\. Je team heeft geen Pro meer via dit abonnement; je eigen Pro en je keukenteams blijven gewoon staan\\.$':
-    "Ton Équipe $1 s'est arrêtée. Ton équipe n'a plus Pro par cet abonnement ; ton propre Pro et tes équipes de cuisine restent tels quels.",
-  '^Je Team (\\d+) is gestopt$': "Ton Équipe $1 s'est arrêtée",
-  '^Je Team (\\d+) hoort bij (.+)$': 'Ton Équipe $1 appartient à $2',
+  '^Je Zakelijk (\\d+) is gestopt\\. Je team heeft geen Pro meer via dit abonnement; je eigen Pro en je keukenteams blijven gewoon staan\\.$':
+    "Ton Entreprise $1 s'est arrêté. Ton équipe n'a plus Pro par cet abonnement ; ton propre Pro et tes équipes de cuisine restent tels quels.",
+  '^Je Zakelijk (\\d+) is gestopt$': "Ton Entreprise $1 s'est arrêté",
+  '^Je Zakelijk (\\d+) hoort bij (.+)$': 'Ton Entreprise $1 appartient à $2',
   '^Naar (.+)$': 'Aller à $1',
   '^Recepten (\\d+)$': 'Recettes $1',
   '^Mappen (\\d+)$': 'Dossiers $1',
   '^(\\d+) recepten · (\\d+) in het team$': "$1 recettes · $2 dans l'équipe",
   '^(\\d+) van (\\d+) plekken met Pro \\(jij telt mee\\)$': '$1 places sur $2 avec Pro (tu comptes aussi)',
-  '^Je hebt Team (\\d+)$': 'Tu as Équipe $1',
+  '^Je hebt Zakelijk (\\d+)$': 'Tu as Entreprise $1',
   '^Koppelen aan (.+)$': 'Lier à $1',
   '^(\\d+) van (\\d+) plekken met Pro, in keukenteam (.+)\\. Mensen toevoegen en Pro geven doe je in het keukenteam, op het tabblad Team\\.$':
     "$1 places sur $2 avec Pro, dans l'équipe de cuisine $3. Tu ajoutes des personnes et donnes Pro dans l'équipe de cuisine, onglet Équipe.",
@@ -3429,8 +3444,8 @@ export const patternsFr = {
   '^(\\d+) receptnamen aangepast$': '$1 noms de recettes mis à jour',
   '^(\\d+) receptnamen aangepast, (\\d+) niet gelukt\\. Probeer het opnieuw\\.$':
     '$1 noms de recettes mis à jour, $2 en échec. Réessaie.',
-  '^Team (\\d+)$': 'Équipe $1',
-  '^Savour Pro · Team (\\d+)$': 'Savour Pro · Équipe $1',
+  '^Zakelijk (\\d+)$': 'Entreprise $1',
+  '^Savour Pro · Zakelijk (\\d+)$': 'Savour Pro · Entreprise $1',
   '^(\\d+) personen · (€[\\d,]+) per persoon$': '$1 personnes · $2 par personne',
   '^of (€[\\d,]+) per jaar$': 'ou $1 par an',
   '^tot (\\d+)$': "jusqu'à $1",

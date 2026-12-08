@@ -168,7 +168,7 @@ export const pages = {
         [
           'Équipe de cuisine : un livre de recettes commun pour ta brigade. Voir [Équipes de cuisine](#keukenteams).',
           'Propriétaire, sous-chef, cuisinier et atelier : les rôles d’une équipe de cuisine. Voir [Rôles](#keukenteam-rollen).',
-          'Organisation : un abonnement avec lequel toute ton équipe a Savour Pro. Voir [Organisations](#organisatie).',
+          'Savour Entreprise : un abonnement avec lequel toute ton équipe a Savour Pro. Voir [Savour Entreprise](#organisatie).',
           'Savour Pro : l’abonnement payant. Voir [Gratuit et Savour Pro](#gratis-en-pro).'
         ]
       ]
