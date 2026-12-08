@@ -1,5 +1,30 @@
 // Brontabel voor de vertalingen: [Nederlands, Engels, Duits, Spaans].
 export const strings = [
+  // ---- Logo op de werkvloer (2026-12-08) ----
+  [
+    'Hier staan alle recepten van de zaak. Zoek op naam of kies een categorie.',
+    'All of the business’s recipes are here. Search by name or pick a category.',
+    'Hier findest du alle Rezepte des Betriebs. Suche nach Namen oder wähle eine Kategorie.',
+    'Aquí están todas las recetas del negocio. Busca por nombre o elige una categoría.'
+  ],
+  ['Logo op de werkvloer', 'Logo for your staff', 'Logo für die Mitarbeitenden', 'Logo para el personal'],
+  [
+    'Je logo staat groot bovenaan de recepten van je medewerkers. Schuif het op de juiste plek; het voorbeeld laat zien hoe het eruitziet.',
+    'Your logo appears large above your staff’s recipes. Slide it into place; the preview shows how it will look.',
+    'Dein Logo steht groß über den Rezepten deiner Mitarbeitenden. Schieb es an die richtige Stelle; die Vorschau zeigt, wie es aussieht.',
+    'Tu logo aparece en grande encima de las recetas de tu personal. Muévelo a su sitio; la vista previa muestra cómo quedará.'
+  ],
+  [
+    'Stel eerst een logo in bij Logo op prints.',
+    'First set a logo under Logo on prints.',
+    'Lege zuerst ein Logo unter Logo auf Ausdrucken fest.',
+    'Primero configura un logo en Logo en las impresiones.'
+  ],
+  ['Grootte', 'Size', 'Größe', 'Tamaño'],
+  ['Links – rechts', 'Left – right', 'Links – rechts', 'Izquierda – derecha'],
+  ['Boven – onder', 'Top – bottom', 'Oben – unten', 'Arriba – abajo'],
+  ['Achtergrond', 'Background', 'Hintergrund', 'Fondo'],
+  ['In het midden', 'Center', 'Zentrieren', 'Centrar'],
   // ---- Werkvloer, teaminstellingen, omrekenknoppen en Excel-import (2026-12-05) ----
   ['(mag leeg)', '(optional)', '(optional)', '(opcional)'],
   ['Aanmaken', 'Create', 'Anlegen', 'Crear'],
@@ -4855,7 +4880,12 @@ export const strings = [
     'Dein Team hat über dieses Abo kein Pro mehr. Deine eigenen Rezepte und dieses Küchenteam bleiben bestehen.',
     'Tu equipo ya no tiene Pro con este plan. Tus recetas y este equipo de cocina se mantienen.'
   ],
-  ['Savour Zakelijk opnieuw nemen', 'Take Savour Business again', 'Savour Business erneut abschließen', 'Volver a contratar Savour Empresa'],
+  [
+    'Savour Zakelijk opnieuw nemen',
+    'Take Savour Business again',
+    'Savour Business erneut abschließen',
+    'Volver a contratar Savour Empresa'
+  ],
   ['Savour Zakelijk kiezen', 'Choose Savour Business', 'Savour Business wählen', 'Elegir Savour Empresa'],
   [
     'Jij hebt Savour Pro. Met Savour Zakelijk 5, 10 of 25 krijgt iedereen in dit keukenteam Savour Pro: onbeperkt recepten en AI voor kladjes.',
@@ -9241,18 +9271,63 @@ export const strings = [
   // ---- Werkvloer en Savour Zakelijk (2026-12-08) ----
   ['Bekijk als medewerker', 'View as staff member', 'Als Mitarbeiter ansehen', 'Ver como empleado'],
   ['Als medewerker', 'As staff', 'Als Mitarbeiter', 'Como empleado'],
-  ['Zo ziet een werkvloer-account Savour: alleen bekijken, omrekenen en printen.', 'This is how a shop floor account sees Savour: view, scale and print only.', 'So sieht ein Mitarbeiterkonto Savour: nur ansehen, umrechnen und drucken.', 'Así ve Savour una cuenta de personal: solo ver, escalar e imprimir.'],
+  [
+    'Zo ziet een werkvloer-account Savour: alleen bekijken, omrekenen en printen.',
+    'This is how a shop floor account sees Savour: view, scale and print only.',
+    'So sieht ein Mitarbeiterkonto Savour: nur ansehen, umrechnen und drucken.',
+    'Así ve Savour una cuenta de personal: solo ver, escalar e imprimir.'
+  ],
   ['Terug naar mijn Savour', 'Back to my Savour', 'Zurück zu meinem Savour', 'Volver a mi Savour'],
-  ['Werkvloer-accounts horen bij een jaarabonnement Savour Zakelijk 5, 10 of 25.', 'Shop floor accounts come with a yearly Savour Business 5, 10 or 25 plan.', 'Mitarbeiterkonten gehören zu einem Jahres-Abo Savour Business 5, 10 oder 25.', 'Las cuentas de personal van con un plan anual Savour Empresa 5, 10 o 25.'],
+  [
+    'Werkvloer-accounts horen bij een jaarabonnement Savour Zakelijk 5, 10 of 25.',
+    'Shop floor accounts come with a yearly Savour Business 5, 10 or 25 plan.',
+    'Mitarbeiterkonten gehören zu einem Jahres-Abo Savour Business 5, 10 oder 25.',
+    'Las cuentas de personal van con un plan anual Savour Empresa 5, 10 o 25.'
+  ],
   ['Bekijk Savour Zakelijk', 'See Savour Business', 'Savour Business ansehen', 'Ver Savour Empresa'],
-  ['Klik op Doorgaan om in te loggen met deze eenmalige link.', 'Click Continue to log in with this one-time link.', 'Klicke auf Weiter, um dich mit diesem einmaligen Link anzumelden.', 'Haz clic en Continuar para entrar con este enlace de un solo uso.'],
-  ['Werkvloer-accounts voor je medewerkers (bij een jaarabonnement)', 'Shop floor accounts for your staff (with a yearly plan)', 'Mitarbeiterkonten für dein Personal (mit Jahres-Abo)', 'Cuentas de personal para tu equipo (con plan anual)'],
+  [
+    'Klik op Doorgaan om in te loggen met deze eenmalige link.',
+    'Click Continue to log in with this one-time link.',
+    'Klicke auf Weiter, um dich mit diesem einmaligen Link anzumelden.',
+    'Haz clic en Continuar para entrar con este enlace de un solo uso.'
+  ],
+  [
+    'Werkvloer-accounts voor je medewerkers (bij een jaarabonnement)',
+    'Shop floor accounts for your staff (with a yearly plan)',
+    'Mitarbeiterkonten für dein Personal (mit Jahres-Abo)',
+    'Cuentas de personal para tu equipo (con plan anual)'
+  ],
   ['Werkvloer-accounts', 'Shop floor accounts', 'Mitarbeiterkonten', 'Cuentas de personal'],
-  ['Bij een jaarabonnement Savour Zakelijk maak je zelf accounts voor je medewerkers, ook zonder e-mailadres. Ze zien alleen de recepten die jij in het keukenteam zet en kunnen omrekenen en printen, maar niets veranderen. De omrekenknoppen stel je in op de maten van je zaak.', 'With a yearly Savour Business plan you create accounts for your staff yourself, even without an email address. They only see the recipes you put in the kitchen team and can scale and print, but not change anything. You set the scaling buttons to the sizes of your business.', 'Mit einem Jahres-Abo Savour Business legst du selbst Konten für dein Personal an, auch ohne E-Mail-Adresse. Sie sehen nur die Rezepte, die du ins Küchenteam legst, und können umrechnen und drucken, aber nichts ändern. Die Umrechnungstasten stellst du auf die Größen deines Betriebs ein.', 'Con un plan anual Savour Empresa creas tú mismo cuentas para tu personal, también sin correo. Solo ven las recetas que pones en el equipo de cocina y pueden escalar e imprimir, pero no cambiar nada. Los botones de escalado los ajustas a los tamaños de tu negocio.'],
-  ['Meer over werkvloer-accounts', 'More about shop floor accounts', 'Mehr über Mitarbeiterkonten', 'Más sobre las cuentas de personal'],
-  ['Wat zijn werkvloer-accounts?', 'What are shop floor accounts?', 'Was sind Mitarbeiterkonten?', '¿Qué son las cuentas de personal?'],
-  ['Accounts die je als eigenaar zelf aanmaakt voor je medewerkers, met een inlognaam of een e-mailadres. Een medewerker ziet alleen de recepten van je keukenteam en kan ze omrekenen, printen en in de kookmodus lezen, maar niets veranderen. Werkvloer-accounts horen bij een jaarabonnement Savour Zakelijk 5, 10 of 25.', 'Accounts you create yourself as the owner for your staff, with a username or an email address. A staff member only sees your kitchen team’s recipes and can scale, print and read them in cook mode, but not change anything. Shop floor accounts come with a yearly Savour Business 5, 10 or 25 plan.', 'Konten, die du als Inhaber selbst für dein Personal anlegst, mit Benutzername oder E-Mail-Adresse. Ein Mitarbeiter sieht nur die Rezepte deines Küchenteams und kann sie umrechnen, drucken und im Kochmodus lesen, aber nichts ändern. Mitarbeiterkonten gehören zu einem Jahres-Abo Savour Business 5, 10 oder 25.', 'Cuentas que creas tú mismo como propietario para tu personal, con nombre de usuario o correo. Un empleado solo ve las recetas de tu equipo de cocina y puede escalarlas, imprimirlas y leerlas en modo cocina, pero no cambiar nada. Las cuentas de personal van con un plan anual Savour Empresa 5, 10 o 25.'],
-  ['Wil je dat wij alles voor je inrichten? Dat hoort bij de import service.', 'Want us to set everything up for you? That is part of the import service.', 'Sollen wir alles für dich einrichten? Das gehört zum Import-Service.', '¿Quieres que lo configuremos todo por ti? Forma parte del servicio de importación.'],
+  [
+    'Bij een jaarabonnement Savour Zakelijk maak je zelf accounts voor je medewerkers, ook zonder e-mailadres. Ze zien alleen de recepten die jij in het keukenteam zet en kunnen omrekenen en printen, maar niets veranderen. De omrekenknoppen stel je in op de maten van je zaak.',
+    'With a yearly Savour Business plan you create accounts for your staff yourself, even without an email address. They only see the recipes you put in the kitchen team and can scale and print, but not change anything. You set the scaling buttons to the sizes of your business.',
+    'Mit einem Jahres-Abo Savour Business legst du selbst Konten für dein Personal an, auch ohne E-Mail-Adresse. Sie sehen nur die Rezepte, die du ins Küchenteam legst, und können umrechnen und drucken, aber nichts ändern. Die Umrechnungstasten stellst du auf die Größen deines Betriebs ein.',
+    'Con un plan anual Savour Empresa creas tú mismo cuentas para tu personal, también sin correo. Solo ven las recetas que pones en el equipo de cocina y pueden escalar e imprimir, pero no cambiar nada. Los botones de escalado los ajustas a los tamaños de tu negocio.'
+  ],
+  [
+    'Meer over werkvloer-accounts',
+    'More about shop floor accounts',
+    'Mehr über Mitarbeiterkonten',
+    'Más sobre las cuentas de personal'
+  ],
+  [
+    'Wat zijn werkvloer-accounts?',
+    'What are shop floor accounts?',
+    'Was sind Mitarbeiterkonten?',
+    '¿Qué son las cuentas de personal?'
+  ],
+  [
+    'Accounts die je als eigenaar zelf aanmaakt voor je medewerkers, met een inlognaam of een e-mailadres. Een medewerker ziet alleen de recepten van je keukenteam en kan ze omrekenen, printen en in de kookmodus lezen, maar niets veranderen. Werkvloer-accounts horen bij een jaarabonnement Savour Zakelijk 5, 10 of 25.',
+    'Accounts you create yourself as the owner for your staff, with a username or an email address. A staff member only sees your kitchen team’s recipes and can scale, print and read them in cook mode, but not change anything. Shop floor accounts come with a yearly Savour Business 5, 10 or 25 plan.',
+    'Konten, die du als Inhaber selbst für dein Personal anlegst, mit Benutzername oder E-Mail-Adresse. Ein Mitarbeiter sieht nur die Rezepte deines Küchenteams und kann sie umrechnen, drucken und im Kochmodus lesen, aber nichts ändern. Mitarbeiterkonten gehören zu einem Jahres-Abo Savour Business 5, 10 oder 25.',
+    'Cuentas que creas tú mismo como propietario para tu personal, con nombre de usuario o correo. Un empleado solo ve las recetas de tu equipo de cocina y puede escalarlas, imprimirlas y leerlas en modo cocina, pero no cambiar nada. Las cuentas de personal van con un plan anual Savour Empresa 5, 10 o 25.'
+  ],
+  [
+    'Wil je dat wij alles voor je inrichten? Dat hoort bij de import service.',
+    'Want us to set everything up for you? That is part of the import service.',
+    'Sollen wir alles für dich einrichten? Das gehört zum Import-Service.',
+    '¿Quieres que lo configuremos todo por ti? Forma parte del servicio de importación.'
+  ]
 ];
 
 // Teksten met een variabel deel. [regex (Nederlands), Engels, Duits, Spaans]; $1, $2 = het variabele deel.
@@ -9519,7 +9594,12 @@ export const patterns = [
     'Dein Business $1 ist beendet. Dein Team hat über dieses Abo kein Pro mehr; dein eigenes Pro und deine Küchenteams bleiben bestehen.',
     'Tu Empresa $1 ha terminado. Tu equipo ya no tiene Pro con este plan; tu Pro y tus equipos de cocina se mantienen.'
   ],
-  ['^Je Zakelijk (\\d+) is gestopt$', 'Your Business $1 has stopped', 'Dein Business $1 ist beendet', 'Tu Empresa $1 ha terminado'],
+  [
+    '^Je Zakelijk (\\d+) is gestopt$',
+    'Your Business $1 has stopped',
+    'Dein Business $1 ist beendet',
+    'Tu Empresa $1 ha terminado'
+  ],
   [
     '^Je Zakelijk (\\d+) hoort bij (.+)$',
     'Your Business $1 belongs to $2',

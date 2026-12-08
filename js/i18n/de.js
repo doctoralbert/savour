@@ -2,6 +2,15 @@
 window.SAVOUR_I18N = window.SAVOUR_I18N || {};
 window.SAVOUR_I18N.de = {
   strings: {
+    "Hier staan alle recepten van de zaak. Zoek op naam of kies een categorie.": "Hier findest du alle Rezepte des Betriebs. Suche nach Namen oder wähle eine Kategorie.",
+    "Logo op de werkvloer": "Logo für die Mitarbeitenden",
+    "Je logo staat groot bovenaan de recepten van je medewerkers. Schuif het op de juiste plek; het voorbeeld laat zien hoe het eruitziet.": "Dein Logo steht groß über den Rezepten deiner Mitarbeitenden. Schieb es an die richtige Stelle; die Vorschau zeigt, wie es aussieht.",
+    "Stel eerst een logo in bij Logo op prints.": "Lege zuerst ein Logo unter Logo auf Ausdrucken fest.",
+    "Grootte": "Größe",
+    "Links – rechts": "Links – rechts",
+    "Boven – onder": "Oben – unten",
+    "Achtergrond": "Hintergrund",
+    "In het midden": "Zentrieren",
     "(mag leeg)": "(optional)",
     "Aanmaken": "Anlegen",
     "Account aangemaakt": "Konto erstellt",

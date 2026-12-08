@@ -305,7 +305,8 @@ async function saveMepImport() {
     section = null;
   };
   const newSection = text => {
-    if (!card) newCard(mepTr('À la carte'));
+    // Geen kaart in het bestand: één kaart met de naam van de lijst (geen "À la carte" dat de kok niet schreef).
+    if (!card) newCard(list.name);
     section = {
       id: mepNewId(),
       list_id: list.id,

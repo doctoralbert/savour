@@ -1,6 +1,17 @@
 // Franse vertalingen, naast tools/vertalingen.mjs: Nederlandse brontekst → Frans.
 // Nieuwe interfacetekst? Zet hier ook de Franse regel; node tools/build-i18n.mjs meldt wat ontbreekt.
 export const stringsFr = {
+  'Hier staan alle recepten van de zaak. Zoek op naam of kies een categorie.':
+    'Toutes les recettes de l’établissement sont ici. Cherche par nom ou choisis une catégorie.',
+  'Logo op de werkvloer': 'Logo pour l’équipe',
+  'Je logo staat groot bovenaan de recepten van je medewerkers. Schuif het op de juiste plek; het voorbeeld laat zien hoe het eruitziet.':
+    'Ton logo s’affiche en grand au-dessus des recettes de ton équipe. Place-le où tu veux ; l’aperçu montre le résultat.',
+  'Stel eerst een logo in bij Logo op prints.': 'Configure d’abord un logo dans Logo sur les impressions.',
+  Grootte: 'Taille',
+  'Links – rechts': 'Gauche – droite',
+  'Boven – onder': 'Haut – bas',
+  Achtergrond: 'Arrière-plan',
+  'In het midden': 'Centrer',
   '(mag leeg)': '(facultatif)',
   Aanmaken: 'Créer',
   'Account aangemaakt': 'Compte créé',
@@ -3225,18 +3236,25 @@ export const stringsFr = {
   // ---- Werkvloer en Savour Zakelijk (2026-12-08) ----
   'Bekijk als medewerker': 'Voir comme un collaborateur',
   'Als medewerker': 'Comme collaborateur',
-  'Zo ziet een werkvloer-account Savour: alleen bekijken, omrekenen en printen.': 'Voici comment un compte du personnel voit Savour : seulement consulter, convertir et imprimer.',
+  'Zo ziet een werkvloer-account Savour: alleen bekijken, omrekenen en printen.':
+    'Voici comment un compte du personnel voit Savour : seulement consulter, convertir et imprimer.',
   'Terug naar mijn Savour': 'Retour à mon Savour',
-  'Werkvloer-accounts horen bij een jaarabonnement Savour Zakelijk 5, 10 of 25.': 'Les comptes du personnel font partie d’un abonnement annuel Savour Entreprise 5, 10 ou 25.',
+  'Werkvloer-accounts horen bij een jaarabonnement Savour Zakelijk 5, 10 of 25.':
+    'Les comptes du personnel font partie d’un abonnement annuel Savour Entreprise 5, 10 ou 25.',
   'Bekijk Savour Zakelijk': 'Voir Savour Entreprise',
-  'Klik op Doorgaan om in te loggen met deze eenmalige link.': 'Clique sur Continuer pour te connecter avec ce lien à usage unique.',
-  'Werkvloer-accounts voor je medewerkers (bij een jaarabonnement)': 'Comptes du personnel pour tes collaborateurs (avec un abonnement annuel)',
+  'Klik op Doorgaan om in te loggen met deze eenmalige link.':
+    'Clique sur Continuer pour te connecter avec ce lien à usage unique.',
+  'Werkvloer-accounts voor je medewerkers (bij een jaarabonnement)':
+    'Comptes du personnel pour tes collaborateurs (avec un abonnement annuel)',
   'Werkvloer-accounts': 'Comptes du personnel',
-  'Bij een jaarabonnement Savour Zakelijk maak je zelf accounts voor je medewerkers, ook zonder e-mailadres. Ze zien alleen de recepten die jij in het keukenteam zet en kunnen omrekenen en printen, maar niets veranderen. De omrekenknoppen stel je in op de maten van je zaak.': 'Avec un abonnement annuel Savour Entreprise, tu crées toi-même des comptes pour ton personnel, même sans adresse e-mail. Ils ne voient que les recettes que tu mets dans l’équipe de cuisine et peuvent convertir et imprimer, mais rien modifier. Tu règles les boutons de conversion sur les tailles de ton établissement.',
+  'Bij een jaarabonnement Savour Zakelijk maak je zelf accounts voor je medewerkers, ook zonder e-mailadres. Ze zien alleen de recepten die jij in het keukenteam zet en kunnen omrekenen en printen, maar niets veranderen. De omrekenknoppen stel je in op de maten van je zaak.':
+    'Avec un abonnement annuel Savour Entreprise, tu crées toi-même des comptes pour ton personnel, même sans adresse e-mail. Ils ne voient que les recettes que tu mets dans l’équipe de cuisine et peuvent convertir et imprimer, mais rien modifier. Tu règles les boutons de conversion sur les tailles de ton établissement.',
   'Meer over werkvloer-accounts': 'En savoir plus sur les comptes du personnel',
   'Wat zijn werkvloer-accounts?': 'Que sont les comptes du personnel ?',
-  'Accounts die je als eigenaar zelf aanmaakt voor je medewerkers, met een inlognaam of een e-mailadres. Een medewerker ziet alleen de recepten van je keukenteam en kan ze omrekenen, printen en in de kookmodus lezen, maar niets veranderen. Werkvloer-accounts horen bij een jaarabonnement Savour Zakelijk 5, 10 of 25.': 'Des comptes que tu crées toi-même en tant que propriétaire pour ton personnel, avec un nom d’utilisateur ou une adresse e-mail. Un collaborateur ne voit que les recettes de ton équipe de cuisine et peut les convertir, les imprimer et les lire en mode cuisine, mais rien modifier. Les comptes du personnel font partie d’un abonnement annuel Savour Entreprise 5, 10 ou 25.',
-  'Wil je dat wij alles voor je inrichten? Dat hoort bij de import service.': 'Tu veux qu’on configure tout pour toi ? Cela fait partie du service d’importation.'
+  'Accounts die je als eigenaar zelf aanmaakt voor je medewerkers, met een inlognaam of een e-mailadres. Een medewerker ziet alleen de recepten van je keukenteam en kan ze omrekenen, printen en in de kookmodus lezen, maar niets veranderen. Werkvloer-accounts horen bij een jaarabonnement Savour Zakelijk 5, 10 of 25.':
+    'Des comptes que tu crées toi-même en tant que propriétaire pour ton personnel, avec un nom d’utilisateur ou une adresse e-mail. Un collaborateur ne voit que les recettes de ton équipe de cuisine et peut les convertir, les imprimer et les lire en mode cuisine, mais rien modifier. Les comptes du personnel font partie d’un abonnement annuel Savour Entreprise 5, 10 ou 25.',
+  'Wil je dat wij alles voor je inrichten? Dat hoort bij de import service.':
+    'Tu veux qu’on configure tout pour toi ? Cela fait partie du service d’importation.'
 };
 export const patternsFr = {
   '^(\\d+) recepten uit een eerdere import staan nu bij je concepten$':
