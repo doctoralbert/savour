@@ -10276,5 +10276,13 @@ export const patterns = [
     'The original of $1 recipes could not be saved',
     'Das Original von $1 Rezepten konnte nicht gespeichert werden',
     'No se pudo guardar el original de $1 recetas'
+  ],
+  ['Geen andere categorie', 'No other category', 'Keine weitere Kategorie', 'Ninguna otra categoría'],
+  ['Ongeldig e-mailadres.', 'Invalid email address.', 'Ungültige E-Mail-Adresse.', 'Correo electrónico no válido.'],
+  [
+    'Met een inlognaam en een e-mailadres kan de medewerker met allebei inloggen.',
+    'With a username and an email address, the staff member can sign in with either.',
+    'Mit Benutzername und E-Mail-Adresse kann sich der Mitarbeiter mit beidem anmelden.',
+    'Con un nombre de usuario y un correo electrónico, el empleado puede iniciar sesión con cualquiera de los dos.'
   ]
 ];

@@ -1453,7 +1453,14 @@ function renderAdminAccounts() {
           a.ai_limits_ready && a.type !== 'trial'
             ? `<button class="admin-ghost" onclick="adminSetAiLimit('${a.id}')">AI-grens</button>`
             : '';
-        return `<tr><td>${adminFlag(a.country)} ${adminEscape(a.name || '—')}</td><td>${adminEscape(a.email || '—')}${a.confirmed ? '' : ' <span class="admin-badge warn">niet bevestigd</span>'}</td><td>${adminEscape(a.organization || '—')}</td><td><span class="admin-badge ${adminEscape(a.type)}">${adminEscape(a.label)}</span>${until}</td><td>${adminEscape(a.recipes)}</td><td>${adminEscape(a.ai_total ?? 0)}<small> ${adminEscape(a.ai_this_month)} deze maand</small></td><td>${adminAiLimitCell(a)}</td><td>${adminFormatDate(a.created_at)}</td><td>${adminLastActive(a)}</td><td>${adminVisits(a)}</td><td>${adminDeviceDays(a)}</td><td>${adminSourceCell(a)}</td><td><div class="admin-actions">${confirm}${action}${aiLimit}${remove}</div></td></tr>`;
+        // Medewerker met een inlognaam (api/team-invite.js): het adres is intern, de inlognaam is wat telt.
+        const login = String(a.email || '').endsWith('@medewerker.savour.page')
+          ? `<small>inlognaam</small> ${adminEscape(a.email.split('@')[0])}`
+          : adminEscape(a.email || '—');
+        const org = a.staff_owner
+          ? `${adminEscape(a.organization || '—')}<small>medewerker van ${adminEscape(a.staff_owner)}</small>`
+          : adminEscape(a.organization || '—');
+        return `<tr><td>${adminFlag(a.country)} ${adminEscape(a.name || '—')}</td><td>${login}${a.confirmed ? '' : ' <span class="admin-badge warn">niet bevestigd</span>'}</td><td>${org}</td><td><span class="admin-badge ${adminEscape(a.type)}">${adminEscape(a.label)}</span>${until}</td><td>${adminEscape(a.recipes)}</td><td>${adminEscape(a.ai_total ?? 0)}<small> ${adminEscape(a.ai_this_month)} deze maand</small></td><td>${adminAiLimitCell(a)}</td><td>${adminFormatDate(a.created_at)}</td><td>${adminLastActive(a)}</td><td>${adminVisits(a)}</td><td>${adminDeviceDays(a)}</td><td>${adminSourceCell(a)}</td><td><div class="admin-actions">${confirm}${action}${aiLimit}${remove}</div></td></tr>`;
       })
       .join('') ||
     (adminArchiveOpen

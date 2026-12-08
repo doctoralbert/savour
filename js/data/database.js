@@ -444,6 +444,7 @@ async function loadSharedMapsState() {
       .map(x => ({
         name: x.user_id === currentUser.id ? 'Jij' : x.name || 'Teamlid',
         email: x.email || '',
+        loginName: x.login_name || '',
         role: x.user_id === m.owner_id ? 'owner' : x.role,
         account: true,
         userId: x.user_id,

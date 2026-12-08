@@ -46,6 +46,12 @@ window.addEventListener(
   true
 );
 
+// Editor, uitvouwmenu "Ook in" (categorieën): een klik ernaast klapt het dicht (js/features/editor.js).
+document.addEventListener('click', e => {
+  const open = document.querySelector('details.team-extra-drop[open]');
+  if (open && !open.contains(e.target)) open.open = false;
+});
+
 // Meldingen (belletje): een klik ernaast of Escape sluit het lijstje (js/features/notifications.js).
 document.addEventListener('click', closeNotificationsOnOutside);
 document.addEventListener('keydown', closeNotificationsOnOutside);
