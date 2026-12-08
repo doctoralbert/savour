@@ -3,10 +3,10 @@ export const strings = [
   // ---- Foto van het keukenteam en werkvloer (2026-12-08) ----
   ['Pro via de zaak', 'Pro through the business', 'Pro über den Betrieb', 'Pro a través del negocio'],
   [
-    'Werkvloer-accounts hebben altijd Pro en nemen geen plek in.',
-    'Staff accounts always have Pro and don’t take up a seat.',
-    'Mitarbeiterkonten haben immer Pro und belegen keinen Platz.',
-    'Las cuentas del personal siempre tienen Pro y no ocupan una plaza.'
+    'Alle Pro-plekken zijn bezet. Geef eerst een plek vrij.',
+    'All Pro seats are taken. Free up a seat first.',
+    'Alle Pro-Plätze sind belegt. Gib zuerst einen Platz frei.',
+    'Todas las plazas Pro están ocupadas. Libera primero una plaza.'
   ],
   [
     'Foto bovenaan het keukenteam',

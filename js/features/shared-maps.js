@@ -800,7 +800,11 @@ function teamBrigade(m) {
   // Pro-plekken tellen alleen voor mensen die echt in dit keukenteam zitten.
   const inTeam = new Set((m.members || []).map(x => String(x.email || '').toLowerCase()).filter(Boolean));
   const pro = new Set((t.members || []).map(e => String(e).toLowerCase()).filter(e => !linked || inTeam.has(e)));
-  return { plan: t, linked, elsewhere, active: !!t.active, seats: t.seats || 0, used: pro.size + 1, pro };
+  // Werkvloer-accounts hebben altijd Pro en nemen een plek in (supabase/2026-12-08-werkvloer-telt-als-plek.sql).
+  const floor = (m.members || []).filter(
+    x => x.werkvloer && String(x.userId) !== String(m.ownerId) && !pro.has(String(x.email || '').toLowerCase())
+  ).length;
+  return { plan: t, linked, elsewhere, active: !!t.active, seats: t.seats || 0, used: pro.size + floor + 1, pro };
 }
 
 // Zoeken in titel en ingrediënten, zonder op hoofdletters of accenten te letten.
@@ -994,7 +998,7 @@ function teamBrigadeHtml(m) {
   const members = (m.members || [])
     .map((x, i) => {
       const owner = x.role === 'owner' || String(x.userId) === String(m.ownerId);
-      // Werkvloer heeft altijd Pro via de zaak (savour_paid_pro) en neemt geen Zakelijk-plek in.
+      // Werkvloer heeft altijd Pro via de zaak (savour_paid_pro) en telt mee als plek (teamBrigade).
       const floorPro = !owner && !!x.werkvloer;
       const hasPro = floorPro || (proOn && (owner || b.pro.has(String(x.email || '').toLowerCase())));
       const proControl =
@@ -1018,7 +1022,7 @@ function teamBrigadeHtml(m) {
     .join('');
   let proBlock = '';
   if (isOwner && proOn)
-    proBlock = `<div class="team-seats"><div><b>Zakelijk ${esc(b.seats)}</b><span class="muted">${esc(b.used)} van ${esc(b.seats)} plekken met Pro (jij telt mee). ${esc(t('Werkvloer-accounts hebben altijd Pro en nemen geen plek in.'))}</span></div><div class="team-seats-bar"><i style="width:${Math.min(100, Math.round((b.used / b.seats) * 100))}%"></i></div></div>`;
+    proBlock = `<div class="team-seats"><div><b>Zakelijk ${esc(b.seats)}</b><span class="muted">${esc(b.used)} van ${esc(b.seats)} plekken met Pro (jij en de werkvloer tellen mee)</span></div><div class="team-seats-bar"><i style="width:${Math.min(100, Math.round((b.used / b.seats) * 100))}%"></i></div></div>`;
   else if (isOwner && b?.active && b.elsewhere)
     proBlock = `<div class="team-seats"><div><b>Je Zakelijk ${esc(b.seats)} hoort bij ${esc(b.elsewhere.name)}</b><span class="muted">Savour Zakelijk hoort bij één keukenteam. Wil je ook hier Pro voor iedereen, neem dan een tweede abonnement of verwijder eerst dat keukenteam.</span></div><button class="btn" onclick="openTeamNav()">Naar ${esc(b.elsewhere.name)}</button></div>`;
   else if (isOwner && b?.active && !b.linked)
@@ -2103,6 +2107,19 @@ async function changeMemberRole(id, index, role) {
     renderShared(id);
     return;
   }
+  // Werkvloer neemt een plek in; wie al Pro heeft via zijn e-mailadres niet opnieuw.
+  const b = teamBrigade(m);
+  if (
+    werkvloer &&
+    !member.werkvloer &&
+    b?.linked &&
+    !b.pro.has(String(member.email || '').toLowerCase()) &&
+    b.used >= b.seats
+  ) {
+    toast(t('Alle Pro-plekken zijn bezet. Geef eerst een plek vrij.'));
+    renderShared(id);
+    return;
+  }
   if (demoMode) {
     member.role = werkvloer ? 'viewer' : role;
     member.werkvloer = werkvloer;
@@ -2118,6 +2135,10 @@ async function changeMemberRole(id, index, role) {
     ({ error } = await update(supabaseClient.from('shared_map_members').update({ role })));
   if (error) {
     console.error(error);
+    if (/team_full/.test(error.message || '')) {
+      toast(t('Alle Pro-plekken zijn bezet. Geef eerst een plek vrij.'));
+      return renderShared(id);
+    }
     toast('Rechten konden niet worden aangepast');
     return;
   }
