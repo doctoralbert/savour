@@ -639,6 +639,30 @@ body.savour-light .admin-chip b {
   color: #c9cfcb;
   font-size: 13px;
 }
+.admin-file-btn {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+.admin-intake-setup {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border: 1px solid #2c3837;
+  border-radius: 12px;
+}
+.admin-intake-setup summary {
+  cursor: pointer;
+  color: #e8ca8d;
+  font-weight: 600;
+}
+.admin-intake-setup input[type='email'] {
+  flex: 1 1 220px;
+  padding: 8px 12px;
+  border: 1px solid #2c3837;
+  border-radius: 10px;
+  background: #0b1213;
+  color: #c9cfcb;
+}
 .admin-intake-h {
   margin: 16px 0 6px;
   font-size: 12px;

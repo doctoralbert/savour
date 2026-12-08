@@ -27,6 +27,8 @@ import {
   insertReturning,
   insertIgnore,
   ensureUser,
+  findUserByEmail,
+  loginLink,
   storageList,
   storageDownloadUrl,
   storageRemove,
@@ -35,7 +37,7 @@ import {
 } from './_lib/supabase-admin.js';
 import { newsletterMail, newsToken, newsUnsubscribeUrl, reminderMail, sendMail, sendMailBatch } from './_lib/mail.js';
 import { intakeMail } from './_lib/intake-mail.js';
-import { INTAKE_BUCKET, PACKAGES, FREE_INTRO, deliverLink, packageLabel } from './_lib/intake.js';
+import { INTAKE_BUCKET, PACKAGES, FREE_INTRO, FREE_GIVEN_OUTSIDE, deliverLink, packageLabel } from './_lib/intake.js';
 import { createHash, randomBytes } from 'node:crypto';
 import { siteOrigin } from './_lib/origin.js';
 import { stripe, hasStripe, PLAN_MONTHLY_EUR } from './_lib/stripe.js';
@@ -757,7 +759,7 @@ async function intakes(origin) {
   );
   // Gratis introductieplekken: goedgekeurd met prijs 0.
   const freeUsed = (rows || []).filter(r => r.approved_at && r.price_cents === 0).length;
-  return { intakes: out, free_left: Math.max(0, FREE_INTRO - freeUsed) };
+  return { intakes: out, free_left: Math.max(0, FREE_INTRO - FREE_GIVEN_OUTSIDE - freeUsed) };
 }
 
 // Goedkeuren: account van de aanvrager klaarzetten (zonder mail, zonder wachtwoord) en de betaallink mailen.
@@ -804,6 +806,70 @@ async function intakeFileUrl(id, name) {
   return { url: await storageDownloadUrl(INTAKE_BUCKET, `${intakeId(id)}/${file}`) };
 }
 
+// Het keukenteam (gedeelde map) van een aanlevering; bestaat het nog niet, dan nu aanmaken met de eigenaar erin.
+async function intakeMapId(row) {
+  if (row.shared_map_id) return row.shared_map_id;
+  const [map] = await insertReturning('shared_maps', [
+    { owner_id: row.owner_id, name: row.restaurant || row.name || 'Recepten' }
+  ]);
+  await insert('shared_map_members', { shared_map_id: map.id, user_id: row.owner_id, role: 'owner' });
+  await update('recipe_intakes', `id=eq.${row.id}`, { shared_map_id: map.id });
+  row.shared_map_id = map.id;
+  return map.id;
+}
+
+// Meekijken: de beheerder (en eventueel een extra bestaand account) komt als editor in het keukenteam, zodat
+// alles in de echte app nagekeken en bewerkt kan worden vóór het vrijgeven. Er worden geen accounts aangemaakt
+// en geen wachtwoorden aangeraakt. Vrijgeven (of "Stoppen met meekijken") haalt ze er weer uit.
+async function intakeHelpers(id, adminUser, extraEmail) {
+  const row = await getIntake(id);
+  if (!row.owner_id) throw fail('Keur de aanvraag eerst goed.');
+  if (!['betaald', 'ingediend', 'bezig'].includes(row.status)) throw fail('Meekijken kan pas na betaling.');
+  const users = [adminUser];
+  const extra = String(extraEmail || '')
+    .trim()
+    .toLowerCase();
+  if (extra) {
+    const u = await findUserByEmail(extra);
+    if (!u) throw fail(`Er is geen Savour-account met ${extra}.`);
+    users.push(u);
+  }
+  const mapId = await intakeMapId(row);
+  const ids = users.map(u => u.id).filter(uid => uid && uid !== row.owner_id);
+  if (ids.length)
+    await insertIgnore(
+      'shared_map_members',
+      ids.map(uid => ({ shared_map_id: mapId, user_id: uid, role: 'editor' })),
+      'shared_map_id,user_id'
+    );
+  const helpers = [...new Set([...(Array.isArray(row.helpers) ? row.helpers : []), ...ids])];
+  await update('recipe_intakes', `id=eq.${row.id}`, { helpers });
+  return { ok: true, helpers: helpers.length };
+}
+
+// Inloggen als eigenaar: alleen tijdens het inrichten (betaald, nog niet vrijgegeven). Een eenmalige link van een
+// uur, voor een privévenster; er wordt geen wachtwoord gezet of gewijzigd. Elke link komt in de serverlog.
+async function intakeOwnerLink(id, adminUser, origin) {
+  const row = await getIntake(id);
+  if (!row.owner_id || !row.email) throw fail('Keur de aanvraag eerst goed.');
+  if (!['betaald', 'ingediend', 'bezig'].includes(row.status))
+    throw fail('Inloggen als eigenaar kan alleen tijdens het inrichten (na betaling, vóór het vrijgeven).');
+  await intakeMapId(row);
+  console.info('Inloglink eigenaar import service', { intake: row.id, door: adminUser.id });
+  return { ok: true, link: await loginLink(row.email, origin) };
+}
+
+async function stopIntakeHelpers(row) {
+  const ids = (Array.isArray(row.helpers) ? row.helpers : []).filter(uid => uid && uid !== row.owner_id);
+  if (row.shared_map_id && ids.length)
+    await remove(
+      'shared_map_members',
+      `shared_map_id=eq.${row.shared_map_id}&user_id=in.(${ids.map(encodeURIComponent).join(',')})&role=neq.owner`
+    );
+  if (ids.length || (row.helpers || []).length) await update('recipe_intakes', `id=eq.${row.id}`, { helpers: [] });
+  return ids.length;
+}
+
 // Recepten (uit de lezer in /admin) in de organisatie zetten: eigendom van de eigenaar, in één gedeelde map
 // met de naam van het restaurant, met submappen volgens de mappenstructuur van de klant.
 async function importIntakeRecipes(id, recipes) {
@@ -813,15 +879,7 @@ async function importIntakeRecipes(id, recipes) {
   const list = (Array.isArray(recipes) ? recipes : []).slice(0, 100);
   if (!list.length) throw fail('Geen recepten om in te laden.');
 
-  let mapId = row.shared_map_id;
-  if (!mapId) {
-    const [map] = await insertReturning('shared_maps', [
-      { owner_id: row.owner_id, name: row.restaurant || row.name || 'Recepten' }
-    ]);
-    mapId = map.id;
-    await insert('shared_map_members', { shared_map_id: mapId, user_id: row.owner_id, role: 'owner' });
-    await update('recipe_intakes', `id=eq.${row.id}`, { shared_map_id: mapId });
-  }
+  const mapId = await intakeMapId(row);
   // Het teamabonnement van de klant hoort bij deze gedeelde map.
   if (row.organization_id)
     await update('organizations', `id=eq.${row.organization_id}`, { shared_map_id: mapId }).catch(() => null);
@@ -914,6 +972,8 @@ async function releaseIntake(id, origin) {
   if (!org || !['active', 'trialing'].includes(org.status))
     throw fail('De organisatie is (nog) niet actief: is de betaling verwerkt?');
   const members = (row.members || []).slice(0, Math.max(0, (org.seats || 5) - 1));
+  // Eerst de meekijkers eruit (de beheerder hoort niet in het team van de klant).
+  await stopIntakeHelpers(row);
 
   for (const m of members) {
     const user = await ensureUser(m.email);
@@ -948,6 +1008,7 @@ async function releaseIntake(id, origin) {
 
 async function deleteIntake(id) {
   const row = await getIntake(id);
+  await stopIntakeHelpers(row);
   await wipeIntake(row);
   await remove('recipe_intakes', `id=eq.${row.id}`);
   return { ok: true };
@@ -988,7 +1049,9 @@ async function overview(user, ownVisitor) {
     rpc('savour_admin_user_stats', {}),
     openAiCostsThisMonth(),
     stripeRevenue30Days(),
-    select('shared_maps', 'select=id,name,owner_id').catch(() => select('shared_maps', 'select=owner_id').catch(() => [])),
+    select('shared_maps', 'select=id,name,owner_id').catch(() =>
+      select('shared_maps', 'select=owner_id').catch(() => [])
+    ),
     select('folders', 'select=user_id').catch(() => []),
     rpc('savour_admin_login_counts', {}).catch(() => null),
     // AI-imports over alle maanden, en accountactiviteit (supabase/2026-11-10-accountactiviteit.sql).
@@ -2661,6 +2724,12 @@ export default async function handler(req, res) {
     if (action === 'import_intake')
       return res.status(200).json(await importIntakeRecipes(req.body?.id, req.body?.recipes));
     if (action === 'release_intake') return res.status(200).json(await releaseIntake(req.body?.id, siteOrigin(req)));
+    if (action === 'intake_helpers')
+      return res.status(200).json(await intakeHelpers(req.body?.id, user, req.body?.extra_email));
+    if (action === 'intake_owner_link')
+      return res.status(200).json(await intakeOwnerLink(req.body?.id, user, siteOrigin(req)));
+    if (action === 'intake_helpers_stop')
+      return res.status(200).json({ ok: true, removed: await stopIntakeHelpers(await getIntake(req.body?.id)) });
     if (action === 'delete_intake') return res.status(200).json(await deleteIntake(req.body?.id));
     if (action === 'confirm_account' && userId) return res.status(200).json(await confirmAccount(userId));
     if (action === 'delete_account' && userId) return res.status(200).json(await deleteAccount(userId, user));
