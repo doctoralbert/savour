@@ -95,6 +95,132 @@ function werkvloerRecipes(m = werkvloerTeam()) {
   return m ? (m.recipeIds || []).map(rid => findRecipe(rid)).filter(Boolean) : [];
 }
 
+// ---- Logo van de zaak bovenaan de werkvloer ----
+// Het logo is hetzelfde als op de prints (Instellingen → Logo op prints, savour_print_brand). De eigenaar kiest bij het
+// keukenteam (Instellingen → Logo op de werkvloer) hoe groot het staat, waar in het kader en op welke achtergrond;
+// dat staat in shared_maps.settings.floorLogo. Zonder logo blijft de gewone fotoband.
+const teamLogoCache = {};
+async function loadTeamLogo(m) {
+  if (!m) return '';
+  const key = String(m.id);
+  if (key in teamLogoCache) return teamLogoCache[key];
+  const brand = demoMode ? printBrandOwn || null : await fetchPrintBrand(m.id);
+  teamLogoCache[key] = brand?.logo || '';
+  return teamLogoCache[key];
+}
+function teamLogoPos(m) {
+  const p = { x: 50, y: 50, zoom: 100, bg: 'dark', ...(m?.settings?.floorLogo || {}) };
+  const num = (v, lo, hi, d) => (Number.isFinite(Number(v)) ? Math.min(hi, Math.max(lo, Number(v))) : d);
+  return {
+    x: num(p.x, 0, 100, 50),
+    y: num(p.y, 0, 100, 50),
+    zoom: num(p.zoom, 40, 250, 100),
+    bg: ['dark', 'light'].includes(p.bg) ? p.bg : 'dark'
+  };
+}
+// Het kader met het logo, zoals het op de werkvloer staat (ook gebruikt voor het voorbeeld bij de instellingen).
+function teamLogoFrameHtml(logo, pos, id = '') {
+  const style = `object-position:${pos.x}% ${pos.y}%;transform-origin:${pos.x}% ${pos.y}%;transform:scale(${pos.zoom / 100})`;
+  return `<div class="floor-logo floor-logo-${pos.bg}"${id ? ` id="${esc(id)}"` : ''}>${logo ? `<img src="${esc(logo)}" alt="" style="${style}">` : ''}</div>`;
+}
+// De kop van "Alle recepten" op de werkvloer: groot logo en korte uitleg (js/features/library.js).
+function renderWerkvloerHead(floor) {
+  const head = document.querySelector('#recipes .recipe-page-head');
+  if (!head) return;
+  let intro = $('werkvloerIntro');
+  let slot = $('werkvloerLogo');
+  if (!floor) {
+    head.classList.remove('werkvloer-head', 'has-floor-logo');
+    intro?.remove();
+    slot?.remove();
+    return;
+  }
+  head.classList.add('werkvloer-head');
+  if (!intro) {
+    intro = document.createElement('p');
+    intro.id = 'werkvloerIntro';
+    intro.className = 'muted werkvloer-intro';
+    $('recipeCount')?.after(intro);
+  }
+  intro.textContent = t('Hier staan alle recepten van de zaak. Zoek op naam of kies een categorie.');
+  const logo = teamLogoCache[String(floor.id)];
+  if (logo === undefined) {
+    loadTeamLogo(floor).then(() => werkvloerTeam() === floor && renderWerkvloerHead(floor));
+    return;
+  }
+  head.classList.toggle('has-floor-logo', !!logo);
+  if (!logo) return slot?.remove();
+  if (!slot) {
+    slot = document.createElement('div');
+    slot.id = 'werkvloerLogo';
+    slot.className = 'werkvloer-logo-slot';
+    head.append(slot);
+  }
+  slot.innerHTML = teamLogoFrameHtml(logo, teamLogoPos(floor));
+}
+
+// Instellingen van het keukenteam: logo op de werkvloer, met een voorbeeld van de kop zoals de medewerker hem ziet.
+function teamFloorLogoHtml(m) {
+  const mid = escJs(m.id);
+  const pos = teamLogoPos(m);
+  const logo = teamLogoCache[String(m.id)];
+  if (logo === undefined) {
+    loadTeamLogo(m).then(() => {
+      const host = $(`teamFloorLogo-${m.id}`);
+      if (host) host.outerHTML = teamFloorLogoHtml(m);
+    });
+  }
+  const title = `<div><b>${esc(t('Logo op de werkvloer'))}</b><span class="muted">${esc(t('Je logo staat groot bovenaan de recepten van je medewerkers. Schuif het op de juiste plek; het voorbeeld laat zien hoe het eruitziet.'))}</span>`;
+  if (!logo)
+    return `<div class="team-setting team-setting-wide" id="teamFloorLogo-${esc(m.id)}">${title}${logo === undefined ? '' : `<span class="muted">${esc(t('Stel eerst een logo in bij Logo op prints.'))}</span>`}</div>${logo === undefined ? '' : `<button class="btn" onclick="go('settings');showSettingsTab('logo')">${esc(t('Logo instellen'))}</button>`}</div>`;
+  const range = (key, label, min, max) =>
+    `<label class="floor-logo-range"><span>${esc(t(label))}</span><input type="range" min="${min}" max="${max}" value="${pos[key]}" data-floor-logo="${key}" oninput="previewTeamFloorLogo('${mid}')"></label>`;
+  const bg = ['dark', 'light']
+    .map(
+      b =>
+        `<button type="button" class="${pos.bg === b ? 'is-on' : ''}" data-floor-bg="${b}" onclick="setTeamFloorLogoBg('${mid}', '${b}')">${esc(t(b === 'dark' ? 'Donker' : 'Licht'))}</button>`
+    )
+    .join('');
+  return `<div class="team-setting team-setting-wide" id="teamFloorLogo-${esc(m.id)}">${title}<div class="floor-logo-editor"><div class="floor-logo-preview" aria-label="${esc(t('Voorbeeld'))}"><div class="floor-logo-preview-text"><b translate="no">${esc(m.name)} ${esc(t('recepten'))}</b><small>${esc(t('Hier staan alle recepten van de zaak. Zoek op naam of kies een categorie.'))}</small></div>${teamLogoFrameHtml(logo, pos, `teamFloorLogoFrame-${m.id}`)}</div><div class="floor-logo-controls">${range('zoom', 'Grootte', 40, 250)}${range('x', 'Links – rechts', 0, 100)}${range('y', 'Boven – onder', 0, 100)}<div class="floor-logo-bg"><span>${esc(t('Achtergrond'))}</span><div class="mep-modes">${bg}</div></div><div class="actions"><button type="button" class="btn small" onclick="centerTeamFloorLogo('${mid}')">${esc(t('In het midden'))}</button><button type="button" class="btn small gold" onclick="saveTeamFloorLogo('${mid}')">${esc(t('Opslaan'))}</button></div></div></div></div></div>`;
+}
+// Wat er nu in de schuifjes staat (nog niet bewaard).
+function teamFloorLogoDraft(id) {
+  const host = $(`teamFloorLogo-${id}`);
+  const m = findSharedMap(id);
+  if (!host || !m) return null;
+  const pos = teamLogoPos(m);
+  host.querySelectorAll('[data-floor-logo]').forEach(i => (pos[i.dataset.floorLogo] = Number(i.value)));
+  pos.bg = host.querySelector('[data-floor-bg].is-on')?.dataset.floorBg || pos.bg;
+  return pos;
+}
+function previewTeamFloorLogo(id) {
+  const pos = teamFloorLogoDraft(id);
+  const frame = $(`teamFloorLogoFrame-${id}`);
+  if (!pos || !frame) return;
+  frame.className = `floor-logo floor-logo-${pos.bg}`;
+  const img = frame.querySelector('img');
+  if (img) {
+    img.style.objectPosition = `${pos.x}% ${pos.y}%`;
+    img.style.transformOrigin = `${pos.x}% ${pos.y}%`;
+    img.style.transform = `scale(${pos.zoom / 100})`;
+  }
+}
+function setTeamFloorLogoBg(id, bg) {
+  $(`teamFloorLogo-${id}`)
+    ?.querySelectorAll('[data-floor-bg]')
+    .forEach(b => b.classList.toggle('is-on', b.dataset.floorBg === bg));
+  previewTeamFloorLogo(id);
+}
+function centerTeamFloorLogo(id) {
+  const host = $(`teamFloorLogo-${id}`);
+  host?.querySelectorAll('[data-floor-logo="x"], [data-floor-logo="y"]').forEach(i => (i.value = 50));
+  previewTeamFloorLogo(id);
+}
+async function saveTeamFloorLogo(id) {
+  const pos = teamFloorLogoDraft(id);
+  if (pos) await setTeamSetting(id, 'floorLogo', pos);
+}
+
 // Schermen die een werkvloer-lid ziet (hetzelfde menu als gewoon Savour, js/features/app-menu.js); toevoegen,
 // bewerken, beheren en Savour Pro openen de recepten van de zaak. Allergenen en Foodcost (ingrediëntenlijst, prijzen)
 // horen bij de eigenaar en zijn er op de werkvloer niet. Geeft true als go() moet stoppen.
@@ -918,6 +1044,7 @@ function teamSettingsHtml(m, photoInput) {
       ? `<div class="team-setting"><div><b>Uitnodigingslink</b><span class="muted sharelink">https://savour.page/join/${esc(m.publicKey)}</span></div><button class="btn" onclick="inviteShared('${mid}')">Link delen</button></div>`
       : '') +
     `<div class="team-setting"><div><b>Logo op prints</b><span class="muted">Het logo van je zaak bovenaan elke print, voor het hele team.</span><label class="print-option" data-team-logo-row="${esc(m.id)}" hidden><input type="checkbox" data-team-logo="${esc(m.id)}" onchange="setTeamPrintLogo('${mid}', this.checked, this)"><span>Logo op de prints van dit keukenteam</span></label></div><button class="btn" onclick="go('settings');showSettingsTab('logo')">Logo instellen</button></div>` +
+    teamFloorLogoHtml(m) +
     `<div id="teamSettingsExtra-${esc(m.id)}">${teamSettingsExtraHtml(m)}</div>` +
     teamProSettingHtml(m) +
     `<div class="team-setting danger"><div><b>Keukenteam verwijderen</b><span class="muted">Alle recepten en mappen van dit keukenteam worden voor iedereen verwijderd.</span></div><button class="btn danger-action" onclick="deleteSharedMap('${mid}')">Verwijderen</button></div>` +

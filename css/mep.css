@@ -339,14 +339,14 @@ input.mep-sec-name:focus {
   border-color: var(--sv-line);
   background: var(--sv-surface-2);
 }
-.mep-item-new .btn {
-  white-space: nowrap;
+/* Zodra je in de lege regel typt, is het een gewone regel (bewaard door saveMepNewRow) en staat eronder een nieuwe. */
+.mep-item-new.is-started {
+  border-bottom: 1px solid var(--sv-line);
+  padding-top: 3px;
 }
-.mep-item-new .btn svg {
-  width: 15px;
-  height: 15px;
-  margin-right: 4px;
-  vertical-align: -3px;
+.mep-item-new.is-started input:not(:focus) {
+  border-color: transparent;
+  background: transparent;
 }
 .mep-item-name {
   font-weight: 500;
@@ -470,10 +470,6 @@ input.mep-sec-name:focus {
   .mep-item-tools {
     grid-column: 2;
   }
-  .mep-item-new .btn {
-    grid-column: 1 / -1;
-    justify-content: center;
-  }
   .mep-add-section {
     flex-direction: column;
   }
@@ -518,6 +514,10 @@ input.mep-sec-name:focus {
 .mep-modes button.is-on {
   background: var(--sv-gold);
   color: var(--sv-on-gold);
+}
+/* De knopjes even rond als het kader eromheen (de algemene knopregel in css/site.css maakt ze anders hoekig). */
+#appShell .mep-modes button {
+  border-radius: 999px !important;
 }
 
 /* Het A4-blad: altijd wit papier met zwarte letters, zoals het uit de printer komt. */

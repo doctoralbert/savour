@@ -84,8 +84,9 @@ const EMPTY_PLAN = {
 // Status van de ingelogde gebruiker; geladen in loadPlanState().
 let savourPlan = { ...EMPTY_PLAN };
 
+// Een werkvloer-account hoort bij een zaak met Savour Pro: het krijgt nooit een Pro-melding (js/features/shared-maps.js).
 function isPro() {
-  return !!savourPlan.pro;
+  return !!savourPlan.pro || isWerkvloer();
 }
 
 // Hoeveel eigen recepten mag deze gebruiker nog toevoegen? Infinity met betaald Pro (niet in de proefperiode).
