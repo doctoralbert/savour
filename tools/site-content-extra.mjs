@@ -74,7 +74,7 @@ export const EXTRA_LANGS = {
       soonLink: 'Was kommt',
       priceTitle: 'Kostenlos starten',
       price:
-        'Bis zu 100 Rezepte kostenlos, mit dem Savour-Leser für Word, PDF und Text. Savour Pro kostet 2,99 € pro Monat, 8,49 € pro 3 Monate oder 29,99 € pro Jahr: unbegrenzt Rezepte, KI für handschriftliche Notizen und Fotos, Allergene pro Rezept und eigene Küchenteams. Mit einem Teamabo hat deine ganze Küche Pro, ab 1,20 € pro Person.',
+        'Bis zu 100 Rezepte kostenlos, mit dem Savour-Leser für Word, PDF und Text. Savour Pro kostet 2,99 € pro Monat, 8,49 € pro 3 Monate oder 29,99 € pro Jahr: unbegrenzt Rezepte, KI für handschriftliche Notizen und Fotos, Allergene pro Rezept und eigene Küchenteams. Mit Savour Business hat deine ganze Küche Pro, ab 1,20 € pro Person.',
       priceLink: 'Preise ansehen',
       faqTitle: 'Fragen zu Savour',
       faq: [

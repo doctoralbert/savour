@@ -30,19 +30,20 @@ export const pages = {
       ],
       ['La semana de prueba', 'Las cuentas nuevas reciben 7 días de Savour Pro gratis, sin datos de pago. También en la prueba guardas hasta 100 recetas.'],
       ['Pagar', 'Pagas con iDEAL, tarjeta, Apple Pay, Google Pay o PayPal. En los pagos mensuales y trimestrales se suman 0,29 € de gastos de transacción por pago, en una línea aparte de la factura; en el plan anual no. Si ya tienes una suscripción, mantienes tu precio antiguo. No se cobra IVA (régimen neerlandés de pequeñas empresas). Cancela cuando quieras; mantienes Pro hasta el final del periodo pagado.'],
-      ['Para toda una cocina', 'Si todos en tu cocina necesitan Pro, elige una [organización](#organisatie). Todos los precios están en [Savour Pro](/savour-pro).']
+      ['Para toda una cocina', 'Si todos en tu cocina necesitan Pro, elige [Savour Empresa](#organisatie). Todos los precios están en [Savour Pro](/savour-pro).']
     ]
   },
   organisatie: {
     slug: 'es/manual-suscripcion-de-organizacion',
-    menu: 'Organizaciones: Pro para toda la cocina',
-    title: 'Suscripción de organización: Savour Pro para toda tu cocina | Manual',
-    desc: 'Savour para toda una cocina: organizaciones de 5, 10 o 25 personas, todas con Savour Pro. Cómo invitar a tu equipo y gestionar las plazas.',
+    menu: 'Savour Empresa: Pro para toda la cocina',
+    title: 'Savour Empresa: Savour Pro para toda tu cocina | Manual',
+    desc: 'Savour para toda una cocina: Savour Empresa para 5, 10 o 25 personas, todas con Savour Pro. Cómo invitar a tu equipo y gestionar las plazas.',
     lead: 'Savour Pro para todos en tu cocina, con una sola suscripción.',
     sections: [
-      ['Qué es', 'Con una organización todos en tu equipo tienen Savour Pro. Hay suscripciones para 5, 10 o 25 personas: 8,99 €, 14,99 € o 29,99 € al mes, 25,49 €, 42,49 € o 84,99 € cada 3 meses, o 89,99 €, 149,99 € o 299,99 € al año.'],
-      ['Configurarla', 'Elige una organización en la página [Savour Pro](/savour-pro) o ve a Mi cuenta → Savour Pro. Invita allí a tu equipo a las plazas.'],
-      ['Organización o equipo de cocina', 'Una organización trata de quién tiene Pro. Un [equipo de cocina](#keukenteams) trata de qué recetas compartís. Para un equipo que comparte recetas basta un propietario con Pro; con una organización todos pueden además leer fotos, crear equipos e imprimir con logo.']
+      ['Qué es', 'Con Savour Empresa todos en tu equipo tienen Savour Pro. Hay suscripciones para 5, 10 o 25 personas: 8,99 €, 14,99 € o 29,99 € al mes, 25,49 €, 42,49 € o 84,99 € cada 3 meses, o 89,99 €, 149,99 € o 299,99 € al año.'],
+      ['Configurarla', 'Elige Savour Empresa en la página [Savour Pro](/savour-pro) o ve a Mi cuenta → Savour Pro. Invita allí a tu equipo a las plazas.'],
+      ['Savour Empresa o equipo de cocina', 'Savour Empresa trata de quién tiene Pro. Un [equipo de cocina](#keukenteams) trata de qué recetas compartís. Para un equipo que comparte recetas basta un propietario con Pro; con Savour Empresa todos pueden además leer fotos, crear equipos e imprimir con logo.'],
+      ['Cuentas de personal', 'Con un plan anual Savour Empresa creas tú mismo cuentas para empleados que solo necesitan ver las recetas del negocio, también solo con nombre de usuario. Ver [Cuentas de personal](/es/cuentas-de-personal).']
     ]
   },
   'abonnement-beheren': {
@@ -52,7 +53,7 @@ export const pages = {
     desc: 'Así gestionas tu suscripción en Savour: contratar Pro, mensual o anual, datos de pago y facturas, y el logo de tus impresiones.',
     lead: 'Todo sobre tu suscripción en un sitio: Mi cuenta → Savour Pro.',
     sections: [
-      ['Dónde', 'Ve a Mi cuenta → Savour Pro. Ahí ves si tienes Savour Pro, una semana de prueba o una organización, y hasta cuándo.'],
+      ['Dónde', 'Ve a Mi cuenta → Savour Pro. Ahí ves si tienes Savour Pro, una semana de prueba o Savour Empresa, y hasta cuándo.'],
       ['Contratar Pro', 'Elige Savour Pro mensual, trimestral o anual y paga con iDEAL, tarjeta, Apple Pay, Google Pay o PayPal. Tienes Pro justo después de pagar.'],
       ['Cambios y facturas', 'Elige «Gestionar suscripción» en Savour Pro. Ahí cambias tus datos de pago, ves tus facturas y cancelas.'],
       ['Logo en las impresiones', 'El [logo de tus impresiones](#printen-logo) lo configuras en la pestaña «Logo en las impresiones».']

@@ -1903,3 +1903,12 @@ body.savour-light .pp .pp-save,
 body.savour-light .pp-period em {
   color: #8f6f33;
 }
+/* Bekijk als medewerker: balk bovenin (css/app-style.css) */
+body.savour-light .werkvloer-preview-bar {
+  background: #fbf3e2;
+  color: #3a2e18;
+  border-bottom-color: rgba(166, 128, 52, 0.45);
+}
+body.savour-light .werkvloer-preview-bar b {
+  color: #8a6420;
+}

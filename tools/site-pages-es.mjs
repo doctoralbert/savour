@@ -15,7 +15,7 @@ export const ES = {
   legacy: {
     pro: {
       slug: 'es/precios',
-      title: 'Precios — Savour Pro y planes de equipo',
+      title: 'Precios — Savour Pro y planes Savour Empresa',
       h1: 'Precios',
       desc: 'Empieza gratis con hasta 100 recetas. Savour Pro desde 2,99 € al mes: recetas ilimitadas, IA para notas a mano y equipos de cocina. También para equipos.'
     },
@@ -32,12 +32,12 @@ export const ES = {
     contact: {
       slug: 'es/contacto',
       title: 'Contacto — Savour',
-      desc: '¿Preguntas sobre Savour, la gestión de recetas de tu restaurante o un plan de equipo? Escríbenos con el formulario o a contact@savour.page.'
+      desc: '¿Preguntas sobre Savour, la gestión de recetas de tu restaurante o Savour Empresa? Escríbenos con el formulario o a contact@savour.page.'
     },
     terms: {
       slug: 'es/terminos',
       title: 'Términos y condiciones — Savour',
-      desc: 'Los términos y condiciones de Savour: cuenta gratuita, Savour Pro, planes de equipo, cancelación y derecho de desistimiento.'
+      desc: 'Los términos y condiciones de Savour: cuenta gratuita, Savour Pro, planes Savour Empresa, cancelación y derecho de desistimiento.'
     },
     privacy: {
       slug: 'es/privacidad',
@@ -281,7 +281,7 @@ export const ES = {
         ],
         [
           'Gente nueva al día más rápido',
-          'Becarios y cocineros nuevos leen cómo se hacen las cosas aquí, en lugar de preguntar durante el servicio. Ser miembro de un equipo de cocina es gratis; con un plan de equipo todos tienen Savour Pro.'
+          'Becarios y cocineros nuevos leen cómo se hacen las cosas aquí, en lugar de preguntar durante el servicio. Ser miembro de un equipo de cocina es gratis; con Savour Empresa todos tienen Savour Pro.'
         ]
       ]
     }
@@ -686,7 +686,7 @@ export const ES = {
         ],
         [
           'Lo que cuesta',
-          'Ser miembro de un equipo de cocina es gratis: consultas, imprimes y escalas. Crear tú un equipo, y añadir o editar recetas, forma parte de Savour Pro. Con un plan de equipo todos en tu cocina tienen Pro.'
+          'Ser miembro de un equipo de cocina es gratis: consultas, imprimes y escalas. Crear tú un equipo, y añadir o editar recetas, forma parte de Savour Pro. Con Savour Empresa todos en tu cocina tienen Pro.'
         ]
       ],
       outro: 'Las equipos de cocina con roles están en Savour en «Equipos de cocina».'
@@ -941,7 +941,7 @@ export const ES = {
         ],
         [
           'Para todo el equipo',
-          'Con un plan de equipo, el logo del propietario vale para todo el equipo. Así todos imprimen con el mismo estilo, imprima quien imprima. En un equipo de cocina se usa el logo del restaurante que la gestiona.'
+          'Con Savour Empresa, el logo del propietario vale para todo el equipo. Así todos imprimen con el mismo estilo, imprima quien imprima. En un equipo de cocina se usa el logo del restaurante que la gestiona.'
         ],
         [
           'Una carpeta entera como libro',

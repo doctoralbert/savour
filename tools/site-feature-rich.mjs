@@ -491,7 +491,7 @@ export const FEATURE_RICH = {
       faq: [
         [
           'Moeten alle leden Savour Pro hebben?',
-          'Nee. Lid zijn is gratis: je bekijkt, print en rekent om. Een keukenteam maken, en recepten toevoegen of bewerken, gaat met Savour Pro. Met een teamabonnement krijgt iedereen in het team Pro.'
+          'Nee. Lid zijn is gratis: je bekijkt, print en rekent om. Een keukenteam maken, en recepten toevoegen of bewerken, gaat met Savour Pro. Met Savour Zakelijk krijgt iedereen in het team Pro.'
         ],
         [
           'Hoe nodig ik iemand uit?',
@@ -507,7 +507,7 @@ export const FEATURE_RICH = {
         ],
         [
           'Kan een medewerker alleen de recepten zien die ik kies?',
-          'Ja. Met een werkvloer-account maak je zelf een account voor een medewerker, ook met alleen een inlognaam. Die ziet alleen de recepten van je keukenteam en kan omrekenen en printen, maar niets veranderen. De omrekenknoppen stel je in voor je zaak, bijvoorbeeld in je eigen batchgroottes. [Over werkvloer-accounts](@post:en/blog/shop-floor-accounts).'
+          'Ja. Met een werkvloer-account maak je zelf een account voor een medewerker, ook met alleen een inlognaam. Die ziet alleen de recepten van je keukenteam en kan omrekenen en printen, maar niets veranderen. De omrekenknoppen stel je in voor je zaak, bijvoorbeeld in je eigen batchgroottes. Werkvloer-accounts horen bij een jaarabonnement Savour Zakelijk. [Over werkvloer-accounts](@feature:werkvloer).'
         ],
         [
           'Werkt het ook zonder wifi?',
@@ -554,7 +554,7 @@ export const FEATURE_RICH = {
         ],
         [
           'Can a staff member see only the recipes I choose?',
-          "Yes. With a shop floor account you create an account for a staff member yourself, even with just a username. They only see your kitchen team's recipes and can scale and print, but not change anything. You set the scaling buttons for your business, for example in your own batch sizes. [About shop floor accounts](@post:en/blog/shop-floor-accounts)."
+          "Yes. With a shop floor account you create an account for a staff member yourself, even with just a username. They only see your kitchen team's recipes and can scale and print, but not change anything. You set the scaling buttons for your business, for example in your own batch sizes. Shop floor accounts come with a yearly Savour Business plan. [About shop floor accounts](@feature:werkvloer)."
         ],
         [
           'Does it work without wifi?',
@@ -585,7 +585,7 @@ export const FEATURE_RICH = {
       faq: [
         [
           'Brauchen alle Mitglieder Savour Pro?',
-          'Nein. Mitglied sein ist kostenlos: Du siehst an, druckst und rechnest um. Ein Küchenteam erstellen und Rezepte hinzufügen oder bearbeiten geht mit Savour Pro. Mit einem Teamabo bekommt jeder im Team Pro.'
+          'Nein. Mitglied sein ist kostenlos: Du siehst an, druckst und rechnest um. Ein Küchenteam erstellen und Rezepte hinzufügen oder bearbeiten geht mit Savour Pro. Mit Savour Business bekommt jeder im Team Pro.'
         ],
         [
           'Wie lade ich jemanden ein?',
@@ -601,7 +601,7 @@ export const FEATURE_RICH = {
         ],
         [
           'Kann ein Mitarbeiter nur die Rezepte sehen, die ich auswähle?',
-          'Ja. Mit einem Mitarbeiterkonto legst du selbst ein Konto an, auch nur mit Benutzernamen. Der Mitarbeiter sieht nur die Rezepte deines Küchenteams und kann umrechnen und drucken, aber nichts ändern. Die Umrechnungstasten stellst du für deinen Betrieb ein, etwa in deinen eigenen Chargengrößen. [Über Mitarbeiterkonten](@post:en/blog/shop-floor-accounts).'
+          'Ja. Mit einem Mitarbeiterkonto legst du selbst ein Konto an, auch nur mit Benutzernamen. Der Mitarbeiter sieht nur die Rezepte deines Küchenteams und kann umrechnen und drucken, aber nichts ändern. Die Umrechnungstasten stellst du für deinen Betrieb ein, etwa in deinen eigenen Chargengrößen. Mitarbeiterkonten gehören zu einem Jahres-Abo Savour Business. [Über Mitarbeiterkonten](@feature:werkvloer).'
         ],
         [
           'Geht das auch ohne WLAN?',
@@ -648,7 +648,7 @@ export const FEATURE_RICH = {
         ],
         [
           '¿Puede un empleado ver solo las recetas que yo elijo?',
-          'Sí. Con una cuenta de personal creas tú mismo una cuenta para un empleado, también solo con nombre de usuario. Solo ve las recetas de tu equipo de cocina y puede escalar e imprimir, pero no cambiar nada. Los botones de escalado los configuras para tu negocio, por ejemplo en tus propios tamaños de lote. [Sobre las cuentas de personal](@post:en/blog/shop-floor-accounts).'
+          'Sí. Con una cuenta de personal creas tú mismo una cuenta para un empleado, también solo con nombre de usuario. Solo ve las recetas de tu equipo de cocina y puede escalar e imprimir, pero no cambiar nada. Los botones de escalado los configuras para tu negocio, por ejemplo en tus propios tamaños de lote. Las cuentas de personal van con un plan anual Savour Empresa. [Sobre las cuentas de personal](@feature:werkvloer).'
         ],
         [
           '¿Funciona también sin wifi?',
@@ -695,7 +695,7 @@ export const FEATURE_RICH = {
         ],
         [
           'Un collaborateur peut-il voir uniquement les recettes que je choisis ?',
-          'Oui. Avec un compte du personnel, tu crées toi-même un compte pour un collaborateur, même avec un simple nom d’utilisateur. Il ne voit que les recettes de ton équipe de cuisine et peut convertir et imprimer, mais rien modifier. Tu règles les boutons de conversion pour ton établissement, par exemple dans tes propres tailles de lot. [Les comptes du personnel](@post:en/blog/shop-floor-accounts).'
+          'Oui. Avec un compte du personnel, tu crées toi-même un compte pour un collaborateur, même avec un simple nom d’utilisateur. Il ne voit que les recettes de ton équipe de cuisine et peut convertir et imprimer, mais rien modifier. Tu règles les boutons de conversion pour ton établissement, par exemple dans tes propres tailles de lot. Les comptes du personnel font partie d’un abonnement annuel Savour Entreprise. [Les comptes du personnel](@feature:werkvloer).'
         ],
         [
           'Ça marche aussi sans wifi ?',
@@ -1571,7 +1571,7 @@ export const FEATURE_RICH = {
       faq: [
         [
           'Wat kost een keukenteam?',
-          'Lid zijn is gratis. Het team zelf maak je met Savour Pro. Met een teamabonnement voor 5, 10 of 25 mensen (€8,99, €14,99 of €29,99 per maand) krijgt iedereen in het team Pro.'
+          'Lid zijn is gratis. Het team zelf maak je met Savour Pro. Met Savour Zakelijk voor 5, 10 of 25 mensen (€8,99, €14,99 of €29,99 per maand) krijgt iedereen in het team Pro.'
         ],
         [
           'Heeft iedereen een account nodig?',
@@ -1657,7 +1657,7 @@ export const FEATURE_RICH = {
       faq: [
         [
           'Was kostet ein Küchenteam?',
-          'Mitglied sein ist kostenlos. Das Team selbst erstellst du mit Savour Pro. Mit einem Teamabo für 5, 10 oder 25 Personen (8,99 €, 14,99 € oder 29,99 € pro Monat) bekommt jeder im Team Pro.'
+          'Mitglied sein ist kostenlos. Das Team selbst erstellst du mit Savour Pro. Mit Savour Business für 5, 10 oder 25 Personen (8,99 €, 14,99 € oder 29,99 € pro Monat) bekommt jeder im Team Pro.'
         ],
         [
           'Braucht jeder ein Konto?',

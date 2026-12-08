@@ -878,11 +878,11 @@ function renderAdminIntake(i, isOpen) {
     const price =
       i.package_cents == null
         ? `<label>Prijs import service (€)<input id="intakePrice${id}" type="number" min="0" step="0.01" placeholder="bijv. 250"></label>`
-        : `<p class="admin-panel-note">Prijs volgens pakket: <b>${adminEuro(i.package_cents)}</b> + teamabonnement.</p>`;
+        : `<p class="admin-panel-note">Prijs volgens pakket: <b>${adminEuro(i.package_cents)}</b> + abonnement Savour Zakelijk.</p>`;
     const free = `<label class="admin-check"><input type="checkbox" id="intakeFree${id}"${adminIntakeFreeLeft ? '' : ' disabled'}> Gratis inladen (introductie, nog ${adminIntakeFreeLeft} van 5 plekken)</label>`;
     step = `<div class="admin-intake-step">${price}${free}<div class="admin-message-actions"><button class="admin-refresh" onclick="adminApproveIntake(${id})">Goedkeuren en betaallink mailen</button>${i.status === 'aanvraag' ? `<button class="admin-ghost admin-danger" onclick="adminRejectIntake(${id})">Afwijzen</button>` : ''}</div></div>`;
   } else if (i.status === 'goedgekeurd')
-    step = `<p class="admin-panel-note">Goedgekeurd op ${adminFormatDate(i.approved_at)} voor ${adminEuro(i.price_cents)} + teamabonnement. De klant heeft de betaallink per mail.</p><div class="admin-intake-link"><input readonly value="${adminEscape(i.link)}" onclick="this.select()"><button class="admin-ghost" onclick="adminCopyIntakeLink(${id})">Kopieer link</button><button class="admin-ghost" onclick="adminApproveIntake(${id}, true)">Mail opnieuw sturen</button></div>`;
+    step = `<p class="admin-panel-note">Goedgekeurd op ${adminFormatDate(i.approved_at)} voor ${adminEuro(i.price_cents)} + abonnement Savour Zakelijk. De klant heeft de betaallink per mail.</p><div class="admin-intake-link"><input readonly value="${adminEscape(i.link)}" onclick="this.select()"><button class="admin-ghost" onclick="adminCopyIntakeLink(${id})">Kopieer link</button><button class="admin-ghost" onclick="adminApproveIntake(${id}, true)">Mail opnieuw sturen</button></div>`;
   else if (i.status === 'betaald')
     step = `<p class="admin-panel-note">Betaald op ${adminFormatDate(i.paid_at)}. De klant kan nu aanleveren via zijn link.</p>`;
   else if (['ingediend', 'bezig'].includes(i.status)) step = renderAdminIntakeImport(i);
@@ -912,12 +912,12 @@ function renderAdminIntakeImport(i) {
   const drafts = adminIntakeDrafts[id];
   const done = Number(i.imported_count) || 0;
   const head = `<p class="admin-panel-note">${done ? `${done} recepten staan al in het keukenteam. ` : ''}Lees de bestanden in met de Savour-lezer, kijk elk recept na en laad ze in het keukenteam “${adminEscape(i.restaurant || i.name || '')}” van de eigenaar.</p>`;
-  const actions = `<div class="admin-message-actions"><button class="admin-refresh" onclick="adminReadIntake(${id})">${drafts ? 'Opnieuw inlezen' : 'Recepten inlezen'}</button>${done ? `<button class="admin-refresh" onclick="adminReleaseIntake(${id})">Keukenteam vrijgeven</button>` : ''}</div>`;
+  const actions = `<div class="admin-message-actions"><button class="admin-refresh" onclick="adminReadIntake(${id})">${drafts ? 'Opnieuw inlezen' : 'Recepten inlezen'}</button><label class="admin-ghost admin-file-btn">Nagekeken bestand (JSON)<input type="file" accept=".json,application/json" hidden onchange="adminIntakeJson(${id}, this)"></label>${done ? `<button class="admin-refresh" onclick="adminReleaseIntake(${id})">Keukenteam vrijgeven</button>` : ''}</div>${renderAdminIntakeSetup(i)}`;
   if (!drafts) return head + actions;
   if (drafts.busy) return head + `<p class="admin-panel-note">${adminEscape(drafts.busy)}</p>`;
   const folders = adminIntakeFolders(i);
   const options = sel =>
-    ['', ...folders]
+    [...new Set(['', ...folders, sel || ''])]
       .map(
         f =>
           `<option value="${adminEscape(f)}"${f === sel ? ' selected' : ''}>${f ? adminEscape(f) : '(geen submap)'}</option>`
@@ -934,6 +934,91 @@ function renderAdminIntakeImport(i) {
     ? `<p class="admin-panel-note">Niet gelukt: ${drafts.failed.map(f => adminEscape(`${f.name} (${f.error})`)).join(', ')}</p>`
     : '';
   return `${head}${failed}<p class="admin-panel-note"><b>${drafts.list.length}</b> recepten gelezen, ${chosen} geselecteerd. Oranje = de lezer twijfelde: kijk die extra goed na.</p><ul class="admin-drafts">${rows}</ul><div class="admin-message-actions"><button class="admin-refresh" onclick="adminImportIntake(${id})">${chosen} recepten in het keukenteam laden</button><button class="admin-ghost" onclick="adminReadIntake(${id})">Opnieuw inlezen</button>${done ? `<button class="admin-refresh" onclick="adminReleaseIntake(${id})">Keukenteam vrijgeven</button>` : ''}</div>`;
+}
+
+// Inrichten vóór het vrijgeven: meekijken (als editor in het keukenteam, met je eigen account en eventueel een
+// tweede bestaand account) of eenmalig inloggen als de eigenaar (werkvloer-accounts, categorieën, omrekenknoppen).
+function renderAdminIntakeSetup(i) {
+  const id = Number(i.id);
+  const helpers = Array.isArray(i.helpers) ? i.helpers.length : 0;
+  const link = adminIntakeOwnerLinks[id];
+  return `<details class="admin-intake-setup"><summary>Inrichten en nakijken in de app</summary>
+<p class="admin-panel-note">${helpers ? `<b>${helpers}</b> ${helpers === 1 ? 'account kijkt' : 'accounts kijken'} mee als editor. ` : ''}Meekijken zet je eigen account (en eventueel een extra bestaand account) als editor in dit keukenteam: je ziet en bewerkt de recepten in de gewone app. Bij het vrijgeven gaan meekijkers er automatisch uit.</p>
+<div class="admin-message-actions"><input id="intakeHelper${id}" type="email" placeholder="Extra account (optioneel)" aria-label="Extra account"><button class="admin-refresh" onclick="adminIntakeHelpers(${id})">Meekijken en bewerken</button>${helpers ? `<button class="admin-ghost" onclick="adminIntakeHelpersStop(${id})">Stoppen met meekijken</button>` : ''}</div>
+<p class="admin-panel-note">Werkvloer-accounts, categorieën en omrekenknoppen kan alleen de eigenaar instellen. Inloggen als eigenaar geeft een eenmalige link (één uur geldig). Open die in een privévenster, zodat je eigen sessie blijft staan. Het wachtwoord van de klant verandert niet.</p>
+<div class="admin-message-actions"><button class="admin-ghost" onclick="adminIntakeOwnerLink(${id})">Inloggen als eigenaar</button></div>${link ? `<div class="admin-intake-link"><input readonly value="${adminEscape(link)}" onclick="this.select()"><button class="admin-ghost" onclick="navigator.clipboard?.writeText(this.previousElementSibling.value).then(() => toast('Link gekopieerd'))">Kopieer link</button></div>` : ''}
+</details>`;
+}
+const adminIntakeOwnerLinks = {};
+
+async function adminIntakeHelpers(id) {
+  try {
+    const d = await adminApi('intake_helpers', { id, extra_email: $(`intakeHelper${id}`)?.value || '' });
+    toast(
+      `Je kijkt mee als editor (${d.helpers} ${d.helpers === 1 ? 'account' : 'accounts'}). Open Keukenteams in de app.`
+    );
+  } catch (e) {
+    toast(e.message || 'Meekijken lukte niet');
+  }
+  await loadAdminIntakes();
+}
+
+async function adminIntakeHelpersStop(id) {
+  try {
+    await adminApi('intake_helpers_stop', { id });
+    toast('Meekijken gestopt');
+  } catch (e) {
+    toast(e.message || 'Stoppen lukte niet');
+  }
+  await loadAdminIntakes();
+}
+
+async function adminIntakeOwnerLink(id) {
+  if (
+    !(await askConfirm(
+      'Inloggen als eigenaar?\n\nJe krijgt een eenmalige link van één uur. Open hem in een privévenster en richt het account in. Gebruik dit alleen om in te richten waar de klant om vroeg.',
+      { confirmLabel: 'Link maken' }
+    ))
+  )
+    return;
+  try {
+    const d = await adminApi('intake_owner_link', { id });
+    adminIntakeOwnerLinks[id] = d.link;
+    renderAdminIntakes();
+  } catch (e) {
+    toast(e.message || 'Link maken lukte niet');
+  }
+}
+
+// Een bestand met nagekeken recepten (bijv. door Claude voorbereid): een lijst met title, yield, ingredients,
+// steps, folder en eventueel needsReview. Het komt in dezelfde nakijklijst als de lezer; er gaat nog niets in het team.
+async function adminIntakeJson(id, input) {
+  const file = input.files?.[0];
+  input.value = '';
+  if (!file) return;
+  try {
+    const raw = JSON.parse(await file.text());
+    const items = Array.isArray(raw) ? raw : Array.isArray(raw?.recipes) ? raw.recipes : [];
+    const lines = v => (Array.isArray(v) ? v : String(v || '').split('\n')).map(x => String(x).trim()).filter(Boolean);
+    const list = items
+      .filter(r => r && (r.title || lines(r.ingredients).length))
+      .map(r => ({
+        title: String(r.title || 'Recept').trim(),
+        yield: String(r.yield || r.yield_text || '').trim(),
+        ingredients: lines(r.ingredients),
+        steps: lines(r.steps),
+        folder: String(r.folder || '').trim(),
+        sourceFile: String(r.sourceFile || r.source || file.name),
+        needsReview: !!r.needsReview,
+        use: r.use !== false
+      }));
+    if (!list.length) return toast('Geen recepten gevonden in dit bestand');
+    adminIntakeDrafts[id] = { list, failed: [] };
+    renderAdminIntakes();
+    toast(`${list.length} recepten klaargezet om na te kijken`);
+  } catch (e) {
+    toast('Dit bestand kon niet gelezen worden: ' + (e.message || 'geen geldige JSON'));
+  }
 }
 
 function adminIntakeDraft(id, n, field, value) {
@@ -1040,7 +1125,7 @@ async function adminApproveIntake(id, again) {
     !(await askConfirm(
       `Aanvraag van ${i.restaurant || i.name} goedkeuren?
 
-Import service: ${adminEuro(cents)}, plus het teamabonnement. ${i.email} krijgt een mail met de link om te betalen en aan te leveren.`,
+Import service: ${adminEuro(cents)}, plus het abonnement Savour Zakelijk. ${i.email} krijgt een mail met de link om te betalen en aan te leveren.`,
       { confirmLabel: 'Goedkeuren' }
     ))
   )

@@ -118,7 +118,7 @@ export const pages = {
     lead: 'Läuft etwas nicht richtig? Sag Bescheid, dann schauen sich die Köche hinter Savour das an.',
     sections: [
       ['Ein Problem melden', 'Wähle unten auf der Website „Problem melden“. Beschreib, was schiefgeht, und füge wenn möglich einen Screenshot bis 3 MB hinzu. Deine Meldung geht direkt ans Team.'],
-      ['Kontakt', 'Für Fragen zu Savour, einem Team-Abo oder dem Import-Service nutzt du das [Kontaktformular](/contact) oder schreibst an contact@savour.page.'],
+      ['Kontakt', 'Für Fragen zu Savour, Savour Business oder dem Import-Service nutzt du das [Kontaktformular](/contact) oder schreibst an contact@savour.page.'],
       ['Was hilft', 'Nenne Gerät und Browser, was du getan hast und was du erwartet hast. Geht es um einen Import, schick die Datei oder einen Teil davon mit.'],
       ['Zuerst selbst nachsehen', 'Viele Antworten stehen unter [Probleme beim Importieren](#import-problemen), [Probleme beim Anmelden](#probleem-inloggen) und in den [häufigen Fragen](/veelgestelde-vragen).']
     ]
@@ -168,7 +168,7 @@ export const pages = {
         [
           'Küchenteam: ein gemeinsames Rezeptbuch für deine Brigade. Siehe [Küchenteams](#keukenteams).',
           'Eigentümer, Sous-Chef, Koch und Arbeitsplatz: die Rollen in einem Küchenteam. Siehe [Rollen](#keukenteam-rollen).',
-          'Organisation: ein Abo, mit dem dein ganzes Team Savour Pro hat. Siehe [Organisationen](#organisatie).',
+          'Savour Business: ein Abo, mit dem dein ganzes Team Savour Pro hat. Siehe [Savour Business](#organisatie).',
           'Savour Pro: das kostenpflichtige Abo. Siehe [Kostenlos und Savour Pro](#gratis-en-pro).'
         ]
       ]

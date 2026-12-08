@@ -31,7 +31,7 @@ export const HOME_NEXT = {
         points: ['Onbeperkt recepten', 'AI leest foto’s en kladjes', 'De 14 allergenen per recept', 'Je eigen keukenteams', 'MEP-lijsten per post', 'Printen met je logo']
       },
       {
-        name: 'Teamabonnement',
+        name: 'Savour Zakelijk',
         price: '€8,99',
         per: 'per maand',
         note: 'voor 5 personen; ook 10 of 25',
@@ -50,7 +50,7 @@ export const HOME_NEXT = {
     faq: [
       ['Wat kost Savour?', 'Tot 100 recepten is gratis. Savour Pro kost €2,99 per maand, €8,49 per 3 maanden of €29,99 per jaar. Nieuwe accounts krijgen 7 dagen Pro gratis, zonder betaalgegevens.'],
       ['Kan ik mijn recepten uit Word, PDF of van kladjes overzetten?', 'Ja. De Savour-lezer leest Word, PDF en tekst gratis, ook bestanden met honderden recepten. Foto’s en handgeschreven kladjes leest de AI met Savour Pro. Je controleert elk recept voordat het wordt opgeslagen.'],
-      ['Moet mijn hele team betalen?', 'Nee. Meekijken, printen en omrekenen in een keukenteam is gratis. Wie recepten toevoegt of aanpast heeft Savour Pro nodig, of je neemt een teamabonnement voor de hele keuken.'],
+      ['Moet mijn hele team betalen?', 'Nee. Meekijken, printen en omrekenen in een keukenteam is gratis. Wie recepten toevoegt of aanpast heeft Savour Pro nodig, of je neemt Savour Zakelijk voor de hele keuken.'],
       ['Zijn mijn recepten van mij?', 'Ja. Je recepten zijn afgeschermd per account en alleen zichtbaar voor jou en wie je uitnodigt. Een back-up download je wanneer je wilt.'],
       ['Wat gebeurt er als ik stop met Pro?', 'Alles blijft staan. Je kunt alleen geen nieuwe recepten toevoegen boven de 100, en een keukenteam van jou staat op slot tot je weer Pro hebt.'],
       ['Werkt Savour op de telefoon in de keuken?', 'Ja, op elke telefoon, tablet en computer, ook offline. In de kookmodus zie je het recept groot en blijft je scherm aan.'],
@@ -84,7 +84,7 @@ export const HOME_NEXT = {
         points: ['Unlimited recipes', 'AI reads photos and handwritten notes', 'The 14 allergens per recipe', 'Your own kitchen teams', 'Prep lists per section', 'Print with your logo']
       },
       {
-        name: 'Team plan',
+        name: 'Savour Business',
         price: '€8.99',
         per: 'per month',
         note: 'for 5 people; also 10 or 25',
@@ -103,7 +103,7 @@ export const HOME_NEXT = {
     faq: [
       ['What does Savour cost?', 'Up to 100 recipes is free. Savour Pro costs €2.99 per month, €8.49 per 3 months or €29.99 per year. New accounts get 7 days of Pro free, no payment details needed.'],
       ['Can I bring my recipes from Word, PDF or handwritten notes?', 'Yes. The Savour reader reads Word, PDF and text for free, even files with hundreds of recipes. Photos and handwritten notes are read by the AI with Savour Pro. You check every recipe before it is saved.'],
-      ['Does my whole team have to pay?', 'No. Viewing, printing and scaling in a kitchen team is free. Whoever adds or edits recipes needs Savour Pro, or you take a team plan for the whole kitchen.'],
+      ['Does my whole team have to pay?', 'No. Viewing, printing and scaling in a kitchen team is free. Whoever adds or edits recipes needs Savour Pro, or you take Savour Business for the whole kitchen.'],
       ['Are my recipes mine?', 'Yes. Your recipes are protected per account and only visible to you and the people you invite. You can download a backup whenever you like.'],
       ['What happens if I stop Pro?', 'Everything stays. You just cannot add new recipes beyond 100, and a kitchen team of yours is locked until you have Pro again.'],
       ['Does Savour work on a phone in the kitchen?', 'Yes, on every phone, tablet and computer, offline too. In cooking mode you see the recipe large and your screen stays on.'],
@@ -137,7 +137,7 @@ export const HOME_NEXT = {
         points: ['Unbegrenzt Rezepte', 'KI liest Fotos und Notizen', 'Die 14 Allergene pro Rezept', 'Eigene Küchenteams', 'MEP-Listen pro Posten', 'Drucken mit deinem Logo']
       },
       {
-        name: 'Team-Abo',
+        name: 'Savour Business',
         price: '8,99 €',
         per: 'pro Monat',
         note: 'für 5 Personen; auch 10 oder 25',
@@ -156,7 +156,7 @@ export const HOME_NEXT = {
     faq: [
       ['Was kostet Savour?', 'Bis zu 100 Rezepte sind kostenlos. Savour Pro kostet 2,99 € pro Monat, 8,49 € pro 3 Monate oder 29,99 € pro Jahr. Neue Konten bekommen 7 Tage Pro kostenlos, ohne Zahlungsdaten.'],
       ['Kann ich meine Rezepte und Rezepturen aus Word, PDF oder Notizen übernehmen?', 'Ja. Der Savour-Leser liest Word, PDF und Text kostenlos, auch Dateien mit Hunderten Rezepten und Rezepturen. Fotos und handschriftliche Notizen liest die KI mit Savour Pro. Du prüfst jedes Rezept, bevor es gespeichert wird.'],
-      ['Muss mein ganzes Team bezahlen?', 'Nein. Ansehen, drucken und umrechnen im Küchenteam ist kostenlos. Wer Rezepte hinzufügt oder bearbeitet, braucht Savour Pro, oder du nimmst ein Team-Abo für die ganze Küche.'],
+      ['Muss mein ganzes Team bezahlen?', 'Nein. Ansehen, drucken und umrechnen im Küchenteam ist kostenlos. Wer Rezepte hinzufügt oder bearbeitet, braucht Savour Pro, oder du nimmst Savour Business für die ganze Küche.'],
       ['Gehören meine Rezepte mir?', 'Ja. Deine Rezepte sind pro Konto geschützt und nur für dich und die Personen sichtbar, die du einlädst. Ein Backup lädst du herunter, wann du willst.'],
       ['Was passiert, wenn ich Pro beende?', 'Alles bleibt erhalten. Du kannst nur keine neuen Rezepte über 100 hinzufügen, und dein Küchenteam ist gesperrt, bis du wieder Pro hast.'],
       ['Funktioniert Savour auf dem Handy in der Küche?', 'Ja, auf jedem Handy, Tablet und Computer, auch offline. Im Kochmodus siehst du das Rezept groß und dein Bildschirm bleibt an.'],
@@ -209,7 +209,7 @@ export const HOME_NEXT = {
     faq: [
       ['¿Cuánto cuesta Savour?', 'Hasta 100 recetas es gratis. Savour Pro cuesta 2,99 € al mes, 8,49 € cada 3 meses o 29,99 € al año. Las cuentas nuevas tienen 7 días de Pro gratis, sin datos de pago.'],
       ['¿Puedo pasar mis recetas desde Word, PDF o notas a mano?', 'Sí. El lector de Savour lee Word, PDF y texto gratis, también archivos con cientos de recetas. Las fotos y notas a mano las lee la IA con Savour Pro. Revisas cada receta antes de guardarla.'],
-      ['¿Tiene que pagar todo mi equipo?', 'No. Ver, imprimir y escalar en un equipo de cocina es gratis. Quien añade o edita recetas necesita Savour Pro, o tomas un plan de equipo para toda la cocina.'],
+      ['¿Tiene que pagar todo mi equipo?', 'No. Ver, imprimir y escalar en un equipo de cocina es gratis. Quien añade o edita recetas necesita Savour Pro, o tomas Savour Empresa para toda la cocina.'],
       ['¿Mis recetas son mías?', 'Sí. Tus recetas están protegidas por cuenta y solo las ves tú y quien invites. Descargas una copia de seguridad cuando quieras.'],
       ['¿Qué pasa si dejo Pro?', 'Todo se queda. Solo no puedes añadir recetas nuevas más allá de 100, y tu equipo de cocina queda bloqueado hasta que vuelvas a tener Pro.'],
       ['¿Funciona Savour en el móvil en la cocina?', 'Sí, en cualquier móvil, tablet y ordenador, también sin conexión. En el modo cocina ves la receta en grande y la pantalla no se apaga.'],

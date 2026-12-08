@@ -3011,3 +3011,34 @@ html body :is(.search, .mobile-recipe-search, .products-search) > span:first-chi
     flex: 0 0 min(220px, 70%);
   }
 }
+
+/* Bekijk als medewerker (js/features/shared-maps.js, syncWerkvloerPreviewBar): balk bovenin met de weg terug. */
+.werkvloer-preview-bar {
+  position: relative;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 8px 16px;
+  background: #1c1710;
+  border-bottom: 1px solid rgba(232, 202, 141, 0.45);
+  color: #f3e6c8;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.werkvloer-preview-bar span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.werkvloer-preview-bar b {
+  color: #e8ca8d;
+}
+@media (max-width: 760px) {
+  .werkvloer-preview-bar {
+    font-size: 13px;
+  }
+}

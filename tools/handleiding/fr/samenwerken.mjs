@@ -30,7 +30,7 @@ export const pages = {
           '[Quitter, supprimer et Savour Pro](#keukenteam-verlaten)'
         ]
       ],
-      ['Ce que ça coûte', 'Créer une équipe de cuisine nécessite [Savour Pro](#gratis-en-pro). Être membre est gratuit. Pour toute une cuisine avec Pro pour tous, il existe un [abonnement organisation](#organisatie).'],
+      ['Ce que ça coûte', 'Créer une équipe de cuisine nécessite [Savour Pro](#gratis-en-pro). Être membre est gratuit. Pour toute une cuisine avec Pro pour tous, il existe [Savour Entreprise](#organisatie).'],
       ['En savoir plus', 'Ce qu’un livre de recettes partagé apporte à ton équipe : [Livre de recettes partagé pour ton équipe](/blog/gedeeld-receptenboek-keukenteam) et [Les équipes de cuisine expliquées](/blog/gedeelde-mappen-uitgelegd).']
     ]
   },

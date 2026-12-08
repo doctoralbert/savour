@@ -3,7 +3,7 @@
 export const groups = {
   account: {
     name: 'Konto und Abo',
-    intro: 'Dein Profil, Darstellung und Sprache, was kostenlos geht und was Savour Pro hinzufügt, Organisationen, Kündigen und dein Konto löschen.'
+    intro: 'Dein Profil, Darstellung und Sprache, was kostenlos geht und was Savour Pro hinzufügt, Savour Business, Kündigen und dein Konto löschen.'
   }
 };
 
@@ -30,19 +30,20 @@ export const pages = {
       ],
       ['Die Probewoche', 'Neue Konten bekommen 7 Tage Savour Pro kostenlos, ohne Zahlungsdaten. Auch in der Probewoche speicherst du bis zu 100 Rezepte.'],
       ['Bezahlen', 'Du bezahlst mit iDEAL, Kreditkarte, Apple Pay, Google Pay oder PayPal. Monatlich und alle 3 Monate kommen pro Zahlung 0,29 € Transaktionskosten hinzu, als eigene Zeile auf der Rechnung; beim Jahresabo nicht. Hast du schon ein Abo, behältst du deinen alten Preis. Es wird keine MwSt. berechnet (niederländische Kleinunternehmerregelung). Kündigen geht jederzeit; Pro bleibt bis zum Ende des bezahlten Zeitraums aktiv.'],
-      ['Für eine ganze Küche', 'Soll jeder in deiner Küche Pro haben, wähle eine [Organisation](#organisatie). Alle Preise stehen auf [Savour Pro](/savour-pro).']
+      ['Für eine ganze Küche', 'Soll jeder in deiner Küche Pro haben, wähle [Savour Business](#organisatie). Alle Preise stehen auf [Savour Pro](/savour-pro).']
     ]
   },
   organisatie: {
     slug: 'de/handbuch-organisations-abo',
-    menu: 'Organisationen: Pro für die ganze Küche',
-    title: 'Ein Organisations-Abo: Savour Pro für deine ganze Küche | Handbuch',
-    desc: 'Savour für eine ganze Küche: Organisationen für 5, 10 oder 25 Personen, alle haben Savour Pro. So lädst du dein Team ein und verwaltest die Plätze.',
+    menu: 'Savour Business: Pro für die ganze Küche',
+    title: 'Savour Business: Savour Pro für deine ganze Küche | Handbuch',
+    desc: 'Savour für eine ganze Küche: Savour Business für 5, 10 oder 25 Personen, alle haben Savour Pro. So lädst du dein Team ein und verwaltest die Plätze.',
     lead: 'Savour Pro für alle in deiner Küche, mit einem Abo.',
     sections: [
-      ['Was es ist', 'Mit einer Organisation hat jeder in deinem Team Savour Pro. Es gibt Abos für 5, 10 oder 25 Personen: 8,99 €, 14,99 € oder 29,99 € pro Monat, 25,49 €, 42,49 € oder 84,99 € pro 3 Monate, oder 89,99 €, 149,99 € oder 299,99 € pro Jahr.'],
-      ['Einrichten', 'Wähle auf der Seite [Savour Pro](/savour-pro) eine Organisation oder geh zu Mein Konto → Savour Pro. Lade dort dein Team auf die Plätze ein.'],
-      ['Organisation oder Küchenteam', 'Bei einer Organisation geht es darum, wer Pro hat. Bei einem [Küchenteam](#keukenteams) geht es darum, welche Rezepte ihr teilt. Für ein Team, das Rezepte teilt, reicht ein Eigentümer mit Pro; mit einer Organisation kann jeder auch selbst Fotos lesen lassen, Küchenteams erstellen und mit Logo drucken.']
+      ['Was es ist', 'Mit Savour Business hat jeder in deinem Team Savour Pro. Es gibt Abos für 5, 10 oder 25 Personen: 8,99 €, 14,99 € oder 29,99 € pro Monat, 25,49 €, 42,49 € oder 84,99 € pro 3 Monate, oder 89,99 €, 149,99 € oder 299,99 € pro Jahr.'],
+      ['Einrichten', 'Wähle auf der Seite [Savour Pro](/savour-pro) Savour Business oder geh zu Mein Konto → Savour Pro. Lade dort dein Team auf die Plätze ein.'],
+      ['Savour Business oder Küchenteam', 'Bei Savour Business geht es darum, wer Pro hat. Bei einem [Küchenteam](#keukenteams) geht es darum, welche Rezepte ihr teilt. Für ein Team, das Rezepte teilt, reicht ein Eigentümer mit Pro; mit Savour Business kann jeder auch selbst Fotos lesen lassen, Küchenteams erstellen und mit Logo drucken.'],
+      ['Mitarbeiterkonten', 'Mit einem Jahres-Abo Savour Business legst du selbst Konten für Mitarbeiter an, die nur die Rezepte des Betriebs sehen müssen, auch nur mit Benutzernamen. Siehe [Mitarbeiterkonten](/de/mitarbeiterkonten).']
     ]
   },
   'abonnement-beheren': {
@@ -52,7 +53,7 @@ export const pages = {
     desc: 'So verwaltest du dein Abo in Savour: Pro abschließen, zwischen Monat und Jahr wählen, Zahlungsdaten und Rechnungen, und das Logo für deine Ausdrucke.',
     lead: 'Alles zu deinem Abo an einem Ort: Mein Konto → Savour Pro.',
     sections: [
-      ['Wo', 'Geh zu Mein Konto → Savour Pro. Dort siehst du, ob du Savour Pro, eine Probewoche oder eine Organisation hast und bis wann.'],
+      ['Wo', 'Geh zu Mein Konto → Savour Pro. Dort siehst du, ob du Savour Pro, eine Probewoche oder Savour Business hast und bis wann.'],
       ['Pro abschließen', 'Wähle Savour Pro pro Monat, pro 3 Monate oder pro Jahr und bezahle mit iDEAL, Kreditkarte, Apple Pay, Google Pay oder PayPal. Pro hast du direkt nach der Zahlung.'],
       ['Ändern und Rechnungen', 'Wähle unter Savour Pro „Abo verwalten“. Dort änderst du deine Zahlungsdaten, siehst deine Rechnungen und kündigst.'],
       ['Logo auf Ausdrucken', 'Das [Logo für deine Ausdrucke](#printen-logo) richtest du im Tab „Logo auf Ausdrucken“ ein.']

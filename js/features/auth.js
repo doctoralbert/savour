@@ -621,7 +621,9 @@ async function handleAuthRedirect(redirect) {
     const proceed = await askConfirm(
       redirect.type === 'recovery'
         ? `${t('Nieuw wachtwoord instellen')}\n\n${t('Klik op Doorgaan om een nieuw wachtwoord voor je Savour-account te kiezen.')}`
-        : `${t('Welkom bij Savour')}\n\n${t('Klik op Doorgaan om je account te bevestigen en in te loggen.')}`,
+        : redirect.type === 'magiclink'
+          ? `${t('Inloggen')}\n\n${t('Klik op Doorgaan om in te loggen met deze eenmalige link.')}`
+          : `${t('Welkom bij Savour')}\n\n${t('Klik op Doorgaan om je account te bevestigen en in te loggen.')}`,
       { confirmLabel: t('Doorgaan') }
     );
     if (!proceed) return false;
@@ -642,6 +644,12 @@ async function handleAuthRedirect(redirect) {
     return false;
   }
   if (oauth && !redirect.type) return finishOauthLogin(data.session.user);
+  // Eenmalige inloglink (beheerder richt een account in via de import service): meteen de app in.
+  if (redirect.type === 'magiclink') {
+    const ok = await startDatabaseSession(data.session.user);
+    if (ok) toast(authWelcome(data.session.user.user_metadata?.name || data.session.user.email));
+    return true;
+  }
   // Wachtwoord vergeten, of een account dat de beheerder heeft aangemaakt (uitnodiging): eerst een wachtwoord kiezen.
   if (redirect.type === 'recovery' || redirect.type === 'invite') {
     const ok = await startDatabaseSession(data.session.user);

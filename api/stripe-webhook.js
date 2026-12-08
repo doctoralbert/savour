@@ -20,7 +20,7 @@ async function applySubscription(sub, userId) {
   // Opzeggen: oudere Stripe-versies zetten cancel_at_period_end, nieuwere vullen cancel_at (de einddatum).
   const endsAt = sub.cancel_at || (sub.cancel_at_period_end ? periodEnd : null);
   const until = endsAt || periodEnd ? new Date((endsAt || periodEnd) * 1000).toISOString() : null;
-  // Teamabonnement: het team bijwerken, niet het persoonlijke abonnement.
+  // Savour Zakelijk: het team bijwerken, niet het persoonlijke abonnement.
   if (sub.metadata?.organization_id) {
     const plan = planForSubscription(sub);
     await update('organizations', `id=eq.${encodeURIComponent(sub.metadata.organization_id)}`, {

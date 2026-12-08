@@ -517,7 +517,7 @@ export const BLOG = [
         ],
         [
           "Voor je hele team",
-          "Met een teamabonnement geldt het logo van de eigenaar voor iedereen in het team. Iedereen print dus in dezelfde stijl, wie er ook print. Bij een keukenteam geldt het logo van het restaurant dat de map beheert."
+          "Met Savour Zakelijk geldt het logo van de eigenaar voor iedereen in het team. Iedereen print dus in dezelfde stijl, wie er ook print. Bij een keukenteam geldt het logo van het restaurant dat de map beheert."
         ],
         [
           "Een hele map als boek",
@@ -547,7 +547,7 @@ export const BLOG = [
         ],
         [
           "For your whole team",
-          "With a team plan the owner’s logo applies to everyone in the team. So everyone prints in the same style, whoever prints. In a kitchen team the logo of the restaurant that manages the folder is used."
+          "With Savour Business the owner’s logo applies to everyone in the team. So everyone prints in the same style, whoever prints. In a kitchen team the logo of the restaurant that manages the folder is used."
         ],
         [
           "A whole folder as a book",
@@ -830,7 +830,7 @@ export const BLOG = [
         ['Kies per persoon wat mag', 'Er zijn drie rollen. De eigenaar beheert de map. Een sous-chef mag recepten toevoegen en aanpassen, met Savour Pro. Een kok kan alles lezen, maar niets veranderen. Zo bepaal jij wie aan de recepturen komt.'],
         ['Eén recept doorsturen', 'Wil je één recept delen, bijvoorbeeld met een collega in een andere zaak of een leverancier? Deel het met een link. De ontvanger ziet het recept netjes, zonder account.'],
         ['Collega’s die meebouwen', 'Een keukenteam hoeft niet alleen van jou te komen. Geef je sous-chef bewerkrechten en laat het team zelf recepten toevoegen. Zo groeit het receptenboek mee met de keuken.'],
-        ['Wat het kost', 'Lid zijn van een keukenteam is gratis: je bekijkt, print en rekent om. Zelf een keukenteam maken, en recepten toevoegen of aanpassen, is onderdeel van Savour Pro. Met een teamabonnement krijgt iedereen in je keuken Pro.']
+        ['Wat het kost', 'Lid zijn van een keukenteam is gratis: je bekijkt, print en rekent om. Zelf een keukenteam maken, en recepten toevoegen of aanpassen, is onderdeel van Savour Pro. Met Savour Zakelijk krijgt iedereen in je keuken Pro.']
       ],
       outro: 'Keukenteams met rollen staan in Savour onder “Keukenteams”.'
     },
@@ -845,7 +845,7 @@ export const BLOG = [
         ['Choose what each person may do', 'There are three roles. The owner manages the folder. A sous-chef can add and change recipes, with Savour Pro. A cook can read everything but change nothing. You decide who touches the recipes.'],
         ['Send a single recipe', 'Want to share one recipe, for example with a colleague at another restaurant or a supplier? Share it with a link. The recipient sees the recipe neatly, without an account.'],
         ['Colleagues who build along', 'A kitchen team does not have to come from you alone. Give your sous-chef edit rights and let the team add recipes themselves. The recipe book grows with the kitchen.'],
-        ['What it costs', 'Being a member of a kitchen team is free: you view, print and scale. Creating a kitchen team yourself, and adding or editing recipes, is part of Savour Pro. With a team plan everyone in your kitchen gets Pro.']
+        ['What it costs', 'Being a member of a kitchen team is free: you view, print and scale. Creating a kitchen team yourself, and adding or editing recipes, is part of Savour Pro. With Savour Business everyone in your kitchen gets Pro.']
       ],
       outro: 'Kitchen teams with roles are under “Kitchen teams” in Savour.'
     }

@@ -149,7 +149,7 @@ function openRecipe(id, context = 'library') {
       <div class="eyebrow">${esc(recipeEyebrow(r, own))}</div>
       <h1 class="rp-title">${esc(r.title)}</h1>
       ${meta.length ? `<p class="rp-meta">${meta.map(x => '<span>' + x + '</span>').join(' · ')}</p>` : ''}
-      ${own ? '' : r.example ? '<p class="rp-note">Voorbeeldrecept. Zo ziet een recept er in Savour uit.</p>' : r.linkSlug ? `<p class="rp-note rp-note-link">${icon('share', { size: 16 })}<span>${r.allowCopy ? 'Gedeeld recept. Voeg het toe aan je eigen recepten om het aan te passen.' : 'Gedeeld recept. Je kunt het bekijken, omrekenen en printen; alleen de maker kan het aanpassen.'}</span></p>` : `<p class="rp-note">Gedeeld door een gebruiker. Alleen de maker van het recept kan het bewerken.</p>`}
+      ${own || isWerkvloer() ? '' : r.example ? '<p class="rp-note">Voorbeeldrecept. Zo ziet een recept er in Savour uit.</p>' : r.linkSlug ? `<p class="rp-note rp-note-link">${icon('share', { size: 16 })}<span>${r.allowCopy ? 'Gedeeld recept. Voeg het toe aan je eigen recepten om het aan te passen.' : 'Gedeeld recept. Je kunt het bekijken, omrekenen en printen; alleen de maker kan het aanpassen.'}</span></p>` : `<p class="rp-note">Gedeeld door een gebruiker. Alleen de maker van het recept kan het bewerken.</p>`}
       ${own && recipeSourceIds.has(String(r.id)) ? `<button type="button" class="btn-quiet rp-source" onclick="showRecipeSource('${rid}')">Origineel kladje bekijken</button>` : ''}
       <div class="rp-actions">
         <button type="button" class="btn gold" onclick="toggleCookMode()" aria-label="Kookmodus" title="Kookmodus">${icon('cook')}<span class="rp-label">Kookmodus</span></button>

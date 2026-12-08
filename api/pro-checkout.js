@@ -1,4 +1,4 @@
-// Start het afrekenen voor Savour Pro (maand, 3 maanden of jaar) of een teamabonnement (team5/10/25) via een
+// Start het afrekenen voor Savour Pro (maand, 3 maanden of jaar) of Savour Zakelijk (team5/10/25) via een
 // Stripe-betaalpagina. iDEAL, kaart, Apple Pay/Google Pay en PayPal stel je in het Stripe-dashboard in.
 import { getUserFromRequest } from './_lib/auth.js';
 import { stripe, lineItemsFor, hasStripe, isPlan, configuredPlans, TEAM_SEATS } from './_lib/stripe.js';
@@ -38,8 +38,8 @@ export default async function handler(req, res) {
     if (isTeam) {
       const [existing] = await select('organizations', `owner_id=eq.${encodeURIComponent(user.id)}&select=*`);
       if (existing?.stripe_subscription_id && ['active', 'trialing', 'past_due'].includes(existing.status))
-        return res.status(409).json({ error: 'Je hebt al een teamabonnement.', code: 'already_pro' });
-      // Het teamabonnement hoort bij een gedeelde map (shared_maps) van deze gebruiker. Bestaat dat nog niet,
+        return res.status(409).json({ error: 'Je hebt al Savour Zakelijk.', code: 'already_pro' });
+      // Het abonnement Savour Zakelijk hoort bij een gedeelde map (shared_maps) van deze gebruiker. Bestaat dat nog niet,
       // dan maken we het hier aan met de opgegeven naam (zonder Pro kan de gebruiker dat zelf nog niet).
       const teamId = String(req.body?.team || '');
       let [map] = /^[0-9a-f-]{36}$/i.test(teamId)

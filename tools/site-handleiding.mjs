@@ -270,7 +270,7 @@ const RELEASES_NL_EN = [
       'Recepten in delen, zoals deeg, vulling en saus, elk met eigen ingrediënten en bereiding.',
       'Notities bij een recept en koppelingen van een ingrediënt naar een basisrecept.',
       'Omrekenen uitgebreid: eigen factor, gewenste opbrengst of “Ik heb” in één venster, snelknoppen van ¼× tot 10×.',
-      'Een hele receptenmap printen, en Savour Pro voor iedereen in een organisatie.',
+      'Een hele receptenmap printen, en Savour Pro voor iedereen met Savour Zakelijk.',
       'Savour in het Frans: de app en de hele site.',
       'Welkomstscherm met een startlijst en voorbeeldrecepten voor nieuwe gebruikers.',
       'De Savour-lezer leert van de notities van koks, en recepten worden nooit meer dubbel opgeslagen.',
@@ -282,7 +282,7 @@ const RELEASES_NL_EN = [
       'Recipes in parts, such as dough, filling and sauce, each with its own ingredients and method.',
       'Notes on a recipe and links from an ingredient to a base recipe.',
       'More scaling: your own factor, a target yield or “I have” in one window, with quick buttons from ¼× to 10×.',
-      'Print a whole recipe folder, and Savour Pro for everyone in an organisation.',
+      'Print a whole recipe folder, and Savour Pro for everyone with Savour Business.',
       'Savour in French: the app and the whole site.',
       'A welcome screen with a checklist and example recipes for new users.',
       'The Savour reader learns from chefs’ notes, and recipes are never saved twice.',
@@ -295,12 +295,12 @@ const RELEASES_NL_EN = [
     date: '2026-10-27',
     nl: [
       'Import service: de koks achter Savour zetten je hele receptenmap voor je over, met aanvragen, betalen en aanleveren op de site.',
-      'Abonnementen voor organisaties van 5, 10 en 25 mensen.',
+      'Savour Zakelijk voor 5, 10 en 25 mensen.',
       'Alleen de eigenaar haalt mensen uit een gedeelde map.'
     ],
     en: [
       'Import service: the chefs behind Savour move your whole recipe folder over for you, with requesting, paying and uploading on the site.',
-      'Plans for organisations of 5, 10 and 25 people.',
+      'Savour Business for 5, 10 and 25 people.',
       'Only the owner can remove people from a shared folder.'
     ]
   },
