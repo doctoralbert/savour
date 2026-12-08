@@ -994,9 +994,11 @@ function teamBrigadeHtml(m) {
   const members = (m.members || [])
     .map((x, i) => {
       const owner = x.role === 'owner' || String(x.userId) === String(m.ownerId);
-      const hasPro = proOn && (owner || b.pro.has(String(x.email || '').toLowerCase()));
+      // Werkvloer heeft altijd Pro via de zaak (savour_paid_pro) en neemt geen Zakelijk-plek in.
+      const floorPro = !owner && !!x.werkvloer;
+      const hasPro = floorPro || (proOn && (owner || b.pro.has(String(x.email || '').toLowerCase())));
       const proControl =
-        proOn && isOwner && !owner && x.email
+        proOn && isOwner && !owner && !floorPro && x.email
           ? hasPro
             ? `<button class="btn small" onclick="takeBrigadePro('${mid}','${escJs(x.email)}')">Pro-plek vrijgeven</button>`
             : b.used < b.seats
@@ -1011,12 +1013,12 @@ function teamBrigadeHtml(m) {
         isOwner && !owner
           ? `<button class="btn small" onclick="removeSharedMember('${mid}','${escJs(x.userId)}')">Verwijderen</button>`
           : '';
-      return `<div class="member"><div><b>${esc(x.name)}</b><small class="muted member-sub">${esc(memberLoginLabel(x.email) || memberRoleLabel(m, x))}${hasPro ? ' · Pro' : ''}</small></div><div class="member-actions">${memberRoleControl(m, x, i)}${proControl}${editLogin}${remove}</div></div>`;
+      return `<div class="member"><div><b>${esc(x.name)}</b><small class="muted member-sub">${esc(memberLoginLabel(x.email) || memberRoleLabel(m, x))}${hasPro ? (floorPro ? ` · ${esc(t('Pro via de zaak'))}` : ' · Pro') : ''}</small></div><div class="member-actions">${memberRoleControl(m, x, i)}${proControl}${editLogin}${remove}</div></div>`;
     })
     .join('');
   let proBlock = '';
   if (isOwner && proOn)
-    proBlock = `<div class="team-seats"><div><b>Zakelijk ${esc(b.seats)}</b><span class="muted">${esc(b.used)} van ${esc(b.seats)} plekken met Pro (jij telt mee)</span></div><div class="team-seats-bar"><i style="width:${Math.min(100, Math.round((b.used / b.seats) * 100))}%"></i></div></div>`;
+    proBlock = `<div class="team-seats"><div><b>Zakelijk ${esc(b.seats)}</b><span class="muted">${esc(b.used)} van ${esc(b.seats)} plekken met Pro (jij telt mee). ${esc(t('Werkvloer-accounts hebben altijd Pro en nemen geen plek in.'))}</span></div><div class="team-seats-bar"><i style="width:${Math.min(100, Math.round((b.used / b.seats) * 100))}%"></i></div></div>`;
   else if (isOwner && b?.active && b.elsewhere)
     proBlock = `<div class="team-seats"><div><b>Je Zakelijk ${esc(b.seats)} hoort bij ${esc(b.elsewhere.name)}</b><span class="muted">Savour Zakelijk hoort bij één keukenteam. Wil je ook hier Pro voor iedereen, neem dan een tweede abonnement of verwijder eerst dat keukenteam.</span></div><button class="btn" onclick="openTeamNav()">Naar ${esc(b.elsewhere.name)}</button></div>`;
   else if (isOwner && b?.active && !b.linked)
