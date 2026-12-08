@@ -800,11 +800,8 @@ function teamBrigade(m) {
   // Pro-plekken tellen alleen voor mensen die echt in dit keukenteam zitten.
   const inTeam = new Set((m.members || []).map(x => String(x.email || '').toLowerCase()).filter(Boolean));
   const pro = new Set((t.members || []).map(e => String(e).toLowerCase()).filter(e => !linked || inTeam.has(e)));
-  // Werkvloer-accounts hebben altijd Pro en nemen een plek in (supabase/2026-12-08-werkvloer-telt-als-plek.sql).
-  const floor = (m.members || []).filter(
-    x => x.werkvloer && String(x.userId) !== String(m.ownerId) && !pro.has(String(x.email || '').toLowerCase())
-  ).length;
-  return { plan: t, linked, elsewhere, active: !!t.active, seats: t.seats || 0, used: pro.size + floor + 1, pro };
+  // Bezette plekken: het getal uit de database (teamSeatsUsed in js/features/pro.js).
+  return { plan: t, linked, elsewhere, active: !!t.active, seats: t.seats || 0, used: teamSeatsUsed(t), pro };
 }
 
 // Zoeken in titel en ingrediënten, zonder op hoofdletters of accenten te letten.
@@ -2142,7 +2139,8 @@ async function changeMemberRole(id, index, role) {
     toast('Rechten konden niet worden aangepast');
     return;
   }
-  await loadDatabaseState();
+  // Werkvloer telt mee als plek: ook de telling uit de database opnieuw ophalen.
+  await Promise.all([loadDatabaseState(), loadPlanState()]);
   if ($('sharedMapManage')?.classList.contains('active')) renderSharedMapManage(id);
   else renderShared(id);
   toast('Rechten aangepast');
