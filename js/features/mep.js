@@ -1941,11 +1941,11 @@ async function renderTeamMep(m) {
     .map(l => {
       const total = mepItems.filter(i => i.list_id === l.id).length;
       const done = doneBy[l.id] || 0;
-      return `<button type="button" class="kt-mep-chip" onclick="openMepFromTeam('${escJs(l.id)}','${mid}')" title="${esc(`${done} ${t('van')} ${total} ${t('klaar')} · ${t('vandaag')}`)}">${icon('list', { size: 15 })}<b translate="no">${esc(l.name)}</b><small>${done}/${total}</small></button>`;
+      return `<button type="button" class="kt-folder-card kt-mep-card" onclick="openMepFromTeam('${escJs(l.id)}','${mid}')">${icon('list', { size: 20 })}<span><b translate="no">${esc(l.name)}</b><small>${esc(`${done} ${t('van')} ${total} ${t('klaar')} · ${t('vandaag')}`)}</small></span></button>`;
     })
     .join('');
-  // Korte knoppen naast de kop Receptenbibliotheek (js/features/shared-maps.js): per lijst wat vandaag klaar is.
-  host.innerHTML = `<span class="kt-mep-label">${esc(t('MEP-lijsten'))}</span>${rows}${canNew ? `<button type="button" class="kt-mep-chip is-new" onclick="newMepList('${mid}')" aria-label="${esc(t('Nieuwe MEP-lijst'))}" title="${esc(t('Nieuwe MEP-lijst'))}">＋</button>` : ''}`;
+  // Kaartjes rechts in de rij Mappen (js/features/shared-maps.js): per lijst wat vandaag klaar is.
+  host.innerHTML = `<div class="kt-folders-head"><span class="kt-folders-title">${esc(t('MEP-lijsten'))}</span>${canNew ? `<span class="kt-chip-links"><button type="button" class="kt-link" onclick="newMepList('${mid}')">＋ ${esc(t('Nieuwe MEP-lijst'))}</button></span>` : ''}</div>${rows ? `<div class="kt-folder-strip">${rows}</div>` : ''}`;
 }
 
 function openMepFromTeam(listId, teamId) {
