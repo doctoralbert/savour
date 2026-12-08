@@ -212,7 +212,20 @@ async function submitAuth() {
         if (ok) toast(authWelcome(account.name || name || data.user.email));
       } else toast(t('Account aangemaakt — controleer je e-mail om te bevestigen'));
     } else {
-      const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      let { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      // Inlognaam van een medewerker die ook een eigen e-mailadres kreeg: de server zoekt dat adres op (alleen bij
+      // het juiste wachtwoord) en daarmee loggen we alsnog in (api/team-invite.js, action "inlognaam").
+      if (error && isLoginNameEmail(email) && /invalid login credentials/i.test(error.message || '')) {
+        const found = await fetch('/api/team-invite', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'inlognaam', login: email.split('@')[0], password })
+        })
+          .then(r => (r.ok ? r.json() : null))
+          .catch(() => null);
+        if (found?.email)
+          ({ data, error } = await supabaseClient.auth.signInWithPassword({ email: found.email, password }));
+      }
       if (error) throw error;
       saveLoginChoices(email, password, data.user?.user_metadata?.name);
       closeAuth();

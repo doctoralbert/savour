@@ -107,35 +107,42 @@
   });
 
   // Import service: een pakketknop opent de overlay met het aanvraagformulier, met dat pakket al gekozen.
-  function openServiceDialog(index) {
-    var dialog = document.getElementById('svcDialog');
+  // Met een id een ander venster in dezelfde stijl (startpagina: "Praat met een expert", expertDialog).
+  function openServiceDialog(index, id) {
+    var dialog = document.getElementById(id || 'svcDialog');
     if (!dialog) return;
     var select = document.getElementById('ifPackage');
-    if (select && index >= 0 && index < select.options.length) select.selectedIndex = index;
+    if (!id && select && index >= 0 && index < select.options.length) select.selectedIndex = index;
     dialog.hidden = false;
     document.documentElement.classList.add('svc-dialog-open');
-    var first = document.getElementById('ifName');
+    var first = dialog.querySelector('input:not([type="hidden"]):not([tabindex="-1"]), textarea');
     if (first)
       setTimeout(function () {
         first.focus();
       }, 50);
   }
   function closeServiceDialog() {
-    var dialog = document.getElementById('svcDialog');
-    if (!dialog || dialog.hidden) return;
-    dialog.hidden = true;
+    var open = document.querySelectorAll('.svc-dialog:not([hidden])');
+    if (!open.length) return;
+    open.forEach(function (d) {
+      d.hidden = true;
+    });
     document.documentElement.classList.remove('svc-dialog-open');
   }
   // Buiten het venster klikken sluit het, maar alleen als de klik daar ook begon: tekst selecteren en de muis
   // buiten het venster loslaten sluit het dus niet.
   var downOnBackdrop = false;
   document.addEventListener('pointerdown', function (e) {
-    downOnBackdrop = e.target.id === 'svcDialog';
+    downOnBackdrop = !!(e.target.classList && e.target.classList.contains('svc-dialog'));
   });
   document.addEventListener('click', function (e) {
     var open = e.target.closest && e.target.closest('[data-svc-open]');
     if (open) return openServiceDialog(Number(open.dataset.svcOpen));
-    if ((e.target.id === 'svcDialog' && downOnBackdrop) || (e.target.closest && e.target.closest('[data-svc-close]')))
+    if (e.target.closest && e.target.closest('[data-expert-open]')) return openServiceDialog(-1, 'expertDialog');
+    if (
+      (e.target.classList && e.target.classList.contains('svc-dialog') && downOnBackdrop) ||
+      (e.target.closest && e.target.closest('[data-svc-close]'))
+    )
       closeServiceDialog();
   });
 

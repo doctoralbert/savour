@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0f0d0b" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Sport" />
+    <title>Sport · ochtendschema</title>
+    <link rel="manifest" href="/sport/manifest.webmanifest" />
+    <link rel="icon" href="/sport/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/sport/icon-180.png" />
+    <link rel="stylesheet" href="/sport/app.css?v=7" />
+  </head>
+  <body>
+    <main id="main"></main>
+    <nav>
+      <button data-v="today" onclick="go('today')"><span>☀️</span>Vandaag</button>
+      <button data-v="plan" onclick="go('plan')"><span>📋</span>Schema</button>
+      <button data-v="food" onclick="go('food')"><span>🍽️</span>Eten</button>
+      <button data-v="alarm" onclick="go('alarm')"><span>⏰</span>Wekker</button>
+      <button data-v="progress" onclick="go('progress')"><span>📈</span>Voortgang</button>
+      <button data-v="info" onclick="go('info')"><span>💡</span>Waarom</button>
+    </nav>
+    <div id="player"></div>
+    <div id="night"></div>
+    <div id="sheet" onclick="if(event.target===this)closeSheet()"></div>
+    <div id="toast" role="status"></div>
+    <script src="/sport/program.js?v=7"></script>
+    <script src="/sport/alarm.js?v=7"></script>
+    <script src="/sport/food.js?v=7"></script>
+    <script src="/sport/app.js?v=7"></script>
+  </body>
+</html>

@@ -1228,7 +1228,7 @@
 @media (min-width: 761px) {
   body
     #appShell
-    :is(#detail, #editor, #sharedFolderDetail, #sharedMapManage, #exampleView, .public-info-view)
+    :is(#detail, #editor, #sharedFolderDetail, #sharedMapManage, #exampleView, #mep, .public-info-view)
     > .content {
     width: auto !important;
     max-width: none !important;
@@ -1241,9 +1241,22 @@
   }
   body.savour-light
     #appShell
-    :is(#detail, #editor, #sharedFolderDetail, #sharedMapManage, #exampleView, .public-info-view)
+    :is(#detail, #editor, #sharedFolderDetail, #sharedMapManage, #exampleView, #mep, .public-info-view)
     > .content {
     background: #fff;
+  }
+  /* Keukenteam: het paneel van het team (.team-page) is zelf het kader; even breed als het kader op de andere
+     schermen (tot 1400 px, minstens 28 px van de rand). */
+  body #appShell #shared > .content {
+    width: auto !important;
+    max-width: none !important;
+    margin-left: max(28px, calc((100% - 1400px) / 2)) !important;
+    margin-right: max(28px, calc((100% - 1400px) / 2)) !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  html body #appShell#appShell#appShell #shared .team-page {
+    border-radius: 20px !important;
   }
   /* Een gewone (niet-keukenteam) receptenkop: Playfair-titel zoals op de rest van de pagina's. */
   body #appShell .public-info-view > .content.info-page {

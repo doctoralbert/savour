@@ -143,7 +143,7 @@ function filteredLibraryRecipes() {
   }
   // Werkvloer: de categorie binnen het keukenteam (js/features/shared-maps.js, teamCategories).
   const floorCats = isWerkvloer();
-  if (activeCat) list = list.filter(r => (floorCats ? r.teamCategory : r.category) === activeCat);
+  if (activeCat) list = list.filter(r => (floorCats ? recipeTeamCats(r) : recipeOwnCats(r)).includes(activeCat));
   if (showOnlyConcepts) list = list.filter(r => r.concept);
   return filterByAlphabet(list, 'library');
 }
@@ -209,18 +209,8 @@ function visibleRecipeList() {
 
 // ---- Meerdere recepten tegelijk verwijderen ----
 
-// Opent het verwijdervenster met de recepten die nu in de lijst zichtbaar zijn.
-// Minder gebruikte acties in de bibliotheek achter één knop (⋯), zodat een nieuwe gebruiker eerst
-// "Recept toevoegen" ziet en niet als eerste "Verwijder recepten".
-async function openLibraryMore() {
-  const choice = await askChoice(t('Meer acties'), [
-    { label: t('Categorieën bijwerken'), value: 'categories' },
-    { label: t('Verwijder recepten'), value: 'delete' }
-  ]);
-  if (choice === 'categories') go('categories');
-  else if (choice === 'delete') openBulkDeleteModal();
-}
-
+// Opent het verwijdervenster met de recepten die nu in de lijst zichtbaar zijn ("Recepten verwijderen" in de
+// bibliotheek, naast "Categorieën aanpassen").
 function openBulkDeleteModal() {
   bulkSelectedIds.clear();
   window.bulkLastIndex = null;

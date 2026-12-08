@@ -2431,6 +2431,7 @@ html body #appShell#appShell#appShell .content {
       #sharedFolderDetail,
       #sharedMapManage,
       #exampleView,
+      #mep,
       .public-info-view
     )
     > .content {
@@ -2458,6 +2459,7 @@ html body #appShell#appShell#appShell .content {
       #sharedFolderDetail,
       #sharedMapManage,
       #exampleView,
+      #mep,
       .public-info-view
     )
     > .content {
@@ -2654,6 +2656,98 @@ html body #appShell#appShell#appShell .savour-v13-list {
   gap: 6px;
   flex-wrap: wrap;
 }
+/* Editor: "Ook in" als uitvouwmenu met vinkjes, zodat een recept in meer categorieën kan staan
+   (js/features/editor.js renderEditorTeamExtras). Het vinkje heeft een vaste maat, zodat algemene
+   invoerstijlen het nooit tot een groot blok maken. */
+.team-extra-cats {
+  margin-top: 8px;
+  position: relative;
+}
+.team-extra-cats[hidden] {
+  display: none;
+}
+.team-extra-drop > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 40px 0 14px;
+  border-radius: var(--sv-radius, 10px);
+  background: var(--sv-surface-2, rgba(255, 255, 255, 0.05));
+  cursor: pointer;
+  font-size: 14px;
+  position: relative;
+  user-select: none;
+}
+.team-extra-drop > summary::-webkit-details-marker {
+  display: none;
+}
+.team-extra-drop > summary::after {
+  content: '';
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-70%) rotate(45deg);
+  opacity: 0.7;
+}
+.team-extra-drop[open] > summary::after {
+  transform: translateY(-30%) rotate(-135deg);
+}
+.team-extra-label {
+  color: var(--sv-text-3);
+  flex: 0 0 auto;
+}
+.team-extra-summary {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.team-extra-list {
+  position: absolute;
+  z-index: 30;
+  left: 0;
+  right: 0;
+  margin-top: 6px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 6px;
+  border-radius: var(--sv-radius, 10px);
+  background: var(--sv-surface, #1c1c1c);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+.team-extra-cat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 0 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  user-select: none;
+}
+.team-extra-cat:hover {
+  background: var(--sv-surface-2, rgba(255, 255, 255, 0.05));
+}
+.team-extra-cat input[type='checkbox'] {
+  appearance: auto;
+  -webkit-appearance: checkbox;
+  flex: 0 0 18px;
+  width: 18px !important;
+  height: 18px !important;
+  min-height: 0 !important;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  accent-color: var(--sv-gold, #e8ca8d);
+}
 .kt-cat-chips button svg {
   vertical-align: -2px;
   margin-right: 4px;
@@ -2831,4 +2925,89 @@ html body :is(.search, .mobile-recipe-search, .products-search) > span:first-chi
     center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E")
     center / contain no-repeat;
+}
+
+/* Keukenteam: mappen als kaartjes in een eigen rij "Mappen" (js/features/shared-maps.js renderShared), zodat ze niet
+   op de categorie-knopjes lijken. Een kaartje opent de map als eigen pagina. Op de telefoon swipe je opzij. */
+.kt-folders {
+  margin: 4px 0 14px;
+}
+.kt-folders-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-bottom: 8px;
+}
+.kt-folders-title {
+  font-size: var(--sv-fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sv-text-3);
+}
+.kt-folders-head .kt-chip-links {
+  margin-left: auto;
+}
+.kt-folder-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+}
+.kt-folder-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--sv-surface-2);
+  color: var(--sv-text);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+  transition:
+    box-shadow 0.15s,
+    transform 0.15s;
+}
+.kt-folder-card:hover {
+  box-shadow:
+    0 0 0 1px var(--sv-gold),
+    0 4px 14px rgba(0, 0, 0, 0.2);
+}
+.kt-folder-card svg {
+  flex: 0 0 auto;
+  color: var(--sv-gold);
+}
+.kt-folder-card > span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.kt-folder-card b {
+  font-size: 15px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kt-folder-card small {
+  color: var(--sv-text-2);
+  font-size: var(--sv-fs-sm);
+}
+@media (max-width: 760px) {
+  .kt-folder-strip {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 -2px;
+    padding: 2px;
+  }
+  .kt-folder-strip::-webkit-scrollbar {
+    display: none;
+  }
+  .kt-folder-card {
+    flex: 0 0 min(220px, 70%);
+  }
 }

@@ -983,7 +983,7 @@ async function overview(user, ownVisitor) {
     rpc('savour_admin_user_stats', {}),
     openAiCostsThisMonth(),
     stripeRevenue30Days(),
-    select('shared_maps', 'select=owner_id').catch(() => []),
+    select('shared_maps', 'select=id,name,owner_id').catch(() => select('shared_maps', 'select=owner_id').catch(() => [])),
     select('folders', 'select=user_id').catch(() => []),
     rpc('savour_admin_login_counts', {}).catch(() => null),
     // AI-imports over alle maanden, en accountactiviteit (supabase/2026-11-10-accountactiviteit.sql).
@@ -1066,11 +1066,34 @@ async function overview(user, ownVisitor) {
   const memberOrgOfEmail = new Map(
     (members || []).map(m => [String(m.email).toLowerCase(), orgById.get(m.organization_id)])
   );
+  const teamById = byId(teams);
+  const userById = byId(users);
+  // Medewerker die een eigenaar zelf aanmaakte (api/team-invite.js, app_metadata.created_by): hoort bij dat
+  // keukenteam en is Pro zolang de eigenaar betaalt (abonnement, cadeau of organisatie), net als in
+  // savour_paid_pro (supabase/2026-12-08-medewerkers-pro-via-eigenaar.sql).
+  const staffInfo = u => {
+    const ownerId = u.app_metadata?.created_by;
+    if (!ownerId) return null;
+    const team = teamById.get(u.app_metadata?.werkvloer_team);
+    const ownerOrg = ownOrgOf.get(ownerId);
+    const paid = running(subOf.get(ownerId)) || running(ownerOrg);
+    const owner = userById.get(ownerId);
+    const ownerName = profileOf.get(ownerId)?.name || owner?.user_metadata?.name || owner?.email || '';
+    return {
+      organization: team?.name || ownerOrg?.name || ownerName,
+      staff_owner: ownerName,
+      type: paid ? 'team' : 'free',
+      label: paid ? 'Pro · via keukenteam' : 'Medewerker · eigenaar zonder Pro',
+      until: null
+    };
+  };
   const accounts = users
     .map(u => {
       const p = profileOf.get(u.id) || {};
       const s = statsOf.get(u.id) || {};
       const sub = subOf.get(u.id);
+      const kind = accountType(u, sub, ownOrgOf.get(u.id), memberOrgOfEmail.get(String(u.email).toLowerCase()));
+      const staff = ['trial', 'free'].includes(kind.type) ? staffInfo(u) : null;
       return {
         id: u.id,
         email: u.email,
@@ -1109,7 +1132,8 @@ async function overview(user, ownVisitor) {
         activity: activityRows ? activityOf.get(u.id) || null : undefined,
         active_now: !!activityOf.get(u.id)?.last && Date.parse(activityOf.get(u.id).last) > activeSince,
         paid_stripe: !!sub?.stripe_subscription_id && running(sub),
-        ...accountType(u, sub, ownOrgOf.get(u.id), memberOrgOfEmail.get(String(u.email).toLowerCase()))
+        ...kind,
+        ...(staff || {})
       };
     })
     .sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
@@ -1125,7 +1149,8 @@ async function overview(user, ownVisitor) {
     ['10 of meer recepten', real.filter(a => a.recipes >= 10).length],
     ['Receptenmap gemaakt', real.filter(a => hasMap.has(a.id)).length],
     ['Keukenteam gestart', real.filter(a => hasTeam.has(a.id)).length],
-    ['Betaalt', real.filter(a => a.paid_stripe || a.type === 'team').length]
+    // Medewerkers (staff_owner) betalen niet zelf; hun eigenaar telt al.
+    ['Betaalt', real.filter(a => a.paid_stripe || (a.type === 'team' && !a.staff_owner)).length]
   ];
 
   // Terugkerende omzet per maand: lopende, niet-opgezegde betaalde abonnementen en teams.

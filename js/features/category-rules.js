@@ -173,6 +173,7 @@ function suggestEditorCategory() {
   const suggestion = suggestCategory($('fTitle').value);
   const target = suggestion?.category || select.dataset.base || 'Eigen recepten';
   if ([...select.options].some(o => o.value === target)) select.value = target;
+  renderEditorTeamExtras();
   if (hint) {
     hint.textContent = suggestion ? `Voorgesteld op trefwoord “${suggestion.keyword}”` : '';
     hint.hidden = !suggestion;

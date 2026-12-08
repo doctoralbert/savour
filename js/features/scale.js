@@ -760,6 +760,8 @@ async function saveBatchSizes(scope, list) {
   } else {
     const m = findSharedMap(scope);
     if (!m || !canManageShared(m)) return;
+    // Konden de teaminstellingen niet worden gelezen, dan zou bewaren de andere instellingen wissen.
+    if (m.settingsLoaded === false) return toast(t('Opslaan lukte niet. Probeer het later opnieuw.'));
     const settings = { ...(m.settings || {}), batches: value };
     if (!value) delete settings.batches;
     const { error } = await supabaseClient.from('shared_maps').update({ settings }).eq('id', m.id);

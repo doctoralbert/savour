@@ -3210,6 +3210,9 @@ export const stringsFr = {
   'Gegevens wijzigen': 'Modifier les informations',
   'Gegevens bewaard': 'Informations enregistrées',
   'Geen categorie': 'Aucune catégorie',
+  'Ook in': 'Aussi dans',
+  'Recepten verwijderen': 'Supprimer des recettes',
+  'Categorieën aanpassen': 'Modifier les catégories',
   'Alle categorieën': 'Toutes les catégories',
   'Categorie toevoegen': 'Ajouter une catégorie',
   'Categorie verwijderen?': 'Supprimer la catégorie ?',
@@ -3554,5 +3557,9 @@ export const patternsFr = {
     '$1 importations IA sur $2 utilisées pendant la semaine d’essai. Le lecteur Savour lit d’abord tout, gratuitement. L’IA ne vérifie automatiquement que ce dont il n’est pas sûr : seul cela compte. Pendant l’essai, tu conserves jusqu’à $3 recettes (il en reste $4).',
   '^In de proefweek kun je (\\d+) AI-imports doen. Met Savour Pro heb je er (\\d+) per maand; de Savour-lezer blijft gratis werken.$':
     'Pendant la semaine d’essai, tu peux faire $1 importations IA. Avec Savour Pro, tu en as $2 par mois ; le lecteur Savour continue de fonctionner gratuitement.',
-  '^Het origineel van (\\d+) recepten kon niet worden bewaard$': 'L’original de $1 recettes n’a pas pu être enregistré'
+  '^Het origineel van (\\d+) recepten kon niet worden bewaard$': 'L’original de $1 recettes n’a pas pu être enregistré',
+  'Geen andere categorie': 'Aucune autre catégorie',
+  'Ongeldig e-mailadres.': 'Adresse e-mail invalide.',
+  'Met een inlognaam en een e-mailadres kan de medewerker met allebei inloggen.':
+    'Avec un nom d’utilisateur et une adresse e-mail, le collaborateur peut se connecter avec l’un ou l’autre.'
 };

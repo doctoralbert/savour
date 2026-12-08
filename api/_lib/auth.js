@@ -20,3 +20,18 @@ export async function getUserFromRequest(req) {
     return null;
   }
 }
+
+// Klopt dit wachtwoord bij dit account? Voor inloggen met een inlognaam van een medewerker die ook een e-mailadres
+// heeft (api/team-invite.js, action "inlognaam"): pas dan mag de server het adres teruggeven.
+export async function passwordMatches(email, password) {
+  try {
+    const response = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+      method: 'POST',
+      headers: { apikey: SUPABASE_PUBLISHABLE_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password })
+    });
+    return response.ok;
+  } catch {
+    return false;
+  }
+}

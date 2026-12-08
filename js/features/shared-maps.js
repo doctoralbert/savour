@@ -143,9 +143,17 @@ function teamMepOn(m) {
 
 // Categorieën van een keukenteam (supabase/2026-12-06-keukenteam-categorieen.sql): de lijst van de eigenaar
 // (settings.categories) plus wat al bij een recept van het team staat, op alfabet.
+// Alle categorieën van een teamrecept (de eerste is de hoofdcategorie, teamCategory). Zonder de SQL van
+// 2026-12-07 alleen teamCategory.
+function recipeTeamCats(r) {
+  if (!r) return [];
+  const list = r.teamCategoryList?.length ? r.teamCategoryList : r.teamCategory ? [r.teamCategory] : [];
+  return [...new Set(list)];
+}
+
 function teamCategories(m) {
   if (!m) return [];
-  const used = (m.recipeIds || []).map(rid => findRecipe(rid)?.teamCategory).filter(Boolean);
+  const used = (m.recipeIds || []).flatMap(rid => recipeTeamCats(findRecipe(rid)));
   return [...new Set([...(m.settings?.categories || []), ...used])].sort((a, b) =>
     a.localeCompare(b, 'nl', { sensitivity: 'base' })
   );
@@ -155,7 +163,7 @@ function teamCategories(m) {
 function teamCategoriesHtml(m) {
   const mid = escJs(m.id);
   const cats = teamCategories(m);
-  const n = c => (m.recipeIds || []).filter(rid => findRecipe(rid)?.teamCategory === c).length;
+  const n = c => (m.recipeIds || []).filter(rid => recipeTeamCats(findRecipe(rid)).includes(c)).length;
   return `<div class="team-setting team-setting-wide"><div><b>${esc(t('Categorieën'))}</b><span class="muted">${esc(t('De categorieën van dit keukenteam. Wie recepten bewerkt, kiest er een in de editor; iedereen kan erop filteren.'))}</span><div class="team-cat-list">${cats
     .map(
       c =>
@@ -199,7 +207,7 @@ async function renameTeamCategory(mapId, oldName) {
 async function removeTeamCategory(mapId, name) {
   const m = findSharedMap(mapId);
   if (!m || !canManageShared(m)) return;
-  const n = (m.recipeIds || []).filter(rid => findRecipe(rid)?.teamCategory === name).length;
+  const n = (m.recipeIds || []).filter(rid => recipeTeamCats(findRecipe(rid)).includes(name)).length;
   const ok = await askConfirm(
     n
       ? `${t('Categorie verwijderen?')}\n\n${name}: ${n} ${t('recepten')}. ${t('De recepten blijven staan, alleen zonder categorie.')}`
@@ -215,23 +223,54 @@ async function removeTeamCategory(mapId, name) {
   renderTeamSettings(mapId);
 }
 
-// Categorie van alle teamrecepten met oldName op next zetten (null = geen categorie).
+// Categorie oldName bij alle teamrecepten vervangen door next (null = categorie eraf). Een recept met meer
+// categorieën houdt de andere; team_category blijft de eerste van de lijst.
 async function setTeamRecipeCategory(m, oldName, next) {
-  const hits = (m.recipeIds || []).map(rid => findRecipe(rid)).filter(r => r?.teamCategory === oldName);
+  const hits = (m.recipeIds || []).map(rid => findRecipe(rid)).filter(r => recipeTeamCats(r).includes(oldName));
   if (!hits.length) return true;
+  const changes = hits.map(r => {
+    const list = [
+      ...new Set(
+        recipeTeamCats(r)
+          .map(c => (c === oldName ? next : c))
+          .filter(Boolean)
+      )
+    ];
+    return { r, list };
+  });
   if (!demoMode) {
-    const { error } = await supabaseClient
-      .from('recipes')
-      .update({ team_category: next })
-      .eq('team_id', m.id)
-      .eq('team_category', oldName);
-    if (error) {
-      console.warn(error);
+    let failed = null;
+    if (teamCategoryListReady) {
+      // Per recept, want elk recept kan een andere lijst hebben (tien tegelijk).
+      for (let i = 0; i < changes.length && !failed; i += 10) {
+        const results = await Promise.all(
+          changes.slice(i, i + 10).map(({ r, list }) =>
+            supabaseClient
+              .from('recipes')
+              .update({ team_category: list[0] || null, team_categories: list.length ? list : null })
+              .eq('id', r.id)
+              .eq('team_id', m.id)
+          )
+        );
+        failed = results.find(x => x.error)?.error || null;
+      }
+    } else {
+      ({ error: failed } = await supabaseClient
+        .from('recipes')
+        .update({ team_category: next })
+        .eq('team_id', m.id)
+        .eq('team_category', oldName));
+    }
+    if (failed) {
+      console.warn(failed);
       toast(t('Opslaan lukte niet. Probeer het later opnieuw.'));
       return false;
     }
   }
-  hits.forEach(r => (r.teamCategory = next || ''));
+  changes.forEach(({ r, list }) => {
+    r.teamCategory = list[0] || '';
+    r.teamCategoryList = list;
+  });
   return true;
 }
 
@@ -612,7 +651,10 @@ function teamLibraryList(m) {
     .trim();
   const searched = q ? base.filter(r => q.split(/\s+/).every(w => teamSearchText(r).includes(w))) : base;
   const cat = window.sharedCategoryFilter;
-  return filterRecipesByLetter(cat ? searched.filter(r => r.teamCategory === cat) : searched, window.sharedAlphabet);
+  return filterRecipesByLetter(
+    cat ? searched.filter(r => recipeTeamCats(r).includes(cat)) : searched,
+    window.sharedAlphabet
+  );
 }
 
 // Alleen de lijst opnieuw tekenen, zodat het zoekveld de focus houdt tijdens het typen.
@@ -666,8 +708,8 @@ function renderShared(id) {
   if (!['home', 'brigade', 'instellingen'].includes(currentTeamTab)) currentTeamTab = 'home';
   if (floor) currentTeamTab = 'home';
   if (currentTeamTab === 'instellingen' && !isOwner) currentTeamTab = 'home';
-  if (window.sharedFolderFilter && !m.folders.some(f => String(f.id) === String(window.sharedFolderFilter)))
-    window.sharedFolderFilter = '';
+  // Mappen openen als eigen pagina (kaartjes boven de lijst); de lijst zelf filtert niet meer op een map.
+  window.sharedFolderFilter = '';
   $('sharedTitle').textContent = m.name;
   const photoInput = `<input type="file" accept="image/*" onchange="saveSharedPhoto('${mid}',this)" style="display:none">`;
 
@@ -698,17 +740,14 @@ function renderShared(id) {
       ? `<button class="btn compact-action kt-tool kt-new-folder-phone" onclick="newSharedFolder('${mid}')" aria-label="Receptenmap toevoegen" title="Receptenmap toevoegen">${icon('folderPlus')}<span>Nieuwe map</span></button><button class="btn gold compact-action kt-add-desktop" onclick="openSharedRecipePicker('${mid}')">＋<span>Recept toevoegen</span></button>`
       : '');
 
-  // Mappen staan als knoppen boven de lijst (geen tegels meer, 2026-12-06); toevoegen, printen en het archief erbij.
-  const folderOn = active.find(f => String(f.id) === String(window.sharedFolderFilter));
+  // Mappen als kaartjes (map-icoon, naam, aantal) in een eigen rij "Mappen", zodat ze niet op de categorie-knopjes
+  // lijken: een categorie filtert de lijst, een map opent als eigen pagina (openSharedFolder, met printen en terug).
   const folderLinks =
     (canEdit
       ? `<button type="button" class="kt-link kt-new-folder" onclick="newSharedFolder('${mid}')">＋ ${esc(t('Receptenmap toevoegen'))}</button>`
       : '') +
     (canEdit && m.folders.length && sharedFoldersManageable
       ? `<button type="button" class="kt-link" onclick="openSharedFolderManage('${mid}')">${esc(t('Mappen beheren'))}</button>`
-      : '') +
-    (folderOn && sharedFolderCount(m, folderOn)
-      ? `<button type="button" class="kt-link" onclick="printSharedFolder('${mid}','${escJs(folderOn.id)}')">${icon('print', { size: 15 })} ${esc(t('Map printen'))}</button>`
       : '');
   const archive = archived.length
     ? `<details class="shared-folder-archive"><summary>Archief (${archived.length})</summary><div class="shared-folder-list">${archived.map(f => sharedFolderCard(m, f)).join('')}</div></details>`
@@ -716,16 +755,16 @@ function renderShared(id) {
 
   const chips =
     active.length || folderLinks
-      ? `<div class="kt-chips" role="group" aria-label="Filter op map">${
+      ? `<div class="kt-folders" role="group" aria-label="${esc(t('Mappen'))}"><div class="kt-folders-head"><span class="kt-folders-title">${esc(t('Mappen'))}</span>${folderLinks ? `<span class="kt-chip-links">${folderLinks}</span>` : ''}</div>${
           active.length
-            ? `<button type="button" class="${window.sharedFolderFilter ? '' : 'is-on'}" onclick="filterTeamFolder('')">Alles</button>`
+            ? `<div class="kt-folder-strip">${active
+                .map(
+                  f =>
+                    `<button type="button" class="kt-folder-card" onclick="openSharedFolder('${mid}','${escJs(f.id)}')">${icon('folder', { size: 20 })}<span><b>${esc(f.name)}</b><small>${sharedFolderCount(m, f)} ${esc(t('recepten'))}</small></span></button>`
+                )
+                .join('')}</div>`
             : ''
-        }${active
-          .map(
-            f =>
-              `<button type="button" class="${String(window.sharedFolderFilter) === String(f.id) ? 'is-on' : ''}" onclick="filterTeamFolder('${escJs(f.id)}')">${icon('folder', { size: 13 })}${esc(f.name)}</button>`
-          )
-          .join('')}${folderLinks ? `<span class="kt-chip-links">${folderLinks}</span>` : ''}</div>${archive}`
+        }</div>${archive}`
       : archive;
   const cats = teamCategories(m);
   if (window.sharedCategoryFilter && !cats.includes(window.sharedCategoryFilter)) window.sharedCategoryFilter = '';
@@ -853,6 +892,8 @@ function renderTeamSettings(id) {
 async function setTeamSetting(id, key, value) {
   const m = findSharedMap(id);
   if (!m || !canManageShared(m)) return;
+  // Konden de instellingen niet worden gelezen, dan zou bewaren de andere instellingen wissen.
+  if (!demoMode && m.settingsLoaded === false) return toast(t('Opslaan lukte niet. Probeer het later opnieuw.'));
   const settings = { ...(m.settings || {}), [key]: value };
   if (key === 'mep' && value) delete settings.mep;
   if (demoMode) {
@@ -1083,12 +1124,24 @@ async function saveSharedMapSelection() {
   if (!(await teamHasRoomFor(findSharedMap(id), chosen.length))) return;
   // In de proefweek één voor één: de database telt per keer, zo komt er nooit een 11e recept bij.
   const step = Number.isFinite(teamRoomLeft(findSharedMap(id))) ? 1 : 50;
+  // De kopie neemt ook de notities en je eigen categorieën mee. Een categorie die het team al heeft (ook met
+  // andere hoofdletters) krijgt de naam van het team; een nieuwe verschijnt vanzelf in de lijst (teamCategories).
+  const teamCats = teamCategories(findSharedMap(id));
+  const asTeamCat = c => teamCats.find(x => x.toLowerCase() === c.toLowerCase()) || c.slice(0, 60);
+  const catsOf = r => [
+    ...new Set(
+      recipeOwnCats(r)
+        .filter(c => c && c !== 'Eigen recepten')
+        .map(asTeamCat)
+    )
+  ];
+  let withCats = true;
   for (let i = 0; i < chosen.length; i += step) {
     const block = chosen.slice(i, i + step);
-    let { data: copies, error } = await supabaseClient
-      .from('recipes')
-      .insert(
-        block.map(r => ({
+    const rowsFor = () =>
+      block.map(r => {
+        const cats = catsOf(r).slice(0, 20);
+        const row = {
           user_id: currentUser.id,
           team_id: id,
           title: r.title,
@@ -1096,10 +1149,19 @@ async function saveSharedMapSelection() {
           yield_text: r.yield || null,
           ingredients: r.ingredients || [],
           steps: r.steps || [],
+          notes: r.notes || '',
           photo_url: r.photo || null
-        }))
-      )
-      .select('id');
+        };
+        if (withCats)
+          Object.assign(row, { team_category: cats[0] || null, team_categories: cats.length ? cats : null });
+        return row;
+      });
+    let { data: copies, error } = await supabaseClient.from('recipes').insert(rowsFor()).select('id');
+    // Zonder de SQL van de teamcategorieën: kopiëren zonder categorie, zoals voorheen.
+    if (error && withCats && /team_categor/.test(error.message || '')) {
+      withCats = false;
+      ({ data: copies, error } = await supabaseClient.from('recipes').insert(rowsFor()).select('id'));
+    }
     if (!error && copies?.length)
       ({ error } = await supabaseClient
         .from('shared_map_recipes')
@@ -1652,7 +1714,7 @@ function createTeamMember(id) {
     modal = document.createElement('div');
     modal.className = 'modal';
     modal.id = 'memberModal';
-    modal.addEventListener('click', e => e.target === modal && closeMemberForm());
+    // Geen sluiten bij een klik naast het venster: dan zou ingevuld werk verdwijnen (× of Annuleren sluit).
     document.body.appendChild(modal);
   }
   modal.innerHTML = `<form class="modalbox member-form" onsubmit="event.preventDefault();submitMemberForm()" autocomplete="off"><button type="button" class="kt-close" aria-label="${esc(t('Sluiten'))}" onclick="closeMemberForm()">×</button><div class="eyebrow">${esc(m.name)}</div><h2>${esc(t('Medewerker aanmaken'))}</h2>
@@ -1751,18 +1813,20 @@ function editMemberLogin(mapId, userId) {
   const x = m?.members?.find(p => String(p.userId) === String(userId));
   if (!m || !x || !canManageShared(m)) return;
   const byLogin = isLoginNameEmail(x.email);
+  const loginName = memberLoginName(x);
   memberFormTeam = m.id;
   let modal = $('memberModal');
   if (!modal) {
     modal = document.createElement('div');
     modal.className = 'modal';
     modal.id = 'memberModal';
-    modal.addEventListener('click', e => e.target === modal && closeMemberForm());
+    // Geen sluiten bij een klik naast het venster: dan zou ingevuld werk verdwijnen (× of Annuleren sluit).
     document.body.appendChild(modal);
   }
   modal.innerHTML = `<form class="modalbox member-form" onsubmit="event.preventDefault();submitMemberLogin('${escJs(m.id)}','${escJs(x.userId)}')" autocomplete="off"><button type="button" class="kt-close" aria-label="${esc(t('Sluiten'))}" onclick="closeMemberForm()">×</button><div class="eyebrow">${esc(m.name)}</div><h2>${esc(x.name || memberLoginLabel(x.email))}</h2>
 <div class="field"><label>${esc(t('Naam'))}</label><input id="memberName" autocomplete="off" value="${esc(x.name || '')}"></div>
-${byLogin ? `<div class="field"><label>${esc(t('Inlognaam'))}</label><input id="memberLogin" autocapitalize="none" spellcheck="false" autocomplete="off" value="${esc(memberLoginLabel(x.email))}"></div>` : `<div class="field"><label>${esc(t('E-mailadres'))}</label><input value="${esc(x.email || '')}" disabled></div>`}
+<div class="field"><label>${esc(t('Inlognaam'))}${byLogin ? '' : ` <span class="muted">${esc(t('(mag leeg)'))}</span>`}</label><input id="memberLogin" autocapitalize="none" spellcheck="false" autocomplete="off" value="${esc(loginName)}"></div>
+<div class="field"><label>${esc(t('E-mailadres'))}${byLogin ? ` <span class="muted">${esc(t('(mag leeg)'))}</span>` : ''}</label><input id="memberEmail" type="email" autocapitalize="none" spellcheck="false" autocomplete="off" value="${esc(byLogin ? '' : x.email || '')}"><small class="muted">${esc(t('Met een inlognaam en een e-mailadres kan de medewerker met allebei inloggen.'))}</small></div>
 <div class="field"><label>${esc(t('Nieuw wachtwoord'))} <span class="muted">${esc(t('(mag leeg)'))}</span></label><input id="memberPassword" type="text" autocomplete="new-password" spellcheck="false"><small class="muted">${esc(t('Het huidige wachtwoord kan niemand zien, ook Savour niet. Vul een nieuw in om het te veranderen (minstens 8 tekens).'))}</small></div>
 <div class="actions"><button type="submit" class="btn gold" id="memberSubmit">${esc(t('Opslaan'))}</button><button type="button" class="btn" onclick="closeMemberForm()">${esc(t('Annuleren'))}</button></div></form>`;
   modal.classList.add('open');
@@ -1774,15 +1838,19 @@ async function submitMemberLogin(mapId, userId) {
   const x = m?.members?.find(p => String(p.userId) === String(userId));
   if (!m || !x) return;
   const byLogin = isLoginNameEmail(x.email);
-  const login = byLogin ? $('memberLogin').value.trim().toLowerCase() : '';
+  const currentLogin = memberLoginName(x);
+  const login = ($('memberLogin')?.value || '').trim().toLowerCase();
   const name = $('memberName').value.trim();
   const password = $('memberPassword').value;
-  const changedLogin = byLogin && login !== memberLoginLabel(x.email);
+  const email = ($('memberEmail')?.value || '').trim().toLowerCase();
+  const changedEmail = !!email && email !== (byLogin ? '' : String(x.email || '').toLowerCase());
+  const changedLogin = !!login && login !== currentLogin;
   const changedName = !!name && name !== (x.name || '');
-  if (byLogin && !/^[a-z0-9][a-z0-9._-]{1,38}[a-z0-9]$/.test(login))
+  if (changedEmail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return toast(t('Ongeldig e-mailadres.'));
+  if ((login || (byLogin && !changedEmail)) && !/^[a-z0-9][a-z0-9._-]{1,38}[a-z0-9]$/.test(login))
     return toast(t('Kies een inlognaam van 3 tot 40 tekens: letters, cijfers, punt of streepje.'));
   if (password && password.length < 8) return toast(t('Kies een wachtwoord van minstens 8 tekens.'));
-  if (!changedLogin && !changedName && !password) return closeMemberForm();
+  if (!changedEmail && !changedLogin && !changedName && !password) return closeMemberForm();
   const btn = $('memberSubmit');
   btn.disabled = true;
   try {
@@ -1791,14 +1859,23 @@ async function submitMemberLogin(mapId, userId) {
       map_id: mapId,
       user_id: userId,
       login: changedLogin ? login : '',
+      ...(changedEmail ? { email } : {}),
       ...(changedName ? { name } : {}),
       password
     });
     closeMemberForm();
     await loadDatabaseState();
     renderShared(mapId);
+    const finalEmail = changedEmail ? email : byLogin ? '' : x.email;
+    const finalLogin = login || currentLogin;
+    const loginLine = [
+      finalLogin && `${t('Inlognaam')}: ${finalLogin}`,
+      finalEmail && `${t('E-mailadres')}: ${finalEmail}`
+    ]
+      .filter(Boolean)
+      .join('\n');
     await askConfirm(
-      `${t('Gegevens bewaard')}\n\n${byLogin ? `${t('Inlognaam')}: ${login}` : x.email}${password ? `\n${t('Wachtwoord')}: ${password}` : ''}\n\n${t('Geef dit door aan de medewerker.')}`,
+      `${t('Gegevens bewaard')}\n\n${loginLine}${password ? `\n${t('Wachtwoord')}: ${password}` : ''}\n\n${t('Geef dit door aan de medewerker.')}`,
       { confirmLabel: t('Klaar') }
     );
   } catch (e) {
@@ -1806,6 +1883,12 @@ async function submitMemberLogin(mapId, userId) {
   } finally {
     btn.disabled = false;
   }
+}
+
+// De inlognaam van een medewerker: uit het interne adres, of de gekoppelde inlognaam bij een eigen e-mailadres
+// (app_metadata.login_name, via get_my_shared_map_members).
+function memberLoginName(x) {
+  return isLoginNameEmail(x?.email) ? memberLoginLabel(x.email) : x?.loginName || '';
 }
 
 // Inlognaam in plaats van het interne adres (lisa.ijsboerinneke@medewerker.savour.page → lisa.ijsboerinneke).

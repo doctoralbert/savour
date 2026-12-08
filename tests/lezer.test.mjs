@@ -1496,6 +1496,104 @@ inkoken tot 65 brix`,
         c: 'high'
       }
     ]
+  },
+  // ---- Dagrapport 06-12-2026 ----
+  {
+    name: 'Twee gramkolommen zonder %-teken: geen percentage, tweede kolom in de beschrijving',
+    text: `citroen sorbet gram gram
+water 120 240
+suiker 600 1200
+citroensap 500 1000
+totaal 1220 2440`,
+    expect: [
+      {
+        t: 'citroen sorbet',
+        d: 'Tweede hoeveelheid: 240 g water, 1200 g suiker, 1000 g citroensap; totaal 2440 g',
+        y: '1220 g',
+        i: ['120 g water', '600 g suiker', '500 g citroensap'],
+        c: 'medium'
+      }
+    ]
+  },
+  {
+    name: 'Twee kolommen met liters in de kop: eerste kolom vooraan, 10 liter in de beschrijving, geen "totaal"',
+    text: `aardbeien sorbet 5 liter 10 liter
+aardbei coulis 3000 6000
+suiker 1500 3000
+glucose 750 1500
+totaal 5250 10500`,
+    expect: [
+      {
+        t: 'aardbeien sorbet',
+        d: 'Eerste hoeveelheid: 5 liter · Tweede hoeveelheid (10 liter): 6000 g aardbei coulis, 3000 g suiker, 1500 g glucose; totaal 10500 g',
+        y: '5250 g',
+        i: ['3000 g aardbei coulis', '1500 g suiker', '750 g glucose'],
+        c: 'medium'
+      }
+    ]
+  },
+  {
+    name: '%-gram-blad dat klopt blijft zeker',
+    text: `kaneel ijs % gram
+melk 60 600
+room 20 200
+suiker 10 100
+totaal 100 1000`,
+    expect: [
+      { t: 'kaneel ijs', y: '1000 g', i: ['600 g melk (60%)', '200 g room (20%)', '100 g suiker (10%)'], c: 'high' }
+    ]
+  },
+  {
+    name: '%-gram-blad: percentages samen boven 100, dan twijfelt de lezer (getallen blijven staan)',
+    text: `kaneel ijs % gram
+melk 60 600
+room 20 200
+suiker 30 300
+totaal 100 1000`,
+    expect: [
+      { t: 'kaneel ijs', y: '1000 g', i: ['600 g melk (60%)', '200 g room (20%)', '300 g suiker (30%)'], c: 'medium' }
+    ]
+  },
+  {
+    name: 'Regel "totaal" die tussen de ingrediënten blijft staan: niet zeker',
+    text: `Kaneelsiroop
+Ingrediënten
+100 g suiker
+200 g water
+totaal 300
+Bereiding
+Samen koken.`,
+    expect: [{ t: 'Kaneelsiroop', c: 'medium' }]
+  },
+  {
+    name: '%-gram-blad: twee ingrediënten op één regel worden twee ingrediënten',
+    text: `kaneel ijs % gram
+melk 60 600
+emulgator 0,2 2
+inuline 3 30 kaneel 2,5 25
+totaal 100 1000`,
+    expect: [
+      {
+        t: 'kaneel ijs',
+        y: '1000 g',
+        i: ['600 g melk (60%)', '2 g emulgator (0,2%)', '30 g inuline (3%)', '25 g kaneel (2,5%)']
+      }
+    ]
+  },
+  {
+    name: '%-gram-blad: tweede ingrediënt op de regel past niet bij de tabel, dan twijfel (maar wel apart)',
+    text: `kaneel ijs % gram
+melk 60 600
+emulgator 0,2 2
+inuline 3 30 kaneel 2,5 90
+totaal 100 1000`,
+    expect: [
+      {
+        t: 'kaneel ijs',
+        i: ['600 g melk (60%)', '2 g emulgator (0,2%)', '30 g inuline (3%)', '90 g kaneel (2,5%)'],
+        c: 'medium'
+      }
+    ]
   }
 ];
 
@@ -2210,6 +2308,59 @@ const tidyCases = [
       description: 'Totaal 4000 g'
     },
     changed: 6
+  },
+  // ---- Dagrapport 06-12-2026: dezelfde regels bij opschonen ----
+  {
+    name: 'Opgeslagen blad met twee gramkolommen: geen percentage verzinnen',
+    from: {
+      ingredients: ['water 120 240', 'suiker 600 1200', 'citroensap 500 1000', 'totaal 1220 2440'],
+      steps: ['mixen']
+    },
+    to: {
+      ingredients: ['water 120 240', 'suiker 600 1200', 'citroensap 500 1000', 'totaal 1220 2440'],
+      steps: ['mixen'],
+      description: ''
+    },
+    changed: 0
+  },
+  {
+    name: 'Met de oude lezer opgeslagen: verzonnen percentages eraf, andere kolom naar de beschrijving',
+    from: { ingredients: ['240 g water (120%)', '1200 g suiker (600%)', '1000 g citroensap (500%)'], steps: ['mixen'] },
+    to: {
+      ingredients: ['240 g water', '1200 g suiker', '1000 g citroensap'],
+      steps: ['mixen'],
+      description: 'Kolom ernaast in het blad: 120 g water, 600 g suiker, 500 g citroensap'
+    },
+    changed: 3
+  },
+  {
+    name: 'Opgeslagen %-gram-tabel met twee ingrediënten op één regel',
+    from: {
+      ingredients: ['melk 60 600', 'emulgator 0,2 2', 'inuline 3 30 kaneel 2,5 25', 'totaal 100 1000'],
+      steps: []
+    },
+    to: {
+      ingredients: ['600 g melk (60%)', '2 g emulgator (0,2%)', '30 g inuline (3%)', '25 g kaneel (2,5%)'],
+      steps: [],
+      description: 'Totaal 1000 g'
+    },
+    changed: 4
+  },
+  {
+    name: 'Met de oude lezer opgeslagen: tweede ingrediënt uit de opmerking wordt een eigen regel',
+    from: { ingredients: ['600 g melk (60%)', '2 g emulgator (0,2%)', '30 g inuline (3%; kaneel 2,5 25)'], steps: [] },
+    to: {
+      ingredients: ['600 g melk (60%)', '2 g emulgator (0,2%)', '30 g inuline (3%)', '25 g kaneel (2,5%)'],
+      steps: [],
+      description: ''
+    },
+    changed: 1
+  },
+  {
+    name: 'Opgeslagen %-gram-tabel met percentages boven 100: blijft zoals hij is',
+    from: { ingredients: ['melk 60 600', 'room 20 200', 'suiker 30 300', 'totaal 100 1000'], steps: [] },
+    to: { ingredients: ['melk 60 600', 'room 20 200', 'suiker 30 300', 'totaal 100 1000'], steps: [], description: '' },
+    changed: 0
   }
 ];
 for (const c of tidyCases) {

@@ -30,6 +30,28 @@ document.addEventListener('click', e => {
   });
 });
 
+// Vensters (.modal): slepen vanuit het venster naar buiten (tekst selecteren in een veld) geeft een "klik" op
+// de achtergrond. Die mag een venster nooit sluiten; alleen een klik die ook naast het venster begon telt.
+let modalPressTarget = null;
+document.addEventListener('pointerdown', e => (modalPressTarget = e.target), true);
+window.addEventListener(
+  'click',
+  e => {
+    const t0 = e.target;
+    if (t0 instanceof Element && t0.classList.contains('modal') && modalPressTarget && modalPressTarget !== t0) {
+      e.stopPropagation();
+      e.preventDefault();
+    }
+  },
+  true
+);
+
+// Editor, uitvouwmenu "Ook in" (categorieën): een klik ernaast klapt het dicht (js/features/editor.js).
+document.addEventListener('click', e => {
+  const open = document.querySelector('details.team-extra-drop[open]');
+  if (open && !open.contains(e.target)) open.open = false;
+});
+
 // Meldingen (belletje): een klik ernaast of Escape sluit het lijstje (js/features/notifications.js).
 document.addEventListener('click', closeNotificationsOnOutside);
 document.addEventListener('keydown', closeNotificationsOnOutside);
