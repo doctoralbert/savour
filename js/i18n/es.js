@@ -3,7 +3,7 @@ window.SAVOUR_I18N = window.SAVOUR_I18N || {};
 window.SAVOUR_I18N.es = {
   strings: {
     "Pro via de zaak": "Pro a través del negocio",
-    "Werkvloer-accounts hebben altijd Pro en nemen geen plek in.": "Las cuentas del personal siempre tienen Pro y no ocupan una plaza.",
+    "Alle Pro-plekken zijn bezet. Geef eerst een plek vrij.": "Todas las plazas Pro están ocupadas. Libera primero una plaza.",
     "Foto bovenaan het keukenteam": "Foto en la parte superior del equipo de cocina",
     "Sleep de foto naar de juiste plek. Zo staat hij bovenaan het keukenteam en bij je medewerkers boven de recepten.": "Arrastra la foto a su sitio. Así aparece en la parte superior del equipo de cocina y encima de las recetas de tu personal.",
     "Staat bovenaan het keukenteam en bij je medewerkers boven de recepten.": "Aparece en la parte superior del equipo de cocina y encima de las recetas de tu personal.",

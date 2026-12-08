@@ -2,8 +2,8 @@
 // Nieuwe interfacetekst? Zet hier ook de Franse regel; node tools/build-i18n.mjs meldt wat ontbreekt.
 export const stringsFr = {
   'Pro via de zaak': 'Pro via l’établissement',
-  'Werkvloer-accounts hebben altijd Pro en nemen geen plek in.':
-    'Les comptes du personnel ont toujours Pro et n’occupent pas de place.',
+  'Alle Pro-plekken zijn bezet. Geef eerst een plek vrij.':
+    'Toutes les places Pro sont prises. Libère d’abord une place.',
   'Foto bovenaan het keukenteam': 'Photo en haut de l’équipe de cuisine',
   'Sleep de foto naar de juiste plek. Zo staat hij bovenaan het keukenteam en bij je medewerkers boven de recepten.':
     'Fais glisser la photo au bon endroit. Elle s’affiche ainsi en haut de l’équipe de cuisine et au-dessus des recettes de ton équipe.',
