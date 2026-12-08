@@ -321,6 +321,7 @@ ONDERWERP = {
     'mep-lijsten-in-savour': ('check', ['MEP-lijsten', 'Prep lists', 'MEP-Listen', 'Listas MEP', 'Listes MEP']),
     'savour-voor-bartenders': ('wave', ['Bar', 'Bar', 'Bar', 'Bar', 'Bar']),
     'savour-voor-cateraars': ('team', ['Catering', 'Catering', 'Catering', 'Catering', 'Traiteur']),
+    'werkvloer-accounts': ('team', ['Werkvloer', 'Shop floor', 'Mitarbeiterkonten', 'Personal', 'Personnel']),
     'savour-voor-patissiers-en-banketbakkers': ('scale', ['Patisserie', 'Pastry', 'Patisserie', 'Pastelería', 'Pâtisserie']),
 }
 

@@ -74,7 +74,7 @@ import {
   RECIPE_SHEET_POST_FR
 } from './site-blog-rezepturblatt.mjs';
 import { PRICE_POST, PRICE_POST_DE, PRICE_POST_ES, PRICE_POST_FR } from './site-blog-verkoopprijs.mjs';
-import { SCALE_POST, SCALE_POST_DE, SCALE_POST_ES, SCALE_POST_FR } from './site-blog-omrekenen.mjs';
+import { WERKVLOER_POST, WERKVLOER_POST_DE, WERKVLOER_POST_ES, WERKVLOER_POST_FR } from './site-blog-werkvloer.mjs';
 import { PAPRIKA_PAGE } from './site-paprika.mjs';
 import { REZEPTUR_PAGE } from './site-rezeptur.mjs';
 import { PAGE_RICH } from './site-page-rich.mjs';
@@ -124,9 +124,33 @@ Object.assign(DE.posts, BAR_POST_DE);
 Object.assign(ES.posts, BAR_POST_ES);
 Object.assign(FR.posts, BAR_POST_FR);
 for (const [P, ...rest] of [
-  [DE, PATISSERIE_POST_DE, CATERING_POST_DE, ALLERGEN_RULES_POST_DE, RECIPE_SHEET_POST_DE, PRICE_POST_DE, SCALE_POST_DE],
-  [ES, PATISSERIE_POST_ES, CATERING_POST_ES, ALLERGEN_RULES_POST_ES, RECIPE_SHEET_POST_ES, PRICE_POST_ES, SCALE_POST_ES],
-  [FR, PATISSERIE_POST_FR, CATERING_POST_FR, ALLERGEN_RULES_POST_FR, RECIPE_SHEET_POST_FR, PRICE_POST_FR, SCALE_POST_FR]
+  [
+    DE,
+    PATISSERIE_POST_DE,
+    CATERING_POST_DE,
+    ALLERGEN_RULES_POST_DE,
+    RECIPE_SHEET_POST_DE,
+    PRICE_POST_DE,
+    WERKVLOER_POST_DE
+  ],
+  [
+    ES,
+    PATISSERIE_POST_ES,
+    CATERING_POST_ES,
+    ALLERGEN_RULES_POST_ES,
+    RECIPE_SHEET_POST_ES,
+    PRICE_POST_ES,
+    WERKVLOER_POST_ES
+  ],
+  [
+    FR,
+    PATISSERIE_POST_FR,
+    CATERING_POST_FR,
+    ALLERGEN_RULES_POST_FR,
+    RECIPE_SHEET_POST_FR,
+    PRICE_POST_FR,
+    WERKVLOER_POST_FR
+  ]
 ])
   Object.assign(P.posts, ...rest);
 EXTRA_LANGS.fr = EXTRA_FR;
@@ -138,7 +162,7 @@ KLADJE_REAL.fr = KLADJE_FR;
 
 // Nieuwste blogartikelen eerst.
 POSTS.unshift(
-  SCALE_POST,
+  WERKVLOER_POST,
   PRICE_POST,
   ALLERGEN_RULES_POST,
   RECIPE_SHEET_POST,
@@ -640,7 +664,7 @@ const PHOTO_ALT = {
 const slugsOf = item => Object.fromEntries(LANGS.map(l => [l, typeof item[l] === 'string' ? item[l] : item[l].slug]));
 const LOCALE = { nl: 'nl-NL', en: 'en-GB', de: 'de-DE', es: 'es-ES', fr: 'fr-FR' };
 // Blogarchief over meerdere bladzijden: zoveel artikelen per bladzijde, met deze woorden in het adres en de knoppen.
-const BLOG_PER_PAGE = 9; // drie rijen van drie kaarten
+const BLOG_PER_PAGE = 8;
 // Schrijver van de blogartikelen (op verzoek van de eigenaar, 2026-11-23): onder de titel en als author in schema.org.
 const BLOG_AUTHOR = 'Jop Schreurs';
 const BY_AUTHOR = { nl: 'door', en: 'by', de: 'von', es: 'por', fr: 'par' };
@@ -1702,12 +1726,6 @@ const coverFile = (p, lang) => {
   const f = new URL(file, ROOT);
   return fs.existsSync(f) ? `/${file}?v=${fs.statSync(f).size}` : '';
 };
-// Kaart voor de blogbibliotheek (ook uit tools/blog-afbeeldingen.py): korte kop links, foto in een gouden kader rechts.
-const cardFile = (p, lang) => {
-  const file = `assets/blog/kaarten/${p.nl.slug.split('/').pop()}-${lang}.jpg`;
-  const f = new URL(file, ROOT);
-  return fs.existsSync(f) ? `/${file}?v=${fs.statSync(f).size}` : '';
-};
 const photoFile = key => {
   const [file] = PHOTOS[key];
   return `/assets/keuken/${file}?v=${fs.statSync(new URL(`assets/keuken/${file}`, ROOT)).size}`;
@@ -2018,23 +2036,11 @@ for (const lang of LANGS) {
       crumbs: i ? [[u.blog, href(blogSlug[lang])], [`${BLOG_PAGER[lang].page} ${i + 1}`]] : [[u.blog]],
       body: c =>
         pageTop(c, name, u.blogLead, PAGE_PHOTO.blog) +
-        // Blogbibliotheek als kaarten (naar voorbeeld van meez), drie naast elkaar: bovenaan de kaartafbeelding
-        // (cardFile: korte kop en foto in een gouden kader), zonder die de sfeerfoto met keurmerk. Daaronder datum en
-        // leestijd, titel en beschrijving. De hele kaart is de link; bij aanwijzen komt hij iets omhoog en zoomt het
-        // beeld rustig in (zie .post-card in css/site.css).
-        `<article class="site-article"><div class="site-wrap"><ul class="site-posts post-cards">${list
-          .map(p => {
-            const card = cardFile(p, lang);
-            const key = blogPhoto(p, POSTS.indexOf(p));
-            const ph = PHOTOS[key];
-            const minutes = p[lang].sections ? ` · ${readMinutes(p[lang])} ${READ_TIME[lang]}` : '';
-            const img = card
-              ? `<img src="${card}" alt="" loading="lazy" width="720" height="450">`
-              : ph
-                ? `<img src="${photoFile(key)}" alt="" loading="lazy" style="object-position:${ph[1]}">${PHOTO_MARK}`
-                : '';
-            return `<li><a class="post-card" href="${href(p[lang].slug)}"><span class="post-card-photo${card ? ' is-card' : ''}">${img}</span><span class="post-card-body"><span class="post-card-meta">${postDate(p, lang)}${minutes}</span><h2>${esc(p[lang].title)}</h2><p>${esc(p[lang].desc)}</p><span class="post-card-more">${u.readArticle} →</span></span></a></li>`;
-          })
+        `<article class="site-article"><div class="site-wrap site-narrow"><ul class="site-posts">${list
+          .map(
+            p =>
+              `<li${coverFile(p, lang) ? ' class="has-cover"' : ''}>${coverFile(p, lang) ? `<a class="site-post-cover" href="${href(p[lang].slug)}" tabindex="-1" aria-hidden="true"><img src="${coverFile(p, lang)}" alt="${esc(p[lang].title)}" width="1200" height="630" loading="lazy"></a>` : ''}<div><h2><a href="${href(p[lang].slug)}">${esc(p[lang].title)}</a></h2><p>${esc(p[lang].desc)}</p><div class="site-post-meta"><a class="site-link" href="${href(p[lang].slug)}">${u.readArticle}</a>${postDate(p, lang)}</div></div></li>`
+          )
           .join('')}</ul>${pager}</div></article>`
     });
   }
