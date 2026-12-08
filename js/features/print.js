@@ -528,8 +528,6 @@ async function savePrintBrand(removeLogo = false) {
   }
   printBrandOwn = { name: row.name, logo: row.logo, bw: row.bw, on_personal: row.on_personal };
   printLogoDraft = null;
-  // Het logo bovenaan de werkvloer opnieuw ophalen (js/features/shared-maps.js).
-  Object.keys(teamLogoCache).forEach(k => delete teamLogoCache[k]);
   toast(removeLogo ? 'Logo weggehaald' : 'Opgeslagen. Je volgende print heeft dit logo.');
   renderPrintBrandSettings();
 }

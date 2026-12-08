@@ -172,13 +172,15 @@ const VIEW_PHOTOS = [
   'vuur-grill'
 ];
 
-function setViewPhoto(el, key, ownPhoto) {
+// pos: plek en grootte van een eigen foto (keukenteam, setPhotoPosVars in js/features/shared-maps.js).
+function setViewPhoto(el, key, ownPhoto, pos = null) {
   if (!el) return;
   let h = 0;
   for (const ch of String(key)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
   const url = ownPhoto || `/assets/keuken/${VIEW_PHOTOS[h % VIEW_PHOTOS.length]}.jpg`;
   el.classList.add('photo-band');
   el.style.setProperty('--view-photo', `url("${String(url).replace(/["\\]/g, '')}")`);
+  setPhotoPosVars(el, ownPhoto ? pos : null);
 }
 
 function addQuickButton(hostId, text, handler) {

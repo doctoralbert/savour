@@ -1,29 +1,32 @@
 // Brontabel voor de vertalingen: [Nederlands, Engels, Duits, Spaans].
 export const strings = [
-  // ---- Logo op de werkvloer (2026-12-08) ----
+  // ---- Foto van het keukenteam en werkvloer (2026-12-08) ----
+  [
+    'Foto bovenaan het keukenteam',
+    'Photo at the top of the kitchen team',
+    'Foto oben im Küchenteam',
+    'Foto en la parte superior del equipo de cocina'
+  ],
+  [
+    'Sleep de foto naar de juiste plek. Zo staat hij bovenaan het keukenteam en bij je medewerkers boven de recepten.',
+    'Drag the photo into place. This is how it appears at the top of the kitchen team and above your staff’s recipes.',
+    'Zieh das Foto an die richtige Stelle. So steht es oben im Küchenteam und bei deinen Mitarbeitenden über den Rezepten.',
+    'Arrastra la foto a su sitio. Así aparece en la parte superior del equipo de cocina y encima de las recetas de tu personal.'
+  ],
+  [
+    'Staat bovenaan het keukenteam en bij je medewerkers boven de recepten.',
+    'Shown at the top of the kitchen team and above your staff’s recipes.',
+    'Steht oben im Küchenteam und bei deinen Mitarbeitenden über den Rezepten.',
+    'Aparece en la parte superior del equipo de cocina y encima de las recetas de tu personal.'
+  ],
+  ['Plek aanpassen', 'Adjust position', 'Position anpassen', 'Ajustar posición'],
   [
     'Hier staan alle recepten van de zaak. Zoek op naam of kies een categorie.',
     'All of the business’s recipes are here. Search by name or pick a category.',
     'Hier findest du alle Rezepte des Betriebs. Suche nach Namen oder wähle eine Kategorie.',
     'Aquí están todas las recetas del negocio. Busca por nombre o elige una categoría.'
   ],
-  ['Logo op de werkvloer', 'Logo for your staff', 'Logo für die Mitarbeitenden', 'Logo para el personal'],
-  [
-    'Je logo staat groot bovenaan de recepten van je medewerkers. Schuif het op de juiste plek; het voorbeeld laat zien hoe het eruitziet.',
-    'Your logo appears large above your staff’s recipes. Slide it into place; the preview shows how it will look.',
-    'Dein Logo steht groß über den Rezepten deiner Mitarbeitenden. Schieb es an die richtige Stelle; die Vorschau zeigt, wie es aussieht.',
-    'Tu logo aparece en grande encima de las recetas de tu personal. Muévelo a su sitio; la vista previa muestra cómo quedará.'
-  ],
-  [
-    'Stel eerst een logo in bij Logo op prints.',
-    'First set a logo under Logo on prints.',
-    'Lege zuerst ein Logo unter Logo auf Ausdrucken fest.',
-    'Primero configura un logo en Logo en las impresiones.'
-  ],
   ['Grootte', 'Size', 'Größe', 'Tamaño'],
-  ['Links – rechts', 'Left – right', 'Links – rechts', 'Izquierda – derecha'],
-  ['Boven – onder', 'Top – bottom', 'Oben – unten', 'Arriba – abajo'],
-  ['Achtergrond', 'Background', 'Hintergrund', 'Fondo'],
   ['In het midden', 'Center', 'Zentrieren', 'Centrar'],
   // ---- Werkvloer, teaminstellingen, omrekenknoppen en Excel-import (2026-12-05) ----
   ['(mag leeg)', '(optional)', '(optional)', '(opcional)'],
