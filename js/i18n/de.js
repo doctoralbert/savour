@@ -2568,7 +2568,7 @@ window.SAVOUR_I18N.de = {
     "Gegevens bewaard": "Daten gespeichert",
     "Geen categorie": "Keine Kategorie",
     "Ook in": "Auch in",
-    "Recepten aanpassen": "Rezepte bearbeiten",
+    "Recepten verwijderen": "Rezepte löschen",
     "Categorieën aanpassen": "Kategorien bearbeiten",
     "Alle categorieën": "Alle Kategorien",
     "Categorie toevoegen": "Kategorie hinzufügen",

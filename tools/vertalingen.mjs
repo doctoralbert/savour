@@ -9213,7 +9213,7 @@ export const strings = [
   ['Geen categorie', 'No category', 'Keine Kategorie', 'Sin categoría'],
   // Een teamrecept in meer categorieën (2026-12-07)
   ['Ook in', 'Also in', 'Auch in', 'También en'],
-  ['Recepten aanpassen', 'Edit recipes', 'Rezepte bearbeiten', 'Editar recetas'],
+  ['Recepten verwijderen', 'Delete recipes', 'Rezepte löschen', 'Eliminar recetas'],
   ['Categorieën aanpassen', 'Edit categories', 'Kategorien bearbeiten', 'Editar categorías'],
   ['Alle categorieën', 'All categories', 'Alle Kategorien', 'Todas las categorías'],
   ['Categorie toevoegen', 'Add category', 'Kategorie hinzufügen', 'Añadir categoría'],
