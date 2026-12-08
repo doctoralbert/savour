@@ -95,7 +95,8 @@ function werkvloerRecipes(m = werkvloerTeam()) {
 }
 
 // Schermen die een werkvloer-lid ziet (hetzelfde menu als gewoon Savour, js/features/app-menu.js); toevoegen,
-// bewerken, beheren en Savour Pro openen de recepten van de zaak. Geeft true als go() moet stoppen.
+// bewerken, beheren en Savour Pro openen de recepten van de zaak. Allergenen en Foodcost (ingrediëntenlijst, prijzen)
+// horen bij de eigenaar en zijn er op de werkvloer niet. Geeft true als go() moet stoppen.
 const WERKVLOER_VIEWS = [
   'recipes',
   'favorites',
@@ -106,8 +107,6 @@ const WERKVLOER_VIEWS = [
   'detail',
   'settings',
   'community',
-  'products',
-  'foodcost',
   'mep'
 ];
 function werkvloerRoute(id) {

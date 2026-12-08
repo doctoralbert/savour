@@ -93,7 +93,8 @@ function appMenuData() {
 
 // Tools voor in de keuken: MEP-lijsten (js/features/mep.js), Allergenen (js/features/products.js) en Foodcost
 // (js/features/foodcost-screens.js). mep: false als het keukenteam van een werkvloer-lid de MEP-lijsten uitzette.
-function appMenuTools(active, item, mep) {
+// floor: werkvloer, dan alleen de MEP-lijsten (Allergenen en Foodcost beheert de eigenaar).
+function appMenuTools(active, item, mep, floor = false) {
   return {
     id: 'tools',
     title: t('Tools'),
@@ -103,14 +104,30 @@ function appMenuTools(active, item, mep) {
       ...(mep
         ? [item("go('mep')", t('MEP-lijsten'), t('Per post, met couverts en afvinken.'), active === 'mep', 'list')]
         : []),
-      item("go('products')", t('Allergenen'), t('De 14 allergenen bij elk recept.'), active === 'products', 'leaf'),
-      item(
-        "go('foodcost')",
-        t('Foodcost'),
-        foodcostTestOn() ? t('Kostprijs per gerecht en per menu.') : t('Snel de kostprijs van een gerecht uitrekenen.'),
-        active === 'foodcost',
-        'chart'
-      )
+      ...(floor
+        ? []
+        : [
+            item(
+              "go('products')",
+              t('Allergenen'),
+              t('De 14 allergenen bij elk recept.'),
+              active === 'products',
+              'leaf'
+            )
+          ]),
+      ...(floor
+        ? []
+        : [
+            item(
+              "go('foodcost')",
+              t('Foodcost'),
+              foodcostTestOn()
+                ? t('Kostprijs per gerecht en per menu.')
+                : t('Snel de kostprijs van een gerecht uitrekenen.'),
+              active === 'foodcost',
+              'chart'
+            )
+          ])
     ]
   };
 }
@@ -153,7 +170,7 @@ function werkvloerMenuData(m, active, item, count, showInstall) {
       on: active === 'shared',
       items: [item(`openShared('${mid}')`, m.name, '', active === 'shared', 'users')]
     },
-    appMenuTools(active, item, teamMepOn(m)),
+    ...(teamMepOn(m) ? [appMenuTools(active, item, true, true)] : []),
     {
       id: 'mine',
       title: t('Mijn Savour'),

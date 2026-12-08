@@ -1467,6 +1467,8 @@ function mepSeedDemo() {
 // ze bekijken, afvinken en printen. In een keukenteam: eigenaar of sous-chef met Pro.
 function mepCanManage(l) {
   if (!l) return false;
+  // Werkvloer (ook Bekijk als medewerker): alleen afvinken en printen.
+  if (isWerkvloer()) return false;
   if (demoMode) return true;
   if (l.team_id) {
     const m = mepTeam(l);
@@ -1476,6 +1478,7 @@ function mepCanManage(l) {
 }
 
 function mepCanCreate() {
+  if (isWerkvloer()) return false;
   return demoMode || isPro();
 }
 
@@ -1505,8 +1508,11 @@ function renderMepOverview() {
     headActions.innerHTML = isWerkvloer()
       ? ''
       : `<button type="button" class="btn small gold" onclick="newMepList()">${icon('plus')}${esc(t('Nieuwe MEP-lijst'))}</button><button type="button" class="btn small" onclick="openMepImport()">${icon('download')}${esc(t('Importeren'))}</button>`;
-  const active = mepLists.filter(l => !l.archived);
-  const archived = mepLists.filter(l => l.archived);
+  // Werkvloer: alleen de lijsten van de zaak, niet je eigen of die van andere teams.
+  const floor = werkvloerTeam();
+  const visible = floor ? mepLists.filter(l => String(l.team_id) === String(floor.id)) : mepLists;
+  const active = visible.filter(l => !l.archived);
+  const archived = visible.filter(l => l.archived);
   const groups = [];
   const own = active.filter(l => !l.team_id);
   if (own.length) groups.push({ title: t('Mijn lijsten'), lists: own });
@@ -1562,7 +1568,7 @@ function setMepMode(mode) {
 
 // Waarom je een lijst alleen kunt bekijken (en afvinken).
 function mepReadOnlyNote(l) {
-  if (mepCanManage(l)) return '';
+  if (mepCanManage(l) || isWerkvloer()) return '';
   const m = mepTeam(l);
   let text;
   if (m?.locked)
@@ -1587,7 +1593,8 @@ function mepBandHtml(l, mode, can) {
       ? `<button type="button" class="back kt-back mep-back-link" onclick="closeMepList()">← <span translate="no">${esc(team.name)}</span></button>`
       : `<button type="button" class="back kt-back mep-back-link" onclick="closeMepList()"><span aria-hidden="true">←</span>&nbsp;<span>${esc(t('Alle MEP-lijsten'))}</span></button>`;
   const menu = [
-    mode === 'overzicht' && tick
+    // Lijst leegmaken (alle vinkjes van iedereen weg) doet de keukenleiding, niet de werkvloer.
+    mode === 'overzicht' && tick && !isWerkvloer()
       ? `<button type="button" onclick="clearMepTicks()">${icon('undo')}${esc(t('Lijst leegmaken'))}</button>`
       : '',
     can
