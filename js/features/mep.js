@@ -300,9 +300,7 @@ function renderMepSection(l, s, can, idx, count) {
     ? `<input class="mep-sec-name" value="${esc(s.name)}" maxlength="160" aria-label="${esc(t('Kopje'))}" onchange="setMepSection('${sid}', this)">`
     : `<h3 class="mep-sec-name" translate="no">${esc(s.name)}</h3>`;
   const rows = items.map((it, i) => renderMepItem(l, it, can, i, items.length)).join('');
-  const add = can
-    ? `<form class="mep-item mep-item-new" onsubmit="event.preventDefault();addMepItem('${sid}', this)"><input name="name" maxlength="200" placeholder="${esc(t('Nieuw onderdeel'))}" autocomplete="off" aria-label="${esc(t('Nieuw onderdeel'))}"><input name="qty" inputmode="decimal" placeholder="${esc(t('Portie'))}" aria-label="${esc(t('Portie'))}"><input name="unit" maxlength="20" placeholder="${esc(t('Eenheid'))}" aria-label="${esc(t('Eenheid'))}"><input name="note" maxlength="300" placeholder="${esc(t('Opmerking'))}" aria-label="${esc(t('Opmerking'))}"><button type="submit" class="btn small">${icon('plus')}<span>${esc(t('Toevoegen'))}</span></button></form>`
-    : '';
+  const add = can ? mepNewItemHtml(s.id) : '';
   const head = `<div class="mep-item mep-item-head" aria-hidden="true"><span>${esc(t('Onderdeel'))}</span><span>${esc(t('Portie'))}</span><span>${can ? esc(t('Eenheid')) : ''}</span><span>${esc(t('Opmerking'))}</span><span>${esc(t('Recept'))}</span></div>`;
   return `<section class="mep-section${can ? ' can-edit' : ''}" data-section="${esc(s.id)}"><div class="mep-sec-head">${title}${tools}</div>${items.length || can ? head : ''}${rows}${add}${!items.length && !can ? `<p class="muted mep-none">${esc(t('Nog geen onderdelen.'))}</p>` : ''}</section>`;
 }
@@ -360,9 +358,9 @@ async function newMepList(teamId = null) {
     created_by: currentUser?.id || null
   };
   if (!(await mepInsert('mep_lists', list))) return;
-  const card = { id: mepNewId(), list_id: list.id, name: mepTr('À la carte'), position: 0 };
-  await mepInsert('mep_cards', card);
-  mepCardId = card.id;
+  // Geen kaart met een naam die Savour verzint ("À la carte" past niet bij elke zaak): het eerste kopje maakt een
+  // kaart met de naam van de lijst (addMepSection); extra kaarten krijgen een naam van de kok.
+  mepCardId = null;
   // Een nieuwe lijst is nog leeg: meteen in Bewerken. Gemaakt vanaf het keukenteam: terug gaat daarheen.
   mepMode = 'bewerken';
   if (!$('mep')?.classList.contains('active')) go('mep');
@@ -507,11 +505,19 @@ async function addMepSection(cardId) {
   const input = $('mepNewSection');
   const name = (input?.value || '').trim();
   if (!name) return input?.focus();
-  const c = mepCards.find(x => x.id === cardId);
+  let c = mepCards.find(x => x.id === cardId);
+  // Nog geen kaart (nieuwe lijst): eerst een kaart met de naam van de lijst zelf.
+  if (!c) {
+    const l = mepListById(mepOpenId);
+    if (!l) return;
+    c = { id: mepNewId(), list_id: l.id, name: l.name.slice(0, 80), position: mepCardsOf(l.id).length };
+    if (!(await mepInsert('mep_cards', c))) return;
+    mepCardId = c.id;
+  }
   const row = {
     id: mepNewId(),
     list_id: c.list_id,
-    card_id: cardId,
+    card_id: c.id,
     name: name.slice(0, 160),
     position: mepSectionsOf(cardId).length
   };
@@ -600,29 +606,103 @@ function mepParseQty(text) {
   return /^\d*\.?\d+$/.test(s) ? Number(s) : NaN;
 }
 
-async function addMepItem(sectionId, form) {
-  const name = form.name.value.trim();
-  if (!name) return form.name.focus();
-  const qty = mepParseQty(form.qty.value);
-  if (Number.isNaN(qty) || qty === 0) {
-    form.qty.focus();
-    return toast(t('Vul bij portie een getal in, bijvoorbeeld 40 of 0,5. Of laat het leeg.'));
+// De lege regel onderaan een kopje. Typ je er iets in, dan komt er meteen een nieuwe lege regel onder en wordt deze
+// regel vanzelf bewaard zodra er een naam staat (geen knop Toevoegen nodig).
+function mepNewItemHtml(sid) {
+  const s = escJs(sid);
+  return `<form class="mep-item mep-item-new" novalidate oninput="mepNewRowInput('${s}', this)" onfocusout="mepNewRowLeave('${s}', this, event)" onkeydown="mepNewRowKey('${s}', this, event)" onsubmit="event.preventDefault()"><input name="name" maxlength="200" placeholder="${esc(t('Nieuw onderdeel'))}" autocomplete="off" aria-label="${esc(t('Nieuw onderdeel'))}"><input name="qty" inputmode="decimal" placeholder="${esc(t('Portie'))}" aria-label="${esc(t('Portie'))}"><input name="unit" maxlength="20" placeholder="${esc(t('Eenheid'))}" aria-label="${esc(t('Eenheid'))}"><input name="note" maxlength="300" placeholder="${esc(t('Opmerking'))}" aria-label="${esc(t('Opmerking'))}"></form>`;
+}
+
+function mepNewRowInput(sectionId, form) {
+  if (!form.dataset.started) {
+    form.dataset.started = '1';
+    form.classList.add('is-started');
+    form.insertAdjacentHTML('afterend', mepNewItemHtml(sectionId));
   }
-  const s = mepSections.find(x => x.id === sectionId);
-  const row = {
-    id: mepNewId(),
-    list_id: s.list_id,
-    section_id: sectionId,
+  clearTimeout(form._saveTimer);
+  form._saveTimer = setTimeout(() => saveMepNewRow(sectionId, form), 800);
+}
+
+// Uit de regel geklikt of getabd: meteen bewaren (en zeggen als de naam of portie nog niet klopt).
+function mepNewRowLeave(sectionId, form, e) {
+  if (!form.dataset.started || form.contains(e.relatedTarget)) return;
+  saveMepNewRow(sectionId, form, true);
+}
+
+// Enter: bewaren en door naar de volgende lege regel.
+function mepNewRowKey(sectionId, form, e) {
+  if (e.key !== 'Enter' || e.target.closest('button')) return;
+  e.preventDefault();
+  if (!form.dataset.started) return;
+  saveMepNewRow(sectionId, form, true);
+  const next = form.nextElementSibling;
+  if (next?.classList.contains('mep-item-new')) next.querySelector('input[name=name]')?.focus();
+}
+
+async function saveMepNewRow(sectionId, form, tell = false) {
+  clearTimeout(form._saveTimer);
+  if (!form.isConnected) return;
+  if (form._saving) return void (form._again = true);
+  const name = form.name.value.trim();
+  const qty = mepParseQty(form.qty.value);
+  if (!name || Number.isNaN(qty) || qty === 0) {
+    if (tell && !name) toast(t('Een onderdeel heeft een naam nodig.'));
+    else if (tell) toast(t('Vul bij portie een getal in, bijvoorbeeld 40 of 0,5. Of laat het leeg.'));
+    return;
+  }
+  const fields = {
     name: name.slice(0, 200),
     portion_qty: qty,
     portion_unit: form.unit.value.trim().slice(0, 20) || null,
-    note: form.note.value.trim().slice(0, 300) || null,
-    recipe_id: null,
-    position: mepItemsOf(sectionId).length
+    note: form.note.value.trim().slice(0, 300) || null
   };
-  if (!(await mepInsert('mep_items', row))) return;
-  renderMepList();
-  setTimeout(() => document.querySelector(`[data-section="${sectionId}"] .mep-item-new input[name=name]`)?.focus(), 30);
+  const key = JSON.stringify(fields);
+  if (key === form._savedKey) return;
+  form._saving = true;
+  let ok;
+  if (!form.dataset.item) {
+    const s = mepSections.find(x => x.id === sectionId);
+    const row = {
+      id: mepNewId(),
+      list_id: s.list_id,
+      section_id: sectionId,
+      ...fields,
+      recipe_id: null,
+      position: mepItemsOf(sectionId).length
+    };
+    ok = await mepInsert('mep_items', row);
+    if (ok) {
+      form.dataset.item = row.id;
+      mepNewRowSaved(sectionId, form);
+    }
+  } else {
+    ok = await mepUpdate('mep_items', form.dataset.item, fields);
+  }
+  form._saving = false;
+  if (ok) form._savedKey = key;
+  if (form._again) {
+    form._again = false;
+    saveMepNewRow(sectionId, form);
+  }
+}
+
+// Een nieuwe regel is bewaard: meteen Koppelen en verwijderen erbij, net als bij de andere regels.
+// Zonder dit verschenen die pas na het wisselen van pagina (de regel bleef tot dan een invulregel).
+function mepNewRowSaved(sectionId, form) {
+  if (form.querySelector('.mep-link-btn')) return;
+  const iid = escJs(form.dataset.item);
+  form.insertAdjacentHTML(
+    'beforeend',
+    `<button type="button" class="mep-link-btn" onclick="linkMepNewRow('${escJs(sectionId)}', this)">${icon('book')}${esc(t('Koppelen'))}</button><span class="mep-item-tools"><button type="button" class="mep-icon mep-danger" onclick="deleteMepItem('${iid}')" aria-label="${esc(t('Onderdeel verwijderen'))}" title="${esc(t('Onderdeel verwijderen'))}">${icon('trash')}</button></span>`
+  );
+}
+
+// Koppelen vanaf een nieuwe regel: eerst bewaren wat er nog getypt werd, dan het recept kiezen.
+async function linkMepNewRow(sectionId, btn) {
+  const form = btn.closest('form');
+  while (form._saving) await new Promise(r => setTimeout(r, 50));
+  await saveMepNewRow(sectionId, form);
+  if (form.dataset.item) linkMepRecipe(form.dataset.item);
 }
 
 async function setMepItem(id, field, input) {
@@ -1467,6 +1547,8 @@ function mepSeedDemo() {
 // ze bekijken, afvinken en printen. In een keukenteam: eigenaar of sous-chef met Pro.
 function mepCanManage(l) {
   if (!l) return false;
+  // Werkvloer (ook Bekijk als medewerker): alleen afvinken en printen.
+  if (isWerkvloer()) return false;
   if (demoMode) return true;
   if (l.team_id) {
     const m = mepTeam(l);
@@ -1476,6 +1558,7 @@ function mepCanManage(l) {
 }
 
 function mepCanCreate() {
+  if (isWerkvloer()) return false;
   return demoMode || isPro();
 }
 
@@ -1505,8 +1588,11 @@ function renderMepOverview() {
     headActions.innerHTML = isWerkvloer()
       ? ''
       : `<button type="button" class="btn small gold" onclick="newMepList()">${icon('plus')}${esc(t('Nieuwe MEP-lijst'))}</button><button type="button" class="btn small" onclick="openMepImport()">${icon('download')}${esc(t('Importeren'))}</button>`;
-  const active = mepLists.filter(l => !l.archived);
-  const archived = mepLists.filter(l => l.archived);
+  // Werkvloer: alleen de lopende lijsten van de zaak, niet je eigen, die van andere teams of het archief.
+  const floor = werkvloerTeam();
+  const visible = floor ? mepLists.filter(l => String(l.team_id) === String(floor.id) && !l.archived) : mepLists;
+  const active = visible.filter(l => !l.archived);
+  const archived = visible.filter(l => l.archived);
   const groups = [];
   const own = active.filter(l => !l.team_id);
   if (own.length) groups.push({ title: t('Mijn lijsten'), lists: own });
@@ -1562,7 +1648,7 @@ function setMepMode(mode) {
 
 // Waarom je een lijst alleen kunt bekijken (en afvinken).
 function mepReadOnlyNote(l) {
-  if (mepCanManage(l)) return '';
+  if (mepCanManage(l) || isWerkvloer()) return '';
   const m = mepTeam(l);
   let text;
   if (m?.locked)
@@ -1587,7 +1673,8 @@ function mepBandHtml(l, mode, can) {
       ? `<button type="button" class="back kt-back mep-back-link" onclick="closeMepList()">← <span translate="no">${esc(team.name)}</span></button>`
       : `<button type="button" class="back kt-back mep-back-link" onclick="closeMepList()"><span aria-hidden="true">←</span>&nbsp;<span>${esc(t('Alle MEP-lijsten'))}</span></button>`;
   const menu = [
-    mode === 'overzicht' && tick
+    // Lijst leegmaken (alle vinkjes van iedereen weg) doet de keukenleiding, niet de werkvloer.
+    mode === 'overzicht' && tick && !isWerkvloer()
       ? `<button type="button" onclick="clearMepTicks()">${icon('undo')}${esc(t('Lijst leegmaken'))}</button>`
       : '',
     can
@@ -1647,7 +1734,7 @@ async function renderMepList() {
       (empty
         ? `<div class="mep-empty"><p>${esc(t('Deze lijst heeft nog geen onderdelen.'))}</p>${can ? `<button type="button" class="btn" onclick="setMepMode('bewerken')">${icon('edit')}${esc(t('Lijst bewerken'))}</button>` : ''}</div>`
         : `<article class="mep-page" id="mepPage"><div class="mep-page-bar"><div class="mep-modes mep-filter" role="group" aria-label="${esc(t('Tonen'))}"><button type="button" id="mepFilterAll" onclick="setMepTodoOnly(false)">${esc(t('Alles'))}</button><button type="button" id="mepFilterTodo" onclick="setMepTodoOnly(true)">${esc(t('Alleen wat nog moet'))}</button></div><span id="mepLive" class="mep-live" role="status"></span></div><div id="mepCost"></div><div class="mep-page-body" id="mepPageBody"></div></article>`);
-    setViewPhoto($('mepBand'), 'mep:' + l.id, team?.photo);
+    setViewPhoto($('mepBand'), 'mep:' + l.id, team?.photo, team?.photo && teamPhotoPos(team));
     renderMepPageBody();
     mepStartLive(l.id);
     return;
@@ -1668,8 +1755,8 @@ async function renderMepList() {
     tabs +
     (card
       ? renderMepCard(l, card, true)
-      : `<div class="mep-empty"><p>${esc(t('Deze lijst heeft nog geen kaart.'))}</p></div>`);
-  setViewPhoto($('mepBand'), 'mep:' + l.id, team?.photo);
+      : `<form class="mep-add-section" onsubmit="event.preventDefault();addMepSection('')"><input id="mepNewSection" maxlength="160" placeholder="${esc(t('Nieuw kopje, bijvoorbeeld een gang of gerecht'))}" autocomplete="off"><button type="submit" class="btn">${icon('plus')}${esc(t('Kopje toevoegen'))}</button></form>`);
+  setViewPhoto($('mepBand'), 'mep:' + l.id, team?.photo, team?.photo && teamPhotoPos(team));
 }
 
 // ---- Lijst: hokjes per onderdeel, per kaart één kolom van boven naar beneden ----
@@ -1728,7 +1815,9 @@ function renderMepPageBody(flashId) {
       if (!secs && mepTodoOnly) return '';
       // Kop van de kaart met een klein vakje voor de couverts: Savour rekent per onderdeel de hoeveelheid uit.
       const coversInput = `<label class="mep-cover-mini"><input type="number" inputmode="numeric" min="0" max="9999" step="1" data-card="${esc(c.id)}" value="${esc(String(mepDay.covers[c.id] ?? ''))}" placeholder="0" aria-label="${esc(t('couverts'))} ${esc(c.name)}" ${can ? '' : 'disabled'} onchange="setMepCovers('${escJs(c.id)}', this)"><small>${esc(t('couverts'))}</small></label>`;
-      return `<div class="mep-page-card"><h4 class="mep-page-cardname"><span translate="no">${esc(c.name)}</span>${coversInput}</h4><div class="mep-page-cols">${secs}</div></div>`;
+      // Eén kaart met de naam van de lijst: die naam staat al bovenaan, niet nog een keer.
+      const cardName = mepCardsOf(l.id).length > 1 || c.name !== l.name ? esc(c.name) : '';
+      return `<div class="mep-page-card"><h4 class="mep-page-cardname"><span translate="no">${cardName}</span>${coversInput}</h4><div class="mep-page-cols">${secs}</div></div>`;
     })
     .join('');
   body.innerHTML =
@@ -1852,11 +1941,11 @@ async function renderTeamMep(m) {
     .map(l => {
       const total = mepItems.filter(i => i.list_id === l.id).length;
       const done = doneBy[l.id] || 0;
-      return `<button type="button" class="kt-mep-chip" onclick="openMepFromTeam('${escJs(l.id)}','${mid}')" title="${esc(`${done} ${t('van')} ${total} ${t('klaar')} · ${t('vandaag')}`)}">${icon('list', { size: 15 })}<b translate="no">${esc(l.name)}</b><small>${done}/${total}</small></button>`;
+      return `<button type="button" class="kt-folder-card kt-mep-card" onclick="openMepFromTeam('${escJs(l.id)}','${mid}')">${icon('list', { size: 20 })}<span><b translate="no">${esc(l.name)}</b><small>${esc(`${done} ${t('van')} ${total} ${t('klaar')} · ${t('vandaag')}`)}</small></span></button>`;
     })
     .join('');
-  // Korte knoppen naast de kop Receptenbibliotheek (js/features/shared-maps.js): per lijst wat vandaag klaar is.
-  host.innerHTML = `<span class="kt-mep-label">${esc(t('MEP-lijsten'))}</span>${rows}${canNew ? `<button type="button" class="kt-mep-chip is-new" onclick="newMepList('${mid}')" aria-label="${esc(t('Nieuwe MEP-lijst'))}" title="${esc(t('Nieuwe MEP-lijst'))}">＋</button>` : ''}`;
+  // Kaartjes rechts in de rij Mappen (js/features/shared-maps.js): per lijst wat vandaag klaar is.
+  host.innerHTML = `<div class="kt-folders-head"><span class="kt-folders-title">${esc(t('MEP-lijsten'))}</span>${canNew ? `<span class="kt-chip-links"><button type="button" class="kt-link" onclick="newMepList('${mid}')">＋ ${esc(t('Nieuwe MEP-lijst'))}</button></span>` : ''}</div>${rows ? `<div class="kt-folder-strip">${rows}</div>` : ''}`;
 }
 
 function openMepFromTeam(listId, teamId) {

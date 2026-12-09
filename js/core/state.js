@@ -16,6 +16,8 @@ let folders = [];
 let favorites = [];
 
 let sharedMaps = [];
+// Bekijk als medewerker: id van het keukenteam dat de eigenaar als werkvloer bekijkt (js/features/shared-maps.js).
+let werkvloerPreviewId = '';
 
 // Recepten van teamleden uit keukenteams (alleen-lezen; niet in de eigen bibliotheek).
 let sharedRecipes = [];
@@ -87,5 +89,7 @@ window.savourAlphabet = { library: '', favorite: '' };
 window.folderAlphabet = '';
 window.sharedAlphabet = '';
 window.sharedFolderAlphabet = '';
+// Terug vanuit een recept: de lijst houdt dan zijn letter, zoekwoord en categorie (js/features/navigation.js, go).
+let keepListFilters = false;
 // Laatst aangeklikte rij in het verwijdervenster, voor selecteren met Shift.
 window.bulkLastIndex = null;

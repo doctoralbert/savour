@@ -40,10 +40,22 @@ export const FEATURE_RICH = {
           'Wat gebeurt er als de lezer twijfelt?',
           'Dan zie je dat recept gemarkeerd en kijk je het zelf na voordat het wordt opgeslagen. Savour vult nooit iets in wat er niet staat.'
         ],
-      ["En als een recept er al in staat?", "Dan laat Savour bij het importeren zien welke recepten er al staan. Je kiest: overslaan, alleen de gewijzigde opslaan, of toch opslaan. Er verdwijnt nooit iets zonder dat jij het kiest."],
-      ["Kan ik bij importeren iets kwijtraken?", "Nee. Elk bestand dat je importeert en elk resultaat van de AI wordt bewaard. Sluit je Savour voordat je hebt opgeslagen, of valt de verbinding weg, dan biedt Savour het de volgende keer opnieuw aan."],
-      ["Kan ik ook mijn MEP-lijsten importeren?", "Ja. Met Savour Pro lees je een MEP-lijst in uit Excel, Word, tekst of een foto; je keurt alles goed voordat het wordt opgeslagen. [Over MEP-lijsten](@feature:mep)."],
-      ["Leert Savour van wat ik verbeter?", "Alleen als \"Help de Savour-lezer verbeteren\" aan staat (Instellingen). Wat je verbetert, gebruiken we om de lezer beter te maken; we kijken alles na en de lezer verandert nooit vanzelf. Je kunt het altijd uitzetten."]
+        [
+          'En als een recept er al in staat?',
+          'Dan laat Savour bij het importeren zien welke recepten er al staan. Je kiest: overslaan, alleen de gewijzigde opslaan, of toch opslaan. Er verdwijnt nooit iets zonder dat jij het kiest.'
+        ],
+        [
+          'Kan ik bij importeren iets kwijtraken?',
+          'Nee. Elk bestand dat je importeert en elk resultaat van de AI wordt bewaard. Sluit je Savour voordat je hebt opgeslagen, of valt de verbinding weg, dan biedt Savour het de volgende keer opnieuw aan.'
+        ],
+        [
+          'Kan ik ook mijn MEP-lijsten importeren?',
+          'Ja. Met Savour Pro lees je een MEP-lijst in uit Excel, Word, tekst of een foto; je keurt alles goed voordat het wordt opgeslagen. [Over MEP-lijsten](@feature:mep).'
+        ],
+        [
+          'Leert Savour van wat ik verbeter?',
+          'Alleen als "Help de Savour-lezer verbeteren" aan staat (Instellingen). Wat je verbetert, gebruiken we om de lezer beter te maken; we kijken alles na en de lezer verandert nooit vanzelf. Je kunt het altijd uitzetten.'
+        ]
       ]
     },
     en: {
@@ -79,10 +91,22 @@ export const FEATURE_RICH = {
           'What happens when the reader is unsure?',
           'Then you see that recipe marked and check it yourself before it is saved. Savour never fills in anything that is not there.'
         ],
-      ["What if a recipe is already there?", "Then Savour shows which recipes are already there when you import. You choose: skip, only save the changed ones, or save anyway. Nothing ever disappears unless you choose it."],
-      ["Can I lose anything while importing?", "No. Every file you import and every AI result is kept. If you close Savour before saving, or the connection drops, Savour offers it again next time."],
-      ["Can I import my prep lists too?", "Yes. With Savour Pro you read in a prep list from Excel, Word, text or a photo; you approve everything before it is saved. [About prep lists](@feature:mep)."],
-      ["Does Savour learn from what I correct?", "Only when \"Help improve the Savour reader\" is on (Settings). What you correct helps us make the reader better; we check everything and the reader never changes by itself. You can switch it off at any time."]
+        [
+          'What if a recipe is already there?',
+          'Then Savour shows which recipes are already there when you import. You choose: skip, only save the changed ones, or save anyway. Nothing ever disappears unless you choose it.'
+        ],
+        [
+          'Can I lose anything while importing?',
+          'No. Every file you import and every AI result is kept. If you close Savour before saving, or the connection drops, Savour offers it again next time.'
+        ],
+        [
+          'Can I import my prep lists too?',
+          'Yes. With Savour Pro you read in a prep list from Excel, Word, text or a photo; you approve everything before it is saved. [About prep lists](@feature:mep).'
+        ],
+        [
+          'Does Savour learn from what I correct?',
+          'Only when "Help improve the Savour reader" is on (Settings). What you correct helps us make the reader better; we check everything and the reader never changes by itself. You can switch it off at any time.'
+        ]
       ]
     },
     de: {
@@ -118,10 +142,22 @@ export const FEATURE_RICH = {
           'Was passiert, wenn der Leser zweifelt?',
           'Dann siehst du das Rezept markiert und prüfst es selbst, bevor es gespeichert wird. Savour füllt nie etwas aus, was nicht dasteht.'
         ],
-      ["Und wenn ein Rezept schon da ist?", "Dann zeigt Savour beim Importieren, welche Rezepte schon da sind. Du wählst: überspringen, nur die geänderten speichern oder trotzdem speichern. Es verschwindet nie etwas, ohne dass du es wählst."],
-      ["Kann beim Importieren etwas verloren gehen?", "Nein. Jede Datei, die du importierst, und jedes KI-Ergebnis wird aufbewahrt. Schließt du Savour vor dem Speichern oder bricht die Verbindung ab, bietet Savour es beim nächsten Mal erneut an."],
-      ["Kann ich auch meine MEP-Listen importieren?", "Ja. Mit Savour Pro liest du eine MEP-Liste aus Excel, Word, Text oder einem Foto ein; du gibst alles frei, bevor es gespeichert wird. [Zu den MEP-Listen](@feature:mep)."],
-      ["Lernt Savour aus dem, was ich verbessere?", "Nur wenn „Hilf, den Savour-Leser zu verbessern“ an ist (Einstellungen). Was du verbesserst, hilft uns, den Leser besser zu machen; wir prüfen alles, und der Leser ändert sich nie von selbst. Du kannst es jederzeit ausschalten."]
+        [
+          'Und wenn ein Rezept schon da ist?',
+          'Dann zeigt Savour beim Importieren, welche Rezepte schon da sind. Du wählst: überspringen, nur die geänderten speichern oder trotzdem speichern. Es verschwindet nie etwas, ohne dass du es wählst.'
+        ],
+        [
+          'Kann beim Importieren etwas verloren gehen?',
+          'Nein. Jede Datei, die du importierst, und jedes KI-Ergebnis wird aufbewahrt. Schließt du Savour vor dem Speichern oder bricht die Verbindung ab, bietet Savour es beim nächsten Mal erneut an.'
+        ],
+        [
+          'Kann ich auch meine MEP-Listen importieren?',
+          'Ja. Mit Savour Pro liest du eine MEP-Liste aus Excel, Word, Text oder einem Foto ein; du gibst alles frei, bevor es gespeichert wird. [Zu den MEP-Listen](@feature:mep).'
+        ],
+        [
+          'Lernt Savour aus dem, was ich verbessere?',
+          'Nur wenn „Hilf, den Savour-Leser zu verbessern“ an ist (Einstellungen). Was du verbesserst, hilft uns, den Leser besser zu machen; wir prüfen alles, und der Leser ändert sich nie von selbst. Du kannst es jederzeit ausschalten.'
+        ]
       ]
     },
     es: {
@@ -157,10 +193,22 @@ export const FEATURE_RICH = {
           '¿Qué pasa si el lector duda?',
           'Verás esa receta marcada y la revisas tú antes de guardarla. Savour nunca rellena lo que no está.'
         ],
-      ["¿Y si una receta ya está?", "Entonces Savour te muestra al importar qué recetas ya están. Tú eliges: omitir, guardar solo las modificadas o guardar igualmente. Nunca desaparece nada sin que tú lo elijas."],
-      ["¿Puedo perder algo al importar?", "No. Cada archivo que importas y cada resultado de la IA se guarda. Si cierras Savour antes de guardar, o se corta la conexión, Savour te lo vuelve a ofrecer la próxima vez."],
-      ["¿Puedo importar también mis listas MEP?", "Sí. Con Savour Pro cargas una lista MEP desde Excel, Word, texto o una foto; tú lo apruebas todo antes de guardarlo. [Sobre las listas MEP](@feature:mep)."],
-      ["¿Aprende Savour de lo que corrijo?", "Solo si «Ayuda a mejorar el lector de Savour» está activado (Ajustes). Lo que corriges nos ayuda a mejorar el lector; lo revisamos todo y el lector nunca cambia por sí solo. Puedes desactivarlo cuando quieras."]
+        [
+          '¿Y si una receta ya está?',
+          'Entonces Savour te muestra al importar qué recetas ya están. Tú eliges: omitir, guardar solo las modificadas o guardar igualmente. Nunca desaparece nada sin que tú lo elijas.'
+        ],
+        [
+          '¿Puedo perder algo al importar?',
+          'No. Cada archivo que importas y cada resultado de la IA se guarda. Si cierras Savour antes de guardar, o se corta la conexión, Savour te lo vuelve a ofrecer la próxima vez.'
+        ],
+        [
+          '¿Puedo importar también mis listas MEP?',
+          'Sí. Con Savour Pro cargas una lista MEP desde Excel, Word, texto o una foto; tú lo apruebas todo antes de guardarlo. [Sobre las listas MEP](@feature:mep).'
+        ],
+        [
+          '¿Aprende Savour de lo que corrijo?',
+          'Solo si «Ayuda a mejorar el lector de Savour» está activado (Ajustes). Lo que corriges nos ayuda a mejorar el lector; lo revisamos todo y el lector nunca cambia por sí solo. Puedes desactivarlo cuando quieras.'
+        ]
       ]
     },
     fr: {
@@ -199,10 +247,22 @@ export const FEATURE_RICH = {
           'Que se passe-t-il si le lecteur doute ?',
           'Tu vois alors cette recette signalée et tu la vérifies toi-même avant l’enregistrement. Savour ne remplit jamais ce qui n’y est pas.'
         ],
-      ["Et si une recette existe déjà ?", "Savour te montre alors à l’import quelles recettes existent déjà. Tu choisis : ignorer, enregistrer seulement les modifiées, ou enregistrer quand même. Rien ne disparaît jamais sans ton choix."],
-      ["Puis-je perdre quelque chose à l’import ?", "Non. Chaque fichier importé et chaque résultat de l’IA est conservé. Si tu fermes Savour avant d’enregistrer, ou si la connexion coupe, Savour te le propose à nouveau la fois suivante."],
-      ["Puis-je aussi importer mes listes MEP ?", "Oui. Avec Savour Pro, tu charges une liste MEP depuis Excel, Word, du texte ou une photo ; tu valides tout avant l’enregistrement. [Les listes MEP](@feature:mep)."],
-      ["Savour apprend-il de ce que je corrige ?", "Seulement si « Aide à améliorer le lecteur Savour » est activé (Paramètres). Ce que tu corriges nous aide à améliorer le lecteur ; nous vérifions tout et le lecteur ne change jamais tout seul. Tu peux le désactiver à tout moment."]
+        [
+          'Et si une recette existe déjà ?',
+          'Savour te montre alors à l’import quelles recettes existent déjà. Tu choisis : ignorer, enregistrer seulement les modifiées, ou enregistrer quand même. Rien ne disparaît jamais sans ton choix.'
+        ],
+        [
+          'Puis-je perdre quelque chose à l’import ?',
+          'Non. Chaque fichier importé et chaque résultat de l’IA est conservé. Si tu fermes Savour avant d’enregistrer, ou si la connexion coupe, Savour te le propose à nouveau la fois suivante.'
+        ],
+        [
+          'Puis-je aussi importer mes listes MEP ?',
+          'Oui. Avec Savour Pro, tu charges une liste MEP depuis Excel, Word, du texte ou une photo ; tu valides tout avant l’enregistrement. [Les listes MEP](@feature:mep).'
+        ],
+        [
+          'Savour apprend-il de ce que je corrige ?',
+          'Seulement si « Aide à améliorer le lecteur Savour » est activé (Paramètres). Ce que tu corriges nous aide à améliorer le lecteur ; nous vérifions tout et le lecteur ne change jamais tout seul. Tu peux le désactiver à tout moment.'
+        ]
       ]
     }
   },
@@ -238,8 +298,14 @@ export const FEATURE_RICH = {
           'Wat doe ik met oude menu’s?',
           'Zet ze in een archiefmap. Dan zijn ze uit het zicht, maar blijven ze doorzoekbaar.'
         ],
-      ["Zie ik ook de allergenen?", "Ja. Met Savour Pro staan de allergenen bij elk recept, ook via basisrecepten. Savour vult ze zelf in; aanpassen mag altijd. [Allergenen per recept](@feature:allergens)."],
-      ["Helpt Savour ook bij de mise-en-place?", "Ja. Onder Tools → MEP-lijsten maak je met Savour Pro per post een lijst met kaarten en onderdelen. Iedereen in het keukenteam vinkt live af, ook met een gratis account. [Over MEP-lijsten](@feature:mep)."]
+        [
+          'Zie ik ook de allergenen?',
+          'Ja. Met Savour Pro staan de allergenen bij elk recept, ook via basisrecepten. Savour vult ze zelf in; aanpassen mag altijd. [Allergenen per recept](@feature:allergens).'
+        ],
+        [
+          'Helpt Savour ook bij de mise-en-place?',
+          'Ja. Onder Tools → MEP-lijsten maak je met Savour Pro per post een lijst met kaarten en onderdelen. Iedereen in het keukenteam vinkt live af, ook met een gratis account. [Over MEP-lijsten](@feature:mep).'
+        ]
       ]
     },
     en: {
@@ -269,8 +335,14 @@ export const FEATURE_RICH = {
         ],
         ['What does Savour search?', 'The title, the ingredients and the method. Or you browse from A to Z.'],
         ['What do I do with old menus?', 'Put them in an archive folder. They are out of sight, but still searchable.'],
-      ["Do I see the allergens too?", "Yes. With Savour Pro the allergens are on every recipe, including through base recipes. Savour fills them in itself; you can always adjust. [Allergens per recipe](@feature:allergens)."],
-      ["Does Savour help with mise en place too?", "Yes. Under Tools → Prep lists you create a list per section with cards and items, with Savour Pro. Everyone in the kitchen team ticks off live, also with a free account. [About prep lists](@feature:mep)."]
+        [
+          'Do I see the allergens too?',
+          'Yes. With Savour Pro the allergens are on every recipe, including through base recipes. Savour fills them in itself; you can always adjust. [Allergens per recipe](@feature:allergens).'
+        ],
+        [
+          'Does Savour help with mise en place too?',
+          'Yes. Under Tools → Prep lists you create a list per section with cards and items, with Savour Pro. Everyone in the kitchen team ticks off live, also with a free account. [About prep lists](@feature:mep).'
+        ]
       ]
     },
     de: {
@@ -303,8 +375,14 @@ export const FEATURE_RICH = {
           'Was mache ich mit alten Menüs?',
           'Leg sie in einen Archivordner. Dann sind sie aus dem Blick, bleiben aber durchsuchbar.'
         ],
-      ["Sehe ich auch die Allergene?", "Ja. Mit Savour Pro stehen die Allergene bei jedem Rezept, auch über Grundrezepte. Savour füllt sie selbst aus; anpassen kannst du immer. [Allergene pro Rezept](@feature:allergens)."],
-      ["Hilft Savour auch bei der Mise en place?", "Ja. Unter Werkzeuge → MEP-Listen legst du mit Savour Pro pro Posten eine Liste mit Karten und Positionen an. Alle im Küchenteam haken live ab, auch mit einem kostenlosen Konto. [Zu den MEP-Listen](@feature:mep)."]
+        [
+          'Sehe ich auch die Allergene?',
+          'Ja. Mit Savour Pro stehen die Allergene bei jedem Rezept, auch über Grundrezepte. Savour füllt sie selbst aus; anpassen kannst du immer. [Allergene pro Rezept](@feature:allergens).'
+        ],
+        [
+          'Hilft Savour auch bei der Mise en place?',
+          'Ja. Unter Werkzeuge → MEP-Listen legst du mit Savour Pro pro Posten eine Liste mit Karten und Positionen an. Alle im Küchenteam haken live ab, auch mit einem kostenlosen Konto. [Zu den MEP-Listen](@feature:mep).'
+        ]
       ]
     },
     es: {
@@ -337,8 +415,14 @@ export const FEATURE_RICH = {
           '¿Qué hago con las cartas antiguas?',
           'Ponlas en una carpeta de archivo. Quedan fuera de la vista, pero se pueden seguir buscando.'
         ],
-      ["¿Veo también los alérgenos?", "Sí. Con Savour Pro los alérgenos aparecen en cada receta, también a través de recetas base. Savour los rellena por sí mismo; siempre puedes ajustarlos. [Alérgenos por receta](@feature:allergens)."],
-      ["¿Ayuda Savour también con la mise en place?", "Sí. En Herramientas → Listas MEP creas con Savour Pro una lista por partida con tarjetas y elementos. Todo el equipo de cocina marca en directo, también con una cuenta gratuita. [Sobre las listas MEP](@feature:mep)."]
+        [
+          '¿Veo también los alérgenos?',
+          'Sí. Con Savour Pro los alérgenos aparecen en cada receta, también a través de recetas base. Savour los rellena por sí mismo; siempre puedes ajustarlos. [Alérgenos por receta](@feature:allergens).'
+        ],
+        [
+          '¿Ayuda Savour también con la mise en place?',
+          'Sí. En Herramientas → Listas MEP creas con Savour Pro una lista por partida con tarjetas y elementos. Todo el equipo de cocina marca en directo, también con una cuenta gratuita. [Sobre las listas MEP](@feature:mep).'
+        ]
       ]
     },
     fr: {
@@ -371,8 +455,14 @@ export const FEATURE_RICH = {
           'Que faire des anciennes cartes ?',
           'Mets-les dans un dossier d’archives. Elles sont hors de vue, mais restent consultables.'
         ],
-      ["Est-ce que je vois aussi les allergènes ?", "Oui. Avec Savour Pro, les allergènes figurent sur chaque recette, y compris via les recettes de base. Savour les remplit lui-même ; tu peux toujours ajuster. [Allergènes par recette](@feature:allergens)."],
-      ["Savour aide-t-il aussi pour la mise en place ?", "Oui. Dans Outils → Listes MEP, tu crées avec Savour Pro une liste par poste avec cartes et éléments. Toute l’équipe de cuisine coche en direct, même avec un compte gratuit. [Les listes MEP](@feature:mep)."]
+        [
+          'Est-ce que je vois aussi les allergènes ?',
+          'Oui. Avec Savour Pro, les allergènes figurent sur chaque recette, y compris via les recettes de base. Savour les remplit lui-même ; tu peux toujours ajuster. [Allergènes par recette](@feature:allergens).'
+        ],
+        [
+          'Savour aide-t-il aussi pour la mise en place ?',
+          'Oui. Dans Outils → Listes MEP, tu crées avec Savour Pro une liste par poste avec cartes et éléments. Toute l’équipe de cuisine coche en direct, même avec un compte gratuit. [Les listes MEP](@feature:mep).'
+        ]
       ]
     }
   },
@@ -401,7 +491,7 @@ export const FEATURE_RICH = {
       faq: [
         [
           'Moeten alle leden Savour Pro hebben?',
-          'Nee. Lid zijn is gratis: je bekijkt, print en rekent om. Een keukenteam maken, en recepten toevoegen of bewerken, gaat met Savour Pro. Met een teamabonnement krijgt iedereen in het team Pro.'
+          'Nee. Lid zijn is gratis: je bekijkt, print en rekent om. Een keukenteam maken, en recepten toevoegen of bewerken, gaat met Savour Pro. Met Savour Zakelijk krijgt iedereen in het team Pro.'
         ],
         [
           'Hoe nodig ik iemand uit?',
@@ -411,8 +501,18 @@ export const FEATURE_RICH = {
           'Wat gebeurt er als iemand vertrekt?',
           'Je haalt diegene uit het team. De recepten in het keukenteam blijven van de keuken.'
         ],
-      ["Kan de brigade samen een MEP-lijst afvinken?", "Ja. De MEP-lijsten staan ook op het keukenteam-scherm. Iedereen vinkt live af, ook met een gratis account, en ziet wie wat heeft afgevinkt. [Over MEP-lijsten](@feature:mep)."],
-      ["Werkt het ook zonder wifi?", "Recepten die je eenmaal hebt geopend, lees je ook zonder internet. Wat je offline afvinkt op een MEP-lijst, bewaart Savour en verstuurt het zodra je weer verbinding hebt."]
+        [
+          'Kan de brigade samen een MEP-lijst afvinken?',
+          'Ja. De MEP-lijsten staan ook op het keukenteam-scherm. Iedereen vinkt live af, ook met een gratis account, en ziet wie wat heeft afgevinkt. [Over MEP-lijsten](@feature:mep).'
+        ],
+        [
+          'Kan een medewerker alleen de recepten zien die ik kies?',
+          'Ja. Met een werkvloer-account maak je zelf een account voor een medewerker, ook met alleen een inlognaam. Die ziet alleen de recepten van je keukenteam en kan omrekenen en printen, maar niets veranderen. De omrekenknoppen stel je in voor je zaak, bijvoorbeeld in je eigen batchgroottes. Werkvloer-accounts horen bij een jaarabonnement Savour Zakelijk. [Over werkvloer-accounts](@feature:werkvloer).'
+        ],
+        [
+          'Werkt het ook zonder wifi?',
+          'Recepten die je eenmaal hebt geopend, lees je ook zonder internet. Wat je offline afvinkt op een MEP-lijst, bewaart Savour en verstuurt het zodra je weer verbinding hebt.'
+        ]
       ]
     },
     en: {
@@ -448,8 +548,18 @@ export const FEATURE_RICH = {
           'What happens when someone leaves?',
           'You remove them from the team. The recipes in the kitchen team stay with the kitchen.'
         ],
-      ["Can the brigade tick off a prep list together?", "Yes. The prep lists are also on the kitchen team screen. Everyone ticks off live, also with a free account, and sees who ticked off what. [About prep lists](@feature:mep)."],
-      ["Does it work without wifi?", "Recipes you have opened once can also be read without internet. Whatever you tick off on a prep list while offline, Savour keeps and sends as soon as you are connected again."]
+        [
+          'Can the brigade tick off a prep list together?',
+          'Yes. The prep lists are also on the kitchen team screen. Everyone ticks off live, also with a free account, and sees who ticked off what. [About prep lists](@feature:mep).'
+        ],
+        [
+          'Can a staff member see only the recipes I choose?',
+          "Yes. With a shop floor account you create an account for a staff member yourself, even with just a username. They only see your kitchen team's recipes and can scale and print, but not change anything. You set the scaling buttons for your business, for example in your own batch sizes. Shop floor accounts come with a yearly Savour Business plan. [About shop floor accounts](@feature:werkvloer)."
+        ],
+        [
+          'Does it work without wifi?',
+          'Recipes you have opened once can also be read without internet. Whatever you tick off on a prep list while offline, Savour keeps and sends as soon as you are connected again.'
+        ]
       ]
     },
     de: {
@@ -475,7 +585,7 @@ export const FEATURE_RICH = {
       faq: [
         [
           'Brauchen alle Mitglieder Savour Pro?',
-          'Nein. Mitglied sein ist kostenlos: Du siehst an, druckst und rechnest um. Ein Küchenteam erstellen und Rezepte hinzufügen oder bearbeiten geht mit Savour Pro. Mit einem Teamabo bekommt jeder im Team Pro.'
+          'Nein. Mitglied sein ist kostenlos: Du siehst an, druckst und rechnest um. Ein Küchenteam erstellen und Rezepte hinzufügen oder bearbeiten geht mit Savour Pro. Mit Savour Business bekommt jeder im Team Pro.'
         ],
         [
           'Wie lade ich jemanden ein?',
@@ -485,8 +595,18 @@ export const FEATURE_RICH = {
           'Was passiert, wenn jemand geht?',
           'Du nimmst die Person aus dem Team. Die Rezepte im Küchenteam bleiben in der Küche.'
         ],
-      ["Kann die Brigade gemeinsam eine MEP-Liste abhaken?", "Ja. Die MEP-Listen stehen auch auf dem Küchenteam-Bildschirm. Alle haken live ab, auch mit einem kostenlosen Konto, und sehen, wer was abgehakt hat. [Zu den MEP-Listen](@feature:mep)."],
-      ["Geht das auch ohne WLAN?", "Rezepte, die du einmal geöffnet hast, liest du auch ohne Internet. Was du offline auf einer MEP-Liste abhakst, bewahrt Savour auf und sendet es, sobald du wieder verbunden bist."]
+        [
+          'Kann die Brigade gemeinsam eine MEP-Liste abhaken?',
+          'Ja. Die MEP-Listen stehen auch auf dem Küchenteam-Bildschirm. Alle haken live ab, auch mit einem kostenlosen Konto, und sehen, wer was abgehakt hat. [Zu den MEP-Listen](@feature:mep).'
+        ],
+        [
+          'Kann ein Mitarbeiter nur die Rezepte sehen, die ich auswähle?',
+          'Ja. Mit einem Mitarbeiterkonto legst du selbst ein Konto an, auch nur mit Benutzernamen. Der Mitarbeiter sieht nur die Rezepte deines Küchenteams und kann umrechnen und drucken, aber nichts ändern. Die Umrechnungstasten stellst du für deinen Betrieb ein, etwa in deinen eigenen Chargengrößen. Mitarbeiterkonten gehören zu einem Jahres-Abo Savour Business. [Über Mitarbeiterkonten](@feature:werkvloer).'
+        ],
+        [
+          'Geht das auch ohne WLAN?',
+          'Rezepte, die du einmal geöffnet hast, liest du auch ohne Internet. Was du offline auf einer MEP-Liste abhakst, bewahrt Savour auf und sendet es, sobald du wieder verbunden bist.'
+        ]
       ]
     },
     es: {
@@ -518,9 +638,22 @@ export const FEATURE_RICH = {
           '¿Cómo invito a alguien?',
           'Por WhatsApp, Telegram, correo o el enlace de invitación. Al invitar eliges si será segundo de cocina o cocinero.'
         ],
-        ['¿Qué pasa si alguien se va?', 'Lo sacas del equipo. Las recetas del equipo de cocina se quedan en la cocina.'],
-      ["¿Puede la brigada marcar junta una lista MEP?", "Sí. Las listas MEP también están en la pantalla del equipo de cocina. Todos marcan en directo, también con una cuenta gratuita, y ven quién marcó qué. [Sobre las listas MEP](@feature:mep)."],
-      ["¿Funciona también sin wifi?", "Las recetas que has abierto una vez se leen también sin internet. Lo que marcas sin conexión en una lista MEP, Savour lo guarda y lo envía en cuanto vuelves a tener conexión."]
+        [
+          '¿Qué pasa si alguien se va?',
+          'Lo sacas del equipo. Las recetas del equipo de cocina se quedan en la cocina.'
+        ],
+        [
+          '¿Puede la brigada marcar junta una lista MEP?',
+          'Sí. Las listas MEP también están en la pantalla del equipo de cocina. Todos marcan en directo, también con una cuenta gratuita, y ven quién marcó qué. [Sobre las listas MEP](@feature:mep).'
+        ],
+        [
+          '¿Puede un empleado ver solo las recetas que yo elijo?',
+          'Sí. Con una cuenta de personal creas tú mismo una cuenta para un empleado, también solo con nombre de usuario. Solo ve las recetas de tu equipo de cocina y puede escalar e imprimir, pero no cambiar nada. Los botones de escalado los configuras para tu negocio, por ejemplo en tus propios tamaños de lote. Las cuentas de personal van con un plan anual Savour Empresa. [Sobre las cuentas de personal](@feature:werkvloer).'
+        ],
+        [
+          '¿Funciona también sin wifi?',
+          'Las recetas que has abierto una vez se leen también sin internet. Lo que marcas sin conexión en una lista MEP, Savour lo guarda y lo envía en cuanto vuelves a tener conexión.'
+        ]
       ]
     },
     fr: {
@@ -556,8 +689,18 @@ export const FEATURE_RICH = {
           'Que se passe-t-il quand quelqu’un part ?',
           'Tu le retires de l’équipe. Les recettes de l’équipe de cuisine restent à la cuisine.'
         ],
-      ["La brigade peut-elle cocher ensemble une liste MEP ?", "Oui. Les listes MEP sont aussi sur l’écran de l’équipe de cuisine. Tout le monde coche en direct, même avec un compte gratuit, et voit qui a coché quoi. [Les listes MEP](@feature:mep)."],
-      ["Ça marche aussi sans wifi ?", "Les recettes que tu as ouvertes une fois se lisent aussi sans internet. Ce que tu coches hors ligne sur une liste MEP, Savour le garde et l’envoie dès que tu es de nouveau connecté."]
+        [
+          'La brigade peut-elle cocher ensemble une liste MEP ?',
+          'Oui. Les listes MEP sont aussi sur l’écran de l’équipe de cuisine. Tout le monde coche en direct, même avec un compte gratuit, et voit qui a coché quoi. [Les listes MEP](@feature:mep).'
+        ],
+        [
+          'Un collaborateur peut-il voir uniquement les recettes que je choisis ?',
+          'Oui. Avec un compte du personnel, tu crées toi-même un compte pour un collaborateur, même avec un simple nom d’utilisateur. Il ne voit que les recettes de ton équipe de cuisine et peut convertir et imprimer, mais rien modifier. Tu règles les boutons de conversion pour ton établissement, par exemple dans tes propres tailles de lot. Les comptes du personnel font partie d’un abonnement annuel Savour Entreprise. [Les comptes du personnel](@feature:werkvloer).'
+        ],
+        [
+          'Ça marche aussi sans wifi ?',
+          'Les recettes que tu as ouvertes une fois se lisent aussi sans internet. Ce que tu coches hors ligne sur une liste MEP, Savour le garde et l’envoie dès que tu es de nouveau connecté.'
+        ]
       ]
     }
   },
@@ -596,8 +739,14 @@ export const FEATURE_RICH = {
           'Kan ik het omgerekende recept printen?',
           'Ja. Je print precies de hoeveelheden die je op het scherm ziet, of je opent ze in de kookmodus.'
         ],
-      ["Klopt het meervoud na omrekenen?", "Ja. \"1 sjalot\" wordt \"2 sjalotten\", ook bij de opbrengst. Het originele recept verandert nooit."],
-      ["Werkt omrekenen ook voor cocktails?", "Ja. Savour kent dashes en barspoons, en oz bij een drank blijft oz. Zo batch je een cocktail zonder rekenen. [Savour voor bartenders](/voor-bartenders)."]
+        [
+          'Klopt het meervoud na omrekenen?',
+          'Ja. "1 sjalot" wordt "2 sjalotten", ook bij de opbrengst. Het originele recept verandert nooit.'
+        ],
+        [
+          'Werkt omrekenen ook voor cocktails?',
+          'Ja. Savour kent dashes en barspoons, en oz bij een drank blijft oz. Zo batch je een cocktail zonder rekenen. [Savour voor bartenders](/voor-bartenders).'
+        ]
       ]
     },
     en: {
@@ -633,8 +782,14 @@ export const FEATURE_RICH = {
           'Can I print the converted recipe?',
           'Yes. You print exactly the quantities you see on screen, or open them in cooking mode.'
         ],
-      ["Is the plural right after scaling?", "Yes. \"1 shallot\" becomes \"2 shallots\", also in the yield. The original recipe never changes."],
-      ["Does scaling work for cocktails too?", "Yes. Savour knows dashes and barspoons, and oz in a drink stays oz. So you batch a cocktail without doing the maths. [Savour for bartenders](/en/for-bartenders)."]
+        [
+          'Is the plural right after scaling?',
+          'Yes. "1 shallot" becomes "2 shallots", also in the yield. The original recipe never changes.'
+        ],
+        [
+          'Does scaling work for cocktails too?',
+          'Yes. Savour knows dashes and barspoons, and oz in a drink stays oz. So you batch a cocktail without doing the maths. [Savour for bartenders](/en/for-bartenders).'
+        ]
       ]
     },
     de: {
@@ -670,8 +825,14 @@ export const FEATURE_RICH = {
           'Kann ich das umgerechnete Rezept drucken?',
           'Ja. Du druckst genau die Mengen, die du auf dem Bildschirm siehst, oder öffnest sie im Kochmodus.'
         ],
-      ["Stimmt die Mehrzahl nach dem Umrechnen?", "Ja. „1 Schalotte“ wird „2 Schalotten“, auch bei der Ausbeute. Das Originalrezept ändert sich nie."],
-      ["Funktioniert das Umrechnen auch für Cocktails?", "Ja. Savour kennt Dashes und Barlöffel, und oz bei einem Getränk bleibt oz. So batchst du einen Cocktail ohne Rechnen. [Savour für Bartender](/de/fuer-bartender)."]
+        [
+          'Stimmt die Mehrzahl nach dem Umrechnen?',
+          'Ja. „1 Schalotte“ wird „2 Schalotten“, auch bei der Ausbeute. Das Originalrezept ändert sich nie.'
+        ],
+        [
+          'Funktioniert das Umrechnen auch für Cocktails?',
+          'Ja. Savour kennt Dashes und Barlöffel, und oz bei einem Getränk bleibt oz. So batchst du einen Cocktail ohne Rechnen. [Savour für Bartender](/de/fuer-bartender).'
+        ]
       ]
     },
     es: {
@@ -704,8 +865,14 @@ export const FEATURE_RICH = {
           '¿Puedo imprimir la receta recalculada?',
           'Sí. Imprimes justo las cantidades que ves en pantalla, o las abres en el modo cocina.'
         ],
-      ["¿Sale bien el plural al escalar?", "Sí. «1 chalota» pasa a «2 chalotas», también en el rendimiento. La receta original nunca cambia."],
-      ["¿Funciona escalar también con cócteles?", "Sí. Savour conoce dashes y cucharas de bar, y las oz de una bebida siguen en oz. Así haces un batch de un cóctel sin cálculos. [Savour para bartenders](/es/para-bartenders)."]
+        [
+          '¿Sale bien el plural al escalar?',
+          'Sí. «1 chalota» pasa a «2 chalotas», también en el rendimiento. La receta original nunca cambia.'
+        ],
+        [
+          '¿Funciona escalar también con cócteles?',
+          'Sí. Savour conoce dashes y cucharas de bar, y las oz de una bebida siguen en oz. Así haces un batch de un cóctel sin cálculos. [Savour para bartenders](/es/para-bartenders).'
+        ]
       ]
     },
     fr: {
@@ -741,8 +908,14 @@ export const FEATURE_RICH = {
           'Puis-je imprimer la recette convertie ?',
           'Oui. Tu imprimes exactement les quantités affichées à l’écran, ou tu les ouvres en mode cuisine.'
         ],
-      ["Le pluriel est-il juste après conversion ?", "Oui. « 1 échalote » devient « 2 échalotes », aussi pour le rendement. La recette d’origine ne change jamais."],
-      ["La conversion marche-t-elle aussi pour les cocktails ?", "Oui. Savour connaît les dashes et les cuillères de bar, et les oz d’une boisson restent en oz. Tu fais un batch de cocktail sans calcul. [Savour pour les bartenders](/fr/pour-bartenders)."]
+        [
+          'Le pluriel est-il juste après conversion ?',
+          'Oui. « 1 échalote » devient « 2 échalotes », aussi pour le rendement. La recette d’origine ne change jamais.'
+        ],
+        [
+          'La conversion marche-t-elle aussi pour les cocktails ?',
+          'Oui. Savour connaît les dashes et les cuillères de bar, et les oz d’une boisson restent en oz. Tu fais un batch de cocktail sans calcul. [Savour pour les bartenders](/fr/pour-bartenders).'
+        ]
       ]
     }
   },
@@ -778,7 +951,10 @@ export const FEATURE_RICH = {
           'Print ik de omgerekende hoeveelheden?',
           'Ja. Heb je een recept omgerekend, dan print je precies die hoeveelheden.'
         ],
-      ["Kan ik ook een MEP-lijst printen?", "Ja. Elke MEP-lijst print je op één A4, staand of liggend, om aan de muur van je post te hangen. [Over MEP-lijsten](@feature:mep)."]
+        [
+          'Kan ik ook een MEP-lijst printen?',
+          'Ja. Elke MEP-lijst print je op één A4, staand of liggend, om aan de muur van je post te hangen. [Over MEP-lijsten](@feature:mep).'
+        ]
       ]
     },
     en: {
@@ -811,7 +987,10 @@ export const FEATURE_RICH = {
           'With Savour Pro under Settings → Logo on prints. In a team the owner’s logo applies to everyone.'
         ],
         ['Do I print the converted quantities?', 'Yes. If you converted a recipe, you print exactly those quantities.'],
-      ["Can I print a prep list too?", "Yes. Every prep list prints on one A4 page, portrait or landscape, to hang on the wall of your section. [About prep lists](@feature:mep)."]
+        [
+          'Can I print a prep list too?',
+          'Yes. Every prep list prints on one A4 page, portrait or landscape, to hang on the wall of your section. [About prep lists](@feature:mep).'
+        ]
       ]
     },
     de: {
@@ -844,7 +1023,10 @@ export const FEATURE_RICH = {
           'Mit Savour Pro unter Einstellungen → Logo auf Ausdrucken. Im Team gilt das Logo des Eigentümers für alle.'
         ],
         ['Drucke ich die umgerechneten Mengen?', 'Ja. Hast du ein Rezept umgerechnet, druckst du genau diese Mengen.'],
-      ["Kann ich auch eine MEP-Liste drucken?", "Ja. Jede MEP-Liste druckst du auf einer A4-Seite, hoch oder quer, für die Wand an deinem Posten. [Zu den MEP-Listen](@feature:mep)."]
+        [
+          'Kann ich auch eine MEP-Liste drucken?',
+          'Ja. Jede MEP-Liste druckst du auf einer A4-Seite, hoch oder quer, für die Wand an deinem Posten. [Zu den MEP-Listen](@feature:mep).'
+        ]
       ]
     },
     es: {
@@ -877,7 +1059,10 @@ export const FEATURE_RICH = {
           'Con Savour Pro en Ajustes → Logo en las impresiones. En un equipo vale el logotipo del propietario para todos.'
         ],
         ['¿Imprimo las cantidades recalculadas?', 'Sí. Si has recalculado una receta, imprimes justo esas cantidades.'],
-      ["¿Puedo imprimir también una lista MEP?", "Sí. Cada lista MEP se imprime en una sola hoja A4, vertical u horizontal, para colgarla en tu partida. [Sobre las listas MEP](@feature:mep)."]
+        [
+          '¿Puedo imprimir también una lista MEP?',
+          'Sí. Cada lista MEP se imprime en una sola hoja A4, vertical u horizontal, para colgarla en tu partida. [Sobre las listas MEP](@feature:mep).'
+        ]
       ]
     },
     fr: {
@@ -910,7 +1095,10 @@ export const FEATURE_RICH = {
           'J’imprime les quantités converties ?',
           'Oui. Si tu as converti une recette, tu imprimes exactement ces quantités.'
         ],
-      ["Puis-je aussi imprimer une liste MEP ?", "Oui. Chaque liste MEP s’imprime sur une seule page A4, en portrait ou en paysage, à accrocher au mur de ton poste. [Les listes MEP](@feature:mep)."]
+        [
+          'Puis-je aussi imprimer une liste MEP ?',
+          'Oui. Chaque liste MEP s’imprime sur une seule page A4, en portrait ou en paysage, à accrocher au mur de ton poste. [Les listes MEP](@feature:mep).'
+        ]
       ]
     }
   },
@@ -949,9 +1137,18 @@ export const FEATURE_RICH = {
           'Wat gebeurt er als ik stop met Pro?',
           'Al je recepten blijven staan. Alleen toevoegen boven de 100 recepten kan dan niet meer.'
         ],
-      ["Kan ik bij importeren iets kwijtraken?", "Nee. Elk bestand dat je importeert en elk resultaat van de AI wordt bewaard. Sluit je Savour voordat je hebt opgeslagen, of valt de verbinding weg, dan biedt Savour het de volgende keer opnieuw aan."],
-      ["En als een recept er al in staat?", "Dan laat Savour bij het importeren zien welke recepten er al staan. Je kiest: overslaan, alleen de gewijzigde opslaan, of toch opslaan. Er verdwijnt nooit iets zonder dat jij het kiest."],
-      ["Zie ik ook de allergenen?", "Ja. Met Savour Pro staan de allergenen bij elk recept, ook via basisrecepten. Savour vult ze zelf in; aanpassen mag altijd. [Allergenen per recept](@feature:allergens)."]
+        [
+          'Kan ik bij importeren iets kwijtraken?',
+          'Nee. Elk bestand dat je importeert en elk resultaat van de AI wordt bewaard. Sluit je Savour voordat je hebt opgeslagen, of valt de verbinding weg, dan biedt Savour het de volgende keer opnieuw aan.'
+        ],
+        [
+          'En als een recept er al in staat?',
+          'Dan laat Savour bij het importeren zien welke recepten er al staan. Je kiest: overslaan, alleen de gewijzigde opslaan, of toch opslaan. Er verdwijnt nooit iets zonder dat jij het kiest.'
+        ],
+        [
+          'Zie ik ook de allergenen?',
+          'Ja. Met Savour Pro staan de allergenen bij elk recept, ook via basisrecepten. Savour vult ze zelf in; aanpassen mag altijd. [Allergenen per recept](@feature:allergens).'
+        ]
       ]
     },
     en: {
@@ -984,9 +1181,18 @@ export const FEATURE_RICH = {
           'You can download a backup of your whole recipe book whenever you like, even without Pro; with Savour Pro also as Word files.'
         ],
         ['What happens if I stop Pro?', 'All your recipes stay. You just cannot add more than 100 recipes any more.'],
-      ["Can I lose anything while importing?", "No. Every file you import and every AI result is kept. If you close Savour before saving, or the connection drops, Savour offers it again next time."],
-      ["What if a recipe is already there?", "Then Savour shows which recipes are already there when you import. You choose: skip, only save the changed ones, or save anyway. Nothing ever disappears unless you choose it."],
-      ["Do I see the allergens too?", "Yes. With Savour Pro the allergens are on every recipe, including through base recipes. Savour fills them in itself; you can always adjust. [Allergens per recipe](@feature:allergens)."]
+        [
+          'Can I lose anything while importing?',
+          'No. Every file you import and every AI result is kept. If you close Savour before saving, or the connection drops, Savour offers it again next time.'
+        ],
+        [
+          'What if a recipe is already there?',
+          'Then Savour shows which recipes are already there when you import. You choose: skip, only save the changed ones, or save anyway. Nothing ever disappears unless you choose it.'
+        ],
+        [
+          'Do I see the allergens too?',
+          'Yes. With Savour Pro the allergens are on every recipe, including through base recipes. Savour fills them in itself; you can always adjust. [Allergens per recipe](@feature:allergens).'
+        ]
       ]
     },
     de: {
@@ -1022,9 +1228,18 @@ export const FEATURE_RICH = {
           'Was passiert, wenn ich Pro beende?',
           'Alle deine Rezepte bleiben. Nur mehr als 100 Rezepte hinzufügen geht dann nicht mehr.'
         ],
-      ["Kann beim Importieren etwas verloren gehen?", "Nein. Jede Datei, die du importierst, und jedes KI-Ergebnis wird aufbewahrt. Schließt du Savour vor dem Speichern oder bricht die Verbindung ab, bietet Savour es beim nächsten Mal erneut an."],
-      ["Und wenn ein Rezept schon da ist?", "Dann zeigt Savour beim Importieren, welche Rezepte schon da sind. Du wählst: überspringen, nur die geänderten speichern oder trotzdem speichern. Es verschwindet nie etwas, ohne dass du es wählst."],
-      ["Sehe ich auch die Allergene?", "Ja. Mit Savour Pro stehen die Allergene bei jedem Rezept, auch über Grundrezepte. Savour füllt sie selbst aus; anpassen kannst du immer. [Allergene pro Rezept](@feature:allergens)."]
+        [
+          'Kann beim Importieren etwas verloren gehen?',
+          'Nein. Jede Datei, die du importierst, und jedes KI-Ergebnis wird aufbewahrt. Schließt du Savour vor dem Speichern oder bricht die Verbindung ab, bietet Savour es beim nächsten Mal erneut an.'
+        ],
+        [
+          'Und wenn ein Rezept schon da ist?',
+          'Dann zeigt Savour beim Importieren, welche Rezepte schon da sind. Du wählst: überspringen, nur die geänderten speichern oder trotzdem speichern. Es verschwindet nie etwas, ohne dass du es wählst.'
+        ],
+        [
+          'Sehe ich auch die Allergene?',
+          'Ja. Mit Savour Pro stehen die Allergene bei jedem Rezept, auch über Grundrezepte. Savour füllt sie selbst aus; anpassen kannst du immer. [Allergene pro Rezept](@feature:allergens).'
+        ]
       ]
     },
     es: {
@@ -1057,9 +1272,18 @@ export const FEATURE_RICH = {
           'Una copia de seguridad de todo tu recetario la descargas cuando quieras, también sin Pro; con Savour Pro también como archivos de Word.'
         ],
         ['¿Qué pasa si dejo Pro?', 'Todas tus recetas se quedan. Solo que ya no puedes añadir más de 100 recetas.'],
-      ["¿Puedo perder algo al importar?", "No. Cada archivo que importas y cada resultado de la IA se guarda. Si cierras Savour antes de guardar, o se corta la conexión, Savour te lo vuelve a ofrecer la próxima vez."],
-      ["¿Y si una receta ya está?", "Entonces Savour te muestra al importar qué recetas ya están. Tú eliges: omitir, guardar solo las modificadas o guardar igualmente. Nunca desaparece nada sin que tú lo elijas."],
-      ["¿Veo también los alérgenos?", "Sí. Con Savour Pro los alérgenos aparecen en cada receta, también a través de recetas base. Savour los rellena por sí mismo; siempre puedes ajustarlos. [Alérgenos por receta](@feature:allergens)."]
+        [
+          '¿Puedo perder algo al importar?',
+          'No. Cada archivo que importas y cada resultado de la IA se guarda. Si cierras Savour antes de guardar, o se corta la conexión, Savour te lo vuelve a ofrecer la próxima vez.'
+        ],
+        [
+          '¿Y si una receta ya está?',
+          'Entonces Savour te muestra al importar qué recetas ya están. Tú eliges: omitir, guardar solo las modificadas o guardar igualmente. Nunca desaparece nada sin que tú lo elijas.'
+        ],
+        [
+          '¿Veo también los alérgenos?',
+          'Sí. Con Savour Pro los alérgenos aparecen en cada receta, también a través de recetas base. Savour los rellena por sí mismo; siempre puedes ajustarlos. [Alérgenos por receta](@feature:allergens).'
+        ]
       ]
     },
     fr: {
@@ -1095,9 +1319,18 @@ export const FEATURE_RICH = {
           'Que se passe-t-il si j’arrête Pro ?',
           'Toutes tes recettes restent. Tu ne peux simplement plus en ajouter au-delà de 100.'
         ],
-      ["Puis-je perdre quelque chose à l’import ?", "Non. Chaque fichier importé et chaque résultat de l’IA est conservé. Si tu fermes Savour avant d’enregistrer, ou si la connexion coupe, Savour te le propose à nouveau la fois suivante."],
-      ["Et si une recette existe déjà ?", "Savour te montre alors à l’import quelles recettes existent déjà. Tu choisis : ignorer, enregistrer seulement les modifiées, ou enregistrer quand même. Rien ne disparaît jamais sans ton choix."],
-      ["Est-ce que je vois aussi les allergènes ?", "Oui. Avec Savour Pro, les allergènes figurent sur chaque recette, y compris via les recettes de base. Savour les remplit lui-même ; tu peux toujours ajuster. [Allergènes par recette](@feature:allergens)."]
+        [
+          'Puis-je perdre quelque chose à l’import ?',
+          'Non. Chaque fichier importé et chaque résultat de l’IA est conservé. Si tu fermes Savour avant d’enregistrer, ou si la connexion coupe, Savour te le propose à nouveau la fois suivante.'
+        ],
+        [
+          'Et si une recette existe déjà ?',
+          'Savour te montre alors à l’import quelles recettes existent déjà. Tu choisis : ignorer, enregistrer seulement les modifiées, ou enregistrer quand même. Rien ne disparaît jamais sans ton choix.'
+        ],
+        [
+          'Est-ce que je vois aussi les allergènes ?',
+          'Oui. Avec Savour Pro, les allergènes figurent sur chaque recette, y compris via les recettes de base. Savour les remplit lui-même ; tu peux toujours ajuster. [Allergènes par recette](@feature:allergens).'
+        ]
       ]
     }
   },
@@ -1136,8 +1369,14 @@ export const FEATURE_RICH = {
           'Blijven mijn recepten als ik stop?',
           'Ja. Je recepten blijven altijd van jou; stop je met Pro, dan blijft alles staan.'
         ],
-      ["Helpt Savour ook bij de mise-en-place?", "Ja. Onder Tools → MEP-lijsten maak je met Savour Pro per post een lijst met kaarten en onderdelen. Iedereen in het keukenteam vinkt live af, ook met een gratis account. [Over MEP-lijsten](@feature:mep)."],
-      ["Leert Savour van wat ik verbeter?", "Alleen als \"Help de Savour-lezer verbeteren\" aan staat (Instellingen). Wat je verbetert, gebruiken we om de lezer beter te maken; we kijken alles na en de lezer verandert nooit vanzelf. Je kunt het altijd uitzetten."]
+        [
+          'Helpt Savour ook bij de mise-en-place?',
+          'Ja. Onder Tools → MEP-lijsten maak je met Savour Pro per post een lijst met kaarten en onderdelen. Iedereen in het keukenteam vinkt live af, ook met een gratis account. [Over MEP-lijsten](@feature:mep).'
+        ],
+        [
+          'Leert Savour van wat ik verbeter?',
+          'Alleen als "Help de Savour-lezer verbeteren" aan staat (Instellingen). Wat je verbetert, gebruiken we om de lezer beter te maken; we kijken alles na en de lezer verandert nooit vanzelf. Je kunt het altijd uitzetten.'
+        ]
       ]
     },
     en: {
@@ -1170,8 +1409,14 @@ export const FEATURE_RICH = {
           'It can be, but Savour is made for the professional kitchen: large recipe books, teams and service.'
         ],
         ['Do my recipes stay if I stop?', 'Yes. Your recipes are always yours; if you stop Pro, everything stays.'],
-      ["Does Savour help with mise en place too?", "Yes. Under Tools → Prep lists you create a list per section with cards and items, with Savour Pro. Everyone in the kitchen team ticks off live, also with a free account. [About prep lists](@feature:mep)."],
-      ["Does Savour learn from what I correct?", "Only when \"Help improve the Savour reader\" is on (Settings). What you correct helps us make the reader better; we check everything and the reader never changes by itself. You can switch it off at any time."]
+        [
+          'Does Savour help with mise en place too?',
+          'Yes. Under Tools → Prep lists you create a list per section with cards and items, with Savour Pro. Everyone in the kitchen team ticks off live, also with a free account. [About prep lists](@feature:mep).'
+        ],
+        [
+          'Does Savour learn from what I correct?',
+          'Only when "Help improve the Savour reader" is on (Settings). What you correct helps us make the reader better; we check everything and the reader never changes by itself. You can switch it off at any time.'
+        ]
       ]
     },
     de: {
@@ -1207,8 +1452,14 @@ export const FEATURE_RICH = {
           'Bleiben meine Rezepte, wenn ich aufhöre?',
           'Ja. Deine Rezepte gehören immer dir; beendest du Pro, bleibt alles erhalten.'
         ],
-      ["Hilft Savour auch bei der Mise en place?", "Ja. Unter Werkzeuge → MEP-Listen legst du mit Savour Pro pro Posten eine Liste mit Karten und Positionen an. Alle im Küchenteam haken live ab, auch mit einem kostenlosen Konto. [Zu den MEP-Listen](@feature:mep)."],
-      ["Lernt Savour aus dem, was ich verbessere?", "Nur wenn „Hilf, den Savour-Leser zu verbessern“ an ist (Einstellungen). Was du verbesserst, hilft uns, den Leser besser zu machen; wir prüfen alles, und der Leser ändert sich nie von selbst. Du kannst es jederzeit ausschalten."]
+        [
+          'Hilft Savour auch bei der Mise en place?',
+          'Ja. Unter Werkzeuge → MEP-Listen legst du mit Savour Pro pro Posten eine Liste mit Karten und Positionen an. Alle im Küchenteam haken live ab, auch mit einem kostenlosen Konto. [Zu den MEP-Listen](@feature:mep).'
+        ],
+        [
+          'Lernt Savour aus dem, was ich verbessere?',
+          'Nur wenn „Hilf, den Savour-Leser zu verbessern“ an ist (Einstellungen). Was du verbesserst, hilft uns, den Leser besser zu machen; wir prüfen alles, und der Leser ändert sich nie von selbst. Du kannst es jederzeit ausschalten.'
+        ]
       ]
     },
     es: {
@@ -1241,8 +1492,14 @@ export const FEATURE_RICH = {
           'Se puede, pero Savour está hecho para la cocina profesional: grandes recetarios, equipos y el servicio.'
         ],
         ['¿Se quedan mis recetas si lo dejo?', 'Sí. Tus recetas siempre son tuyas; si dejas Pro, todo se queda.'],
-      ["¿Ayuda Savour también con la mise en place?", "Sí. En Herramientas → Listas MEP creas con Savour Pro una lista por partida con tarjetas y elementos. Todo el equipo de cocina marca en directo, también con una cuenta gratuita. [Sobre las listas MEP](@feature:mep)."],
-      ["¿Aprende Savour de lo que corrijo?", "Solo si «Ayuda a mejorar el lector de Savour» está activado (Ajustes). Lo que corriges nos ayuda a mejorar el lector; lo revisamos todo y el lector nunca cambia por sí solo. Puedes desactivarlo cuando quieras."]
+        [
+          '¿Ayuda Savour también con la mise en place?',
+          'Sí. En Herramientas → Listas MEP creas con Savour Pro una lista por partida con tarjetas y elementos. Todo el equipo de cocina marca en directo, también con una cuenta gratuita. [Sobre las listas MEP](@feature:mep).'
+        ],
+        [
+          '¿Aprende Savour de lo que corrijo?',
+          'Solo si «Ayuda a mejorar el lector de Savour» está activado (Ajustes). Lo que corriges nos ayuda a mejorar el lector; lo revisamos todo y el lector nunca cambia por sí solo. Puedes desactivarlo cuando quieras.'
+        ]
       ]
     },
     fr: {
@@ -1278,8 +1535,14 @@ export const FEATURE_RICH = {
           'Mes recettes restent-elles si j’arrête ?',
           'Oui. Tes recettes sont toujours à toi ; si tu arrêtes Pro, tout reste.'
         ],
-      ["Savour aide-t-il aussi pour la mise en place ?", "Oui. Dans Outils → Listes MEP, tu crées avec Savour Pro une liste par poste avec cartes et éléments. Toute l’équipe de cuisine coche en direct, même avec un compte gratuit. [Les listes MEP](@feature:mep)."],
-      ["Savour apprend-il de ce que je corrige ?", "Seulement si « Aide à améliorer le lecteur Savour » est activé (Paramètres). Ce que tu corriges nous aide à améliorer le lecteur ; nous vérifions tout et le lecteur ne change jamais tout seul. Tu peux le désactiver à tout moment."]
+        [
+          'Savour aide-t-il aussi pour la mise en place ?',
+          'Oui. Dans Outils → Listes MEP, tu crées avec Savour Pro une liste par poste avec cartes et éléments. Toute l’équipe de cuisine coche en direct, même avec un compte gratuit. [Les listes MEP](@feature:mep).'
+        ],
+        [
+          'Savour apprend-il de ce que je corrige ?',
+          'Seulement si « Aide à améliorer le lecteur Savour » est activé (Paramètres). Ce que tu corriges nous aide à améliorer le lecteur ; nous vérifions tout et le lecteur ne change jamais tout seul. Tu peux le désactiver à tout moment.'
+        ]
       ]
     }
   },
@@ -1308,7 +1571,7 @@ export const FEATURE_RICH = {
       faq: [
         [
           'Wat kost een keukenteam?',
-          'Lid zijn is gratis. Het team zelf maak je met Savour Pro. Met een teamabonnement voor 5, 10 of 25 mensen (€8,99, €14,99 of €29,99 per maand) krijgt iedereen in het team Pro.'
+          'Lid zijn is gratis. Het team zelf maak je met Savour Pro. Met Savour Zakelijk voor 5, 10 of 25 mensen (€8,99, €14,99 of €29,99 per maand) krijgt iedereen in het team Pro.'
         ],
         [
           'Heeft iedereen een account nodig?',
@@ -1318,8 +1581,14 @@ export const FEATURE_RICH = {
           'Kan iemand alleen meelezen?',
           'Ja. Als kok bekijkt, print en rekent iemand om, maar verandert niets aan de recepturen.'
         ],
-      ["Kan de brigade samen een MEP-lijst afvinken?", "Ja. De MEP-lijsten staan ook op het keukenteam-scherm. Iedereen vinkt live af, ook met een gratis account, en ziet wie wat heeft afgevinkt. [Over MEP-lijsten](@feature:mep)."],
-      ["Werkt het ook zonder wifi?", "Recepten die je eenmaal hebt geopend, lees je ook zonder internet. Wat je offline afvinkt op een MEP-lijst, bewaart Savour en verstuurt het zodra je weer verbinding hebt."]
+        [
+          'Kan de brigade samen een MEP-lijst afvinken?',
+          'Ja. De MEP-lijsten staan ook op het keukenteam-scherm. Iedereen vinkt live af, ook met een gratis account, en ziet wie wat heeft afgevinkt. [Over MEP-lijsten](@feature:mep).'
+        ],
+        [
+          'Werkt het ook zonder wifi?',
+          'Recepten die je eenmaal hebt geopend, lees je ook zonder internet. Wat je offline afvinkt op een MEP-lijst, bewaart Savour en verstuurt het zodra je weer verbinding hebt.'
+        ]
       ]
     },
     en: {
@@ -1355,8 +1624,14 @@ export const FEATURE_RICH = {
           'Can someone only read along?',
           'Yes. As a cook they view, print and convert, but change nothing in the recipes.'
         ],
-      ["Can the brigade tick off a prep list together?", "Yes. The prep lists are also on the kitchen team screen. Everyone ticks off live, also with a free account, and sees who ticked off what. [About prep lists](@feature:mep)."],
-      ["Does it work without wifi?", "Recipes you have opened once can also be read without internet. Whatever you tick off on a prep list while offline, Savour keeps and sends as soon as you are connected again."]
+        [
+          'Can the brigade tick off a prep list together?',
+          'Yes. The prep lists are also on the kitchen team screen. Everyone ticks off live, also with a free account, and sees who ticked off what. [About prep lists](@feature:mep).'
+        ],
+        [
+          'Does it work without wifi?',
+          'Recipes you have opened once can also be read without internet. Whatever you tick off on a prep list while offline, Savour keeps and sends as soon as you are connected again.'
+        ]
       ]
     },
     de: {
@@ -1382,7 +1657,7 @@ export const FEATURE_RICH = {
       faq: [
         [
           'Was kostet ein Küchenteam?',
-          'Mitglied sein ist kostenlos. Das Team selbst erstellst du mit Savour Pro. Mit einem Teamabo für 5, 10 oder 25 Personen (8,99 €, 14,99 € oder 29,99 € pro Monat) bekommt jeder im Team Pro.'
+          'Mitglied sein ist kostenlos. Das Team selbst erstellst du mit Savour Pro. Mit Savour Business für 5, 10 oder 25 Personen (8,99 €, 14,99 € oder 29,99 € pro Monat) bekommt jeder im Team Pro.'
         ],
         [
           'Braucht jeder ein Konto?',
@@ -1392,8 +1667,14 @@ export const FEATURE_RICH = {
           'Kann jemand nur mitlesen?',
           'Ja. Als Koch sieht, druckt und rechnet jemand um, ändert aber nichts an den Rezepturen.'
         ],
-      ["Kann die Brigade gemeinsam eine MEP-Liste abhaken?", "Ja. Die MEP-Listen stehen auch auf dem Küchenteam-Bildschirm. Alle haken live ab, auch mit einem kostenlosen Konto, und sehen, wer was abgehakt hat. [Zu den MEP-Listen](@feature:mep)."],
-      ["Geht das auch ohne WLAN?", "Rezepte, die du einmal geöffnet hast, liest du auch ohne Internet. Was du offline auf einer MEP-Liste abhakst, bewahrt Savour auf und sendet es, sobald du wieder verbunden bist."]
+        [
+          'Kann die Brigade gemeinsam eine MEP-Liste abhaken?',
+          'Ja. Die MEP-Listen stehen auch auf dem Küchenteam-Bildschirm. Alle haken live ab, auch mit einem kostenlosen Konto, und sehen, wer was abgehakt hat. [Zu den MEP-Listen](@feature:mep).'
+        ],
+        [
+          'Geht das auch ohne WLAN?',
+          'Rezepte, die du einmal geöffnet hast, liest du auch ohne Internet. Was du offline auf einer MEP-Liste abhakst, bewahrt Savour auf und sendet es, sobald du wieder verbunden bist.'
+        ]
       ]
     },
     es: {
@@ -1429,8 +1710,14 @@ export const FEATURE_RICH = {
           '¿Puede alguien solo consultar?',
           'Sí. Como cocinero consulta, imprime y recalcula, pero no cambia nada de las recetas.'
         ],
-      ["¿Puede la brigada marcar junta una lista MEP?", "Sí. Las listas MEP también están en la pantalla del equipo de cocina. Todos marcan en directo, también con una cuenta gratuita, y ven quién marcó qué. [Sobre las listas MEP](@feature:mep)."],
-      ["¿Funciona también sin wifi?", "Las recetas que has abierto una vez se leen también sin internet. Lo que marcas sin conexión en una lista MEP, Savour lo guarda y lo envía en cuanto vuelves a tener conexión."]
+        [
+          '¿Puede la brigada marcar junta una lista MEP?',
+          'Sí. Las listas MEP también están en la pantalla del equipo de cocina. Todos marcan en directo, también con una cuenta gratuita, y ven quién marcó qué. [Sobre las listas MEP](@feature:mep).'
+        ],
+        [
+          '¿Funciona también sin wifi?',
+          'Las recetas que has abierto una vez se leen también sin internet. Lo que marcas sin conexión en una lista MEP, Savour lo guarda y lo envía en cuanto vuelves a tener conexión.'
+        ]
       ]
     },
     fr: {
@@ -1466,8 +1753,14 @@ export const FEATURE_RICH = {
           'Quelqu’un peut-il seulement consulter ?',
           'Oui. Comme cuisinier, il consulte, imprime et convertit, mais ne change rien aux recettes.'
         ],
-      ["La brigade peut-elle cocher ensemble une liste MEP ?", "Oui. Les listes MEP sont aussi sur l’écran de l’équipe de cuisine. Tout le monde coche en direct, même avec un compte gratuit, et voit qui a coché quoi. [Les listes MEP](@feature:mep)."],
-      ["Ça marche aussi sans wifi ?", "Les recettes que tu as ouvertes une fois se lisent aussi sans internet. Ce que tu coches hors ligne sur une liste MEP, Savour le garde et l’envoie dès que tu es de nouveau connecté."]
+        [
+          'La brigade peut-elle cocher ensemble une liste MEP ?',
+          'Oui. Les listes MEP sont aussi sur l’écran de l’équipe de cuisine. Tout le monde coche en direct, même avec un compte gratuit, et voit qui a coché quoi. [Les listes MEP](@feature:mep).'
+        ],
+        [
+          'Ça marche aussi sans wifi ?',
+          'Les recettes que tu as ouvertes une fois se lisent aussi sans internet. Ce que tu coches hors ligne sur une liste MEP, Savour le garde et l’envoie dès que tu es de nouveau connecté.'
+        ]
       ]
     }
   }

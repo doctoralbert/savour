@@ -314,7 +314,7 @@ export const RELEASES_TALEN = {
       'Rezepte in Teilen, etwa Teig, Füllung und Sauce, jeweils mit eigenen Zutaten und eigener Zubereitung.',
       'Notizen zu einem Rezept und Verknüpfungen von einer Zutat zu einem Grundrezept.',
       'Mehr Umrechnen: eigener Faktor, gewünschte Ausbeute oder „Ich habe“ in einem Fenster, Schnellknöpfe von ¼× bis 10×.',
-      'Einen ganzen Rezeptordner drucken, und Savour Pro für alle in einer Organisation.',
+      'Einen ganzen Rezeptordner drucken, und Savour Pro für alle mit Savour Business.',
       'Savour auf Französisch: die App und die ganze Website.',
       'Ein Willkommensbildschirm mit Startliste und Beispielrezepten für neue Nutzer.',
       'Der Savour-Leser lernt aus den Notizen von Köchen, und Rezepte werden nie mehr doppelt gespeichert.',
@@ -326,7 +326,7 @@ export const RELEASES_TALEN = {
       'Recetas por partes, como masa, relleno y salsa, cada una con sus propios ingredientes y preparación.',
       'Notas en una receta y vínculos de un ingrediente a una receta base.',
       'Más opciones de escala: factor propio, rendimiento deseado o «Tengo» en una ventana, con botones rápidos de ¼× a 10×.',
-      'Imprimir una carpeta de recetas entera, y Savour Pro para todos en una organización.',
+      'Imprimir una carpeta de recetas entera, y Savour Pro para todos con Savour Empresa.',
       'Savour en francés: la app y toda la web.',
       'Una pantalla de bienvenida con lista de inicio y recetas de ejemplo para usuarios nuevos.',
       'El lector de Savour aprende de las notas de los cocineros, y las recetas ya no se guardan dos veces.',
@@ -338,7 +338,7 @@ export const RELEASES_TALEN = {
       'Recettes en plusieurs parties, comme pâte, garniture et sauce, chacune avec ses ingrédients et sa préparation.',
       'Notes sur une recette et liens d’un ingrédient vers une recette de base.',
       'Plus de conversion : facteur libre, rendement voulu ou « J’ai » dans une fenêtre, avec des boutons rapides de ¼× à 10×.',
-      'Imprimer un dossier de recettes entier, et Savour Pro pour tous dans une organisation.',
+      'Imprimer un dossier de recettes entier, et Savour Pro pour tous avec Savour Entreprise.',
       'Savour en français : l’application et tout le site.',
       'Un écran de bienvenue avec une liste de départ et des recettes d’exemple pour les nouveaux utilisateurs.',
       'Le lecteur Savour apprend des notes des cuisiniers, et les recettes ne sont plus jamais enregistrées deux fois.',
@@ -349,17 +349,17 @@ export const RELEASES_TALEN = {
   '3.5.0': {
     de: [
       'Import-Service: Die Köche hinter Savour übertragen deinen ganzen Rezeptordner für dich, mit Anfrage, Bezahlung und Upload auf der Website.',
-      'Abos für Organisationen mit 5, 10 und 25 Personen.',
+      'Savour Business für 5, 10 und 25 Personen.',
       'Nur der Eigentümer entfernt Personen aus einem geteilten Ordner.'
     ],
     es: [
       'Servicio de importación: los cocineros detrás de Savour traspasan toda tu carpeta de recetas, con solicitud, pago y entrega en la web.',
-      'Suscripciones para organizaciones de 5, 10 y 25 personas.',
+      'Savour Empresa para 5, 10 y 25 personas.',
       'Solo el propietario quita a personas de una carpeta compartida.'
     ],
     fr: [
       'Service d’importation : les cuisiniers derrière Savour transfèrent tout ton classeur de recettes, avec demande, paiement et envoi sur le site.',
-      'Abonnements pour les organisations de 5, 10 et 25 personnes.',
+      'Savour Entreprise pour 5, 10 et 25 personnes.',
       'Seul le propriétaire retire des personnes d’un dossier partagé.'
     ]
   },

@@ -93,7 +93,8 @@ function appMenuData() {
 
 // Tools voor in de keuken: MEP-lijsten (js/features/mep.js), Allergenen (js/features/products.js) en Foodcost
 // (js/features/foodcost-screens.js). mep: false als het keukenteam van een werkvloer-lid de MEP-lijsten uitzette.
-function appMenuTools(active, item, mep) {
+// floor: werkvloer, dan alleen de MEP-lijsten (Allergenen en Foodcost beheert de eigenaar).
+function appMenuTools(active, item, mep, floor = false) {
   return {
     id: 'tools',
     title: t('Tools'),
@@ -103,14 +104,30 @@ function appMenuTools(active, item, mep) {
       ...(mep
         ? [item("go('mep')", t('MEP-lijsten'), t('Per post, met couverts en afvinken.'), active === 'mep', 'list')]
         : []),
-      item("go('products')", t('Allergenen'), t('De 14 allergenen bij elk recept.'), active === 'products', 'leaf'),
-      item(
-        "go('foodcost')",
-        t('Foodcost'),
-        foodcostTestOn() ? t('Kostprijs per gerecht en per menu.') : t('Snel de kostprijs van een gerecht uitrekenen.'),
-        active === 'foodcost',
-        'chart'
-      )
+      ...(floor
+        ? []
+        : [
+            item(
+              "go('products')",
+              t('Allergenen'),
+              t('De 14 allergenen bij elk recept.'),
+              active === 'products',
+              'leaf'
+            )
+          ]),
+      ...(floor
+        ? []
+        : [
+            item(
+              "go('foodcost')",
+              t('Foodcost'),
+              foodcostTestOn()
+                ? t('Kostprijs per gerecht en per menu.')
+                : t('Snel de kostprijs van een gerecht uitrekenen.'),
+              active === 'foodcost',
+              'chart'
+            )
+          ])
     ]
   };
 }
@@ -153,7 +170,7 @@ function werkvloerMenuData(m, active, item, count, showInstall) {
       on: active === 'shared',
       items: [item(`openShared('${mid}')`, m.name, '', active === 'shared', 'users')]
     },
-    appMenuTools(active, item, teamMepOn(m)),
+    ...(teamMepOn(m) ? [appMenuTools(active, item, true, true)] : []),
     {
       id: 'mine',
       title: t('Mijn Savour'),
@@ -179,11 +196,25 @@ function appMenuGroupBadge(g) {
 }
 
 function appMenuAccount() {
+  // Bekijk als medewerker: het werkvloer-account, niet de eigenaar (js/features/account.js).
+  if (werkvloerPreviewId) {
+    const worker = werkvloerPreviewMember();
+    const floorLogin = memberLoginLabel(worker?.email || '');
+    const floorName = (worker?.name || '').trim() || floorLogin || t('Werkvloer');
+    return { name: floorName, mail: floorLogin, initial: (floorName[0] || 'S').toUpperCase(), photo: '' };
+  }
   // Een medewerker met een inlognaam ziet die naam, niet het interne adres (js/features/shared-maps.js).
   const login = memberLoginLabel(currentUser?.email || '');
   const name = (account?.name || '').trim() || (demoMode ? 'Demo' : login);
   const mail = demoMode ? t('Demo account · niets wordt opgeslagen') : login;
   return { name, mail, initial: (name[0] || 'S').toUpperCase(), photo: account?.photo || '' };
+}
+
+// Uitloggen; tijdens "Bekijk als medewerker" ga je hiermee terug naar je eigen Savour (niet uitloggen).
+function appMenuLogout() {
+  return werkvloerPreviewId
+    ? { action: 'stopWerkvloerPreview()', label: t('Terug naar mijn Savour') }
+    : { action: 'logout()', label: t('Uitloggen') };
 }
 
 // Je profielfoto (Mijn account), anders je initiaal.
@@ -211,7 +242,8 @@ function renderAppMenu() {
   const host = $('appMenuBody');
   if (!host) return;
   const me = appMenuAccount();
-  const accountHtml = `<div class="app-mm-account"><button type="button" class="app-mm-me" onclick="go('settings')"><span class="app-mm-avatar" aria-hidden="true">${appMenuAvatar(me)}</span><span><b>${esc(me.name)}</b><small>${esc(me.mail)}</small></span></button><button type="button" class="app-mm-logout" onclick="logout()">${esc(t('Uitloggen'))}</button></div>`;
+  const out = appMenuLogout();
+  const accountHtml = `<div class="app-mm-account"><button type="button" class="app-mm-me" onclick="go('settings')"><span class="app-mm-avatar" aria-hidden="true">${appMenuAvatar(me)}</span><span><b>${esc(me.name)}</b><small>${esc(me.mail)}</small></span></button><button type="button" class="app-mm-logout" onclick="toggleMobileMenu(false);${out.action}">${esc(out.label)}</button></div>`;
   const search = `<button type="button" class="app-mm-search" onclick="openMobileSearch()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>${esc(t('Zoek in al je recepten...'))}</button>`;
   // Een knop zonder uitklaplijst (werkvloer) staat als één regel in het menu.
   const directHtml = g =>
@@ -277,7 +309,7 @@ function appNavDropHtml(g) {
           )
           .join(
             ''
-          )}</div><button type="button" class="app-nav-logout" onclick="appNavPick(this);logout()">${esc(t('Uitloggen'))}</button></div>`
+          )}</div><button type="button" class="app-nav-logout" onclick="appNavPick(this);${appMenuLogout().action}">${esc(appMenuLogout().label)}</button></div>`
       : '';
   return `<div class="app-nav-drop${g.id === 'mine' ? ' is-right' : ''}" role="menu" aria-label="${esc(g.title)}">${head}<ul>${items}</ul>${foot}</div>`;
 }

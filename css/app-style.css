@@ -2767,51 +2767,6 @@ html body #appShell#appShell#appShell .savour-v13-list {
   gap: 8px 14px;
   margin-left: auto;
 }
-.kt-mep {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-}
-.kt-mep:empty {
-  display: none;
-}
-.kt-mep-label {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.kt-mep-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 34px;
-  padding: 5px 12px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--app-soft, rgba(255, 255, 255, 0.06));
-  color: var(--text);
-  font: inherit;
-  font-size: 14px;
-  cursor: pointer;
-}
-.kt-mep-chip:hover {
-  background: var(--app-soft-2, rgba(255, 255, 255, 0.1));
-}
-.kt-mep-chip b {
-  font-weight: 600;
-}
-.kt-mep-chip small {
-  color: var(--muted);
-  font-size: 12px;
-}
-.kt-mep-chip.is-new {
-  min-width: 34px;
-  justify-content: center;
-  color: var(--gold);
-}
 .kt-chips button svg {
   vertical-align: -2px;
   margin-right: 4px;
@@ -2930,7 +2885,38 @@ html body :is(.search, .mobile-recipe-search, .products-search) > span:first-chi
 /* Keukenteam: mappen als kaartjes in een eigen rij "Mappen" (js/features/shared-maps.js renderShared), zodat ze niet
    op de categorie-knopjes lijken. Een kaartje opent de map als eigen pagina. Op de telefoon swipe je opzij. */
 .kt-folders {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 14px 28px;
   margin: 4px 0 14px;
+}
+.kt-folders-col {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+/* MEP-lijsten rechts in de rij Mappen (js/features/mep.js, renderTeamMep): dezelfde kaartjes, met een lijst-icoon. */
+.kt-mep {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-left: auto;
+}
+.kt-mep:empty {
+  display: none;
+}
+.kt-mep .kt-folders-head {
+  justify-content: flex-end;
+}
+.kt-mep .kt-folders-head .kt-chip-links {
+  margin-left: 0;
+}
+.kt-mep .kt-folder-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.kt-mep .kt-folder-card {
+  width: 230px;
 }
 .kt-folders-head {
   display: flex;
@@ -3009,5 +2995,55 @@ html body :is(.search, .mobile-recipe-search, .products-search) > span:first-chi
   }
   .kt-folder-card {
     flex: 0 0 min(220px, 70%);
+  }
+  .kt-folders {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .kt-folders-col,
+  .kt-mep {
+    flex: none;
+    margin-left: 0;
+  }
+  .kt-mep .kt-folders-head {
+    justify-content: flex-start;
+  }
+  .kt-mep .kt-folder-strip {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+  }
+  .kt-mep .kt-folder-card {
+    width: auto;
+  }
+}
+
+/* Bekijk als medewerker (js/features/shared-maps.js, syncWerkvloerPreviewBar): balk bovenin met de weg terug. */
+.werkvloer-preview-bar {
+  position: relative;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 8px 16px;
+  background: #1c1710;
+  border-bottom: 1px solid rgba(232, 202, 141, 0.45);
+  color: #f3e6c8;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.werkvloer-preview-bar span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.werkvloer-preview-bar b {
+  color: #e8ca8d;
+}
+@media (max-width: 760px) {
+  .werkvloer-preview-bar {
+    font-size: 13px;
   }
 }

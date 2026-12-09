@@ -300,13 +300,14 @@ export const SERVICE_FR = {
     'Les cuisiniers de Savour chargent personnellement toutes tes recettes et préparent tout pour que ta brigade démarre aussitôt. Classé comme vous travaillez, chaque recette vérifiée.',
   bandButton: 'Faire charger mes recettes',
   free: n => `Lancement : nous chargeons gratuitement les ${n} premières cuisines`,
-  freeNote: "Tu paies seulement ton abonnement d'équipe. En échange, nous te demandons un avis sincère.",
+  freeNote: "Tu paies seulement ton abonnement Savour Entreprise. En échange, nous te demandons un avis sincère.",
   includedTitle: 'Ce qui est inclus',
   included: [
     "Toutes tes recettes chargées : Word, PDF, photos de cahiers et de notes, et exports d'autres applications",
     'Une structure de dossiers comme vous travaillez : par partie, menu, saison ou site',
     "Chaque recette vérifiée par rapport à l'original : quantités, unités, rendement et préparation",
     "Des comptes pour toute ton équipe, avec Savour Pro et l'accès aux recettes",
+    'Configuré pour ton établissement si tu le souhaites : comptes du personnel, catégories et boutons de conversion dans tes propres tailles',
     'Chacun reçoit un e-mail pour choisir son mot de passe dès que tout est prêt',
     'Confidentiel : tes fichiers et données sont supprimés dès que ton équipe est prête'
   ],
@@ -315,7 +316,7 @@ export const SERVICE_FR = {
     ['Fais ta demande', "Choisis une formule et remplis la demande. Nous l'examinons et t'écrivons dès que possible."],
     [
       'Paie',
-      "Après validation, tu reçois un lien personnel. Choisis la taille de ton équipe et paie l'abonnement et la formule en une fois."
+      "Après validation, tu reçois un lien personnel. Choisis Savour Entreprise 5, 10 ou 25 et paie l'abonnement annuel et la formule en une fois."
     ],
     [
       'Envoie tes recettes',
@@ -342,37 +343,37 @@ export const SERVICE_FR = {
     "Nous examinons ta demande et t'écrivons dès que possible. Après validation, tu reçois un lien personnel pour payer et envoyer tes recettes.",
   priceTitle: 'Tarif',
   priceIntro:
-    "Paiement unique, avec un abonnement annuel Équipe 5 (89 €), 10 (149 €) ou 25 (299 €) au choix. Tu ne paies qu'après validation.",
+    "Paiement unique, avec un abonnement annuel Savour Entreprise 5 (89,99 €), 10 (149,99 €) ou 25 (299,99 €) au choix. Tu ne paies qu'après validation.",
   tier: n => `Jusqu'à ${n} recettes`,
   tierMore: 'Plus de 1 000 recettes',
   custom: 'Sur devis',
   example:
-    'Exemple : 250 recettes dans une équipe de cuisine pour 5 cuisiniers = 100 € en une fois + Équipe 5 à 89 € par an.',
+    'Exemple : 250 recettes dans une équipe de cuisine pour 5 cuisiniers = 100 € en une fois + Savour Entreprise 5 à 89,99 € par an.',
   form: {
     title: 'Demander le chargement',
     subject: "Demande de service d'importation",
     restaurant: 'Restaurant ou entreprise',
     package: 'Formule',
     packageMore: 'Plus de 1 000 recettes (sur devis)',
-    team: "Quel abonnement d'équipe ?",
-    teamOptions: ['Équipe 5', 'Équipe 10', 'Équipe 25', 'Je ne sais pas encore'],
+    team: 'Quel abonnement Savour Entreprise ?',
+    teamOptions: ['Entreprise 5', 'Entreprise 10', 'Entreprise 25', 'Je ne sais pas encore'],
     message: 'Remarques',
     placeholder: 'Par exemple : le format de tes recettes ou pour quand tu le souhaites…',
     send: 'Envoyer la demande'
   },
   proTitle: 'Tu préfères que nous chargions tes recettes ?',
   proText:
-    "Avec le service d'importation, les cuisiniers de Savour transfèrent personnellement tout ton livre et préparent tout pour ton équipe. Dès 85 € en une fois, avec un abonnement d'équipe au choix.",
+    "Avec le service d'importation, les cuisiniers de Savour transfèrent personnellement tout ton livre et préparent tout pour ton équipe. Dès 85 € en une fois, avec un abonnement annuel Savour Entreprise au choix.",
   requestOk:
     "Merci ! Ta demande a été envoyée. Tu recevras une confirmation par e-mail et nous t'écrirons dès que possible.",
   faqs: [
     [
       'Pouvez-vous charger mes recettes pour moi ?',
-      "Oui. Avec le service d'importation, les cuisiniers de Savour transfèrent personnellement tout ton livre : chargé, classé dans tes dossiers et chaque recette vérifiée. Dès 85 € en une fois, avec un abonnement annuel Équipe 5, 10 ou 25. Nous chargeons gratuitement les 5 premières cuisines."
+      "Oui. Avec le service d'importation, les cuisiniers de Savour transfèrent personnellement tout ton livre : chargé, classé dans tes dossiers et chaque recette vérifiée. Dès 85 € en une fois, avec un abonnement annuel Savour Entreprise 5, 10 ou 25. Nous chargeons gratuitement les 5 premières cuisines."
     ],
     [
       "Comment fonctionne le service d'importation ?",
-      "Tu fais ta demande sur le site. Après validation, tu reçois un lien personnel : tu paies l'abonnement d'équipe et la formule, puis tu nous envoies tes recettes, ta structure de dossiers et les e-mails de tes collègues. Nous chargeons et vérifions tout. Dès que ton équipe est prête, chacun reçoit un e-mail pour choisir son mot de passe."
+      "Tu fais ta demande sur le site. Après validation, tu reçois un lien personnel : tu paies l'abonnement annuel Savour Entreprise et la formule, puis tu nous envoies tes recettes, ta structure de dossiers et les e-mails de tes collègues. Nous chargeons et vérifions tout. Dès que ton équipe est prête, chacun reçoit un e-mail pour choisir son mot de passe."
     ],
     [
       "Que deviennent les fichiers que j'envoie ?",
@@ -381,6 +382,14 @@ export const SERVICE_FR = {
     [
       'Mes collègues doivent-ils créer un compte ?',
       "Non. Avec le service d'importation, nous créons les comptes pour les e-mails que tu nous donnes. Chacun reçoit Savour Pro via ton équipe et un e-mail pour choisir son mot de passe."
+    ],
+    [
+      'Dois-je déjà avoir un compte Savour ?',
+      "Non. Après validation, nous préparons un compte avec l'e-mail de ta demande. Si tu as déjà un compte Savour avec cette adresse, nous l'utilisons : tes propres recettes restent et l'équipe de cuisine s'ajoute. Dès que tout est prêt, tu reçois un e-mail pour te connecter ou choisir un mot de passe."
+    ],
+    [
+      'Vous configurez aussi les comptes du personnel ?',
+      "Oui, cela fait partie du service d'importation. Nous mettons tes recettes dans l'équipe de cuisine, créons les comptes de ton personnel et réglons les catégories et les boutons de conversion selon le fonctionnement de ton établissement. Nous vérifions tout personnellement jusqu'à ce que tout soit parfait de A à Z."
     ]
   ]
 };

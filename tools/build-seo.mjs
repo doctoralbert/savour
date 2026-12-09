@@ -47,6 +47,7 @@ import { BLOG_NU } from './site-blog-nu.mjs';
 import { FEATURE_RICH } from './site-feature-rich.mjs';
 import { ALLERGEN_FEATURE, ALLERGEN_FEATURE_RICH } from './site-allergenen-functie.mjs';
 import { MEP_FEATURE, MEP_FEATURE_RICH } from './site-mep-functie.mjs';
+import { WERKVLOER_FEATURE, WERKVLOER_FEATURE_RICH } from './site-werkvloer-functie.mjs';
 import { BAR_AUDIENCE, BAR_RICH } from './site-bar.mjs';
 import { PATISSERIE_AUDIENCE, PATISSERIE_RICH } from './site-patisserie.mjs';
 import { CATERING_AUDIENCE, CATERING_RICH } from './site-catering.mjs';
@@ -74,6 +75,7 @@ import {
   RECIPE_SHEET_POST_FR
 } from './site-blog-rezepturblatt.mjs';
 import { PRICE_POST, PRICE_POST_DE, PRICE_POST_ES, PRICE_POST_FR } from './site-blog-verkoopprijs.mjs';
+import { WERKVLOER_POST, WERKVLOER_POST_DE, WERKVLOER_POST_ES, WERKVLOER_POST_FR } from './site-blog-werkvloer.mjs';
 import { PAPRIKA_PAGE } from './site-paprika.mjs';
 import { REZEPTUR_PAGE } from './site-rezeptur.mjs';
 import { PAGE_RICH } from './site-page-rich.mjs';
@@ -123,9 +125,33 @@ Object.assign(DE.posts, BAR_POST_DE);
 Object.assign(ES.posts, BAR_POST_ES);
 Object.assign(FR.posts, BAR_POST_FR);
 for (const [P, ...rest] of [
-  [DE, PATISSERIE_POST_DE, CATERING_POST_DE, ALLERGEN_RULES_POST_DE, RECIPE_SHEET_POST_DE, PRICE_POST_DE],
-  [ES, PATISSERIE_POST_ES, CATERING_POST_ES, ALLERGEN_RULES_POST_ES, RECIPE_SHEET_POST_ES, PRICE_POST_ES],
-  [FR, PATISSERIE_POST_FR, CATERING_POST_FR, ALLERGEN_RULES_POST_FR, RECIPE_SHEET_POST_FR, PRICE_POST_FR]
+  [
+    DE,
+    PATISSERIE_POST_DE,
+    CATERING_POST_DE,
+    ALLERGEN_RULES_POST_DE,
+    RECIPE_SHEET_POST_DE,
+    PRICE_POST_DE,
+    WERKVLOER_POST_DE
+  ],
+  [
+    ES,
+    PATISSERIE_POST_ES,
+    CATERING_POST_ES,
+    ALLERGEN_RULES_POST_ES,
+    RECIPE_SHEET_POST_ES,
+    PRICE_POST_ES,
+    WERKVLOER_POST_ES
+  ],
+  [
+    FR,
+    PATISSERIE_POST_FR,
+    CATERING_POST_FR,
+    ALLERGEN_RULES_POST_FR,
+    RECIPE_SHEET_POST_FR,
+    PRICE_POST_FR,
+    WERKVLOER_POST_FR
+  ]
 ])
   Object.assign(P.posts, ...rest);
 EXTRA_LANGS.fr = EXTRA_FR;
@@ -137,6 +163,7 @@ KLADJE_REAL.fr = KLADJE_FR;
 
 // Nieuwste blogartikelen eerst.
 POSTS.unshift(
+  WERKVLOER_POST,
   PRICE_POST,
   ALLERGEN_RULES_POST,
   RECIPE_SHEET_POST,
@@ -265,11 +292,11 @@ const LEGACY = [
     id: 'pro',
     nl: 'savour-pro',
     en: 'en/pro',
-    title: ['Prijzen — Savour Pro en teamabonnementen', 'Pricing — Savour Pro and team plans'],
+    title: ['Prijzen — Savour Pro en Savour Zakelijk', 'Pricing — Savour Pro and Savour Business'],
     h1: ['Prijzen', 'Pricing'],
     desc: [
-      'Gratis beginnen met tot 100 recepten. Savour Pro vanaf €2,99 per maand: onbeperkt recepten, AI voor kladjes en gedeelde mappen. Ook teamabonnementen.',
-      'Start free with up to 100 recipes. Savour Pro from €2.99 per month: unlimited recipes, AI for handwritten notes and shared folders. Team plans too.'
+      'Gratis beginnen met tot 100 recepten. Savour Pro vanaf €2,99 per maand: onbeperkt recepten, AI voor kladjes en gedeelde mappen. Ook Savour Zakelijk.',
+      'Start free with up to 100 recipes. Savour Pro from €2.99 per month: unlimited recipes, AI for handwritten notes and shared folders. Savour Business too.'
     ]
   },
   {
@@ -298,8 +325,8 @@ const LEGACY = [
     en: 'en/contact',
     title: ['Contact — Savour', 'Contact us — Savour'],
     desc: [
-      'Vragen over Savour, receptbeheer voor je restaurant of een teamabonnement? Neem contact op via het formulier of contact@savour.page.',
-      'Questions about Savour, recipe management for your restaurant or a team plan? Get in touch via the form or at contact@savour.page.'
+      'Vragen over Savour, receptbeheer voor je restaurant of Savour Zakelijk? Neem contact op via het formulier of contact@savour.page.',
+      'Questions about Savour, recipe management for your restaurant or Savour Business? Get in touch via the form or at contact@savour.page.'
     ]
   },
   {
@@ -308,8 +335,8 @@ const LEGACY = [
     en: 'en/terms',
     title: ['Algemene voorwaarden — Savour', 'Terms and conditions — Savour'],
     desc: [
-      'De algemene voorwaarden van Savour: wat geldt voor het gratis account, Savour Pro en teamabonnementen, hoe opzeggen werkt en je herroepingsrecht.',
-      'The terms and conditions of Savour: what applies to the free account, Savour Pro and team plans, how cancelling works and your right of withdrawal.'
+      'De algemene voorwaarden van Savour: wat geldt voor het gratis account, Savour Pro en Savour Zakelijk, hoe opzeggen werkt en je herroepingsrecht.',
+      'The terms and conditions of Savour: what applies to the free account, Savour Pro and Savour Business, how cancelling works and your right of withdrawal.'
     ]
   },
   {
@@ -374,6 +401,21 @@ const blogSlug = { nl: 'blog', en: 'en/blog' };
     P.features.mep = rest;
   }
   FEATURE_RICH.mep = MEP_FEATURE_RICH;
+}
+// Werkvloer-accounts (tools/site-werkvloer-functie.mjs), 2026-12-08: direct na "MEP-lijsten".
+{
+  const W = WERKVLOER_FEATURE;
+  FEATURES.splice(FEATURES.findIndex(f => f.id === 'mep') + 1, 0, { id: 'werkvloer', nl: W.nl, en: W.en });
+  for (const [l, P] of [
+    ['de', DE],
+    ['es', ES],
+    ['fr', FR]
+  ]) {
+    const { menu, short, ...rest } = W[l];
+    EXTRA_LANGS[l].items.werkvloer = [menu, short];
+    P.features.werkvloer = rest;
+  }
+  FEATURE_RICH.werkvloer = WERKVLOER_FEATURE_RICH;
 }
 // Voor bartenders (tools/site-bar.mjs), 2026-11-19: na "Keukenbrigades".
 {

@@ -65,6 +65,8 @@ function findRecipe(id) {
 // eigenaar of sous-chef bent (die blijven van het keukenteam).
 function isOwnRecipe(r) {
   if (!r) return false;
+  // Bekijk als medewerker (js/features/shared-maps.js): net als op de werkvloer is niets van jou te bewerken.
+  if (werkvloerPreviewId) return false;
   if (r.teamId) return canEditShared(findSharedMap(r.teamId));
   return !r.shared;
 }

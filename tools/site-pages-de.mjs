@@ -15,9 +15,9 @@ export const DE = {
   legacy: {
     pro: {
       slug: 'de/preise',
-      title: 'Preise — Savour Pro und Team-Abos',
+      title: 'Preise — Savour Pro und Savour Business',
       h1: 'Preise',
-      desc: 'Kostenlos starten mit bis zu 100 Rezepten. Savour Pro ab 2,99 € pro Monat: unbegrenzt Rezepte, KI für handschriftliche Notizen und Küchenteams. Auch Team-Abos.'
+      desc: 'Kostenlos starten mit bis zu 100 Rezepten. Savour Pro ab 2,99 € pro Monat: unbegrenzt Rezepte, KI für handschriftliche Notizen und Küchenteams. Auch Abos Savour Business.'
     },
     faq: {
       slug: 'de/faq',
@@ -32,12 +32,12 @@ export const DE = {
     contact: {
       slug: 'de/kontakt',
       title: 'Kontakt — Savour',
-      desc: 'Fragen zu Savour, zur Rezeptverwaltung für dein Restaurant oder zu einem Team-Abo? Schreib uns über das Formular oder an contact@savour.page.'
+      desc: 'Fragen zu Savour, zur Rezeptverwaltung für dein Restaurant oder zu Savour Business? Schreib uns über das Formular oder an contact@savour.page.'
     },
     terms: {
       slug: 'de/agb',
       title: 'Allgemeine Geschäftsbedingungen — Savour',
-      desc: 'Die AGB von Savour: was für das kostenlose Konto, Savour Pro und die Team-Abos gilt, wie du kündigst und wie das Widerrufsrecht funktioniert.'
+      desc: 'Die AGB von Savour: was für das kostenlose Konto, Savour Pro und die Abos Savour Business gilt, wie du kündigst und wie das Widerrufsrecht funktioniert.'
     },
     privacy: {
       slug: 'de/datenschutz',
@@ -287,7 +287,7 @@ export const DE = {
         ],
         [
           'Neue Leute schneller eingearbeitet',
-          'Praktikanten und neue Köche lesen, wie es hier gemacht wird, statt im Service fragen zu müssen. Mitglied eines Küchenteams zu sein ist kostenlos; mit einem Team-Abo hat jeder Savour Pro.'
+          'Praktikanten und neue Köche lesen, wie es hier gemacht wird, statt im Service fragen zu müssen. Mitglied eines Küchenteams zu sein ist kostenlos; mit Savour Business hat jeder Savour Pro.'
         ]
       ]
     }
@@ -701,7 +701,7 @@ export const DE = {
         ],
         [
           'Was es kostet',
-          'Mitglied eines Küchenteams zu sein ist kostenlos: Du siehst an, druckst und rechnest um. Selbst ein Küchenteam anzulegen und Rezepte hinzuzufügen oder zu bearbeiten ist Teil von Savour Pro. Mit einem Team-Abo hat jeder in deiner Küche Pro.'
+          'Mitglied eines Küchenteams zu sein ist kostenlos: Du siehst an, druckst und rechnest um. Selbst ein Küchenteam anzulegen und Rezepte hinzuzufügen oder zu bearbeiten ist Teil von Savour Pro. Mit Savour Business hat jeder in deiner Küche Pro.'
         ]
       ],
       outro: 'Küchenteams mit Rollen findest du in Savour unter „Küchenteams“.'
@@ -959,7 +959,7 @@ export const DE = {
         ],
         [
           'Für das ganze Team',
-          'Mit einem Team-Abo gilt das Logo des Eigentümers für alle im Team. Jeder druckt also im selben Stil, wer auch immer druckt. Bei einem Küchenteam gilt das Logo des Restaurants, das den Ordner verwaltet.'
+          'Mit Savour Business gilt das Logo des Eigentümers für alle im Team. Jeder druckt also im selben Stil, wer auch immer druckt. Bei einem Küchenteam gilt das Logo des Restaurants, das den Ordner verwaltet.'
         ],
         [
           'Ein ganzer Ordner als Buch',

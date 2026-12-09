@@ -46,7 +46,7 @@ export const pages = [
         ],
         [
           'Wat het kost',
-          'Een keukenteam maken kan met [Savour Pro](#gratis-en-pro). Lid zijn van een keukenteam is gratis. Voor een hele keuken met Pro voor iedereen is er een [organisatie-abonnement](#organisatie).'
+          'Een keukenteam maken kan met [Savour Pro](#gratis-en-pro). Lid zijn van een keukenteam is gratis. Voor een hele keuken met Pro voor iedereen is er [Savour Zakelijk](#organisatie).'
         ],
         [
           'Meer lezen',
@@ -84,7 +84,7 @@ export const pages = [
         ],
         [
           'What it costs',
-          'Creating a kitchen team needs [Savour Pro](#gratis-en-pro). Being a member is free. For a whole kitchen with Pro for everyone there is an [organisation plan](#organisatie).'
+          'Creating a kitchen team needs [Savour Pro](#gratis-en-pro). Being a member is free. For a whole kitchen with Pro for everyone there is [Savour Business](#organisatie).'
         ],
         [
           'Read more',

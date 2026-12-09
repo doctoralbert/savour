@@ -121,6 +121,9 @@ function go(id) {
   // Naar een ander scherm: de balk bovenin weer laten zien.
   document.querySelector('#appShell .topbar')?.classList.remove('is-hidden');
   closeAppNav();
+  // Opnieuw naar een receptenlijst: altijd alle recepten, niet nog gefilterd op een letter, categorie of zoekwoord
+  // van eerder (nieuwe gebruikers dachten dan dat ze recepten kwijt waren). Terug vanuit een recept houdt ze wel.
+  if (LIST_VIEWS.includes(id) && !keepListFilters) resetListFilters();
   // "Alle recepten" toont altijd de volledige bibliotheek, zonder mapfilter of conceptfilter.
   if (id === 'recipes') {
     activeFolderCategory = '';
@@ -172,13 +175,15 @@ const VIEW_PHOTOS = [
   'vuur-grill'
 ];
 
-function setViewPhoto(el, key, ownPhoto) {
+// pos: plek en grootte van een eigen foto (keukenteam, setPhotoPosVars in js/features/shared-maps.js).
+function setViewPhoto(el, key, ownPhoto, pos = null) {
   if (!el) return;
   let h = 0;
   for (const ch of String(key)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
   const url = ownPhoto || `/assets/keuken/${VIEW_PHOTOS[h % VIEW_PHOTOS.length]}.jpg`;
   el.classList.add('photo-band');
   el.style.setProperty('--view-photo', `url("${String(url).replace(/["\\]/g, '')}")`);
+  setPhotoPosVars(el, ownPhoto ? pos : null);
 }
 
 function addQuickButton(hostId, text, handler) {
@@ -265,7 +270,27 @@ function syncRecipeSearch(v) {
   renderRecipes();
 }
 
+// Schermen met een receptenlijst en filters (beginletter, categorie, zoeken in het keukenteam).
+const LIST_VIEWS = ['recipes', 'favorites', 'folderDetail', 'shared', 'sharedFolderDetail'];
+function resetListFilters() {
+  window.savourAlphabet = { library: '', favorite: '' };
+  window.folderAlphabet = '';
+  window.sharedAlphabet = '';
+  window.sharedFolderAlphabet = '';
+  window.sharedSearch = '';
+  window.sharedCategoryFilter = '';
+  activeCat = '';
+}
+
 function backFromRecipe() {
+  keepListFilters = true;
+  try {
+    backToRecipeList();
+  } finally {
+    keepListFilters = false;
+  }
+}
+function backToRecipeList() {
   const view = recipeReturnView || 'recipes';
   if (view === 'sharedFolderDetail') {
     currentShared = recipeReturnShared;

@@ -84,8 +84,10 @@ const EMPTY_PLAN = {
 // Status van de ingelogde gebruiker; geladen in loadPlanState().
 let savourPlan = { ...EMPTY_PLAN };
 
+// Een werkvloer-account hoort bij een zaak met Savour Pro: het krijgt nooit een Pro-melding (js/features/shared-maps.js).
 function isPro() {
-  return !!savourPlan.pro;
+  // typeof: tools/build-seo.mjs bouwt de Pro-pagina zonder js/features/shared-maps.js.
+  return !!savourPlan.pro || (typeof isWerkvloer === 'function' && isWerkvloer());
 }
 
 // Hoeveel eigen recepten mag deze gebruiker nog toevoegen? Infinity met betaald Pro (niet in de proefperiode).
@@ -188,7 +190,7 @@ async function proApi(path, body = {}) {
 
 // Knop "Kies maand/jaar" of een teampakket ("team10_month"). Niet ingelogd? Eerst een account; daarna gaat
 // het afrekenen vanzelf verder.
-// Bij welk keukenteam hoort het teamabonnement? Eén eigen keukenteam: dat. Meerdere: kiezen.
+// Bij welk keukenteam hoort het abonnement Savour Zakelijk? Eén eigen keukenteam: dat. Meerdere: kiezen.
 // Nog geen: een naam vragen; het keukenteam wordt dan bij het afrekenen aangemaakt.
 async function chooseBrigadeTeam() {
   const own = (sharedMaps || []).filter(m => isSharedMapOwner(m));
@@ -222,7 +224,7 @@ async function choosePro(plan) {
   // Eigen Pro (betaald) beheer je in het Stripe-portaal; een team kun je ook naast een proefperiode nemen.
   if (!isTeam && ['subscription', 'gift', 'team_owner', 'team_member'].includes(savourPlan.source))
     return openProPortal();
-  // Teamabonnement: hoort bij één keukenteam van jou. Kies er een, of maak er meteen een aan.
+  // Savour Zakelijk: hoort bij één keukenteam van jou. Kies er een, of maak er meteen een aan.
   let team = null;
   if (isTeam) {
     if (savourPlan.team?.owner && savourPlan.team.active) return openProPortal();
@@ -268,7 +270,7 @@ async function handleProReturn() {
   if (p === 'success') {
     toast('Bedankt! Je abonnement wordt geactiveerd…');
     // Tijdens de proefperiode is iemand al Pro: wacht op het betaalde abonnement zelf.
-    // Betaald: eigen abonnement, of een lopend teamabonnement (ook als je zelf al Pro had, bijv. als cadeau).
+    // Betaald: eigen abonnement, of een lopend abonnement Savour Zakelijk (ook als je zelf al Pro had, bijv. als cadeau).
     const paid = () =>
       ['subscription', 'team_owner'].includes(savourPlan.source) ||
       !!(savourPlan.team?.owner && savourPlan.team.active);
@@ -327,7 +329,8 @@ function proPlansHtml(paid) {
       'Savour Pro voor iedereen in je keuken',
       'Iedereen kan recepten toevoegen en bewerken',
       'Jij regelt het abonnement; je collega’s betalen niets',
-      'Een plek geef je altijd door aan iemand anders'
+      'Een plek geef je altijd door aan iemand anders',
+      'Werkvloer-accounts voor je medewerkers (bij een jaarabonnement)'
     ]
   };
   const priceBlock = (family, seats, p, featured) => {
@@ -362,7 +365,7 @@ function proPlansHtml(paid) {
   };
   const cards = [
     card('', 'Savour Pro', 'Voor jezelf', 0, true),
-    ...TEAM_PLANS.map(t => card(t.id, `Team ${t.seats}`, '', t.seats, false))
+    ...TEAM_PLANS.map(t => card(t.id, `Zakelijk ${t.seats}`, '', t.seats, false))
   ].join('');
   return `<div class="pp">${toggle}<div class="pp-cards">${cards}</div></div>`;
 }
@@ -397,7 +400,7 @@ function renderProPage(host) {
     ${proPlansHtml(paid)}
     <p class="pro-pay muted">Betalen met iDEAL, creditcard, Apple Pay, Google Pay of PayPal. Per maand en per 3 maanden komt er per betaling €0,29 transactiekosten bij; per jaar niet. Er wordt geen btw gerekend (kleineondernemersregeling). Opzeggen kan altijd; je houdt Pro tot het einde van de betaalde periode.</p>
     <h2 id="proBrigade">Savour voor je hele team</h2>
-    <div class="pro-explain"><p><strong>Keukenteam</strong><span>Een gedeeld receptenboek voor je brigade. De eigenaar heeft Savour Pro. Leden kijken gratis mee, printen en rekenen om; wie recepten toevoegt of bewerkt, heeft zelf Pro nodig.</span></p><p><strong>Teamabonnement</strong><span>Savour Pro voor iedereen in je keuken, zodat iedereen recepten kan toevoegen en bewerken. Voor 5, 10 of 25 personen.</span></p></div>
+    <div class="pro-explain"><p><strong>Keukenteam</strong><span>Een gedeeld receptenboek voor je brigade. De eigenaar heeft Savour Pro. Leden kijken gratis mee, printen en rekenen om; wie recepten toevoegt of bewerkt, heeft zelf Pro nodig.</span></p><p><strong>Savour Zakelijk</strong><span>Savour Pro voor iedereen in je keuken, zodat iedereen recepten kan toevoegen en bewerken. Voor 5, 10 of 25 personen.</span></p><p><strong>Werkvloer-accounts</strong><span>Bij een jaarabonnement Savour Zakelijk maak je zelf accounts voor je medewerkers, ook zonder e-mailadres. Ze zien alleen de recepten die jij in het keukenteam zet en kunnen omrekenen en printen, maar niets veranderen. De omrekenknoppen stel je in op de maten van je zaak.</span> <a href="/werkvloer-accounts">Meer over werkvloer-accounts</a></p></div>
     <p class="pro-pay muted">Groter dan 25 personen of meerdere vestigingen? Neem contact op voor een prijs op maat.</p>
     <h2>Wat zit erin?</h2>
     <table class="pro-compare">
@@ -428,7 +431,8 @@ function renderProPage(host) {
     <div class="site-faq pro-faq">
     <details><summary>Wat gebeurt er als ik stop met Pro?</summary><p>Je houdt al je recepten en keukenteams. Je kunt alleen geen nieuwe recepten meer toevoegen boven de ${FREE_RECIPE_LIMIT} en geen nieuwe keukenteams maken. <span>Een keukenteam blijft bewaard, maar is pas weer te gebruiken als de eigenaar Savour Pro heeft.</span></p></details>
     <details><summary>Hoe krijgen mijn teamleden Pro?</summary><p>Je voegt ze toe via Mijn team in het menu, of op je telefoon via Mijn account → Savour Pro. Ze krijgen een uitnodiging per mail en hebben Savour Pro zodra ze inloggen of zich aanmelden met precies dat e-mailadres. Jij telt zelf als eerste plek mee.</p></details>
-    <details><summary>Moeten mijn teamleden ook betalen?</summary><p>Nee. Lid zijn van een keukenteam is gratis. Wil je dat iedereen in je keuken Pro heeft, kies dan een teamabonnement. <span>Een keukenteam werkt zolang de eigenaar Savour Pro heeft.</span> <span>Met een gratis account kun je in een keukenteam de recepten bekijken, printen en omrekenen; recepten toevoegen en bewerken kan met Savour Pro.</span></p></details>
+    <details><summary>Moeten mijn teamleden ook betalen?</summary><p>Nee. Lid zijn van een keukenteam is gratis. Wil je dat iedereen in je keuken Pro heeft, kies dan Savour Zakelijk. <span>Een keukenteam werkt zolang de eigenaar Savour Pro heeft.</span> <span>Met een gratis account kun je in een keukenteam de recepten bekijken, printen en omrekenen; recepten toevoegen en bewerken kan met Savour Pro.</span></p></details>
+    <details><summary>Wat zijn werkvloer-accounts?</summary><p>Accounts die je als eigenaar zelf aanmaakt voor je medewerkers, met een inlognaam of een e-mailadres. Een medewerker ziet alleen de recepten van je keukenteam en kan ze omrekenen, printen en in de kookmodus lezen, maar niets veranderen. Werkvloer-accounts horen bij een jaarabonnement Savour Zakelijk 5, 10 of 25. <span>Wil je dat wij alles voor je inrichten? Dat hoort bij de import service.</span></p></details>
     <details><summary>Wat telt als een AI-import?</summary><p>Elke foto, gescande pagina of elk deel van een bestand dat de AI leest (ongeveer 8 recepten per deel). Wat de Savour-lezer zelf zeker leest, telt niet mee.</p></details>
     <details><summary>Wat als ik over de 150 heen ga?</summary><p>Dan leest de Savour-lezer verder en kun je de rest volgende maand met AI doen. Er komen nooit extra kosten bij.</p></details>
     <details><summary>Hoe zeg ik op?</summary><p>In Mijn account → Savour Pro → Abonnement beheren. Daar wijzig je ook je betaalmethode en download je facturen.</p></details>
@@ -451,10 +455,18 @@ function renderProNav() {
   const team = savourPlan.team;
   const teamBtn = $('navTeam');
   if (teamBtn) {
-    // Alleen bij een lopend teamabonnement (eigenaar) of als lid van een team.
+    // Alleen bij een lopend abonnement Savour Zakelijk (eigenaar) of als lid van een team.
     teamBtn.style.display = team?.active ? '' : 'none';
-    $('navTeamCount').textContent = team?.owner ? `${(team.members || []).length + 1}/${team.seats}` : '';
+    $('navTeamCount').textContent = team?.owner ? `${teamSeatsUsed(team)}/${team.seats}` : '';
   }
+}
+
+// Bezette plekken van Savour Zakelijk: het getal uit de database (savour_my_plan → team.seats_used, telt de
+// eigenaar, de mensen met Pro en de werkvloer-accounts; supabase/2026-12-08-plekken-uit-database.sql).
+// Zolang die SQL niet gedraaid is: de eigenaar en de mensen met Pro, zoals voorheen.
+function teamSeatsUsed(team = savourPlan.team) {
+  const n = Number(team?.seats_used);
+  return Number.isFinite(n) && n > 0 ? n : (team?.members || []).length + 1;
 }
 
 // "Mijn team": naar het tabblad Team van het keukenteam waar het abonnement bij hoort.
@@ -568,7 +580,7 @@ function renderPlanSettings() {
   else if (s.source === 'subscription')
     row = `<b>Savour Pro</b><small>${esc(s.cancelAtEnd ? `Opgezegd. Je houdt Pro tot ${until}.` : `${s.plan === 'year' ? 'Jaarabonnement' : s.plan === 'quarter' ? 'Abonnement per 3 maanden' : 'Maandabonnement'} · verlengt op ${until}`)}</small>${ai}`;
   else if (s.source === 'team_owner')
-    row = `<b>Savour Pro · Team ${esc(s.team.seats)}</b><small>${esc(s.team.name)}${s.team.cancel_at_period_end ? ` · opgezegd, loopt tot ${esc(formatProDate(new Date(s.team.period_end)))}` : ''}</small>${ai}`;
+    row = `<b>Savour Pro · Zakelijk ${esc(s.team.seats)}</b><small>${esc(s.team.name)}${s.team.cancel_at_period_end ? ` · opgezegd, loopt tot ${esc(formatProDate(new Date(s.team.period_end)))}` : ''}</small>${ai}`;
   else if (s.source === 'team_member')
     row = `<b>Savour Pro</b><small>Via je team: ${esc(s.team.name)}. De eigenaar van het team beheert de plekken; je hoeft niets te betalen.</small>${ai}`;
   else if (s.source === 'trial')
@@ -584,15 +596,15 @@ function renderPlanSettings() {
 // In Instellingen: het team beheer je in het keukenteam (tabblad Team). Hier alleen waar het abonnement bij
 // hoort, of (oud abonnement zonder keukenteam) bij welk keukenteam je het wilt koppelen.
 function renderTeamManager(team) {
-  // Gestopt teamabonnement: niet doen alsof het nog loopt.
+  // Gestopt abonnement Savour Zakelijk: niet doen alsof het nog loopt.
   if (!team.active)
-    return `<div class="team-manager" id="teamManager"><h4>Je team</h4><p class="muted">Je Team ${esc(team.seats)} is gestopt. Je team heeft geen Pro meer via dit abonnement; je eigen Pro en je keukenteams blijven gewoon staan.</p><button class="btn gold" onclick="openBrigadePlans()">Team opnieuw nemen</button></div>`;
-  const used = (team.members || []).length + 1;
+    return `<div class="team-manager" id="teamManager"><h4>Je team</h4><p class="muted">Je Zakelijk ${esc(team.seats)} is gestopt. Je team heeft geen Pro meer via dit abonnement; je eigen Pro en je keukenteams blijven gewoon staan.</p><button class="btn gold" onclick="openBrigadePlans()">Savour Zakelijk opnieuw nemen</button></div>`;
+  const used = teamSeatsUsed(team);
   const linked = team.team_id && findSharedMap(team.team_id);
   if (linked)
     return `<div class="team-manager" id="teamManager"><h4>Je team</h4><p class="muted">${used} van ${team.seats} plekken met Pro, in keukenteam ${esc(linked.name)}. Mensen toevoegen en Pro geven doe je in het keukenteam, op het tabblad Team.</p><button class="btn gold" onclick="openTeamNav()">Naar het team</button></div>`;
   const own = (sharedMaps || []).filter(m => isSharedMapOwner(m));
-  return `<div class="team-manager" id="teamManager"><h4>Je team</h4><p class="muted">Koppel je teamabonnement aan een keukenteam. Dan beheer je daar je team en geef je Pro.</p>${
+  return `<div class="team-manager" id="teamManager"><h4>Je team</h4><p class="muted">Koppel je abonnement Savour Zakelijk aan een keukenteam. Dan beheer je daar je team en geef je Pro.</p>${
     own.length
       ? own
           .map(
@@ -618,7 +630,7 @@ function renderRecipeProHint() {
   } catch {}
   // Teameigenaar die nog niemand heeft toegevoegd: herinnering om collega's toe te voegen.
   const team = savourPlan.team;
-  if (!demoMode && team?.owner && team.active && !(team.members || []).length && Date.now() - hiddenAt > 7 * 86400000) {
+  if (!demoMode && team?.owner && team.active && teamSeatsUsed(team) <= 1 && Date.now() - hiddenAt > 7 * 86400000) {
     host.innerHTML = `<div class="recipe-pro-hint"><b>Je team</b><span>1 van ${esc(team.seats)} plekken in gebruik. Voeg je collega's toe: zij krijgen een uitnodiging en hebben direct Savour Pro.</span><button class="btn small gold" onclick="openTeamNav()">Collega's toevoegen</button><button class="recipe-pro-hint-close" aria-label="Verbergen" title="Verbergen" onclick="hideRecipeProHint()">×</button></div>`;
     return;
   }

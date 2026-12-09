@@ -108,6 +108,7 @@ function renderRecipes() {
   const floor = werkvloerTeam();
   if ($('recipesTitle')) $('recipesTitle').textContent = floor ? `${floor.name} ${t('recepten')}` : t('Alle recepten');
   $('recipes')?.classList.toggle('library-empty', !demoMode && !floor && !recipes.length);
+  renderWerkvloerHead(floor);
   renderStartChecklist();
   renderRecipeProHint();
   renderConceptBar();
@@ -443,9 +444,10 @@ function renderCategoryBar() {
 }
 
 function filterCat(c) {
+  go('recipes');
   activeCat = c;
   activeFolderCategory = '';
-  go('recipes');
+  renderRecipes();
 }
 
 async function toggleFavorite(id) {
