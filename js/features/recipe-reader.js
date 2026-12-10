@@ -1064,6 +1064,17 @@ function readerPercentSideBySide(titles, body) {
 // de regels op tot het totaal, dan zijn het twee hoeveelheden van hetzelfde recept ("witte trappist 3000 6000",
 // "totaal 4990 9980"): de eerste is de hoeveelheid, de tweede kolom gaat weg (Savour rekent zelf om; zoals de
 // AI-regel voor batchkolommen) en de beschrijving noemt hem. Anders niets.
+// Begint op regel i de volgende tabel? Een titel zonder getal aan het eind, met direct een rij "naam getal getal"
+// eronder. In Excel staat het volgende recept vaak meteen onder de aantekeningen van het vorige, zonder lege rij
+// (ijszaak, 2026-12-08); dan is die titel geen stap van het recept erboven.
+function readerTableTitle(lines, i) {
+  const title = lines[i];
+  if (!title || !/\p{L}{2}/u.test(title) || readerPercentRow(title) || READER_PG_TOTAL.test(title)) return false;
+  if (/[.!?:,;]$/.test(title) || /\d/.test(title)) return false;
+  const r = readerPercentRow(lines[i + 1] || '');
+  return !!(r && !r.extra && !r.lead);
+}
+
 // Geeft { end, out } (end = eerste regel na de tabel en de bereiding eronder) of null.
 function readerHeaderlessTable(lines, i) {
   const title = lines[i];
@@ -1094,7 +1105,8 @@ function readerHeaderlessTable(lines, i) {
   );
   if (rows.length < 2 || !tot) return null;
   let end = j + 1;
-  while (end < lines.length && lines[end] && !READER_PG_HEAD_ONE.test(lines[end])) end++;
+  while (end < lines.length && lines[end] && !READER_PG_HEAD_ONE.test(lines[end]) && !readerTableTitle(lines, end))
+    end++;
   const table = lines.slice(i + 1, j).filter(Boolean);
   const steps = lines.slice(j + 1, end);
   const [a, b] = [readerNum(tot[1]), readerNum(tot[2] || 0)];
@@ -1198,10 +1210,11 @@ function readerPercentSheets(lines0) {
     const h = readerTwoQtyHead(l);
     return h && readerPercentRow(lines.slice(i + 1).find(Boolean) || '') ? h : null;
   });
-  if (!heads.some(Boolean) && !twoQty.some(Boolean)) return lines0;
-  const out = [];
-  // Een tabel zonder kop beëindigt de bereiding van het blad erboven.
+  // Een tabel zonder kop beëindigt de bereiding van het blad erboven. Ook een blad met alleen zulke tabellen
+  // (variegato's van een ijszaak: titel, "naam 6000 12000", "totaal 12480 24960", geen kop) wordt zo gelezen.
   const loose = lines.map((l, i) => (heads[i] || twoQty[i] ? null : readerHeaderlessTable(lines, i)));
+  if (!heads.some(Boolean) && !twoQty.some(Boolean) && !loose.some(Boolean)) return lines0;
+  const out = [];
   for (let i = 0; i < lines.length; ) {
     const n = heads[i];
     if (loose[i]) {
