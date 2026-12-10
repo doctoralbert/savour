@@ -1,9 +1,31 @@
 // Receptcategorieën beheren.
 
+// Alle eigen categorieën van een recept: de hoofdcategorie eerst, dan "Ook in"
+// (supabase/2026-12-08-eigen-recept-meer-categorieen.sql). Voor teamrecepten: recipeTeamCats.
+function recipeOwnCats(r) {
+  if (!r) return [];
+  return [...new Set([r.category || 'Eigen recepten', ...(r.extraCategories || [])])];
+}
+
 function renderCategories() {
   if (!currentUser) return;
   const el = $('categoryPageList');
   if (!el) return;
+  // Werkvloer: de categorieën van het keukenteam, om op te filteren (beheren doet de eigenaar in het team).
+  const floor = werkvloerTeam();
+  if (floor) {
+    const cats = teamCategories(floor);
+    const list = werkvloerRecipes(floor);
+    el.innerHTML = cats.length
+      ? cats
+          .map(
+            c =>
+              `<div class="category-page-item"><div><b>${esc(c)}</b><small>${list.filter(r => recipeTeamCats(r).includes(c)).length} ${esc(t('recepten'))}</small></div><div class="category-page-actions"><button class="btn small" onclick="filterCat('${escJs(c)}')">${esc(t('Bekijken'))}</button></div></div>`
+          )
+          .join('')
+      : `<div class="empty">${esc(t('Nog geen categorieën in dit keukenteam.'))}</div>`;
+    return;
+  }
   const translations = categoryTranslationsFor();
   const offer = translations.length
     ? `<div class="panel category-translate"><div><b>${esc(t('Standaardcategorieën in je eigen taal'))}</b><p class="muted" translate="no">${translations.map(x => `${esc(x.from)} → ${esc(x.to)}`).join(' · ')}</p></div><button type="button" class="btn gold small" onclick="runCategoryTranslation()">${esc(t('Vertalen'))}</button></div>`
@@ -14,7 +36,7 @@ function renderCategories() {
       ? categories
           .map(
             c =>
-              `<div class="category-page-item"><div><b>${esc(c)}</b><small>${recipes.filter(r => r.category === c).length} recepten</small>${
+              `<div class="category-page-item"><div><b>${esc(c)}</b><small>${recipes.filter(r => recipeOwnCats(r).includes(c)).length} recepten</small>${
                 keywordsOf(c).length
                   ? `<div class="category-keywords" translate="no">${keywordsOf(c)
                       .map(k => `<span>${esc(k)}</span>`)

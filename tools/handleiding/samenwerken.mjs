@@ -21,7 +21,7 @@ export const pages = [
       menu: 'Overzicht: delen en keukenteams',
       h1: 'Delen en keukenteams',
       title: 'Recepten delen en keukenteams met rollen | Handleiding Savour',
-      desc: 'Zo deel je recepten in Savour: een link via WhatsApp, Telegram, sms of e-mail, en keukenteams met de rollen eigenaar, editor en viewer voor je hele brigade.',
+      desc: 'Zo deel je recepten in Savour: een link via WhatsApp, Telegram, sms of e-mail, en keukenteams met de rollen eigenaar, sous-chef, kok en werkvloer voor je hele brigade.',
       lead: 'Eén recept snel doorsturen, of één receptenboek voor je hele brigade.',
       sections: [
         [
@@ -37,7 +37,7 @@ export const pages = [
           'Stap voor stap:',
           [
             '[Een keukenteam maken](#keukenteam-maken)',
-            '[Rollen: eigenaar, editor en viewer](#keukenteam-rollen)',
+            '[Rollen: eigenaar, sous-chef, kok en werkvloer](#keukenteam-rollen)',
             '[Je team uitnodigen](#keukenteam-uitnodigen)',
             '[Recepten en mappen in het team](#keukenteam-mappen)',
             '[Een recept van een collega overnemen](#recept-overnemen)',
@@ -46,7 +46,7 @@ export const pages = [
         ],
         [
           'Wat het kost',
-          'Een keukenteam maken kan met [Savour Pro](#gratis-en-pro). Lid zijn van een keukenteam is gratis. Voor een hele keuken met Pro voor iedereen is er een [organisatie-abonnement](#organisatie).'
+          'Een keukenteam maken kan met [Savour Pro](#gratis-en-pro). Lid zijn van een keukenteam is gratis. Voor een hele keuken met Pro voor iedereen is er [Savour Zakelijk](#organisatie).'
         ],
         [
           'Meer lezen',
@@ -59,7 +59,7 @@ export const pages = [
       menu: 'Overview: sharing and kitchen teams',
       h1: 'Sharing and kitchen teams',
       title: 'Share recipes and kitchen teams with roles | Savour user guide',
-      desc: 'How to share recipes in Savour: a link via WhatsApp, Telegram, SMS or email, and kitchen teams with owner, editor and viewer roles for your whole brigade.',
+      desc: 'How to share recipes in Savour: a link via WhatsApp, Telegram, SMS or email, and kitchen teams with owner, sous-chef, cook and shop floor roles for your whole brigade.',
       lead: 'Send one recipe quickly, or keep one recipe book for your whole brigade.',
       sections: [
         [
@@ -75,7 +75,7 @@ export const pages = [
           'Step by step:',
           [
             '[Creating a kitchen team](#keukenteam-maken)',
-            '[Roles: owner, editor and viewer](#keukenteam-rollen)',
+            '[Roles: owner, sous-chef, cook and shop floor](#keukenteam-rollen)',
             '[Inviting your team](#keukenteam-uitnodigen)',
             '[Recipes and folders in the team](#keukenteam-mappen)',
             '[Copying a colleague’s recipe](#recept-overnemen)',
@@ -84,7 +84,7 @@ export const pages = [
         ],
         [
           'What it costs',
-          'Creating a kitchen team needs [Savour Pro](#gratis-en-pro). Being a member is free. For a whole kitchen with Pro for everyone there is an [organisation plan](#organisatie).'
+          'Creating a kitchen team needs [Savour Pro](#gratis-en-pro). Being a member is free. For a whole kitchen with Pro for everyone there is [Savour Business](#organisatie).'
         ],
         [
           'Read more',
@@ -230,61 +230,79 @@ export const pages = [
     related: ['keukenteam-uitnodigen', 'keukenteams'],
     nl: {
       slug: 'handleiding-rollen-in-keukenteam',
-      menu: 'Rollen: eigenaar, editor en viewer',
-      title: 'Rollen in een keukenteam: eigenaar, editor en viewer | Handleiding Savour',
-      desc: 'Wie mag wat in een keukenteam van Savour: de eigenaar beheert, de editor voegt recepten en mappen toe, de viewer bekijkt, print en rekent om.',
-      lead: 'Jij beheert, wie Pro heeft past aan, de rest kijkt gratis mee.',
+      menu: "Rollen: eigenaar, sous-chef, kok en werkvloer",
+      title: "Rollen in een keukenteam: eigenaar, sous-chef, kok en werkvloer | Handleiding Savour",
+      desc: "Wie mag wat in een keukenteam van Savour: de eigenaar beheert, de sous-chef voegt recepten en mappen toe, de kok bekijkt en rekent om, de werkvloer ziet alleen de recepten van de zaak.",
+      lead: "Jij beheert, de sous-chef past aan, de rest kijkt mee.",
       sections: [
         [
-          'De drie rollen',
-          'Elk lid heeft één rol:',
+          "De vier rollen",
+          "Elk lid heeft één rol:",
           [
-            'Eigenaar: beheert het keukenteam, de leden en hun rol. Alleen de eigenaar haalt mensen uit het team.',
-            'Editor: voegt recepten en mappen toe, haalt ze eruit en beheert de mappen.',
-            'Viewer: bekijkt, print en rekent om.'
+            "Eigenaar: beheert het keukenteam, de leden, hun rol en de teaminstellingen. Alleen de eigenaar haalt mensen uit het team.",
+            "Sous-chef: voegt recepten en mappen toe, haalt ze eruit en beheert de mappen. Daarvoor is Savour Pro nodig.",
+            "Kok: bekijkt, print en rekent om, en heeft daarnaast een eigen receptenboek.",
+            "Werkvloer: ziet alleen de recepten van het keukenteam, zonder eigen receptenboek. Omrekenen, printen en delen kan, bewerken niet. Werkvloer kan alleen voor een account zonder eigen recepten."
           ]
         ],
         [
-          'Een rol wijzigen',
-          'Nieuwe leden komen binnen als viewer. De eigenaar past hun rol aan onder Leden & rechten in de instellingen van het team.'
+          "Een rol wijzigen",
+          "Nieuwe leden komen binnen als kok. De eigenaar past hun rol aan onder Leden & rechten in de instellingen van het team."
         ],
         [
-          'Een recept bewerken',
-          'Een recept bewerken kan altijd alleen de maker van dat recept, ook in een team. Zo verandert niemand per ongeluk andermans receptuur. Anderen kunnen een [eigen kopie overnemen](#recept-overnemen).'
+          "Een medewerker aanmaken",
+          "Niet elke medewerker heeft een e-mailadres voor het werk. Kies als eigenaar Medewerker aanmaken, vul een naam in en kies inloggen met een inlognaam (geen e-mail nodig) of met een eigen e-mailadres. Bij een inlognaam kies je meteen het wachtwoord; bij een e-mailadres mag je het leeg laten, dan kiest de medewerker het zelf via de mail. Kies daarna Werkvloer of Kok."
         ],
         [
-          'Welke rol voor wie',
-          'Een veelgebruikte indeling: de chef is eigenaar, sous-chefs en chefs de partie zijn editor, commis en stagiairs zijn viewer.'
+          "Inlog wijzigen",
+          "Bij een medewerker met een inlognaam die je zelf voor dit team maakte, wijzig je later de inlognaam of het wachtwoord met Inlog wijzigen. Het huidige wachtwoord kun je niet inzien: dat staat alleen versleuteld opgeslagen. Een account met een eigen e-mailadres beheert de medewerker zelf."
+        ],
+        [
+          "Een recept bewerken",
+          "Een recept bewerken kan altijd alleen de maker van dat recept, ook in een team. Zo verandert niemand per ongeluk andermans receptuur. Anderen kunnen een [eigen kopie overnemen](#recept-overnemen)."
+        ],
+        [
+          "Welke rol voor wie",
+          "Een veelgebruikte indeling: de chef is eigenaar, sous-chefs en chefs de partie zijn sous-chef, koks en commis zijn kok, en wie alleen de recepten van de zaak hoeft te zien, zoals een vakantiekracht, staat op werkvloer."
         ]
       ]
     },
     en: {
       slug: 'en/guide-kitchen-team-roles',
-      menu: 'Roles: owner, editor and viewer',
-      title: 'Roles in a kitchen team: owner, editor and viewer | Savour user guide',
-      desc: 'Who can do what in a Savour kitchen team: the owner manages, the editor adds recipes and folders, the viewer views, prints and scales.',
-      lead: 'You manage, members with Pro edit, the rest follow along for free.',
+      menu: "Roles: owner, sous-chef, cook and shop floor",
+      title: "Roles in a kitchen team: owner, sous-chef, cook and shop floor | Savour user guide",
+      desc: "Who can do what in a Savour kitchen team: the owner manages, the sous-chef adds recipes and folders, the cook views and scales, the shop floor sees only the business’s recipes.",
+      lead: "You manage, the sous-chef edits, the rest follow along.",
       sections: [
         [
-          'The three roles',
-          'Each member has one role:',
+          "The four roles",
+          "Each member has one role:",
           [
-            'Owner: manages the kitchen team, its members and their roles. Only the owner removes people from the team.',
-            'Editor: adds recipes and folders, removes them and manages the folders.',
-            'Viewer: views, prints and scales.'
+            "Owner: manages the kitchen team, its members, their roles and the team settings. Only the owner removes people from the team.",
+            "Sous-chef: adds recipes and folders, removes them and manages the folders. This needs Savour Pro.",
+            "Cook: views, prints and scales, and also has their own recipe book.",
+            "Shop floor: sees only the kitchen team’s recipes, without their own recipe book. Scaling, printing and sharing work, editing does not. Shop floor is only possible for an account without recipes of its own."
           ]
         ],
         [
-          'Changing a role',
-          'New members join as viewers. The owner changes their role under Members & permissions in the team settings.'
+          "Changing a role",
+          "New members join as cooks. The owner changes their role under Members & permissions in the team settings."
         ],
         [
-          'Editing a recipe',
-          'Only the maker of a recipe can edit it, in a team too. That way nobody changes someone else’s recipe by accident. Others can [take their own copy](#recept-overnemen).'
+          "Creating a staff member",
+          "Not every staff member has a work email address. As the owner, choose Create staff member, enter a name and choose to log in with a login name (no email needed) or with their own email address. With a login name you choose the password straight away; with an email address you can leave it empty and the staff member chooses it via the email. Then choose Shop floor or Cook."
         ],
         [
-          'Which role for whom',
-          'A common set-up: the head chef is owner, sous-chefs and chefs de partie are editors, commis and interns are viewers.'
+          "Changing a login",
+          "For a staff member with a login name that you created for this team, you can later change the login name or password with Change login. You cannot see the current password: it is only stored encrypted. An account with its own email address is managed by the staff member."
+        ],
+        [
+          "Editing a recipe",
+          "Only the maker of a recipe can edit it, in a team too. That way nobody changes someone else’s recipe by accident. Others can [take their own copy](#recept-overnemen)."
+        ],
+        [
+          "Which role for whom",
+          "A common set-up: the head chef is owner, sous-chefs and chefs de partie are sous-chef, cooks and commis are cook, and anyone who only needs the business’s recipes, such as a summer temp, is on shop floor."
         ]
       ]
     }
@@ -305,7 +323,7 @@ export const pages = [
         ],
         [
           'Wat de collega doet',
-          'Je collega opent de link en logt in, of [maakt een gratis account](#account-maken). Daarna is hij lid van het team als viewer.'
+          'Je collega opent de link en logt in, of [maakt een gratis account](#account-maken). Daarna is hij lid van het team als kok.'
         ],
         [
           'Gratis voor leden',
@@ -313,7 +331,7 @@ export const pages = [
         ],
         [
           'Rol aanpassen',
-          'Geef je sous-chef daarna de rol editor. Zie [Rollen](#keukenteam-rollen).'
+          'Geef je sous-chef daarna de rol sous-chef. Zie [Rollen](#keukenteam-rollen).'
         ],
         [
           'Iemand eruit halen',
@@ -334,7 +352,7 @@ export const pages = [
         ],
         [
           'What the colleague does',
-          'Your colleague opens the link and logs in, or [creates a free account](#account-maken). They then join the team as a viewer.'
+          'Your colleague opens the link and logs in, or [creates a free account](#account-maken). They then join the team as a cook.'
         ],
         [
           'Free for members',
@@ -342,7 +360,7 @@ export const pages = [
         ],
         [
           'Changing the role',
-          'Then give your sous-chef the editor role. See [Roles](#keukenteam-rollen).'
+          'Then give your sous-chef the sous-chef role. See [Roles](#keukenteam-rollen).'
         ],
         [
           'Removing someone',
@@ -367,7 +385,7 @@ export const pages = [
         ],
         [
           'Mappen',
-          'Deel het team op in mappen, bijvoorbeeld per partie (garde manger, saucier, patisserie) of per menu. Een eigenaar of editor maakt mappen en zet recepten erin.'
+          'Deel het team op in mappen, bijvoorbeeld per partie (garde manger, saucier, patisserie) of per menu. Een eigenaar of sous-chef maakt mappen en zet recepten erin.'
         ],
         [
           'Mappen beheren',
@@ -400,7 +418,7 @@ export const pages = [
         ],
         [
           'Folders',
-          'Split the team into folders, for example by section (garde manger, saucier, pastry) or by menu. An owner or editor creates folders and adds recipes to them.'
+          'Split the team into folders, for example by section (garde manger, saucier, pastry) or by menu. An owner or sous-chef creates folders and adds recipes to them.'
         ],
         [
           'Managing folders',

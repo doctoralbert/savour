@@ -4,11 +4,11 @@ export const group = {
   id: 'account',
   nl: {
     name: 'Account en abonnement',
-    intro: 'Je profiel, weergave en taal, wat gratis kan en wat Savour Pro toevoegt, organisaties, opzeggen en je account verwijderen.'
+    intro: 'Je profiel, weergave en taal, wat gratis kan en wat Savour Pro toevoegt, Savour Zakelijk, opzeggen en je account verwijderen.'
   },
   en: {
     name: 'Account and subscription',
-    intro: 'Your profile, appearance and language, what is free and what Savour Pro adds, organisations, cancelling and deleting your account.'
+    intro: 'Your profile, appearance and language, what is free and what Savour Pro adds, Savour Business, cancelling and deleting your account.'
   }
 };
 
@@ -29,7 +29,7 @@ export const pages = [
         ],
         [
           'Savour Pro',
-          'Savour Pro kost €2,99 per maand of €29 per jaar en voegt toe:',
+          'Savour Pro kost €2,99 per maand, €8,49 per 3 maanden of €29,99 per jaar en voegt toe:',
           [
             'Onbeperkt recepten bewaren.',
             'AI voor [foto’s, handschrift en twijfelgevallen](#import-ai), tot 150 imports per maand.',
@@ -45,11 +45,11 @@ export const pages = [
         ],
         [
           'Betalen',
-          'Je betaalt met iDEAL, creditcard, Apple Pay, Google Pay of PayPal. Er wordt geen btw gerekend (kleineondernemersregeling). Opzeggen kan altijd; je houdt Pro tot het einde van de betaalde periode.'
+          'Je betaalt met iDEAL, creditcard, Apple Pay, Google Pay of PayPal. Per maand en per 3 maanden komt er per betaling €0,29 transactiekosten bij, als aparte regel op je factuur; bij een jaarabonnement niet. Heb je al een abonnement, dan houd je je oude prijs. Er wordt geen btw gerekend (kleineondernemersregeling). Opzeggen kan altijd; je houdt Pro tot het einde van de betaalde periode.'
         ],
         [
           'Voor een hele keuken',
-          'Moet iedereen in je keuken Pro hebben, kies dan een [organisatie](#organisatie). Alle prijzen staan op [Savour Pro](/savour-pro).'
+          'Moet iedereen in je keuken Pro hebben, kies dan [Savour Zakelijk](#organisatie). Alle prijzen staan op [Savour Pro](/savour-pro).'
         ]
       ]
     },
@@ -66,7 +66,7 @@ export const pages = [
         ],
         [
           'Savour Pro',
-          'Savour Pro costs €2.99 a month or €29 a year and adds:',
+          'Savour Pro costs €2.99 a month, €8.49 per 3 months or €29.99 a year and adds:',
           [
             'Unlimited recipes.',
             'AI for [photos, handwriting and doubtful recipes](#import-ai), up to 150 imports a month.',
@@ -82,11 +82,11 @@ export const pages = [
         ],
         [
           'Paying',
-          'Pay with iDEAL, credit card, Apple Pay, Google Pay or PayPal. No VAT is charged (Dutch small business scheme). Cancel any time; you keep Pro until the end of the paid period.'
+          'Pay with iDEAL, credit card, Apple Pay, Google Pay or PayPal. Monthly and 3-monthly payments add a €0.29 transaction fee per payment, as a separate line on your invoice; yearly plans do not. If you already have a subscription, you keep your old price. No VAT is charged (Dutch small business scheme). Cancel any time; you keep Pro until the end of the paid period.'
         ],
         [
           'For a whole kitchen',
-          'If everyone in your kitchen needs Pro, choose an [organisation](#organisatie). All prices are on [Savour Pro](/en/pro).'
+          'If everyone in your kitchen needs Pro, choose [Savour Business](#organisatie). All prices are on [Savour Pro](/en/pro).'
         ]
       ]
     }
@@ -96,43 +96,51 @@ export const pages = [
     related: ['gratis-en-pro', 'keukenteams', 'abonnement-beheren'],
     nl: {
       slug: 'handleiding-organisatie-abonnement',
-      menu: 'Organisaties: Pro voor je hele keuken',
-      title: 'Een organisatie-abonnement: Savour Pro voor je hele keuken | Handleiding',
-      desc: 'Savour voor een hele keuken: organisaties voor 5, 10 of 25 mensen, iedereen heeft Savour Pro. Zo nodig je je team uit en beheer je de plekken.',
+      menu: 'Savour Zakelijk: Pro voor je hele keuken',
+      title: 'Savour Zakelijk: Savour Pro voor je hele keuken | Handleiding',
+      desc: 'Savour voor een hele keuken: Savour Zakelijk voor 5, 10 of 25 mensen, iedereen heeft Savour Pro. Zo nodig je je team uit en beheer je de plekken.',
       lead: 'Savour Pro voor iedereen in je keuken, met één abonnement.',
       sections: [
         [
           'Wat het is',
-          'Met een organisatie heeft iedereen in je team Savour Pro. Er zijn abonnementen voor 5, 10 of 25 mensen: €8,99, €14,99 of €29,99 per maand.'
+          'Met Savour Zakelijk heeft iedereen in je team Savour Pro. Er zijn abonnementen voor 5, 10 of 25 mensen: €8,99, €14,99 of €29,99 per maand, €25,49, €42,49 of €84,99 per 3 maanden, of €89,99, €149,99 of €299,99 per jaar.'
         ],
         [
           'Instellen',
-          'Kies op de pagina [Savour Pro](/savour-pro) een organisatie, of ga naar Mijn account → Savour Pro. Nodig daar je team uit voor de plekken.'
+          'Kies op de pagina [Savour Pro](/savour-pro) Savour Zakelijk, of ga naar Mijn account → Savour Pro. Nodig daar je team uit voor de plekken.'
         ],
         [
-          'Organisatie of keukenteam',
-          'Een organisatie gaat over wie Pro heeft. Een [keukenteam](#keukenteams) gaat over welke recepten je deelt. Voor een team dat recepten deelt is één eigenaar met Pro genoeg; met een organisatie kan iedereen ook zelf foto’s laten lezen, keukenteams maken en printen met logo.'
+          'Savour Zakelijk of keukenteam',
+          'Savour Zakelijk gaat over wie Pro heeft. Een [keukenteam](#keukenteams) gaat over welke recepten je deelt. Voor een team dat recepten deelt is één eigenaar met Pro genoeg; met Savour Zakelijk kan iedereen ook zelf foto’s laten lezen, keukenteams maken en printen met logo.'
+        ],
+        [
+          'Werkvloer-accounts',
+          'Bij een jaarabonnement Savour Zakelijk maak je zelf accounts voor medewerkers die alleen de recepten van de zaak hoeven te zien, ook met alleen een inlognaam. Zie [Werkvloer-accounts](/werkvloer-accounts).'
         ]
       ]
     },
     en: {
       slug: 'en/guide-organisation-plan',
-      menu: 'Organisations: Pro for your whole kitchen',
-      title: 'An organisation plan: Savour Pro for your whole kitchen | User guide',
-      desc: 'Savour for a whole kitchen: organisations for 5, 10 or 25 people, everyone has Savour Pro. How to invite your team and manage the seats.',
+      menu: 'Savour Business: Pro for your whole kitchen',
+      title: 'Savour Business: Savour Pro for your whole kitchen | User guide',
+      desc: 'Savour for a whole kitchen: Savour Business for 5, 10 or 25 people, everyone has Savour Pro. How to invite your team and manage the seats.',
       lead: 'Savour Pro for everyone in your kitchen, with one subscription.',
       sections: [
         [
           'What it is',
-          'With an organisation everyone in your team has Savour Pro. There are plans for 5, 10 or 25 people: €8.99, €14.99 or €29.99 a month.'
+          'With Savour Business everyone in your team has Savour Pro. There are plans for 5, 10 or 25 people: €8.99, €14.99 or €29.99 a month, €25.49, €42.49 or €84.99 per 3 months, or €89.99, €149.99 or €299.99 a year.'
         ],
         [
           'Setting it up',
-          'Choose an organisation on the [Savour Pro](/en/pro) page, or go to My account → Savour Pro. Invite your team to the seats there.'
+          'Choose Savour Business on the [Savour Pro](/en/pro) page, or go to My account → Savour Pro. Invite your team to the seats there.'
         ],
         [
-          'Organisation or kitchen team',
-          'An organisation is about who has Pro. A [kitchen team](#keukenteams) is about which recipes you share. For a team that shares recipes, one owner with Pro is enough; with an organisation everyone can also have photos read, create kitchen teams and print with a logo.'
+          'Savour Business or kitchen team',
+          'Savour Business is about who has Pro. A [kitchen team](#keukenteams) is about which recipes you share. For a team that shares recipes, one owner with Pro is enough; with Savour Business everyone can also have photos read, create kitchen teams and print with a logo.'
+        ],
+        [
+          'Shop floor accounts',
+          'With a yearly Savour Business plan you create accounts for staff who only need to see the recipes of the business, even with just a username. See [Shop floor accounts](/en/shop-floor-accounts).'
         ]
       ]
     }
@@ -149,11 +157,11 @@ export const pages = [
       sections: [
         [
           'Waar',
-          'Ga naar Mijn account → Savour Pro. Daar zie je of je Savour Pro, een proefweek of een organisatie hebt, en tot wanneer.'
+          'Ga naar Mijn account → Savour Pro. Daar zie je of je Savour Pro, een proefweek of Savour Zakelijk hebt, en tot wanneer.'
         ],
         [
           'Pro afsluiten',
-          'Kies Savour Pro per maand of per jaar en betaal met iDEAL, creditcard, Apple Pay, Google Pay of PayPal. Je hebt Pro direct na het betalen.'
+          'Kies Savour Pro per maand, per 3 maanden of per jaar en betaal met iDEAL, creditcard, Apple Pay, Google Pay of PayPal. Je hebt Pro direct na het betalen.'
         ],
         [
           'Wijzigen en facturen',
@@ -174,11 +182,11 @@ export const pages = [
       sections: [
         [
           'Where',
-          'Go to My account → Savour Pro. It shows whether you have Savour Pro, a trial week or an organisation, and until when.'
+          'Go to My account → Savour Pro. It shows whether you have Savour Pro, a trial week or Savour Business, and until when.'
         ],
         [
           'Getting Pro',
-          'Choose Savour Pro monthly or yearly and pay with iDEAL, credit card, Apple Pay, Google Pay or PayPal. You have Pro right after paying.'
+          'Choose Savour Pro monthly, every 3 months or yearly and pay with iDEAL, credit card, Apple Pay, Google Pay or PayPal. You have Pro right after paying.'
         ],
         [
           'Changes and invoices',

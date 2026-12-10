@@ -11,9 +11,34 @@ function folderCard(f) {
 // Savour 3.0 v4 final behaviour overrides
 function renderFolders() {
   if (!currentUser) return;
+  // Werkvloer: "Kasteel Maurick receptenmappen", de mappen van de zaak (js/features/shared-maps.js).
+  const floor = werkvloerTeam();
+  if ($('foldersTitle'))
+    $('foldersTitle').textContent = floor ? `${floor.name} ${t('receptenmappen')}` : t('Recepten mappen');
+  if (floor) {
+    $('folderOverview').innerHTML = werkvloerFoldersHtml(floor);
+    return;
+  }
   const pf = getOrderedPersonalFolders().filter(f => !f.system);
+  // Mappen van je keukenteams eronder, per team met de naam van het team erbij.
+  const byTeam = new Map();
+  teamFolderEntries().forEach(({ m, f }) => {
+    if (!byTeam.has(m.id)) byTeam.set(m.id, { m, list: [] });
+    byTeam.get(m.id).list.push(f);
+  });
+  const teamHtml = [...byTeam.values()]
+    .map(
+      ({ m, list }) =>
+        `<h3 class="team-folders-title">${icon('users', { size: 18 })}${esc(teamFolderLabel(m))}</h3><div class="folders">${list
+          .map(
+            f =>
+              `<div class="folder is-team" onclick="openSharedFolder('${escJs(m.id)}','${escJs(f.id)}')"><span class="ico">▱</span><b>${esc(f.name)}</b><small>${sharedFolderCount(m, f)} ${esc(t('recepten'))}</small><span class="folder-team-tag">${esc(m.name)}</span></div>`
+          )
+          .join('')}</div>`
+    )
+    .join('');
   $('folderOverview').innerHTML =
-    `<div class="panel" style="margin-bottom:14px"><p class="muted" style="margin:0;line-height:1.6">Organiseer je eigen recepten in mappen zoals jij werkt. De alfabetische A–Z-weergave vind je rechtstreeks in Alle recepten.</p></div><div class="folders">${pf.map(folderCard).join('')}</div>`;
+    `<div class="panel" style="margin-bottom:14px"><p class="muted" style="margin:0;line-height:1.6">Organiseer je eigen recepten in mappen zoals jij werkt. De alfabetische A–Z-weergave vind je rechtstreeks in Alle recepten.</p></div><div class="folders">${pf.map(folderCard).join('')}</div>${teamHtml}`;
 }
 
 function openFolder(id) {

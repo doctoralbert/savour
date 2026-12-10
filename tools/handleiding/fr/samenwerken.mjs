@@ -13,7 +13,7 @@ export const pages = {
     menu: 'Vue d’ensemble : partager et équipes de cuisine',
     h1: 'Partager et équipes de cuisine',
     title: 'Partager des recettes et équipes de cuisine avec rôles | Manuel Savour',
-    desc: 'Comment partager des recettes dans Savour : un lien par WhatsApp, Telegram, SMS ou e-mail, et des équipes de cuisine avec les rôles propriétaire, éditeur et lecteur pour toute ta brigade.',
+    desc: 'Comment partager des recettes dans Savour : un lien par WhatsApp, Telegram, SMS ou e-mail, et des équipes de cuisine avec les rôles propriétaire, sous-chef, cuisinier et atelier pour toute ta brigade.',
     lead: 'Envoyer vite une recette, ou un livre de recettes pour toute ta brigade.',
     sections: [
       ['Partager une recette', 'Envoie une recette sous forme de lien, même à quelqu’un sans compte, et décide combien de temps le lien fonctionne. Voir [Partager une recette avec un lien](#delen-link).'],
@@ -23,14 +23,14 @@ export const pages = {
         'Étape par étape :',
         [
           '[Créer une équipe de cuisine](#keukenteam-maken)',
-          '[Rôles : propriétaire, éditeur et lecteur](#keukenteam-rollen)',
+          '[Rôles : propriétaire, sous-chef, cuisinier et atelier](#keukenteam-rollen)',
           '[Inviter ton équipe](#keukenteam-uitnodigen)',
           '[Recettes et dossiers dans l’équipe](#keukenteam-mappen)',
           '[Copier la recette d’un collègue](#recept-overnemen)',
           '[Quitter, supprimer et Savour Pro](#keukenteam-verlaten)'
         ]
       ],
-      ['Ce que ça coûte', 'Créer une équipe de cuisine nécessite [Savour Pro](#gratis-en-pro). Être membre est gratuit. Pour toute une cuisine avec Pro pour tous, il existe un [abonnement organisation](#organisatie).'],
+      ['Ce que ça coûte', 'Créer une équipe de cuisine nécessite [Savour Pro](#gratis-en-pro). Être membre est gratuit. Pour toute une cuisine avec Pro pour tous, il existe [Savour Entreprise](#organisatie).'],
       ['En savoir plus', 'Ce qu’un livre de recettes partagé apporte à ton équipe : [Livre de recettes partagé pour ton équipe](/blog/gedeeld-receptenboek-keukenteam) et [Les équipes de cuisine expliquées](/blog/gedeelde-mappen-uitgelegd).']
     ]
   },
@@ -64,25 +64,43 @@ export const pages = {
     ]
   },
   'keukenteam-rollen': {
-    slug: 'fr/manuel-roles-dans-l-equipe',
-    menu: 'Rôles : propriétaire, éditeur et lecteur',
-    title: 'Rôles dans une équipe de cuisine : propriétaire, éditeur et lecteur | Manuel',
-    desc: 'Qui peut faire quoi dans une équipe de cuisine Savour : le propriétaire gère, l’éditeur ajoute recettes et dossiers, le lecteur consulte, imprime et convertit.',
-    lead: 'Tu gères, ceux qui ont Pro modifient, les autres consultent gratuitement.',
-    sections: [
-      [
-        'Les trois rôles',
-        'Chaque membre a un rôle :',
+      slug: 'fr/manuel-roles-dans-l-equipe',
+      menu: "Rôles : propriétaire, sous-chef, cuisinier et atelier",
+      title: "Rôles dans une équipe de cuisine : propriétaire, sous-chef, cuisinier et atelier | Manuel",
+      desc: "Qui peut faire quoi dans une équipe de cuisine Savour : le propriétaire gère, le sous-chef ajoute recettes et dossiers, le cuisinier consulte et convertit, l’atelier ne voit que les recettes de la maison.",
+      lead: "Tu gères, le sous-chef modifie, les autres consultent.",
+      sections: [
         [
-          'Propriétaire : gère l’équipe, ses membres et leurs rôles. Seul le propriétaire retire des personnes de l’équipe.',
-          'Éditeur : ajoute des recettes et des dossiers, les retire et gère les dossiers.',
-          'Lecteur : consulte, imprime et convertit.'
+          "Les quatre rôles",
+          "Chaque membre a un rôle :",
+          [
+            "Propriétaire : gère l’équipe, ses membres, leurs rôles et les paramètres de l’équipe. Seul le propriétaire retire des personnes de l’équipe.",
+            "Sous-chef : ajoute des recettes et des dossiers, les retire et gère les dossiers. Il faut pour cela Savour Pro.",
+            "Cuisinier : consulte, imprime et convertit, et a en plus son propre livre de recettes.",
+            "Atelier : ne voit que les recettes de l’équipe, sans livre de recettes à lui. Convertir, imprimer et partager, oui ; modifier, non. Atelier n’est possible que pour un compte sans recettes à lui."
+          ]
+        ],
+        [
+          "Changer un rôle",
+          "Les nouveaux membres arrivent comme cuisiniers. Le propriétaire change leur rôle dans « Membres et droits », dans les paramètres de l’équipe."
+        ],
+        [
+          "Créer un employé",
+          "Tous les employés n’ont pas d’adresse e-mail pour le travail. En tant que propriétaire, choisis « Créer un employé », saisis un nom et choisis la connexion avec un identifiant (sans e-mail) ou avec sa propre adresse e-mail. Avec un identifiant, tu choisis tout de suite le mot de passe ; avec une adresse e-mail, tu peux le laisser vide et l’employé le choisit via l’e-mail. Choisis ensuite Atelier ou Cuisinier."
+        ],
+        [
+          "Modifier l’identifiant",
+          "Pour un employé avec un identifiant que tu as créé pour cette équipe, tu modifies plus tard l’identifiant ou le mot de passe avec « Modifier l’identifiant ». Tu ne peux pas voir le mot de passe actuel : il est seulement enregistré chiffré. Un compte avec sa propre adresse e-mail est géré par l’employé lui-même."
+        ],
+        [
+          "Modifier une recette",
+          "Seul l’auteur peut modifier une recette, aussi dans une équipe. Ainsi personne ne modifie par erreur la fiche d’un autre. Les autres peuvent [en copier une version](#recept-overnemen)."
+        ],
+        [
+          "Quel rôle pour qui",
+          "Une répartition courante : le chef est propriétaire, seconds et chefs de partie sont sous-chef, cuisiniers et commis sont cuisinier, et ceux qui n’ont besoin que des recettes de la maison, comme un saisonnier, sont en atelier."
         ]
-      ],
-      ['Changer un rôle', 'Les nouveaux membres arrivent comme lecteurs. Le propriétaire change leur rôle dans « Membres et droits », dans les paramètres de l’équipe.'],
-      ['Modifier une recette', 'Seul l’auteur peut modifier une recette, aussi dans une équipe. Ainsi personne ne modifie par erreur la fiche d’un autre. Les autres peuvent [en copier une version](#recept-overnemen).'],
-      ['Quel rôle pour qui', 'Une répartition courante : le chef est propriétaire, seconds et chefs de partie sont éditeurs, commis et stagiaires sont lecteurs.']
-    ]
+      ]
   },
   'keukenteam-uitnodigen': {
     slug: 'fr/manuel-inviter-ton-equipe',
@@ -92,9 +110,9 @@ export const pages = {
     lead: 'Toute ta brigade à bord avec un seul message dans le groupe.',
     sections: [
       ['Inviter', 'Ouvre les paramètres de l’équipe et choisis sous Partager « Partager / inviter ». Envoie l’invitation par WhatsApp, Telegram ou e-mail, ou choisis « Copier le lien » et poste-le dans votre groupe.'],
-      ['Ce que fait le collègue', 'Ton collègue ouvre le lien et se connecte, ou [crée un compte gratuit](#account-maken). Il devient alors membre de l’équipe comme lecteur.'],
+      ['Ce que fait le collègue', 'Ton collègue ouvre le lien et se connecte, ou [crée un compte gratuit](#account-maken). Il devient alors membre de l’équipe comme cuisinier.'],
       ['Gratuit pour les membres', 'Être membre d’une équipe de cuisine est gratuit, même sans Savour Pro : tu consultes, imprimes et convertis. Le propriétaire a besoin de Pro, tout comme celui qui ajoute ou modifie des recettes.'],
-      ['Adapter le rôle', 'Donne ensuite à ton second le rôle d’éditeur. Voir [Rôles](#keukenteam-rollen).'],
+      ['Adapter le rôle', 'Donne ensuite à ton second le rôle de sous-chef. Voir [Rôles](#keukenteam-rollen).'],
       ['Retirer quelqu’un', 'Quand quelqu’un part, le propriétaire le retire de l’équipe dans « Membres et droits ». Il garde ses propres recettes ; celles de l’équipe, il ne les voit plus.']
     ]
   },
@@ -106,7 +124,7 @@ export const pages = {
     lead: 'Le livre de recettes de ta cuisine, organisé comme travaille ta brigade.',
     sections: [
       ['Ajouter des recettes', 'Dans l’équipe, choisis « Ajouter une recette » et coche des recettes de ta bibliothèque. La recette reste à toi et figure à la fois dans l’équipe et dans tes recettes. Si tu la modifies, l’équipe voit aussitôt la nouvelle version.'],
-      ['Dossiers', 'Divise l’équipe en dossiers, par partie (garde-manger, saucier, pâtisserie) ou par menu. Un propriétaire ou un éditeur crée les dossiers et y met des recettes.'],
+      ['Dossiers', 'Divise l’équipe en dossiers, par partie (garde-manger, saucier, pâtisserie) ou par menu. Un propriétaire ou un sous-chef crée les dossiers et y met des recettes.'],
       ['Gérer les dossiers', '« Gérer les dossiers » permet de renommer, d’ordonner les dossiers comme ta cuisine et d’archiver ceux que tu n’utilises plus, comme la carte de la saison passée.'],
       ['Archives', 'Les dossiers archivés et leurs recettes sont conservés. Tu les trouves en bas, dans « Archives ».'],
       ['Retirer de l’équipe', 'Ouvre une recette depuis l’équipe et choisis ⋯ « Retirer de l’équipe de cuisine » ou « Retirer du dossier ». La recette reste à son auteur.'],

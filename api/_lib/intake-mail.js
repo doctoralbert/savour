@@ -21,7 +21,7 @@ const T = {
       subject: 'Je aanvraag is goedgekeurd: rond je bestelling af',
       body: r => [
         `Goed nieuws: we laden de recepten van ${r} graag voor je in.`,
-        'Via de knop hieronder kies je de grootte van je team en betaal je. Daarna lever je op dezelfde pagina je recepten aan en geef je de e-mailadressen van je collega’s door.'
+        'Via de knop hieronder kies je Savour Zakelijk 5, 10 of 25 en betaal je. Daarna lever je op dezelfde pagina je recepten aan en geef je de e-mailadressen van je collega’s door.'
       ],
       button: 'Betalen en aanleveren'
     },
@@ -57,7 +57,7 @@ const T = {
       subject: 'Your request is approved: complete your order',
       body: r => [
         `Good news: we would love to import the recipes of ${r} for you.`,
-        'Use the button below to choose the size of your organisation and pay. Then, on the same page, send us your recipes and the email addresses of your colleagues.'
+        'Use the button below to choose Savour Business 5, 10 or 25 and pay. Then, on the same page, send us your recipes and the email addresses of your colleagues.'
       ],
       button: 'Pay and send recipes'
     },
@@ -72,7 +72,7 @@ const T = {
     welcome: {
       subject: org => `The recipe book of ${org} is ready in Savour`,
       body: org => [
-        `The recipes of ${org} are ready in Savour. You have an account with Savour Pro through your organisation.`,
+        `The recipes of ${org} are ready in Savour. You have an account with Savour Pro through Savour Business.`,
         'Use the button below to choose your password. Then log in with this email address, on your computer and on your phone.',
         'The link is valid for 14 days.'
       ],
@@ -93,7 +93,7 @@ const T = {
       subject: 'Deine Anfrage ist freigegeben: schließe deine Bestellung ab',
       body: r => [
         `Gute Nachricht: Wir pflegen die Rezepte von ${r} gern für dich ein.`,
-        'Über den Button unten wählst du die Größe deiner Organisation und bezahlst. Danach lieferst du auf derselben Seite deine Rezepte und die E-Mail-Adressen deiner Kollegen.'
+        'Über den Button unten wählst du Savour Business 5, 10 oder 25 und bezahlst. Danach lieferst du auf derselben Seite deine Rezepte und die E-Mail-Adressen deiner Kollegen.'
       ],
       button: 'Bezahlen und liefern'
     },
@@ -108,7 +108,7 @@ const T = {
     welcome: {
       subject: org => `Das Rezeptbuch von ${org} steht in Savour bereit`,
       body: org => [
-        `Die Rezepte von ${org} stehen in Savour bereit. Du hast ein Konto mit Savour Pro über deine Organisation.`,
+        `Die Rezepte von ${org} stehen in Savour bereit. Du hast ein Konto mit Savour Pro über Savour Business.`,
         'Wähle über den Button unten dein Passwort. Danach meldest du dich mit dieser E-Mail-Adresse an, am Computer und am Handy.',
         'Der Link ist 14 Tage gültig.'
       ],
@@ -129,7 +129,7 @@ const T = {
       subject: 'Tu solicitud está aprobada: completa tu pedido',
       body: r => [
         `Buenas noticias: cargaremos con gusto las recetas de ${r}.`,
-        'Con el botón de abajo eliges el tamaño de tu organización y pagas. Después, en la misma página, nos envías tus recetas y los correos de tus compañeros.'
+        'Con el botón de abajo eliges Savour Empresa 5, 10 o 25 y pagas. Después, en la misma página, nos envías tus recetas y los correos de tus compañeros.'
       ],
       button: 'Pagar y enviar recetas'
     },
@@ -144,7 +144,7 @@ const T = {
     welcome: {
       subject: org => `El recetario de ${org} está listo en Savour`,
       body: org => [
-        `Las recetas de ${org} están listas en Savour. Tienes una cuenta con Savour Pro a través de tu organización.`,
+        `Las recetas de ${org} están listas en Savour. Tienes una cuenta con Savour Pro a través de Savour Empresa.`,
         'Elige tu contraseña con el botón de abajo. Después inicias sesión con este correo, en el ordenador y en el móvil.',
         'El enlace es válido durante 14 días.'
       ],

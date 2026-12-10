@@ -13,7 +13,7 @@ export const pages = {
     menu: 'Resumen: compartir y equipos de cocina',
     h1: 'Compartir y equipos de cocina',
     title: 'Compartir recetas y equipos de cocina con roles | Manual de Savour',
-    desc: 'Así compartes recetas en Savour: un enlace por WhatsApp, Telegram, SMS o correo, y equipos de cocina con los roles propietario, editor y lector para toda tu brigada.',
+    desc: 'Así compartes recetas en Savour: un enlace por WhatsApp, Telegram, SMS o correo, y equipos de cocina con los roles propietario, segundo de cocina, cocinero y planta para toda tu brigada.',
     lead: 'Enviar una receta rápido, o un recetario para toda tu brigada.',
     sections: [
       ['Compartir una receta', 'Envía una receta como enlace, también a alguien sin cuenta, y decide cuánto tiempo funciona. Ver [Compartir una receta con un enlace](#delen-link).'],
@@ -23,14 +23,14 @@ export const pages = {
         'Paso a paso:',
         [
           '[Crear un equipo de cocina](#keukenteam-maken)',
-          '[Roles: propietario, editor y lector](#keukenteam-rollen)',
+          '[Roles: propietario, segundo de cocina, cocinero y planta](#keukenteam-rollen)',
           '[Invitar a tu equipo](#keukenteam-uitnodigen)',
           '[Recetas y carpetas en el equipo](#keukenteam-mappen)',
           '[Copiar la receta de un compañero](#recept-overnemen)',
           '[Salir, eliminar y Savour Pro](#keukenteam-verlaten)'
         ]
       ],
-      ['Lo que cuesta', 'Crear un equipo de cocina requiere [Savour Pro](#gratis-en-pro). Ser miembro es gratis. Para toda una cocina con Pro para todos existe una [suscripción de organización](#organisatie).'],
+      ['Lo que cuesta', 'Crear un equipo de cocina requiere [Savour Pro](#gratis-en-pro). Ser miembro es gratis. Para toda una cocina con Pro para todos existe [Savour Empresa](#organisatie).'],
       ['Leer más', 'Lo que un recetario compartido hace por tu equipo: [Recetario compartido para tu equipo de cocina](/blog/gedeeld-receptenboek-keukenteam) y [Los equipos de cocina explicados](/blog/gedeelde-mappen-uitgelegd).']
     ]
   },
@@ -64,25 +64,43 @@ export const pages = {
     ]
   },
   'keukenteam-rollen': {
-    slug: 'es/manual-roles-en-el-equipo',
-    menu: 'Roles: propietario, editor y lector',
-    title: 'Roles en un equipo de cocina: propietario, editor y lector | Manual de Savour',
-    desc: 'Quién puede hacer qué en un equipo de cocina de Savour: el propietario gestiona, el editor añade recetas y carpetas, el lector ve, imprime y escala.',
-    lead: 'Tú gestionas, quien tiene Pro edita y el resto consulta gratis.',
-    sections: [
-      [
-        'Los tres roles',
-        'Cada miembro tiene un rol:',
+      slug: 'es/manual-roles-en-el-equipo',
+      menu: "Roles: propietario, segundo de cocina, cocinero y planta",
+      title: "Roles en un equipo de cocina: propietario, segundo, cocinero y planta | Manual de Savour",
+      desc: "Quién puede hacer qué en un equipo de cocina de Savour: el propietario gestiona, el segundo de cocina añade recetas y carpetas, el cocinero consulta y convierte, la planta solo ve las recetas del negocio.",
+      lead: "Tú gestionas, el segundo de cocina edita y el resto consulta.",
+      sections: [
         [
-          'Propietario: gestiona el equipo, sus miembros y sus roles. Solo el propietario saca a gente del equipo.',
-          'Editor: añade recetas y carpetas, las quita y gestiona las carpetas.',
-          'Lector: ve, imprime y escala.'
+          "Los cuatro roles",
+          "Cada miembro tiene un rol:",
+          [
+            "Propietario: gestiona el equipo, sus miembros, sus roles y los ajustes del equipo. Solo el propietario saca a gente del equipo.",
+            "Segundo de cocina: añade recetas y carpetas, las quita y gestiona las carpetas. Para ello hace falta Savour Pro.",
+            "Cocinero: consulta, imprime y convierte, y además tiene su propio recetario.",
+            "Planta: solo ve las recetas del equipo, sin recetario propio. Puede convertir, imprimir y compartir, pero no editar. Planta solo es posible para una cuenta sin recetas propias."
+          ]
+        ],
+        [
+          "Cambiar un rol",
+          "Los miembros nuevos entran como cocineros. El propietario cambia su rol en «Miembros y permisos» en los ajustes del equipo."
+        ],
+        [
+          "Crear un empleado",
+          "No todos los empleados tienen un correo para el trabajo. Como propietario, elige «Crear empleado», escribe un nombre y elige entrar con un nombre de usuario (sin correo) o con su propio correo. Con un nombre de usuario eliges la contraseña al momento; con un correo puedes dejarla vacía y el empleado la elige por correo. Después elige Planta o Cocinero."
+        ],
+        [
+          "Cambiar el acceso",
+          "En un empleado con nombre de usuario que creaste tú para este equipo, cambias después el nombre o la contraseña con «Cambiar inicio de sesión». No puedes ver la contraseña actual: solo se guarda cifrada. Una cuenta con correo propio la gestiona el propio empleado."
+        ],
+        [
+          "Editar una receta",
+          "Solo el autor puede editar una receta, también en un equipo. Así nadie cambia por error la ficha de otro. Los demás pueden [copiarla](#recept-overnemen)."
+        ],
+        [
+          "Qué rol para quién",
+          "Un reparto habitual: el jefe de cocina es propietario, segundos y jefes de partida son segundo de cocina, cocineros y ayudantes son cocinero, y quien solo necesita las recetas del negocio, como un refuerzo de verano, está en planta."
         ]
-      ],
-      ['Cambiar un rol', 'Los miembros nuevos entran como lectores. El propietario cambia su rol en «Miembros y permisos» en los ajustes del equipo.'],
-      ['Editar una receta', 'Solo el autor puede editar una receta, también en un equipo. Así nadie cambia por error la ficha de otro. Los demás pueden [copiarla](#recept-overnemen).'],
-      ['Qué rol para quién', 'Un reparto habitual: el jefe de cocina es propietario, segundos y jefes de partida son editores, ayudantes y becarios son lectores.']
-    ]
+      ]
   },
   'keukenteam-uitnodigen': {
     slug: 'es/manual-invitar-a-tu-equipo',
@@ -92,9 +110,9 @@ export const pages = {
     lead: 'Toda tu brigada dentro con un mensaje en el grupo.',
     sections: [
       ['Invitar', 'Abre los ajustes del equipo y elige en Compartir «Compartir / invitar». Envía la invitación por WhatsApp, Telegram o correo, o elige «Copiar enlace» y ponlo en vuestro grupo.'],
-      ['Qué hace el compañero', 'Tu compañero abre el enlace e inicia sesión o [crea una cuenta gratuita](#account-maken). Después es miembro del equipo como lector.'],
+      ['Qué hace el compañero', 'Tu compañero abre el enlace e inicia sesión o [crea una cuenta gratuita](#account-maken). Después es miembro del equipo como cocinero.'],
       ['Gratis para los miembros', 'Ser miembro de un equipo de cocina es gratis, también sin Savour Pro: consultas, imprimes y escalas. El propietario necesita Pro, y también quien añade o edita recetas.'],
-      ['Ajustar el rol', 'Después dale a tu segundo el rol de editor. Ver [Roles](#keukenteam-rollen).'],
+      ['Ajustar el rol', 'Después dale a tu segundo el rol de segundo de cocina. Ver [Roles](#keukenteam-rollen).'],
       ['Sacar a alguien', 'Si alguien se va, el propietario lo saca del equipo en «Miembros y permisos». Conserva sus propias recetas; las del equipo ya no las ve.']
     ]
   },
@@ -106,7 +124,7 @@ export const pages = {
     lead: 'El recetario de tu cocina, organizado como trabaja tu brigada.',
     sections: [
       ['Añadir recetas', 'En el equipo elige «Añadir receta» y marca recetas de tu biblioteca. La receta sigue siendo tuya y está tanto en el equipo como en tus recetas. Si la cambias, el equipo ve la nueva versión al momento.'],
-      ['Carpetas', 'Divide el equipo en carpetas, por partida (garde manger, salsas, pastelería) o por menú. Un propietario o editor crea carpetas y mete recetas.'],
+      ['Carpetas', 'Divide el equipo en carpetas, por partida (garde manger, salsas, pastelería) o por menú. Un propietario o segundo de cocina crea carpetas y mete recetas.'],
       ['Gestionar carpetas', 'Con «Gestionar carpetas» renombras, ordenas las carpetas como en tu cocina y archivas las que ya no usas, como el menú de la temporada pasada.'],
       ['Archivo', 'Las carpetas archivadas y sus recetas se conservan. Están abajo, en «Archivo».'],
       ['Quitar del equipo', 'Abre una receta desde el equipo y elige ⋯ «Quitar del equipo de cocina» o «Quitar de la carpeta». La receta sigue siendo de su autor.'],

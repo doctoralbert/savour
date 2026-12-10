@@ -150,58 +150,7 @@ function mepUseImportResult(result, fileName) {
 
 // Excel: het (gekozen) blad als cellen, met vet (gerechten staan vaak vet in de keukenlijst).
 async function mepReadXlsx(file) {
-  await ensureJSZip();
-  const zip = await JSZip.loadAsync(await file.arrayBuffer());
-  const xml = async path => {
-    const f = zip.file(path);
-    return f ? new DOMParser().parseFromString(await f.async('string'), 'application/xml') : null;
-  };
-  const byTag = (doc, tag) => [...(doc?.getElementsByTagName(tag) || [])];
-  const shared = byTag(await xml('xl/sharedStrings.xml'), 'si').map(si =>
-    byTag(si, 't')
-      .map(x => x.textContent)
-      .join('')
-  );
-  const styles = await xml('xl/styles.xml');
-  const fontsEl = byTag(styles, 'fonts')[0];
-  const fonts = fontsEl ? [...fontsEl.children].map(f => f.getElementsByTagName('b').length > 0) : [];
-  const xfsEl = byTag(styles, 'cellXfs')[0];
-  const xfBold = xfsEl ? [...xfsEl.children].map(x => !!fonts[Number(x.getAttribute('fontId') || 0)]) : [];
-  // Bladen in volgorde van het werkboek.
-  const wb = await xml('xl/workbook.xml');
-  const rels = await xml('xl/_rels/workbook.xml.rels');
-  const target = new Map(byTag(rels, 'Relationship').map(r => [r.getAttribute('Id'), r.getAttribute('Target')]));
-  const sheets = [];
-  for (const sh of byTag(wb, 'sheet')) {
-    const rid =
-      sh.getAttribute('r:id') ||
-      sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id');
-    let path = String(target.get(rid) || '').replace(/^\//, '');
-    if (!path.startsWith('xl/')) path = 'xl/' + path;
-    const doc = await xml(path);
-    const cells = [];
-    for (const c of byTag(doc, 'c')) {
-      const m = String(c.getAttribute('r') || '').match(/^([A-Z]+)(\d+)$/);
-      if (!m) continue;
-      const v = c.getElementsByTagName('v')[0];
-      const type = c.getAttribute('t');
-      let text = '';
-      if (type === 's' && v) text = shared[Number(v.textContent)] || '';
-      else if (type === 'inlineStr')
-        text = byTag(c, 't')
-          .map(x => x.textContent)
-          .join('');
-      else if (v) text = v.textContent;
-      if (!String(text).trim()) continue;
-      cells.push({
-        row: Number(m[2]),
-        col: mepColNumber(m[1]),
-        text,
-        bold: !!xfBold[Number(c.getAttribute('s') || 0)]
-      });
-    }
-    if (cells.length) sheets.push({ name: sh.getAttribute('name') || '', cells });
-  }
+  const sheets = await readXlsxSheets(file);
   if (!sheets.length) throw new Error(t('Dit Excel-bestand is leeg.'));
   let sheet = sheets[0];
   if (sheets.length > 1) {
@@ -356,7 +305,8 @@ async function saveMepImport() {
     section = null;
   };
   const newSection = text => {
-    if (!card) newCard(mepTr('À la carte'));
+    // Geen kaart in het bestand: één kaart met de naam van de lijst (geen "À la carte" dat de kok niet schreef).
+    if (!card) newCard(list.name);
     section = {
       id: mepNewId(),
       list_id: list.id,

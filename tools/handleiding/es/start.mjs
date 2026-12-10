@@ -125,7 +125,7 @@ export const pages = {
       ['Día 2: revisar', 'Repasa las recetas que Savour ha marcado para revisar. Compara las dudosas con el original y mira sobre todo los números. Ver [Revisar una importación](#import-controleren).'],
       ['Día 3: limpiar', 'Quita los números delante de los nombres y las recetas duplicadas con [Limpiar](#opschonen). Después pon la [lista estándar de categorías](#categorieen) y deja que Savour [sugiera categorías](#categorie-trefwoorden).'],
       ['Día 4: ordenar', 'Crea [carpetas](#mappen) según trabaja tu cocina: por partida, por menú o por temporada. Pon una [estrella](#favorieten) a tus recetas más usadas.'],
-      ['Día 5: el equipo', '[Crea un equipo de cocina](#keukenteam-maken), añade las recetas base e [invita a tu equipo](#keukenteam-uitnodigen). Dale a tu segundo el rol de editor.'],
+      ['Día 5: el equipo', '[Crea un equipo de cocina](#keukenteam-maken), añade las recetas base e [invita a tu equipo](#keukenteam-uitnodigen). Dale a tu segundo el rol de segundo de cocina.'],
       ['Días 6 y 7: en la cocina', 'Pon Savour [como app](#app-installeren) en los móviles y en la tableta del pase, usa el [modo cocina](#kookmodus) durante la mise en place e [imprime](#printen-map) la carpeta del pase.']
     ]
   }

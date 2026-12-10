@@ -496,7 +496,7 @@
   justify-content: center;
   gap: 10px;
   height: 46px;
-  border: 1px solid var(--line, #243031);
+  border: 1px solid var(--sv-line);
   border-radius: 999px;
   background: #fff;
   color: #111;
@@ -1048,6 +1048,8 @@ body.savour-light .print-sheet-frame {
   }
   #appShell .app-site-foot {
     display: block;
+    /* .site krijgt elders de hoogte van een hele pagina; de footer alleen zo hoog als zijn inhoud. */
+    min-height: 0;
     margin-top: 40px;
     background: transparent;
   }
@@ -2236,5 +2238,812 @@ h2.has-help .help-btn {
   .kt-pro-notice {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+/* Werkvloer (js/features/shared-maps.js, syncWerkvloerMode): hetzelfde menu als gewoon Savour (js/features/app-menu.js). */
+/* Alleen wat een medewerker nodig heeft: geen eigen recepten toevoegen, geen Pro, geen eigen mappen of categorieën. */
+body.savour-werkvloer #categories .category-head-actions,
+body.savour-werkvloer #categories .import-intro,
+body.savour-werkvloer #recipes .recipe-page-actions,
+body.savour-werkvloer #recipeProHint,
+body.savour-werkvloer #conceptBar,
+body.savour-werkvloer #startChecklist,
+body.savour-werkvloer #folders .section-head > .btn,
+body.savour-werkvloer #settings [data-settings-tab='plan'],
+body.savour-werkvloer #settings [data-settings-tab='logo'],
+body.savour-werkvloer #settings [data-settings-tab='categories'],
+body.savour-werkvloer #settings [data-settings-tab='cleanup'],
+body.savour-werkvloer #settings .field:has(#accountOrganization),
+body.savour-werkvloer #settings .field:has(#accountEmail),
+body.savour-werkvloer #settings .panel:has([onclick='printAllRecipes()']),
+body.savour-werkvloer #settings .help-reader-panel,
+body.savour-werkvloer #settings .invite-panel {
+  display: none !important;
+}
+/* Knoppen onderin op de telefoon (syncWerkvloerMode): de naam van de zaak mag over twee regels. */
+.mobile-bottom-nav[data-floor] button small {
+  white-space: normal;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  text-align: center;
+  line-height: 1.15;
+  hyphens: auto;
+  max-width: 100%;
+}
+
+/* Eigen omrekenknoppen (Instellingen → Weergave en teaminstellingen) */
+.team-setting-wide > div {
+  flex: 1;
+}
+.batch-size-editor {
+  margin-top: 10px;
+}
+.batch-size-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.batch-size-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 4px 12px;
+  border: 1px solid var(--line, #243031);
+  border-radius: 999px;
+  font-weight: 600;
+  color: var(--text);
+}
+.batch-size-chip button {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1;
+  padding: 0 2px;
+  cursor: pointer;
+}
+.batch-size-chip button:hover {
+  color: var(--gold);
+}
+.batch-size-add {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+.batch-size-add input {
+  flex: 1 1 160px;
+  max-width: 220px;
+}
+.team-member-add {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+body.savour-werkvloer .app-add-btn {
+  display: none !important;
+}
+
+/* Medewerker aanmaken (js/features/shared-maps.js, createTeamMember) */
+.member-form {
+  max-width: 520px;
+  position: relative;
+}
+.member-form .field {
+  margin-top: 12px;
+}
+.member-form .field small {
+  display: block;
+  margin-top: 4px;
+}
+.member-group {
+  margin-top: 12px;
+}
+.member-group-label {
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.member-choice {
+  display: grid;
+  gap: 6px;
+}
+.member-choice label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--sv-line);
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 400;
+  margin: 0;
+}
+.member-choice input {
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--gold);
+  flex: none;
+}
+.member-choice label:has(input:checked) {
+  border-color: var(--gold);
+}
+
+/* ==== App in de nieuwe stijl (2026-12-05), zoals de publieke site ======================================
+   Geen lijnen om kaarten, knoppen en velden: zachte vlakken met een schaduw, ronde hoeken en een gouden
+   gloed op de achtergrond. Lettertypen blijven zoals ze waren (DM Sans, koppen Playfair Display).
+   Alles onder html body #appShell#appShell#appShell, zodat het boven oudere regels wint en de publieke site niet raakt. */
+html body #appShell#appShell#appShell {
+  --app-card: #0f1617;
+  --app-card-shadow: 0 0 0 1px rgba(255, 255, 255, 0.035), 0 22px 48px -30px rgba(0, 0, 0, 0.85);
+  --app-soft: rgba(255, 255, 255, 0.055);
+  --app-soft-2: rgba(255, 255, 255, 0.09);
+  --app-row: rgba(255, 255, 255, 0.06);
+  background: radial-gradient(1100px 520px at 85% -10%, rgba(232, 202, 141, 0.1), transparent 62%),
+    radial-gradient(900px 600px at -10% 40%, rgba(232, 202, 141, 0.06), transparent 60%),
+    radial-gradient(900px 600px at 110% 95%, rgba(232, 202, 141, 0.05), transparent 60%) !important;
+  background-attachment: fixed !important;
+}
+html body.savour-light #appShell#appShell#appShell {
+  --app-card: #ffffff;
+  --app-card-shadow: 0 0 0 1px rgba(40, 30, 10, 0.045), 0 18px 44px -30px rgba(138, 106, 46, 0.32);
+  --app-soft: #f4efe4;
+  --app-soft-2: #ebe3d2;
+  --app-row: #eeeae3;
+  background: radial-gradient(1100px 520px at 85% -10%, rgba(232, 202, 141, 0.3), transparent 62%),
+    radial-gradient(900px 600px at -10% 40%, rgba(232, 202, 141, 0.2), transparent 60%),
+    radial-gradient(900px 600px at 110% 95%, rgba(232, 202, 141, 0.22), transparent 60%), #fff !important;
+  background-attachment: fixed !important;
+}
+/* Het grote kader om de inhoud weg. */
+html body #appShell#appShell#appShell .content {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+/* Op laptop en desktop wel het kader om de pagina, zoals altijd (css/app-nav.css "Overal hetzelfde kader"):
+   bibliotheek, recept, editor, mappen, importeren, informatiepagina's. Mijn account heeft eigen kaarten. */
+@media (min-width: 761px) {
+  html
+    body
+    #appShell#appShell#appShell
+    :is(
+      #recipes,
+      #favorites,
+      #categories,
+      #folders,
+      #folderManage,
+      #folderDetail,
+      #sharedManage,
+      #products,
+      #import,
+      #batchImport,
+      #detail,
+      #editor,
+      #sharedFolderDetail,
+      #sharedMapManage,
+      #exampleView,
+      #mep,
+      .public-info-view
+    )
+    > .content {
+    border: 1px solid var(--app-frame-line, rgba(255, 255, 255, 0.07)) !important;
+    border-radius: 20px !important;
+    background: linear-gradient(145deg, #0d1516, #081011) !important;
+    box-shadow: 0 24px 60px -36px rgba(0, 0, 0, 0.7) !important;
+  }
+  html
+    body.savour-light
+    #appShell#appShell#appShell
+    :is(
+      #recipes,
+      #favorites,
+      #categories,
+      #folders,
+      #folderManage,
+      #folderDetail,
+      #sharedManage,
+      #products,
+      #import,
+      #batchImport,
+      #detail,
+      #editor,
+      #sharedFolderDetail,
+      #sharedMapManage,
+      #exampleView,
+      #mep,
+      .public-info-view
+    )
+    > .content {
+    border-color: #e3ddd1 !important;
+    background: #fff !important;
+    box-shadow: 0 24px 60px -40px rgba(60, 45, 20, 0.35) !important;
+  }
+}
+/* Kaarten en panelen: vlak met schaduw in plaats van een lijn. */
+html
+  body
+  #appShell#appShell#appShell
+  :is(.section-head.photo-band, .card, [class$='-card'], [class*='-card '], .panel, .settings-section),
+html body .modal:not(#_):not(#_):not(#_) .modalbox {
+  border-color: transparent !important;
+  box-shadow: var(--app-card-shadow, 0 22px 48px -30px rgba(0, 0, 0, 0.85)) !important;
+}
+html body #appShell#appShell#appShell :is(.card, [class$='-card'], [class*='-card '], .panel, .settings-section) {
+  background-color: var(--app-card) !important;
+  border-radius: 18px !important;
+}
+html body #appShell#appShell#appShell .section-head.photo-band {
+  border-radius: 20px !important;
+}
+html body .modal:not(#_):not(#_):not(#_) .modalbox {
+  border-radius: 20px !important;
+}
+/* Knoppen: zacht vlak, geen lijn; goud blijft goud. */
+html body #appShell#appShell#appShell .btn,
+html body .modal:not(#_):not(#_):not(#_) .btn {
+  border-color: transparent !important;
+  border-radius: 10px !important;
+}
+html body #appShell#appShell#appShell .btn:not(.gold):not(.active):not(.is-on):not(.danger),
+html body .modal:not(#_):not(#_):not(#_) .btn:not(.gold):not(.active):not(.is-on):not(.danger) {
+  background-color: var(--app-soft, rgba(255, 255, 255, 0.055)) !important;
+}
+html body #appShell#appShell#appShell .btn:not(.gold):not(.active):not(.is-on):not(.danger):hover,
+html body .modal:not(#_):not(#_):not(#_) .btn:not(.gold):not(.active):not(.is-on):not(.danger):hover {
+  background-color: var(--app-soft-2, rgba(255, 255, 255, 0.09)) !important;
+}
+/* Zoek- en invulvelden. */
+html body #appShell#appShell#appShell :is(#globalSearch, .mobile-recipe-search),
+html
+  body
+  #appShell#appShell#appShell
+  .content
+  :is(
+    input[type='text'],
+    input[type='search'],
+    input[type='email'],
+    input[type='number'],
+    input:not([type]),
+    textarea,
+    select
+  ),
+html
+  body
+  .modal
+  :is(
+    input[type='text'],
+    input[type='search'],
+    input[type='email'],
+    input[type='number'],
+    input:not([type]),
+    textarea,
+    select
+  ) {
+  border-color: transparent !important;
+  border-radius: 10px !important;
+  background-color: var(--app-soft, rgba(255, 255, 255, 0.055)) !important;
+}
+html body #appShell#appShell#appShell :is(input, textarea, select):focus,
+html body .modal:not(#_):not(#_):not(#_) :is(input, textarea, select):focus {
+  box-shadow: var(--sv-focus) !important;
+  outline: none !important;
+}
+/* Uitklapmenu's bovenin. */
+html body #appShell#appShell#appShell :is(.app-nav-drop, .lang-options) {
+  border-color: transparent !important;
+  border-radius: 16px !important;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 24px 60px -20px rgba(0, 0, 0, 0.7) !important;
+}
+html body.savour-light #appShell#appShell#appShell :is(.app-nav-drop, .lang-options) {
+  box-shadow:
+    0 0 0 1px rgba(40, 30, 10, 0.06),
+    0 24px 60px -24px rgba(138, 106, 46, 0.35) !important;
+}
+/* Lijnen tussen blokken en rijen: alleen nog een heel zachte scheiding. */
+html body #appShell#appShell#appShell :is(.folder-chips, .site-foot) {
+  border-color: transparent !important;
+}
+html body #appShell#appShell#appShell #recipeGrid,
+html body #appShell#appShell#appShell #recipeGrid > * {
+  border-color: var(--app-row) !important;
+}
+/* Schermen zelf zonder eigen vlak, zodat de gloed doorloopt. */
+html body #appShell#appShell#appShell .view,
+html body #appShell#appShell#appShell .view > .content {
+  background-color: transparent !important;
+}
+/* Receptpagina: omrekenknoppen, eigen factor, stapnummers, allergenen en het ⋯-menu. */
+html body #appShell#appShell#appShell :is(.rp-multipliers button, .rp-factor-own, .rp-allergens-toggle, .rp-icon-btn) {
+  border-color: transparent !important;
+  border-radius: 10px !important;
+}
+html
+  body
+  #appShell#appShell#appShell
+  :is(.rp-multipliers button:not(.is-on), .rp-factor-own:not(.is-on), .rp-allergens-toggle) {
+  background-color: var(--app-soft) !important;
+}
+html body #appShell#appShell#appShell .rp-factor-own input:not(#_),
+html body #appShell#appShell#appShell .rp-factor-own input:not(#_):focus {
+  border-color: transparent !important;
+  background: transparent !important;
+}
+html body #appShell#appShell#appShell .rp-step-num {
+  border-color: transparent !important;
+  background-color: var(--app-soft) !important;
+}
+html body #appShell#appShell#appShell .rp-menu {
+  border-color: transparent !important;
+  border-radius: 14px !important;
+  box-shadow: var(--app-card-shadow) !important;
+  background-color: var(--app-card) !important;
+}
+html body #appShell#appShell#appShell > .main {
+  background: transparent !important;
+}
+/* Pop-ups staan buiten #appShell: dezelfde kleuren, en keuzerijen als zacht vlak. */
+html body .modal:not(#_):not(#_):not(#_) {
+  --app-card: #0f1617;
+  --app-card-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04), 0 30px 70px -30px rgba(0, 0, 0, 0.9);
+  --app-soft: rgba(255, 255, 255, 0.055);
+  --app-soft-2: rgba(255, 255, 255, 0.09);
+}
+html body.savour-light .modal:not(#_):not(#_):not(#_) {
+  --app-card: #ffffff;
+  --app-card-shadow: 0 0 0 1px rgba(40, 30, 10, 0.05), 0 30px 70px -30px rgba(138, 106, 46, 0.4);
+  --app-soft: #f4efe4;
+  --app-soft-2: #ebe3d2;
+}
+html body .modal:not(#_):not(#_):not(#_) :is([class$='-item'], [class*='-item ']) {
+  border-color: transparent !important;
+  border-radius: 12px !important;
+  background-color: var(--app-soft) !important;
+}
+html body .modal:not(#_):not(#_):not(#_) :is([class$='-item'], [class*='-item ']):hover {
+  background-color: var(--app-soft-2) !important;
+}
+/* Keukenteam-scherm: mappen en MEP-lijsten als kaart, zoekveld als zacht vlak. "Nieuw" blijft gestippeld. */
+html body #appShell#appShell#appShell .kt-folder:not(.is-new) {
+  border-color: transparent !important;
+  border-radius: 18px !important;
+  background-color: var(--app-card) !important;
+  box-shadow: var(--app-card-shadow) !important;
+}
+html body #appShell#appShell#appShell .kt-folder.is-new {
+  border-radius: 18px !important;
+}
+html body #appShell#appShell#appShell .kt-search {
+  border-color: transparent !important;
+  border-radius: 12px !important;
+  background-color: var(--app-soft) !important;
+}
+html body #appShell#appShell#appShell .savour-v13-list {
+  border-color: var(--app-row) !important;
+}
+
+/* Categorieën van een keukenteam (js/features/shared-maps.js, teamCategoriesHtml) */
+.team-cat-list {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0;
+}
+.team-cat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--app-soft, rgba(255, 255, 255, 0.05));
+}
+.team-cat > span:first-child {
+  display: flex;
+  flex-direction: column;
+}
+.team-cat > span:last-child {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+/* Editor: "Ook in" als uitvouwmenu met vinkjes, zodat een recept in meer categorieën kan staan
+   (js/features/editor.js renderEditorTeamExtras). Het vinkje heeft een vaste maat, zodat algemene
+   invoerstijlen het nooit tot een groot blok maken. */
+.team-extra-cats {
+  margin-top: 8px;
+  position: relative;
+}
+.team-extra-cats[hidden] {
+  display: none;
+}
+.team-extra-drop > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 40px 0 14px;
+  border-radius: var(--sv-radius, 10px);
+  background: var(--sv-surface-2, rgba(255, 255, 255, 0.05));
+  cursor: pointer;
+  font-size: 14px;
+  position: relative;
+  user-select: none;
+}
+.team-extra-drop > summary::-webkit-details-marker {
+  display: none;
+}
+.team-extra-drop > summary::after {
+  content: '';
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-70%) rotate(45deg);
+  opacity: 0.7;
+}
+.team-extra-drop[open] > summary::after {
+  transform: translateY(-30%) rotate(-135deg);
+}
+.team-extra-label {
+  color: var(--sv-text-3);
+  flex: 0 0 auto;
+}
+.team-extra-summary {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.team-extra-list {
+  position: absolute;
+  z-index: 30;
+  left: 0;
+  right: 0;
+  margin-top: 6px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 6px;
+  border-radius: var(--sv-radius, 10px);
+  background: var(--sv-surface, #1c1c1c);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+.team-extra-cat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 0 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  user-select: none;
+}
+.team-extra-cat:hover {
+  background: var(--sv-surface-2, rgba(255, 255, 255, 0.05));
+}
+.team-extra-cat input[type='checkbox'] {
+  appearance: auto;
+  -webkit-appearance: checkbox;
+  flex: 0 0 18px;
+  width: 18px !important;
+  height: 18px !important;
+  min-height: 0 !important;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  accent-color: var(--sv-gold, #e8ca8d);
+}
+.kt-cat-chips button svg {
+  vertical-align: -2px;
+  margin-right: 4px;
+}
+
+/* Keukenteam: MEP-lijsten als korte knoppen naast de kop Receptenbibliotheek, mappen als knoppen boven de lijst
+   (js/features/shared-maps.js renderShared, js/features/mep.js renderTeamMep). */
+.kt-lib-head {
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+.kt-lib-side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px 14px;
+  margin-left: auto;
+}
+.kt-chips button svg {
+  vertical-align: -2px;
+  margin-right: 4px;
+}
+.kt-chip-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-left: auto;
+  align-items: center;
+}
+@media (max-width: 700px) {
+  .kt-lib-side {
+    margin-left: 0;
+    justify-content: flex-start;
+    width: 100%;
+  }
+}
+
+/* Instellingen → Menu: kop met knop (mappen en keukenteams in het menu, volgorde) */
+.settings-menu-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.settings-menu-head h3 {
+  margin: 0;
+}
+
+/* Receptenmappen: mappen van je keukenteams onder je eigen mappen, met de naam van het team (js/features/folders.js) */
+.team-folders-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 26px 0 12px;
+  font-size: 18px;
+}
+.team-folders-title svg {
+  color: var(--gold);
+}
+.folder.is-team {
+  position: relative;
+}
+.folder-team-tag {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(232, 202, 141, 0.14);
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 600;
+}
+body.savour-light .folder-team-tag {
+  background: rgba(138, 106, 46, 0.12);
+  color: #8a6a2e;
+}
+
+/* Zoekbalken met een eigen vlak (bibliotheek op de telefoon, keukenteam): één vlak, het invoerveld zelf zonder
+   eigen achtergrond of rand; de gouden focusrand op het hele vlak. */
+html body #appShell#appShell#appShell :is(.mobile-recipe-search, .kt-search):not(#_) {
+  border-color: transparent !important;
+  border-radius: 12px !important;
+  background-color: var(--app-soft, rgba(255, 255, 255, 0.055)) !important;
+  box-shadow: none !important;
+}
+html body #appShell#appShell#appShell :is(.mobile-recipe-search, .kt-search):not(#_):focus-within {
+  box-shadow: var(--sv-focus) !important;
+}
+html body #appShell#appShell#appShell :is(.mobile-recipe-search, .kt-search) input:not(#_),
+html body #appShell#appShell#appShell :is(.mobile-recipe-search, .kt-search) input:not(#_):focus {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* Informatiepagina's in de app (Savour Pro, contact, privacy, ...): even breed als de andere pagina's, met het
+   gewone kader; lopende tekst blijft goed leesbaar. */
+@media (min-width: 761px) {
+  html body #appShell#appShell#appShell .view.public-info-view {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  html
+    body
+    #appShell#appShell#appShell
+    .public-info-view
+    .info-page
+    :is(p, ul, ol):not([class*='pro']):not([class*='plan']) {
+    max-width: 820px;
+  }
+}
+
+/* Zoekvelden: het teken ⌕ stond scheef en klein; in plaats daarvan hetzelfde vergrootglas als bij het keukenteam. */
+html body :is(.search, .mobile-recipe-search, .products-search) > span:first-child:not(#_) {
+  display: inline-block;
+  flex: none;
+  width: 17px;
+  height: 17px;
+  padding: 0;
+  font-size: 0;
+  line-height: 0;
+  color: inherit;
+  background: currentColor;
+  opacity: 0.75;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+/* Keukenteam: mappen als kaartjes in een eigen rij "Mappen" (js/features/shared-maps.js renderShared), zodat ze niet
+   op de categorie-knopjes lijken. Een kaartje opent de map als eigen pagina. Op de telefoon swipe je opzij. */
+.kt-folders {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 14px 28px;
+  margin: 4px 0 14px;
+}
+.kt-folders-col {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+/* MEP-lijsten rechts in de rij Mappen (js/features/mep.js, renderTeamMep): dezelfde kaartjes, met een lijst-icoon. */
+.kt-mep {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-left: auto;
+}
+.kt-mep:empty {
+  display: none;
+}
+.kt-mep .kt-folders-head {
+  justify-content: flex-end;
+}
+.kt-mep .kt-folders-head .kt-chip-links {
+  margin-left: 0;
+}
+.kt-mep .kt-folder-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.kt-mep .kt-folder-card {
+  width: 230px;
+}
+.kt-folders-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-bottom: 8px;
+}
+.kt-folders-title {
+  font-size: var(--sv-fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sv-text-3);
+}
+.kt-folders-head .kt-chip-links {
+  margin-left: auto;
+}
+.kt-folder-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+}
+.kt-folder-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--sv-surface-2);
+  color: var(--sv-text);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+  transition:
+    box-shadow 0.15s,
+    transform 0.15s;
+}
+.kt-folder-card:hover {
+  box-shadow:
+    0 0 0 1px var(--sv-gold),
+    0 4px 14px rgba(0, 0, 0, 0.2);
+}
+.kt-folder-card svg {
+  flex: 0 0 auto;
+  color: var(--sv-gold);
+}
+.kt-folder-card > span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.kt-folder-card b {
+  font-size: 15px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kt-folder-card small {
+  color: var(--sv-text-2);
+  font-size: var(--sv-fs-sm);
+}
+@media (max-width: 760px) {
+  .kt-folder-strip {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 -2px;
+    padding: 2px;
+  }
+  .kt-folder-strip::-webkit-scrollbar {
+    display: none;
+  }
+  .kt-folder-card {
+    flex: 0 0 min(220px, 70%);
+  }
+  .kt-folders {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .kt-folders-col,
+  .kt-mep {
+    flex: none;
+    margin-left: 0;
+  }
+  .kt-mep .kt-folders-head {
+    justify-content: flex-start;
+  }
+  .kt-mep .kt-folder-strip {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+  }
+  .kt-mep .kt-folder-card {
+    width: auto;
+  }
+}
+
+/* Bekijk als medewerker (js/features/shared-maps.js, syncWerkvloerPreviewBar): balk bovenin met de weg terug. */
+.werkvloer-preview-bar {
+  position: relative;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 8px 16px;
+  background: #1c1710;
+  border-bottom: 1px solid rgba(232, 202, 141, 0.45);
+  color: #f3e6c8;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.werkvloer-preview-bar span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.werkvloer-preview-bar b {
+  color: #e8ca8d;
+}
+@media (max-width: 760px) {
+  .werkvloer-preview-bar {
+    font-size: 13px;
   }
 }

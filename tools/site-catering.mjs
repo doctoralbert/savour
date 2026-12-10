@@ -1,7 +1,7 @@
 // Voor-wiepagina "Cateraars en eventbedrijven" (2026-11-20), in vijf talen. tools/build-seo.mjs zet hem na
 // Keukenbrigades. Alles klopt met de app: omrekenen (js/features/scale.js), MEP-lijsten met couverts per kaart, live
 // afvinken, offline en printen op één A4 (js/features/mep.js), allergenen via basisrecepten (js/features/products.js),
-// keukenteams, teamabonnementen 5/10/25 plekken (prijzen in js/features/pro.js; groter: op aanvraag) en de
+// keukenteams, abonnementen Savour Zakelijk 5/10/25 plekken (prijzen in js/features/pro.js; groter: op aanvraag) en de
 // import service (tools/site-service.mjs). Schermen: gazpacho naar 120 personen (catering-batch) en de MEP-schermen.
 
 const shot = (name, alt, title, text) => ({ shot: `/assets/app/${name}-{lang}.jpg`, alt, title, text });
@@ -12,7 +12,7 @@ export const CATERING_AUDIENCE = {
     menu: 'Cateraars en events',
     short: 'Opschalen naar honderden gasten, MEP-lijsten per event en allergenen per gerecht.',
     title: 'Receptenapp voor cateraars en eventbedrijven | Savour',
-    desc: 'Savour voor cateraars en eventbedrijven: recepten opschalen naar honderden gasten zonder rekenfouten, MEP-lijsten met couverts per kaart, live afvinken met je team, allergenen per gerecht en één receptenboek voor alle koks.',
+    desc: 'Savour voor cateraars en eventbedrijven: van banqueting tot walking dinner je recepten opschalen naar honderden gasten zonder rekenfouten, MEP-lijsten met couverts per kaart, live afvinken met je team, allergenen per gerecht en één receptenboek voor alle koks.',
     h1: 'Voor cateraars en eventbedrijven',
     lead: 'Vandaag 40 couverts à la carte, morgen een bruiloft van 250. Savour rekent je recepten om, zet je mise-en-place op een lijst en laat je hele team uit dezelfde recepten werken.',
     sections: [
@@ -33,7 +33,7 @@ export const CATERING_AUDIENCE = {
         'Vaste koks, oproepkrachten en een tweede locatie werken uit dezelfde recepten. Maak een keukenteam per keuken of per event en nodig iedereen uit op het e-mailadres; meekijken, printen en omrekenen kan met een gratis account. Wat jij aanpast, ziet het hele team meteen.'
       ],
       [
-        'Iedereen Pro met een teamabonnement',
+        'Iedereen Pro met Savour Zakelijk',
         'Moet iedereen in je keuken recepten kunnen toevoegen en bewerken? Kies een abonnement voor 5, 10 of 25 personen (€8,99, €14,99 of €29,99 per maand). Groter, of meerdere vestigingen? Dan maken we een prijs op maat.'
       ],
       [
@@ -47,7 +47,7 @@ export const CATERING_AUDIENCE = {
     menu: 'Caterers and events',
     short: 'Scaling to hundreds of guests, prep lists per event and allergens per dish.',
     title: 'Recipe app for caterers and event companies | Savour',
-    desc: 'Savour for caterers and event companies: scale recipes to hundreds of guests without mistakes, prep lists with covers per menu, live tick-off with your team, allergens per dish and one recipe book for every cook.',
+    desc: 'Savour for caterers and event companies: from banqueting to walking dinners, scale recipes to hundreds of guests without mistakes, prep lists with covers per menu, live tick-off with your team, allergens per dish and one recipe book for every cook.',
     h1: 'For caterers and event companies',
     lead: '40 covers à la carte today, a wedding of 250 tomorrow. Savour scales your recipes, puts your mise en place on a list and has your whole team working from the same recipes.',
     sections: [
@@ -68,7 +68,7 @@ export const CATERING_AUDIENCE = {
         'Regular cooks, freelancers and a second location work from the same recipes. Create a kitchen team per kitchen or per event and invite everyone by email; viewing, printing and scaling work with a free account. What you change, the whole team sees straight away.'
       ],
       [
-        'Everyone on Pro with a team plan',
+        'Everyone on Pro with Savour Business',
         'Should everyone in your kitchen be able to add and edit recipes? Choose a plan for 5, 10 or 25 people (€8.99, €14.99 or €29.99 per month). Bigger, or several locations? Then we make a price to measure.'
       ],
       [
@@ -103,7 +103,7 @@ export const CATERING_AUDIENCE = {
         'Feste Köche, Aushilfen und ein zweiter Standort arbeiten mit denselben Rezepten. Leg ein Küchenteam pro Küche oder pro Event an und lade alle per E-Mail ein; ansehen, drucken und umrechnen geht mit einem kostenlosen Konto. Was du änderst, sieht das ganze Team sofort.'
       ],
       [
-        'Alle mit Pro dank Team-Abo',
+        'Alle mit Pro dank Savour Business',
         'Sollen alle in deiner Küche Rezepte hinzufügen und bearbeiten können? Wähle ein Abo für 5, 10 oder 25 Personen (8,99 €, 14,99 € oder 29,99 € pro Monat). Größer oder mehrere Standorte? Dann machen wir einen Preis nach Maß.'
       ],
       [
@@ -138,7 +138,7 @@ export const CATERING_AUDIENCE = {
         'Cocineros fijos, extras y un segundo local trabajan con las mismas recetas. Crea un equipo de cocina por cocina o por evento e invita a todos por correo; ver, imprimir y convertir funciona con una cuenta gratuita. Lo que cambias, todo el equipo lo ve al instante.'
       ],
       [
-        'Todos con Pro gracias a un plan de equipo',
+        'Todos con Pro gracias a Savour Empresa',
         '¿Todos en tu cocina deben poder añadir y editar recetas? Elige una suscripción para 5, 10 o 25 personas (8,99 €, 14,99 € o 29,99 € al mes). ¿Más grande o varios locales? Entonces hacemos un precio a medida.'
       ],
       [
@@ -192,12 +192,28 @@ export const CATERING_RICH = {
       ['Eén receptenboek', 'Voor vaste koks, oproepkrachten en locaties.']
     ],
     showcase: [
-      shot('catering-batch', 'Gazpacho in Savour op de telefoon, omgerekend naar 120 personen', 'Van 6 naar 120 personen', 'Kies de opbrengst en alles rekent mee: 20 kg trostomaten, 20 komkommers. Het originele recept blijft staan. [Probeer het in de demo](@demo).'),
-      shot('mep-bureau', 'Een MEP-lijst in Savour met à la carte en banqueting naast elkaar', 'Elke kaart zijn eigen couverts', 'Het event en de vaste kaart naast elkaar, elk met hun eigen aantal gasten. Afvinken, printen en de kookmodus staan bovenin.')
+      shot(
+        'catering-batch',
+        'Gazpacho in Savour op de telefoon, omgerekend naar 120 personen',
+        'Van 6 naar 120 personen',
+        'Kies de opbrengst en alles rekent mee: 20 kg trostomaten, 20 komkommers. Het originele recept blijft staan. [Probeer het in de demo](@demo).'
+      ),
+      shot(
+        'mep-bureau',
+        'Een MEP-lijst in Savour met à la carte en banqueting naast elkaar',
+        'Elke kaart zijn eigen couverts',
+        'Het event en de vaste kaart naast elkaar, elk met hun eigen aantal gasten. Afvinken, printen en de kookmodus staan bovenin.'
+      )
     ],
     faq: [
-      ['Werkt het op locatie zonder internet?', 'Afvinken op een MEP-lijst wel: Savour onthoudt het en stuurt het zodra er weer verbinding is. Recepten die je eerder opende, lees je ook offline.'],
-      ['Moeten oproepkrachten betalen?', 'Nee. Meekijken, printen en omrekenen in een keukenteam is gratis. Wie recepten toevoegt of bewerkt, heeft Savour Pro nodig, of je neemt een teamabonnement.'],
+      [
+        'Werkt het op locatie zonder internet?',
+        'Afvinken op een MEP-lijst wel: Savour onthoudt het en stuurt het zodra er weer verbinding is. Recepten die je eerder opende, lees je ook offline.'
+      ],
+      [
+        'Moeten oproepkrachten betalen?',
+        'Nee. Meekijken, printen en omrekenen in een keukenteam is gratis. Wie recepten toevoegt of bewerkt, heeft Savour Pro nodig, of je neemt Savour Zakelijk.'
+      ],
       ['Kan Savour ook kostprijzen berekenen?', 'Nog niet. Een foodcost calculator staat op [Binnenkort](/binnenkort).']
     ]
   },
@@ -208,12 +224,28 @@ export const CATERING_RICH = {
       ['One recipe book', 'For regular cooks, freelancers and locations.']
     ],
     showcase: [
-      shot('catering-batch', 'Gazpacho in Savour on a phone, scaled to 120 people', 'From 6 to 120 people', 'Choose the yield and everything follows: 20 kg of tomatoes, 20 cucumbers. The original recipe stays as it is. [Try it in the demo](@demo).'),
-      shot('mep-bureau', 'A prep list in Savour with à la carte and banqueting side by side', 'Every menu its own covers', 'The event and the regular menu side by side, each with its own number of guests. Tick-off, printing and cook mode are at the top.')
+      shot(
+        'catering-batch',
+        'Gazpacho in Savour on a phone, scaled to 120 people',
+        'From 6 to 120 people',
+        'Choose the yield and everything follows: 20 kg of tomatoes, 20 cucumbers. The original recipe stays as it is. [Try it in the demo](@demo).'
+      ),
+      shot(
+        'mep-bureau',
+        'A prep list in Savour with à la carte and banqueting side by side',
+        'Every menu its own covers',
+        'The event and the regular menu side by side, each with its own number of guests. Tick-off, printing and cook mode are at the top.'
+      )
     ],
     faq: [
-      ['Does it work on location without internet?', 'Ticking off on a prep list does: Savour remembers it and sends it as soon as there is a connection again. Recipes you opened before can be read offline too.'],
-      ['Do freelancers have to pay?', 'No. Viewing, printing and scaling in a kitchen team is free. Whoever adds or edits recipes needs Savour Pro, or you take a team plan.'],
+      [
+        'Does it work on location without internet?',
+        'Ticking off on a prep list does: Savour remembers it and sends it as soon as there is a connection again. Recipes you opened before can be read offline too.'
+      ],
+      [
+        'Do freelancers have to pay?',
+        'No. Viewing, printing and scaling in a kitchen team is free. Whoever adds or edits recipes needs Savour Pro, or you take Savour Business.'
+      ],
       ['Can Savour calculate costs?', 'Not yet. A food cost calculator is on [Coming soon](/en/roadmap).']
     ]
   },
@@ -224,12 +256,28 @@ export const CATERING_RICH = {
       ['Ein Rezeptbuch', 'Für feste Köche, Aushilfen und Standorte.']
     ],
     showcase: [
-      shot('catering-batch', 'Gazpacho in Savour auf dem Handy, umgerechnet auf 120 Personen', 'Von 6 auf 120 Personen', 'Wähle die Menge und alles rechnet mit, von 1 kg auf 20 kg Tomaten. Das Originalrezept bleibt, wie es ist. [Probier es in der Demo](@demo).'),
-      shot('mep-bureau', 'Eine MEP-Liste in Savour mit à la carte und Bankett nebeneinander', 'Jede Karte mit eigenen Gedecken', 'Das Event und die feste Karte nebeneinander, jede mit ihrer eigenen Gästezahl. Abhaken, Drucken und Kochmodus stehen oben.')
+      shot(
+        'catering-batch',
+        'Gazpacho in Savour auf dem Handy, umgerechnet auf 120 Personen',
+        'Von 6 auf 120 Personen',
+        'Wähle die Menge und alles rechnet mit, von 1 kg auf 20 kg Tomaten. Das Originalrezept bleibt, wie es ist. [Probier es in der Demo](@demo).'
+      ),
+      shot(
+        'mep-bureau',
+        'Eine MEP-Liste in Savour mit à la carte und Bankett nebeneinander',
+        'Jede Karte mit eigenen Gedecken',
+        'Das Event und die feste Karte nebeneinander, jede mit ihrer eigenen Gästezahl. Abhaken, Drucken und Kochmodus stehen oben.'
+      )
     ],
     faq: [
-      ['Funktioniert es vor Ort ohne Internet?', 'Abhaken auf einer MEP-Liste schon: Savour merkt es sich und schickt es, sobald wieder eine Verbindung da ist. Rezepte, die du vorher geöffnet hast, liest du auch offline.'],
-      ['Müssen Aushilfen bezahlen?', 'Nein. Ansehen, Drucken und Umrechnen in einem Küchenteam ist kostenlos. Wer Rezepte hinzufügt oder bearbeitet, braucht Savour Pro, oder du nimmst ein Team-Abo.'],
+      [
+        'Funktioniert es vor Ort ohne Internet?',
+        'Abhaken auf einer MEP-Liste schon: Savour merkt es sich und schickt es, sobald wieder eine Verbindung da ist. Rezepte, die du vorher geöffnet hast, liest du auch offline.'
+      ],
+      [
+        'Müssen Aushilfen bezahlen?',
+        'Nein. Ansehen, Drucken und Umrechnen in einem Küchenteam ist kostenlos. Wer Rezepte hinzufügt oder bearbeitet, braucht Savour Pro, oder du nimmst Savour Business.'
+      ],
       ['Kann Savour Kosten berechnen?', 'Noch nicht. Ein Foodcost-Rechner steht unter [Demnächst](/de/demnaechst).']
     ]
   },
@@ -240,12 +288,28 @@ export const CATERING_RICH = {
       ['Un recetario', 'Para cocineros fijos, extras y locales.']
     ],
     showcase: [
-      shot('catering-batch', 'Gazpacho en Savour en el móvil, escalado a 120 personas', 'De 6 a 120 personas', 'Elige el rendimiento y todo se recalcula: de 1 kg a 20 kg de tomates. La receta original se queda como está. [Pruébalo en la demo](@demo).'),
-      shot('mep-bureau', 'Una lista MEP en Savour con à la carte y banquetes uno al lado del otro', 'Cada carta con sus cubiertos', 'El evento y la carta fija uno al lado del otro, cada uno con su número de invitados. Marcar, imprimir y el modo cocina están arriba.')
+      shot(
+        'catering-batch',
+        'Gazpacho en Savour en el móvil, escalado a 120 personas',
+        'De 6 a 120 personas',
+        'Elige el rendimiento y todo se recalcula: de 1 kg a 20 kg de tomates. La receta original se queda como está. [Pruébalo en la demo](@demo).'
+      ),
+      shot(
+        'mep-bureau',
+        'Una lista MEP en Savour con à la carte y banquetes uno al lado del otro',
+        'Cada carta con sus cubiertos',
+        'El evento y la carta fija uno al lado del otro, cada uno con su número de invitados. Marcar, imprimir y el modo cocina están arriba.'
+      )
     ],
     faq: [
-      ['¿Funciona en el lugar sin internet?', 'Marcar en una lista MEP sí: Savour lo recuerda y lo envía en cuanto vuelve la conexión. Las recetas que abriste antes también se leen sin conexión.'],
-      ['¿Tienen que pagar los extras?', 'No. Ver, imprimir y convertir en un equipo de cocina es gratis. Quien añade o edita recetas necesita Savour Pro, o eliges un plan de equipo.'],
+      [
+        '¿Funciona en el lugar sin internet?',
+        'Marcar en una lista MEP sí: Savour lo recuerda y lo envía en cuanto vuelve la conexión. Las recetas que abriste antes también se leen sin conexión.'
+      ],
+      [
+        '¿Tienen que pagar los extras?',
+        'No. Ver, imprimir y convertir en un equipo de cocina es gratis. Quien añade o edita recetas necesita Savour Pro, o eliges Savour Empresa.'
+      ],
       ['¿Savour calcula costes?', 'Todavía no. Una calculadora de food cost está en [Próximamente](/es/proximamente).']
     ]
   },
@@ -256,13 +320,32 @@ export const CATERING_RICH = {
       ['Un livre de recettes', 'Pour cuisiniers fixes, extras et sites.']
     ],
     showcase: [
-      shot('catering-batch', 'Un gazpacho dans Savour sur un téléphone, converti pour 120 personnes', 'De 6 à 120 personnes', 'Choisis le rendement et tout suit : de 1 kg à 20 kg de tomates. La recette d’origine reste telle quelle. [Essaie-le dans la démo](@demo).'),
-      shot('mep-bureau', 'Une liste MEP dans Savour avec à la carte et banquet côte à côte', 'Chaque carte ses couverts', 'L’événement et la carte habituelle côte à côte, chacun avec son nombre d’invités. Cocher, imprimer et le mode cuisine sont en haut.')
+      shot(
+        'catering-batch',
+        'Un gazpacho dans Savour sur un téléphone, converti pour 120 personnes',
+        'De 6 à 120 personnes',
+        'Choisis le rendement et tout suit : de 1 kg à 20 kg de tomates. La recette d’origine reste telle quelle. [Essaie-le dans la démo](@demo).'
+      ),
+      shot(
+        'mep-bureau',
+        'Une liste MEP dans Savour avec à la carte et banquet côte à côte',
+        'Chaque carte ses couverts',
+        'L’événement et la carte habituelle côte à côte, chacun avec son nombre d’invités. Cocher, imprimer et le mode cuisine sont en haut.'
+      )
     ],
     faq: [
-      ['Ça marche sur place sans internet ?', 'Cocher sur une liste MEP, oui : Savour s’en souvient et l’envoie dès que la connexion revient. Les recettes ouvertes auparavant se lisent aussi hors ligne.'],
-      ['Les extras doivent-ils payer ?', 'Non. Consulter, imprimer et convertir dans une équipe de cuisine est gratuit. Qui ajoute ou modifie des recettes a besoin de Savour Pro, ou tu prends un abonnement d’équipe.'],
-      ['Savour calcule-t-il les coûts ?', 'Pas encore. Un calculateur de food cost figure sur la [Bientôt](/fr/bientot).']
+      [
+        'Ça marche sur place sans internet ?',
+        'Cocher sur une liste MEP, oui : Savour s’en souvient et l’envoie dès que la connexion revient. Les recettes ouvertes auparavant se lisent aussi hors ligne.'
+      ],
+      [
+        'Les extras doivent-ils payer ?',
+        'Non. Consulter, imprimer et convertir dans une équipe de cuisine est gratuit. Qui ajoute ou modifie des recettes a besoin de Savour Pro, ou tu prends un abonnement d’équipe.'
+      ],
+      [
+        'Savour calcule-t-il les coûts ?',
+        'Pas encore. Un calculateur de food cost figure sur la [Bientôt](/fr/bientot).'
+      ]
     ]
   }
 };

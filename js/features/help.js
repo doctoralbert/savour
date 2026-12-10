@@ -114,7 +114,7 @@ const HELP_TOPICS = {
         'Printen en downloaden',
         'Print al je recepten in één keer in de printopmaak van Savour, of download een back-up. Met Savour Pro download je ze ook naar Word.'
       ],
-      ['Savour Pro', 'Bekijk of beheer je Savour Pro of teamabonnement en nodig je team uit.'],
+      ['Savour Pro', 'Bekijk of beheer je Savour Pro of Savour Zakelijk en nodig je team uit.'],
       [
         'Logo op prints',
         'Zet het logo en de naam van je restaurant op je prints. Kies of het logo op je eigen prints staat; per keukenteam zet je het aan of uit in de instellingen van dat keukenteam.'

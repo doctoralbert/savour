@@ -16,9 +16,15 @@ let folders = [];
 let favorites = [];
 
 let sharedMaps = [];
+// Bekijk als medewerker: id van het keukenteam dat de eigenaar als werkvloer bekijkt (js/features/shared-maps.js).
+let werkvloerPreviewId = '';
 
 // Recepten van teamleden uit keukenteams (alleen-lezen; niet in de eigen bibliotheek).
 let sharedRecipes = [];
+// Kan een teamrecept in meer categorieën staan? (supabase/2026-12-07-teamrecept-meer-categorieen.sql)
+let teamCategoryListReady = false;
+// Kan een eigen recept in meer categorieën staan? (supabase/2026-12-08-eigen-recept-meer-categorieen.sql)
+let ownCategoryListReady = false;
 // Recepten die je via een gedeelde link (/r/...) opende terwijl je was ingelogd: alleen-lezen (js/features/public-pages.js).
 let linkRecipes = [];
 // Kunnen mappen in keukenteams worden geordend en gearchiveerd? (supabase/2026-10-25-mappen-beheren.sql)
@@ -83,5 +89,7 @@ window.savourAlphabet = { library: '', favorite: '' };
 window.folderAlphabet = '';
 window.sharedAlphabet = '';
 window.sharedFolderAlphabet = '';
+// Terug vanuit een recept: de lijst houdt dan zijn letter, zoekwoord en categorie (js/features/navigation.js, go).
+let keepListFilters = false;
 // Laatst aangeklikte rij in het verwijdervenster, voor selecteren met Shift.
 window.bulkLastIndex = null;

@@ -168,6 +168,24 @@ zodat het ook in een cirkel goed staat.
 > light from the left on the plate, a copper pan and the line out of focus behind. Calm, precise, the feeling of
 > pricing a dish carefully. Subject in the centre. + algemene stijl
 
+### 20. `ijs-hero.jpg` — voor-wiepagina "Voor ijsmakers" (bovenaan, 2026-12-05)
+> The work room of an artisan ice cream shop at night: a stainless steel batch freezer with its door half open and thick,
+> creamy white gelato slowly coming out onto a flat steel spatula, held by a gloved hand (no face). On the steel counter
+> beside it a digital scale with a jug of ice cream mix, a pastry thermometer and a small bowl of pistachios. Warm light
+> on the gelato, the rest of the room in deep shadow, no brand names visible. Subject in the centre. + algemene stijl
+
+### 21. `ijs-vitrine.jpg` — "Voor ijsmakers" (duo, links)
+> A close view of an ice cream display case seen from slightly above: six deep steel pans of gelato with soft swirled
+> tops, pistachio, dark chocolate, stracciatella, raspberry sorbet, lemon sorbet and hazelnut, each with a flat spatula
+> resting in it. No labels, no price tags, no people. Cool glass reflections, warm light on the ice cream, dark
+> background. Subject in the centre. + algemene stijl
+
+### 22. `ijs-mix.jpg` — "Voor ijsmakers" (duo, rechts)
+> A steel bowl of pale yellow ice cream base on a dark steel counter, a hand blender resting beside it, a refractometer,
+> a small dish of sugar, a dish of dextrose and a carton of cream around it. A printed recipe sheet in a plastic sleeve
+> lies at the edge, the numbers blurred and unreadable. Calm and precise, the feeling of weighing a mix to the gram.
+> Subject in the centre. + algemene stijl
+
 ---
 
 **Tip:** vind je een beeld te druk of te licht, vraag dan aan Gemini: "Make it darker and calmer, with more empty dark

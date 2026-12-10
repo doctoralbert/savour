@@ -30,6 +30,7 @@ function learnSourceKind(name, r, kind) {
   if (['txt', 'md'].includes(ext)) return 'tekst';
   if (['html', 'htm'].includes(ext)) return 'webpagina';
   if (ext === 'csv') return 'csv';
+  if (ext === 'xlsx') return 'excel';
   if (ext) return 'app';
   return 'tekst';
 }

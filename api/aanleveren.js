@@ -13,7 +13,7 @@ import {
 } from './_lib/supabase-admin.js';
 import { sendMail } from './_lib/mail.js';
 import { intakeMail } from './_lib/intake-mail.js';
-import { stripe, hasStripe, priceFor } from './_lib/stripe.js';
+import { stripe, hasStripe, lineItemsFor } from './_lib/stripe.js';
 import { siteOrigin } from './_lib/origin.js';
 import {
   INTAKE_BUCKET as BUCKET,
@@ -28,7 +28,7 @@ import {
 // Import service, klantkant. Geen account nodig: de lange, geheime token in de link is de toegang.
 // - request:  aanvraag vanaf de website (zonder token); de beheerder krijgt een mail en ziet hem in /admin → Inladen
 // - get:      stand van zaken voor de aanleverpagina
-// - checkout: na goedkeuring betalen (teamabonnement per jaar + pakket) via Stripe
+// - checkout: na goedkeuring betalen (abonnement Savour Zakelijk per jaar + pakket) via Stripe
 // - upload:   eenmalige uploadlink voor één bestand in de privé-bucket (pas na betalen)
 // - submit:   mappenstructuur, opmerkingen en de e-mailadressen van de leden
 // GET ?welkom=...: welkomstlink uit de mail na het vrijgeven → verse wachtwoordlink (zie welcome_links).
@@ -88,7 +88,7 @@ async function request(body) {
   if ((recent || []).length >= 3) return { ok: true };
   await insert('recipe_intakes', row);
   const summary = `Pakket: ${packageLabel(row.package) || 'weet nog niet'}
-Organisatie: ${row.seats ? `${row.seats} personen` : 'weet nog niet'}
+Savour Zakelijk: ${row.seats ? `${row.seats} personen` : 'weet nog niet'}
 Taal: ${row.language}
 
 ${row.request_notes || ''}
@@ -105,7 +105,7 @@ Goedkeuren of afwijzen: /admin → Inladen.`;
   }).catch(e => console.warn('Inladen: niet in Berichten gezet', e.message));
   await notifyAdmin(
     `Savour import service: nieuwe aanvraag van ${row.restaurant}`,
-    `Nieuwe aanvraag voor de import service\n\nRestaurant: ${row.restaurant}\nNaam: ${row.name}\nE-mail: ${row.email}\nPakket: ${packageLabel(row.package) || 'weet nog niet'}\nOrganisatie: ${row.seats ? `${row.seats} personen` : 'weet nog niet'}\nTaal: ${row.language}\n\n${row.request_notes || ''}\n\nGoedkeuren of afwijzen: savour.page/admin → Inladen.`
+    `Nieuwe aanvraag voor de import service\n\nRestaurant: ${row.restaurant}\nNaam: ${row.name}\nE-mail: ${row.email}\nPakket: ${packageLabel(row.package) || 'weet nog niet'}\nSavour Zakelijk: ${row.seats ? `${row.seats} personen` : 'weet nog niet'}\nTaal: ${row.language}\n\n${row.request_notes || ''}\n\nGoedkeuren of afwijzen: savour.page/admin → Inladen.`
   );
   await sendMail({ to: row.email, ...intakeMail('received', row) }).catch(e =>
     console.warn('Inladen: ontvangstbevestiging niet verstuurd', e.message)
@@ -155,14 +155,15 @@ async function checkout(intake, body, origin) {
     throw Object.assign(new Error('Deze aanvraag is nog niet klaar om te betalen.'), { status: 409 });
   const seats = [5, 10, 25].includes(Number(body.seats)) ? Number(body.seats) : intake.seats || 5;
   const plan = `team${seats}_year`;
-  const price = priceFor(plan);
-  if (!price) throw Object.assign(new Error(`Betalen is nog niet ingesteld (prijs Team ${seats}).`), { status: 503 });
+  const planItems = await lineItemsFor(plan);
+  if (!planItems)
+    throw Object.assign(new Error(`Betalen is nog niet ingesteld (prijs Savour Zakelijk ${seats}).`), { status: 503 });
   const ownerId = intake.owner_id;
 
   const [existing] = await select('organizations', `owner_id=eq.${encodeURIComponent(ownerId)}&select=*`);
   if (existing?.stripe_subscription_id && ['active', 'trialing', 'past_due'].includes(existing.status))
     throw Object.assign(
-      new Error('Op dit e-mailadres is al een organisatie actief. Mail ons op contact@savour.page.'),
+      new Error('Op dit e-mailadres is Savour Zakelijk al actief. Mail ons op contact@savour.page.'),
       { status: 409 }
     );
   const org = await upsertOrganization({ owner_id: ownerId, name: intake.restaurant || intake.name, seats, plan });
@@ -186,7 +187,7 @@ async function checkout(intake, body, origin) {
   }
 
   const cents = intake.price_cents ?? PACKAGES[intake.package]?.cents ?? 0;
-  const line_items = [{ price, quantity: 1 }];
+  const line_items = [...planItems];
   if (cents > 0)
     line_items.push({
       quantity: 1,
@@ -203,7 +204,9 @@ async function checkout(intake, body, origin) {
     client_reference_id: ownerId,
     line_items,
     metadata: { intake_id: String(intake.id) },
-    subscription_data: { metadata: { user_id: ownerId, organization_id: org?.id, intake_id: String(intake.id) } },
+    subscription_data: {
+      metadata: { user_id: ownerId, organization_id: org?.id, intake_id: String(intake.id), plan }
+    },
     allow_promotion_codes: 'true',
     locale: intake.language === 'en' ? 'en' : intake.language,
     // Stripe vult {CHECKOUT_SESSION_ID} zelf in; daarmee controleren we de betaling bij terugkomst (zie paidCheck).
@@ -245,7 +248,7 @@ async function submit(intake, body) {
   const who = intake.restaurant || intake.name || intake.email;
   await notifyAdmin(
     `Savour import service: aanlevering van ${who}`,
-    `Nieuwe aanlevering voor de import service\n\nVoor: ${who}\nPakket: ${packageLabel(intake.package) || '-'}\nOrganisatie: ${seats} plekken\nBestanden: ${files.length}\nLeden: ${members.map(m => `${m.email} (${m.role === 'editor' ? 'bewerken' : 'bekijken'})`).join(', ') || '-'}\nIndeling: ${values.structure || '-'}\n\nMappen:\n${values.folders || '-'}\n\nWelk recept in welke map:\n${values.match || '-'}\n\nOpmerkingen:\n${values.notes || '-'}\n\nInladen en vrijgeven: savour.page/admin → Inladen.`
+    `Nieuwe aanlevering voor de import service\n\nVoor: ${who}\nPakket: ${packageLabel(intake.package) || '-'}\nSavour Zakelijk: ${seats} plekken\nBestanden: ${files.length}\nLeden: ${members.map(m => `${m.email} (${m.role === 'editor' ? 'bewerken' : 'bekijken'})`).join(', ') || '-'}\nIndeling: ${values.structure || '-'}\n\nMappen:\n${values.folders || '-'}\n\nWelk recept in welke map:\n${values.match || '-'}\n\nOpmerkingen:\n${values.notes || '-'}\n\nInladen en vrijgeven: savour.page/admin → Inladen.`
   );
   return { ok: true, files: files.length };
 }

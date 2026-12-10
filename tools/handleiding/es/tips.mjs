@@ -118,7 +118,7 @@ export const pages = {
     lead: '¿Algo no va bien? Avísanos y los cocineros detrás de Savour lo miran.',
     sections: [
       ['Informar de un problema', 'Elige «Informar de un problema» al pie de la web. Describe qué falla y añade si puedes una captura de hasta 3 MB. Tu aviso llega directamente al equipo.'],
-      ['Contacto', 'Para preguntas sobre Savour, un plan de equipo o el servicio de importación, usa el [formulario de contacto](/contact) o escribe a contact@savour.page.'],
+      ['Contacto', 'Para preguntas sobre Savour, Savour Empresa o el servicio de importación, usa el [formulario de contacto](/contact) o escribe a contact@savour.page.'],
       ['Qué ayuda', 'Indica el dispositivo y el navegador, qué hiciste y qué esperabas. Si es una importación, envía el archivo o una parte.'],
       ['Mira primero', 'Muchas respuestas están en [Problemas al importar](#import-problemen), [Problemas para iniciar sesión](#probleem-inloggen) y las [preguntas frecuentes](/veelgestelde-vragen).']
     ]
@@ -167,8 +167,8 @@ export const pages = {
         'Términos sobre trabajar juntos:',
         [
           'Equipo de cocina: un recetario compartido para tu brigada. Ver [Equipos de cocina](#keukenteams).',
-          'Propietario, editor y lector: los roles en un equipo de cocina. Ver [Roles](#keukenteam-rollen).',
-          'Organización: una suscripción con la que todo tu equipo tiene Savour Pro. Ver [Organizaciones](#organisatie).',
+          'Propietario, segundo de cocina, cocinero y planta: los roles en un equipo de cocina. Ver [Roles](#keukenteam-rollen).',
+          'Savour Empresa: una suscripción con la que todo tu equipo tiene Savour Pro. Ver [Savour Empresa](#organisatie).',
           'Savour Pro: la suscripción de pago. Ver [Gratis y Savour Pro](#gratis-en-pro).'
         ]
       ]

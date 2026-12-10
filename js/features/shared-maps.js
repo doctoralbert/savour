@@ -6,9 +6,10 @@ function isSharedMapOwner(m) {
   return !!currentUser && !!m && String(m.ownerId) === String(currentUser.id);
 }
 
-// Bewerken in een keukenteam: de rol sous-chef of eigenaar én Savour Pro (zelf, proefweek of teamabonnement).
+// Bewerken in een keukenteam: de rol sous-chef of eigenaar én Savour Pro (zelf, proefweek of Savour Zakelijk).
 // Gratis leden kunnen alleen bekijken, printen en omrekenen (supabase/2026-11-09-keukenteam-bewerken-alleen-met-pro.sql).
 function canEditShared(m) {
+  if (werkvloerPreviewId) return false;
   return sharedRoleCanEdit(m) && (demoMode || isPro());
 }
 
@@ -24,8 +25,307 @@ function sharedRoleCanEdit(m) {
 
 // Melding op de teampagina voor wie de rol wel heeft, maar Savour Pro niet.
 function sharedProNoticeHtml(m) {
-  if (!sharedRoleCanEdit(m) || canEditShared(m)) return '';
-  return `<div class="kt-pro-notice"><div><b>${esc(t('Bekijken met een gratis account'))}</b><span>${esc(t('Je bent sous-chef of eigenaar in dit keukenteam. Recepten toevoegen, aanpassen en mappen beheren kan met Savour Pro, of met een teamabonnement van je keuken.'))}</span></div><button type="button" class="btn small gold" onclick="openPublicInfo('pro')">${esc(t('Bekijk Savour Pro'))}</button></div>`;
+  // Niet op de werkvloer (ook niet bij Bekijk als medewerker): daar is bewerken bewust uit, niet door een abonnement.
+  if (isWerkvloer() || !sharedRoleCanEdit(m) || canEditShared(m)) return '';
+  return `<div class="kt-pro-notice"><div><b>${esc(t('Bekijken met een gratis account'))}</b><span>${esc(t('Je bent sous-chef of eigenaar in dit keukenteam. Recepten toevoegen, aanpassen en mappen beheren kan met Savour Pro, of met Savour Zakelijk van je keuken.'))}</span></div><button type="button" class="btn small gold" onclick="openPublicInfo('pro')">${esc(t('Bekijk Savour Pro'))}</button></div>`;
+}
+
+// Het keukenteam van een recept (recept van het team, of een recept dat in een teammap staat).
+function teamOfRecipe(r) {
+  if (!r || !Array.isArray(sharedMaps)) return null;
+  if (r.teamId) return findSharedMap(r.teamId) || null;
+  if (!r.shared) return null;
+  const id = String(r.id);
+  return (
+    sharedMaps.find(
+      m => m.recipeIds.some(x => String(x) === id) || m.folders.some(f => f.recipeIds.some(x => String(x) === id))
+    ) || null
+  );
+}
+
+// Werkvloer (supabase/2026-12-05-werkvloer.sql): de eigenaar zette jou in een keukenteam op "alleen het
+// keukenteam". Dan opent Savour meteen in de recepten van dat team en zie je geen eigen bibliotheek.
+// Iemand met een eigen receptenboek raakt dat nooit kwijt door deze keuze: alleen zonder eigen recepten.
+function werkvloerTeam() {
+  if (werkvloerPreviewId) return (sharedMaps || []).find(m => String(m.id) === String(werkvloerPreviewId)) || null;
+  if (demoMode || !currentUser || (recipes || []).some(r => !r.concept)) return null;
+  return (sharedMaps || []).find(m => m.werkvloer && !m.locked) || null;
+}
+function isWerkvloer() {
+  return !!werkvloerTeam();
+}
+
+// Bekijk als medewerker: de eigenaar (ook in de demo) ziet Savour zoals een werkvloer-account het ziet, met een
+// balk bovenin om terug te gaan. Alleen weergave; er verandert niets aan het team of de rechten.
+// (werkvloerPreviewId staat in js/core/state.js)
+function startWerkvloerPreview(id) {
+  const m = findSharedMap(id);
+  if (!m || !(demoMode || isSharedMapOwner(m))) return;
+  werkvloerPreviewId = String(m.id);
+  refreshSidebar();
+  syncWerkvloerPreviewBar();
+  go('recipes');
+  window.scrollTo(0, 0);
+}
+function stopWerkvloerPreview() {
+  const id = werkvloerPreviewId;
+  werkvloerPreviewId = '';
+  refreshSidebar();
+  syncWerkvloerPreviewBar();
+  if (id && findSharedMap(id)) openShared(id);
+  else go('recipes');
+}
+function syncWerkvloerPreviewBar() {
+  let bar = $('werkvloerPreviewBar');
+  const m = werkvloerPreviewId ? werkvloerTeam() : null;
+  document.body.classList.toggle('savour-werkvloer-preview', !!m);
+  if (!m) return bar?.remove();
+  if (!bar) {
+    bar = document.createElement('div');
+    bar.id = 'werkvloerPreviewBar';
+    bar.className = 'werkvloer-preview-bar';
+    bar.setAttribute('role', 'status');
+    document.body.prepend(bar);
+  }
+  bar.innerHTML = `<span>${icon('users', { size: 16 })}<b>${esc(t('Bekijk als medewerker'))}</b> · ${esc(m.name)}</span><span class="werkvloer-preview-note">${esc(t('Zo ziet een werkvloer-account Savour: alleen bekijken, omrekenen en printen.'))}</span><button type="button" class="btn small gold" onclick="stopWerkvloerPreview()">${esc(t('Terug naar mijn Savour'))}</button>`;
+}
+
+// De recepten van het keukenteam: op de werkvloer is dat "Alle recepten" (js/features/library.js).
+function werkvloerRecipes(m = werkvloerTeam()) {
+  return m ? (m.recipeIds || []).map(rid => findRecipe(rid)).filter(Boolean) : [];
+}
+
+// Schermen die een werkvloer-lid ziet (hetzelfde menu als gewoon Savour, js/features/app-menu.js); toevoegen,
+// bewerken, beheren en Savour Pro openen de recepten van de zaak. Allergenen en Foodcost (ingrediëntenlijst, prijzen)
+// horen bij de eigenaar en zijn er op de werkvloer niet. Geeft true als go() moet stoppen.
+const WERKVLOER_VIEWS = [
+  'recipes',
+  'favorites',
+  'categories',
+  'folders',
+  'shared',
+  'sharedFolderDetail',
+  'detail',
+  'settings',
+  'community',
+  'mep'
+];
+function werkvloerRoute(id) {
+  const m = werkvloerTeam();
+  if (!m) return false;
+  if (WERKVLOER_VIEWS.includes(id) && (id !== 'mep' || teamMepOn(m))) return false;
+  go('recipes');
+  return true;
+}
+
+// Werkvloer aan of uit: body-klasse (css: body.savour-werkvloer verbergt eigen bibliotheek, bewerken en Pro) en
+// de knoppen onderin op de telefoon zoals gewoon Savour: Recepten en Receptenmappen (van de zaak), Keukenteams
+// (het team) en, in plaats van Recept toevoegen, de MEP-lijsten als het team die gebruikt.
+let regularBottomNav = '';
+function syncWerkvloerMode() {
+  const m = werkvloerTeam();
+  document.body.classList.toggle('savour-werkvloer', !!m);
+  const nav = document.querySelector('.mobile-bottom-nav');
+  if (!nav) return;
+  if (!regularBottomNav) regularBottomNav = nav.innerHTML;
+  if (!m) {
+    if (nav.dataset.floor) {
+      nav.innerHTML = regularBottomNav;
+      nav.style.removeProperty('grid-template-columns');
+      delete nav.dataset.floor;
+    }
+    return;
+  }
+  const btn = (action, ico, label) =>
+    `<button type="button" onclick="${action}">${icon(ico, { size: 22 })}<small>${esc(label)}</small></button>`;
+  const items = [
+    btn("go('recipes')", 'book', t('Recepten')),
+    btn("go('folders')", 'folder', t('Mappen')),
+    btn(`openShared('${escJs(m.id)}')`, 'users', t('Keukenteams')),
+    ...(teamMepOn(m) ? [btn("go('mep')", 'list', t('MEP-lijsten'))] : [])
+  ];
+  nav.innerHTML = items.join('');
+  nav.dataset.floor = '1';
+  nav.style.setProperty('grid-template-columns', `repeat(${items.length}, 1fr)`, 'important');
+}
+
+// Werkvloer-accounts horen bij een jaarabonnement Savour Zakelijk 5, 10 of 25 (api/team-invite.js en
+// supabase/2026-12-08-werkvloer-alleen-zakelijk-jaar.sql controleren het echt). In de demo mag alles.
+function hasBusinessYear() {
+  if (demoMode) return true;
+  const team = savourPlan?.team;
+  return !!team?.owner && !!team.active && /_year$/.test(String(team.plan || ''));
+}
+function werkvloerNeedsYearHtml() {
+  return `<p class="muted member-year-note">${esc(t('Werkvloer-accounts horen bij een jaarabonnement Savour Zakelijk 5, 10 of 25.'))} <button type="button" class="kt-link" onclick="closeMemberForm(); openBrigadePlans()">${esc(t('Bekijk Savour Zakelijk'))}</button></p>`;
+}
+
+// Werkvloer: de mappen van het keukenteam als overzicht (scherm Receptenmappen, js/features/folders.js).
+function werkvloerFoldersHtml(m) {
+  const mid = escJs(m.id);
+  const active = (m.folders || []).filter(f => !f.archived);
+  if (!active.length) return `<div class="empty">${esc(t('Nog geen mappen in dit keukenteam.'))}</div>`;
+  return `<div class="kt-folder-grid">${active
+    .map(
+      f =>
+        `<div class="kt-folder-wrap"><button type="button" class="kt-folder" onclick="openSharedFolder('${mid}','${escJs(f.id)}')">${icon('folder', { size: 24 })}<span><b>${esc(f.name)}</b><small>${sharedFolderCount(m, f)} ${esc(t('recepten'))}</small></span></button></div>`
+    )
+    .join('')}</div>`;
+}
+
+// Mappen van je keukenteams, om naast je eigen mappen te tonen (Receptenmappen, menu, telefoonknop). Altijd met de
+// naam van het team erbij, zodat duidelijk is dat de map van het team is. In de volgorde van Instellingen → Menu.
+function teamFolderEntries() {
+  return getOrderedSharedMaps()
+    .filter(m => !m.locked)
+    .flatMap(m => (m.folders || []).filter(f => !f.archived).map(f => ({ m, f })));
+}
+function teamFolderLabel(m) {
+  return `${t('Keukenteam')} · ${m.name}`;
+}
+
+// MEP-lijsten: de eigenaar kan ze per keukenteam uitzetten (teaminstellingen).
+function teamMepOn(m) {
+  return m?.settings?.mep !== false;
+}
+
+// Categorieën van een keukenteam (supabase/2026-12-06-keukenteam-categorieen.sql): de lijst van de eigenaar
+// (settings.categories) plus wat al bij een recept van het team staat, op alfabet.
+// Alle categorieën van een teamrecept (de eerste is de hoofdcategorie, teamCategory). Zonder de SQL van
+// 2026-12-07 alleen teamCategory.
+function recipeTeamCats(r) {
+  if (!r) return [];
+  const list = r.teamCategoryList?.length ? r.teamCategoryList : r.teamCategory ? [r.teamCategory] : [];
+  return [...new Set(list)];
+}
+
+function teamCategories(m) {
+  if (!m) return [];
+  const used = (m.recipeIds || []).flatMap(rid => recipeTeamCats(findRecipe(rid)));
+  return [...new Set([...(m.settings?.categories || []), ...used])].sort((a, b) =>
+    a.localeCompare(b, 'nl', { sensitivity: 'base' })
+  );
+}
+
+// Teaminstellingen: de categorieën beheren (alleen de eigenaar; RLS op shared_maps).
+function teamCategoriesHtml(m) {
+  const mid = escJs(m.id);
+  const cats = teamCategories(m);
+  const n = c => (m.recipeIds || []).filter(rid => recipeTeamCats(findRecipe(rid)).includes(c)).length;
+  return `<div class="team-setting team-setting-wide"><div><b>${esc(t('Categorieën'))}</b><span class="muted">${esc(t('De categorieën van dit keukenteam. Wie recepten bewerkt, kiest er een in de editor; iedereen kan erop filteren.'))}</span><div class="team-cat-list">${cats
+    .map(
+      c =>
+        `<div class="team-cat"><span><b>${esc(c)}</b><small class="muted">${esc(n(c) === 1 ? t('1 recept') : `${n(c)} ${t('recepten')}`)}</small></span><span><button type="button" class="btn small" onclick="renameTeamCategory('${mid}','${escJs(c)}')">${esc(t('Naam wijzigen'))}</button><button type="button" class="btn small" onclick="removeTeamCategory('${mid}','${escJs(c)}')">${esc(t('Verwijderen'))}</button></span></div>`
+    )
+    .join(
+      ''
+    )}</div><button type="button" class="btn" onclick="addTeamCategory('${mid}')">＋ ${esc(t('Categorie toevoegen'))}</button></div></div>`;
+}
+
+async function saveTeamCategoryList(m, list) {
+  const clean = [...new Set(list.map(c => String(c).trim()).filter(Boolean))].slice(0, 200);
+  await setTeamSetting(m.id, 'categories', clean);
+}
+
+async function addTeamCategory(mapId) {
+  const m = findSharedMap(mapId);
+  if (!m || !canManageShared(m)) return;
+  const name = ((await askText(t('Naam van de nieuwe categorie'), '', { confirmLabel: t('Toevoegen') })) || '')
+    .trim()
+    .slice(0, 60);
+  if (!name) return;
+  if (teamCategories(m).some(c => c.toLowerCase() === name.toLowerCase())) return toast(t('Deze categorie bestaat al'));
+  await saveTeamCategoryList(m, [...(m.settings?.categories || []), name]);
+  renderTeamSettings(mapId);
+}
+
+// Naam wijzigen: ook bij elk recept van het team met deze categorie (de kok ziet hoeveel).
+async function renameTeamCategory(mapId, oldName) {
+  const m = findSharedMap(mapId);
+  if (!m || !canManageShared(m)) return;
+  const next = ((await askText(t('Nieuwe naam voor deze categorie'), oldName)) || '').trim().slice(0, 60);
+  if (!next || next === oldName) return;
+  if (!(await setTeamRecipeCategory(m, oldName, next))) return;
+  await saveTeamCategoryList(m, (m.settings?.categories || []).map(c => (c === oldName ? next : c)).concat(next));
+  renderTeamSettings(mapId);
+  if (currentShared) renderTeamLibrary();
+}
+
+// Verwijderen: de categorie gaat van de lijst en van de recepten; de recepten zelf blijven staan.
+async function removeTeamCategory(mapId, name) {
+  const m = findSharedMap(mapId);
+  if (!m || !canManageShared(m)) return;
+  const n = (m.recipeIds || []).filter(rid => recipeTeamCats(findRecipe(rid)).includes(name)).length;
+  const ok = await askConfirm(
+    n
+      ? `${t('Categorie verwijderen?')}\n\n${name}: ${n} ${t('recepten')}. ${t('De recepten blijven staan, alleen zonder categorie.')}`
+      : `${t('Categorie verwijderen?')}\n\n${name}`,
+    { confirmLabel: t('Verwijderen') }
+  );
+  if (!ok) return;
+  if (n && !(await setTeamRecipeCategory(m, name, null))) return;
+  await saveTeamCategoryList(
+    m,
+    (m.settings?.categories || []).filter(c => c !== name)
+  );
+  renderTeamSettings(mapId);
+}
+
+// Categorie oldName bij alle teamrecepten vervangen door next (null = categorie eraf). Een recept met meer
+// categorieën houdt de andere; team_category blijft de eerste van de lijst.
+async function setTeamRecipeCategory(m, oldName, next) {
+  const hits = (m.recipeIds || []).map(rid => findRecipe(rid)).filter(r => recipeTeamCats(r).includes(oldName));
+  if (!hits.length) return true;
+  const changes = hits.map(r => {
+    const list = [
+      ...new Set(
+        recipeTeamCats(r)
+          .map(c => (c === oldName ? next : c))
+          .filter(Boolean)
+      )
+    ];
+    return { r, list };
+  });
+  if (!demoMode) {
+    let failed = null;
+    if (teamCategoryListReady) {
+      // Per recept, want elk recept kan een andere lijst hebben (tien tegelijk).
+      for (let i = 0; i < changes.length && !failed; i += 10) {
+        const results = await Promise.all(
+          changes.slice(i, i + 10).map(({ r, list }) =>
+            supabaseClient
+              .from('recipes')
+              .update({ team_category: list[0] || null, team_categories: list.length ? list : null })
+              .eq('id', r.id)
+              .eq('team_id', m.id)
+          )
+        );
+        failed = results.find(x => x.error)?.error || null;
+      }
+    } else {
+      ({ error: failed } = await supabaseClient
+        .from('recipes')
+        .update({ team_category: next })
+        .eq('team_id', m.id)
+        .eq('team_category', oldName));
+    }
+    if (failed) {
+      console.warn(failed);
+      toast(t('Opslaan lukte niet. Probeer het later opnieuw.'));
+      return false;
+    }
+  }
+  changes.forEach(({ r, list }) => {
+    r.teamCategory = list[0] || '';
+    r.teamCategoryList = list;
+  });
+  return true;
+}
+
+// Teamscherm: filteren op categorie.
+function filterTeamCategory(name) {
+  window.sharedCategoryFilter = name || '';
+  renderShared(currentShared);
 }
 
 function canManageShared(m) {
@@ -319,36 +619,158 @@ function closeSharedFolderModal() {
   $('newSharedFolderModal').classList.remove('open');
 }
 
+// Foto bovenaan het keukenteam. Na het kiezen opent een venster met het kader zoals de foto bovenaan staat: de
+// eigenaar sleept de foto op de juiste plek en maakt hem eventueel groter. Plek en grootte staan in
+// shared_maps.settings.photoPos; dezelfde foto staat op de werkvloer boven de recepten en de mappen.
 async function saveSharedPhoto(mapId, input) {
-  if (!currentUser || !input?.files?.[0]) return;
-  const m = sharedMaps.find(x => String(x.id) === String(mapId));
-  if (!m || String(m.ownerId) !== String(currentUser.id)) {
+  if ((!currentUser && !demoMode) || !input?.files?.[0]) return;
+  const m = findSharedMap(mapId);
+  if (!m || !(demoMode || isSharedMapOwner(m))) {
     toast(t('Je hebt geen rechten om de foto te wijzigen'));
     return;
   }
-  // Verkleind tot max. 2000px JPEG, zodat de foto de database niet onnodig zwaar maakt.
+  // Verkleind tot max. 1600px JPEG, zodat de foto de database niet onnodig zwaar maakt.
   let photo;
   try {
     photo = await compressPhoto(input.files[0], 1600);
   } catch {
     toast(t('Foto kon niet worden gelezen'));
+    return;
+  } finally {
     input.value = '';
+  }
+  openTeamPhotoEditor(mapId, photo, true);
+}
+
+function teamPhotoPos(m) {
+  const p = m?.settings?.photoPos || {};
+  const num = (v, lo, hi, d) => (Number.isFinite(Number(v)) ? Math.min(hi, Math.max(lo, Number(v))) : d);
+  return { x: num(p.x, 0, 100, 50), y: num(p.y, 0, 100, 55), zoom: num(p.zoom, 100, 250, 100) };
+}
+
+// Het venster: zelfde kader als de fotoband (foto rechts, titel links), slepen en een schuif voor de grootte.
+let teamPhotoDraft = null;
+function openTeamPhotoEditor(mapId, photo, isNew = false) {
+  const m = findSharedMap(mapId);
+  if (!m || !photo) return;
+  teamPhotoDraft = { mapId: String(m.id), photo, isNew, pos: isNew ? { x: 50, y: 55, zoom: 100 } : teamPhotoPos(m) };
+  $('teamPhotoEditor')?.remove();
+  document.body.insertAdjacentHTML(
+    'beforeend',
+    `<div class="modal sv-dialog open" id="teamPhotoEditor" role="dialog" aria-modal="true" aria-labelledby="teamPhotoTitle"><div class="sv-dialog-box team-photo-box"><button type="button" class="sv-dialog-close" onclick="closeTeamPhotoEditor()" aria-label="${esc(t('Sluiten'))}" title="${esc(t('Sluiten'))}">×</button><h2 class="sv-dialog-title" id="teamPhotoTitle">${esc(t('Foto bovenaan het keukenteam'))}</h2><p class="sv-dialog-text">${esc(t('Sleep de foto naar de juiste plek. Zo staat hij bovenaan het keukenteam en bij je medewerkers boven de recepten.'))}</p><div class="team-photo-frame" id="teamPhotoFrame"><div class="team-photo-frame-text"><span>${esc(t('Keukenteam'))}</span><b translate="no">${esc(m.name)}</b></div></div><label class="team-photo-zoom"><span>${esc(t('Grootte'))}</span><input type="range" min="100" max="250" value="${teamPhotoDraft.pos.zoom}" oninput="setTeamPhotoZoom(this.value)"></label><div class="sv-dialog-actions"><button type="button" class="btn" onclick="centerTeamPhoto()">${esc(t('In het midden'))}</button><button type="button" class="btn" onclick="closeTeamPhotoEditor()">${esc(t('Annuleren'))}</button><button type="button" class="btn gold" onclick="saveTeamPhoto()">${esc(t('Opslaan'))}</button></div></div></div>`
+  );
+  const frame = $('teamPhotoFrame');
+  frame.style.setProperty('--view-photo', `url("${String(photo).replace(/["\\]/g, '')}")`);
+  drawTeamPhotoDraft();
+  // Slepen met muis of vinger. Hoe ver de foto meeschuift hangt af van hoeveel er buiten het kader valt.
+  const img = new Image();
+  img.src = photo;
+  let start = null;
+  frame.addEventListener('pointerdown', e => {
+    start = { x: e.clientX, y: e.clientY, pos: { ...teamPhotoDraft.pos } };
+    frame.setPointerCapture(e.pointerId);
+    frame.classList.add('is-dragging');
+  });
+  frame.addEventListener('pointermove', e => {
+    if (!start || !img.naturalWidth) return;
+    const area = frame.getBoundingClientRect();
+    const aw = area.width * 0.62 + 24;
+    const ah = area.height + 24;
+    const scale = Math.max(aw / img.naturalWidth, ah / img.naturalHeight);
+    const z = start.pos.zoom / 100;
+    const overX = Math.max(1, img.naturalWidth * scale - aw);
+    const overY = Math.max(1, img.naturalHeight * scale - ah);
+    const clamp = v => Math.min(100, Math.max(0, Math.round(v)));
+    teamPhotoDraft.pos.x = clamp(start.pos.x - ((e.clientX - start.x) / overX / z) * 100);
+    teamPhotoDraft.pos.y = clamp(start.pos.y - ((e.clientY - start.y) / overY / z) * 100);
+    drawTeamPhotoDraft();
+  });
+  const stop = () => {
+    start = null;
+    frame.classList.remove('is-dragging');
+  };
+  frame.addEventListener('pointerup', stop);
+  frame.addEventListener('pointercancel', stop);
+}
+function drawTeamPhotoDraft() {
+  const frame = $('teamPhotoFrame');
+  if (frame && teamPhotoDraft) setPhotoPosVars(frame, teamPhotoDraft.pos);
+}
+// De plek en grootte als CSS-variabelen op een fotoband (css/components.css, .photo-band::before).
+function setPhotoPosVars(el, pos) {
+  if (!el) return;
+  if (!pos) {
+    el.style.removeProperty('--view-photo-pos');
+    el.style.removeProperty('--view-photo-zoom');
     return;
   }
-  const { error } = await supabaseClient
-    .from('shared_maps')
-    .update({ photo_url: photo })
-    .eq('id', mapId)
-    .eq('owner_id', currentUser.id);
-  if (error) {
-    console.error('saveSharedPhoto', error);
-    toast(error.message || t('Foto kon niet worden opgeslagen'));
-    return;
+  el.style.setProperty('--view-photo-pos', `${pos.x}% ${pos.y}%`);
+  el.style.setProperty('--view-photo-zoom', String(pos.zoom / 100));
+}
+function setTeamPhotoZoom(value) {
+  if (!teamPhotoDraft) return;
+  teamPhotoDraft.pos.zoom = Number(value) || 100;
+  drawTeamPhotoDraft();
+}
+function centerTeamPhoto() {
+  if (!teamPhotoDraft) return;
+  teamPhotoDraft.pos.x = 50;
+  teamPhotoDraft.pos.y = 50;
+  drawTeamPhotoDraft();
+}
+function closeTeamPhotoEditor() {
+  teamPhotoDraft = null;
+  $('teamPhotoEditor')?.remove();
+}
+async function saveTeamPhoto() {
+  const d = teamPhotoDraft;
+  const m = d && findSharedMap(d.mapId);
+  if (!m) return closeTeamPhotoEditor();
+  // Konden de instellingen niet worden gelezen, dan zou bewaren de andere instellingen wissen.
+  if (!demoMode && m.settingsLoaded === false) return toast(t('Opslaan lukte niet. Probeer het later opnieuw.'));
+  const settings = { ...(m.settings || {}), photoPos: d.pos };
+  const patch = { settings };
+  if (d.isNew) patch.photo_url = d.photo;
+  if (!demoMode) {
+    const { error } = await supabaseClient
+      .from('shared_maps')
+      .update(patch)
+      .eq('id', m.id)
+      .eq('owner_id', currentUser.id);
+    if (error) {
+      console.error('saveTeamPhoto', error);
+      return toast(error.message || t('Foto kon niet worden opgeslagen'));
+    }
   }
-  await loadDatabaseState();
-  currentShared = String(mapId);
-  renderShared(mapId);
+  m.settings = settings;
+  if (d.isNew) m.photo = d.photo;
+  closeTeamPhotoEditor();
+  currentShared = String(m.id);
+  renderShared(m.id);
   toast(t('Foto opgeslagen'));
+}
+
+// Werkvloer: de foto van het keukenteam bovenaan "Alle recepten", met een korte uitleg (js/features/library.js).
+function renderWerkvloerHead(floor) {
+  const head = document.querySelector('#recipes .recipe-page-head');
+  if (!head) return;
+  let intro = $('werkvloerIntro');
+  head.classList.toggle('werkvloer-head', !!floor);
+  head.classList.toggle('team-photo-head', !!floor?.photo);
+  if (!floor || !floor.photo) {
+    head.style.removeProperty('--view-photo');
+    setPhotoPosVars(head, null);
+  } else {
+    setViewPhoto(head, 'werkvloer', floor.photo, teamPhotoPos(floor));
+  }
+  if (!floor) return intro?.remove();
+  if (!intro) {
+    intro = document.createElement('p');
+    intro.id = 'werkvloerIntro';
+    intro.className = 'muted werkvloer-intro';
+    $('recipeCount')?.after(intro);
+  }
+  intro.textContent = t('Hier staan alle recepten van de zaak. Zoek op naam of kies een categorie.');
 }
 
 function openSharedFolder(mapId, folderId) {
@@ -368,7 +790,7 @@ function showTeamTab(tab) {
   window.scrollTo?.(0, 0);
 }
 
-// Teamabonnement (Team 5/10/25) van de eigenaar, als het bij dit keukenteam hoort.
+// Savour Zakelijk (Zakelijk 5/10/25) van de eigenaar, als het bij dit keukenteam hoort.
 function teamBrigade(m) {
   const t = savourPlan.team;
   if (!t?.owner || !isSharedMapOwner(m)) return null;
@@ -378,7 +800,8 @@ function teamBrigade(m) {
   // Pro-plekken tellen alleen voor mensen die echt in dit keukenteam zitten.
   const inTeam = new Set((m.members || []).map(x => String(x.email || '').toLowerCase()).filter(Boolean));
   const pro = new Set((t.members || []).map(e => String(e).toLowerCase()).filter(e => !linked || inTeam.has(e)));
-  return { plan: t, linked, elsewhere, active: !!t.active, seats: t.seats || 0, used: pro.size + 1, pro };
+  // Bezette plekken: het getal uit de database (teamSeatsUsed in js/features/pro.js).
+  return { plan: t, linked, elsewhere, active: !!t.active, seats: t.seats || 0, used: teamSeatsUsed(t), pro };
 }
 
 // Zoeken in titel en ingrediënten, zonder op hoofdletters of accenten te letten.
@@ -398,7 +821,11 @@ function teamLibraryList(m) {
     .toLowerCase()
     .trim();
   const searched = q ? base.filter(r => q.split(/\s+/).every(w => teamSearchText(r).includes(w))) : base;
-  return filterRecipesByLetter(searched, window.sharedAlphabet);
+  const cat = window.sharedCategoryFilter;
+  return filterRecipesByLetter(
+    cat ? searched.filter(r => recipeTeamCats(r).includes(cat)) : searched,
+    window.sharedAlphabet
+  );
 }
 
 // Alleen de lijst opnieuw tekenen, zodat het zoekveld de focus houdt tijdens het typen.
@@ -408,7 +835,8 @@ function renderTeamLibrary() {
   if (!m || !host) return;
   const all = (m.recipeIds || []).map(rid => findRecipe(rid)).filter(Boolean);
   const list = teamLibraryList(m);
-  const filtering = window.sharedSearch || window.sharedAlphabet || window.sharedFolderFilter;
+  const filtering =
+    window.sharedSearch || window.sharedAlphabet || window.sharedFolderFilter || window.sharedCategoryFilter;
   $('ktLibCount').textContent = filtering ? `${list.length} van ${all.length} recepten` : `${all.length} recepten`;
   host.innerHTML = list.length
     ? '<div class="savour-v13-list">' +
@@ -445,12 +873,16 @@ function renderShared(id) {
     return;
   }
   const canEdit = canEditShared(m);
-  const isOwner = isSharedMapOwner(m);
+  // Bekijk als medewerker: de eigenaar ziet het team zoals de werkvloer, zonder Brigade en Instellingen.
+  const preview = String(werkvloerPreviewId) === String(m.id);
+  const isOwner = isSharedMapOwner(m) && !preview;
+  const floor = !!m.werkvloer || preview;
   const mid = escJs(m.id);
   if (!['home', 'brigade', 'instellingen'].includes(currentTeamTab)) currentTeamTab = 'home';
+  if (floor) currentTeamTab = 'home';
   if (currentTeamTab === 'instellingen' && !isOwner) currentTeamTab = 'home';
-  if (window.sharedFolderFilter && !m.folders.some(f => String(f.id) === String(window.sharedFolderFilter)))
-    window.sharedFolderFilter = '';
+  // Mappen openen als eigen pagina (kaartjes boven de lijst); de lijst zelf filtert niet meer op een map.
+  window.sharedFolderFilter = '';
   $('sharedTitle').textContent = m.name;
   const photoInput = `<input type="file" accept="image/*" onchange="saveSharedPhoto('${mid}',this)" style="display:none">`;
 
@@ -468,9 +900,14 @@ function renderShared(id) {
   const active = (m.folders || []).filter(f => !f.archived);
   const archived = (m.folders || []).filter(f => f.archived);
   const actions =
-    `<button class="btn compact-action kt-tool" onclick="showTeamTab('brigade')" aria-label="Brigade" title="Brigade">${icon('users')}<span>Brigade</span></button>` +
+    (floor
+      ? ''
+      : `<button class="btn compact-action kt-tool" onclick="showTeamTab('brigade')" aria-label="Brigade" title="Brigade">${icon('users')}<span>Brigade</span></button>`) +
     (all.length
       ? `<button class="btn compact-action kt-tool" onclick="printSharedMap('${mid}')" aria-label="Printen" title="Printen">${icon('print')}<span>Printen</span></button>`
+      : '') +
+    (isOwner && !floor
+      ? `<button class="btn compact-action kt-tool" onclick="startWerkvloerPreview('${mid}')" aria-label="${esc(t('Bekijk als medewerker'))}" title="${esc(t('Bekijk als medewerker'))}">${icon('eye')}<span>${esc(t('Als medewerker'))}</span></button>`
       : '') +
     (isOwner
       ? `<button class="btn compact-action kt-tool" onclick="showTeamTab('instellingen')" aria-label="Instellingen" title="Instellingen">${icon('settings')}<span>Instellingen</span></button>`
@@ -479,30 +916,51 @@ function renderShared(id) {
       ? `<button class="btn compact-action kt-tool kt-new-folder-phone" onclick="newSharedFolder('${mid}')" aria-label="Receptenmap toevoegen" title="Receptenmap toevoegen">${icon('folderPlus')}<span>Nieuwe map</span></button><button class="btn gold compact-action kt-add-desktop" onclick="openSharedRecipePicker('${mid}')">＋<span>Recept toevoegen</span></button>`
       : '');
 
-  const folderTile = f =>
-    `<div class="kt-folder-wrap"><button type="button" class="kt-folder" onclick="openSharedFolder('${mid}','${escJs(f.id)}')"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><span><b>${esc(f.name)}</b><small>${sharedFolderCount(m, f)} recepten</small></span></button>${sharedFolderCount(m, f) ? `<button type="button" class="kt-folder-print" title="Map printen" aria-label="Map printen" onclick="printSharedFolder('${mid}','${escJs(f.id)}')">${icon('print', { size: 18 })}</button>` : ''}</div>`;
-  const folders =
-    `<section class="kt-folders" aria-label="Mappen"><div class="kt-section-head"><h2>Mappen</h2><div class="kt-section-links">${canEdit ? `<button type="button" class="kt-link kt-new-folder" onclick="newSharedFolder('${mid}')">＋ Receptenmap toevoegen</button>` : ''}${canEdit && m.folders.length && sharedFoldersManageable ? `<button type="button" class="kt-link" onclick="openSharedFolderManage('${mid}')">Mappen beheren</button>` : ''}</div></div>` +
-    (active.length || canEdit
-      ? `<div class="kt-folder-grid">${active.map(folderTile).join('')}${canEdit && !active.length ? `<button type="button" class="kt-folder is-new" onclick="newSharedFolder('${mid}')"><span class="kt-plus" aria-hidden="true">＋</span><span><b>Receptenmap toevoegen</b><small>Bijv. per partie of menu</small></span></button>` : ''}</div>`
-      : '<p class="muted">Nog geen mappen in dit keukenteam.</p>') +
-    (archived.length
-      ? `<details class="shared-folder-archive"><summary>Archief (${archived.length})</summary><div class="shared-folder-list">${archived.map(f => sharedFolderCard(m, f)).join('')}</div></details>`
+  // Mappen als kaartjes (map-icoon, naam, aantal) in een eigen rij "Mappen", zodat ze niet op de categorie-knopjes
+  // lijken: een categorie filtert de lijst, een map opent als eigen pagina (openSharedFolder, met printen en terug).
+  const folderLinks =
+    (canEdit
+      ? `<button type="button" class="kt-link kt-new-folder" onclick="newSharedFolder('${mid}')">＋ ${esc(t('Receptenmap toevoegen'))}</button>`
       : '') +
-    '</section>';
+    (canEdit && m.folders.length && sharedFoldersManageable
+      ? `<button type="button" class="kt-link" onclick="openSharedFolderManage('${mid}')">${esc(t('Mappen beheren'))}</button>`
+      : '');
+  const archive = archived.length
+    ? `<details class="shared-folder-archive"><summary>Archief (${archived.length})</summary><div class="shared-folder-list">${archived.map(f => sharedFolderCard(m, f)).join('')}</div></details>`
+    : '';
 
-  const chips = active.length
-    ? `<div class="kt-chips" role="group" aria-label="Filter op map"><button type="button" class="${window.sharedFolderFilter ? '' : 'is-on'}" onclick="filterTeamFolder('')">Alles</button>${active
+  // Rechts in dezelfde rij: de MEP-lijsten van het team als kaartjes in dezelfde stijl (js/features/mep.js,
+  // renderTeamMep), zodat koks ze makkelijk vinden.
+  const mepCol = teamMepOn(m) ? teamMepHtml(m) : '';
+  const folderCol =
+    active.length || folderLinks
+      ? `<div class="kt-folders-col" role="group" aria-label="${esc(t('Mappen'))}"><div class="kt-folders-head"><span class="kt-folders-title">${esc(t('Mappen'))}</span>${folderLinks ? `<span class="kt-chip-links">${folderLinks}</span>` : ''}</div>${
+          active.length
+            ? `<div class="kt-folder-strip">${active
+                .map(
+                  f =>
+                    `<button type="button" class="kt-folder-card" onclick="openSharedFolder('${mid}','${escJs(f.id)}')">${icon('folder', { size: 20 })}<span><b>${esc(f.name)}</b><small>${sharedFolderCount(m, f)} ${esc(t('recepten'))}</small></span></button>`
+                )
+                .join('')}</div>`
+            : ''
+        }</div>`
+      : '';
+  const chips = (folderCol || mepCol ? `<div class="kt-folders">${folderCol}${mepCol}</div>` : '') + archive;
+  const cats = teamCategories(m);
+  if (window.sharedCategoryFilter && !cats.includes(window.sharedCategoryFilter)) window.sharedCategoryFilter = '';
+  const catChips = cats.length
+    ? `<div class="kt-chips kt-cat-chips" role="group" aria-label="${esc(t('Categorieën'))}"><button type="button" class="${window.sharedCategoryFilter ? '' : 'is-on'}" onclick="filterTeamCategory('')">${esc(t('Alle categorieën'))}</button>${cats
         .map(
-          f =>
-            `<button type="button" class="${String(window.sharedFolderFilter) === String(f.id) ? 'is-on' : ''}" onclick="filterTeamFolder('${escJs(f.id)}')">${esc(f.name)}</button>`
+          c =>
+            `<button type="button" class="${window.sharedCategoryFilter === c ? 'is-on' : ''}" onclick="filterTeamCategory('${escJs(c)}')">${icon('tag', { size: 13 })}${esc(c)}</button>`
         )
         .join('')}</div>`
     : '';
   const library =
-    `<section class="kt-library" aria-label="Receptenbibliotheek"><div class="kt-section-head"><h2>Receptenbibliotheek</h2><span class="muted" id="ktLibCount"></span></div>` +
+    `<section class="kt-library" aria-label="Receptenbibliotheek"><div class="kt-section-head kt-lib-head"><h2>Receptenbibliotheek</h2><div class="kt-lib-side"><span class="muted" id="ktLibCount"></span></div></div>` +
     `<label class="kt-search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input type="search" id="ktSearch" placeholder="Zoek in ${all.length} recepten" aria-label="Zoek in de receptenbibliotheek" value="${esc(window.sharedSearch || '')}" oninput="filterTeamSearch(this.value)"></label>` +
     chips +
+    catChips +
     (canEdit
       ? `<button class="btn gold kt-add-phone" onclick="openSharedRecipePicker('${mid}')">＋ Recept toevoegen</button>`
       : '') +
@@ -510,23 +968,26 @@ function renderShared(id) {
     '<div id="ktLibList"></div></section>';
 
   $('sharedWrap').innerHTML =
-    `${teamTrialBanner(m)}<div class="panel team-page kt"><div class="folder-detail-head shared-main-head kt-head"><div><div class="eyebrow shared-eyebrow">Keukenteam ${helpButton('shared')}</div><h1>${esc(m.name)}</h1><p class="muted kt-sub">Eén receptenboek voor de hele brigade.</p></div><div class="shared-map-actions kt-actions">${actions}</div></div>` +
-    sharedProNoticeHtml(m) +
-    `<div class="kt-overview">${folders}</div>` +
-    // MEP-lijsten van dit team (js/features/mep.js): per post hoeveel er vandaag klaar staat.
-    teamMepHtml(m) +
+    `${teamTrialBanner(m)}<div class="panel team-page kt"><div class="folder-detail-head shared-main-head kt-head"><div><div class="eyebrow shared-eyebrow">${floor ? esc(t('Receptenmappen')) : `Keukenteam ${helpButton('shared')}`}</div><h1>${esc(m.name)}</h1><p class="muted kt-sub">${floor ? esc(t('Alle recepten van de zaak. Bekijken, omrekenen, printen en delen.')) : 'Eén receptenboek voor de hele brigade.'}</p></div><div class="shared-map-actions kt-actions">${actions}</div></div>` +
+    (floor ? '' : sharedProNoticeHtml(m)) +
     library +
-    (isOwner
+    (isOwner || floor
       ? ''
       : `<div class="kt-foot"><button type="button" class="kt-link" onclick="leaveSharedMap('${mid}')">Keukenteam verlaten</button></div>`) +
     '</div>';
   renderTeamLibrary();
-  renderTeamMep(m);
+  if (teamMepOn(m)) renderTeamMep(m);
   // Fotoband met de eigen foto van het keukenteam (of een keukenfoto).
-  setViewPhoto(document.querySelector('#sharedWrap .shared-main-head'), 'gedeeld:' + m.id, m.photo);
+  setViewPhoto(
+    document.querySelector('#sharedWrap .shared-main-head'),
+    'gedeeld:' + m.id,
+    m.photo,
+    m.photo && teamPhotoPos(m)
+  );
+  document.querySelector('#sharedWrap .shared-main-head')?.classList.toggle('team-photo-head', floor && !!m.photo);
 }
 
-// Team: wie er in het keukenteam zit, met rol en (bij een teamabonnement) Pro.
+// Team: wie er in het keukenteam zit, met rol en (bij Savour Zakelijk) Pro.
 function teamBrigadeHtml(m) {
   const mid = escJs(m.id);
   const isOwner = isSharedMapOwner(m);
@@ -535,38 +996,44 @@ function teamBrigadeHtml(m) {
   const members = (m.members || [])
     .map((x, i) => {
       const owner = x.role === 'owner' || String(x.userId) === String(m.ownerId);
-      const hasPro = proOn && (owner || b.pro.has(String(x.email || '').toLowerCase()));
+      // Werkvloer heeft altijd Pro via de zaak (savour_paid_pro) en telt mee als plek (teamBrigade).
+      const floorPro = !owner && !!x.werkvloer;
+      const hasPro = floorPro || (proOn && (owner || b.pro.has(String(x.email || '').toLowerCase())));
       const proControl =
-        proOn && isOwner && !owner && x.email
+        proOn && isOwner && !owner && !floorPro && x.email
           ? hasPro
             ? `<button class="btn small" onclick="takeBrigadePro('${mid}','${escJs(x.email)}')">Pro-plek vrijgeven</button>`
             : b.used < b.seats
               ? `<button class="btn small gold" onclick="giveBrigadePro('${mid}','${escJs(x.email)}')">Pro geven</button>`
               : ''
           : '';
+      const editLogin =
+        isOwner && !owner
+          ? `<button class="btn small" onclick="editMemberLogin('${mid}','${escJs(x.userId)}')">${esc(t('Gegevens wijzigen'))}</button>`
+          : '';
       const remove =
         isOwner && !owner
           ? `<button class="btn small" onclick="removeSharedMember('${mid}','${escJs(x.userId)}')">Verwijderen</button>`
           : '';
-      return `<div class="member"><div><b>${esc(x.name)}</b><small class="muted member-sub">${esc(x.email || memberRoleLabel(m, x))}${hasPro ? ' · Pro' : ''}</small></div><div class="member-actions">${memberRoleControl(m, x, i)}${proControl}${remove}</div></div>`;
+      return `<div class="member"><div><b>${esc(x.name)}</b><small class="muted member-sub">${esc(memberLoginLabel(x.email) || memberRoleLabel(m, x))}${hasPro ? (floorPro ? ` · ${esc(t('Pro via de zaak'))}` : ' · Pro') : ''}</small></div><div class="member-actions">${memberRoleControl(m, x, i)}${proControl}${editLogin}${remove}</div></div>`;
     })
     .join('');
   let proBlock = '';
   if (isOwner && proOn)
-    proBlock = `<div class="team-seats"><div><b>Team ${esc(b.seats)}</b><span class="muted">${esc(b.used)} van ${esc(b.seats)} plekken met Pro (jij telt mee)</span></div><div class="team-seats-bar"><i style="width:${Math.min(100, Math.round((b.used / b.seats) * 100))}%"></i></div></div>`;
+    proBlock = `<div class="team-seats"><div><b>Zakelijk ${esc(b.seats)}</b><span class="muted">${esc(b.used)} van ${esc(b.seats)} plekken met Pro (jij en de werkvloer tellen mee)</span></div><div class="team-seats-bar"><i style="width:${Math.min(100, Math.round((b.used / b.seats) * 100))}%"></i></div></div>`;
   else if (isOwner && b?.active && b.elsewhere)
-    proBlock = `<div class="team-seats"><div><b>Je Team ${esc(b.seats)} hoort bij ${esc(b.elsewhere.name)}</b><span class="muted">Een teamabonnement hoort bij één keukenteam. Wil je ook hier Pro voor iedereen, neem dan een tweede abonnement of verwijder eerst dat keukenteam.</span></div><button class="btn" onclick="openTeamNav()">Naar ${esc(b.elsewhere.name)}</button></div>`;
+    proBlock = `<div class="team-seats"><div><b>Je Zakelijk ${esc(b.seats)} hoort bij ${esc(b.elsewhere.name)}</b><span class="muted">Savour Zakelijk hoort bij één keukenteam. Wil je ook hier Pro voor iedereen, neem dan een tweede abonnement of verwijder eerst dat keukenteam.</span></div><button class="btn" onclick="openTeamNav()">Naar ${esc(b.elsewhere.name)}</button></div>`;
   else if (isOwner && b?.active && !b.linked)
-    proBlock = `<div class="team-seats"><div><b>Je hebt Team ${esc(b.seats)}</b><span class="muted">Koppel het aan dit keukenteam, dan krijgt je team hier Pro.</span></div><button class="btn gold" onclick="linkBrigade('${mid}')">Koppelen aan ${esc(m.name)}</button></div>`;
+    proBlock = `<div class="team-seats"><div><b>Je hebt Zakelijk ${esc(b.seats)}</b><span class="muted">Koppel het aan dit keukenteam, dan krijgt je team hier Pro.</span></div><button class="btn gold" onclick="linkBrigade('${mid}')">Koppelen aan ${esc(m.name)}</button></div>`;
   else if (isOwner && b && !b.active)
-    proBlock = `<div class="team-seats"><div><b>Je Team ${esc(b.seats)} is gestopt</b><span class="muted">Je team heeft geen Pro meer via dit abonnement. Je eigen recepten en dit keukenteam blijven gewoon staan.</span></div><button class="btn gold" onclick="openBrigadePlans()">Team opnieuw nemen</button></div>`;
+    proBlock = `<div class="team-seats"><div><b>Je Zakelijk ${esc(b.seats)} is gestopt</b><span class="muted">Je team heeft geen Pro meer via dit abonnement. Je eigen recepten en dit keukenteam blijven gewoon staan.</span></div><button class="btn gold" onclick="openBrigadePlans()">Savour Zakelijk opnieuw nemen</button></div>`;
   else if (isOwner)
-    proBlock = `<div class="team-seats"><div><b>Pro voor je hele team</b><span class="muted">${isPro() ? 'Jij hebt Savour Pro. ' : ''}Met Team 5, 10 of 25 krijgt iedereen in dit keukenteam Savour Pro: onbeperkt recepten en AI voor kladjes.</span></div><button class="btn gold" onclick="openBrigadePlans()">Team kiezen</button></div>`;
+    proBlock = `<div class="team-seats"><div><b>Pro voor je hele team</b><span class="muted">${isPro() ? 'Jij hebt Savour Pro. ' : ''}Met Savour Zakelijk 5, 10 of 25 krijgt iedereen in dit keukenteam Savour Pro: onbeperkt recepten en AI voor kladjes.</span></div><button class="btn gold" onclick="openBrigadePlans()">Savour Zakelijk kiezen</button></div>`;
   return (
     proBlock +
     `<div class="team-members">${members}</div>` +
     (isOwner
-      ? `<button class="btn gold" style="margin-top:12px" onclick="inviteShared('${mid}')">＋ Iemand uitnodigen</button>`
+      ? `<div class="team-member-add"><button class="btn gold" onclick="createTeamMember('${mid}')">＋ ${esc(t('Medewerker aanmaken'))}</button><button class="btn" onclick="inviteShared('${mid}')">＋ Iemand uitnodigen</button><button class="btn" onclick="startWerkvloerPreview('${mid}')">${icon('eye', { size: 16 })} ${esc(t('Bekijk als medewerker'))}</button></div><p class="muted team-rights">${esc(t('Medewerker aanmaken: met een eigen e-mailadres of alleen een inlognaam. Het wachtwoord kies jij meteen, of de medewerker zelf via de mail. Kies Werkvloer voor iemand die alleen de recepten van de zaak hoeft te zien.'))}</p>`
       : `<button class="btn" style="margin-top:12px" onclick="leaveSharedMap('${mid}')">Keukenteam verlaten</button>`) +
     `<p class="muted team-rights">${SHARED_RIGHTS_TEXT}</p>`
   );
@@ -578,41 +1045,80 @@ function teamSettingsHtml(m, photoInput) {
   return (
     `<div class="team-settings">` +
     `<div class="team-setting"><div><b>Naam</b><span class="muted">${esc(m.name)}</span></div><button class="btn" onclick="renameSharedMap('${mid}')">Naam wijzigen</button></div>` +
-    `<div class="team-setting"><div><b>Foto</b><span class="muted">Staat bovenaan het keukenteam.</span></div><label class="btn">${m.photo ? 'Foto wijzigen' : 'Foto toevoegen'}${photoInput}</label></div>` +
+    `<div class="team-setting"><div><b>Foto</b><span class="muted">${esc(t('Staat bovenaan het keukenteam en bij je medewerkers boven de recepten.'))}</span></div><div class="team-setting-actions">${m.photo ? `<button class="btn" onclick="openTeamPhotoEditor('${mid}', findSharedMap('${mid}')?.photo)">${esc(t('Plek aanpassen'))}</button>` : ''}<label class="btn">${m.photo ? 'Foto wijzigen' : 'Foto toevoegen'}${photoInput}</label></div></div>` +
     (m.publicKey
       ? `<div class="team-setting"><div><b>Uitnodigingslink</b><span class="muted sharelink">https://savour.page/join/${esc(m.publicKey)}</span></div><button class="btn" onclick="inviteShared('${mid}')">Link delen</button></div>`
       : '') +
     `<div class="team-setting"><div><b>Logo op prints</b><span class="muted">Het logo van je zaak bovenaan elke print, voor het hele team.</span><label class="print-option" data-team-logo-row="${esc(m.id)}" hidden><input type="checkbox" data-team-logo="${esc(m.id)}" onchange="setTeamPrintLogo('${mid}', this.checked, this)"><span>Logo op de prints van dit keukenteam</span></label></div><button class="btn" onclick="go('settings');showSettingsTab('logo')">Logo instellen</button></div>` +
+    `<div id="teamSettingsExtra-${esc(m.id)}">${teamSettingsExtraHtml(m)}</div>` +
     teamProSettingHtml(m) +
     `<div class="team-setting danger"><div><b>Keukenteam verwijderen</b><span class="muted">Alle recepten en mappen van dit keukenteam worden voor iedereen verwijderd.</span></div><button class="btn danger-action" onclick="deleteSharedMap('${mid}')">Verwijderen</button></div>` +
     `</div>`
   );
 }
 
-// Savour Pro voor iedereen: wat het teamabonnement geeft en hoe het er nu voor staat.
+// Instellingen voor het hele team (supabase/2026-12-05-werkvloer.sql): MEP-lijsten aan of uit, en de omrekenknoppen
+// bij de recepten van dit team.
+function teamSettingsExtraHtml(m) {
+  const mid = escJs(m.id);
+  return (
+    `<div class="team-setting"><div><b>${esc(t('MEP-lijsten'))}</b><span class="muted">${esc(t('Uit: het team ziet geen MEP-lijsten. Er wordt niets verwijderd.'))}</span><label class="print-option"><input type="checkbox" ${teamMepOn(m) ? 'checked' : ''} onchange="setTeamSetting('${mid}', 'mep', this.checked)"><span>${esc(t('MEP-lijsten gebruiken in dit keukenteam'))}</span></label></div></div>` +
+    teamCategoriesHtml(m) +
+    `<div class="team-setting team-setting-wide"><div><b>${esc(t('Omrekenknoppen'))}</b><span class="muted">${esc(t('De snelknoppen bij elk recept van dit team. Een factor (2×) of een hoeveelheid (4 kg) voor recepten met een opbrengst in gram of liter.'))}</span>${batchEditorHtml(m.id)}</div></div>`
+  );
+}
+
+function renderTeamSettings(id) {
+  const m = findSharedMap(id);
+  const host = m && document.getElementById(`teamSettingsExtra-${m.id}`);
+  if (host) host.innerHTML = teamSettingsExtraHtml(m);
+}
+
+async function setTeamSetting(id, key, value) {
+  const m = findSharedMap(id);
+  if (!m || !canManageShared(m)) return;
+  // Konden de instellingen niet worden gelezen, dan zou bewaren de andere instellingen wissen.
+  if (!demoMode && m.settingsLoaded === false) return toast(t('Opslaan lukte niet. Probeer het later opnieuw.'));
+  const settings = { ...(m.settings || {}), [key]: value };
+  if (key === 'mep' && value) delete settings.mep;
+  if (demoMode) {
+    m.settings = settings;
+    return toast(t('Instelling bewaard'));
+  }
+  const { error } = await supabaseClient.from('shared_maps').update({ settings }).eq('id', m.id);
+  if (error) {
+    console.warn(error);
+    renderTeamSettings(id);
+    return toast(t('Opslaan lukte niet. Probeer het later opnieuw.'));
+  }
+  m.settings = settings;
+  toast(t('Instelling bewaard'));
+}
+
+// Savour Pro voor iedereen: wat het abonnement Savour Zakelijk geeft en hoe het er nu voor staat.
 function teamProSettingHtml(m) {
   const mid = escJs(m.id);
   const b = teamBrigade(m);
   let status = '';
-  let action = `<button class="btn gold" onclick="openBrigadePlans()">Team kiezen</button>`;
+  let action = `<button class="btn gold" onclick="openBrigadePlans()">Savour Zakelijk kiezen</button>`;
   if (b?.linked && b.active) {
-    status = `<p class="team-pro-status">Team ${esc(b.seats)}: ${esc(b.used)} van ${esc(b.seats)} plekken met Pro.</p>`;
+    status = `<p class="team-pro-status">Zakelijk ${esc(b.seats)}: ${esc(b.used)} van ${esc(b.seats)} plekken met Pro.</p>`;
     action = `<button class="btn" onclick="showTeamTab('brigade')">Plekken beheren</button>`;
   } else if (b?.active && b.elsewhere) {
-    status = `<p class="team-pro-status">Je Team ${esc(b.seats)} hoort bij ${esc(b.elsewhere.name)}.</p>`;
+    status = `<p class="team-pro-status">Je Zakelijk ${esc(b.seats)} hoort bij ${esc(b.elsewhere.name)}.</p>`;
     action = `<button class="btn" onclick="openTeamNav()">Naar ${esc(b.elsewhere.name)}</button>`;
   } else if (b?.active) {
-    status = `<p class="team-pro-status">Je hebt Team ${esc(b.seats)}.</p>`;
+    status = `<p class="team-pro-status">Je hebt Zakelijk ${esc(b.seats)}.</p>`;
     action = `<button class="btn gold" onclick="linkBrigade('${mid}')">Koppelen aan ${esc(m.name)}</button>`;
   }
   const plans = TEAM_PLANS.map(
-    p => `<li><b>Team ${p.seats}</b><span>${p.month} per maand</span><small>${p.perPerson} per persoon</small></li>`
+    p => `<li><b>Zakelijk ${p.seats}</b><span>${p.month} per maand</span><small>${p.perPerson} per persoon</small></li>`
   ).join('');
-  return `<section class="team-pro"><h3>Savour Pro voor iedereen</h3><p class="muted">Met een teamabonnement krijgt iedereen in je keuken Savour Pro: onbeperkt recepten, AI voor handgeschreven kladjes, eigen keukenteams en je logo op prints. Jij regelt het abonnement; je collega's betalen niets en houden hun eigen account.</p><ul class="team-pro-plans">${plans}</ul><p class="muted team-pro-small">Jij telt zelf als eerste plek mee. Een plek geef je altijd door aan iemand anders. Jaarlijks betalen kan ook: ${TEAM_PLANS.map(p => p.year).join(', ')} per jaar.</p>${status}<div class="team-pro-action">${action}</div></section>`;
+  return `<section class="team-pro"><h3>Savour Pro voor iedereen</h3><p class="muted">Met Savour Zakelijk krijgt iedereen in je keuken Savour Pro: onbeperkt recepten, AI voor handgeschreven kladjes, eigen keukenteams en je logo op prints. Jij regelt het abonnement; je collega's betalen niets en houden hun eigen account.</p><ul class="team-pro-plans">${plans}</ul><p class="muted team-pro-small">Jij telt zelf als eerste plek mee. Een plek geef je altijd door aan iemand anders. Per 3 maanden of per jaar betalen kan ook, en is voordeliger.</p>${status}<div class="team-pro-action">${action}</div></section>`;
 }
 
 // Pro-plek in het team geven of vrijgeven (savour_team_add_member / savour_team_remove_member).
-// Naar de teamabonnementen op de Pro-pagina (niet de bovenkant met je eigen Pro).
+// Naar de abonnementen Savour Zakelijk op de Pro-pagina (niet de bovenkant met je eigen Pro).
 function openBrigadePlans() {
   go('pro');
   setTimeout(() => $('proBrigade')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 250);
@@ -645,13 +1151,13 @@ async function linkBrigade(mapId) {
   if (error)
     return toast(
       /already_linked/.test(error.message || '')
-        ? 'Je teamabonnement hoort al bij een ander keukenteam'
+        ? 'Je abonnement Savour Zakelijk hoort al bij een ander keukenteam'
         : 'Koppelen lukte niet'
     );
   await loadPlanState();
   currentTeamTab = 'brigade';
   openShared(mapId);
-  toast('Je teamabonnement hoort nu bij dit keukenteam');
+  toast('Je abonnement Savour Zakelijk hoort nu bij dit keukenteam');
 }
 
 // Terug uit een map naar het keukenteam waar die in zit (bijv. "← Kasteel Maurick").
@@ -719,7 +1225,17 @@ function renderSharedFolderDetail() {
     (window.sharedFolderAlphabet ? ' · ' + window.sharedFolderAlphabet : '') +
     '</span></div>' +
     body;
-  setViewPhoto(document.querySelector('#sharedFolderDetailWrap .shared-folder-head'), 'gedeeldemap:' + f.id);
+  // Werkvloer: ook in een map de foto van de zaak.
+  const floorPhoto = werkvloerTeam()?.photo ? m : null;
+  setViewPhoto(
+    document.querySelector('#sharedFolderDetailWrap .shared-folder-head'),
+    'gedeeldemap:' + f.id,
+    floorPhoto?.photo,
+    floorPhoto && teamPhotoPos(floorPhoto)
+  );
+  document
+    .querySelector('#sharedFolderDetailWrap .shared-folder-head')
+    ?.classList.toggle('team-photo-head', !!floorPhoto);
 }
 
 function openSharedRecipePicker(id) {
@@ -803,12 +1319,24 @@ async function saveSharedMapSelection() {
   if (!(await teamHasRoomFor(findSharedMap(id), chosen.length))) return;
   // In de proefweek één voor één: de database telt per keer, zo komt er nooit een 11e recept bij.
   const step = Number.isFinite(teamRoomLeft(findSharedMap(id))) ? 1 : 50;
+  // De kopie neemt ook de notities en je eigen categorieën mee. Een categorie die het team al heeft (ook met
+  // andere hoofdletters) krijgt de naam van het team; een nieuwe verschijnt vanzelf in de lijst (teamCategories).
+  const teamCats = teamCategories(findSharedMap(id));
+  const asTeamCat = c => teamCats.find(x => x.toLowerCase() === c.toLowerCase()) || c.slice(0, 60);
+  const catsOf = r => [
+    ...new Set(
+      recipeOwnCats(r)
+        .filter(c => c && c !== 'Eigen recepten')
+        .map(asTeamCat)
+    )
+  ];
+  let withCats = true;
   for (let i = 0; i < chosen.length; i += step) {
     const block = chosen.slice(i, i + step);
-    let { data: copies, error } = await supabaseClient
-      .from('recipes')
-      .insert(
-        block.map(r => ({
+    const rowsFor = () =>
+      block.map(r => {
+        const cats = catsOf(r).slice(0, 20);
+        const row = {
           user_id: currentUser.id,
           team_id: id,
           title: r.title,
@@ -816,10 +1344,19 @@ async function saveSharedMapSelection() {
           yield_text: r.yield || null,
           ingredients: r.ingredients || [],
           steps: r.steps || [],
+          notes: r.notes || '',
           photo_url: r.photo || null
-        }))
-      )
-      .select('id');
+        };
+        if (withCats)
+          Object.assign(row, { team_category: cats[0] || null, team_categories: cats.length ? cats : null });
+        return row;
+      });
+    let { data: copies, error } = await supabaseClient.from('recipes').insert(rowsFor()).select('id');
+    // Zonder de SQL van de teamcategorieën: kopiëren zonder categorie, zoals voorheen.
+    if (error && withCats && /team_categor/.test(error.message || '')) {
+      withCats = false;
+      ({ data: copies, error } = await supabaseClient.from('recipes').insert(rowsFor()).select('id'));
+    }
     if (!error && copies?.length)
       ({ error } = await supabaseClient
         .from('shared_map_recipes')
@@ -875,10 +1412,12 @@ function renderSharedNav() {
     .filter(Boolean)
     .filter(m => s.selected.includes(String(m.id)));
   // Per keukenteam de eigen mappen eronder, zodat je in één klik bij een partie of menu bent.
-  el.innerHTML = chosen
+  syncWerkvloerMode();
+  const floor = werkvloerTeam();
+  el.innerHTML = (floor ? [floor] : chosen)
     .map(
       m =>
-        `<button onclick="openShared('${escJs(m.id)}')"><span class="ico">▱</span>${esc(m.name)}</button>` +
+        `<button onclick="openShared('${escJs(m.id)}')"><span class="ico">▱</span>${esc(floor ? `${m.name} ${t('receptenmappen')}` : m.name)}</button>` +
         (m.folders || [])
           .filter(f => !f.archived)
           .map(
@@ -888,6 +1427,7 @@ function renderSharedNav() {
           .join('')
     )
     .join('');
+  if (floor) return;
   if (showsExampleTeam()) el.innerHTML = exampleNavButton('team', EXAMPLE_TEAM.name);
   addQuickButton('sharedNav', 'Keukenteam maken', () => newSharedMap());
 }
@@ -1153,7 +1693,7 @@ async function deleteSharedMap(id) {
   if (!m || String(m.ownerId) !== String(currentUser.id)) return;
   if (
     !(await askConfirm(
-      `Weet je zeker dat je het keukenteam “${m.name}” wilt verwijderen?\n\nAlle recepten en mappen van dit keukenteam worden voor iedereen verwijderd. Je persoonlijke recepten blijven behouden.${teamBrigade(m)?.linked ? '\n\nJe teamabonnement wordt losgekoppeld en de Pro-plekken komen vrij. Je kunt het daarna aan een ander of nieuw keukenteam koppelen.' : ''}`,
+      `Weet je zeker dat je het keukenteam “${m.name}” wilt verwijderen?\n\nAlle recepten en mappen van dit keukenteam worden voor iedereen verwijderd. Je persoonlijke recepten blijven behouden.${teamBrigade(m)?.linked ? '\n\nJe abonnement Savour Zakelijk wordt losgekoppeld en de Pro-plekken komen vrij. Je kunt het daarna aan een ander of nieuw keukenteam koppelen.' : ''}`,
       { confirmLabel: 'Verwijderen', danger: true }
     ))
   )
@@ -1173,7 +1713,7 @@ async function deleteSharedMap(id) {
     return;
   }
   if (String(currentShared) === String(id)) currentShared = null;
-  // Hoorde het teamabonnement erbij, dan is het nu losgekoppeld (de database regelt dat).
+  // Hoorde het abonnement Savour Zakelijk erbij, dan is het nu losgekoppeld (de database regelt dat).
   await loadPlanState();
   await loadDatabaseState();
   renderSharedManage();
@@ -1233,7 +1773,7 @@ function inviteShared(id) {
   $('inviteEmail').value = '';
   const viewer = document.querySelector('input[name="inviteRole"][value="viewer"]');
   if (viewer) viewer.checked = true;
-  // Bij een teamabonnement zie je meteen hoeveel Pro-plekken er nog vrij zijn.
+  // Bij Savour Zakelijk zie je meteen hoeveel Pro-plekken er nog vrij zijn.
   const b = teamBrigade(m);
   $('inviteSub').textContent =
     b?.linked && b.active ? `Voor ${m.name} · nog ${Math.max(0, b.seats - b.used)} Pro-plekken vrij` : `Voor ${m.name}`;
@@ -1272,7 +1812,7 @@ async function addMemberByEmail() {
   }
   if (result.status === 'added') {
     $('inviteEmail').value = '';
-    // Hoort er een teamabonnement bij dit keukenteam en is er een plek vrij, dan meteen Pro.
+    // Hoort er Savour Zakelijk bij dit keukenteam en is er een plek vrij, dan meteen Pro.
     const b = teamBrigade(m);
     let pro = false;
     if (!demoMode && b?.linked && b.active && b.used < b.seats)
@@ -1342,27 +1882,266 @@ function shareInviteEmail(to = '') {
     );
 }
 
+// De eigenaar maakt zelf een account voor een medewerker (api/team-invite.js, actie "lid-maken"). Met een eigen
+// e-mailadres, of alleen een inlognaam (geen e-mail nodig). Het wachtwoord kiest de eigenaar meteen, of bij een
+// e-mailadres de medewerker zelf via de mail.
+let memberFormTeam = null;
+
+function memberLoginSuggestion(name, team) {
+  const slug = v =>
+    String(v || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '')
+      .slice(0, 18);
+  const first = slug(String(name || '').split(/\s+/)[0]);
+  return first ? `${first}.${slug(team)}` : '';
+}
+
+function createTeamMember(id) {
+  const m = findSharedMap(id);
+  if (!m || !canManageShared(m)) return;
+  if (demoMode) return toast(t('In de demo kun je geen accounts aanmaken.'));
+  memberFormTeam = m.id;
+  let modal = $('memberModal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.className = 'modal';
+    modal.id = 'memberModal';
+    // Geen sluiten bij een klik naast het venster: dan zou ingevuld werk verdwijnen (× of Annuleren sluit).
+    document.body.appendChild(modal);
+  }
+  const year = hasBusinessYear();
+  modal.innerHTML = `<form class="modalbox member-form" onsubmit="event.preventDefault();submitMemberForm()" autocomplete="off"><button type="button" class="kt-close" aria-label="${esc(t('Sluiten'))}" onclick="closeMemberForm()">×</button><div class="eyebrow">${esc(m.name)}</div><h2>${esc(t('Medewerker aanmaken'))}</h2>
+<div class="field"><label>${esc(t('Naam'))}</label><input id="memberName" autocomplete="off" oninput="syncMemberLogin()"></div>
+<div class="member-group"><div class="member-group-label">${esc(t('Inloggen met'))}</div><div class="member-choice"><label><input type="radio" name="memberHow" value="login" checked onchange="syncMemberForm()"><span>${esc(t('Inlognaam (geen e-mail nodig)'))}</span></label><label><input type="radio" name="memberHow" value="email" onchange="syncMemberForm()"><span>${esc(t('Eigen e-mailadres'))}</span></label></div></div>
+<div class="field" id="memberLoginField"><label>${esc(t('Inlognaam'))}</label><input id="memberLogin" autocapitalize="none" spellcheck="false" autocomplete="off" oninput="this.dataset.touched='1'"><small class="muted">${esc(t('Hiermee logt de medewerker in, in plaats van een e-mailadres.'))}</small></div>
+<div class="field" id="memberEmailField" hidden><label>${esc(t('E-mailadres'))}</label><input id="memberEmail" type="text" inputmode="email" autocapitalize="none" spellcheck="false" autocomplete="off"></div>
+<div class="field"><label>${esc(t('Wachtwoord'))} <span class="muted" id="memberPasswordHint"></span></label><input id="memberPassword" type="text" autocomplete="new-password" spellcheck="false"><small class="muted" id="memberPasswordNote"></small></div>
+<div class="member-group"><div class="member-group-label">${esc(t('Wat ziet de medewerker?'))}</div><div class="member-choice"><label><input type="radio" name="memberKind" value="werkvloer"${year ? ' checked' : ' disabled'}><span><b>${esc(t('Werkvloer'))}</b> · ${esc(t('alleen de recepten van'))} ${esc(m.name)}</span></label><label><input type="radio" name="memberKind" value="kok"${year ? '' : ' checked'}><span><b>${esc(t('Kok'))}</b> · ${esc(t('ook een eigen receptenboek'))}</span></label></div>${year ? '' : werkvloerNeedsYearHtml()}</div>
+<div class="actions"><button type="submit" class="btn gold" id="memberSubmit">${esc(t('Aanmaken'))}</button><button type="button" class="btn" onclick="closeMemberForm()">${esc(t('Annuleren'))}</button></div></form>`;
+  modal.classList.add('open');
+  syncMemberForm();
+  setTimeout(() => $('memberName')?.focus(), 30);
+}
+
+function closeMemberForm() {
+  $('memberModal')?.classList.remove('open');
+}
+
+function memberHow() {
+  return document.querySelector('input[name="memberHow"]:checked')?.value || 'login';
+}
+
+function syncMemberLogin() {
+  const input = $('memberLogin');
+  const m = findSharedMap(memberFormTeam);
+  if (input && !input.dataset.touched) input.value = memberLoginSuggestion($('memberName')?.value, m?.name);
+}
+
+// Inlognaam: wachtwoord verplicht. E-mail: mag leeg, dan kiest de medewerker het zelf via de mail.
+function syncMemberForm() {
+  const byLogin = memberHow() === 'login';
+  $('memberLoginField').hidden = !byLogin;
+  $('memberEmailField').hidden = byLogin;
+  $('memberPasswordHint').textContent = byLogin ? '' : t('(mag leeg)');
+  $('memberPasswordNote').textContent = byLogin
+    ? t('Minstens 8 tekens. Geef het door aan de medewerker; die kan het later zelf veranderen.')
+    : t('Leeg laten: de medewerker krijgt een mail en kiest zelf een wachtwoord.');
+  syncMemberLogin();
+}
+
+async function submitMemberForm() {
+  const m = findSharedMap(memberFormTeam);
+  if (!m) return;
+  const byLogin = memberHow() === 'login';
+  const name = $('memberName').value.trim();
+  const login = $('memberLogin').value.trim().toLowerCase();
+  const email = $('memberEmail').value.trim();
+  const password = $('memberPassword').value;
+  if (byLogin && !/^[a-z0-9][a-z0-9._-]{1,38}[a-z0-9]$/.test(login))
+    return toast(t('Kies een inlognaam van 3 tot 40 tekens: letters, cijfers, punt of streepje.'));
+  if (!byLogin && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return toast(t('Vul een geldig e-mailadres in.'));
+  if ((byLogin || password) && password.length < 8) return toast(t('Kies een wachtwoord van minstens 8 tekens.'));
+  const btn = $('memberSubmit');
+  btn.disabled = true;
+  try {
+    const result = await proApi('/api/team-invite', {
+      action: 'lid-maken',
+      map_id: m.id,
+      name,
+      login: byLogin ? login : '',
+      email: byLogin ? '' : email,
+      password,
+      werkvloer: document.querySelector('input[name="memberKind"]:checked')?.value !== 'kok'
+    });
+    closeMemberForm();
+    await loadDatabaseState();
+    renderShared(m.id);
+    if (result.login)
+      await askConfirm(
+        `${t('Account aangemaakt')}\n\n${t('Inlognaam')}: ${result.login}\n${t('Wachtwoord')}: ${t('zoals je het net hebt ingevuld')}\n\n${t('Geef dit door aan de medewerker. Inloggen kan op savour.page met de inlognaam in plaats van een e-mailadres.')}`,
+        { confirmLabel: t('Klaar') }
+      );
+    else
+      toast(
+        result.existed
+          ? t('Toegevoegd. Deze persoon had al een account en kan gewoon inloggen.')
+          : password
+            ? t('Account aangemaakt. De medewerker kan inloggen met het wachtwoord dat je koos.')
+            : result.sent
+              ? t('Account aangemaakt. De medewerker krijgt een mail om een wachtwoord te kiezen.')
+              : t('Account aangemaakt, maar de mail kon niet worden verstuurd.')
+      );
+  } catch (e) {
+    toast(e.code === 'not_configured' ? t('Werkvloer is nog niet ingesteld. Probeer het later opnieuw.') : e.message);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+// Gegevens van een medewerker wijzigen: naam, wachtwoord en (bij een inlognaam) de inlognaam. Alleen bij accounts die
+// de eigenaar zelf voor dit team aanmaakte; dat controleert de server (api/team-invite.js, action "inlog"). Het huidige
+// wachtwoord kan niemand zien (alleen versleuteld bewaard); de eigenaar kiest een nieuw en ziet dat dan wel.
+function editMemberLogin(mapId, userId) {
+  const m = findSharedMap(mapId);
+  const x = m?.members?.find(p => String(p.userId) === String(userId));
+  if (!m || !x || !canManageShared(m)) return;
+  const byLogin = isLoginNameEmail(x.email);
+  const loginName = memberLoginName(x);
+  memberFormTeam = m.id;
+  let modal = $('memberModal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.className = 'modal';
+    modal.id = 'memberModal';
+    // Geen sluiten bij een klik naast het venster: dan zou ingevuld werk verdwijnen (× of Annuleren sluit).
+    document.body.appendChild(modal);
+  }
+  modal.innerHTML = `<form class="modalbox member-form" onsubmit="event.preventDefault();submitMemberLogin('${escJs(m.id)}','${escJs(x.userId)}')" autocomplete="off"><button type="button" class="kt-close" aria-label="${esc(t('Sluiten'))}" onclick="closeMemberForm()">×</button><div class="eyebrow">${esc(m.name)}</div><h2>${esc(x.name || memberLoginLabel(x.email))}</h2>
+<div class="field"><label>${esc(t('Naam'))}</label><input id="memberName" autocomplete="off" value="${esc(x.name || '')}"></div>
+<div class="field"><label>${esc(t('Inlognaam'))}${byLogin ? '' : ` <span class="muted">${esc(t('(mag leeg)'))}</span>`}</label><input id="memberLogin" autocapitalize="none" spellcheck="false" autocomplete="off" value="${esc(loginName)}"></div>
+<div class="field"><label>${esc(t('E-mailadres'))}${byLogin ? ` <span class="muted">${esc(t('(mag leeg)'))}</span>` : ''}</label><input id="memberEmail" type="email" autocapitalize="none" spellcheck="false" autocomplete="off" value="${esc(byLogin ? '' : x.email || '')}"><small class="muted">${esc(t('Met een inlognaam en een e-mailadres kan de medewerker met allebei inloggen.'))}</small></div>
+<div class="field"><label>${esc(t('Nieuw wachtwoord'))} <span class="muted">${esc(t('(mag leeg)'))}</span></label><input id="memberPassword" type="text" autocomplete="new-password" spellcheck="false"><small class="muted">${esc(t('Het huidige wachtwoord kan niemand zien, ook Savour niet. Vul een nieuw in om het te veranderen (minstens 8 tekens).'))}</small></div>
+<div class="actions"><button type="submit" class="btn gold" id="memberSubmit">${esc(t('Opslaan'))}</button><button type="button" class="btn" onclick="closeMemberForm()">${esc(t('Annuleren'))}</button></div></form>`;
+  modal.classList.add('open');
+  setTimeout(() => $('memberLogin')?.focus(), 30);
+}
+
+async function submitMemberLogin(mapId, userId) {
+  const m = findSharedMap(mapId);
+  const x = m?.members?.find(p => String(p.userId) === String(userId));
+  if (!m || !x) return;
+  const byLogin = isLoginNameEmail(x.email);
+  const currentLogin = memberLoginName(x);
+  const login = ($('memberLogin')?.value || '').trim().toLowerCase();
+  const name = $('memberName').value.trim();
+  const password = $('memberPassword').value;
+  const email = ($('memberEmail')?.value || '').trim().toLowerCase();
+  const changedEmail = !!email && email !== (byLogin ? '' : String(x.email || '').toLowerCase());
+  const changedLogin = !!login && login !== currentLogin;
+  const changedName = !!name && name !== (x.name || '');
+  if (changedEmail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return toast(t('Ongeldig e-mailadres.'));
+  if ((login || (byLogin && !changedEmail)) && !/^[a-z0-9][a-z0-9._-]{1,38}[a-z0-9]$/.test(login))
+    return toast(t('Kies een inlognaam van 3 tot 40 tekens: letters, cijfers, punt of streepje.'));
+  if (password && password.length < 8) return toast(t('Kies een wachtwoord van minstens 8 tekens.'));
+  if (!changedEmail && !changedLogin && !changedName && !password) return closeMemberForm();
+  const btn = $('memberSubmit');
+  btn.disabled = true;
+  try {
+    await proApi('/api/team-invite', {
+      action: 'inlog',
+      map_id: mapId,
+      user_id: userId,
+      login: changedLogin ? login : '',
+      ...(changedEmail ? { email } : {}),
+      ...(changedName ? { name } : {}),
+      password
+    });
+    closeMemberForm();
+    await loadDatabaseState();
+    renderShared(mapId);
+    const finalEmail = changedEmail ? email : byLogin ? '' : x.email;
+    const finalLogin = login || currentLogin;
+    const loginLine = [
+      finalLogin && `${t('Inlognaam')}: ${finalLogin}`,
+      finalEmail && `${t('E-mailadres')}: ${finalEmail}`
+    ]
+      .filter(Boolean)
+      .join('\n');
+    await askConfirm(
+      `${t('Gegevens bewaard')}\n\n${loginLine}${password ? `\n${t('Wachtwoord')}: ${password}` : ''}\n\n${t('Geef dit door aan de medewerker.')}`,
+      { confirmLabel: t('Klaar') }
+    );
+  } catch (e) {
+    toast(e.message);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+// De inlognaam van een medewerker: uit het interne adres, of de gekoppelde inlognaam bij een eigen e-mailadres
+// (app_metadata.login_name, via get_my_shared_map_members).
+function memberLoginName(x) {
+  return isLoginNameEmail(x?.email) ? memberLoginLabel(x.email) : x?.loginName || '';
+}
+
+// Inlognaam in plaats van het interne adres (lisa.ijsboerinneke@medewerker.savour.page → lisa.ijsboerinneke).
+function memberLoginLabel(email) {
+  const e = String(email || '');
+  return isLoginNameEmail(e) ? e.split('@')[0] : e;
+}
+
+// role: 'editor' (sous-chef), 'viewer' (kok, met eigen bibliotheek) of 'werkvloer' (alleen het keukenteam).
 async function changeMemberRole(id, index, role) {
   const m = findSharedMap(id);
-  if (!m || !canManageShared(m) || !['editor', 'viewer'].includes(role)) return;
+  if (!m || !canManageShared(m) || !['editor', 'viewer', 'werkvloer'].includes(role)) return;
   const member = m.members[index];
   if (!member?.userId || String(member.userId) === String(m.ownerId)) return;
+  const werkvloer = role === 'werkvloer';
+  if (werkvloer && !member.werkvloer && !hasBusinessYear()) {
+    toast(t('Werkvloer-accounts horen bij een jaarabonnement Savour Zakelijk 5, 10 of 25.'));
+    renderShared(id);
+    return;
+  }
+  // Werkvloer neemt een plek in; wie al Pro heeft via zijn e-mailadres niet opnieuw.
+  const b = teamBrigade(m);
+  if (
+    werkvloer &&
+    !member.werkvloer &&
+    b?.linked &&
+    !b.pro.has(String(member.email || '').toLowerCase()) &&
+    b.used >= b.seats
+  ) {
+    toast(t('Alle Pro-plekken zijn bezet. Geef eerst een plek vrij.'));
+    renderShared(id);
+    return;
+  }
   if (demoMode) {
-    member.role = role;
+    member.role = werkvloer ? 'viewer' : role;
+    member.werkvloer = werkvloer;
     toast('Rechten aangepast');
     return;
   }
-  const { error } = await supabaseClient
-    .from('shared_map_members')
-    .update({ role })
-    .eq('shared_map_id', id)
-    .eq('user_id', member.userId);
+  const update = q => q.eq('shared_map_id', id).eq('user_id', member.userId);
+  let { error } = await update(
+    supabaseClient.from('shared_map_members').update({ role: werkvloer ? 'viewer' : role, werkvloer })
+  );
+  // Zonder supabase/2026-12-05-werkvloer.sql bestaat de kolom werkvloer nog niet.
+  if (error && !werkvloer && /werkvloer/.test(error.message || ''))
+    ({ error } = await update(supabaseClient.from('shared_map_members').update({ role })));
   if (error) {
     console.error(error);
+    if (/team_full/.test(error.message || '')) {
+      toast(t('Alle Pro-plekken zijn bezet. Geef eerst een plek vrij.'));
+      return renderShared(id);
+    }
     toast('Rechten konden niet worden aangepast');
     return;
   }
-  await loadDatabaseState();
+  // Werkvloer telt mee als plek: ook de telling uit de database opnieuw ophalen.
+  await Promise.all([loadDatabaseState(), loadPlanState()]);
   if ($('sharedMapManage')?.classList.contains('active')) renderSharedMapManage(id);
   else renderShared(id);
   toast('Rechten aangepast');
@@ -1480,6 +2259,7 @@ const SHARED_RIGHTS_TEXT =
 
 function memberRoleLabel(m, x) {
   if (x.role === 'owner' || String(x.userId) === String(m.ownerId)) return 'Eigenaar';
+  if (x.werkvloer) return t('Werkvloer');
   return x.role === 'editor' ? 'Sous-chef' : 'Kok';
 }
 
@@ -1487,5 +2267,7 @@ function memberRoleLabel(m, x) {
 function memberRoleControl(m, x, i) {
   const isMapOwner = x.role === 'owner' || String(x.userId) === String(m.ownerId);
   if (isMapOwner || !canManageShared(m)) return `<span class="member-role">${memberRoleLabel(m, x)}</span>`;
-  return `<select onchange="changeMemberRole('${escJs(m.id)}',${i},this.value)"><option value="editor" ${x.role === 'editor' ? 'selected' : ''}>Sous-chef</option><option value="viewer" ${x.role !== 'editor' ? 'selected' : ''}>Kok</option></select>`;
+  const now = x.werkvloer ? 'werkvloer' : x.role === 'editor' ? 'editor' : 'viewer';
+  const opt = (value, label) => `<option value="${value}" ${now === value ? 'selected' : ''}>${esc(label)}</option>`;
+  return `<select title="${esc(t('Werkvloer: ziet alleen de recepten van dit keukenteam, zonder eigen bibliotheek, en kan niets bewerken.'))}" onchange="changeMemberRole('${escJs(m.id)}',${i},this.value)">${opt('editor', 'Sous-chef')}${opt('viewer', 'Kok')}${x.werkvloer || hasBusinessYear() ? opt('werkvloer', t('Werkvloer')) : ''}</select>`;
 }

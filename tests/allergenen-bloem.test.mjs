@@ -101,8 +101,53 @@ const checkCodes = (label, codes, must, mustNot) => {
     console.log(`✗ ${label}: kreeg ${JSON.stringify(codes)} (fout bij ${bad.join(', ')})`);
   } else console.log(`✓ ${label}: ${JSON.stringify(codes)}`);
 };
+brandCases.push(['emulgator', ['soja'], []]);
 allergenCases.forEach(([n, must, not]) => checkCodes(n, hints(n), must, not));
 brandCases.forEach(([n, must, not]) => checkCodes(`${n} (merk)`, withBrand(n), must, not));
-const total = metGluten.length + zonderGluten.length + vast.length + allergenCases.length + brandCases.length;
+
+// Dagrapport 06-12-2026: afgeleide vormen in de Savour-lijst (centralProduct). [naam, lijst, verwacht product of null
+// (nooit Melk), zeker]. "Amarena kersen" heeft "amarena" als andere schrijfwijze (supabase/2026-12-06-ingredienten-aanvulling.sql).
+const centralRows = [
+  ['framboos', 'Framboos', []],
+  ['melk', 'Melk', ['melk', 'lactose']],
+  ['amarena kersen', 'Amarena kersen', ['steenfruit'], ['amarena']],
+  ['aardbei', 'Aardbei', []],
+  ['pandan', 'Pandan', []],
+  ['sesam', 'Sesam', ['sesam']]
+].map(([key, name, allergens, aliases = []]) => ({ lang: 'nl', key, name, aliases, allergens, status: 'approved' }));
+const central = (rows, name) =>
+  vm.runInContext(
+    `(() => { setCentralList(${JSON.stringify(rows)}); const p = centralProduct(productKey(${JSON.stringify(name)}), 'own'); return p ? { name: p.name, known: p.known, brand: p.brand } : null; })()`,
+    ctx
+  );
+const kokosmelk = {
+  lang: 'nl',
+  key: 'kokosmelk',
+  name: 'Kokosmelk',
+  aliases: [],
+  allergens: ['kokos'],
+  status: 'approved'
+};
+const derivedCases = [
+  ['framboos coelie', centralRows, 'Framboos', true],
+  ['amarena variegato', centralRows, 'Amarena kersen', false],
+  ['aardbei sorbetmix', centralRows, 'Aardbei', false],
+  ['pandan smaakpasta', centralRows, 'Pandan', false],
+  ['sesam pasta', centralRows, 'Sesam', false],
+  ['kokosmelk', centralRows, null, false],
+  ['kokosmelk', [...centralRows, kokosmelk], 'Kokosmelk', true]
+];
+for (const [name, rows, want, sure] of derivedCases) {
+  const got = central(rows, name);
+  const ok = want === null ? !got || got.name !== 'Melk' : got && got.name === want && got.known === sure;
+  if (!ok) {
+    failed++;
+    console.log(
+      `✗ ${name}: verwacht ${want ?? 'nooit Melk'}${want ? (sure ? ' (zeker)' : ' (voorstel)') : ''}, kreeg ${JSON.stringify(got)}`
+    );
+  } else console.log(`✓ ${name}: ${got ? `${got.name}${got.known ? ' (zeker)' : ' (voorstel)'}` : 'geen voorstel'}`);
+}
+const total =
+  metGluten.length + zonderGluten.length + vast.length + allergenCases.length + brandCases.length + derivedCases.length;
 console.log(`\n${total - failed} van ${total} geslaagd`);
 process.exit(failed ? 1 : 0);

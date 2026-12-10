@@ -138,6 +138,13 @@ async function loadOwnRecipeRows() {
   const cols =
     'id,title,description,yield_text,ingredients,steps,photo_url,category_id,created_at,updated_at,notes,ingredient_links';
   const own = q => q.eq('user_id', currentUser.id).is('team_id', null).order('title', { ascending: true });
+  // Met de extra categorieën als die kolom er al is (supabase/2026-12-08-eigen-recept-meer-categorieen.sql).
+  const withExtra = await selectAllRows('recipes', cols + ',status,extra_category_ids', own);
+  ownCategoryListReady = !withExtra.error;
+  if (!withExtra.error) {
+    conceptsAvailable = true;
+    return withExtra;
+  }
   const res = await selectAllRows('recipes', cols + ',status', own);
   if (!res.error) {
     conceptsAvailable = true;
@@ -190,6 +197,12 @@ async function loadDatabaseState() {
     steps: Array.isArray(r.steps) ? r.steps : [],
     category: catMap[r.category_id] || 'Eigen recepten',
     categoryId: r.category_id || null,
+    // Ook in: de andere eigen categorieën (namen; verwijderde categorieën vallen weg). Zie recipeOwnCats.
+    extraCategories: [
+      ...new Set(
+        (Array.isArray(r.extra_category_ids) ? r.extra_category_ids : []).map(id => catMap[id]).filter(Boolean)
+      )
+    ].filter(n => n !== catMap[r.category_id]),
     photo: r.photo_url || '',
     createdAt: r.created_at || '',
     updatedAt: r.updated_at || '',
@@ -222,7 +235,9 @@ async function loadDatabaseState() {
       email: prof.email || currentUser.email || '',
       photo: prof.avatar_url || '',
       // Help de Savour-lezer verbeteren (reader-learning.js): standaard aan, uit te zetten bij Instellingen.
-      helpReader: prof.help_reader !== false
+      helpReader: prof.help_reader !== false,
+      // Eigen batchknoppen (Instellingen → Weergave, Pro): ["2×", "4 kg"]. Leeg = de standaardknoppen.
+      batches: Array.isArray(prof.batch_sizes) ? prof.batch_sizes : null
     };
     applyTheme(prof.theme || currentTheme());
     profileLanguage = prof.language || null;
@@ -320,6 +335,9 @@ async function startDatabaseSession(user) {
       }
       refreshSidebar();
       updateProfileHeader();
+      // De bibliotheek staat klaar: meteen tonen. Uitnodigingen, de terugkeer van Stripe en de rest hieronder lopen
+      // daarna; anders blijft het laadscherm staan tot alles klaar is (2026-12-07, merkbaar trager met veel recepten).
+      document.body.classList.remove('auth-restoring', 'auth-booting');
       // Kwam de gebruiker binnen via een gedeelde receptlink (/r/...)? Dan dat recept openen (alleen-lezen).
       if (window.__publicRecipeRoute) await openLinkRecipe(window.__publicRecipeRoute);
       // Kwam de gebruiker binnen via een uitnodigingslink? Dan nu lid worden en de map openen.
@@ -368,14 +386,21 @@ async function loadMySharedMapKeys() {
 // Laadt de keukenteams waar de gebruiker eigenaar of lid van is, met submappen, leden (met naam)
 // en de recepten die teamleden erin hebben gezet.
 async function loadSharedMapsState() {
-  const [smsRes, smrRes, smfRes, smfrRes, smmRes, keys] = await Promise.all([
+  const [smsRes, smrRes, smfRes, smfrRes, smmRes, keys, setRes, floorRes] = await Promise.all([
     selectAllRows('shared_maps', 'id,owner_id,name,photo_url,created_at', q => q.order('name')),
     selectAllRows('shared_map_recipes', 'shared_map_id,recipe_id'),
     selectSharedFolders(),
     selectAllRows('shared_folder_recipes', 'shared_folder_id,recipe_id'),
     selectAllRows('shared_map_members', 'shared_map_id,user_id,role,created_at'),
-    loadMySharedMapKeys()
+    loadMySharedMapKeys(),
+    // Teaminstellingen en werkvloer per lid (supabase/2026-12-05-werkvloer.sql). Zonder die SQL: standaard.
+    selectAllRows('shared_maps', 'id,settings'),
+    selectAllRows('shared_map_members', 'shared_map_id,user_id,werkvloer')
   ]);
+  const settingsOf = new Map((setRes.error ? [] : setRes.data || []).map(x => [x.id, x.settings || {}]));
+  const floorRows = floorRes.error ? [] : floorRes.data || [];
+  const onFloor = (mapId, userId) =>
+    floorRows.some(x => x.shared_map_id === mapId && x.user_id === userId && x.werkvloer);
   const loadError = smsRes.error || smrRes.error || smfRes.error || smfrRes.error || smmRes.error;
   if (loadError) throw loadError;
   const sms = smsRes.data || [],
@@ -419,9 +444,11 @@ async function loadSharedMapsState() {
       .map(x => ({
         name: x.user_id === currentUser.id ? 'Jij' : x.name || 'Teamlid',
         email: x.email || '',
+        loginName: x.login_name || '',
         role: x.user_id === m.owner_id ? 'owner' : x.role,
         account: true,
-        userId: x.user_id
+        userId: x.user_id,
+        werkvloer: onFloor(m.id, x.user_id)
       }))
       // Eigenaar bovenaan, daarna op naam.
       .sort((a, b) => (a.role === 'owner' ? -1 : b.role === 'owner' ? 1 : a.name.localeCompare(b.name, 'nl')));
@@ -455,6 +482,11 @@ async function loadSharedMapsState() {
       members,
       publicKey: keys[m.id] || '',
       ownerId: m.owner_id,
+      settings: settingsOf.get(m.id) || {},
+      // Niet kunnen lezen (bv. geen leesrecht op de kolom): dan ook niet bewaren, anders wist één instelling de rest.
+      settingsLoaded: !setRes.error,
+      // Werkvloer: jij ziet in dit keukenteam alleen bekijken, omrekenen, printen en delen.
+      werkvloer: m.owner_id !== currentUser.id && onFloor(m.id, currentUser.id),
       // Wanneer jij lid werd (voor de melding "Je bent toegevoegd aan …", js/features/notifications.js).
       joinedAt: memberRows.find(x => x.shared_map_id === m.id && x.user_id === currentUser.id)?.created_at || null
     };
@@ -474,11 +506,30 @@ async function loadSharedRecipes() {
   let cols =
     'id,user_id,team_id,created_by,title,description,yield_text,ingredients,steps,photo_url,created_at,updated_at';
   let withEditor = true;
+  // team_category bestaat pas na supabase/2026-12-06-keukenteam-categorieen.sql, team_categories (meer
+  // categorieën per recept) pas na supabase/2026-12-07-teamrecept-meer-categorieen.sql.
+  let withTeamCat = true;
+  let withTeamCats = true;
   for (let i = 0; i < ids.length; i += 100) {
+    const teamCols = () => (withTeamCat ? ',team_category' + (withTeamCats ? ',team_categories' : '') : '');
     let { data, error } = await supabaseClient
       .from('recipes')
-      .select(withEditor ? cols + ',updated_by,notes,ingredient_links' : cols)
+      .select((withEditor ? cols + ',updated_by,notes,ingredient_links' : cols) + teamCols())
       .in('id', ids.slice(i, i + 100));
+    if (error && withTeamCats && /team_categories/.test(error.message || '')) {
+      withTeamCats = false;
+      ({ data, error } = await supabaseClient
+        .from('recipes')
+        .select((withEditor ? cols + ',updated_by,notes,ingredient_links' : cols) + teamCols())
+        .in('id', ids.slice(i, i + 100)));
+    }
+    if (error && withTeamCat && /team_category/.test(error.message || '')) {
+      withTeamCat = false;
+      ({ data, error } = await supabaseClient
+        .from('recipes')
+        .select(withEditor ? cols + ',updated_by,notes,ingredient_links' : cols)
+        .in('id', ids.slice(i, i + 100)));
+    }
     if (error && withEditor && /updated_by|notes|ingredient_links/.test(error.message || '')) {
       withEditor = false;
       ({ data, error } = await supabaseClient
@@ -492,6 +543,7 @@ async function loadSharedRecipes() {
     }
     rows.push(...(data || []));
   }
+  teamCategoryListReady = withTeamCat && withTeamCats;
   const authorName = userId => {
     if (String(userId) === String(currentUser?.id)) return account?.name || 'Jij';
     for (const m of sharedMaps) {
@@ -520,6 +572,16 @@ async function loadSharedRecipes() {
     links: r.ingredient_links || {},
     shared: true,
     teamId: r.team_id || null,
+    // Categorie binnen het keukenteam (leeg = geen); de teamnaam blijft in category. Een recept kan in meer
+    // categorieën staan (teamCategoryList, de eerste is teamCategory); zie recipeTeamCats.
+    teamCategory: r.team_category || '',
+    // team_category gaat voor: een oudere versie van Savour past alleen die aan.
+    teamCategoryList: r.team_category
+      ? [
+          r.team_category,
+          ...(Array.isArray(r.team_categories) ? r.team_categories : []).filter(c => c && c !== r.team_category)
+        ]
+      : [],
     ownerId: r.user_id
   }));
 }

@@ -10,6 +10,7 @@ import { strings, patterns } from './vertalingen.mjs';
 import { UI, KLADJE, FEATURES, AUDIENCES, STORY, HOME, POSTS } from './site-content.mjs';
 import { EXTRA_LANGS } from './site-content-extra.mjs';
 import { KLADJE_REAL } from './site-kladje.mjs';
+import { HERO_BEURRE } from './site-hero-beurre.mjs';
 import { BLOG } from './site-blog.mjs';
 import { TEMP_POSTS_DE } from './site-blog-temperaturen-de.mjs';
 import {
@@ -46,12 +47,20 @@ import { BLOG_NU } from './site-blog-nu.mjs';
 import { FEATURE_RICH } from './site-feature-rich.mjs';
 import { ALLERGEN_FEATURE, ALLERGEN_FEATURE_RICH } from './site-allergenen-functie.mjs';
 import { MEP_FEATURE, MEP_FEATURE_RICH } from './site-mep-functie.mjs';
+import { WERKVLOER_FEATURE, WERKVLOER_FEATURE_RICH } from './site-werkvloer-functie.mjs';
 import { BAR_AUDIENCE, BAR_RICH } from './site-bar.mjs';
 import { PATISSERIE_AUDIENCE, PATISSERIE_RICH } from './site-patisserie.mjs';
 import { CATERING_AUDIENCE, CATERING_RICH } from './site-catering.mjs';
+import { IJS_AUDIENCE, IJS_RICH } from './site-ijs.mjs';
+import { AUDIENCE_JARGON } from './site-vakjargon.mjs';
 import { MEP_POST, MEP_POST_DE, MEP_POST_ES, MEP_POST_FR } from './site-blog-mep.mjs';
 import { BAR_POST, BAR_POST_DE, BAR_POST_ES, BAR_POST_FR } from './site-blog-bar.mjs';
-import { PATISSERIE_POST, PATISSERIE_POST_DE, PATISSERIE_POST_ES, PATISSERIE_POST_FR } from './site-blog-patisserie.mjs';
+import {
+  PATISSERIE_POST,
+  PATISSERIE_POST_DE,
+  PATISSERIE_POST_ES,
+  PATISSERIE_POST_FR
+} from './site-blog-patisserie.mjs';
 import { CATERING_POST, CATERING_POST_DE, CATERING_POST_ES, CATERING_POST_FR } from './site-blog-catering.mjs';
 import {
   ALLERGEN_RULES_POST,
@@ -66,6 +75,7 @@ import {
   RECIPE_SHEET_POST_FR
 } from './site-blog-rezepturblatt.mjs';
 import { PRICE_POST, PRICE_POST_DE, PRICE_POST_ES, PRICE_POST_FR } from './site-blog-verkoopprijs.mjs';
+import { WERKVLOER_POST, WERKVLOER_POST_DE, WERKVLOER_POST_ES, WERKVLOER_POST_FR } from './site-blog-werkvloer.mjs';
 import { PAPRIKA_PAGE } from './site-paprika.mjs';
 import { REZEPTUR_PAGE } from './site-rezeptur.mjs';
 import { PAGE_RICH } from './site-page-rich.mjs';
@@ -115,9 +125,33 @@ Object.assign(DE.posts, BAR_POST_DE);
 Object.assign(ES.posts, BAR_POST_ES);
 Object.assign(FR.posts, BAR_POST_FR);
 for (const [P, ...rest] of [
-  [DE, PATISSERIE_POST_DE, CATERING_POST_DE, ALLERGEN_RULES_POST_DE, RECIPE_SHEET_POST_DE, PRICE_POST_DE],
-  [ES, PATISSERIE_POST_ES, CATERING_POST_ES, ALLERGEN_RULES_POST_ES, RECIPE_SHEET_POST_ES, PRICE_POST_ES],
-  [FR, PATISSERIE_POST_FR, CATERING_POST_FR, ALLERGEN_RULES_POST_FR, RECIPE_SHEET_POST_FR, PRICE_POST_FR]
+  [
+    DE,
+    PATISSERIE_POST_DE,
+    CATERING_POST_DE,
+    ALLERGEN_RULES_POST_DE,
+    RECIPE_SHEET_POST_DE,
+    PRICE_POST_DE,
+    WERKVLOER_POST_DE
+  ],
+  [
+    ES,
+    PATISSERIE_POST_ES,
+    CATERING_POST_ES,
+    ALLERGEN_RULES_POST_ES,
+    RECIPE_SHEET_POST_ES,
+    PRICE_POST_ES,
+    WERKVLOER_POST_ES
+  ],
+  [
+    FR,
+    PATISSERIE_POST_FR,
+    CATERING_POST_FR,
+    ALLERGEN_RULES_POST_FR,
+    RECIPE_SHEET_POST_FR,
+    PRICE_POST_FR,
+    WERKVLOER_POST_FR
+  ]
 ])
   Object.assign(P.posts, ...rest);
 EXTRA_LANGS.fr = EXTRA_FR;
@@ -129,10 +163,23 @@ KLADJE_REAL.fr = KLADJE_FR;
 
 // Nieuwste blogartikelen eerst.
 POSTS.unshift(
+  WERKVLOER_POST,
   PRICE_POST,
   ALLERGEN_RULES_POST,
   RECIPE_SHEET_POST,
-  CATERING_POST, PATISSERIE_POST, BAR_POST, MEP_POST, FOODCOST_CALC_POST, COMMUNITY_POST, AI_POST, FOODCOST_POST, COST_POST, NUMBERS_POST, ALLERGEN_POST, ...BLOG);
+  CATERING_POST,
+  PATISSERIE_POST,
+  BAR_POST,
+  MEP_POST,
+  FOODCOST_CALC_POST,
+  COMMUNITY_POST,
+  AI_POST,
+  FOODCOST_POST,
+  COST_POST,
+  NUMBERS_POST,
+  ALLERGEN_POST,
+  ...BLOG
+);
 
 const ROOT = new URL('../', import.meta.url);
 
@@ -160,7 +207,8 @@ const ROOT = new URL('../', import.meta.url);
   for (const p of POSTS) if (map[p.en.slug]) p.date = map[p.en.slug];
   // Ingepland: een artikel met een datum na vandaag (Amsterdam) komt nog niet op de site. Testen of covers maken vóór
   // die dag: BLOG_TODAY=2026-11-24 node tools/build-seo.mjs (daarna gewoon opnieuw bouwen zonder BLOG_TODAY).
-  const today = process.env.BLOG_TODAY || new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Amsterdam' }).format(new Date());
+  const today =
+    process.env.BLOG_TODAY || new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Amsterdam' }).format(new Date());
   for (let i = POSTS.length - 1; i >= 0; i--)
     if (POSTS[i].date > today) {
       console.log(`Ingepland, nog niet gepubliceerd: ${POSTS[i].nl.slug} (${POSTS[i].date})`);
@@ -244,11 +292,11 @@ const LEGACY = [
     id: 'pro',
     nl: 'savour-pro',
     en: 'en/pro',
-    title: ['Prijzen — Savour Pro en teamabonnementen', 'Pricing — Savour Pro and team plans'],
+    title: ['Prijzen — Savour Pro en Savour Zakelijk', 'Pricing — Savour Pro and Savour Business'],
     h1: ['Prijzen', 'Pricing'],
     desc: [
-      'Gratis beginnen met tot 100 recepten. Savour Pro vanaf €2,99 per maand: onbeperkt recepten, AI voor kladjes en gedeelde mappen. Ook teamabonnementen.',
-      'Start free with up to 100 recipes. Savour Pro from €2.99 per month: unlimited recipes, AI for handwritten notes and shared folders. Team plans too.'
+      'Gratis beginnen met tot 100 recepten. Savour Pro vanaf €2,99 per maand: onbeperkt recepten, AI voor kladjes en gedeelde mappen. Ook Savour Zakelijk.',
+      'Start free with up to 100 recipes. Savour Pro from €2.99 per month: unlimited recipes, AI for handwritten notes and shared folders. Savour Business too.'
     ]
   },
   {
@@ -277,8 +325,8 @@ const LEGACY = [
     en: 'en/contact',
     title: ['Contact — Savour', 'Contact us — Savour'],
     desc: [
-      'Vragen over Savour, receptbeheer voor je restaurant of een teamabonnement? Neem contact op via het formulier of contact@savour.page.',
-      'Questions about Savour, recipe management for your restaurant or a team plan? Get in touch via the form or at contact@savour.page.'
+      'Vragen over Savour, receptbeheer voor je restaurant of Savour Zakelijk? Neem contact op via het formulier of contact@savour.page.',
+      'Questions about Savour, recipe management for your restaurant or Savour Business? Get in touch via the form or at contact@savour.page.'
     ]
   },
   {
@@ -287,8 +335,8 @@ const LEGACY = [
     en: 'en/terms',
     title: ['Algemene voorwaarden — Savour', 'Terms and conditions — Savour'],
     desc: [
-      'De algemene voorwaarden van Savour: wat geldt voor het gratis account, Savour Pro en teamabonnementen, hoe opzeggen werkt en je herroepingsrecht.',
-      'The terms and conditions of Savour: what applies to the free account, Savour Pro and team plans, how cancelling works and your right of withdrawal.'
+      'De algemene voorwaarden van Savour: wat geldt voor het gratis account, Savour Pro en Savour Zakelijk, hoe opzeggen werkt en je herroepingsrecht.',
+      'The terms and conditions of Savour: what applies to the free account, Savour Pro and Savour Business, how cancelling works and your right of withdrawal.'
     ]
   },
   {
@@ -354,6 +402,21 @@ const blogSlug = { nl: 'blog', en: 'en/blog' };
   }
   FEATURE_RICH.mep = MEP_FEATURE_RICH;
 }
+// Werkvloer-accounts (tools/site-werkvloer-functie.mjs), 2026-12-08: direct na "MEP-lijsten".
+{
+  const W = WERKVLOER_FEATURE;
+  FEATURES.splice(FEATURES.findIndex(f => f.id === 'mep') + 1, 0, { id: 'werkvloer', nl: W.nl, en: W.en });
+  for (const [l, P] of [
+    ['de', DE],
+    ['es', ES],
+    ['fr', FR]
+  ]) {
+    const { menu, short, ...rest } = W[l];
+    EXTRA_LANGS[l].items.werkvloer = [menu, short];
+    P.features.werkvloer = rest;
+  }
+  FEATURE_RICH.werkvloer = WERKVLOER_FEATURE_RICH;
+}
 // Voor bartenders (tools/site-bar.mjs), 2026-11-19: na "Keukenbrigades".
 {
   AUDIENCES.push({ id: 'bar', nl: BAR_AUDIENCE.nl, en: BAR_AUDIENCE.en });
@@ -372,7 +435,9 @@ const blogSlug = { nl: 'blog', en: 'en/blog' };
 // tools/site-catering.mjs, 2026-11-20.
 for (const [id, after, A, R] of [
   ['patisserie', 'chefs', PATISSERIE_AUDIENCE, PATISSERIE_RICH],
-  ['catering', 'brigade', CATERING_AUDIENCE, CATERING_RICH]
+  ['catering', 'brigade', CATERING_AUDIENCE, CATERING_RICH],
+  // IJsmakers (tools/site-ijs.mjs), 2026-12-05: na Patissiers.
+  ['ijs', 'patisserie', IJS_AUDIENCE, IJS_RICH]
 ]) {
   AUDIENCES.splice(AUDIENCES.findIndex(a => a.id === after) + 1, 0, { id, nl: A.nl, en: A.en });
   for (const [l, P] of [
@@ -426,7 +491,7 @@ for (const [id, extra] of Object.entries(VERDIEPING)) {
   if (!p) throw new Error('Blog kerntemperaturen niet gevonden');
   for (const lang of HOME_LANGS) p[lang].sections.unshift(TEMP_QUICK[lang]);
 }
-// Uitgebreide opmaak per blogartikel (tools/site-blog-rich.mjs): In het kort, blokken bij secties en extra secties.
+// Uitgebreide opmaak per blogartikel (tools/site-blog-rich.mjs): korte intro (brief), blokken bij secties en extra secties.
 // In de teksten staan links als code, zodat ze in elke taal naar het goede adres gaan: @post:<Engels adres>,
 // @feature:<id>, @service, @list en @demo; {lang} in een pad wordt de taal ("/assets/app/mappen-{lang}.jpg").
 const richNeed = (v, what) => {
@@ -484,7 +549,8 @@ for (const [slug, langs] of Object.entries(BLOG_NU)) {
     POSTS.find(q => q.en.slug === slug),
     `blog ${slug} (tools/site-blog-nu.mjs)`
   );
-  for (const [lang, sec] of Object.entries(langs)) richNeed(p[lang], `${slug} ${lang}`).sections.push(richMap(sec, lang));
+  for (const [lang, sec] of Object.entries(langs))
+    richNeed(p[lang], `${slug} ${lang}`).sections.push(richMap(sec, lang));
 }
 // Afbeeldingen bij de artikelen (tools/blog-beelden/<artikel>.json, getekend met tools/blog-beelden.py): elke afbeelding
 // komt onder de sectie met de Nederlandse kop uit "after", in elke taal op dezelfde plek.
@@ -502,7 +568,8 @@ for (const [slug, langs] of Object.entries(BLOG_NU)) {
       if (i < 0) throw new Error(`tools/blog-beelden/${key}.json: kop "${img.after}" niet gevonden in ${key}`);
       LANGS.forEach((lang, li) => {
         const file = `assets/blog/${key}/${img.name}-${lang}.png`;
-        if (!fs.existsSync(new URL(file, ROOT))) throw new Error(`Afbeelding ontbreekt: ${file} (draai py -3 tools/blog-beelden.py)`);
+        if (!fs.existsSync(new URL(file, ROOT)))
+          throw new Error(`Afbeelding ontbreekt: ${file} (draai py -3 tools/blog-beelden.py)`);
         richNeed(p[lang].sections[i], `${key} sectie ${i} (${lang})`).push({
           shot: `/${file}?v=${fs.statSync(new URL(file, ROOT)).size}`,
           alt: img.alt[li],
@@ -516,47 +583,61 @@ for (const [slug, langs] of Object.entries(BLOG_NU)) {
 
 // Beschrijving van de keukenfoto's, voor zoekmachines en schermlezers.
 const PHOTO_ALT = {
+  ijsVitrine: {
+    nl: 'Een ijsvitrine met bakken pistache, chocolade, stracciatella, frambozensorbet, citroen en hazelnoot',
+    en: 'An ice cream display case with pans of pistachio, chocolate, stracciatella, raspberry sorbet, lemon and hazelnut',
+    de: 'Eine Eisvitrine mit Wannen Pistazie, Schokolade, Stracciatella, Himbeersorbet, Zitrone und Haselnuss',
+    es: 'Una vitrina de helados con cubetas de pistacho, chocolate, stracciatella, sorbete de frambuesa, limón y avellana',
+    fr: 'Une vitrine de glaces avec des bacs pistache, chocolat, stracciatella, sorbet framboise, citron et noisette'
+  },
+  ijsMix: {
+    nl: 'Een kom ijsmix met een staafmixer, een refractometer, suiker, dextrose en room',
+    en: 'A bowl of ice cream mix with a hand blender, a refractometer, sugar, dextrose and cream',
+    de: 'Eine Schüssel Eismischung mit Stabmixer, Refraktometer, Zucker, Dextrose und Sahne',
+    es: 'Un bol de mezcla de helado con batidora de mano, refractómetro, azúcar, dextrosa y nata',
+    fr: 'Un bol de mix à glace avec un mixeur plongeant, un réfractomètre, du sucre, du dextrose et de la crème'
+  },
   patisserieWeegschaal: {
-    nl: "Bloem op de weegschaal tussen suiker, boter, eidooiers en vanille",
-    en: "Flour on the scale between sugar, butter, egg yolks and vanilla",
-    de: "Mehl auf der Waage zwischen Zucker, Butter, Eigelb und Vanille",
-    es: "Harina en la báscula entre azúcar, mantequilla, yemas y vainilla",
-    fr: "De la farine sur la balance entre sucre, beurre, jaunes d’œuf et vanille"
+    nl: 'Bloem op de weegschaal tussen suiker, boter, eidooiers en vanille',
+    en: 'Flour on the scale between sugar, butter, egg yolks and vanilla',
+    de: 'Mehl auf der Waage zwischen Zucker, Butter, Eigelb und Vanille',
+    es: 'Harina en la báscula entre azúcar, mantequilla, yemas y vainilla',
+    fr: 'De la farine sur la balance entre sucre, beurre, jaunes d’œuf et vanille'
   },
   patisserieViennoiserie: {
-    nl: "Croissants en brioches op een bakplaat",
-    en: "Croissants and brioches on a baking tray",
-    de: "Croissants und Brioches auf einem Backblech",
-    es: "Cruasanes y brioches en una bandeja de horno",
-    fr: "Croissants et brioches sur une plaque de cuisson"
+    nl: 'Croissants en brioches op een bakplaat',
+    en: 'Croissants and brioches on a baking tray',
+    de: 'Croissants und Brioches auf einem Backblech',
+    es: 'Cruasanes y brioches en una bandeja de horno',
+    fr: 'Croissants et brioches sur une plaque de cuisson'
   },
   cateringBuffet: {
-    nl: "Gastronormbakken met groenten, vlees en granen voor een event",
-    en: "Gastronorm trays with vegetables, meat and grains for an event",
-    de: "Gastronormbehälter mit Gemüse, Fleisch und Getreide für ein Event",
-    es: "Bandejas gastronorm con verduras, carne y cereales para un evento",
-    fr: "Bacs gastronormes avec légumes, viande et céréales pour un événement"
+    nl: 'Gastronormbakken met groenten, vlees en granen voor een event',
+    en: 'Gastronorm trays with vegetables, meat and grains for an event',
+    de: 'Gastronormbehälter mit Gemüse, Fleisch und Getreide für ein Event',
+    es: 'Bandejas gastronorm con verduras, carne y cereales para un evento',
+    fr: 'Bacs gastronormes avec légumes, viande et céréales pour un événement'
   },
   cateringPass: {
-    nl: "Een kok vinkt een prep-lijst af bij de borden",
-    en: "A cook ticks off a prep list next to the plates",
-    de: "Ein Koch hakt eine MEP-Liste neben den Tellern ab",
-    es: "Un cocinero marca una lista MEP junto a los platos",
-    fr: "Un cuisinier coche une liste MEP à côté des assiettes"
+    nl: 'Een kok vinkt een prep-lijst af bij de borden',
+    en: 'A cook ticks off a prep list next to the plates',
+    de: 'Ein Koch hakt eine MEP-Liste neben den Tellern ab',
+    es: 'Un cocinero marca una lista MEP junto a los platos',
+    fr: 'Un cuisinier coche une liste MEP à côté des assiettes'
   },
   baristaHero: {
-    nl: "Een barista schenkt latte-art in een cappuccino",
-    en: "A barista pours latte art into a cappuccino",
-    de: "Ein Barista gießt Latte Art in einen Cappuccino",
-    es: "Un barista vierte latte art en un capuchino",
-    fr: "Un barista verse un latte art dans un cappuccino"
+    nl: 'Een barista schenkt latte-art in een cappuccino',
+    en: 'A barista pours latte art into a cappuccino',
+    de: 'Ein Barista gießt Latte Art in einen Cappuccino',
+    es: 'Un barista vierte latte art en un capuchino',
+    fr: 'Un barista verse un latte art dans un cappuccino'
   },
   baristaSiropen: {
-    nl: "Siroopflessen met pompjes, havermelk en een iced latte",
-    en: "Syrup bottles with pumps, oat milk and an iced latte",
-    de: "Sirupflaschen mit Pumpen, Hafermilch und ein Iced Latte",
-    es: "Botellas de sirope con dosificador, leche de avena y un iced latte",
-    fr: "Bouteilles de sirop avec pompes, lait d’avoine et un iced latte"
+    nl: 'Siroopflessen met pompjes, havermelk en een iced latte',
+    en: 'Syrup bottles with pumps, oat milk and an iced latte',
+    de: 'Sirupflaschen mit Pumpen, Hafermilch und ein Iced Latte',
+    es: 'Botellas de sirope con dosificador, leche de avena y un iced latte',
+    fr: 'Bouteilles de sirop avec pompes, lait d’avoine et un iced latte'
   },
   barBatch: {
     nl: 'Een bartender schenkt een gebatchte cocktail in flessen',
@@ -618,7 +699,6 @@ const postDate = (p, lang) =>
   p.date
     ? `<time datetime="${p.date}">${new Date(p.date).toLocaleDateString(LOCALE[lang], { day: 'numeric', month: 'long', year: 'numeric' })}</time>`
     : '';
-const BRIEF = { nl: 'In het kort', en: 'In short', de: 'Kurz gesagt', es: 'En resumen', fr: 'En bref' };
 const MORE = { nl: 'Lees ook', en: 'Read next', de: 'Weiterlesen', es: 'Sigue leyendo', fr: 'À lire aussi' };
 // Leestijd: alle tekst van het artikel, 200 woorden per minuut.
 const readMinutes = t => {
@@ -714,10 +794,43 @@ const FORM_TEXT = {
     "L'envoi a échoué. Écris-nous directement à contact@savour.page."
   ]
 };
-function contactForm(lang) {
+// "Praat met een expert" op de startpagina: venster met hetzelfde contactformulier (naar contact@savour.page).
+const EXPERT = {
+  nl: {
+    btn: 'Praat met een expert',
+    note: 'Stel je vraag over Savour of je recepten. Je bericht gaat naar contact@savour.page; we antwoorden per mail.',
+    subject: 'Vraag aan een expert'
+  },
+  en: {
+    btn: 'Talk to an expert',
+    note: 'Ask your question about Savour or your recipes. Your message goes to contact@savour.page; we reply by email.',
+    subject: 'Question for an expert'
+  },
+  de: {
+    btn: 'Mit einem Experten sprechen',
+    note: 'Stell deine Frage zu Savour oder deinen Rezepten. Deine Nachricht geht an contact@savour.page; wir antworten per E-Mail.',
+    subject: 'Frage an einen Experten'
+  },
+  es: {
+    btn: 'Habla con un experto',
+    note: 'Haz tu pregunta sobre Savour o tus recetas. Tu mensaje llega a contact@savour.page; te respondemos por correo.',
+    subject: 'Pregunta para un experto'
+  },
+  fr: {
+    btn: 'Parler à un expert',
+    note: 'Pose ta question sur Savour ou tes recettes. Ton message arrive à contact@savour.page ; nous répondons par e-mail.',
+    subject: 'Question pour un expert'
+  }
+};
+function expertDialog(lang) {
+  const e = EXPERT[lang];
+  return `<div class="svc-dialog" id="expertDialog" hidden><div class="svc-dialog-box" role="dialog" aria-modal="true" aria-labelledby="expertDialogTitle"><button type="button" class="svc-dialog-close" data-svc-close aria-label="${esc(UI[lang].close)}">×</button><h2 id="expertDialogTitle">${esc(e.btn)}</h2><p class="svc-dialog-note">${esc(e.note)}</p>${contactForm(lang, e.subject)}</div></div>`;
+}
+// Contactformulier. Met subject (venster op de startpagina): zonder kop, onderwerp al ingevuld.
+function contactForm(lang, subjectValue) {
   const [title, name, email, subject, message, placeholder, send, busy, ok, fail] = FORM_TEXT[lang];
   const f = (id, label, input) => `<div class="site-field"><label for="${id}">${label}</label>${input}</div>`;
-  return `<h2>${title}</h2><form class="site-form" data-contact-form data-busy="${esc(busy)}" data-ok="${esc(ok)}" data-fail="${esc(fail)}" novalidate>${f('cfName', name, '<input id="cfName" name="name" autocomplete="name" required maxlength="120">')}${f('cfEmail', email, '<input id="cfEmail" name="email" type="email" autocomplete="email" required maxlength="240">')}${f('cfSubject', subject, '<input id="cfSubject" name="subject" required maxlength="180">')}${f('cfMessage', message, `<textarea id="cfMessage" name="message" rows="6" required maxlength="12000" placeholder="${esc(placeholder)}"></textarea>`)}<div class="site-form-trap" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div><div class="site-form-row"><button class="site-btn solid" type="submit">${send}</button><span class="site-form-status" aria-live="polite"></span></div></form>`;
+  return `${subjectValue ? '' : `<h2>${title}</h2>`}<form class="site-form" data-contact-form data-busy="${esc(busy)}" data-ok="${esc(ok)}" data-fail="${esc(fail)}" novalidate>${f('cfName', name, '<input id="cfName" name="name" autocomplete="name" required maxlength="120">')}${f('cfEmail', email, '<input id="cfEmail" name="email" type="email" autocomplete="email" required maxlength="240">')}${f('cfSubject', subject, `<input id="cfSubject" name="subject" required maxlength="180"${subjectValue ? ` value="${esc(subjectValue)}"` : ''}>`)}${f('cfMessage', message, `<textarea id="cfMessage" name="message" rows="6" required maxlength="12000" placeholder="${esc(placeholder)}"></textarea>`)}<div class="site-form-trap" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div><div class="site-form-row"><button class="site-btn solid" type="submit">${send}</button><span class="site-form-status" aria-live="polite"></span></div></form>`;
 }
 const homePath = lang => (lang === 'nl' ? '/' : '/' + lang);
 const LANG_LABEL = { nl: 'NL', en: 'EN', de: 'DE', es: 'ES', fr: 'FR' };
@@ -841,14 +954,17 @@ const AUDIENCE_DUO = {
   brigade: ['wortels', 'eend'],
   patisserie: ['patisserieWeegschaal', 'patisserieViennoiserie'],
   catering: ['cateringBuffet', 'cateringPass'],
-  bar: ['barBatch', 'barMep']
+  bar: ['barBatch', 'barMep'],
+  // Nog geen eigen ijsfoto's (prompts in docs/beelden-gemini.md).
+  ijs: ['ijsVitrine', 'ijsMix']
 };
 const AUDIENCE_FEATURES = {
   chefs: ['digitise', 'scale', 'allergens', 'mep', 'cloud', 'inladen'],
   brigade: ['share', 'mep', 'organise', 'allergens', 'print'],
   bar: ['scale', 'digitise', 'share', 'allergens', 'mep'],
   patisserie: ['scale', 'allergens', 'print', 'digitise', 'mep'],
-  catering: ['scale', 'mep', 'allergens', 'share', 'inladen']
+  catering: ['scale', 'mep', 'allergens', 'share', 'inladen'],
+  ijs: ['scale', 'digitise', 'share', 'allergens', 'print']
 };
 // Blog en functie- en voor-wiepagina's verwijzen naar elkaar, beide kanten op: onder een functie- of voor-wiepagina
 // "Uit het blog" met deze artikelen (post-id's), onder een artikel de pagina's die ernaar verwijzen.
@@ -863,6 +979,7 @@ const PAGE_POSTS = {
   bar: ['bar', 'mep'],
   patisserie: ['patisserie', 'allergenen'],
   catering: ['catering', 'mep'],
+  ijs: ['patisserie', 'scaling', 'team', 'allergenen'],
   cloud: ['database', 'offline'],
   inladen: ['overzetten', 'import'],
   roadmap: ['community', 'ai-horeca', 'foodcost', 'roadmap', 'allergenen'],
@@ -1059,6 +1176,143 @@ const SHOT_ALT = {
   es: ['Biblioteca de recetas en Savour en un portátil', 'Pantalla de receta en Savour en un móvil'],
   fr: ['Bibliothèque de recettes Savour sur un ordinateur portable', 'Écran de recette Savour sur un téléphone']
 };
+// Animatie bovenaan de startpagina (css/site.css, .hl en .hd): op de laptop de echte receptenbibliotheek
+// (schermafbeelding). Je zoekt "Beurre blanc" en klikt het aan: laptop en telefoon (een 1-op-1 kopie van de app op
+// een telefoon van 375 px breed) openen tegelijk het recept. Op de telefoon start de kok de kookmodus, rekent om
+// naar 4× (Eigen factor) en vinkt de ingrediënten één voor één af; de laptop vinkt tegelijk mee (de laptop blijft
+// op 1×). Daarna sluit de kok de kookmodus en tikt op Terug, de laptop klikt ook op Terug en alles begint opnieuw.
+// Inhoud: tools/site-hero-beurre.mjs (dezelfde demo als in de app). Wie minder beweging wil ziet de schermafbeeldingen.
+const HERO_LIVE = {
+  nl: {
+    back: '← Terug',
+    meta: '{y} · {i} ingrediënten · {s} stappen',
+    nav: ['Recepten', 'Recepten­mappen', 'Keukenteams', 'Recept toevoegen']
+  },
+  en: {
+    back: '← Back',
+    meta: '{y} · {i} ingredients · {s} steps',
+    nav: ['Recipes', 'Recipe folders', 'Kitchen teams', 'Add recipe']
+  },
+  de: {
+    back: '← Zurück',
+    meta: '{y} · {i} Zutaten · {s} Schritte',
+    nav: ['Rezepte', 'Rezept­ordner', 'Küchenteams', 'Rezept hinzufügen']
+  },
+  es: {
+    back: '← Volver',
+    meta: '{y} · {i} ingredientes · {s} pasos',
+    nav: ['Recetas', 'Carpetas de recetas', 'Equipos de cocina', 'Añadir receta']
+  },
+  fr: {
+    back: '← Retour',
+    meta: '{y} · {i} ingrédients · {s} étapes',
+    nav: ['Recettes', 'Dossiers de recettes', 'Équipes de cuisine', 'Ajouter une recette']
+  }
+};
+// Pictogrammen precies zoals in de app (24×24, lijndikte 1,75): kookmodus, bewerken, printen, delen, favoriet;
+// thema; menu onderin: recepten, mappen, keukenteams, toevoegen; kruisje van "Kookmodus sluiten".
+const HL_ICON = {
+  cook: '<path d="M6 13h12v6a1 1 0 01-1 1H7a1 1 0 01-1-1v-6z"/><path d="M9 13V9.5A3 3 0 015 6.6 3 3 0 019.6 4a3 3 0 014.8 0A3 3 0 0119 6.6a3 3 0 01-4 2.9V13"/>',
+  edit: '<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/>',
+  print: '<path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/>',
+  share:
+    '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.6M8.2 13.2l7.6 4.6"/>',
+  star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="currentColor"/>',
+  more: '<circle cx="6" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="18" cy="12" r="1.2" fill="currentColor"/>',
+  moon: '<path d="M20 14.5A8 8 0 019.5 4 7 7 0 1020 14.5z"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+  book: '<path d="M5 4.5A1.5 1.5 0 016.5 3H19v16H6.5A1.5 1.5 0 005 20.5v-16z"/><path d="M5 20.5A1.5 1.5 0 016.5 22H19"/><path d="M9 7h6"/>',
+  folder: '<path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/>',
+  team: '<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0111 0"/><path d="M15.5 5.6a3 3 0 010 5.8M17 19a5.2 5.2 0 00-2.2-4.2"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  close: '<path d="M6 6l12 12M18 6L6 18"/>'
+};
+const hlSvg = k => `<svg viewBox="0 0 24 24">${HL_ICON[k]}</svg>`;
+// Ingrediëntregel zoals in de app: vakje, hoeveelheid en eenheid vet. Nummer i voor het afvinken (css .hl-k1 …).
+const hlLine = (r, [n, unit, rest], i) =>
+  `<li class="hl-k${i + 1}"><i class="hl-cb"></i><span>${n ? `<strong><span class="hl-x1">${n}${unit ? ' ' + esc(unit) : ''}</span><span class="hl-x4">${esc(r.x4[i])}</span></strong> ` : ''}${esc(rest)}</span></li>`;
+// "Opbrengst 4 personen · 6 ingrediënten · 4 stappen", zoals de app het onder de titel zet.
+function heroMeta(lang, scaled) {
+  const r = HERO_BEURRE[lang];
+  const u = esc(r.yieldUnit);
+  const y = scaled
+    ? `${esc(r.yieldLabel)} <span class="hl-x1">4 ${u}</span><b class="hl-x4">16 ${u}</b>`
+    : `${esc(r.yieldLabel)} 4 ${u}`;
+  return esc(HERO_LIVE[lang].meta)
+    .replace('{y}', y)
+    .replace('{i}', r.ingredients.length)
+    .replace('{s}', r.steps.length);
+}
+// Omrekenknoppen zoals in de app. In het laatste vakje (Eigen factor) tikt de kok 4; daaronder verschijnt dan
+// "× 4  ↺ Origineel", zoals in de app.
+const hlChips = lang =>
+  `<div class="hl-chips"><span>½×</span><span>1×</span><span>2×</span><span>5×</span><span>10×</span><span class="hl-own"><b class="hl-x4">4</b>×</span><div class="hl-fx"><b>× 4</b><span><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg>${esc(HERO_BEURRE[lang].ui.original)}</span></div></div>`;
+// De bibliotheek op de telefoon, zoals in de app: kop met uitleg-i, aantal, knoppen, zoekveld, letters en de lijst.
+function hlLibrary(lang) {
+  const r = HERO_BEURRE[lang];
+  const rows = r.library
+    .map(
+      ([title, fav], i) =>
+        `<li${title === 'Beurre blanc' ? ' class="hl-go"' : ''}><span>${String(i + 1).padStart(3, '0')}</span><b>${esc(title)}</b><em>${fav ? '★' : '☆'}</em><i>›</i></li>`
+    )
+    .join('');
+  const letters = 'ABCDEFGHIJKLM'
+    .split('')
+    .map(x => `<span>${x}</span>`)
+    .join('');
+  return `<div class="hl-lib"><b class="hl-h">${esc(r.all)}<i>i</i></b><span class="hl-count">${esc(r.count)}</span><span class="hl-btns"><span>${esc(r.ui.add)}</span><span>⋯</span></span><span class="hl-find"><i></i>${esc(r.find)}</span><span class="hl-alpha"><b>${esc(r.alle)}</b>${letters}<i></i></span><ul class="hl-rows">${rows}</ul></div>`;
+}
+function heroLive(lang) {
+  const r = HERO_BEURRE[lang];
+  const t = HERO_LIVE[lang];
+  const acts =
+    `<span class="hl-cookbtn">${hlSvg('cook')}${esc(r.ui.cook)}</span>` +
+    ['edit', 'print', 'share', 'star']
+      .map(x => `<span${x === 'star' ? ' class="hl-on"' : ''}>${hlSvg(x)}</span>`)
+      .join('') +
+    `<span>${hlSvg('more')}</span>`;
+  const nav = ['book', 'folder', 'team', 'plus']
+    .map((x, i) => `<span>${hlSvg(x)}<i>${esc(t.nav[i])}</i></span>`)
+    .join('');
+  const ings = r.ingredients.map((x, i) => hlLine(r, x, i)).join('');
+  const head = `<small>${esc(r.cat)}</small><b translate="no">Beurre blanc</b><span class="hl-meta">${heroMeta(lang, true)}</span>`;
+  return (
+    `<div class="hl" aria-hidden="true">` +
+    `<div class="hl-bar"><span class="hl-logo" translate="no">SAVOUR</span><span class="hl-lang">${lang.toUpperCase()}</span><span class="hl-theme">${hlSvg('moon')}${hlSvg('sun')}</span><span class="hl-menu"><i></i><i></i><i></i></span></div>` +
+    hlLibrary(lang) +
+    `<div class="hl-recipe"><span class="hl-back">${esc(t.back)}</span>${head}<div class="hl-acts">${acts}</div>${hlChips(lang)}<em>${esc(r.ui.ingredients)}</em><ul>${ings}</ul><em>${esc(r.ui.method)}</em></div>` +
+    `<div class="hl-nav">${nav}</div>` +
+    `<div class="hl-cook">${head}${hlChips(lang)}<em>${esc(r.ui.ingredients)}</em><ul>${ings}</ul><span class="hl-close">${hlSvg('close')}${esc(r.closeCook)}</span></div>` +
+    `</div>`
+  );
+}
+// Hetzelfde recept op de laptop: de receptpagina van Savour op een groot scherm.
+function heroDesk(lang) {
+  const r = HERO_BEURRE[lang];
+  const u = r.ui;
+  const t = HERO_LIVE[lang];
+  const nav = u.nav.map(x => `<span>${esc(x)}</span>`).join('');
+  const acts = [
+    ['cook', u.cook],
+    ['edit', u.edit],
+    ['print', u.print],
+    ['share', u.share],
+    ['star', ''],
+    ['more', '']
+  ]
+    .map(([i, l]) => `<span>${hlSvg(i)}${l ? esc(l) : ''}</span>`)
+    .join('');
+  const steps = r.steps.map((x, i) => `<li><i>${i + 1}</i><span>${esc(x)}</span></li>`).join('');
+  const ings = r.ingredients
+    .map(
+      ([n, unit, rest], i) =>
+        `<li class="hd-k${i + 1}"><span>${n ? `<strong>${n}${unit ? ' ' + esc(unit) : ''}</strong> ` : ''}${esc(rest)}</span></li>`
+    )
+    .join('');
+  const arrow =
+    '<svg viewBox="0 0 24 24"><path d="M5 3l14 8.5-6.2 1.3 3.6 6.6-2.6 1.4-3.6-6.6L5.5 18z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/></svg>';
+  return `<div class="hd-wrap" aria-hidden="true"><div class="hd-lib"><span class="hd-find"><span class="hd-typed">Beurre blanc</span><i class="hd-caret"></i></span><div class="hd-filter"><div class="hd-row"><span>001</span><b>Beurre blanc</b><em>★</em><i>›</i></div></div></div><div class="hd"><div class="hd-bar"><span class="hd-logo" translate="no">SAVOUR</span><span class="hd-nav">${nav}</span><span class="hd-search">${esc(u.search)}</span><span class="hd-add">+ ${esc(u.add)}</span><span class="hd-moon hl-theme">${hlSvg('moon')}${hlSvg('sun')}</span><span class="hd-lang">${lang.toUpperCase()}</span><span class="hd-me"><i>D</i>${esc(u.mine)}</span></div><div class="hd-page"><span class="hd-back">${esc(t.back)}</span><small>${esc(r.cat)}</small><b translate="no">Beurre blanc</b><span class="hd-meta">${heroMeta(lang)}</span><div class="hd-acts">${acts}</div><div class="hd-scale"><em>${esc(u.convert)}</em><span>½×</span><span>1×</span><span>2×</span><span>5×</span><span>10×</span><span class="hd-orig">↺ ${esc(u.original)}</span></div><div class="hd-cols"><div><h4>${esc(u.ingredients)}</h4><ul>${ings}</ul></div><div><h4>${esc(u.method)}</h4><ol>${steps}</ol></div></div></div></div><span class="hd-cursor">${arrow}</span></div>`;
+}
 // Strook met live cijfers onder de opening; js/site.js vult de getallen via /api/admin?cijfers=1.
 // Zonder antwoord (offline, fout) blijft de strook verborgen: er staan nooit verzonnen getallen.
 const FIGURES = {
@@ -1134,9 +1388,9 @@ function homeBody(lang, inApp) {
     `<div class="home-plan${x.featured ? ' is-featured' : ''}"><h3>${esc(x.name)}</h3><p class="home-plan-price"><strong>${esc(x.price)}</strong>${x.per ? `<span>${esc(x.per)}</span>` : ''}</p>${x.note ? `<p class="home-plan-note">${esc(x.note)}</p>` : ''}<ul>${x.points.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`;
   return `<section class="site-hero${HERO_PHOTO ? ' has-photo' : ''}"${HERO_PHOTO ? ` style="--hero-photo:url('${HERO_PHOTO}')"` : ''}><div class="site-wrap">
 <div><h1>${esc(h.h1)}</h1><p class="site-lead">${esc(n.lead)}</p><p class="site-proof">${esc(h.proof)}</p>
-<div class="site-cta-row"><a class="site-btn solid" href="${q}?auth=signup" data-auth="signup">${u.start}</a><a class="site-btn" href="${q}?demo=1" data-demo>${u.demo}</a></div><p class="site-note" style="margin-top:10px">${esc(u.demoNote)}</p></div>
-<div class="hero-shots"><div class="hero-laptop"><img src="/assets/app/bibliotheek-${lang}.jpg" alt="${esc(SHOT_ALT[lang][0])}" width="1440" height="900"></div><div class="hero-phone"><img src="/assets/app/recept-${lang}.jpg" alt="${esc(SHOT_ALT[lang][1])}" width="520" height="1125"></div></div>
-</div></section>
+<div class="site-cta-row"><a class="site-btn solid" href="${q}?demo=1" data-demo>${u.demo}</a><button type="button" class="site-btn" data-expert-open>${esc(EXPERT[lang].btn)}</button></div><p class="site-note" style="margin-top:10px">${esc(u.demoNote)}</p></div>
+<div class="hero-shots"><div class="hero-laptop hero-live-desk"><img src="/assets/app/bibliotheek-${lang}.jpg" alt="${esc(SHOT_ALT[lang][0])}" width="1440" height="900">${heroDesk(lang)}</div><div class="hero-phone hero-live"><img src="/assets/app/recept-${lang}.jpg" alt="${esc(SHOT_ALT[lang][1])}" width="520" height="1125">${heroLive(lang)}</div><span class="hero-sync-pill" aria-hidden="true"><i></i>${esc(HERO_BEURRE[lang].ui.sync)}</span></div>
+</div></section>${expertDialog(lang)}
 <section class="site-section"><div class="site-wrap"><div class="site-two"><h2 class="reveal">${esc(KLADJE_REAL[lang].heading)}</h2><div>${h.story.map(p => `<p>${esc(p)}</p>`).join('')}<p><a class="site-link" href="${href(STORY[lang].slug)}">${esc(h.storyLink)}</a></p></div></div>${kladje(lang, true)}</div></section>
 <section class="site-section tint"><div class="site-wrap"><h2 class="reveal">${esc(h.featuresTitle)}</h2>${rows(REZEPTUR_PAGE[lang] ? [...homeFeatures, { [lang]: { slug: REZEPTUR_PAGE[lang].slug, menu: REZEPTUR_PAGE[lang].crumb, short: REZEPTUR_PAGE[lang].homeLink } }] : homeFeatures, lang)}</div></section>
 <section class="site-section"><div class="site-wrap"><h2 class="reveal">${esc(n.teamTitle)}</h2><ol class="home-steps">${n.team.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ol></div></section>
@@ -1197,7 +1451,7 @@ ${alternates.map(([l, h]) => `<link rel="alternate" hreflang="${l}" href="${h}">
 <link rel="icon" href="/favicon.ico?v=4" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="/assets/icons/favicon-96.png?v=4"><link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/favicon-192.png?v=5">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=5">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site.css">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 <script src="/js/country.js" defer></script>
@@ -1330,6 +1584,10 @@ const PHOTOS = {
   mepPass: ['mep-pass.jpg', 'center 55%'],
   // Patisserie, catering en barista (2026-11-20).
   patisserieHero: ['patisserie-hero.jpg', 'center 55%'],
+  // IJsmakers (2026-12-06, Gemini; prompts 20–22 in docs/beelden-gemini.md).
+  ijsHero: ['ijs-hero.jpg', 'center 50%'],
+  ijsVitrine: ['ijs-vitrine.jpg', 'center 60%'],
+  ijsMix: ['ijs-mix.jpg', 'center 55%'],
   patisserieBlog: ['patisserie-blog.jpg', 'center 55%'],
   patisserieWeegschaal: ['patisserie-weegschaal.jpg', 'center 55%'],
   patisserieViennoiserie: ['patisserie-viennoiserie.jpg', 'center 60%'],
@@ -1424,7 +1682,7 @@ const BLOG_PHOTO = {
   'receptendatabase-in-de-cloud': 'blogDatabase',
   'receptenmap-laten-overzetten': 'blogLatenOverzetten',
   'receptenmappen-indelen-voorbeelden': 'blogMappenIndelen',
-  'roadmap': 'blogRoadmap',
+  roadmap: 'blogRoadmap',
   'rommelige-receptenmap-ordenen': 'blogOrdenenMetAi',
   'savour-paprika-meez-galley-vergelijken': 'blogVergelijken',
   'standaardrecepturen-in-de-keuken': 'blogStandaardrecepturen',
@@ -1461,6 +1719,7 @@ const PAGE_PHOTO = {
   'voor-bartenders': 'barSour',
   'voor-patissiers-en-banketbakkers': 'patisserieHero',
   'voor-cateraars': 'cateringHero',
+  'voor-ijsmakers': 'ijsHero',
   binnenkort: 'pageBinnenkort',
   'voor-koks': 'pageKoks',
   'voor-keukenbrigades': 'pageBrigade',
@@ -1473,7 +1732,8 @@ const PAGE_PHOTO = {
   gids: 'bloemenveld',
   contact: 'pageContact'
 };
-const blogPhoto = (p, n) => p.photo || BLOG_PHOTO[p.nl.slug.replace(/^blog\//, '')] || BLOG_PHOTOS[n % BLOG_PHOTOS.length];
+const blogPhoto = (p, n) =>
+  p.photo || BLOG_PHOTO[p.nl.slug.replace(/^blog\//, '')] || BLOG_PHOTOS[n % BLOG_PHOTOS.length];
 const BLOG_PHOTOS = ['wortels', 'uien', 'keuken', 'eend', 'brigade', 'hout'];
 // Coverafbeelding per blogartikel en taal (tools/blog-afbeeldingen.py): titel, onderwerp en het Savour-logo onderin.
 // In het blogoverzicht en als deelafbeelding, niet bovenaan het artikel zelf. Zonder bestand: geen cover.
@@ -1681,7 +1941,7 @@ for (const lang of LANGS) {
       body: c =>
         pageTop(c, t.h1, t.lead, PAGE_PHOTO[a.nl.slug]) +
         featureBand(a.id, lang) +
-        `<article class="site-article"><div class="site-wrap site-narrow site-prose">${sectionsHtml(t.sections.slice(0, 2))}${photoDuo(lang, ...(AUDIENCE_DUO[a.id] || ['wortels', 'eend']))}${sectionsHtml(t.sections.slice(2))}${a.id === 'bar' ? photoDuo(lang, 'baristaHero', 'baristaSiropen') : ''}</div></article>${featureShow(a.id, lang)}${featureFaq(a.id, lang)}
+        `<article class="site-article"><div class="site-wrap site-narrow site-prose">${sectionsHtml(t.sections.slice(0, 2))}${photoDuo(lang, ...(AUDIENCE_DUO[a.id] || ['wortels', 'eend']))}${sectionsHtml([...t.sections.slice(2), ...(AUDIENCE_JARGON[a.id]?.[lang] ? [AUDIENCE_JARGON[a.id][lang]] : [])])}${a.id === 'bar' ? photoDuo(lang, 'baristaHero', 'baristaSiropen') : ''}</div></article>${featureShow(a.id, lang)}${featureFaq(a.id, lang)}
 <section class="site-related"><div class="site-wrap site-narrow"><h2>${u.features}</h2>${rows(
           FEATURES.filter(x => (AUDIENCE_FEATURES[a.id] || []).includes(x.id)),
           lang
@@ -1826,7 +2086,7 @@ for (const lang of LANGS) {
       ],
       body: c =>
         pageTop(c, t.h1, t.lead, blogPhoto(p, n), true) +
-        `<article class="site-article"><div class="site-wrap site-prose post-body"><p class="site-meta">${date} · ${BY_AUTHOR[lang]} ${BLOG_AUTHOR}${p.rich ? ` · ${readMinutes(t)} ${READ_TIME[lang]}` : ''}</p>${t.brief ? `<section class="post-brief"><h2>${esc(BRIEF[lang])}</h2><ul>${t.brief.map(b => `<li>${proseText(b)}</li>`).join('')}</ul></section>` : ''}${sectionsHtml(t.sections)}<p><em>${esc(t.outro)}</em></p>${p.rich ? moreReading(n, lang) : ''}</div></article>${postPages(p, lang)}`
+        `<article class="site-article"><div class="site-wrap site-prose post-body"><p class="site-meta">${date} · ${BY_AUTHOR[lang]} ${BLOG_AUTHOR}${p.rich ? ` · ${readMinutes(t)} ${READ_TIME[lang]}` : ''}</p>${t.brief ? `<p class="post-intro">${t.brief.map(b => proseText(b)).join(' ')}</p>` : ''}${sectionsHtml(t.sections)}<p><em>${esc(t.outro)}</em></p>${p.rich ? moreReading(n, lang) : ''}</div></article>${postPages(p, lang)}`
     });
   }
   // Ingrediëntenlijst met allergenen (tools/site-blog-allergenen.mjs); js/site.js laadt en doorzoekt de lijst.

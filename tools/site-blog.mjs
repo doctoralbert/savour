@@ -49,7 +49,7 @@ export const BLOG = [
         ],
         [
           "Vergelijkingspunt: wat het kost",
-          "Paprika: gratis tot 50 recepten. Paprika 4 vervangt Paprika 3; synchroniseren, delen en importeren van foto’s horen bij Premium, als abonnement. Wie Paprika 3 had, krijgt gratis een Standard-versie met onbeperkt recepten en synchroniseren (gecontroleerd op 12 november 2026; zie ook [Alternatief voor Paprika](/alternatief-voor-paprika)). Meez: geen gratis versie, wel 14 dagen proberen; Starter vanaf $19 per maand (bij een jaar), Pro vanaf $89 en Premium vanaf $179 per maand, Enterprise op maat. Galley: een bedrijfslicentie plus een vast bedrag per locatie per maand en eenmalige onboarding, op offerte. Savour: gratis tot 100 recepten, Savour Pro €2,99 per maand of €29 per jaar, keukenteams voor 5, 10 of 25 mensen voor €8,99, €14,99 of €29,99 per maand. Nieuwe accounts krijgen 7 dagen Pro gratis, zonder betaalgegevens. Stop je met Pro, dan blijven al je recepten staan."
+          "Paprika: gratis tot 50 recepten. Paprika 4 vervangt Paprika 3; synchroniseren, delen en importeren van foto’s horen bij Premium, als abonnement. Wie Paprika 3 had, krijgt gratis een Standard-versie met onbeperkt recepten en synchroniseren (gecontroleerd op 12 november 2026; zie ook [Alternatief voor Paprika](/alternatief-voor-paprika)). Meez: geen gratis versie, wel 14 dagen proberen; Starter vanaf $19 per maand (bij een jaar), Pro vanaf $89 en Premium vanaf $179 per maand, Enterprise op maat. Galley: een bedrijfslicentie plus een vast bedrag per locatie per maand en eenmalige onboarding, op offerte. Savour: gratis tot 100 recepten, Savour Pro €2,99 per maand, €8,49 per 3 maanden of €29,99 per jaar, keukenteams voor 5, 10 of 25 mensen voor €8,99, €14,99 of €29,99 per maand. Nieuwe accounts krijgen 7 dagen Pro gratis, zonder betaalgegevens. Stop je met Pro, dan blijven al je recepten staan."
         ],
         [
           "Welke past bij jou?",
@@ -99,7 +99,7 @@ export const BLOG = [
         ],
         [
           "Comparison: what it costs",
-          "Paprika: free up to 50 recipes. Paprika 4 replaces Paprika 3; syncing, sharing and importing from photos are part of Premium, as a subscription. If you had Paprika 3, you get a free Standard version with unlimited recipes and syncing (checked on 12 November 2026; see also [Paprika alternative](/en/paprika-alternative)). Meez: no free plan, but a 14-day trial; Starter from $19 a month (billed yearly), Pro from $89 and Premium from $179 a month, Enterprise custom. Galley: a corporate licence plus a flat monthly rate per location and one-time onboarding, by quote. Savour: free up to 100 recipes, Savour Pro €2.99 a month or €29 a year, kitchen teams for 5, 10 or 25 people at €8.99, €14.99 or €29.99 a month. New accounts get 7 days of Pro for free, no card needed. Stop Pro and all your recipes stay."
+          "Paprika: free up to 50 recipes. Paprika 4 replaces Paprika 3; syncing, sharing and importing from photos are part of Premium, as a subscription. If you had Paprika 3, you get a free Standard version with unlimited recipes and syncing (checked on 12 November 2026; see also [Paprika alternative](/en/paprika-alternative)). Meez: no free plan, but a 14-day trial; Starter from $19 a month (billed yearly), Pro from $89 and Premium from $179 a month, Enterprise custom. Galley: a corporate licence plus a flat monthly rate per location and one-time onboarding, by quote. Savour: free up to 100 recipes, Savour Pro €2.99 a month, €8.49 per 3 months or €29.99 a year, kitchen teams for 5, 10 or 25 people at €8.99, €14.99 or €29.99 a month. New accounts get 7 days of Pro for free, no card needed. Stop Pro and all your recipes stay."
         ],
         [
           "Which one fits you?",
@@ -517,7 +517,7 @@ export const BLOG = [
         ],
         [
           "Voor je hele team",
-          "Met een teamabonnement geldt het logo van de eigenaar voor iedereen in het team. Iedereen print dus in dezelfde stijl, wie er ook print. Bij een keukenteam geldt het logo van het restaurant dat de map beheert."
+          "Met Savour Zakelijk geldt het logo van de eigenaar voor iedereen in het team. Iedereen print dus in dezelfde stijl, wie er ook print. Bij een keukenteam geldt het logo van het restaurant dat de map beheert."
         ],
         [
           "Een hele map als boek",
@@ -547,7 +547,7 @@ export const BLOG = [
         ],
         [
           "For your whole team",
-          "With a team plan the owner’s logo applies to everyone in the team. So everyone prints in the same style, whoever prints. In a kitchen team the logo of the restaurant that manages the folder is used."
+          "With Savour Business the owner’s logo applies to everyone in the team. So everyone prints in the same style, whoever prints. In a kitchen team the logo of the restaurant that manages the folder is used."
         ],
         [
           "A whole folder as a book",
@@ -830,7 +830,7 @@ export const BLOG = [
         ['Kies per persoon wat mag', 'Er zijn drie rollen. De eigenaar beheert de map. Een sous-chef mag recepten toevoegen en aanpassen, met Savour Pro. Een kok kan alles lezen, maar niets veranderen. Zo bepaal jij wie aan de recepturen komt.'],
         ['Eén recept doorsturen', 'Wil je één recept delen, bijvoorbeeld met een collega in een andere zaak of een leverancier? Deel het met een link. De ontvanger ziet het recept netjes, zonder account.'],
         ['Collega’s die meebouwen', 'Een keukenteam hoeft niet alleen van jou te komen. Geef je sous-chef bewerkrechten en laat het team zelf recepten toevoegen. Zo groeit het receptenboek mee met de keuken.'],
-        ['Wat het kost', 'Lid zijn van een keukenteam is gratis: je bekijkt, print en rekent om. Zelf een keukenteam maken, en recepten toevoegen of aanpassen, is onderdeel van Savour Pro. Met een teamabonnement krijgt iedereen in je keuken Pro.']
+        ['Wat het kost', 'Lid zijn van een keukenteam is gratis: je bekijkt, print en rekent om. Zelf een keukenteam maken, en recepten toevoegen of aanpassen, is onderdeel van Savour Pro. Met Savour Zakelijk krijgt iedereen in je keuken Pro.']
       ],
       outro: 'Keukenteams met rollen staan in Savour onder “Keukenteams”.'
     },
@@ -845,7 +845,7 @@ export const BLOG = [
         ['Choose what each person may do', 'There are three roles. The owner manages the folder. A sous-chef can add and change recipes, with Savour Pro. A cook can read everything but change nothing. You decide who touches the recipes.'],
         ['Send a single recipe', 'Want to share one recipe, for example with a colleague at another restaurant or a supplier? Share it with a link. The recipient sees the recipe neatly, without an account.'],
         ['Colleagues who build along', 'A kitchen team does not have to come from you alone. Give your sous-chef edit rights and let the team add recipes themselves. The recipe book grows with the kitchen.'],
-        ['What it costs', 'Being a member of a kitchen team is free: you view, print and scale. Creating a kitchen team yourself, and adding or editing recipes, is part of Savour Pro. With a team plan everyone in your kitchen gets Pro.']
+        ['What it costs', 'Being a member of a kitchen team is free: you view, print and scale. Creating a kitchen team yourself, and adding or editing recipes, is part of Savour Pro. With Savour Business everyone in your kitchen gets Pro.']
       ],
       outro: 'Kitchen teams with roles are under “Kitchen teams” in Savour.'
     }

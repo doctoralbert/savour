@@ -112,7 +112,12 @@ Roer op ijs en schenk in een tumbler.`,
         s: 2,
         c: 'high'
       },
-      { t: 'Espresso Martini', i: ['4 cl vodka', '2 cl koffielikeur', '3 cl espresso', '1 barspoon suikersiroop'], s: 1, c: 'high' },
+      {
+        t: 'Espresso Martini',
+        i: ['4 cl vodka', '2 cl koffielikeur', '3 cl espresso', '1 barspoon suikersiroop'],
+        s: 1,
+        c: 'high'
+      },
       { t: 'Negroni', i: ['1 oz gin', '1 oz Campari', '1 oz rode vermouth'], s: 1, c: 'high' }
     ]
   },
@@ -246,7 +251,7 @@ Was de Roseval en dep deze droog.`,
   },
   // Testronde 2026-11-17: ChatGPT zet ingrediënten met komma's op één regel; de komma's bleven staan.
   {
-    name: 'ChatGPT: ingrediënten met komma\'s op één regel worden losse regels, zonder komma',
+    name: "ChatGPT: ingrediënten met komma's op één regel worden losse regels, zonder komma",
     text: `# Bloemkoolcrème met hazelnoot
 
 **Ingredients:** 1 bloemkool, 1 ui, 50 g boter, 500 ml groentebouillon, 200 ml room, 40 g geroosterde hazelnoten, zout, nootmuskaat
@@ -257,13 +262,22 @@ Was de Roseval en dep deze droog.`,
     expect: [
       {
         t: 'Bloemkoolcrème met hazelnoot',
-        i: ['1 bloemkool', '1 ui', '50 g boter', '500 ml groentebouillon', '200 ml room', '40 g geroosterde hazelnoten', 'zout', 'nootmuskaat'],
+        i: [
+          '1 bloemkool',
+          '1 ui',
+          '50 g boter',
+          '500 ml groentebouillon',
+          '200 ml room',
+          '40 g geroosterde hazelnoten',
+          'zout',
+          'nootmuskaat'
+        ],
         s: 2
       }
     ]
   },
   {
-    name: 'Komma\'s zonder hoeveelheden blijven één regel (zo stond het op het kladje)',
+    name: "Komma's zonder hoeveelheden blijven één regel (zo stond het op het kladje)",
     text: `Pommes duchesse
 1 kg kruimige aardappel
 60 g boter
@@ -1546,6 +1560,85 @@ totaal 100 1000 totaal 100 1000`,
     ]
   },
   {
+    name: 'Receptbladen: kop zonder %, recept zonder naam, los sjabloon en een blad zonder hoeveelheden',
+    text: `citroen ijs % gram
+basis ijsmix 90 900
+citroenpasta 10 100
+totaal 1000
+lemon merengue gram
+basis ijsmix 90 900
+lemon pasta 10 100
+totaal 1000
+limoenrasp niet vergeten
+
+% gram
+melk 60 600
+honing 40 400
+totaal 1000
+goede honing gebruiken
+
+% gram
+50
+16,5
+
+% gram
+totaal
+
+carrot cake ijs % gram
+monchou 0
+wortel variegato 0
+totaal 4000`,
+    expect: [
+      { t: 'citroen ijs', y: '1000 g', c: 'high' },
+      { t: 'lemon merengue', y: '1000 g', s: ['limoenrasp niet vergeten'], c: 'high' },
+      { t: 'Onbenoemd recept', y: '1000 g', i: ['600 g melk (60%)', '400 g honing (40%)'], c: 'medium' },
+      { t: 'carrot cake ijs', i: ['monchou', 'wortel variegato'], c: 'medium' }
+    ]
+  },
+  {
+    name: 'Receptblad: aantekeningen die op ingrediënten lijken maken het blad niet onzeker',
+    text: `champagne sorbet % gram
+champagne 25 250
+water 75 750
+totaal 1000
+gelato hot 50
+100 suiker
+400 vlierbloesem ipv`,
+    expect: [{ t: 'champagne sorbet', y: '1000 g', s: 3, c: 'high' }]
+  },
+  {
+    name: 'Tabel zonder kop met een lege rij erin en een rij met maar één getal',
+    text: `basis sorbet % gram
+water 50 500
+suiker 50 500
+totaal 1000
+
+karamel
+glucose 2000 4000
+suiker 6000 12000
+
+boter 1200 2400
+totaal 9200 18400
+180 graden
+
+bessensaus
+bes 3000 6000
+inuline 300
+suiker 1750 3500
+totaal 5050 9800`,
+    expect: [
+      { t: 'basis sorbet', c: 'high' },
+      {
+        t: 'karamel',
+        y: '9200 g',
+        i: ['2000 g glucose', '6000 g suiker', '1200 g boter'],
+        s: ['180 graden'],
+        c: 'high'
+      },
+      { t: 'bessensaus', i: ['bes 3000 6000', 'inuline 300', 'suiker 1750 3500'], c: 'medium' }
+    ]
+  },
+  {
     name: 'Tabel zonder kop in de aantekeningen: twee hoeveelheden van hetzelfde recept',
     text: `basis sorbet % gram
 water 50 500
@@ -1567,6 +1660,137 @@ inkoken tot 65 brix`,
         i: ['600 g framboos', '400 g suiker'],
         s: ['inkoken tot 65 brix'],
         c: 'high'
+      }
+    ]
+  },
+  // ---- Excel van een ijszaak (2026-12-08), nagemaakt: alleen tabellen zonder kop, direct onder elkaar ----
+  {
+    name: 'Blad zonder koppen: recepten met twee kolommen direct onder elkaar, zonder lege regel',
+    text: `bessen variegato
+bessenpuree 4000 8000
+suiker 2000 4000
+pectine 50 100
+totaal 6050 12100
+inkoken tot 65 brix
+citroen variegato
+citroensap 1000 2000
+suiker 800 1600
+totaal 1800 3600
+koud wegzetten`,
+    expect: [
+      {
+        t: 'bessen variegato',
+        d: 'Tweede kolom: hetzelfde recept voor 12100 g',
+        y: '6050 g',
+        i: ['4000 g bessenpuree', '2000 g suiker', '50 g pectine'],
+        s: ['inkoken tot 65 brix'],
+        c: 'high'
+      },
+      {
+        t: 'citroen variegato',
+        d: 'Tweede kolom: hetzelfde recept voor 3600 g',
+        y: '1800 g',
+        i: ['1000 g citroensap', '800 g suiker'],
+        s: ['koud wegzetten'],
+        c: 'high'
+      }
+    ]
+  },
+  // ---- Dagrapport 06-12-2026 ----
+  {
+    name: 'Twee gramkolommen zonder %-teken: geen percentage, tweede kolom in de beschrijving',
+    text: `citroen sorbet gram gram
+water 120 240
+suiker 600 1200
+citroensap 500 1000
+totaal 1220 2440`,
+    expect: [
+      {
+        t: 'citroen sorbet',
+        d: 'Tweede hoeveelheid: 240 g water, 1200 g suiker, 1000 g citroensap; totaal 2440 g',
+        y: '1220 g',
+        i: ['120 g water', '600 g suiker', '500 g citroensap'],
+        c: 'medium'
+      }
+    ]
+  },
+  {
+    name: 'Twee kolommen met liters in de kop: eerste kolom vooraan, 10 liter in de beschrijving, geen "totaal"',
+    text: `aardbeien sorbet 5 liter 10 liter
+aardbei coulis 3000 6000
+suiker 1500 3000
+glucose 750 1500
+totaal 5250 10500`,
+    expect: [
+      {
+        t: 'aardbeien sorbet',
+        d: 'Eerste hoeveelheid: 5 liter · Tweede hoeveelheid (10 liter): 6000 g aardbei coulis, 3000 g suiker, 1500 g glucose; totaal 10500 g',
+        y: '5250 g',
+        i: ['3000 g aardbei coulis', '1500 g suiker', '750 g glucose'],
+        c: 'medium'
+      }
+    ]
+  },
+  {
+    name: '%-gram-blad dat klopt blijft zeker',
+    text: `kaneel ijs % gram
+melk 60 600
+room 20 200
+suiker 10 100
+totaal 100 1000`,
+    expect: [
+      { t: 'kaneel ijs', y: '1000 g', i: ['600 g melk (60%)', '200 g room (20%)', '100 g suiker (10%)'], c: 'high' }
+    ]
+  },
+  {
+    name: '%-gram-blad: percentages samen boven 100, dan twijfelt de lezer (getallen blijven staan)',
+    text: `kaneel ijs % gram
+melk 60 600
+room 20 200
+suiker 30 300
+totaal 100 1000`,
+    expect: [
+      { t: 'kaneel ijs', y: '1000 g', i: ['600 g melk (60%)', '200 g room (20%)', '300 g suiker (30%)'], c: 'medium' }
+    ]
+  },
+  {
+    name: 'Regel "totaal" die tussen de ingrediënten blijft staan: niet zeker',
+    text: `Kaneelsiroop
+Ingrediënten
+100 g suiker
+200 g water
+totaal 300
+Bereiding
+Samen koken.`,
+    expect: [{ t: 'Kaneelsiroop', c: 'medium' }]
+  },
+  {
+    name: '%-gram-blad: twee ingrediënten op één regel worden twee ingrediënten',
+    text: `kaneel ijs % gram
+melk 60 600
+emulgator 0,2 2
+inuline 3 30 kaneel 2,5 25
+totaal 100 1000`,
+    expect: [
+      {
+        t: 'kaneel ijs',
+        y: '1000 g',
+        i: ['600 g melk (60%)', '2 g emulgator (0,2%)', '30 g inuline (3%)', '25 g kaneel (2,5%)']
+      }
+    ]
+  },
+  {
+    name: '%-gram-blad: tweede ingrediënt op de regel past niet bij de tabel, dan twijfel (maar wel apart)',
+    text: `kaneel ijs % gram
+melk 60 600
+emulgator 0,2 2
+inuline 3 30 kaneel 2,5 90
+totaal 100 1000`,
+    expect: [
+      {
+        t: 'kaneel ijs',
+        i: ['600 g melk (60%)', '2 g emulgator (0,2%)', '30 g inuline (3%)', '90 g kaneel (2,5%)'],
+        c: 'medium'
       }
     ]
   }
@@ -2251,6 +2475,59 @@ const tidyCases = [
       description: 'Totaal 4000 g'
     },
     changed: 6
+  },
+  // ---- Dagrapport 06-12-2026: dezelfde regels bij opschonen ----
+  {
+    name: 'Opgeslagen blad met twee gramkolommen: geen percentage verzinnen',
+    from: {
+      ingredients: ['water 120 240', 'suiker 600 1200', 'citroensap 500 1000', 'totaal 1220 2440'],
+      steps: ['mixen']
+    },
+    to: {
+      ingredients: ['water 120 240', 'suiker 600 1200', 'citroensap 500 1000', 'totaal 1220 2440'],
+      steps: ['mixen'],
+      description: ''
+    },
+    changed: 0
+  },
+  {
+    name: 'Met de oude lezer opgeslagen: verzonnen percentages eraf, andere kolom naar de beschrijving',
+    from: { ingredients: ['240 g water (120%)', '1200 g suiker (600%)', '1000 g citroensap (500%)'], steps: ['mixen'] },
+    to: {
+      ingredients: ['240 g water', '1200 g suiker', '1000 g citroensap'],
+      steps: ['mixen'],
+      description: 'Kolom ernaast in het blad: 120 g water, 600 g suiker, 500 g citroensap'
+    },
+    changed: 3
+  },
+  {
+    name: 'Opgeslagen %-gram-tabel met twee ingrediënten op één regel',
+    from: {
+      ingredients: ['melk 60 600', 'emulgator 0,2 2', 'inuline 3 30 kaneel 2,5 25', 'totaal 100 1000'],
+      steps: []
+    },
+    to: {
+      ingredients: ['600 g melk (60%)', '2 g emulgator (0,2%)', '30 g inuline (3%)', '25 g kaneel (2,5%)'],
+      steps: [],
+      description: 'Totaal 1000 g'
+    },
+    changed: 4
+  },
+  {
+    name: 'Met de oude lezer opgeslagen: tweede ingrediënt uit de opmerking wordt een eigen regel',
+    from: { ingredients: ['600 g melk (60%)', '2 g emulgator (0,2%)', '30 g inuline (3%; kaneel 2,5 25)'], steps: [] },
+    to: {
+      ingredients: ['600 g melk (60%)', '2 g emulgator (0,2%)', '30 g inuline (3%)', '25 g kaneel (2,5%)'],
+      steps: [],
+      description: ''
+    },
+    changed: 1
+  },
+  {
+    name: 'Opgeslagen %-gram-tabel met percentages boven 100: blijft zoals hij is',
+    from: { ingredients: ['melk 60 600', 'room 20 200', 'suiker 30 300', 'totaal 100 1000'], steps: [] },
+    to: { ingredients: ['melk 60 600', 'room 20 200', 'suiker 30 300', 'totaal 100 1000'], steps: [], description: '' },
+    changed: 0
   }
 ];
 for (const c of tidyCases) {
@@ -2265,7 +2542,38 @@ for (const c of tidyCases) {
     console.log(`✗ Opschonen: ${c.name}\n   kreeg ${JSON.stringify(got)}`);
   } else console.log(`✓ Opschonen: ${c.name}`);
 }
+// Excel-blad als tekst (xlsxSheetText in js/features/import.js): twee tabellen zonder lege kolom ertussen
+// (kolom A-C en D-F, elk met "totaal" in de eerste kolom) worden twee blokken, niet één regel per rij.
+const importSource = fs.readFileSync(new URL('../js/features/import.js', import.meta.url), 'utf8');
+const fnStart = importSource.indexOf('function xlsxSheetText(');
+let fnEnd = importSource.indexOf('{', fnStart);
+for (let depth = 0; fnEnd < importSource.length; fnEnd++) {
+  if (importSource[fnEnd] === '{') depth++;
+  else if (importSource[fnEnd] === '}' && !--depth) break;
+}
+vm.runInContext(importSource.slice(fnStart, fnEnd + 1), ctx);
+const sheetCells = [
+  ['melkijs', '%', 'gram', 'room ijs', '%', 'gram'],
+  ['melk', '60', '600', 'room', '40', '400'],
+  ['suiker', '40', '400', 'suiker', '60', '600'],
+  ['totaal', '100', '1000', 'totaal', '100', '1000']
+].flatMap((row, r) => row.map((text, c) => ({ row: r + 1, col: c + 1, text, bold: false })));
+const sheetText = ctx.xlsxSheetText(sheetCells);
+const sheetWant =
+  'melkijs % gram\nmelk 60 600\nsuiker 40 400\ntotaal 100 1000\n\n\nroom ijs % gram\nroom 40 400\nsuiker 60 600\ntotaal 100 1000';
+const sheetCases = [sheetText];
+if (sheetText !== sheetWant) {
+  failed++;
+  console.log(`✗ Excel: tabellen tegen elkaar aan worden twee blokken\n   kreeg ${JSON.stringify(sheetText)}`);
+} else console.log('✓ Excel: tabellen tegen elkaar aan worden twee blokken');
+
 const total =
-  cases.length + fixCases.length + titleCases.length + lineCases.length + tidyCases.length + headingCases.length;
+  cases.length +
+  fixCases.length +
+  titleCases.length +
+  lineCases.length +
+  tidyCases.length +
+  headingCases.length +
+  sheetCases.length;
 console.log(`\n${total - failed} van ${total} geslaagd`);
 process.exit(failed ? 1 : 0);

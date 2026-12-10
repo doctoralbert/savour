@@ -435,7 +435,7 @@ export const pages = [
         ],
         [
           'Contact',
-          'Voor vragen over Savour, een teamabonnement of de import service gebruik je het [contactformulier](/contact) of mail je naar contact@savour.page.'
+          'Voor vragen over Savour, Savour Zakelijk of de import service gebruik je het [contactformulier](/contact) of mail je naar contact@savour.page.'
         ],
         [
           'Wat helpt',
@@ -460,7 +460,7 @@ export const pages = [
         ],
         [
           'Contact',
-          'For questions about Savour, a team plan or the import service, use the [contact form](/en/contact) or email contact@savour.page.'
+          'For questions about Savour, Savour Business or the import service, use the [contact form](/en/contact) or email contact@savour.page.'
         ],
         [
           'What helps',
@@ -521,8 +521,8 @@ export const pages = [
           'Begrippen rond samenwerken:',
           [
             'Keukenteam: een gedeeld receptenboek voor je brigade. Zie [Keukenteams](#keukenteams).',
-            'Eigenaar, editor en viewer: de rollen in een keukenteam. Zie [Rollen](#keukenteam-rollen).',
-            'Organisatie: een abonnement waarmee je hele team Savour Pro heeft. Zie [Organisaties](#organisatie).',
+            'Eigenaar, sous-chef, kok en werkvloer: de rollen in een keukenteam. Zie [Rollen](#keukenteam-rollen).',
+            'Savour Zakelijk: een abonnement waarmee je hele team Savour Pro heeft. Zie [Savour Zakelijk](#organisatie).',
             'Savour Pro: het betaalde abonnement. Zie [Gratis en Savour Pro](#gratis-en-pro).'
           ]
         ]
@@ -572,8 +572,8 @@ export const pages = [
           'Terms around working together:',
           [
             'Kitchen team: a shared recipe book for your brigade. See [Kitchen teams](#keukenteams).',
-            'Owner, editor and viewer: the roles in a kitchen team. See [Roles](#keukenteam-rollen).',
-            'Organisation: a plan that gives your whole team Savour Pro. See [Organisations](#organisatie).',
+            'Owner, sous-chef, cook and shop floor: the roles in a kitchen team. See [Roles](#keukenteam-rollen).',
+            'Savour Business: a plan that gives your whole team Savour Pro. See [Savour Business](#organisatie).',
             'Savour Pro: the paid subscription. See [Free and Savour Pro](#gratis-en-pro).'
           ]
         ]

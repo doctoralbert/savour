@@ -18,6 +18,9 @@ function openAuth(mode) {
         ? t('Gratis tot 100 recepten, en 7 dagen Savour Pro zonder betaalgegevens.')
         : t('Log in om je persoonlijke receptenbibliotheek te openen.');
   $('authSubmit').textContent = mode === 'signup' ? t('Account aanmaken') : t('Inloggen');
+  // Inloggen kan ook met de inlognaam die de eigenaar van een keukenteam voor je maakte.
+  if ($('authLoginLabel'))
+    $('authLoginLabel').textContent = mode === 'signup' ? t('E-mailadres') : t('E-mailadres of inlognaam');
   $('authPassword').autocomplete = mode === 'signup' ? 'new-password' : 'current-password';
   // Vinkjes zoals de vorige keer; bij inloggen het onthouden e-mailadres en, als de browser het mag, het wachtwoord.
   // Bij account aanmaken geen vinkjes: een nieuw account blijft ingelogd en de browser mag het wachtwoord bewaren.
@@ -115,10 +118,30 @@ function closeAuth() {
   $('authModal').classList.remove('open');
 }
 
+// Medewerkers zonder e-mail loggen in met een inlognaam ("lisa.ijsboerinneke"); hun account heeft een adres op dit
+// domein (api/team-invite.js). Zonder @ is het dus een inlognaam.
+const LOGIN_NAME_DOMAIN = 'medewerker.savour.page';
+function loginEmailFrom(value) {
+  const v = String(value || '')
+    .trim()
+    .toLowerCase();
+  return v && !v.includes('@') ? `${v}@${LOGIN_NAME_DOMAIN}` : v;
+}
+function isLoginNameEmail(email) {
+  return String(email || '')
+    .toLowerCase()
+    .endsWith('@' + LOGIN_NAME_DOMAIN);
+}
+
 async function forgotPassword() {
-  const email = $('authEmail').value.trim();
+  const email = loginEmailFrom($('authEmail').value);
   if (!email) {
     toast(t('Vul eerst je e-mailadres in'));
+    return;
+  }
+  // Een inlognaam heeft geen mailadres: de eigenaar van het keukenteam zet een nieuw wachtwoord.
+  if (isLoginNameEmail(email)) {
+    toast(t('Vraag de eigenaar van je keukenteam om een nieuw wachtwoord.'));
     return;
   }
   try {
@@ -137,8 +160,14 @@ function authWelcome(name) {
 }
 
 async function submitAuth() {
-  const email = $('authEmail').value.trim();
+  const typed = $('authEmail').value.trim();
   const password = $('authPassword').value;
+  // Inloggen kan ook met een inlognaam (medewerker zonder e-mail); een nieuw account vraagt altijd een e-mailadres.
+  if (typed && authMode === 'signup' && !typed.includes('@')) {
+    toast(t('Vul een geldig e-mailadres in.'));
+    return;
+  }
+  const email = authMode === 'signup' ? typed : loginEmailFrom(typed);
   // Aanmelden vraagt alleen e-mailadres en wachtwoord; een naam vul je later in bij Mijn account.
   const name = '';
   if (!email || !password) {
@@ -183,7 +212,20 @@ async function submitAuth() {
         if (ok) toast(authWelcome(account.name || name || data.user.email));
       } else toast(t('Account aangemaakt — controleer je e-mail om te bevestigen'));
     } else {
-      const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      let { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      // Inlognaam van een medewerker die ook een eigen e-mailadres kreeg: de server zoekt dat adres op (alleen bij
+      // het juiste wachtwoord) en daarmee loggen we alsnog in (api/team-invite.js, action "inlognaam").
+      if (error && isLoginNameEmail(email) && /invalid login credentials/i.test(error.message || '')) {
+        const found = await fetch('/api/team-invite', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'inlognaam', login: email.split('@')[0], password })
+        })
+          .then(r => (r.ok ? r.json() : null))
+          .catch(() => null);
+        if (found?.email)
+          ({ data, error } = await supabaseClient.auth.signInWithPassword({ email: found.email, password }));
+      }
       if (error) throw error;
       saveLoginChoices(email, password, data.user?.user_metadata?.name);
       closeAuth();
@@ -579,7 +621,9 @@ async function handleAuthRedirect(redirect) {
     const proceed = await askConfirm(
       redirect.type === 'recovery'
         ? `${t('Nieuw wachtwoord instellen')}\n\n${t('Klik op Doorgaan om een nieuw wachtwoord voor je Savour-account te kiezen.')}`
-        : `${t('Welkom bij Savour')}\n\n${t('Klik op Doorgaan om je account te bevestigen en in te loggen.')}`,
+        : redirect.type === 'magiclink'
+          ? `${t('Inloggen')}\n\n${t('Klik op Doorgaan om in te loggen met deze eenmalige link.')}`
+          : `${t('Welkom bij Savour')}\n\n${t('Klik op Doorgaan om je account te bevestigen en in te loggen.')}`,
       { confirmLabel: t('Doorgaan') }
     );
     if (!proceed) return false;
@@ -600,6 +644,12 @@ async function handleAuthRedirect(redirect) {
     return false;
   }
   if (oauth && !redirect.type) return finishOauthLogin(data.session.user);
+  // Eenmalige inloglink (beheerder richt een account in via de import service): meteen de app in.
+  if (redirect.type === 'magiclink') {
+    const ok = await startDatabaseSession(data.session.user);
+    if (ok) toast(authWelcome(data.session.user.user_metadata?.name || data.session.user.email));
+    return true;
+  }
   // Wachtwoord vergeten, of een account dat de beheerder heeft aangemaakt (uitnodiging): eerst een wachtwoord kiezen.
   if (redirect.type === 'recovery' || redirect.type === 'invite') {
     const ok = await startDatabaseSession(data.session.user);

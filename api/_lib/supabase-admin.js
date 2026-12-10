@@ -92,6 +92,25 @@ export function confirmAuthUser(userId) {
   });
 }
 
+// Account met een wachtwoord dat de eigenaar van een keukenteam koos (api/team-invite.js, lid-maken). Meteen bevestigd.
+export function createUserWithPassword(email, password, name, appMetadata = {}) {
+  return adminFetch('/auth/v1/admin/users', {
+    method: 'POST',
+    body: {
+      email: String(email).trim().toLowerCase(),
+      password,
+      email_confirm: true,
+      user_metadata: name ? { name } : {},
+      app_metadata: appMetadata
+    }
+  });
+}
+
+// Inlognaam (e-mail) en/of wachtwoord van een medewerker met een inlognaam wijzigen (zie api/team-invite.js, inlog).
+export function updateAuthUser(userId, changes) {
+  return adminFetch(`/auth/v1/admin/users/${encodeURIComponent(userId)}`, { method: 'PUT', body: changes });
+}
+
 // Instellingen van een account die alleen de server mag zetten (app_metadata), bijv. de eigen apparaten van de beheerder.
 export function updateAppMetadata(userId, appMetadata) {
   return adminFetch(`/auth/v1/admin/users/${encodeURIComponent(userId)}`, {
@@ -228,6 +247,15 @@ export async function passwordLink(email, origin) {
 }
 
 // Rijen toevoegen en de nieuwe rijen terugkrijgen (voor id's van nieuwe recepten, mappen enz.).
+// Eenmalige inloglink (één uur geldig) zonder wachtwoord en zonder mail; alleen voor de beheerder bij het
+// inrichten via de import service (api/admin.js → intakeOwnerLink). Het wachtwoord van het account blijft gelijk.
+export async function loginLink(email, origin) {
+  const d = await adminFetch('/auth/v1/admin/generate_link', { method: 'POST', body: { type: 'magiclink', email } });
+  const hash = d?.hashed_token || d?.properties?.hashed_token;
+  if (!hash) throw new Error('Kon geen inloglink maken.');
+  return `${origin}/?token_hash=${encodeURIComponent(hash)}&type=magiclink`;
+}
+
 export function insertReturning(table, rows) {
   return adminFetch(`/rest/v1/${table}`, { method: 'POST', body: rows, prefer: 'return=representation' });
 }

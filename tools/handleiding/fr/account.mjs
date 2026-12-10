@@ -3,7 +3,7 @@
 export const groups = {
   account: {
     name: 'Compte et abonnement',
-    intro: 'Ton profil, l’apparence et la langue, ce qui est gratuit et ce qu’ajoute Savour Pro, les organisations, résilier et supprimer ton compte.'
+    intro: 'Ton profil, l’apparence et la langue, ce qui est gratuit et ce qu’ajoute Savour Pro, Savour Entreprise, résilier et supprimer ton compte.'
   }
 };
 
@@ -18,7 +18,7 @@ export const pages = {
       ['Gratuit', 'Un compte gratuit enregistre jusqu’à 100 recettes, lit Word, PDF, texte et les exports d’autres applications avec le lecteur Savour, convertit, a le mode cuisine, imprime et peut être membre d’équipes de cuisine.'],
       [
         'Savour Pro',
-        'Savour Pro coûte 2,99 € par mois ou 29 € par an et ajoute :',
+        'Savour Pro coûte 2,99 € par mois, 8,49 € par 3 mois ou 29,99 € par an et ajoute :',
         [
           'Des recettes illimitées.',
           'L’IA pour [les photos, l’écriture manuscrite et les cas douteux](#import-ai), jusqu’à 150 importations par mois.',
@@ -29,20 +29,21 @@ export const pages = {
         ]
       ],
       ['La semaine d’essai', 'Les nouveaux comptes reçoivent 7 jours de Savour Pro gratuits, sans données de paiement. Pendant l’essai aussi, tu enregistres jusqu’à 100 recettes.'],
-      ['Payer', 'Tu paies par iDEAL, carte bancaire, Apple Pay, Google Pay ou PayPal. Aucune TVA n’est facturée (régime néerlandais des petites entreprises). Tu peux résilier à tout moment ; Pro reste actif jusqu’à la fin de la période payée.'],
-      ['Pour toute une cuisine', 'Si tout le monde dans ta cuisine doit avoir Pro, choisis une [organisation](#organisatie). Tous les prix sont sur [Savour Pro](/savour-pro).']
+      ['Payer', 'Tu paies par iDEAL, carte bancaire, Apple Pay, Google Pay ou PayPal. Les paiements mensuels et trimestriels ajoutent 0,29 € de frais de transaction par paiement, sur une ligne à part de la facture ; pas l’abonnement annuel. Si tu as déjà un abonnement, tu gardes ton ancien prix. Aucune TVA n’est facturée (régime néerlandais des petites entreprises). Tu peux résilier à tout moment ; Pro reste actif jusqu’à la fin de la période payée.'],
+      ['Pour toute une cuisine', 'Si tout le monde dans ta cuisine doit avoir Pro, choisis [Savour Entreprise](#organisatie). Tous les prix sont sur [Savour Pro](/savour-pro).']
     ]
   },
   organisatie: {
     slug: 'fr/manuel-abonnement-organisation',
-    menu: 'Organisations : Pro pour toute la cuisine',
-    title: 'Un abonnement organisation : Savour Pro pour toute ta cuisine | Manuel',
-    desc: 'Savour pour toute une cuisine : des organisations pour 5, 10 ou 25 personnes, toutes avec Savour Pro. Comment inviter ton équipe et gérer les places.',
+    menu: 'Savour Entreprise : Pro pour toute la cuisine',
+    title: 'Savour Entreprise : Savour Pro pour toute ta cuisine | Manuel',
+    desc: 'Savour pour toute une cuisine : Savour Entreprise pour 5, 10 ou 25 personnes, toutes avec Savour Pro. Comment inviter ton équipe et gérer les places.',
     lead: 'Savour Pro pour tout le monde dans ta cuisine, avec un seul abonnement.',
     sections: [
-      ['Ce que c’est', 'Avec une organisation, chaque membre de ton équipe a Savour Pro. Il existe des abonnements pour 5, 10 ou 25 personnes : 8,99 €, 14,99 € ou 29,99 € par mois.'],
-      ['Mise en place', 'Choisis une organisation sur la page [Savour Pro](/savour-pro) ou va dans Mon compte → Savour Pro. Invite là ton équipe sur les places.'],
-      ['Organisation ou équipe de cuisine', 'Une organisation détermine qui a Pro. Une [équipe de cuisine](#keukenteams) détermine quelles recettes vous partagez. Pour une équipe qui partage des recettes, un propriétaire avec Pro suffit ; avec une organisation, chacun peut aussi faire lire des photos, créer des équipes de cuisine et imprimer avec logo.']
+      ['Ce que c’est', 'Avec Savour Entreprise, chaque membre de ton équipe a Savour Pro. Il existe des abonnements pour 5, 10 ou 25 personnes : 8,99 €, 14,99 € ou 29,99 € par mois, 25,49 €, 42,49 € ou 84,99 € par 3 mois, ou 89,99 €, 149,99 € ou 299,99 € par an.'],
+      ['Mise en place', 'Choisis Savour Entreprise sur la page [Savour Pro](/savour-pro) ou va dans Mon compte → Savour Pro. Invite là ton équipe sur les places.'],
+      ['Savour Entreprise ou équipe de cuisine', 'Savour Entreprise détermine qui a Pro. Une [équipe de cuisine](#keukenteams) détermine quelles recettes vous partagez. Pour une équipe qui partage des recettes, un propriétaire avec Pro suffit ; avec Savour Entreprise, chacun peut aussi faire lire des photos, créer des équipes de cuisine et imprimer avec logo.'],
+      ['Comptes du personnel', 'Avec un abonnement annuel Savour Entreprise, tu crées toi-même des comptes pour les collaborateurs qui doivent seulement voir les recettes de l’établissement, même avec un simple nom d’utilisateur. Voir [Comptes du personnel](/fr/comptes-du-personnel).']
     ]
   },
   'abonnement-beheren': {
@@ -52,8 +53,8 @@ export const pages = {
     desc: 'Comment gérer ton abonnement dans Savour : souscrire à Pro, choisir mensuel ou annuel, données de paiement et factures, et le logo de tes impressions.',
     lead: 'Tout sur ton abonnement au même endroit : Mon compte → Savour Pro.',
     sections: [
-      ['Où', 'Va dans Mon compte → Savour Pro. Tu y vois si tu as Savour Pro, une semaine d’essai ou une organisation, et jusqu’à quand.'],
-      ['Souscrire à Pro', 'Choisis Savour Pro au mois ou à l’année et paie par iDEAL, carte bancaire, Apple Pay, Google Pay ou PayPal. Pro est actif dès le paiement.'],
+      ['Où', 'Va dans Mon compte → Savour Pro. Tu y vois si tu as Savour Pro, une semaine d’essai ou Savour Entreprise, et jusqu’à quand.'],
+      ['Souscrire à Pro', 'Choisis Savour Pro au mois, au trimestre ou à l’année et paie par iDEAL, carte bancaire, Apple Pay, Google Pay ou PayPal. Pro est actif dès le paiement.'],
       ['Modifier et factures', 'Sous Savour Pro, choisis « Gérer l’abonnement ». Tu y modifies tes données de paiement, consultes tes factures et résilies.'],
       ['Logo sur les impressions', 'Le [logo de tes impressions](#printen-logo) se configure dans l’onglet « Logo sur les impressions ».']
     ]

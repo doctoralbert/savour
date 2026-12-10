@@ -27,7 +27,7 @@ export const PAGE_RICH = {
           'brigade',
           'De brigade van een keukenteam in Savour',
           'Je eigen keukenteam',
-          'Met Pro maak je zelf keukenteams en nodig je je brigade uit. Lid zijn is gratis; met een teamabonnement krijgt iedereen Pro.'
+          'Met Pro maak je zelf keukenteams en nodig je je brigade uit. Lid zijn is gratis; met Savour Zakelijk krijgt iedereen Pro.'
         )
       ]
     },
@@ -69,7 +69,7 @@ export const PAGE_RICH = {
           'brigade',
           'Die Brigade eines Küchenteams in Savour',
           'Dein eigenes Küchenteam',
-          'Mit Pro erstellst du Küchenteams und lädst deine Brigade ein. Mitglied sein ist kostenlos; mit einem Teamabo bekommt jeder Pro.'
+          'Mit Pro erstellst du Küchenteams und lädst deine Brigade ein. Mitglied sein ist kostenlos; mit Savour Business bekommt jeder Pro.'
         )
       ]
     },

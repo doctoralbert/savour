@@ -38,6 +38,14 @@ function closeSourceModal() {
   $('sourceImage').removeAttribute('src');
 }
 
+// Regel boven de titel: in welke categorie(ën) het recept staat. Teamrecept: de naam van het team en de
+// categorieën in dat team (recipeTeamCats); eigen recept: je eigen categorieën (recipeOwnCats).
+function recipeEyebrow(r, own) {
+  if (r.teamId) return [r.category || 'Keukenteam', ...recipeTeamCats(r)].join(' · ');
+  if (own) return recipeOwnCats(r).join(' · ');
+  return r.category || 'Gedeeld recept';
+}
+
 function openRecipe(id, context = 'library') {
   // Alleen vanuit een lijst onthouden (niet als je van het ene recept naar het andere gaat).
   if (!$('detail')?.classList.contains('active')) recipeReturnScroll = window.scrollY;
@@ -83,7 +91,7 @@ function openRecipe(id, context = 'library') {
   // Recept van een collega in een keukenteam: toe te voegen aan je eigen recepten (eigen kopie), met Savour Pro.
   // Gratis teamleden kunnen alleen bekijken, printen en omrekenen.
   // Via een openbare link alleen als de maker dat heeft toegestaan (js/features/recipe-copy.js).
-  if (!own && !r.linkSlug && !r.example) r.allowCopy = demoMode || isPro();
+  if (!own && !r.linkSlug && !r.example) r.allowCopy = (demoMode || isPro()) && !isWerkvloer();
   const inShared = context === 'shared' || context === 'sharedFolder';
   const mayRemoveFromShared = !inShared || canEditShared(findSharedMap(currentShared));
   const removeAction = !mayRemoveFromShared
@@ -104,8 +112,9 @@ function openRecipe(id, context = 'library') {
       `<button type="button" onclick="openIngredientLinks()">${icon('book')}Ingrediënt koppelen aan recept</button>`,
     own && `<button type="button" onclick="openFolderModal('${rid}')">${icon('folderPlus')}Toevoegen aan map</button>`,
     // Uit een keukenteam: een eigen kopie in je eigen receptenboek (Savour Pro; copyTeamRecipe vraagt anders om Pro).
-    !own &&
-      (context === 'shared' || context === 'sharedFolder') &&
+    // Ook voor wie het teamrecept mag bewerken (dan is own waar).
+    (r.teamId || (!own && (context === 'shared' || context === 'sharedFolder'))) &&
+      !isWerkvloer() &&
       `<button type="button" onclick="copyTeamRecipe('${rid}')">${icon('plus')}Kopie naar mijn recepten</button>`,
     ingredients.length &&
       productsVisible(productScopeOf(r)) &&
@@ -115,6 +124,7 @@ function openRecipe(id, context = 'library') {
       !r.example &&
       foodcostTestOn() &&
       costVisible() &&
+      !isWerkvloer() &&
       `<button type="button" onclick="openRecipeCostDialog('${rid}')">${icon('chart')}Kostprijs</button>`,
     removeAction &&
       `<button type="button" class="rp-menu-danger" onclick="${removeAction.fn}">${icon('trash')}${removeAction.label}</button>`
@@ -129,24 +139,24 @@ function openRecipe(id, context = 'library') {
     steps.length ? countLabel(steps.filter(x => !recipePartName(x)).length, 'stap', 'stappen') : ''
   ].filter(Boolean);
   const scaleBar = ingredients.length
-    ? `<div class="rp-yield" role="group" aria-label="Omrekenen"><button type="button" class="rp-yield-label rp-yield-more" onclick="openRecipeScale()" title="${esc(t('Meer omrekenen: op opbrengst of op wat je hebt'))}">Omrekenen</button>${recipeMultipliersHtml('setRecipeFactor')}<span id="rpFactor" class="rp-factor"></span><button type="button" id="rpYieldReset" class="btn-quiet" onclick="resetRecipeYield()" hidden>${icon('undo', { size: 16 })} Origineel</button></div>`
+    ? `<div class="rp-yield" role="group" aria-label="Omrekenen"><button type="button" class="rp-yield-label rp-yield-more" onclick="openRecipeScale()" title="${esc(t('Meer omrekenen: op opbrengst of op wat je hebt'))}">Omrekenen</button>${recipeMultipliersHtml('setRecipeFactor', r)}<span id="rpFactor" class="rp-factor"></span><button type="button" id="rpYieldReset" class="btn-quiet" onclick="resetRecipeYield()" hidden>${icon('undo', { size: 16 })} Origineel</button></div>`
     : '';
   window._savourScaled = null;
   $('detailWrap').innerHTML = `<article class="rp">
     ${r.photo ? `<img class="rp-photo" src="${esc(r.photo)}" alt="">` : ''}
     <header class="rp-head">
       ${own && r.concept ? `<div class="concept-banner"><span class="concept-label">${esc(t('Concept'))}</span><span class="concept-banner-text">${esc(t('Dit recept is een concept. Controleer het en keur het goed; daarna kun je het delen, printen en exporteren.'))}</span><span class="concept-bar-actions"><button type="button" class="btn small gold" onclick="approveConceptRecipe('${rid}')">${esc(t('Goedkeuren'))}</button><button type="button" class="btn small" onclick="editRecipe('${rid}')">${esc(t('Bewerken'))}</button></span></div>` : ''}
-      <div class="eyebrow">${esc(r.category || (own ? 'Eigen recepten' : 'Gedeeld recept'))}</div>
+      <div class="eyebrow">${esc(recipeEyebrow(r, own))}</div>
       <h1 class="rp-title">${esc(r.title)}</h1>
       ${meta.length ? `<p class="rp-meta">${meta.map(x => '<span>' + x + '</span>').join(' · ')}</p>` : ''}
-      ${own ? '' : r.example ? '<p class="rp-note">Voorbeeldrecept. Zo ziet een recept er in Savour uit.</p>' : r.linkSlug ? `<p class="rp-note rp-note-link">${icon('share', { size: 16 })}<span>${r.allowCopy ? 'Gedeeld recept. Voeg het toe aan je eigen recepten om het aan te passen.' : 'Gedeeld recept. Je kunt het bekijken, omrekenen en printen; alleen de maker kan het aanpassen.'}</span></p>` : `<p class="rp-note">Gedeeld door een gebruiker. Alleen de maker van het recept kan het bewerken.</p>`}
+      ${own || isWerkvloer() ? '' : r.example ? '<p class="rp-note">Voorbeeldrecept. Zo ziet een recept er in Savour uit.</p>' : r.linkSlug ? `<p class="rp-note rp-note-link">${icon('share', { size: 16 })}<span>${r.allowCopy ? 'Gedeeld recept. Voeg het toe aan je eigen recepten om het aan te passen.' : 'Gedeeld recept. Je kunt het bekijken, omrekenen en printen; alleen de maker kan het aanpassen.'}</span></p>` : `<p class="rp-note">Gedeeld door een gebruiker. Alleen de maker van het recept kan het bewerken.</p>`}
       ${own && recipeSourceIds.has(String(r.id)) ? `<button type="button" class="btn-quiet rp-source" onclick="showRecipeSource('${rid}')">Origineel kladje bekijken</button>` : ''}
       <div class="rp-actions">
         <button type="button" class="btn gold" onclick="toggleCookMode()" aria-label="Kookmodus" title="Kookmodus">${icon('cook')}<span class="rp-label">Kookmodus</span></button>
         ${own ? `<button type="button" class="btn" onclick="editRecipe('${rid}')" aria-label="Bewerken" title="Bewerken">${icon('edit')}<span class="rp-label">Bewerken</span></button>` : ''}
         ${r.allowCopy ? `<button type="button" class="btn" onclick="copyLinkRecipe('${rid}')" aria-label="Toevoegen aan mijn recepten" title="Toevoegen aan mijn recepten">${icon('plus')}<span class="rp-label">Toevoegen aan mijn recepten</span></button>` : ''}
         <button type="button" class="btn" onclick="printCurrentRecipe()" aria-label="Printen" title="Printen">${icon('print')}<span class="rp-label">Printen</span></button>
-        ${own && !r.concept ? `<button type="button" class="btn" onclick="shareRecipe('${rid}')" aria-label="Delen" title="Delen">${icon('share')}<span class="rp-label">Delen</span></button>` : ''}
+        ${own && !r.concept ? `<button type="button" class="btn" onclick="shareRecipe('${rid}')" aria-label="Delen" title="Delen">${icon('share')}<span class="rp-label">Delen</span></button>` : !own && isWerkvloer() ? `<button type="button" class="btn" onclick="shareTeamRecipeLink('${rid}')" aria-label="Delen" title="Delen">${icon('share')}<span class="rp-label">Delen</span></button>` : ''}
         ${own ? `<button type="button" class="btn rp-icon-btn${isFav ? ' is-on' : ''}" id="rpFavorite" onclick="toggleRecipePageFavorite('${rid}')" aria-pressed="${isFav}" aria-label="Favoriet" title="Favoriet">${icon('star', { filled: isFav })}</button>` : ''}
         ${menuItems.length ? `<details class="rp-more"><summary class="btn rp-icon-btn" aria-label="Meer acties" title="Meer acties">${icon('more')}</summary><div class="rp-menu">${menuItems.join('')}</div></details>` : ''}
       </div>
@@ -424,6 +434,27 @@ async function deleteRecipe(id) {
   if (currentShared) renderShared(currentShared);
   toast('Recept uit bibliotheek verwijderd');
   go('recipes');
+}
+
+// Werkvloer: een recept van de zaak delen met een collega. Geen openbare link (de recepten blijven van de zaak),
+// maar de link naar het recept in Savour: die opent alleen voor wie in het keukenteam zit.
+async function shareTeamRecipeLink(id) {
+  const r = findRecipe(id);
+  if (!r) return;
+  const url = `${location.origin}/?recept=${encodeURIComponent(id)}`;
+  try {
+    if (navigator.share) return await navigator.share({ title: r.title, url });
+  } catch (e) {
+    if (e?.name === 'AbortError') return;
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    toast(t('Link gekopieerd. Alleen collega’s in het keukenteam kunnen het recept openen.'));
+  } catch {
+    await askText(t('Link naar dit recept (alleen voor collega’s in het keukenteam)'), url, {
+      confirmLabel: t('Sluiten')
+    });
+  }
 }
 
 async function shareRecipe(id) {

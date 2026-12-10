@@ -9,8 +9,11 @@ export const PACKAGES = {
 };
 // Zoveel keukens krijgen het inladen gratis (introductie); gelijk houden met FREE_KITCHENS in tools/site-service.mjs.
 export const FREE_INTRO = 5;
-// Organisatie-abonnement per jaar; bedragen alleen om te tonen. De Stripe-prijzen staan in api/_lib/stripe.js.
-export const SEAT_YEAR_EUR = { 5: 89, 10: 149, 25: 299 };
+// Gratis plekken die buiten /admin → Inladen om zijn gebruikt (de eerste keuken, december 2026, met de hand ingeladen).
+export const FREE_GIVEN_OUTSIDE = 1;
+// Savour Zakelijk (in de code: organisatie/team) per jaar; bedragen alleen om te tonen.
+// Gelijk houden met PLAN_PRICES in api/_lib/stripe.js.
+export const SEAT_YEAR_EUR = { 5: 89.99, 10: 149.99, 25: 299.99 };
 export const DELIVER_SLUG = {
   nl: 'aanleveren',
   en: 'en/send-recipes',

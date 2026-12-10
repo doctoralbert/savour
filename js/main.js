@@ -30,6 +30,28 @@ document.addEventListener('click', e => {
   });
 });
 
+// Vensters (.modal): slepen vanuit het venster naar buiten (tekst selecteren in een veld) geeft een "klik" op
+// de achtergrond. Die mag een venster nooit sluiten; alleen een klik die ook naast het venster begon telt.
+let modalPressTarget = null;
+document.addEventListener('pointerdown', e => (modalPressTarget = e.target), true);
+window.addEventListener(
+  'click',
+  e => {
+    const t0 = e.target;
+    if (t0 instanceof Element && t0.classList.contains('modal') && modalPressTarget && modalPressTarget !== t0) {
+      e.stopPropagation();
+      e.preventDefault();
+    }
+  },
+  true
+);
+
+// Editor, uitvouwmenu "Ook in" (categorieën): een klik ernaast klapt het dicht (js/features/editor.js).
+document.addEventListener('click', e => {
+  const open = document.querySelector('details.team-extra-drop[open]');
+  if (open && !open.contains(e.target)) open.open = false;
+});
+
 // Meldingen (belletje): een klik ernaast of Escape sluit het lijstje (js/features/notifications.js).
 document.addEventListener('click', closeNotificationsOnOutside);
 document.addEventListener('keydown', closeNotificationsOnOutside);
@@ -97,6 +119,22 @@ window.__authRoute = ['login', 'signup'].includes(new URLSearchParams(location.s
   ? new URLSearchParams(location.search).get('auth')
   : null;
 window.__demoRoute = new URLSearchParams(location.search).get('demo') === '1';
+// ?plan=year (of team10_month, ...): "Nu beginnen" op de losse prijspagina. Onthouden, zodat Savour na het
+// aanmaken van het account of inloggen meteen naar afrekenen gaat (resumeProIntent in js/features/pro.js).
+if (
+  /^(month|quarter|year|team(5|10|25)_(month|quarter|year))$/.test(
+    new URLSearchParams(location.search).get('plan') || ''
+  )
+) {
+  try {
+    localStorage.setItem(PRO_INTENT_KEY, new URLSearchParams(location.search).get('plan'));
+  } catch (e) {}
+}
+// Terug van Stripe met de terugknop: de browser toont de pagina uit zijn geheugen, met de prijsknoppen nog
+// uitgeschakeld door choosePro. Dan weer aanzetten, anders lijkt er niets te gebeuren.
+window.addEventListener('pageshow', e => {
+  if (e.persisted) document.querySelectorAll('[data-pro-choose]').forEach(b => (b.disabled = false));
+});
 // ?demo=1&recept=demo-marshmallow: de demo openen op dat demorecept (link bij het kladje op de startpagina).
 window.__demoRecipe = /^demo-[a-z-]+$/.test(new URLSearchParams(location.search).get('recept') || '')
   ? new URLSearchParams(location.search).get('recept')

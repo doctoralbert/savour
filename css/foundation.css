@@ -5,6 +5,10 @@
 /* ---- Knoppen ----
    Drie soorten: .btn (gewoon), .btn.gold (hoofdactie, één per scherm) en .btn-quiet (alleen tekst).
    Formaten: standaard (44px hoog) en .small / .compact-action (36px). */
+/* Een knop met het attribuut hidden blijft echt weg (bijv. "Opslaan en goedkeuren", alleen bij een concept). */
+:is(#appShell, .modal, .public-shell, #landingView) .btn[hidden] {
+  display: none !important;
+}
 :is(#appShell, .modal, .public-shell, #landingView) .btn {
   display: inline-flex !important;
   align-items: center !important;
