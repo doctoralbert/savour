@@ -26,19 +26,39 @@ export const strings = [
     'Paga en un plazo de $1 días; si no, Savour Pro quedará en pausa hasta que se complete el pago.'
   ],
   [
-    'Je recepten blijven altijd bewaard.',
-    'Your recipes are always kept.',
-    'Deine Rezepte bleiben immer gespeichert.',
-    'Tus recetas siempre se conservan.'
+    'Op pauze zijn alleen je eerste 100 recepten open; de rest staat op slot, maar blijft bewaard.',
+    'While paused, only your first 100 recipes are open; the rest is locked but kept.',
+    'Während der Pause sind nur deine ersten 100 Rezepte offen; der Rest ist gesperrt, bleibt aber gespeichert.',
+    'En pausa, solo tus primeras 100 recetas están abiertas; el resto queda bloqueado, pero se conserva.'
+  ],
+  [
+    'Je eerste 100 recepten zijn open, de rest staat op slot.',
+    'Your first 100 recipes are open, the rest is locked.',
+    'Deine ersten 100 Rezepte sind offen, der Rest ist gesperrt.',
+    'Tus primeras 100 recetas están abiertas, el resto está bloqueado.'
+  ],
+  [
+    'Zodra je betaalt, staat Savour Pro meteen weer aan en zijn al je recepten weer open.',
+    'As soon as you pay, Savour Pro is switched back on right away and all your recipes are open again.',
+    'Sobald du bezahlst, ist Savour Pro sofort wieder aktiv und alle deine Rezepte sind wieder offen.',
+    'En cuanto pagues, Savour Pro se reactiva al instante y todas tus recetas vuelven a estar abiertas.'
+  ],
+  [
+    'Je betaling is nog niet binnen.',
+    'Your payment has not come in yet.',
+    'Deine Zahlung ist noch nicht eingegangen.',
+    'Tu pago aún no ha llegado.'
+  ],
+  ['Op slot', 'Locked', 'Gesperrt', 'Bloqueada'],
+  ['Dit recept staat op slot', 'This recipe is locked', 'Dieses Rezept ist gesperrt', 'Esta receta está bloqueada'],
+  [
+    'Zonder Savour Pro zijn je eerste 100 recepten open. De rest blijft bewaard en gaat meteen weer open met Savour Pro.',
+    'Without Savour Pro, your first 100 recipes are open. The rest is kept and opens again right away with Savour Pro.',
+    'Ohne Savour Pro sind deine ersten 100 Rezepte offen. Der Rest bleibt gespeichert und ist mit Savour Pro sofort wieder offen.',
+    'Sin Savour Pro, tus primeras 100 recetas están abiertas. El resto se conserva y vuelve a abrirse al instante con Savour Pro.'
   ],
   ['Klik hier om te betalen', 'Click here to pay', 'Hier klicken zum Bezahlen', 'Haz clic aquí para pagar'],
   ['Savour Pro staat op pauze', 'Savour Pro is paused', 'Savour Pro ist pausiert', 'Savour Pro está en pausa'],
-  [
-    'Je betaling is nog niet binnen. Zodra je betaalt, staat Savour Pro meteen weer aan.',
-    'Your payment has not come in yet. As soon as you pay, Savour Pro is switched back on right away.',
-    'Deine Zahlung ist noch nicht eingegangen. Sobald du bezahlst, ist Savour Pro sofort wieder aktiv.',
-    'Tu pago aún no ha llegado. En cuanto pagues, Savour Pro se reactiva al instante.'
-  ],
   // ---- Foto van het keukenteam en werkvloer (2026-12-08) ----
   [
     'Hier ziet de medewerker de gegevens van het werkvloer-account.',
@@ -4226,10 +4246,10 @@ export const strings = [
     '¿Qué pasa si dejo Pro?'
   ],
   [
-    'Je houdt al je recepten en keukenteams. Je kunt alleen geen nieuwe recepten meer toevoegen boven de 100 en geen nieuwe keukenteams maken.',
-    'You keep all your recipes and kitchen teams. You just cannot add new recipes beyond 100 or create new kitchen teams.',
-    'Du behältst alle Rezepte und Küchenteam. Du kannst nur keine neuen Rezepte über 100 hinzufügen und keine neues Küchenteam erstellen.',
-    'Conservas todas tus recetas y equipos de cocina. Solo no puedes añadir recetas nuevas por encima de 100 ni crear equipos de cocina nuevas.'
+    'Al je recepten en keukenteams blijven bewaard. Je eerste 100 recepten blijven open; de rest staat op slot tot je weer Savour Pro hebt. Nieuwe recepten toevoegen boven de 100 en nieuwe keukenteams maken kan dan niet.',
+    'All your recipes and kitchen teams are kept. Your first 100 recipes stay open; the rest is locked until you have Savour Pro again. Adding new recipes beyond 100 and creating new kitchen teams is not possible then.',
+    'Alle Rezepte und Küchenteams bleiben gespeichert. Deine ersten 100 Rezepte bleiben offen; der Rest ist gesperrt, bis du wieder Savour Pro hast. Neue Rezepte über 100 hinzufügen und neue Küchenteams erstellen geht dann nicht.',
+    'Todas tus recetas y equipos de cocina se conservan. Tus primeras 100 recetas siguen abiertas; el resto queda bloqueado hasta que vuelvas a tener Savour Pro. Entonces no puedes añadir recetas por encima de 100 ni crear equipos de cocina nuevos.'
   ],
   [
     'Moeten mijn teamleden ook betalen?',

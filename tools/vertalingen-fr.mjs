@@ -8,11 +8,19 @@ export const stringsFr = {
     'Paie dans un délai d’1 jour, sinon Savour Pro sera mis en pause jusqu’à ce que le paiement soit réglé.',
   '^Betaal binnen (\\d+) dagen, anders gaat Savour Pro op pauze tot de betaling rond is\\.$':
     'Paie dans un délai de $1 jours, sinon Savour Pro sera mis en pause jusqu’à ce que le paiement soit réglé.',
-  'Je recepten blijven altijd bewaard.': 'Tes recettes sont toujours conservées.',
+  'Op pauze zijn alleen je eerste 100 recepten open; de rest staat op slot, maar blijft bewaard.':
+    'En pause, seules tes 100 premières recettes sont ouvertes ; le reste est verrouillé, mais conservé.',
+  'Je eerste 100 recepten zijn open, de rest staat op slot.':
+    'Tes 100 premières recettes sont ouvertes, le reste est verrouillé.',
+  'Zodra je betaalt, staat Savour Pro meteen weer aan en zijn al je recepten weer open.':
+    'Dès que tu paies, Savour Pro est réactivé tout de suite et toutes tes recettes sont de nouveau ouvertes.',
+  'Je betaling is nog niet binnen.': 'Ton paiement n’est pas encore arrivé.',
+  'Op slot': 'Verrouillée',
+  'Dit recept staat op slot': 'Cette recette est verrouillée',
+  'Zonder Savour Pro zijn je eerste 100 recepten open. De rest blijft bewaard en gaat meteen weer open met Savour Pro.':
+    'Sans Savour Pro, tes 100 premières recettes sont ouvertes. Le reste est conservé et se rouvre tout de suite avec Savour Pro.',
   'Klik hier om te betalen': 'Clique ici pour payer',
   'Savour Pro staat op pauze': 'Savour Pro est en pause',
-  'Je betaling is nog niet binnen. Zodra je betaalt, staat Savour Pro meteen weer aan.':
-    'Ton paiement n’est pas encore arrivé. Dès que tu paies, Savour Pro est réactivé tout de suite.',
   'Hier ziet de medewerker de gegevens van het werkvloer-account.':
     'Ici, le membre de l’équipe voit les données du compte atelier.',
   'Naam en wachtwoord van het werkvloer-account wijzig je als eigenaar in het keukenteam, bij Brigade → Gegevens wijzigen.':
@@ -1613,8 +1621,8 @@ export const stringsFr = {
   "leest daarnaast de AI wat de lezer niet zeker weet: foto's, handgeschreven kladjes, gescande pagina's en documenten zonder duidelijke indeling. De AI verzint nooit hoeveelheden of stappen; je controleert elk recept voordat het wordt opgeslagen.":
     "l'IA lit aussi ce dont le lecteur n'est pas sûr : photos, notes manuscrites, pages scannées et documents sans mise en page claire. L'IA n'invente jamais de quantités ni d'étapes ; tu vérifies chaque recette avant qu'elle soit enregistrée.",
   'Wat gebeurt er als ik stop met Pro?': "Que se passe-t-il si j'arrête Pro ?",
-  'Je houdt al je recepten en keukenteams. Je kunt alleen geen nieuwe recepten meer toevoegen boven de 100 en geen nieuwe keukenteams maken.':
-    'Tu gardes toutes tes recettes et équipes de cuisine. Tu ne peux simplement plus ajouter de recettes au-delà de 100 ni créer de nouvelles équipes de cuisine.',
+  'Al je recepten en keukenteams blijven bewaard. Je eerste 100 recepten blijven open; de rest staat op slot tot je weer Savour Pro hebt. Nieuwe recepten toevoegen boven de 100 en nieuwe keukenteams maken kan dan niet.':
+    'Toutes tes recettes et équipes de cuisine sont conservées. Tes 100 premières recettes restent ouvertes ; le reste est verrouillé jusqu’à ce que tu aies de nouveau Savour Pro. Tu ne peux alors plus ajouter de recettes au-delà de 100 ni créer de nouvelles équipes de cuisine.',
   'Moeten mijn teamleden ook betalen?': 'Mes membres doivent-ils payer aussi ?',
   'Nee. Lid zijn van een keukenteam is gratis. Wil je dat iedereen in je keuken Pro heeft, kies dan Savour Zakelijk.':
     "Non. Être membre d'une équipe de cuisine est gratuit. Si tu veux que tout le monde dans ta cuisine ait Pro, choisis un abonnement d'équipe.",

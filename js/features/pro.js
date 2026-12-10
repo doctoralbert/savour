@@ -196,9 +196,50 @@ async function loadPlanState() {
   renderPaymentDueBanner();
 }
 
+// ---- Recepten op slot zonder Pro ----
+// Zonder betaald Pro (gestopt, verlopen of op pauze na een mislukte betaling) zijn alleen de eerste
+// 100 eigen recepten open (FREE_RECIPE_LIMIT): de oudste eerst. De rest staat op slot, maar blijft bewaard en gaat
+// meteen weer open met Savour Pro. Er wordt nooit iets verwijderd.
+let recipeLockCache = { key: '', ids: new Set() };
+
+function lockedRecipeIds() {
+  // Nog niet geladen, demo, werkvloer of onbeperkt: niets op slot.
+  if (demoMode || !currentUser || !savourPlan.loaded || savourPlan.unlimited) return new Set();
+  if (typeof isWerkvloer === 'function' && isWerkvloer()) return new Set();
+  const own = recipes || [];
+  if (own.length <= FREE_RECIPE_LIMIT) return new Set();
+  const key = `${own.length}|${own[0]?.id}|${own[own.length - 1]?.id}`;
+  if (recipeLockCache.key !== key) {
+    const sorted = own
+      .slice()
+      .sort(
+        (a, b) =>
+          String(a.createdAt || '').localeCompare(String(b.createdAt || '')) || String(a.id).localeCompare(String(b.id))
+      );
+    recipeLockCache = { key, ids: new Set(sorted.slice(FREE_RECIPE_LIMIT).map(r => String(r.id))) };
+  }
+  return recipeLockCache.ids;
+}
+
+function isRecipeLocked(id) {
+  return lockedRecipeIds().has(String(id));
+}
+
+// Klik op een recept dat op slot staat: uitleg, met betalen (openstaande factuur) of Savour Pro bekijken.
+async function showRecipeLocked() {
+  const pay = !!savourPlan.invoiceUrl;
+  const ok = await askConfirm(
+    `Dit recept staat op slot\n\nZonder Savour Pro zijn je eerste ${FREE_RECIPE_LIMIT} recepten open. De rest blijft bewaard en gaat meteen weer open met Savour Pro.`,
+    { confirmLabel: pay ? 'Klik hier om te betalen' : 'Bekijk Savour Pro' }
+  );
+  if (!ok) return;
+  if (pay) window.open(savourPlan.invoiceUrl, '_blank', 'noopener');
+  else openPublicInfo('pro');
+}
+
 // ---- Melding bij een mislukte betaling, bovenaan elk scherm in de app ----
 // Blijft staan (geen kruisje) tot de betaling rond is: dan zet Stripe het abonnement op active en verdwijnt hij.
-// Eerst 3 dagen om te betalen; daarna staat Pro op pauze. Recepten blijven altijd bewaard.
+// Eerst 3 dagen om te betalen; daarna staat Pro op pauze en zijn alleen de eerste 100 recepten open (lockedRecipeIds).
 
 function renderPaymentDueBanner() {
   const host = $('paymentDueBanner');
@@ -221,8 +262,8 @@ function renderPaymentDueBanner() {
     ? `<a class="btn small gold" href="${esc(s.invoiceUrl)}" target="_blank" rel="noopener">Klik hier om te betalen</a>`
     : `<button type="button" class="btn small gold" onclick="openProPortal()">Klik hier om te betalen</button>`;
   host.innerHTML = paused
-    ? `<div class="payment-due-banner is-paused" role="alert"><b>Savour Pro staat op pauze</b><span><span>Je betaling is nog niet binnen. Zodra je betaalt, staat Savour Pro meteen weer aan.</span> <span>Je recepten blijven altijd bewaard.</span></span>${button}</div>`
-    : `<div class="payment-due-banner" role="alert"><b>Je betaling voor Savour Pro is niet gelukt</b><span><span>${esc(when)}</span> <span>Je recepten blijven altijd bewaard.</span></span>${button}</div>`;
+    ? `<div class="payment-due-banner is-paused" role="alert"><b>Savour Pro staat op pauze</b><span><span>Je betaling is nog niet binnen.</span> <span>${esc(`Je eerste ${FREE_RECIPE_LIMIT} recepten zijn open, de rest staat op slot.`)}</span> <span>Zodra je betaalt, staat Savour Pro meteen weer aan en zijn al je recepten weer open.</span></span>${button}</div>`
+    : `<div class="payment-due-banner" role="alert"><b>Je betaling voor Savour Pro is niet gelukt</b><span><span>${esc(when)}</span> <span>${esc(`Op pauze zijn alleen je eerste ${FREE_RECIPE_LIMIT} recepten open; de rest staat op slot, maar blijft bewaard.`)}</span></span>${button}</div>`;
 }
 
 async function proApi(path, body = {}) {
@@ -480,7 +521,7 @@ function renderProPage(host) {
     <p>Iedereen gebruikt de <strong>Savour-lezer</strong>: die leest Word, PDF en tekst direct en gratis in. Met <strong>Savour Pro</strong> leest daarnaast de AI wat de lezer niet zeker weet: foto's, handgeschreven kladjes, gescande pagina's en documenten zonder duidelijke indeling. De AI verzint nooit hoeveelheden of stappen; je controleert elk recept voordat het wordt opgeslagen.</p>
     <h2>Vragen</h2>
     <div class="site-faq pro-faq">
-    <details><summary>Wat gebeurt er als ik stop met Pro?</summary><p>Je houdt al je recepten en keukenteams. Je kunt alleen geen nieuwe recepten meer toevoegen boven de ${FREE_RECIPE_LIMIT} en geen nieuwe keukenteams maken. <span>Een keukenteam blijft bewaard, maar is pas weer te gebruiken als de eigenaar Savour Pro heeft.</span></p></details>
+    <details><summary>Wat gebeurt er als ik stop met Pro?</summary><p>Al je recepten en keukenteams blijven bewaard. Je eerste ${FREE_RECIPE_LIMIT} recepten blijven open; de rest staat op slot tot je weer Savour Pro hebt. Nieuwe recepten toevoegen boven de ${FREE_RECIPE_LIMIT} en nieuwe keukenteams maken kan dan niet. <span>Een keukenteam blijft bewaard, maar is pas weer te gebruiken als de eigenaar Savour Pro heeft.</span></p></details>
     <details><summary>Hoe krijgen mijn teamleden Pro?</summary><p>Je voegt ze toe via Mijn team in het menu, of op je telefoon via Mijn account → Savour Pro. Ze krijgen een uitnodiging per mail en hebben Savour Pro zodra ze inloggen of zich aanmelden met precies dat e-mailadres. Jij telt zelf als eerste plek mee.</p></details>
     <details><summary>Moeten mijn teamleden ook betalen?</summary><p>Nee. Lid zijn van een keukenteam is gratis. Wil je dat iedereen in je keuken Pro heeft, kies dan Savour Zakelijk. <span>Een keukenteam werkt zolang de eigenaar Savour Pro heeft.</span> <span>Met een gratis account kun je in een keukenteam de recepten bekijken, printen en omrekenen; recepten toevoegen en bewerken kan met Savour Pro.</span></p></details>
     <details><summary>Wat zijn werkvloer-accounts?</summary><p>Accounts die je als eigenaar zelf aanmaakt voor je medewerkers, met een inlognaam of een e-mailadres. Een medewerker ziet alleen de recepten van je keukenteam en kan ze omrekenen, printen en in de kookmodus lezen, maar niets veranderen. Werkvloer-accounts horen bij een jaarabonnement Savour Zakelijk 5, 10 of 25. <span>Wil je dat wij alles voor je inrichten? Dat hoort bij de import service.</span></p></details>
