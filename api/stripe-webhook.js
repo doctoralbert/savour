@@ -42,6 +42,31 @@ async function applySubscription(sub, userId) {
     current_period_end: until,
     cancel_at_period_end: !!endsAt
   });
+  await applyPaymentDue(sub, userId);
+}
+
+// Betaling mislukt (past_due): bewaren sinds wanneer de factuur openstaat en de betaallink van Stripe. De app
+// toont dan een melding met een knop naar de factuur; na 3 dagen staat Pro op pauze tot de betaling rond is
+// (supabase/2026-12-10-betaling-mislukt.sql). Apart bijgewerkt en fouten opgevangen: zonder die SQL of als
+// Stripe even niet antwoordt, mag het abonnement zelf nooit blijven hangen.
+async function applyPaymentDue(sub, userId) {
+  try {
+    let due = { payment_due_since: null, invoice_url: null };
+    if (sub.status === 'past_due') {
+      const invoiceId = typeof sub.latest_invoice === 'string' ? sub.latest_invoice : sub.latest_invoice?.id;
+      if (!invoiceId) return;
+      const invoice = await stripe(`invoices/${invoiceId}`, null, 'GET');
+      if (invoice?.status !== 'open') return;
+      const since = invoice.status_transitions?.finalized_at || invoice.created;
+      due = {
+        payment_due_since: new Date(since * 1000).toISOString(),
+        invoice_url: invoice.hosted_invoice_url || null
+      };
+    }
+    await update('subscriptions', `user_id=eq.${encodeURIComponent(userId)}`, due);
+  } catch (error) {
+    console.error('Openstaande betaling', error);
+  }
 }
 
 // Bedankmail na een geslaagde aankoop. Een mislukte mail mag het abonnement nooit tegenhouden.

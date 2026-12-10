@@ -2,6 +2,14 @@
 window.SAVOUR_I18N = window.SAVOUR_I18N || {};
 window.SAVOUR_I18N.es = {
   strings: {
+    "Je betaling voor Savour Pro is niet gelukt": "Tu pago de Savour Pro no se ha completado",
+    "Betaal vandaag nog, anders gaat Savour Pro op pauze tot de betaling rond is.": "Paga hoy mismo; si no, Savour Pro quedará en pausa hasta que se complete el pago.",
+    "Betaal binnen 1 dag, anders gaat Savour Pro op pauze tot de betaling rond is.": "Paga en el plazo de 1 día; si no, Savour Pro quedará en pausa hasta que se complete el pago.",
+    "^Betaal binnen (\\d+) dagen, anders gaat Savour Pro op pauze tot de betaling rond is\\.$": "Paga en un plazo de $1 días; si no, Savour Pro quedará en pausa hasta que se complete el pago.",
+    "Je recepten blijven altijd bewaard.": "Tus recetas siempre se conservan.",
+    "Klik hier om te betalen": "Haz clic aquí para pagar",
+    "Savour Pro staat op pauze": "Savour Pro está en pausa",
+    "Je betaling is nog niet binnen. Zodra je betaalt, staat Savour Pro meteen weer aan.": "Tu pago aún no ha llegado. En cuanto pagues, Savour Pro se reactiva al instante.",
     "Hier ziet de medewerker de gegevens van het werkvloer-account.": "Aquí el empleado ve los datos de la cuenta de planta.",
     "Naam en wachtwoord van het werkvloer-account wijzig je als eigenaar in het keukenteam, bij Brigade → Gegevens wijzigen.": "Como propietario, cambias el nombre y la contraseña de la cuenta de planta en el equipo de cocina, en Brigada → Cambiar datos.",
     "Pro via de zaak": "Pro a través del negocio",
