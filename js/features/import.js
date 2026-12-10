@@ -410,10 +410,17 @@ async function readXlsxSheets(file) {
 // ("suiker 15 600"), zoals bij een PDF. Lege rijen blijven één lege regel.
 function xlsxSheetText(cells) {
   const used = [...new Set(cells.map(c => c.col))].sort((a, b) => a - b);
+  // Tabellen die zonder lege kolom tegen elkaar staan: elke tabel heeft zijn namen en "totaal" in de eerste
+  // kolom. Staat "totaal" in meer kolommen van hetzelfde blok, dan begint daar telkens een nieuwe tabel (ijszaak,
+  // 2026-12-08: twee recepten in kolom A-C en D-F werden anders één recept).
+  const totalCols = new Set(
+    cells.filter(c => /^(?:totaal|total|gesamt|summe)\b/i.test(String(c.text).trim())).map(c => c.col)
+  );
   const bands = [];
   for (const col of used) {
     const last = bands[bands.length - 1];
-    if (last && col === last[last.length - 1] + 1) last.push(col);
+    const newTable = totalCols.has(col) && last?.some(c => totalCols.has(c));
+    if (last && col === last[last.length - 1] + 1 && !newTable) last.push(col);
     else bands.push([col]);
   }
   return bands

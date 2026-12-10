@@ -112,7 +112,12 @@ Roer op ijs en schenk in een tumbler.`,
         s: 2,
         c: 'high'
       },
-      { t: 'Espresso Martini', i: ['4 cl vodka', '2 cl koffielikeur', '3 cl espresso', '1 barspoon suikersiroop'], s: 1, c: 'high' },
+      {
+        t: 'Espresso Martini',
+        i: ['4 cl vodka', '2 cl koffielikeur', '3 cl espresso', '1 barspoon suikersiroop'],
+        s: 1,
+        c: 'high'
+      },
       { t: 'Negroni', i: ['1 oz gin', '1 oz Campari', '1 oz rode vermouth'], s: 1, c: 'high' }
     ]
   },
@@ -246,7 +251,7 @@ Was de Roseval en dep deze droog.`,
   },
   // Testronde 2026-11-17: ChatGPT zet ingrediënten met komma's op één regel; de komma's bleven staan.
   {
-    name: 'ChatGPT: ingrediënten met komma\'s op één regel worden losse regels, zonder komma',
+    name: "ChatGPT: ingrediënten met komma's op één regel worden losse regels, zonder komma",
     text: `# Bloemkoolcrème met hazelnoot
 
 **Ingredients:** 1 bloemkool, 1 ui, 50 g boter, 500 ml groentebouillon, 200 ml room, 40 g geroosterde hazelnoten, zout, nootmuskaat
@@ -257,13 +262,22 @@ Was de Roseval en dep deze droog.`,
     expect: [
       {
         t: 'Bloemkoolcrème met hazelnoot',
-        i: ['1 bloemkool', '1 ui', '50 g boter', '500 ml groentebouillon', '200 ml room', '40 g geroosterde hazelnoten', 'zout', 'nootmuskaat'],
+        i: [
+          '1 bloemkool',
+          '1 ui',
+          '50 g boter',
+          '500 ml groentebouillon',
+          '200 ml room',
+          '40 g geroosterde hazelnoten',
+          'zout',
+          'nootmuskaat'
+        ],
         s: 2
       }
     ]
   },
   {
-    name: 'Komma\'s zonder hoeveelheden blijven één regel (zo stond het op het kladje)',
+    name: "Komma's zonder hoeveelheden blijven één regel (zo stond het op het kladje)",
     text: `Pommes duchesse
 1 kg kruimige aardappel
 60 g boter
@@ -1468,7 +1482,13 @@ suiker 1750 3500
 totaal 5050 9800`,
     expect: [
       { t: 'basis sorbet', c: 'high' },
-      { t: 'karamel', y: '9200 g', i: ['2000 g glucose', '6000 g suiker', '1200 g boter'], s: ['180 graden'], c: 'high' },
+      {
+        t: 'karamel',
+        y: '9200 g',
+        i: ['2000 g glucose', '6000 g suiker', '1200 g boter'],
+        s: ['180 graden'],
+        c: 'high'
+      },
       { t: 'bessensaus', i: ['bes 3000 6000', 'inuline 300', 'suiker 1750 3500'], c: 'medium' }
     ]
   },
@@ -1493,6 +1513,39 @@ inkoken tot 65 brix`,
         y: '1000 g',
         i: ['600 g framboos', '400 g suiker'],
         s: ['inkoken tot 65 brix'],
+        c: 'high'
+      }
+    ]
+  },
+  // ---- Excel van een ijszaak (2026-12-08), nagemaakt: alleen tabellen zonder kop, direct onder elkaar ----
+  {
+    name: 'Blad zonder koppen: recepten met twee kolommen direct onder elkaar, zonder lege regel',
+    text: `bessen variegato
+bessenpuree 4000 8000
+suiker 2000 4000
+pectine 50 100
+totaal 6050 12100
+inkoken tot 65 brix
+citroen variegato
+citroensap 1000 2000
+suiker 800 1600
+totaal 1800 3600
+koud wegzetten`,
+    expect: [
+      {
+        t: 'bessen variegato',
+        d: 'Tweede kolom: hetzelfde recept voor 12100 g',
+        y: '6050 g',
+        i: ['4000 g bessenpuree', '2000 g suiker', '50 g pectine'],
+        s: ['inkoken tot 65 brix'],
+        c: 'high'
+      },
+      {
+        t: 'citroen variegato',
+        d: 'Tweede kolom: hetzelfde recept voor 3600 g',
+        y: '1800 g',
+        i: ['1000 g citroensap', '800 g suiker'],
+        s: ['koud wegzetten'],
         c: 'high'
       }
     ]
@@ -2343,7 +2396,38 @@ for (const c of tidyCases) {
     console.log(`✗ Opschonen: ${c.name}\n   kreeg ${JSON.stringify(got)}`);
   } else console.log(`✓ Opschonen: ${c.name}`);
 }
+// Excel-blad als tekst (xlsxSheetText in js/features/import.js): twee tabellen zonder lege kolom ertussen
+// (kolom A-C en D-F, elk met "totaal" in de eerste kolom) worden twee blokken, niet één regel per rij.
+const importSource = fs.readFileSync(new URL('../js/features/import.js', import.meta.url), 'utf8');
+const fnStart = importSource.indexOf('function xlsxSheetText(');
+let fnEnd = importSource.indexOf('{', fnStart);
+for (let depth = 0; fnEnd < importSource.length; fnEnd++) {
+  if (importSource[fnEnd] === '{') depth++;
+  else if (importSource[fnEnd] === '}' && !--depth) break;
+}
+vm.runInContext(importSource.slice(fnStart, fnEnd + 1), ctx);
+const sheetCells = [
+  ['melkijs', '%', 'gram', 'room ijs', '%', 'gram'],
+  ['melk', '60', '600', 'room', '40', '400'],
+  ['suiker', '40', '400', 'suiker', '60', '600'],
+  ['totaal', '100', '1000', 'totaal', '100', '1000']
+].flatMap((row, r) => row.map((text, c) => ({ row: r + 1, col: c + 1, text, bold: false })));
+const sheetText = ctx.xlsxSheetText(sheetCells);
+const sheetWant =
+  'melkijs % gram\nmelk 60 600\nsuiker 40 400\ntotaal 100 1000\n\n\nroom ijs % gram\nroom 40 400\nsuiker 60 600\ntotaal 100 1000';
+const sheetCases = [sheetText];
+if (sheetText !== sheetWant) {
+  failed++;
+  console.log(`✗ Excel: tabellen tegen elkaar aan worden twee blokken\n   kreeg ${JSON.stringify(sheetText)}`);
+} else console.log('✓ Excel: tabellen tegen elkaar aan worden twee blokken');
+
 const total =
-  cases.length + fixCases.length + titleCases.length + lineCases.length + tidyCases.length + headingCases.length;
+  cases.length +
+  fixCases.length +
+  titleCases.length +
+  lineCases.length +
+  tidyCases.length +
+  headingCases.length +
+  sheetCases.length;
 console.log(`\n${total - failed} van ${total} geslaagd`);
 process.exit(failed ? 1 : 0);
