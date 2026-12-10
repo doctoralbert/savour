@@ -54,8 +54,21 @@ const running = row =>
   ['active', 'trialing', 'past_due'].includes(row.status) &&
   (!row.current_period_end || new Date(row.current_period_end) > new Date());
 
+// Mislukte betaling: 3 dagen om te betalen, daarna Pro op pauze (supabase/2026-12-10-betaling-mislukt.sql).
+const payBefore = sub =>
+  sub?.status === 'past_due' && sub.payment_due_since
+    ? new Date(new Date(sub.payment_due_since).getTime() + 3 * 86400000)
+    : null;
+
 // Omschrijving van het account zoals in de tabel: Gratis, Proef, Pro maand/jaar, Cadeau, Team.
 function accountType(user, sub, ownOrg, memberOrg) {
+  // Niet betaald: in de tabel meteen zichtbaar, met "tot" = uiterste betaaldatum in plaats van de periode.
+  if (running(sub) && sub.status === 'past_due') {
+    const before = payBefore(sub);
+    const period = { year: 'jaar', quarter: '3 maanden' }[sub.plan] || 'maand';
+    if (before && before <= new Date()) return { type: 'free', label: `Pro ${period} · op pauze, niet betaald` };
+    return { type: 'pro', label: `Pro ${period} · betaling mislukt`, until: before || sub.current_period_end };
+  }
   if (running(sub) && sub.plan === 'gift')
     return { type: 'gift', label: 'Pro · cadeau', until: sub.current_period_end };
   if (running(sub))

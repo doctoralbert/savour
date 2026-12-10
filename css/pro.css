@@ -1187,3 +1187,11 @@ body.savour-light .admin-chip b {
     flex-basis: 100%;
   }
 }
+
+/* Recept op slot zonder Pro (lockedRecipeIds): gedimd in de lijst, met label "Op slot". */
+.savour-v13-row.is-locked .savour-v13-name {
+  opacity: 0.55;
+}
+.recipe-lock-label::before {
+  content: '🔒 ';
+}
