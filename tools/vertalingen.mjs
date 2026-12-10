@@ -1,5 +1,44 @@
 // Brontabel voor de vertalingen: [Nederlands, Engels, Duits, Spaans].
 export const strings = [
+  // ---- Melding bij een mislukte betaling (2026-12-10) ----
+  [
+    'Je betaling voor Savour Pro is niet gelukt',
+    'Your payment for Savour Pro did not go through',
+    'Deine Zahlung für Savour Pro hat nicht geklappt',
+    'Tu pago de Savour Pro no se ha completado'
+  ],
+  [
+    'Betaal vandaag nog, anders gaat Savour Pro op pauze tot de betaling rond is.',
+    'Please pay today, otherwise Savour Pro will be paused until the payment is complete.',
+    'Bitte bezahle noch heute, sonst wird Savour Pro pausiert, bis die Zahlung erledigt ist.',
+    'Paga hoy mismo; si no, Savour Pro quedará en pausa hasta que se complete el pago.'
+  ],
+  [
+    'Betaal binnen 1 dag, anders gaat Savour Pro op pauze tot de betaling rond is.',
+    'Please pay within 1 day, otherwise Savour Pro will be paused until the payment is complete.',
+    'Bitte bezahle innerhalb von 1 Tag, sonst wird Savour Pro pausiert, bis die Zahlung erledigt ist.',
+    'Paga en el plazo de 1 día; si no, Savour Pro quedará en pausa hasta que se complete el pago.'
+  ],
+  [
+    '^Betaal binnen (\\d+) dagen, anders gaat Savour Pro op pauze tot de betaling rond is\\.$',
+    'Please pay within $1 days, otherwise Savour Pro will be paused until the payment is complete.',
+    'Bitte bezahle innerhalb von $1 Tagen, sonst wird Savour Pro pausiert, bis die Zahlung erledigt ist.',
+    'Paga en un plazo de $1 días; si no, Savour Pro quedará en pausa hasta que se complete el pago.'
+  ],
+  [
+    'Je recepten blijven altijd bewaard.',
+    'Your recipes are always kept.',
+    'Deine Rezepte bleiben immer gespeichert.',
+    'Tus recetas siempre se conservan.'
+  ],
+  ['Klik hier om te betalen', 'Click here to pay', 'Hier klicken zum Bezahlen', 'Haz clic aquí para pagar'],
+  ['Savour Pro staat op pauze', 'Savour Pro is paused', 'Savour Pro ist pausiert', 'Savour Pro está en pausa'],
+  [
+    'Je betaling is nog niet binnen. Zodra je betaalt, staat Savour Pro meteen weer aan.',
+    'Your payment has not come in yet. As soon as you pay, Savour Pro is switched back on right away.',
+    'Deine Zahlung ist noch nicht eingegangen. Sobald du bezahlst, ist Savour Pro sofort wieder aktiv.',
+    'Tu pago aún no ha llegado. En cuanto pagues, Savour Pro se reactiva al instante.'
+  ],
   // ---- Foto van het keukenteam en werkvloer (2026-12-08) ----
   [
     'Hier ziet de medewerker de gegevens van het werkvloer-account.',

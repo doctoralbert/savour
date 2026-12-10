@@ -78,8 +78,17 @@ const EMPTY_PLAN = {
   team: null,
   recipeLimit: FREE_RECIPE_LIMIT,
   used: 0,
-  limit: 150
+  limit: 150,
+  // Mislukte betaling (past_due): sinds wanneer, betalen vóór, link naar de factuur, en of Pro al op pauze staat.
+  paymentDueSince: null,
+  payBefore: null,
+  invoiceUrl: '',
+  paused: false
 };
+
+// Zoveel dagen na een mislukte betaling gaat Savour Pro op pauze (zelfde als savour_sub_running in
+// supabase/2026-12-10-betaling-mislukt.sql).
+const PAY_GRACE_DAYS = 3;
 
 // Status van de ingelogde gebruiker; geladen in loadPlanState().
 let savourPlan = { ...EMPTY_PLAN };
@@ -120,7 +129,7 @@ function aiUsagePeriod(s = savourPlan) {
 async function loadPlanState() {
   savourPlan = { ...EMPTY_PLAN };
   printBrandOwn = undefined;
-  if (!currentUser || demoMode) return;
+  if (!currentUser || demoMode) return renderPaymentDueBanner();
   const { data: p, error } = await supabaseClient.rpc('savour_my_plan');
   if (!error && p) {
     savourPlan = {
@@ -140,8 +149,13 @@ async function loadPlanState() {
       recipeLimit: p.recipe_limit || FREE_RECIPE_LIMIT,
       used: p.used || 0,
       // In de proefweek 15 AI-imports in totaal, met Pro 150 per maand (supabase/2026-11-09-ai-proef-15.sql).
-      limit: p.ai_limit || 150
+      limit: p.ai_limit || 150,
+      paymentDueSince: p.payment_due_since ? new Date(p.payment_due_since) : null,
+      payBefore: p.pay_before ? new Date(p.pay_before) : null,
+      invoiceUrl: p.invoice_url || '',
+      paused: !!p.paused
     };
+    renderPaymentDueBanner();
     return;
   }
   try {
@@ -155,9 +169,16 @@ async function loadPlanState() {
     const s = subRes.data;
     const periodEnd = s?.current_period_end ? new Date(s.current_period_end) : null;
     const running = !periodEnd || periodEnd > new Date();
+    const dueSince = s?.status === 'past_due' && s.payment_due_since ? new Date(s.payment_due_since) : null;
+    const payBefore = dueSince ? new Date(dueSince.getTime() + PAY_GRACE_DAYS * 86400000) : null;
+    const paused = !!payBefore && payBefore <= new Date();
     savourPlan = {
       ...EMPTY_PLAN,
-      pro: !!s && ['active', 'trialing', 'past_due'].includes(s.status) && running,
+      pro: !!s && ['active', 'trialing', 'past_due'].includes(s.status) && running && !paused,
+      paymentDueSince: dueSince,
+      payBefore,
+      invoiceUrl: (dueSince && s.invoice_url) || '',
+      paused,
       unlimited: true,
       // Zonder de nieuwe SQL bestaat de recepten-limiet nog niet in de database; dan ook niet in de app.
       recipeLimit: Infinity,
@@ -172,6 +193,36 @@ async function loadPlanState() {
   } catch (e) {
     console.warn('Abonnement kon niet worden geladen:', e);
   }
+  renderPaymentDueBanner();
+}
+
+// ---- Melding bij een mislukte betaling, bovenaan elk scherm in de app ----
+// Blijft staan (geen kruisje) tot de betaling rond is: dan zet Stripe het abonnement op active en verdwijnt hij.
+// Eerst 3 dagen om te betalen; daarna staat Pro op pauze. Recepten blijven altijd bewaard.
+
+function renderPaymentDueBanner() {
+  const host = $('paymentDueBanner');
+  if (!host) return;
+  const s = savourPlan;
+  if (demoMode || !s.paymentDueSince || !s.payBefore) {
+    host.innerHTML = '';
+    return;
+  }
+  const msLeft = s.payBefore - Date.now();
+  const paused = s.paused || msLeft <= 0;
+  const daysLeft = Math.ceil(msLeft / 86400000);
+  const when =
+    daysLeft <= 1 && new Date(s.payBefore).toDateString() === new Date().toDateString()
+      ? 'Betaal vandaag nog, anders gaat Savour Pro op pauze tot de betaling rond is.'
+      : daysLeft === 1
+        ? 'Betaal binnen 1 dag, anders gaat Savour Pro op pauze tot de betaling rond is.'
+        : `Betaal binnen ${daysLeft} dagen, anders gaat Savour Pro op pauze tot de betaling rond is.`;
+  const button = s.invoiceUrl
+    ? `<a class="btn small gold" href="${esc(s.invoiceUrl)}" target="_blank" rel="noopener">Klik hier om te betalen</a>`
+    : `<button type="button" class="btn small gold" onclick="openProPortal()">Klik hier om te betalen</button>`;
+  host.innerHTML = paused
+    ? `<div class="payment-due-banner is-paused" role="alert"><b>Savour Pro staat op pauze</b><span><span>Je betaling is nog niet binnen. Zodra je betaalt, staat Savour Pro meteen weer aan.</span> <span>Je recepten blijven altijd bewaard.</span></span>${button}</div>`
+    : `<div class="payment-due-banner" role="alert"><b>Je betaling voor Savour Pro is niet gelukt</b><span><span>${esc(when)}</span> <span>Je recepten blijven altijd bewaard.</span></span>${button}</div>`;
 }
 
 async function proApi(path, body = {}) {
@@ -629,6 +680,10 @@ function renderRecipeProHint() {
     hiddenAt = Number(localStorage.getItem(PRO_HINT_KEY)) || 0;
   } catch {}
   // Teameigenaar die nog niemand heeft toegevoegd: herinnering om collega's toe te voegen.
+  if (savourPlan.paymentDueSince) {
+    host.innerHTML = '';
+    return;
+  }
   const team = savourPlan.team;
   if (!demoMode && team?.owner && team.active && teamSeatsUsed(team) <= 1 && Date.now() - hiddenAt > 7 * 86400000) {
     host.innerHTML = `<div class="recipe-pro-hint"><b>Je team</b><span>1 van ${esc(team.seats)} plekken in gebruik. Voeg je collega's toe: zij krijgen een uitnodiging en hebben direct Savour Pro.</span><button class="btn small gold" onclick="openTeamNav()">Collega's toevoegen</button><button class="recipe-pro-hint-close" aria-label="Verbergen" title="Verbergen" onclick="hideRecipeProHint()">×</button></div>`;
