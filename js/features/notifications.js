@@ -4,6 +4,7 @@
 //   2. een AI-import die nog wacht (alleen zonder concepten, zie offerPendingAiImports)
 //   3. lid geworden van een keukenteam (laatste 14 dagen) dat je nog niet opende
 //   4. de proefperiode van Savour Pro loopt over 2 dagen of minder af
+//   5. iemand vraagt toestemming om een gedeeld recept over te nemen (copyRequests, js/features/recipe-copy.js)
 // "Gezien" onthoudt de browser: de teller telt alleen wat nieuw is sinds je het lijstje opende.
 
 const NOTIF_SEEN_KEY = 'savour_notif_seen';
@@ -65,6 +66,12 @@ function notificationItems() {
       run: () => openShared(m.id)
     });
   }
+  for (const q of copyRequests || [])
+    items.push({
+      key: `copy:${q.id}`,
+      text: t(`${q.requester_name || 'Een Savour-gebruiker'} wil “${q.recipe_title || 'je recept'}” graag overnemen.`),
+      run: () => answerCopyRequest(q.id)
+    });
   const end = savourPlan?.trialEnd instanceof Date ? savourPlan.trialEnd.getTime() : 0;
   const left = end - Date.now();
   if (savourPlan?.source === 'trial' && end && left > 0 && left <= 2 * 86400000) {

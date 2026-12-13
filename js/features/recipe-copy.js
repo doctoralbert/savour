@@ -232,3 +232,64 @@ async function insertRecipeCopy(r) {
   openRecipe(data.id);
   return data.id;
 }
+
+// ---- Toestemming vragen om een gedeeld recept over te nemen (supabase/2026-12-13-recept-overnemen-vragen.sql) ----
+// Open verzoeken aan mij (als maker); bij het belletje (notificationItems).
+let copyRequests = [];
+
+async function loadCopyRequests() {
+  copyRequests = [];
+  if (!currentUser || demoMode) return;
+  try {
+    const { data, error } = await supabaseClient
+      .from('recipe_copy_requests')
+      .select('id, requester_name, recipe_title, created_at')
+      .eq('owner_id', currentUser.id)
+      .eq('status', 'open')
+      .order('created_at', { ascending: true });
+    if (!error) copyRequests = data || [];
+  } catch (_) {
+    // Tabel nog niet aangemaakt: geen verzoeken.
+  }
+  if (typeof renderNotifications === 'function') renderNotifications();
+}
+
+// De bezoeker (ingelogd) vraagt de maker om toestemming. De maker ziet het bij het belletje.
+async function requestRecipeCopy(slug) {
+  if (demoMode || !currentUser) return guestCopyRecipe(slug);
+  const { data, error } = await supabaseClient.rpc('request_recipe_copy', { _slug: slug });
+  if (error) {
+    console.error('Toestemming vragen mislukt', error);
+    toast(t('Vragen lukte niet. Probeer het later opnieuw.'));
+    return;
+  }
+  const say = {
+    gevraagd: 'Gevraagd. Zodra de maker toestemming geeft, staat het recept in je recepten.',
+    al_gevraagd: 'Je hebt al om toestemming gevraagd. De maker heeft nog niet geantwoord.',
+    eigen: 'Dit is je eigen recept.',
+    niet_gevonden: 'Dit recept wordt niet meer gedeeld'
+  }[data];
+  toast(t(say || 'Vragen lukte niet. Probeer het later opnieuw.'));
+}
+
+// De maker beantwoordt een verzoek: toestaan (kopie bij de vrager) of niet.
+async function answerCopyRequest(id) {
+  const q = copyRequests.find(x => String(x.id) === String(id));
+  if (!q) return;
+  const choice = await askChoice(
+    `${t(`${q.requester_name || 'Een Savour-gebruiker'} wil “${q.recipe_title || 'je recept'}” graag overnemen.`)}\n\n${t('Sta je het toe, dan komt er een eigen kopie bij de ander, om zelf aan te passen. Jouw recept blijft van jou.')}`,
+    [
+      { label: t('Toestaan'), value: 'ok', primary: true },
+      { label: t('Niet toestaan'), value: 'nee' }
+    ]
+  );
+  if (choice !== 'ok' && choice !== 'nee') return;
+  const { data, error } = await supabaseClient.rpc('answer_recipe_copy', { _id: id, _allow: choice === 'ok' });
+  if (error || data === 'kon_niet') {
+    console.error('Verzoek beantwoorden mislukt', error || data);
+    toast(t('Dat lukte niet. Misschien heeft de ander geen ruimte meer voor recepten.'));
+    return;
+  }
+  toast(t(choice === 'ok' ? 'Toegestaan: het recept staat nu ook bij de ander.' : 'Niet toegestaan.'));
+  await loadCopyRequests();
+}

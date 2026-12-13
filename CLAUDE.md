@@ -25,7 +25,7 @@ recepten, zelf keukenteams maken, AI-import (max. 150 per maand), printen met he
 Wie stopt met Pro houdt alles bewaard, maar alleen de eerste 100 eigen recepten (oudste eerst) zijn open; de rest staat op slot tot hij weer Pro heeft (`lockedRecipeIds` in js/features/pro.js; niet openen, niet printen). Toevoegen boven de grens kan niet. Mislukte betaling (past_due): melding met betaalknop, 3 dagen om te betalen, daarna Pro op pauze tot de betaling rond is (`renderPaymentDueBanner`, `supabase/2026-12-10-betaling-mislukt.sql`). Een keukenteam werkt alleen zolang de eigenaar Pro heeft (ook proefperiode); daarna staat het op slot maar blijft alles bewaard (`supabase/2026-11-01-keukenteam-alleen-met-pro.sql`). Regels in de database:
 `supabase/2026-10-22-gratis-pro-teams.sql` (savour_is_pro, savour_my_plan). Beheer: /admin (api/admin.js). Importeren gaat altijd eerst via de eigen lezer
 (`js/features/recipe-reader.js`, test: `npm run test:lezer`); alleen bij twijfel en met Pro naar de AI.
-De server (`api/ai-import.js`) controleert Pro en de limiet. Instellen: `docs/savour-pro-instellen.md`.
+De server (`api/ai-import.js`) controleert Pro en de limiet. Foto rechtop zetten telt ook als AI-import, max. 10 per uur (`savour_reserve_ai_orient`, `supabase/2026-12-13-foto-rechtop-telt-mee.sql`). Instellen: `docs/savour-pro-instellen.md`.
 Importeren mag nooit iets kwijtraken (`supabase/2026-11-11-import-nooit-kwijt.sql`): elk bestand gaat naar de privé-bucket `import-uploads` (tabel `import_uploads`,
 Beheer → AI → Geïmporteerde bestanden), de server bewaart elk AI-resultaat meteen in `ai_import_results` en Savour biedt niet-opgeslagen
 resultaten bij het openen opnieuw aan (`offerPendingAiImports`). Elke AI-aanvraag heeft een vaste `request_key`: opnieuw proberen na een
@@ -48,7 +48,7 @@ opdracht in `daily_reports` (`supabase/2026-11-17-dagrapport.sql`), en Savour ma
 Weergaven per pagina: /admin → Pagina's (`pageViews` in api/admin.js, uit `site_visits`; titels uit `site/paginas.json` van
 build-seo), blogartikelen apart. Eigen apparaten (elk apparaat dat /admin opent), testbrowsers en robots tellen niet mee.
 Blogdatums: de oude artikelen zijn eenmalig gespreid (`tools/blog-datums.json`, nooit vroeger dan de echte datum).
-Nieuwe artikelen gaan op verschillende dagen live, één per dag, niet in groepjes, en krijgen de echte datum van die dag.
+Op 13 december 2026 zijn alle artikelen opnieuw gespreid (22 oktober tot die dag, `spreadBlogDates`, opnieuw met `BLOG_RESPREAD=1`). Nieuwe artikelen gaan op verschillende dagen live, één per dag, niet in groepjes, en krijgen de echte datum van die dag.
 Blog: elk artikel heeft Jop Schreurs als schrijver (`BLOG_AUTHOR` in `tools/build-seo.mjs`, ook als author in schema.org).
 Covers: `node tools/build-seo.mjs` schrijft `tools/blog-covers.json` (foto per artikel), daarna `py -3 tools/blog-afbeeldingen.py`
 (nieuw artikel: regel in ONDERWERP) en nog een keer build-seo. Nieuwe sfeerfoto's: prompts in `docs/beelden-gemini.md`.
@@ -70,6 +70,7 @@ foto's `assets/keuken/ijs-*.jpg`). Vakjargon per doelgroep: extra blok uit `tool
 Bartenders en barista's: voor-wiepagina `tools/site-bar.mjs` (/voor-bartenders); omrekenen kent dashes, barspoons en oz bij een drank
 (blijft oz, `BAR_LIQUID` in `js/features/scale.js`); cocktails vallen onder Dranken; barproducten: `supabase/2026-11-19-ingredienten-bar.sql`.
 Keukenteam: rollen Sous-chef, Kok en Werkvloer (werkvloer ziet hetzelfde menu, met de recepten en mappen van de zaak; `werkvloerMenuData`). Categorieën per team: `recipes.team_category` + `shared_maps.settings.categories` (`supabase/2026-12-06-keukenteam-categorieen.sql`, `teamCategories`); een recept kan in meer categorieën staan (`recipes.team_categories`, hoofdcategorie eerst, editor "Ook in", `recipeTeamCats`, `supabase/2026-12-07-teamrecept-meer-categorieen.sql`). Een eigen recept kan ook in meer categorieën (`recipes.extra_category_ids`, `recipeOwnCats`, `supabase/2026-12-08-eigen-recept-meer-categorieen.sql`); "in het keukenteam zetten" neemt notities en categorieën mee (`saveSharedMapSelection`). Gegevens van een medewerker (naam, wachtwoord, inlognaam) wijzigt de eigenaar alleen als hij het account zelf aanmaakte (api/team-invite.js).
+Gedeeld recept (/r/...) zonder account opent in hetzelfde receptscherm als de app (`body.guest-recipe`, `openPublicRecipeBySlug`); overnemen of toestemming vragen (`recipe_copy_requests`, `supabase/2026-12-13-recept-overnemen-vragen.sql`, verzoek bij het belletje). Herinneringsmails (nachtelijk onderhoud): na een dag zonder recepten één keer, een concept na 2 dagen één keer; aan of test in Beheer → Nieuwsbrief. Beheer v2: Overzicht begint met vandaag (`renderAdminHome`); bezoeken blijven anoniem, dus nooit bezoeker aan account koppelen zonder de privacyverklaring aan te passen.
 Community: forum voor alle ingelogde accounts (Mijn Savour → Community, `js/features/community.js`,
 `supabase/2026-11-10-community-forum.sql`); naam uit het profiel, nooit e-mail; beheerder verbergt, zet vast, sluit.
 Vercel bouwt alleen `main` en de testtak `savour-3` (`vercel.json` → `git.deploymentEnabled`): opslag en builds sparen.

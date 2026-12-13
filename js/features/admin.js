@@ -472,6 +472,171 @@ function renderAdminStats() {
             `<tr><td>${adminFlag(v.country)}</td><td>${adminFormatDate(v.last)}</td><td>${adminEscape(v.visits)}</td><td>${v.pages.map(adminEscape).join('<br>')}</td><td>${adminEscape(v.platform === 'native_app' ? 'Native app' : v.platform === 'mobile_web' ? 'Mobiel web' : 'Desktop web')}</td><td title="${adminEscape(v.user_agent || '')}">${adminEscape(adminDevice(v.user_agent))}</td><td title="${adminEscape(v.referrer || '')}">${adminEscape(v.source || v.referrer || 'Direct')}</td></tr>`
         )
         .join('') || '<tr><td colspan="7">Nog geen bezoekers.</td></tr>';
+  renderAdminHome();
+}
+
+// ---- Beheer v2 (2026-12-13): de startpagina. Bovenaan de cijfers van vandaag en deze maand, dan wat er op je wacht,
+// wie er nu online is, en waar de bezoekers van vandaag vandaan komen. Alles komt uit gegevens die het beheer al
+// laadt (overview, finance, berichten, aanvragen, fouten); deze functie tekent alleen opnieuw. ----
+let adminErrorsToday = 0;
+let adminAiFlagged = 0;
+
+function adminHomeMonth() {
+  const rows = adminFinance ? financeRows(adminFinance) : [];
+  const month = new Date().toISOString().slice(0, 7);
+  const i = rows.findIndex(r => r.month === month);
+  return { now: rows[i] || null, prev: i > 0 ? rows[i - 1] : null };
+}
+
+// Verschil met de vorige periode als klein label: ↑ 12% (groen) of ↓ 8% (rood); bij kosten is omhoog rood.
+function adminTrend(now, prev, costs = false) {
+  if (now == null || !prev) return '';
+  const pct = Math.round(((now - prev) / Math.abs(prev)) * 100);
+  if (!pct) return '<span class="kpi-trend">gelijk</span>';
+  const good = costs ? pct < 0 : pct > 0;
+  return `<span class="kpi-trend ${good ? 'is-good' : 'is-bad'}">${pct > 0 ? '↑' : '↓'} ${Math.abs(pct)}%</span>`;
+}
+
+function renderAdminHome() {
+  const host = $('adminHome');
+  if (!host) return;
+  const t = adminDashData.today || null;
+  const days = adminDashData.days || [];
+  const yesterday = days.length > 1 ? days[days.length - 2].count : null;
+  const { now: month, prev } = adminHomeMonth();
+  const nowAccounts = adminAccounts.filter(a => a.active_now && !a.is_admin && a.id !== currentUser?.id);
+  const online = nowAccounts.length + (t?.online_anonymous || 0);
+  const kpi = (icon, label, value, sub, trend = '') =>
+    `<div class="kpi"><div class="kpi-top"><span class="kpi-icon" aria-hidden="true">${icon}</span><span class="kpi-label">${adminEscape(label)}</span></div><div class="kpi-value">${value}</div><div class="kpi-sub">${trend}${sub ? `<span>${adminEscape(sub)}</span>` : ''}</div></div>`;
+  const money = v => (v == null ? '—' : adminEscape(adminMoney(v)));
+  const ai = month ? month.categories['AI (OpenAI)'] : null;
+  const prevAi = prev ? prev.categories['AI (OpenAI)'] : null;
+  host.innerHTML = `<div class="kpi-grid">
+      ${kpi('◉', 'Bezoeken vandaag', adminEscape(t?.visits ?? '—'), 'keer Savour geopend')}
+      ${kpi('◎', 'Unieke bezoekers vandaag', adminEscape(t?.unique ?? '—'), yesterday == null ? '' : `gisteren ${yesterday}`, adminTrend(t?.unique, yesterday))}
+      ${kpi('<i class="admin-active-dot"></i>', 'Nu online', adminEscape(t ? online : '—'), t ? `${nowAccounts.length} met account · ${t.online_anonymous} bezoekers` : '')}
+      ${kpi('€', 'Omzet deze maand', money(month?.revenue), prev ? `vorige maand ${adminMoney(prev.revenue)}` : 'abonnementen en advertenties', adminTrend(month?.revenue, prev?.revenue))}
+      ${kpi('↘', 'Kosten deze maand', money(month?.costs), prev ? `vorige maand ${adminMoney(prev.costs)}` : 'alle kosten samen', adminTrend(month?.costs, prev?.costs, true))}
+      ${kpi('✦', 'OpenAI-kosten', money(ai), prevAi != null ? `vorige maand ${adminMoney(prevAi)}` : 'deze maand', adminTrend(ai, prevAi, true))}
+    </div>
+    <div class="admin-home-row">
+      <section class="admin-panel admin-home-actions"><div class="admin-panel-head"><div><div class="admin-kicker">ACTIES</div><h2>Wacht op jou</h2></div></div><div id="adminHomeActions"></div></section>
+      <section class="admin-panel"><div class="admin-panel-head"><div><div class="admin-kicker">LIVE</div><h2>Nu online</h2></div><span class="admin-count">afgelopen 10 minuten</span></div>${adminHomeOnline(nowAccounts, t)}</section>
+    </div>
+    <div class="admin-home-row">
+      <section class="admin-panel"><div class="admin-panel-head"><div><div class="admin-kicker">VANDAAG</div><h2>Per land</h2></div><span class="admin-count">unieke bezoekers</span></div>${adminHomeBars(t?.countries || [], x => `${adminFlag(x.name)} ${adminEscape(x.name ? adminCountryNames?.of(x.name) || x.name : 'Onbekend')}`)}</section>
+      <section class="admin-panel"><div class="admin-panel-head"><div><div class="admin-kicker">VANDAAG</div><h2>Per bron</h2></div><span class="admin-count">eerste bron per bezoeker</span></div>${adminHomeBars(t?.sources || [], x => `${adminEscape(x.name)}<small>${adminEscape(x.group || '')}</small>`)}</section>
+    </div>
+    ${adminHomeToday(t)}`;
+  renderAdminHomeActions();
+}
+
+// Alleen de tijd (vandaag), bijv. 14:05.
+function adminTime(v) {
+  const d = new Date(v || 0);
+  return isNaN(d) || !v ? '' : d.toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' });
+}
+
+function adminHomeBars(list, label) {
+  if (!list.length) return '<p class="admin-note">Vandaag nog geen bezoekers.</p>';
+  const max = Math.max(1, ...list.map(x => x.n));
+  return `<div class="home-bars">${list
+    .slice(0, 8)
+    .map(
+      x =>
+        `<div class="home-bar"><span class="home-bar-label">${label(x)}</span><i><b style="width:${Math.round((x.n / max) * 100)}%"></b></i><strong>${adminEscape(x.n)}</strong></div>`
+    )
+    .join('')}</div>`;
+}
+
+function adminHomeOnline(nowAccounts, t) {
+  const people = nowAccounts
+    .map(
+      a =>
+        `<li><span class="admin-active-dot"></span><b>${adminEscape(a.name || a.email)}</b><span class="admin-badge ${adminEscape(a.type)}">${adminEscape(a.label)}</span><small>${adminEscape(a.activity?.lastDevice || '')}</small></li>`
+    )
+    .join('');
+  const anon = t?.online_anonymous
+    ? `<li><span class="admin-active-dot is-anon"></span><b>${adminEscape(t.online_anonymous)} ${t.online_anonymous === 1 ? 'bezoeker' : 'bezoekers'}</b><small>zonder account of niet ingelogd</small></li>`
+    : '';
+  return people || anon
+    ? `<ul class="home-online">${people}${anon}</ul>`
+    : '<p class="admin-note">Op dit moment is er niemand online.</p>';
+}
+
+// Wie er vandaag was: eerst de accounts (bij naam, uit de accountactiviteit), daarna elke bezoeker van vandaag met
+// land, bron en of het een vaste gebruiker is. Welk account bij welke bezoeker hoort, slaat Savour niet op: de
+// bezoeken zijn anoniem (privacyverklaring, artikel 9).
+function adminHomeToday(t) {
+  const accounts = adminAccounts
+    .filter(a => !a.is_admin && a.id !== currentUser?.id && (a.active_now || a.activity?.today))
+    .sort((a, b) => b.active_now - a.active_now || adminLastSeen(b) - adminLastSeen(a));
+  const chips = accounts.length
+    ? `<div class="home-accounts">${accounts
+        .map(
+          a =>
+            `<span class="home-account${a.active_now ? ' is-now' : ''}">${adminFlag(a.country)} <b>${adminEscape(a.name || a.email)}</b><small>${adminEscape(a.label)} · ${a.active_now ? 'nu online' : adminEscape(adminTime(a.activity?.last || a.last_sign_in_at))}</small></span>`
+        )
+        .join('')}</div>`
+    : '<p class="admin-note">Vandaag nog geen accounts actief.</p>';
+  const kind = p =>
+    p.account === 'bestaand'
+      ? '<span class="admin-badge pro">vaste gebruiker</span>'
+      : p.account === 'aangemeld'
+        ? '<span class="admin-badge gift">maakte account</span>'
+        : p.first_visit
+          ? '<span class="admin-badge">nieuw</span>'
+          : '<span class="admin-muted">terug, geen account</span>';
+  const rows = (t?.people || [])
+    .map(
+      p =>
+        `<tr${p.online ? ' class="is-online"' : ''}><td>${adminFlag(p.country)}</td><td>${p.online ? '<span class="admin-active-dot"></span> ' : ''}${adminEscape(adminTime(p.last))}</td><td>${kind(p)}</td><td title="${adminEscape(p.referrer || '')}">${adminEscape(p.source)}<small>${adminEscape(p.source_group)}</small></td><td>${adminEscape(p.visits)}</td><td>${p.pages.map(adminEscape).join('<br>')}</td><td title="${adminEscape(p.user_agent || '')}">${adminEscape(adminDevice(p.user_agent))}</td></tr>`
+    )
+    .join('');
+  return `<section class="admin-panel"><div class="admin-panel-head"><div><div class="admin-kicker">VANDAAG</div><h2>Wie er vandaag was</h2></div><span class="admin-count">${adminEscape(accounts.length)} accounts · ${adminEscape(t?.unique ?? 0)} bezoekers, waarvan ${adminEscape(t?.accounts ?? 0)} met account</span></div>
+    <h3 class="admin-subhead">Accounts die Savour vandaag gebruikten</h3>${chips}
+    <h3 class="admin-subhead">Alle bezoekers van vandaag</h3>
+    <div class="admin-table-wrap" style="max-height:520px;overflow-y:auto"><table class="admin-table"><thead><tr><th>Land</th><th>Laatst</th><th>Wie</th><th>Bron</th><th>Bezoeken</th><th>Pagina's</th><th>Apparaat</th></tr></thead><tbody>${rows || '<tr><td colspan="7">Vandaag nog geen bezoekers.</td></tr>'}</tbody></table></div>
+    <p class="admin-note">Bezoeken zijn anoniem: Savour ziet of een bezoeker een vaste gebruiker is (het apparaat logde eerder in), maar slaat niet op welk account het is. De accounts hierboven komen uit de accountactiviteit. Robots en je eigen apparaten tellen niet mee.</p></section>`;
+}
+
+// Acties: wat er op je wacht, met een knop naar het tabblad.
+function renderAdminHomeActions() {
+  const host = $('adminHomeActions');
+  if (!host) return;
+  const unread = adminMessages.filter(m => !m.read_at).length;
+  const intakes = adminIntakes.filter(i => ['aanvraag', 'ingediend'].includes(i.status)).length;
+  const reminderTest = adminReminders && adminReminders.mode !== 'aan';
+  const items = [
+    [unread, `${unread} ongelezen ${unread === 1 ? 'bericht' : 'berichten'}`, 'berichten', 'Lezen'],
+    [
+      intakes,
+      `${intakes} ${intakes === 1 ? 'aanvraag wacht' : 'aanvragen wachten'} bij Inladen`,
+      'inladen',
+      'Bekijken'
+    ],
+    [
+      adminErrorsToday,
+      `${adminErrorsToday} ${adminErrorsToday === 1 ? 'fout' : 'fouten'} in de app, laatste 24 uur`,
+      'fouten',
+      'Bekijken'
+    ],
+    [
+      adminAiFlagged,
+      `${adminAiFlagged} ${adminAiFlagged === 1 ? 'account' : 'accounts'} met opvallend AI-gebruik`,
+      'ai',
+      'Bekijken'
+    ],
+    [reminderTest, 'Herinneringsmails staan nog in de teststand', 'nieuwsbrief', 'Instellen']
+  ].filter(x => x[0]);
+  host.innerHTML = items.length
+    ? `<ul class="home-actions">${items
+        .map(
+          ([, text, tab, label]) =>
+            `<li><span>${adminEscape(text)}</span><button type="button" class="admin-ghost" onclick="showAdminTab('${tab}')">${label} →</button></li>`
+        )
+        .join('')}</ul>`
+    : '<p class="admin-note">Niets dat op je wacht.</p>';
 }
 
 async function loadAdminDashboard() {
@@ -508,6 +673,13 @@ async function loadAdminDashboard() {
   loadAdminIntakes();
   loadAdminAdsense();
   loadAdminFinance();
+  // Voor Acties op de startpagina: staan de herinneringsmails nog in de teststand?
+  adminApi('reminder_status')
+    .then(r => {
+      adminReminders = r;
+      renderAdminHomeActions();
+    })
+    .catch(() => {});
   try {
     await loadAdminOverview();
   } finally {
@@ -546,6 +718,7 @@ function renderAdminMessageBadge(unread) {
   }
   if ($('adminMessageCount'))
     $('adminMessageCount').textContent = `${adminMessages.length} berichten${unread ? ` · ${unread} ongelezen` : ''}`;
+  renderAdminHomeActions();
 }
 
 // Referral: per aanbrenger hoeveel collega's zijn geteld (bevestigd en ingelogd) en hoeveel nog wachten,
@@ -616,6 +789,8 @@ async function loadAdminAi() {
       badge.hidden = !d.totals.flagged;
       badge.textContent = d.totals.flagged || '';
     }
+    adminAiFlagged = d.totals.flagged || 0;
+    renderAdminHomeActions();
     const dash = v => (d.log ? adminEscape(v) : '–');
     body.innerHTML =
       list
@@ -741,19 +916,79 @@ async function loadAdminMessages() {
   }
 }
 
+// Berichten als inbox (beheer v2): links de lijst met filter en zoeken, rechts het gekozen bericht. Op de telefoon
+// staat het bericht onder de lijst.
+let adminMessageOpen = null;
+let adminMessageFilter = 'all';
+
+function setAdminMessageFilter(filter) {
+  adminMessageFilter = filter;
+  renderAdminMessages();
+}
+
+function openAdminMessage(id) {
+  adminMessageOpen = id;
+  const m = adminMessages.find(x => x.id === id);
+  if (m && !m.read_at) adminMarkMessage(id, true);
+  else renderAdminMessages();
+  if (window.innerWidth < 900) $('adminMessageView')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
 function renderAdminMessages() {
   const host = $('adminMessages');
   if (!host) return;
-  renderAdminMessageBadge(adminMessages.filter(m => !m.read_at).length);
-  host.innerHTML =
-    adminMessages
+  const unread = adminMessages.filter(m => !m.read_at).length;
+  renderAdminMessageBadge(unread);
+  if (!adminMessages.length) {
+    host.innerHTML = '<p class="admin-panel-note">Nog geen berichten.</p>';
+    return;
+  }
+  const q = ($('adminMessageSearch')?.value || '').trim().toLowerCase();
+  const list = adminMessages.filter(
+    m =>
+      (adminMessageFilter === 'all' ||
+        (adminMessageFilter === 'unread' && !m.read_at) ||
+        (adminMessageFilter === 'bug' ? m.kind === 'bug' : adminMessageFilter === 'contact' && m.kind !== 'bug')) &&
+      (!q ||
+        [m.subject, m.name, m.email, m.message].some(v =>
+          String(v || '')
+            .toLowerCase()
+            .includes(q)
+        ))
+  );
+  const open = adminMessages.find(m => m.id === adminMessageOpen) || null;
+  const initials = m =>
+    String(m.name || m.email || '?')
+      .trim()
+      .split(/[\s@.]+/)
+      .slice(0, 2)
+      .map(w => w[0] || '')
+      .join('')
+      .toUpperCase();
+  const tab = (key, label, n) =>
+    `<button type="button" class="${adminMessageFilter === key ? 'is-on' : ''}" onclick="setAdminMessageFilter('${key}')">${label}${n ? ` <small>${n}</small>` : ''}</button>`;
+  const rows =
+    list
       .map(
-        m => `<details class="admin-message${m.read_at ? '' : ' is-unread'}" ontoggle="if(this.open)adminMarkMessage(${Number(m.id)}, true)">
-  <summary><span class="admin-message-dot" aria-hidden="true"></span><span class="admin-message-kind ${m.kind === 'bug' ? 'is-bug' : ''}">${m.kind === 'bug' ? 'Bug' : 'Contact'}</span><b>${adminEscape(m.subject || '(geen onderwerp)')}</b><span class="admin-message-from">${adminEscape(m.name || '')}</span><time>${adminFormatDate(m.created_at)}</time></summary>
-  <div class="admin-message-body"><p class="admin-message-meta"><a href="mailto:${adminEscape(m.email)}?subject=${encodeURIComponent('Re: ' + (m.subject || ''))}">${adminEscape(m.email)}</a>${m.page ? ` · ${adminEscape(m.page)}` : ''}${m.has_screenshot ? ' · screenshot in de mail' : ''}</p><div class="admin-message-text">${adminEscape(m.message)}</div><div class="admin-message-actions"><a class="admin-ghost" href="mailto:${adminEscape(m.email)}?subject=${encodeURIComponent('Re: ' + (m.subject || ''))}">Beantwoorden</a>${m.read_at ? `<button class="admin-ghost" onclick="adminMarkMessage(${Number(m.id)}, false)">Markeer als ongelezen</button>` : ''}<button class="admin-ghost admin-danger" onclick="adminDeleteMessage(${Number(m.id)})">Verwijderen</button></div></div>
-</details>`
+        m =>
+          `<button type="button" class="inbox-row${m.read_at ? '' : ' is-unread'}${m.id === adminMessageOpen ? ' is-open' : ''}" onclick="openAdminMessage(${Number(m.id)})"><span class="inbox-avatar${m.kind === 'bug' ? ' is-bug' : ''}">${adminEscape(initials(m))}</span><span class="inbox-main"><span class="inbox-line"><b>${adminEscape(m.name || m.email || 'Onbekend')}</b><time>${adminFormatDate(m.created_at)}</time></span><span class="inbox-subject">${m.kind === 'bug' ? '<span class="admin-message-kind is-bug">Bug</span> ' : ''}${adminEscape(m.subject || '(geen onderwerp)')}</span><span class="inbox-snippet">${adminEscape(String(m.message || '').slice(0, 110))}</span></span></button>`
       )
-      .join('') || '<p class="admin-panel-note">Nog geen berichten.</p>';
+      .join('') || '<p class="admin-note">Geen berichten met dit filter.</p>';
+  const reply = m => `mailto:${adminEscape(m.email)}?subject=${encodeURIComponent('Re: ' + (m.subject || ''))}`;
+  const view = open
+    ? `<article class="inbox-view" id="adminMessageView"><header><div><span class="admin-message-kind ${open.kind === 'bug' ? 'is-bug' : ''}">${open.kind === 'bug' ? 'Bugmelding' : 'Contact'}</span><h3>${adminEscape(open.subject || '(geen onderwerp)')}</h3><p class="inbox-from"><b>${adminEscape(open.name || '')}</b> <a href="${reply(open)}">${adminEscape(open.email)}</a></p><p class="inbox-meta">${adminFormatDate(open.created_at)}${open.page ? ` · pagina ${adminEscape(open.page)}` : ''}${open.has_screenshot ? ' · screenshot staat in de mail' : ''}</p></div></header>
+      <div class="admin-message-text">${adminEscape(open.message)}</div>
+      <div class="admin-message-actions"><a class="admin-ghost is-primary" href="${reply(open)}">Beantwoorden</a>${open.read_at ? `<button type="button" class="admin-ghost" onclick="adminMarkMessage(${Number(open.id)}, false)">Markeer als ongelezen</button>` : ''}<button type="button" class="admin-ghost admin-danger" onclick="adminDeleteMessage(${Number(open.id)})">Verwijderen</button></div></article>`
+    : '<div class="inbox-view is-empty" id="adminMessageView"><p>Kies links een bericht.</p></div>';
+  const focused = document.activeElement?.id === 'adminMessageSearch';
+  host.innerHTML = `<div class="inbox">
+    <div class="inbox-list"><div class="inbox-tools"><input id="adminMessageSearch" type="search" placeholder="Zoek in berichten" value="${adminEscape(q)}" oninput="renderAdminMessages()"><nav class="inbox-filter">${tab('all', 'Alles', 0)}${tab('unread', 'Ongelezen', unread)}${tab('contact', 'Contact', 0)}${tab('bug', 'Bugs', adminMessages.filter(m => m.kind === 'bug' && !m.read_at).length)}</nav></div><div class="inbox-rows">${rows}</div></div>
+    ${view}</div>`;
+  if (focused) {
+    const input = $('adminMessageSearch');
+    input.focus();
+    input.setSelectionRange(input.value.length, input.value.length);
+  }
 }
 
 // Bericht definitief verwijderen (alleen uit /admin; de mail in contact@savour.page blijft staan).
@@ -770,6 +1005,7 @@ async function adminDeleteMessage(id) {
   try {
     await adminApi('delete_message', { id });
     adminMessages = adminMessages.filter(x => x.id !== id);
+    if (adminMessageOpen === id) adminMessageOpen = null;
     renderAdminMessages();
   } catch (e) {
     toast(e.message || 'Het bericht kon niet worden verwijderd');
@@ -782,14 +1018,7 @@ async function adminMarkMessage(id, read) {
   adminMessages = adminMessages.map(m =>
     id === 'all' || m.id === id ? { ...m, read_at: read ? m.read_at || now : null } : m
   );
-  if (id === 'all' || !read) renderAdminMessages();
-  else {
-    const el = [...document.querySelectorAll('.admin-message')].find(d =>
-      d.getAttribute('ontoggle').includes(`(${id},`)
-    );
-    el?.classList.remove('is-unread');
-    renderAdminMessageBadge(adminMessages.filter(m => !m.read_at).length);
-  }
+  renderAdminMessages();
   try {
     await adminApi('mark_message', { id, read });
   } catch (e) {
@@ -852,6 +1081,7 @@ function renderAdminIntakes() {
   }
   if ($('adminIntakeCount'))
     $('adminIntakeCount').textContent = `${adminIntakes.length} in totaal · ${todo} wacht op jou`;
+  renderAdminHomeActions();
   const open = new Set([...host.querySelectorAll('details[open]')].map(d => d.dataset.id));
   // Afgeronde (vrijgegeven) en afgewezen aanvragen staan in het archief onderaan, dichtgeklapt.
   const done = i => ['klaar', 'afgewezen'].includes(i.status);
@@ -1235,6 +1465,8 @@ async function loadAdminErrors() {
       badge.textContent = d.last24h;
       badge.title = `${d.last24h} fouten in de laatste 24 uur`;
     }
+    adminErrorsToday = d.last24h || 0;
+    renderAdminHomeActions();
     if ($('adminErrorCount')) $('adminErrorCount').textContent = `${d.total} meldingen · laatste 30 dagen`;
     body.innerHTML =
       d.groups
@@ -1379,7 +1611,10 @@ async function loadAdminOverview() {
       visitor_stats: visitorNumbers
     } = await adminApi('overview', { own_visitor: adminOwnVisitorId() });
     // Bezoekers (cijfers, per dag, platform en laatste bezoeken) komen van de server, uit site_visits.
-    if (Array.isArray(visitorDays)) renderAdminVisitorChart(visitorDays);
+    if (Array.isArray(visitorDays)) {
+      renderAdminVisitorChart(visitorDays);
+      adminDashData.days = visitorDays;
+    }
     if (visitorNumbers) {
       Object.assign(adminDashData, visitorNumbers);
       adminDashData.accounts ??= (accounts || []).length;
@@ -1400,6 +1635,7 @@ async function loadAdminOverview() {
     loadAdminActivity();
     adminTotals = t;
     renderAdminFinance();
+    renderAdminHome();
     const openai = t.openai_this_month ? `$ ${t.openai_this_month.usd.toFixed(2)}` : '—';
     if (money)
       money.innerHTML = [
@@ -2762,6 +2998,7 @@ async function loadAdminFinance() {
   try {
     adminFinance = await adminApi('finance');
     renderAdminFinance();
+    renderAdminHome();
   } catch (error) {
     if (!error.expired) $('adminFinanceBody').innerHTML = `<p class="admin-note">${adminEscape(error.message)}</p>`;
   }
@@ -3255,7 +3492,7 @@ async function loadAdminReminders() {
     )
     .join('');
   host.innerHTML = `<h3>Herinneringsmail</h3>
-    <div class="admin-note">Elke nacht: wie recepten langer dan een dag in concept heeft (één mail per reeks), en wie na een dag nog geen recept heeft (één keer). Nooit aan afgemelde of onbevestigde adressen.
+    <div class="admin-note">Elke nacht: wie een recept 2 dagen in concept heeft (één keer per concept), en wie na een dag nog geen recept heeft (één keer). Nooit aan afgemelde of onbevestigde adressen.
     <br><b>Stand: ${on ? 'aan, de mails gaan naar de gebruikers' : 'test, de mails gaan alleen naar contact@savour.page (hooguit 5 per nacht)'}</b></div>
     ${r.error ? `<p class="admin-note">${adminEscape(r.error)}</p>` : ''}
     <div class="news-actions"><label class="news-field"><span>Taal van het voorbeeld</span><select id="reminderLang" onchange="previewReminder()"><option value="nl">Nederlands</option><option value="en">Engels</option><option value="de">Duits</option><option value="es">Spaans</option><option value="fr">Frans</option></select></label>
@@ -3263,8 +3500,21 @@ async function loadAdminReminders() {
     <div class="news-actions"><button type="button" class="btn" onclick="previewReminder(true)">Voorbeeld naar mij</button><button type="button" class="btn ${on ? '' : 'gold'}" onclick="chooseReminderMode('${on ? 'test' : 'aan'}')">${on ? 'Terug naar test' : 'Aanzetten voor iedereen'}</button></div>
     <p id="reminderStatus" class="admin-note"></p>
     <div class="news-grid"><div><h3>Zou nu een mail krijgen (${(r.candidates || []).length})</h3>${list ? `<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Wie</th><th>Waarom</th><th>Taal</th></tr></thead><tbody>${list}</tbody></table></div>` : '<p class="admin-note">Niemand.</p>'}</div>
-    <div class="news-preview"><h3>Zo ziet de mail eruit</h3><iframe id="reminderPreview" title="Voorbeeld van de herinneringsmail" sandbox=""></iframe></div></div>`;
+    <div class="news-preview"><h3>Zo ziet de mail eruit</h3><iframe id="reminderPreview" title="Voorbeeld van de herinneringsmail" sandbox=""></iframe></div></div>
+    ${reminderSentHtml(r.sent || [])}`;
   previewReminder();
+}
+
+// Verstuurde herinneringsmails: aan wie, welke, wanneer. Een testmail ging naar contact@savour.page, niet naar de persoon.
+function reminderSentHtml(sent) {
+  if (!sent.length) return '<h3>Verstuurde herinneringsmails</h3><p class="admin-note">Nog niets verstuurd.</p>';
+  const kind = k => (k === 'concept' ? 'Recepten in concept' : 'Nog geen recepten');
+  return `<h3>Verstuurde herinneringsmails</h3><div class="admin-table-wrap" style="max-height:420px;overflow-y:auto"><table class="admin-table"><thead><tr><th>Aan</th><th>Mail</th><th>Verstuurd</th><th></th></tr></thead><tbody>${sent
+    .map(
+      s =>
+        `<tr><td>${newsPersonLabel(s.user_id)}</td><td>${adminEscape(kind(s.kind))}${s.recipes ? ` <small>${adminEscape(s.recipes)} concepten</small>` : ''}</td><td>${adminFormatDate(s.sent_at)}</td><td>${s.test ? '<span class="admin-badge warn">test, naar contact@</span>' : '<span class="admin-badge pro">verstuurd</span>'}</td></tr>`
+    )
+    .join('')}</tbody></table></div>`;
 }
 
 async function previewReminder(send = false) {
@@ -3308,10 +3558,28 @@ function renderNewsPeople() {
   $('newsCount').textContent = `${newsPicked.size} gekozen`;
 }
 
+// Naam en adres bij een account-id, uit de lijst van de nieuwsbrief.
+function newsPersonLabel(id) {
+  const p = adminNews?.people?.find(x => x.id === id);
+  return p
+    ? `<b>${adminEscape(p.name || p.email)}</b><small>${adminEscape(p.email)}</small>`
+    : '<span class="admin-muted">account bestaat niet meer</span>';
+}
+
+// Eerder verstuurd: per mail de ontvangers (bewaard sinds 2026-12-13; daarvoor alleen het aantal).
 function renderNewsHistory() {
   const sent = adminNews.sent || [];
   $('newsHistory').innerHTML = sent.length
-    ? `<h3>Eerder verstuurd</h3><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Datum</th><th>Onderwerp</th><th>Ontvangers</th></tr></thead><tbody>${sent.map(s => `<tr><td>${adminFormatDate(s.date)}</td><td>${adminEscape(s.subject)}</td><td>${adminEscape(s.count)}</td></tr>`).join('')}</tbody></table></div>`
+    ? `<h3>Eerder verstuurd</h3><div class="news-sent">${sent
+        .map(
+          s =>
+            `<details class="news-sent-item"><summary><time>${adminFormatDate(s.date)}</time><b>${adminEscape(s.subject)}</b><span class="admin-count">${adminEscape(s.count)} ${s.count === 1 ? 'ontvanger' : 'ontvangers'}</span></summary>${
+              Array.isArray(s.to)
+                ? `<ul class="news-sent-to">${s.to.map(id => `<li>${newsPersonLabel(id)}</li>`).join('')}</ul>`
+                : '<p class="admin-note">Van vóór 13 december 2026: toen bewaarde Savour alleen het aantal ontvangers.</p>'
+            }</details>`
+        )
+        .join('')}</div>`
     : '';
 }
 

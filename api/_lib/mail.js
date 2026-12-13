@@ -292,6 +292,8 @@ const REMINDER_TEXT = {
       'Of kies een Word- of pdf-bestand, of meteen een hele map.',
       'Savour leest het en zet het voor je klaar. Jij kijkt het na.'
     ],
+    firstWarm:
+      'Probeer het met één recept dat je toch al ergens hebt liggen. Binnen een minuut staat het netjes in Savour, en omrekenen voor 80 couverts gaat daarna met één tik. Liever dat wij je recepten inladen? Antwoord gewoon op deze mail.',
     firstButton: 'Recept toevoegen',
     tipsHeading: 'Zo haal je meer uit Savour',
     tips: [
@@ -321,6 +323,8 @@ const REMINDER_TEXT = {
       'Or choose a Word or PDF file, or a whole folder at once.',
       'Savour reads it and gets it ready for you. You check it.'
     ],
+    firstWarm:
+      'Try it with one recipe you already have lying around. Within a minute it sits neatly in Savour, and scaling it for 80 covers is then a single tap. Rather have us load your recipes for you? Just reply to this email.',
     firstButton: 'Add a recipe',
     tipsHeading: 'Get more out of Savour',
     tips: [
@@ -350,6 +354,8 @@ const REMINDER_TEXT = {
       'Oder wähle eine Word- oder PDF-Datei, oder gleich einen ganzen Ordner.',
       'Savour liest es und bereitet es für dich vor. Du prüfst es.'
     ],
+    firstWarm:
+      'Probier es mit einem Rezept, das du sowieso schon irgendwo liegen hast. In einer Minute steht es ordentlich in Savour, und das Umrechnen auf 80 Gedecke geht danach mit einem Tipp. Sollen wir deine Rezepte für dich einladen? Antworte einfach auf diese Mail.',
     firstButton: 'Rezept hinzufügen',
     tipsHeading: 'So holst du mehr aus Savour heraus',
     tips: [
@@ -379,6 +385,8 @@ const REMINDER_TEXT = {
       'O elige un archivo de Word o PDF, o una carpeta entera.',
       'Savour lo lee y te lo deja preparado. Tú lo revisas.'
     ],
+    firstWarm:
+      'Pruébalo con una receta que ya tengas por ahí. En un minuto estará ordenada en Savour, y escalarla para 80 cubiertos es luego un solo toque. ¿Prefieres que carguemos tus recetas por ti? Responde a este correo.',
     firstButton: 'Añadir receta',
     tipsHeading: 'Saca más partido a Savour',
     tips: [
@@ -409,6 +417,8 @@ const REMINDER_TEXT = {
       'Ou choisissez un fichier Word ou PDF, ou tout un dossier.',
       'Savour le lit et le prépare pour vous. Vous le vérifiez.'
     ],
+    firstWarm:
+      'Essaie avec une recette que tu as déjà sous la main. En une minute, elle est bien rangée dans Savour, et l’adapter pour 80 couverts se fait ensuite d’un seul geste. Tu préfères qu’on importe tes recettes pour toi ? Réponds simplement à ce mail.',
     firstButton: 'Ajouter une recette',
     tipsHeading: 'Tirez davantage de Savour',
     tips: [
@@ -441,7 +451,7 @@ export function reminderMail({ kind, name, count = 0, lang = 'nl', unsubscribeUr
     `<p style="margin:0 0 10px"><strong style="color:#e8ca8d">${mark}</strong> <span style="color:#d9d3c6">${esc(s)}</span></p>`;
   const body = concept
     ? `<p style="margin:0 0 14px">${esc(T.conceptBody(count))}</p>`
-    : `<p style="margin:0 0 14px">${esc(T.firstBody)}</p>${T.firstSteps.map((s, i) => numbered(s, `${i + 1}.`)).join('')}`;
+    : `<p style="margin:0 0 14px">${esc(T.firstBody)}</p>${T.firstSteps.map((s, i) => numbered(s, `${i + 1}.`)).join('')}<p style="margin:14px 0 0">${esc(T.firstWarm)}</p>`;
   const testNote = intendedFor
     ? `<tr><td style="padding:12px 34px;background:#e8ca8d;color:#111;font-size:13px">Testmail. Bedoeld voor: ${esc(intendedFor)}</td></tr>`
     : '';
@@ -463,7 +473,7 @@ ${T.tips.map(s => numbered(s, '•')).join('\n')}
   const text = [
     intendedFor ? `[Testmail. Bedoeld voor: ${intendedFor}]` : '',
     heading,
-    concept ? T.conceptBody(count) : `${T.firstBody}\n${steps}`,
+    concept ? T.conceptBody(count) : `${T.firstBody}\n${steps}\n\n${T.firstWarm}`,
     `${buttonLabel}: ${buttonUrl}`,
     `${T.tipsHeading}\n${T.tips.map(s => `- ${s}`).join('\n')}`,
     `${T.unsubscribe}: ${unsubscribeUrl}\nSavour · KvK 89674871 · ${T.country} · contact@savour.page`

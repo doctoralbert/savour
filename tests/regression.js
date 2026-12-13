@@ -97,6 +97,8 @@
     // Een melding (toast) verdwijnt na 1,8 s: wel of niet in beeld hangt van de snelheid af, dus niet meten.
     const toastEl = document.getElementById('toast');
     if (toastEl) toastEl.style.display = 'none';
+    // De live cijfers op de startpagina (recepten, keukenteams, accounts uit de database) veranderen vanzelf: niet meten.
+    document.querySelectorAll('[data-site-figures]').forEach(band => (band.hidden = true));
     const html = capture();
     window.__regression = window.__regression || {};
     window.__regression[name] = html;

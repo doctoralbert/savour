@@ -3620,5 +3620,25 @@ export const patternsFr = {
   'Geen andere categorie': 'Aucune autre catégorie',
   'Ongeldig e-mailadres.': 'Adresse e-mail invalide.',
   'Met een inlognaam en een e-mailadres kan de medewerker met allebei inloggen.':
-    'Avec un nom d’utilisateur et une adresse e-mail, le collaborateur peut se connecter avec l’un ou l’autre.'
+    'Avec un nom d’utilisateur et une adresse e-mail, le collaborateur peut se connecter avec l’un ou l’autre.',
+  'Toestemming vragen om over te nemen': 'Demander l’autorisation de reprendre',
+  'Log in': 'Se connecter',
+  "Savour zet je Word-bestanden, PDF's en kladjes om in één receptenboek, op computer en telefoon, voor je hele keuken.":
+    'Savour transforme tes fichiers Word, PDF et brouillons en un seul livre de recettes, sur ordinateur et téléphone, pour toute ta cuisine.',
+  'Vragen lukte niet. Probeer het later opnieuw.': 'La demande n’a pas abouti. Réessaie plus tard.',
+  'Gevraagd. Zodra de maker toestemming geeft, staat het recept in je recepten.':
+    'Demande envoyée. Dès que l’auteur accepte, la recette sera dans tes recettes.',
+  'Je hebt al om toestemming gevraagd. De maker heeft nog niet geantwoord.':
+    'Tu as déjà demandé l’autorisation. L’auteur n’a pas encore répondu.',
+  'Dit is je eigen recept.': 'C’est ta propre recette.',
+  '^(.+) wil “(.+)” graag overnemen\\.$': '$1 aimerait reprendre « $2 ».',
+  'Sta je het toe, dan komt er een eigen kopie bij de ander, om zelf aan te passen. Jouw recept blijft van jou.':
+    'Si tu acceptes, l’autre personne reçoit sa propre copie à modifier. Ta recette reste la tienne.',
+  Toestaan: 'Autoriser',
+  'Niet toestaan': 'Refuser',
+  'Dat lukte niet. Misschien heeft de ander geen ruimte meer voor recepten.':
+    'Cela n’a pas marché. L’autre personne n’a peut-être plus de place pour des recettes.',
+  'Toegestaan: het recept staat nu ook bij de ander.':
+    'Autorisé : la recette est maintenant aussi chez l’autre personne.',
+  'Niet toegestaan.': 'Refusé.'
 };

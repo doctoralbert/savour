@@ -1777,3 +1777,83 @@ body.cook-mode .rp-multipliers .rp-factor-own input {
   color: var(--sv-text-2);
   font-size: var(--sv-fs-sm);
 }
+
+/* ---- Gedeeld recept zonder account (/r/<slug>, js/features/public-pages.js, body.guest-recipe) ----
+   Hetzelfde receptscherm als ingelogd, zonder de menu's van de app; bovenaan logo, inloggen en account maken. */
+.guest-bar {
+  display: none;
+}
+body.guest-recipe #sidebar,
+body.guest-recipe .mobile-bottom-nav,
+body.guest-recipe #detail > .content > .back,
+body.guest-recipe #appShell .topbar > :not(.guest-bar),
+body.guest-recipe #appShell .topbar .mobile-brand.sv-wordmark {
+  display: none !important;
+}
+body.guest-recipe #appShell {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+body.guest-recipe #appShell .main {
+  margin-left: 0 !important;
+  padding-bottom: 0 !important;
+}
+body.guest-recipe .guest-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sv-space-3);
+  width: 100%;
+}
+.guest-brand {
+  color: var(--sv-text);
+  text-decoration: none;
+  font-size: 20px;
+  letter-spacing: 0.24em;
+}
+.guest-bar-actions {
+  display: flex;
+  gap: var(--sv-space-2);
+}
+.guest-bar-actions .btn {
+  min-height: 40px;
+  padding: 0 var(--sv-space-4);
+  white-space: nowrap;
+}
+.guest-cta {
+  max-width: 1080px;
+  margin: var(--sv-space-7) 0 var(--sv-space-6);
+  padding: var(--sv-space-5);
+  border: 1px solid var(--sv-line);
+  border-radius: var(--sv-radius-xl);
+  background: var(--sv-surface-2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sv-space-4);
+}
+.guest-cta h2 {
+  font-family: var(--sv-font-display);
+  font-size: var(--sv-fs-xl);
+  margin: 0 0 var(--sv-space-2);
+  color: var(--sv-text);
+}
+.guest-cta p {
+  margin: 0;
+  color: var(--sv-text-2);
+  max-width: 560px;
+}
+.guest-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sv-space-2);
+}
+@media (max-width: 520px) {
+  .guest-bar-actions .btn:first-child {
+    padding: 0 var(--sv-space-3);
+  }
+  .guest-brand {
+    font-size: 17px;
+    letter-spacing: 0.18em;
+  }
+}

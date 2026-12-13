@@ -164,8 +164,8 @@ async function sendDailyReports() {
 }
 
 // ---- Herinneringsmail (supabase/2026-11-30-concept-recepten.sql) ----
-// Wie recepten heeft die al langer dan 24 uur als concept staan, krijgt één mail per reeks: alleen opnieuw als er
-// concepten zijn bijgekomen na de vorige mail. Wie na een dag (account 1 tot 7 dagen oud) nog geen recept heeft,
+// Wie een recept al 2 dagen als concept heeft staan, krijgt daar één keer een mail over (2026-12-13, op verzoek van de
+// eigenaar): over hetzelfde concept nooit nog een keer, alleen opnieuw als er na de vorige mail nieuwe concepten bijkwamen. Wie na een dag (account 1 tot 7 dagen oud) nog geen recept heeft,
 // krijgt één keer een mail. Nooit aan wie zich heeft afgemeld (zelfde lijst als de nieuwsbrief) of een
 // onbevestigd adres. Stand in admin_settings 'reminder_mail_mode': 'aan' = naar de gebruiker; anders (standaard)
 // testen: de mails gaan alleen naar het contactadres van Savour, met bovenaan voor wie ze bedoeld waren.
@@ -228,9 +228,9 @@ export async function reminderCandidates(mode) {
       lang: reminderLanguage(profile)
     };
     const mine = conceptsOf.get(u.id) || [];
-    const old = mine.filter(c => now - new Date(c.created_at).getTime() > DAY);
+    const old = mine.filter(c => now - new Date(c.created_at).getTime() > 2 * DAY);
     const sentAt = lastSent.get(`${u.id}:concept`) || 0;
-    // Een nieuwe reeks: concepten ouder dan een dag, van na de vorige mail, en niet ouder dan 30 dagen.
+    // Een nieuwe reeks: concepten ouder dan 2 dagen, van na de vorige mail, en niet ouder dan 30 dagen.
     const freshSeries = old.some(c => {
       const at = new Date(c.created_at).getTime();
       return at > sentAt && now - at < 30 * DAY;

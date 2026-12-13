@@ -156,7 +156,15 @@ function openRecipe(id, context = 'library') {
       <div class="rp-actions">
         <button type="button" class="btn gold" onclick="toggleCookMode()" aria-label="Kookmodus" title="Kookmodus">${icon('cook')}<span class="rp-label">Kookmodus</span></button>
         ${own ? `<button type="button" class="btn" onclick="editRecipe('${rid}')" aria-label="Bewerken" title="Bewerken">${icon('edit')}<span class="rp-label">Bewerken</span></button>` : ''}
-        ${r.allowCopy ? `<button type="button" class="btn" onclick="copyLinkRecipe('${rid}')" aria-label="Toevoegen aan mijn recepten" title="Toevoegen aan mijn recepten">${icon('plus')}<span class="rp-label">Toevoegen aan mijn recepten</span></button>` : ''}
+        ${
+          r.guest
+            ? `<button type="button" class="btn" onclick="guestCopyRecipe('${escJs(r.linkSlug)}')" aria-label="${esc(t(r.allowCopy ? 'Recept overnemen' : 'Toestemming vragen om over te nemen'))}" title="${esc(t(r.allowCopy ? 'Recept overnemen' : 'Toestemming vragen om over te nemen'))}">${icon('plus')}<span class="rp-label">${esc(t(r.allowCopy ? 'Recept overnemen' : 'Toestemming vragen om over te nemen'))}</span></button>`
+            : r.allowCopy
+              ? `<button type="button" class="btn" onclick="copyLinkRecipe('${rid}')" aria-label="Toevoegen aan mijn recepten" title="Toevoegen aan mijn recepten">${icon('plus')}<span class="rp-label">Toevoegen aan mijn recepten</span></button>`
+              : r.linkSlug && !own && !isWerkvloer()
+                ? `<button type="button" class="btn" onclick="requestRecipeCopy('${escJs(r.linkSlug)}')" aria-label="${esc(t('Toestemming vragen om over te nemen'))}" title="${esc(t('Toestemming vragen om over te nemen'))}">${icon('plus')}<span class="rp-label">${esc(t('Toestemming vragen om over te nemen'))}</span></button>`
+                : ''
+        }
         <button type="button" class="btn" onclick="printCurrentRecipe()" aria-label="Printen" title="Printen">${icon('print')}<span class="rp-label">Printen</span></button>
         ${own && !r.concept ? `<button type="button" class="btn" onclick="shareRecipe('${rid}')" aria-label="Delen" title="Delen">${icon('share')}<span class="rp-label">Delen</span></button>` : !own && isWerkvloer() ? `<button type="button" class="btn" onclick="shareTeamRecipeLink('${rid}')" aria-label="Delen" title="Delen">${icon('share')}<span class="rp-label">Delen</span></button>` : ''}
         ${own ? `<button type="button" class="btn rp-icon-btn${isFav ? ' is-on' : ''}" id="rpFavorite" onclick="toggleRecipePageFavorite('${rid}')" aria-pressed="${isFav}" aria-label="Favoriet" title="Favoriet">${icon('star', { filled: isFav })}</button>` : ''}

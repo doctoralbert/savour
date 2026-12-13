@@ -10460,5 +10460,63 @@ export const patterns = [
     'With a username and an email address, the staff member can sign in with either.',
     'Mit Benutzername und E-Mail-Adresse kann sich der Mitarbeiter mit beidem anmelden.',
     'Con un nombre de usuario y un correo electrónico, el empleado puede iniciar sesión con cualquiera de los dos.'
-  ]
+  ],
+  [
+    'Toestemming vragen om over te nemen',
+    'Ask permission to copy',
+    'Um Erlaubnis zum Übernehmen bitten',
+    'Pedir permiso para copiar'
+  ],
+  [
+    "Savour zet je Word-bestanden, PDF's en kladjes om in één receptenboek, op computer en telefoon, voor je hele keuken.",
+    'Savour turns your Word files, PDFs and notes into one recipe book, on computer and phone, for your whole kitchen.',
+    'Savour macht aus deinen Word-Dateien, PDFs und Notizen ein Rezeptbuch, auf Computer und Handy, für deine ganze Küche.',
+    'Savour convierte tus archivos de Word, PDF y apuntes en un solo libro de recetas, en ordenador y móvil, para toda tu cocina.'
+  ],
+  [
+    'Vragen lukte niet. Probeer het later opnieuw.',
+    "Asking didn't work. Please try again later.",
+    'Die Anfrage hat nicht geklappt. Versuch es später noch einmal.',
+    'No se pudo enviar la petición. Inténtalo más tarde.'
+  ],
+  [
+    'Gevraagd. Zodra de maker toestemming geeft, staat het recept in je recepten.',
+    'Asked. As soon as the creator agrees, the recipe will be in your recipes.',
+    'Angefragt. Sobald der Ersteller zustimmt, steht das Rezept in deinen Rezepten.',
+    'Solicitado. En cuanto el autor lo permita, la receta aparecerá en tus recetas.'
+  ],
+  [
+    'Je hebt al om toestemming gevraagd. De maker heeft nog niet geantwoord.',
+    "You have already asked for permission. The creator hasn't answered yet.",
+    'Du hast bereits um Erlaubnis gebeten. Der Ersteller hat noch nicht geantwortet.',
+    'Ya has pedido permiso. El autor aún no ha respondido.'
+  ],
+  ['Dit is je eigen recept.', 'This is your own recipe.', 'Das ist dein eigenes Rezept.', 'Esta es tu propia receta.'],
+  [
+    '^(.+) wil “(.+)” graag overnemen\\.$',
+    '$1 would like to copy “$2”.',
+    '$1 möchte „$2“ gern übernehmen.',
+    '$1 quiere copiar «$2».'
+  ],
+  [
+    'Sta je het toe, dan komt er een eigen kopie bij de ander, om zelf aan te passen. Jouw recept blijft van jou.',
+    'If you allow it, they get their own copy to adjust. Your recipe stays yours.',
+    'Wenn du zustimmst, bekommt die andere Person eine eigene Kopie zum Anpassen. Dein Rezept bleibt deins.',
+    'Si lo permites, la otra persona recibe su propia copia para modificarla. Tu receta sigue siendo tuya.'
+  ],
+  ['Toestaan', 'Allow', 'Erlauben', 'Permitir'],
+  ['Niet toestaan', "Don't allow", 'Nicht erlauben', 'No permitir'],
+  [
+    'Dat lukte niet. Misschien heeft de ander geen ruimte meer voor recepten.',
+    "That didn't work. The other person may have no room left for recipes.",
+    'Das hat nicht geklappt. Vielleicht hat die andere Person keinen Platz mehr für Rezepte.',
+    'No ha funcionado. Puede que la otra persona no tenga espacio para más recetas.'
+  ],
+  [
+    'Toegestaan: het recept staat nu ook bij de ander.',
+    'Allowed: the recipe is now in their recipes too.',
+    'Erlaubt: Das Rezept steht jetzt auch bei der anderen Person.',
+    'Permitido: la receta ya está también en sus recetas.'
+  ],
+  ['Niet toegestaan.', 'Not allowed.', 'Nicht erlaubt.', 'No permitido.']
 ];

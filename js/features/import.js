@@ -1845,7 +1845,8 @@ async function importImageFile(file) {
   return aiRecipes.map(r => normalizeAiRecipe(r, { photo: upright, _fromPhoto: true, sourceFile: file.name }));
 }
 
-// Vraagt de AI aan welke rand de bovenkant van de tekst zit (top/right/bottom/left). Telt niet als AI-import.
+// Vraagt de AI aan welke rand de bovenkant van de tekst zit (top/right/bottom/left). Telt als AI-import
+// (hooguit 10 per uur); is de grens op, dan antwoordt de server 'top' en blijft de foto zoals hij is.
 async function callAiOrient(image) {
   const { data } = await supabaseClient.auth.getSession();
   const token = data?.session?.access_token;
