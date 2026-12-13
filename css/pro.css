@@ -1640,3 +1640,37 @@ body.savour-light .admin-chip b {
 .news-sent-to small {
   color: #7f8984;
 }
+
+/* Beheer v2: winst of verlies, het belangrijkste getal, groot bovenaan (groen bij winst, rood bij verlies). */
+.kpi-profit-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.kpi-profit-row:empty {
+  display: none;
+}
+.kpi-profit .kpi-value {
+  font-size: 44px;
+}
+.kpi.is-profit .kpi-value {
+  color: #8fd3a8;
+}
+.kpi.is-loss .kpi-value {
+  color: #f0a090;
+}
+.kpi-profit.is-profit {
+  background: linear-gradient(160deg, #12221a, #0a1112);
+}
+.kpi-profit.is-loss {
+  background: linear-gradient(160deg, #241614, #0a1112);
+}
+@media (max-width: 899px) {
+  .kpi-profit-row {
+    grid-template-columns: 1fr;
+  }
+  .kpi-profit .kpi-value {
+    font-size: 34px;
+  }
+}
