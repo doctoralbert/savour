@@ -530,7 +530,8 @@
 
   // Bezoek tellen op de losse pagina's (hier komen bezoekers van Google vaak binnen). De app zelf (index.html)
   // telt via logSavourVisit in js/features/admin.js; daar staat #appShell, dus hier dan niets doen.
-  function logStaticVisit() {
+  // pad: zelf opgeven, bijv. '/rondleiding/importeren' (rondleiding/speler.js); anders de huidige pagina.
+  function logStaticVisit(pad) {
     if (document.getElementById('appShell') || !/(^|\.)savour\.page$/.test(location.hostname)) return;
     // Testbrowsers en bots tellen niet mee (ook de robots van Google die zich als Chrome voordoen).
     if (
@@ -561,7 +562,7 @@
       };
       var visit = {
         visitor_id: vid,
-        path: location.pathname + visitSourceQuery(),
+        path: pad || location.pathname + visitSourceQuery(),
         referrer: firstReferrer() || null,
         user_agent: navigator.userAgent || null,
         country: window.savourCountry ? window.savourCountry() : null
@@ -1003,5 +1004,6 @@
     setupFigures();
     setupIngredientList();
   }
+  window.savourTelBezoek = logStaticVisit;
   logStaticVisit();
 })();

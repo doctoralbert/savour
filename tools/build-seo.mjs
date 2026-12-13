@@ -2641,6 +2641,7 @@ const HOME_META = {
   };
   walk('css/');
   walk('js/');
+  walk('rondleiding/');
   const v = hash.digest('hex').slice(0, 10);
   // Knoppen naar inloggen, de demo en Probleem melden (/?auth=..., /?demo=1, /?info=bug) zijn geen pagina's voor zoekmachines: rel="nofollow",
   // zodat Google zijn tijd aan de echte pagina's besteedt (Search Console: "Alternatieve pagina met correcte
@@ -2649,8 +2650,14 @@ const HOME_META = {
     html.replace(/<a ([^>]*?)href="([^"]*\?(?:auth|demo|info)=[^"]*)"([^>]*)>/g, (all, before, url, after) =>
       /\srel=/.test(` ${before}${after}`) ? all : `<a ${before}href="${url}" rel="nofollow"${after}>`
     );
-  const stamp = html => nofollow(html.replace(/((?:href|src)="\/(?:css|js)\/[^"?]+)(\?v=[^"]*)?"/g, `$1?v=${v}"`));
-  const files = ['index.html'];
+  const stamp = html =>
+    nofollow(
+      html.replace(
+        /((?:href|src)="\/(?:css\/[^"?]+|js\/[^"?]+|rondleiding\/[^"?]+\.(?:css|js)))(\?v=[^"]*)?"/g,
+        `$1?v=${v}"`
+      )
+    );
+  const files = ['index.html', 'rondleiding/index.html'];
   const walkSite = dir => {
     for (const f of fs.readdirSync(new URL(dir, ROOT))) {
       const rel = `${dir}${f}`;
