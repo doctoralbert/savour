@@ -552,6 +552,58 @@ async function visitorStats(ownIds = [], accountDevices = []) {
     newSources.set(name, row);
   }
   const fromAccounts = [...people.values()].filter(p => p.account === 'bestaand');
+  // Vandaag (beheer v2, 2026-12-13): bezoeken en unieke bezoekers, wie de afgelopen 10 minuten binnenkwam, en per land
+  // en bron. Of een bezoeker een account heeft, staat er alleen als soort (vaste gebruiker / maakte vandaag een
+  // account): de bezoeken blijven anoniem en los van welk account het is (privacyverklaring).
+  const tenMinutes = Date.now() - 10 * 60000;
+  const todayRows = rows.filter(v => amsterdamDay(v.visited_at) === today);
+  const todayOf = new Map();
+  for (const v of todayRows) {
+    const id = who(v);
+    const t = todayOf.get(id) || { visits: 0, pages: [] };
+    t.visits++;
+    const path = v.path || '/';
+    t.pages = [path, ...t.pages.filter(x => x !== path)].slice(0, 4);
+    todayOf.set(id, t);
+  }
+  const todayPeople = [...todayOf.entries()].map(([id, t]) => ({ id, ...people.get(id), ...t }));
+  const countBy = (list, key) => {
+    const out = new Map();
+    for (const p of list) {
+      const k = key(p);
+      const row = out.get(k.name) || { ...k, n: 0 };
+      row.n++;
+      out.set(k.name, row);
+    }
+    return [...out.values()].sort((a, b) => b.n - a.n);
+  };
+  const todayStats = {
+    visits: todayRows.length,
+    unique: todayOf.size,
+    accounts: todayPeople.filter(p => p.account).length,
+    online_anonymous: new Set(
+      rows.filter(v => Date.parse(v.visited_at) > tenMinutes && !deviceOf.has(who(v))).map(who)
+    ).size,
+    countries: countBy(todayPeople, p => ({ name: String(p.country || '').toUpperCase() })),
+    sources: countBy(todayPeople, p => ({ name: p.source[1], group: p.source[0] })),
+    people: todayPeople
+      .sort((a, b) => (a.last < b.last ? 1 : -1))
+      .slice(0, 150)
+      .map(p => ({
+        country: p.country,
+        last: p.last,
+        visits: p.visits,
+        pages: p.pages,
+        source: p.source[1],
+        source_group: p.source[0],
+        referrer: p.referrer,
+        user_agent: p.user_agent,
+        platform: p.platform,
+        account: p.account,
+        first_visit: amsterdamDay(p.first) === today,
+        online: Date.parse(p.last) > tenMinutes
+      }))
+  };
   return {
     days,
     stats: {
@@ -585,6 +637,7 @@ async function visitorStats(ownIds = [], accountDevices = []) {
       demo_month: unique(rows.filter(v => isDemo(v) && amsterdamDay(v.visited_at).startsWith(month))),
       demo_all: unique(rows.filter(isDemo)),
       not_counted: notCounted,
+      today: todayStats,
       recent_people: [...people.values()]
         .sort((a, b) => (a.last < b.last ? 1 : -1))
         .slice(0, 100)
@@ -2464,7 +2517,11 @@ async function newsSend(mail, ids, adminEmail, test) {
   const history = await settingList(NEWS_SENT);
   await saveSettingList(
     NEWS_SENT,
-    [{ date: new Date().toISOString(), subject: fields.subject, count: sent }, ...history].slice(0, 100)
+    // Ook wie hem kreeg (alleen de account-id's; namen en adressen zoekt het beheer er zelf bij), sinds 2026-12-13.
+    [
+      { date: new Date().toISOString(), subject: fields.subject, count: sent, to: list.slice(0, sent).map(p => p.id) },
+      ...history
+    ].slice(0, 100)
   );
   return { ok: true, sent };
 }
@@ -2477,7 +2534,7 @@ async function reminderStatus() {
   let error = '';
   try {
     candidates = (await reminderCandidates(mode)).map(({ id, ...p }) => p);
-    sent = await select('reminder_mails', 'select=user_id,kind,recipes,test,sent_at&order=sent_at.desc&limit=50');
+    sent = await select('reminder_mails', 'select=user_id,kind,recipes,test,sent_at&order=sent_at.desc&limit=300');
   } catch (e) {
     error = /reminder_mails|status/.test(e.message || '')
       ? 'Draai eerst supabase/2026-11-30-concept-recepten.sql.'
