@@ -249,7 +249,7 @@ export default async function handler(req, res) {
   try {
     const { image, text, filename, categories, language, upload_id: uploadId } = req.body || {};
     // Taal van de chef in de app; geldt alleen als de AI twijfelt over de taal van de bron.
-    const sourceLanguage = { en: 'Engels', de: 'Duits', es: 'Spaans' }[language] || 'Nederlands';
+    const sourceLanguage = { en: 'Engels', de: 'Duits', es: 'Spaans', fr: 'Frans' }[language] || 'Nederlands';
     const hasImage = typeof image === 'string' && image.startsWith('data:image/');
     const hasText = typeof text === 'string' && text.trim().length > 0;
     if (!hasImage && !hasText) return res.status(400).json({ error: 'Geen receptbron ontvangen.' });
@@ -259,9 +259,21 @@ export default async function handler(req, res) {
       return res.status(413).json({ error: 'Het document bevat te veel tekst om in één keer te verwerken.' });
 
     // Snelle eerste stap voor foto's: aan welke rand zit de bovenkant van de tekst? Savour zet de foto
-    // daarmee rechtop vóór het echte lezen. Licht model, lage resolutie, telt niet als AI-import.
+    // daarmee rechtop vóór het echte lezen. Licht model, lage resolutie. Wat OpenAI rekent telt altijd als
+    // AI-import, en hooguit 10 keer per uur per account (supabase/2026-12-13-foto-rechtop-telt-mee.sql).
+    // Grens op? Dan blijft de foto zoals hij is en leest Savour hem gewoon.
     if (req.body?.mode === 'orient') {
       if (!hasImage) return res.status(400).json({ error: 'Geen foto ontvangen.' });
+      let orientCount;
+      try {
+        orientCount = await rpc('savour_reserve_ai_orient', { _user: user.id, _limit: monthlyLimit, _per_hour: 10 });
+      } catch (error) {
+        console.error('Foto rechtop: reserveren', error);
+        return res.status(200).json({ top_edge: 'top', skipped: true });
+      }
+      if (orientCount === null || orientCount === -1)
+        return res.status(200).json({ top_edge: 'top', skipped: orientCount === -1 ? 'hour_limit' : 'limit_reached' });
+      reservation = orientCount;
       const orientResponse = await fetch('https://api.openai.com/v1/responses', {
         method: 'POST',
         headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
@@ -294,8 +306,14 @@ export default async function handler(req, res) {
           }
         })
       });
-      const orientData = await orientResponse.json();
-      if (!orientResponse.ok) return res.status(200).json({ top_edge: 'top' });
+      const orientData = await orientResponse.json().catch(() => ({}));
+      // Geen antwoord van OpenAI = niets gerekend: de plek op de teller gaat terug.
+      if (!orientResponse.ok) {
+        await releaseReservation();
+        return res.status(200).json({ top_edge: 'top' });
+      }
+      paid = true;
+      reservation = null;
       try {
         return res.status(200).json({ top_edge: JSON.parse(extractOutputText(orientData)).top_edge || 'top' });
       } catch {
