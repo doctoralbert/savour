@@ -4,7 +4,10 @@
 // (waar het misgaat): dit artikel is de rekenkant, met een tabel om te bewaren.
 // De omrekeningen in de tabel zijn de vaste waarden waarmee Savour zelf rekent (js/features/scale.js, UNIT_DEFS):
 // tl 5 ml, el 15 ml, cup 240 ml, fl oz 30 ml, oz 28,35 g, lb 453,6 g. Alle receptgetallen zijn rekenvoorbeelden.
-// Alleen op de testsite (tak blog-omrekenen) tot de eigenaar "zet live" zegt; zet dan `date` op die dag.
+// Live op 14 december 2026 (één artikel per dag; 13 december had al een artikel). Bijgewerkt naar de huidige opmaak:
+// "Omrekenen in Savour" nu met stappen (post-steps) en het scherm Omrekenen (assets/app/meer-omrekenen-*.jpg), en
+// klopt met js/features/scale.js (RECIPE_FACTORS ½× 1× 2× 5× 10×, eigen factor, Omrekenen op opbrengst of Ik heb,
+// eigen batchknoppen met Pro of per keukenteam, nette eenheden en breuken).
 
 const KEY = 'en/blog/recipe-scaling-conversion-chart';
 
@@ -14,7 +17,7 @@ const KEY = 'en/blog/recipe-scaling-conversion-chart';
 
 export const SCALE_POST = {
   id: 'omrekenen',
-  date: '2026-11-30',
+  date: '2026-12-14',
   photo: 'gidsOmrekenen',
   rich: true,
   nl: {
@@ -120,7 +123,32 @@ export const SCALE_POST = {
       ],
       [
         'Omrekenen in Savour',
-        'In Savour hoef je de som niet zelf te maken. Open een recept en tik op ½×, 2×, 5× of 10×, of typ je eigen factor. Je kunt ook de opbrengst invullen die je nodig hebt, of zeggen hoeveel je hebt van één ingrediënt ("ik heb 3,5 kg asperges"). Savour rekent elke hoeveelheid om, kiest een handige eenheid (0,25 kg wordt 250 g) en laat "naar smaak" en "snufje" staan zoals ze staan. Het originele recept verandert nooit. Waar het in de praktijk misgaat, lees je in [Recepten opschalen zonder fouten](/blog/recepten-opschalen-zonder-fouten).'
+        'In Savour hoef je de som niet zelf te maken. Het originele recept verandert nooit: je rekent op het scherm om, en met Origineel staat alles weer terug. Waar het in de praktijk misgaat, lees je in [Recepten opschalen zonder fouten](/blog/recepten-opschalen-zonder-fouten). Of [open de demo](/?demo=1) en probeer het zelf.',
+        {
+          steps: [
+            [
+              'Snelknoppen',
+              'Tik onder het recept op ½×, 1×, 2×, 5× of 10×, of typ je eigen factor in het vakje ernaast, bijvoorbeeld 7,5.'
+            ],
+            [
+              'Op opbrengst of op wat je hebt',
+              'Tik op Omrekenen voor meer. Vul de opbrengst in die je nodig hebt, zoals 60 couverts, of kies bij Ik heb een ingrediënt en hoeveel je ervan hebt, zoals 3,5 kg asperges.'
+            ],
+            [
+              'Handige eenheden',
+              'Na het omrekenen kiest Savour een eenheid die je kunt afwegen: 0,25 kg wordt 250 g en 20 tl wordt 6 ⅔ el. Naar smaak en een snufje blijven staan zoals ze staan.'
+            ],
+            [
+              'Eigen knoppen en printen',
+              'Met Savour Pro, of in je keukenteam, maak je eigen knoppen: een factor of een vaste hoeveelheid, zoals 5 kg voor je vaste batch. Print je het omgerekende recept, dan staan precies die hoeveelheden op papier.'
+            ]
+          ]
+        },
+        {
+          shot: '/assets/app/meer-omrekenen-nl.jpg',
+          alt: 'Het venster Omrekenen in Savour met factor, opbrengst en Ik heb',
+          caption: 'Omrekenen op een factor, op de opbrengst of op wat je hebt van één ingrediënt.'
+        }
       ],
       [
         'Veelgestelde vragen',
@@ -139,10 +167,7 @@ export const SCALE_POST = {
               'Hoeveel milliliter is een cup?',
               'Een Amerikaanse cup is 236,6 ml. In de keuken rekenen we meestal met 240 ml; Savour doet dat ook.'
             ],
-            [
-              'Hoeveel gram is een ounce?',
-              'Een ounce is 28,35 gram. Een pound (lb) is 16 ounces, 453,6 gram.'
-            ],
+            ['Hoeveel gram is een ounce?', 'Een ounce is 28,35 gram. Een pound (lb) is 16 ounces, 453,6 gram.'],
             [
               'Kan ik zout en specerijen gewoon mee vermenigvuldigen?',
               'Reken ze mee, maar begin bij een grote batch wat lager en breng op smaak. Proeven gaat voor de rekensom.'
@@ -151,7 +176,8 @@ export const SCALE_POST = {
         }
       ]
     ],
-    outro: 'De receptgetallen in dit artikel zijn rekenvoorbeelden. Reken met je eigen recepten, en proef altijd voordat je een grote batch uitgeeft.'
+    outro:
+      'De receptgetallen in dit artikel zijn rekenvoorbeelden. Reken met je eigen recepten, en proef altijd voordat je een grote batch uitgeeft.'
   },
   en: {
     slug: KEY,
@@ -256,7 +282,32 @@ export const SCALE_POST = {
       ],
       [
         'Scaling in Savour',
-        'In Savour you do not have to do the maths yourself. Open a recipe and tap ½×, 2×, 5× or 10×, or type your own factor. You can also enter the yield you need, or say how much you have of one ingredient ("I have 3.5 kg of asparagus"). Savour converts every quantity, picks a sensible unit (0.25 kg becomes 250 g) and leaves "to taste" and "a pinch" as they are. The original recipe never changes. Where scaling goes wrong in practice is in [Scaling recipes without calculation errors](/en/blog/scaling-recipes-without-errors).'
+        'In Savour you do not have to do the maths yourself. The original recipe never changes: you scale on screen, and Original puts everything back. Where it goes wrong in practice, read [Scaling recipes without calculation errors](/en/blog/scaling-recipes-without-errors). Or [open the demo](/en?demo=1) and try it yourself.',
+        {
+          steps: [
+            [
+              'Quick buttons',
+              'Below the recipe, tap ½×, 1×, 2×, 5× or 10×, or type your own factor in the box next to them, for example 7.5.'
+            ],
+            [
+              'By yield or by what you have',
+              'Tap Convert for more. Enter the yield you need, such as 60 covers, or choose an ingredient under I have and how much of it you have, such as 3.5 kg of asparagus.'
+            ],
+            [
+              'Sensible units',
+              'After scaling, Savour picks a unit you can weigh out: 0.25 kg becomes 250 g and 24 tbsp becomes 1 ½ cups. To taste and a pinch stay as they are.'
+            ],
+            [
+              'Your own buttons and printing',
+              'With Savour Pro, or in your kitchen team, you make your own buttons: a factor or a fixed quantity, such as 5 kg for your usual batch. Print the scaled recipe and exactly those quantities are on paper.'
+            ]
+          ]
+        },
+        {
+          shot: '/assets/app/meer-omrekenen-en.jpg',
+          alt: 'The Convert window in Savour with factor, yield and I have',
+          caption: 'Scale by a factor, by yield or by what you have of one ingredient.'
+        }
       ],
       [
         'Frequently asked questions',
@@ -284,7 +335,8 @@ export const SCALE_POST = {
         }
       ]
     ],
-    outro: 'The recipe figures in this article are worked examples. Use your own recipes, and always taste before you send out a big batch.'
+    outro:
+      'The recipe figures in this article are worked examples. Use your own recipes, and always taste before you send out a big batch.'
   }
 };
 
@@ -392,7 +444,32 @@ export const SCALE_POST_DE = {
       ],
       [
         'Umrechnen in Savour',
-        'In Savour musst du nicht selbst rechnen. Öffne ein Rezept und tippe auf ½×, 2×, 5× oder 10× oder gib deinen eigenen Faktor ein. Du kannst auch die gewünschte Menge eintragen oder sagen, wie viel du von einer Zutat hast („ich habe 3,5 kg Spargel“). Savour rechnet jede Menge um, wählt eine passende Einheit (0,25 kg wird 250 g) und lässt „nach Geschmack“ und „eine Prise“ stehen, wie sie sind. Das Originalrezept ändert sich nie. Wo es in der Praxis schiefgeht, liest du in [Rezepte hochrechnen ohne Fehler](/de/blog/rezepte-hochrechnen-ohne-fehler).'
+        'In Savour musst du nicht selbst rechnen. Das Originalrezept ändert sich nie: Du rechnest auf dem Bildschirm um, und mit Original ist alles wieder wie vorher. Wo es in der Praxis schiefgeht, liest du in [Rezepte hochrechnen ohne Fehler](/de/blog/rezepte-hochrechnen-ohne-fehler). Oder [öffne die Demo](/de?demo=1) und probier es selbst.',
+        {
+          steps: [
+            [
+              'Schnelltasten',
+              'Tippe unter dem Rezept auf ½×, 1×, 2×, 5× oder 10×, oder gib deinen eigenen Faktor in das Feld daneben ein, zum Beispiel 7,5.'
+            ],
+            [
+              'Nach Ausbeute oder nach dem, was da ist',
+              'Tippe auf Umrechnen für mehr. Trag die Menge ein, die du brauchst, etwa 60 Gedecke, oder wähle bei Ich habe eine Zutat und wie viel du davon hast, etwa 3,5 kg Spargel.'
+            ],
+            [
+              'Passende Einheiten',
+              'Nach dem Umrechnen wählt Savour eine Einheit, die du abwiegen kannst: 0,25 kg wird 250 g. Nach Geschmack und eine Prise bleiben, wie sie sind.'
+            ],
+            [
+              'Eigene Tasten und Drucken',
+              'Mit Savour Pro, oder in deinem Küchenteam, legst du eigene Tasten an: einen Faktor oder eine feste Menge, etwa 5 kg für deine übliche Charge. Druckst du das umgerechnete Rezept, stehen genau diese Mengen auf dem Papier.'
+            ]
+          ]
+        },
+        {
+          shot: '/assets/app/meer-omrekenen-de.jpg',
+          alt: 'Das Fenster Umrechnen in Savour mit Faktor, Ausbeute und Ich habe',
+          caption: 'Umrechnen nach Faktor, nach Ausbeute oder nach dem, was du von einer Zutat hast.'
+        }
       ],
       [
         'Häufige Fragen',
@@ -423,7 +500,8 @@ export const SCALE_POST_DE = {
         }
       ]
     ],
-    outro: 'Die Rezeptzahlen in diesem Artikel sind Rechenbeispiele. Rechne mit deinen eigenen Rezepten und schmecke immer ab, bevor eine große Charge rausgeht.'
+    outro:
+      'Die Rezeptzahlen in diesem Artikel sind Rechenbeispiele. Rechne mit deinen eigenen Rezepten und schmecke immer ab, bevor eine große Charge rausgeht.'
   }
 };
 
@@ -531,7 +609,32 @@ export const SCALE_POST_ES = {
       ],
       [
         'Escalar en Savour',
-        'En Savour no tienes que hacer la cuenta tú. Abre una receta y toca ½×, 2×, 5× o 10×, o escribe tu propio factor. También puedes indicar el rendimiento que necesitas, o cuánto tienes de un ingrediente («tengo 3,5 kg de espárragos»). Savour convierte cada cantidad, elige una unidad práctica (0,25 kg pasa a 250 g) y deja «al gusto» y «una pizca» tal como están. La receta original nunca cambia. Dónde falla en la práctica lo lees en [Escalar recetas sin errores](/es/blog/escalar-recetas-sin-errores).'
+        'En Savour no tienes que hacer la cuenta tú. La receta original nunca cambia: escalas en pantalla y con Original todo vuelve a como estaba. Dónde suele fallar en la práctica lo lees en [Escalar recetas sin errores](/es/blog/escalar-recetas-sin-errores). O [abre la demo](/es?demo=1) y pruébalo tú mismo.',
+        {
+          steps: [
+            [
+              'Botones rápidos',
+              'Debajo de la receta, toca ½×, 1×, 2×, 5× o 10×, o escribe tu propio factor en la casilla de al lado, por ejemplo 7,5.'
+            ],
+            [
+              'Por rendimiento o por lo que tienes',
+              'Toca Recalcular para más opciones. Escribe el rendimiento que necesitas, como 60 cubiertos, o elige en Tengo un ingrediente y cuánto tienes, como 3,5 kg de espárragos.'
+            ],
+            [
+              'Unidades prácticas',
+              'Después de escalar, Savour elige una unidad que puedas pesar: 0,25 kg pasa a 250 g. Al gusto y una pizca se quedan como están.'
+            ],
+            [
+              'Tus propios botones e imprimir',
+              'Con Savour Pro, o en tu equipo de cocina, creas tus propios botones: un factor o una cantidad fija, como 5 kg para tu tanda habitual. Si imprimes la receta escalada, salen justo esas cantidades en el papel.'
+            ]
+          ]
+        },
+        {
+          shot: '/assets/app/meer-omrekenen-es.jpg',
+          alt: 'La ventana Recalcular en Savour con factor, rendimiento y Tengo',
+          caption: 'Escala por un factor, por rendimiento o por lo que tienes de un ingrediente.'
+        }
       ],
       [
         'Preguntas frecuentes',
@@ -550,7 +653,10 @@ export const SCALE_POST_ES = {
               '¿Cuántos mililitros tiene una cup?',
               'Una cup estadounidense tiene 236,6 ml. En cocina solemos trabajar con 240 ml; Savour también.'
             ],
-            ['¿Cuántos gramos tiene una onza?', 'Una onza son 28,35 gramos. Una libra (lb) son 16 onzas, 453,6 gramos.'],
+            [
+              '¿Cuántos gramos tiene una onza?',
+              'Una onza son 28,35 gramos. Una libra (lb) son 16 onzas, 453,6 gramos.'
+            ],
             [
               '¿Puedo multiplicar sin más la sal y las especias?',
               'Escálalas, pero en una tanda grande empieza un poco por debajo y ajusta al gusto. Probar va antes que la cuenta.'
@@ -559,7 +665,8 @@ export const SCALE_POST_ES = {
         }
       ]
     ],
-    outro: 'Las cifras de recetas de este artículo son ejemplos de cálculo. Trabaja con tus propias recetas y prueba siempre antes de servir una tanda grande.'
+    outro:
+      'Las cifras de recetas de este artículo son ejemplos de cálculo. Trabaja con tus propias recetas y prueba siempre antes de servir una tanda grande.'
   }
 };
 
@@ -667,7 +774,32 @@ export const SCALE_POST_FR = {
       ],
       [
         'Adapter dans Savour',
-        'Dans Savour, tu n’as pas à faire le calcul. Ouvre une recette et touche ½×, 2×, 5× ou 10×, ou saisis ton propre coefficient. Tu peux aussi indiquer la quantité voulue, ou dire combien tu as d’un ingrédient (« j’ai 3,5 kg d’asperges »). Savour convertit chaque quantité, choisit une unité pratique (0,25 kg devient 250 g) et laisse « selon le goût » et « une pincée » tels quels. La recette d’origine ne change jamais. Où ça coince en pratique, tu le lis dans [Adapter ses recettes sans erreur](/fr/blog/adapter-recettes-sans-erreur).'
+        'Dans Savour, tu n’as pas à faire le calcul toi-même. La recette d’origine ne change jamais : tu convertis à l’écran, et avec Original tout revient comme avant. Là où ça coince en pratique, tu le lis dans [Adapter ses recettes sans erreur](/fr/blog/adapter-recettes-sans-erreur). Ou [ouvre la démo](/fr?demo=1) et essaie toi-même.',
+        {
+          steps: [
+            [
+              'Boutons rapides',
+              'Sous la recette, touche ½×, 1×, 2×, 5× ou 10×, ou saisis ton propre coefficient dans la case à côté, par exemple 7,5.'
+            ],
+            [
+              'Selon le rendement ou ce que tu as',
+              'Touche Convertir pour plus d’options. Saisis le rendement dont tu as besoin, comme 60 couverts, ou choisis sous J’ai un ingrédient et la quantité que tu en as, comme 3,5 kg d’asperges.'
+            ],
+            [
+              'Des unités pratiques',
+              'Après la conversion, Savour choisit une unité que tu peux peser : 0,25 kg devient 250 g. Selon le goût et une pincée restent tels quels.'
+            ],
+            [
+              'Tes propres boutons et l’impression',
+              'Avec Savour Pro, ou dans ton équipe de cuisine, tu crées tes propres boutons : un coefficient ou une quantité fixe, comme 5 kg pour ta fournée habituelle. Si tu imprimes la recette convertie, ce sont exactement ces quantités qui sont sur le papier.'
+            ]
+          ]
+        },
+        {
+          shot: '/assets/app/meer-omrekenen-fr.jpg',
+          alt: 'La fenêtre Convertir dans Savour avec coefficient, rendement et J’ai',
+          caption: 'Convertis selon un coefficient, le rendement ou ce que tu as d’un ingrédient.'
+        }
       ],
       [
         'Questions fréquentes',
@@ -698,6 +830,7 @@ export const SCALE_POST_FR = {
         }
       ]
     ],
-    outro: 'Les chiffres de recettes de cet article sont des exemples de calcul. Travaille avec tes propres recettes, et goûte toujours avant d’envoyer une grande production.'
+    outro:
+      'Les chiffres de recettes de cet article sont des exemples de calcul. Travaille avec tes propres recettes, et goûte toujours avant d’envoyer une grande production.'
   }
 };

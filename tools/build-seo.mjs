@@ -76,6 +76,7 @@ import {
 } from './site-blog-rezepturblatt.mjs';
 import { PRICE_POST, PRICE_POST_DE, PRICE_POST_ES, PRICE_POST_FR } from './site-blog-verkoopprijs.mjs';
 import { WERKVLOER_POST, WERKVLOER_POST_DE, WERKVLOER_POST_ES, WERKVLOER_POST_FR } from './site-blog-werkvloer.mjs';
+import { SCALE_POST, SCALE_POST_DE, SCALE_POST_ES, SCALE_POST_FR } from './site-blog-omrekenen.mjs';
 import { PAPRIKA_PAGE } from './site-paprika.mjs';
 import { REZEPTUR_PAGE } from './site-rezeptur.mjs';
 import { PAGE_RICH } from './site-page-rich.mjs';
@@ -132,7 +133,8 @@ for (const [P, ...rest] of [
     ALLERGEN_RULES_POST_DE,
     RECIPE_SHEET_POST_DE,
     PRICE_POST_DE,
-    WERKVLOER_POST_DE
+    WERKVLOER_POST_DE,
+    SCALE_POST_DE
   ],
   [
     ES,
@@ -141,7 +143,8 @@ for (const [P, ...rest] of [
     ALLERGEN_RULES_POST_ES,
     RECIPE_SHEET_POST_ES,
     PRICE_POST_ES,
-    WERKVLOER_POST_ES
+    WERKVLOER_POST_ES,
+    SCALE_POST_ES
   ],
   [
     FR,
@@ -150,7 +153,8 @@ for (const [P, ...rest] of [
     ALLERGEN_RULES_POST_FR,
     RECIPE_SHEET_POST_FR,
     PRICE_POST_FR,
-    WERKVLOER_POST_FR
+    WERKVLOER_POST_FR,
+    SCALE_POST_FR
   ]
 ])
   Object.assign(P.posts, ...rest);
@@ -163,6 +167,7 @@ KLADJE_REAL.fr = KLADJE_FR;
 
 // Nieuwste blogartikelen eerst.
 POSTS.unshift(
+  SCALE_POST,
   WERKVLOER_POST,
   PRICE_POST,
   ALLERGEN_RULES_POST,
