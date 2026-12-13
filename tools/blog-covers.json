@@ -1,4 +1,8 @@
 {
+  "recepten-omrekenen-omrekentabel": {
+    "photo": "assets/keuken/gids-omrekenen.jpg",
+    "pos": "center 60%"
+  },
   "werkvloer-accounts": {
     "photo": "assets/keuken/ijs-vitrine.jpg",
     "pos": "center 60%"
