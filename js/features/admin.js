@@ -485,7 +485,13 @@ function adminHomeMonth() {
   const rows = adminFinance ? financeRows(adminFinance) : [];
   const month = new Date().toISOString().slice(0, 7);
   const i = rows.findIndex(r => r.month === month);
-  return { now: rows[i] || null, prev: i > 0 ? rows[i - 1] : null };
+  // Totaal sinds de start (t/m deze maand): omzet, kosten en winst of verlies.
+  const past = rows.filter(r => r.month <= month);
+  const sum = key => past.reduce((n, r) => n + (r[key] || 0), 0);
+  const total = past.length
+    ? { revenue: sum('revenue'), costs: sum('costs'), profit: sum('profit'), since: past[0].month }
+    : null;
+  return { now: rows[i] || null, prev: i > 0 ? rows[i - 1] : null, total };
 }
 
 // Verschil met de vorige periode als klein label: ↑ 12% (groen) of ↓ 8% (rood); bij kosten is omhoog rood.
@@ -503,7 +509,7 @@ function renderAdminHome() {
   const t = adminDashData.today || null;
   const days = adminDashData.days || [];
   const yesterday = days.length > 1 ? days[days.length - 2].count : null;
-  const { now: month, prev } = adminHomeMonth();
+  const { now: month, prev, total } = adminHomeMonth();
   const nowAccounts = adminAccounts.filter(a => a.active_now && !a.is_admin && a.id !== currentUser?.id);
   const online = nowAccounts.length + (t?.online_anonymous || 0);
   const kpi = (icon, label, value, sub, trend = '') =>
@@ -511,7 +517,13 @@ function renderAdminHome() {
   const money = v => (v == null ? '—' : adminEscape(adminMoney(v)));
   const ai = month ? month.categories['AI (OpenAI)'] : null;
   const prevAi = prev ? prev.categories['AI (OpenAI)'] : null;
-  host.innerHTML = `<div class="kpi-grid">
+  // Winst of verlies: het belangrijkste getal, groot bovenaan; groen bij winst, rood bij verlies.
+  const sign = v => (v == null ? '' : v < 0 ? 'is-loss' : 'is-profit');
+  const profit = total
+    ? `<div class="kpi kpi-profit ${sign(total.profit)}"><div class="kpi-top"><span class="kpi-icon" aria-hidden="true">Σ</span><span class="kpi-label">${total.profit < 0 ? 'Totaal verlies' : 'Totale winst'} sinds ${adminEscape(finMonthLabel(total.since, true))}</span></div><div class="kpi-value">${money(total.profit)}</div><div class="kpi-sub"><span>omzet ${adminEscape(adminMoney(total.revenue))} · kosten ${adminEscape(adminMoney(total.costs))}</span></div></div>
+      <div class="kpi kpi-profit-month ${sign(month?.profit)}"><div class="kpi-top"><span class="kpi-icon" aria-hidden="true">±</span><span class="kpi-label">${month?.profit < 0 ? 'Verlies' : 'Winst'} deze maand</span></div><div class="kpi-value">${money(month?.profit)}</div><div class="kpi-sub">${adminTrend(month?.profit, prev?.profit)}${prev ? `<span>vorige maand ${adminEscape(adminMoney(prev.profit))}</span>` : ''}</div></div>`
+    : '';
+  host.innerHTML = `<div class="kpi-profit-row">${profit}</div><div class="kpi-grid">
       ${kpi('◉', 'Bezoeken vandaag', adminEscape(t?.visits ?? '—'), 'keer Savour geopend')}
       ${kpi('◎', 'Unieke bezoekers vandaag', adminEscape(t?.unique ?? '—'), yesterday == null ? '' : `gisteren ${yesterday}`, adminTrend(t?.unique, yesterday))}
       ${kpi('<i class="admin-active-dot"></i>', 'Nu online', adminEscape(t ? online : '—'), t ? `${nowAccounts.length} met account · ${t.online_anonymous} bezoekers` : '')}
