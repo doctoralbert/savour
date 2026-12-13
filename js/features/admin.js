@@ -3255,7 +3255,7 @@ async function loadAdminReminders() {
     )
     .join('');
   host.innerHTML = `<h3>Herinneringsmail</h3>
-    <div class="admin-note">Elke nacht: wie recepten langer dan een dag in concept heeft (één mail per reeks), en wie na een dag nog geen recept heeft (één keer). Nooit aan afgemelde of onbevestigde adressen.
+    <div class="admin-note">Elke nacht: wie een recept 2 dagen in concept heeft (één keer per concept), en wie na een dag nog geen recept heeft (één keer). Nooit aan afgemelde of onbevestigde adressen.
     <br><b>Stand: ${on ? 'aan, de mails gaan naar de gebruikers' : 'test, de mails gaan alleen naar contact@savour.page (hooguit 5 per nacht)'}</b></div>
     ${r.error ? `<p class="admin-note">${adminEscape(r.error)}</p>` : ''}
     <div class="news-actions"><label class="news-field"><span>Taal van het voorbeeld</span><select id="reminderLang" onchange="previewReminder()"><option value="nl">Nederlands</option><option value="en">Engels</option><option value="de">Duits</option><option value="es">Spaans</option><option value="fr">Frans</option></select></label>
