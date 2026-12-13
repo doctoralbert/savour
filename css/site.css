@@ -1140,15 +1140,14 @@
   flex-direction: column;
   height: 100%;
   overflow: hidden;
-  border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--paper-2);
+  box-shadow: 0 14px 34px -22px rgba(0, 0, 0, 0.55);
   text-decoration: none;
   color: inherit;
   transition:
     transform 0.35s ease,
-    box-shadow 0.35s ease,
-    border-color 0.35s ease;
+    box-shadow 0.35s ease;
 }
 .post-card-photo {
   position: relative;
@@ -1222,7 +1221,6 @@
 .post-card:hover,
 .post-card:focus-visible {
   transform: translateY(-6px);
-  border-color: rgba(232, 202, 141, 0.45);
   box-shadow: 0 26px 50px -24px rgba(0, 0, 0, 0.6);
 }
 .post-card:hover .post-card-photo img,
@@ -1239,6 +1237,7 @@
 }
 html.site-light .site .post-card {
   background: #fffdf8;
+  box-shadow: 0 14px 34px -22px rgba(60, 45, 20, 0.35);
 }
 html.site-light .site .post-card:hover {
   box-shadow: 0 26px 50px -24px rgba(60, 45, 20, 0.35);
