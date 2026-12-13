@@ -22,7 +22,14 @@ import {
   storageUpload,
   storageRemove
 } from './supabase-admin.js';
-import { sendMail, sendMailBatch, reminderMail, newsUnsubscribeUrl, SAVOUR_CONTACT } from './mail.js';
+import {
+  sendMail,
+  sendMailBatch,
+  reminderMail,
+  newsUnsubscribeUrl,
+  SAVOUR_CONTACT,
+  LOGIN_NAME_DOMAIN
+} from './mail.js';
 import { fetchSearchStats, searchTrendText } from './zoekmachines.js';
 
 // Het rapport gaat naar het eigen contactadres van Savour (mail.js).
@@ -167,7 +174,7 @@ async function sendDailyReports() {
 // Wie een recept al 2 dagen als concept heeft staan, krijgt daar één keer een mail over (2026-12-13, op verzoek van de
 // eigenaar): over hetzelfde concept nooit nog een keer, alleen opnieuw als er na de vorige mail nieuwe concepten bijkwamen. Wie na een dag (account 1 tot 7 dagen oud) nog geen recept heeft,
 // krijgt één keer een mail. Nooit aan wie zich heeft afgemeld (zelfde lijst als de nieuwsbrief) of een
-// onbevestigd adres. Stand in admin_settings 'reminder_mail_mode': 'aan' = naar de gebruiker; anders (standaard)
+// onbevestigd adres, en nooit aan medewerkers (zie isStaff). Stand in admin_settings 'reminder_mail_mode': 'aan' = naar de gebruiker; anders (standaard)
 // testen: de mails gaan alleen naar het contactadres van Savour, met bovenaan voor wie ze bedoeld waren.
 export const REMINDER_MODE_KEY = 'reminder_mail_mode';
 const REMINDER_TEST_MAX = 5; // testmails per nacht, zodat het contactadres niet volloopt
@@ -199,14 +206,29 @@ export async function reminderCandidates(mode) {
     'reminder_mails',
     `select=user_id,kind,sent_at,test&test=eq.${mode === 'test'}&order=sent_at.desc&limit=20000`
   );
-  const [users, profiles, optout, concepts, stats] = await Promise.all([
+  const [users, profiles, optout, concepts, stats, members, maps] = await Promise.all([
     listUsers(),
     select('profiles', 'select=id,name,language,country'),
     select('admin_settings', 'key=eq.newsletter_optout&select=value').then(settingJsonList),
     select('recipes', 'select=user_id,created_at&status=eq.concept&order=created_at.desc&limit=50000'),
-    rpc('savour_admin_user_stats', {})
+    rpc('savour_admin_user_stats', {}),
+    select('shared_map_members', 'select=shared_map_id,user_id&limit=50000').catch(() => []),
+    select('shared_maps', 'select=id,owner_id&limit=50000').catch(() => [])
   ]);
   const off = new Set(optout);
+  // Medewerkers krijgen geen herinneringen (2026-12-13, op verzoek van de eigenaar): accounts die een eigenaar voor zijn
+  // keukenteam aanmaakte (app_metadata.created_by / werkvloer_team, of een inlognaam), en leden van andermans
+  // keukenteam: zij werken met de recepten van de zaak.
+  const ownerOf = new Map((maps || []).map(m => [m.id, m.owner_id]));
+  const teamMember = new Set(
+    (members || []).filter(m => ownerOf.get(m.shared_map_id) !== m.user_id).map(m => m.user_id)
+  );
+  const isStaff = u =>
+    Boolean(u.app_metadata?.created_by || u.app_metadata?.werkvloer_team) ||
+    String(u.email || '')
+      .toLowerCase()
+      .endsWith(`@${LOGIN_NAME_DOMAIN}`) ||
+    teamMember.has(u.id);
   const profileOf = new Map((profiles || []).map(p => [p.id, p]));
   const recipeCount = new Map((stats || []).map(s => [s.user_id, Number(s.recipes || 0)]));
   const lastSent = new Map();
@@ -219,7 +241,7 @@ export async function reminderCandidates(mode) {
   const now = Date.now();
   const out = [];
   for (const u of users) {
-    if (!u.email || !(u.email_confirmed_at || u.confirmed_at) || off.has(u.id)) continue;
+    if (!u.email || !(u.email_confirmed_at || u.confirmed_at) || off.has(u.id) || isStaff(u)) continue;
     const profile = profileOf.get(u.id) || {};
     const person = {
       id: u.id,
