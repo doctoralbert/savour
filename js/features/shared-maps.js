@@ -1015,7 +1015,7 @@ function teamBrigadeHtml(m) {
         isOwner && !owner
           ? `<button class="btn small" onclick="removeSharedMember('${mid}','${escJs(x.userId)}')">Verwijderen</button>`
           : '';
-      return `<div class="member"><div><b>${esc(x.name)}</b><small class="muted member-sub">${esc(memberLoginLabel(x.email) || memberRoleLabel(m, x))}${hasPro ? (floorPro ? ` · ${esc(t('Pro via de zaak'))}` : ' · Pro') : ''}</small></div><div class="member-actions">${memberRoleControl(m, x, i)}${proControl}${editLogin}${remove}</div></div>`;
+      return `<div class="member"><div><b>${esc(x.name)}</b><small class="muted member-sub"><span>${esc(memberLoginLabel(x.email) || memberRoleLabel(m, x))}</span>${hasPro ? (floorPro ? ` · <span>${esc(t('Pro via de zaak'))}</span>` : ' · Pro') : ''}</small></div><div class="member-actions">${memberRoleControl(m, x, i)}${proControl}${editLogin}${remove}</div></div>`;
     })
     .join('');
   let proBlock = '';

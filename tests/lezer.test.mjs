@@ -180,6 +180,53 @@ Slowly add the butter.`,
     expect: [{ t: 'Hollandaise', y: '6', i: ['3 egg yolks', '200 g clarified butter'], s: 2 }]
   },
   {
+    name: 'Duitse kopjes',
+    text: `Chimichurri
+Ergibt: 500 ml
+Zutaten
+300 ml Olivenöl
+4 Knoblauchzehen
+1 rote Chili
+Zubereitung
+Knoblauch und Chili fein hacken.
+Mit dem Öl mischen.`,
+    expect: [{ t: 'Chimichurri', y: '500 ml', i: ['300 ml Olivenöl', '4 Knoblauchzehen', '1 rote Chili'], s: 2 }]
+  },
+  {
+    name: 'Spaanse kopjes',
+    text: `Chimichurri
+Rendimiento: 500 ml
+Ingredientes
+300 ml de aceite de oliva
+4 dientes de ajo
+1 guindilla roja
+Elaboración
+Pica fino el ajo y la guindilla.
+Mezcla con el aceite.`,
+    expect: [
+      {
+        t: 'Chimichurri',
+        y: '500 ml',
+        i: ['300 ml de aceite de oliva', '4 dientes de ajo', '1 guindilla roja'],
+        s: 2
+      }
+    ]
+  },
+  {
+    name: 'Franse kopjes, zonder kopje boven de ingrediënten',
+    text: `Chimichurri
+Rendement : 500 ml
+300 ml d’huile d’olive
+4 gousses d’ail
+1 piment rouge
+Préparation
+Hacher finement l’ail et le piment.
+Mélanger avec l’huile.`,
+    expect: [
+      { t: 'Chimichurri', y: '500 ml', i: ['300 ml d’huile d’olive', '4 gousses d’ail', '1 piment rouge'], s: 2 }
+    ]
+  },
+  {
     name: 'Opsommingstekens en genummerde stappen',
     text: `Kalfsjus
 Ingrediënten

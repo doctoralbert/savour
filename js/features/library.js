@@ -109,7 +109,11 @@ function renderRecipes() {
   if (!currentUser) return;
   // Werkvloer: "Kasteel Maurick recepten", de recepten van de zaak (js/features/shared-maps.js).
   const floor = werkvloerTeam();
-  if ($('recipesTitle')) $('recipesTitle').textContent = floor ? `${floor.name} ${t('recepten')}` : t('Alle recepten');
+  // De naam apart, zodat "recepten" wordt vertaald en de naam van de zaak niet.
+  if ($('recipesTitle'))
+    $('recipesTitle').innerHTML = floor
+      ? `<span translate="no">${esc(floor.name)}</span> <span>${esc(t('recepten'))}</span>`
+      : esc(t('Alle recepten'));
   $('recipes')?.classList.toggle('library-empty', !demoMode && !floor && !recipes.length);
   renderWerkvloerHead(floor);
   renderStartChecklist();

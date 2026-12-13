@@ -1,0 +1,86 @@
+<!doctype html>
+<!-- Gemaakt door tools/rondleiding/paginas.mjs uit tools/rondleiding/pagina.html en rondleiding/stappen.json. Niet met
+     de hand aanpassen. Uitleg: tools/rondleiding/LEESMIJ.md. -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rundgang durch Savour</title>
+<meta name="description" content="Klick dich selbst durch Savour: von losen Zetteln zu einem Rezeptbuch für deine ganze Küche. Ohne Konto.">
+<meta name="robots" content="noindex">
+<!-- De bedrijfsnaam uit ?voor= gaat nooit als verwijzer mee naar een andere pagina (en dus ook niet in de telling). -->
+<meta name="referrer" content="origin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Savour">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Rundgang durch Savour">
+<meta property="og:description" content="Klick dich selbst durch Savour: von losen Zetteln zu einem Rezeptbuch für deine ganze Küche. Ohne Konto.">
+<meta property="og:url" content="https://savour.page/de/rundgang">
+<meta property="og:image" content="https://savour.page/rondleiding/schermen/de/deel.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Savour auf einem Computer und einem Handy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070b0c">
+<link rel="icon" href="/favicon.ico?v=4" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="/assets/icons/favicon-96.png?v=4">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=5">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display&display=swap" rel="stylesheet">
+<link rel="preload" as="fetch" href="/rondleiding/stappen.json" crossorigin>
+<link rel="preload" as="fetch" href="/rondleiding/schermen/de/posities.json" crossorigin>
+<link rel="stylesheet" href="/rondleiding/speler.css?v=86936938f5">
+<script src="/js/country.js?v=86936938f5" defer></script>
+<script src="/js/site.js?v=86936938f5" defer></script>
+<script src="/rondleiding/speler.js?v=86936938f5" defer></script>
+</head>
+<body>
+<main class="rl-blad" id="start">
+  <div class="rl-kolom">
+    <a class="rl-logo" href="/de" translate="no">SAVOUR</a>
+    <p class="rl-voor" data-voor="Rundgang für" hidden></p>
+    <h1>Von losen Zetteln zu einem Rezeptbuch für deine ganze Küche</h1>
+    <p class="rl-lead">Klick dich selbst durch Savour und sieh, was es für deine Küche tut. Du brauchst kein Konto.</p>
+    <div class="rl-knoppen"><button type="button" class="rl-knop goud" id="begin">Rundgang starten</button><span class="rl-duur" id="duur" hidden></span></div>
+    <h2>Das siehst du</h2>
+    <ol class="rl-inhoud" id="inhoud"></ol>
+    <nav class="rl-talen" id="talen" aria-label="Sprache"><a href="/rondleiding" lang="nl" hreflang="nl">Nederlands</a><a href="/en/tour" lang="en" hreflang="en">English</a><a href="/de/rundgang" lang="de" hreflang="de" aria-current="page">Deutsch</a><a href="/es/recorrido" lang="es" hreflang="es">Español</a><a href="/fr/visite" lang="fr" hreflang="fr">Français</a></nav>
+  </div>
+</main>
+
+<div class="rl-speler" id="speler" hidden>
+  <header class="rl-balk">
+    <a class="rl-logo" href="/de" translate="no">SAVOUR</a>
+    <button type="button" class="rl-hoofdstuk" id="menuknop" aria-expanded="false" aria-controls="menu"><span id="hoofdstuknaam"></span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 6 8.5l4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </header>
+  <nav class="rl-menu" id="menu" aria-label="Kapitel" hidden><ol id="menulijst"></ol></nav>
+  <main class="rl-midden">
+    <div class="rl-venster" id="venster">
+      <div class="rl-camera" id="camera"></div>
+      <button type="button" class="rl-plek" id="plek" aria-describedby="ballon"></button>
+      <div class="rl-ballon" id="ballon" aria-live="polite"><h2 id="kop"></h2><p id="tekst"></p><i aria-hidden="true"></i></div>
+    </div>
+  </main>
+  <footer class="rl-voet">
+    <div class="rl-voortgang" id="voortgang" role="progressbar" aria-label="Fortschritt" aria-valuemin="1"></div>
+    <div class="rl-stap"><span id="stapnummer"></span>
+      <span class="rl-pijlen"><button type="button" id="vorige"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="volgende"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></div>
+  </footer>
+</div>
+
+<main class="rl-blad" id="einde" hidden>
+  <div class="rl-kolom">
+    <a class="rl-logo" href="/de" translate="no">SAVOUR</a>
+    <p class="rl-voor" data-voor="Rundgang für" hidden></p>
+    <h1 tabindex="-1">Ein Rezeptbuch, auf das deine ganze Küche zählen kann</h1>
+    <ul class="rl-samen">
+      <li><b>Deine Rezepte an einem Ort.</b> Aus Word, Excel, PDF oder von einem Zettel, und du gibst sie frei.</li>
+      <li><b>Bereit für die Küche.</b> Suchen, umrechnen, abhaken und drucken, auf jedem Gerät.</li>
+      <li><b>Zusammen mit deinem Team.</b> Alle sehen dieselben Rezepte; du bestimmst, wer sie ändern darf.</li>
+    </ul>
+    <div class="rl-knoppen"><a class="rl-knop goud" href="/de/kontakt">Kontakt aufnehmen</a><a class="rl-knop" href="/de?demo=1" rel="nofollow">Demo ausprobieren</a></div>
+    <button type="button" class="rl-opnieuw" id="opnieuw">Rundgang noch einmal ansehen</button>
+  </div>
+</main>
+<noscript><p style="padding:24px;color:#f4efe6">Für den Rundgang wird JavaScript benötigt. Du kannst uns auch mailen: contact@savour.page.</p></noscript>
+</body>
+</html>

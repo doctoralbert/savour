@@ -7,12 +7,13 @@
 
 // Ook "Ingrediënten (4 personen)" en "Ingrediënten voor 4 personen": de opbrengst staat dan in groep 1 of 2.
 const READER_INGREDIENTS_HEADING =
-  /^(?:ingredi[eë]nten|ingredients?|benodigdheden|benodigd|nodig|wat heb je nodig\??|boodschappen(?:lijst)?|(?:here[’']?s\s+)?what\s+you[’']?ll\s+need|you[’']?ll\s+need|you\s+will\s+need|what\s+you\s+need)\s*(?:\(([^)]*)\)|\s(voor\s+\d[^:]*))?\s*[:=-]?\s*$/i;
+  /^(?:ingredi[eë]nten|ingredients?|benodigdheden|benodigd|nodig|wat heb je nodig\??|boodschappen(?:lijst)?|(?:here[’']?s\s+)?what\s+you[’']?ll\s+need|you[’']?ll\s+need|you\s+will\s+need|what\s+you\s+need|zutaten|ingredientes|ingr[eé]dients)\s*(?:\(([^)]*)\)|\s(voor\s+\d[^:]*))?\s*[:=-]?\s*$/i;
 // "Bereiding: Meng alles." of "Ingrediënten: 200 g boter" op één regel.
 const READER_INLINE_HEADING =
-  /^(ingredi[eë]nten|ingredients?|benodigdheden|bereiding(?:swijze)?|werkwijze|methode|method|instructies)\s*:\s*(\S.*)$/i;
+  /^(ingredi[eë]nten|ingredients?|benodigdheden|bereiding(?:swijze)?|werkwijze|methode|method|instructies|zutaten|zubereitung|ingredientes|elaboraci[oó]n|preparaci[oó]n|ingr[eé]dients|pr[eé]paration)\s*:\s*(\S.*)$/i;
+// Kopjes ook in het Duits, Spaans en Frans (2026-12-13): "Zubereitung" kwam anders bij de ingrediënten terecht.
 const READER_STEPS_HEADING =
-  /^(?:bereiding(?:swijze)?|werkwijze|methode|method|instructies|instructions|directions|preparation|zo maak je het|aan de slag|stappen(?:plan)?|steps?)\s*[:=-]?\s*$/i;
+  /^(?:bereiding(?:swijze)?|werkwijze|methode|method|instructies|instructions|directions|pr[eé]paration|zubereitung|anleitung|arbeitsschritte|elaboraci[oó]n|(?:modo de )?preparaci[oó]n|instrucciones|pasos|[eé]tapes|zo maak je het|aan de slag|stappen(?:plan)?|steps?)\s*[:=-]?\s*$/i;
 // Ook in het Engels, Duits, Spaans en Frans: "serves 4", "for 10 covers", "für 6 Personen", "para 4 personas",
 // "pour 8 couverts". Een getal is altijd nodig: "For the sauce" is geen opbrengst.
 const READER_YIELD_LABEL =

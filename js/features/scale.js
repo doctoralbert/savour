@@ -99,7 +99,10 @@ function parseYield(text) {
   if (!m) return null;
   const value = parseAmount(m[1]);
   if (!Number.isFinite(value) || value <= 0) return null;
-  return { value, unit: (m[2] || '').trim().toLocaleLowerCase('nl-NL') };
+  // Duits schrijft zelfstandige naamwoorden met een hoofdletter ("8 Personen").
+  const unit = (m[2] || '').trim();
+  const german = typeof currentLanguage !== 'undefined' && currentLanguage === 'de';
+  return { value, unit: german ? unit : unit.toLocaleLowerCase('nl-NL') };
 }
 
 // Leest de hoeveelheid vooraan een ingrediëntregel: { lead, amount, value, value2, unitText, unit, rest }.
