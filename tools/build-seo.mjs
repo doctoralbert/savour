@@ -678,7 +678,7 @@ const PHOTO_ALT = {
 const slugsOf = item => Object.fromEntries(LANGS.map(l => [l, typeof item[l] === 'string' ? item[l] : item[l].slug]));
 const LOCALE = { nl: 'nl-NL', en: 'en-GB', de: 'de-DE', es: 'es-ES', fr: 'fr-FR' };
 // Blogarchief over meerdere bladzijden: zoveel artikelen per bladzijde, met deze woorden in het adres en de knoppen.
-const BLOG_PER_PAGE = 8;
+const BLOG_PER_PAGE = 9; // drie rijen van drie kaarten
 // Schrijver van de blogartikelen (op verzoek van de eigenaar, 2026-11-23): onder de titel en als author in schema.org.
 const BLOG_AUTHOR = 'Jop Schreurs';
 const BY_AUTHOR = { nl: 'door', en: 'by', de: 'von', es: 'por', fr: 'par' };
@@ -1775,6 +1775,12 @@ const coverFile = (p, lang) => {
   const f = new URL(file, ROOT);
   return fs.existsSync(f) ? `/${file}?v=${fs.statSync(f).size}` : '';
 };
+// Kaart voor de blogbibliotheek (ook uit tools/blog-afbeeldingen.py): korte kop links, foto in een gouden kader rechts.
+const cardFile = (p, lang) => {
+  const file = `assets/blog/kaarten/${p.nl.slug.split('/').pop()}-${lang}.jpg`;
+  const f = new URL(file, ROOT);
+  return fs.existsSync(f) ? `/${file}?v=${fs.statSync(f).size}` : '';
+};
 const photoFile = key => {
   const [file] = PHOTOS[key];
   return `/assets/keuken/${file}?v=${fs.statSync(new URL(`assets/keuken/${file}`, ROOT)).size}`;
@@ -2085,11 +2091,23 @@ for (const lang of LANGS) {
       crumbs: i ? [[u.blog, href(blogSlug[lang])], [`${BLOG_PAGER[lang].page} ${i + 1}`]] : [[u.blog]],
       body: c =>
         pageTop(c, name, u.blogLead, PAGE_PHOTO.blog) +
-        `<article class="site-article"><div class="site-wrap site-narrow"><ul class="site-posts">${list
-          .map(
-            p =>
-              `<li${coverFile(p, lang) ? ' class="has-cover"' : ''}>${coverFile(p, lang) ? `<a class="site-post-cover" href="${href(p[lang].slug)}" tabindex="-1" aria-hidden="true"><img src="${coverFile(p, lang)}" alt="${esc(p[lang].title)}" width="1200" height="630" loading="lazy"></a>` : ''}<div><h2><a href="${href(p[lang].slug)}">${esc(p[lang].title)}</a></h2><p>${esc(p[lang].desc)}</p><div class="site-post-meta"><a class="site-link" href="${href(p[lang].slug)}">${u.readArticle}</a>${postDate(p, lang)}</div></div></li>`
-          )
+        // Blogbibliotheek als kaarten (naar voorbeeld van meez), drie naast elkaar: bovenaan de kaartafbeelding
+        // (cardFile: korte kop en foto in een gouden kader), zonder die de sfeerfoto met keurmerk. Daaronder datum en
+        // leestijd, titel en beschrijving. De hele kaart is de link; bij aanwijzen komt hij iets omhoog en zoomt het
+        // beeld rustig in (zie .post-card in css/site.css).
+        `<article class="site-article"><div class="site-wrap"><ul class="site-posts post-cards">${list
+          .map(p => {
+            const card = cardFile(p, lang);
+            const key = blogPhoto(p, POSTS.indexOf(p));
+            const ph = PHOTOS[key];
+            const minutes = p[lang].sections ? ` · ${readMinutes(p[lang])} ${READ_TIME[lang]}` : '';
+            const img = card
+              ? `<img src="${card}" alt="" loading="lazy" width="720" height="450">`
+              : ph
+                ? `<img src="${photoFile(key)}" alt="" loading="lazy" style="object-position:${ph[1]}">${PHOTO_MARK}`
+                : '';
+            return `<li><a class="post-card" href="${href(p[lang].slug)}"><span class="post-card-photo${card ? ' is-card' : ''}">${img}</span><span class="post-card-body"><span class="post-card-meta">${postDate(p, lang)}${minutes}</span><h2>${esc(p[lang].title)}</h2><p>${esc(p[lang].desc)}</p><span class="post-card-more">${u.readArticle} →</span></span></a></li>`;
+          })
           .join('')}</ul>${pager}</div></article>`
     });
   }
