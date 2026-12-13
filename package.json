@@ -9,6 +9,7 @@
     "test:schaal": "node tests/schaal.test.mjs && node tests/allergenen-bloem.test.mjs",
     "test:mep": "node tests/mep-lezer.test.mjs",
     "indexnow": "node tools/indexnow.mjs",
+    "rondleiding": "node tools/rondleiding-vastleggen.mjs",
     "test:foodcost": "node tests/foodcost.test.mjs"
   },
   "devDependencies": {

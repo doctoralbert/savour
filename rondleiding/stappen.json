@@ -1,0 +1,389 @@
+{
+  "uitleg": "Teksten en volgorde van de rondleiding. Kop en tekst mag je vrij aanpassen; dat is meteen goed. Verander je scherm, klik of toon (of de volgorde van schermen), draai dan: npm run rondleiding. Uitleg: tools/rondleiding/LEESMIJ.md",
+  "nl": {
+    "duur": "3 tot 4 minuten",
+    "duurtekst": "Duurt ongeveer {duur}.",
+    "stap": "Stap {n} van {totaal}",
+    "klik": "Klik hier",
+    "vorige": "Vorige stap",
+    "volgende": "Volgende stap",
+    "laadfout": "Dit scherm kon niet worden geladen. Controleer je verbinding en probeer het opnieuw."
+  },
+  "hoofdstukken": [
+    {
+      "id": "importeren",
+      "nl": {
+        "titel": "Importeren"
+      },
+      "stappen": [
+        {
+          "id": "begin",
+          "scherm": "bibliotheek",
+          "heel": true,
+          "klik": {
+            "computer": "#appShell .app-add-btn",
+            "telefoon": "#recipes .section-head .btn.gold"
+          },
+          "nl": {
+            "kop": "Alles op één plek",
+            "tekst": "Hier komen al je recepten bij elkaar. We beginnen met wat nu nog in Word staat.",
+            "beeld": "Savour met de lijst Alle recepten."
+          }
+        },
+        {
+          "id": "word",
+          "scherm": "import-bronnen",
+          "klik": "#importOptionWord",
+          "nl": {
+            "kop": "Neem mee wat je al hebt",
+            "tekst": "Word, Excel en digitale PDF’s leest Savour gratis. Er mogen honderden recepten in één document staan.",
+            "beeld": "Recept importeren, met een keuze uit Word, PDF, Excel, foto’s en andere bronnen."
+          }
+        },
+        {
+          "id": "twijfel",
+          "scherm": "import-twijfel",
+          "klik": "[data-batch-ingredients='0']",
+          "toon": "[data-batch-card='0'] .batch-unclear",
+          "nl": {
+            "kop": "Savour verzint niets",
+            "tekst": "In je bestand ontbreekt de hoeveelheid peterselie. Savour vraagt het jou in plaats van te gokken.",
+            "beeld": "Controlescherm van het recept Chimichurri, met de melding dat bij bladpeterselie de hoeveelheid ontbreekt."
+          }
+        },
+        {
+          "id": "goedkeuren",
+          "scherm": "import-klaar",
+          "klik": "#batchImport .batch-unsaved-note [data-batch-save]",
+          "toon": "#batchCount",
+          "nl": {
+            "kop": "Jij keurt het goed",
+            "tekst": "Je ziet wat er gelezen is en past aan wat niet klopt. Tot je het goedkeurt, blijft het een concept.",
+            "beeld": "Controlescherm waarin alles duidelijk gelezen is, met de knop Alles goedkeuren."
+          }
+        },
+        {
+          "id": "kladje",
+          "scherm": "import-foto",
+          "klik": "#importOptionCamera",
+          "nl": {
+            "kop": "En dat kladje?",
+            "tekst": "Maak een foto van je handgeschreven recept. De AI leest het uit; dat hoort bij Savour Pro.",
+            "beeld": "Recept importeren, met de keuze Foto maken met je camera."
+          }
+        },
+        {
+          "id": "naast-foto",
+          "scherm": "import-kladje",
+          "klik": "#batchImport .batch-unsaved-note [data-batch-save]",
+          "toon": "[data-batch-card='0'] .batch-unclear",
+          "nl": {
+            "kop": "Leg het naast je foto",
+            "tekst": "Staat er een 8 of een 6? Wat de AI niet zeker kon lezen, is gemarkeerd. Jij kijkt het na en keurt het goed.",
+            "beeld": "Foto van een handgeschreven kladje met daaronder wat de AI heeft gelezen en de markering 8 eieren of 6 eieren."
+          }
+        }
+      ]
+    },
+    {
+      "id": "terugvinden",
+      "nl": {
+        "titel": "Terugvinden"
+      },
+      "stappen": [
+        {
+          "id": "zoeken",
+          "scherm": "zoeken",
+          "heel": true,
+          "klik": "#mobileRecipeSearch",
+          "nl": {
+            "kop": "Zoek op wat je weet",
+            "tekst": "Een naam of een ingrediënt is genoeg.",
+            "beeld": "Alle recepten, met het zoekveld bovenaan."
+          }
+        },
+        {
+          "id": "gevonden",
+          "scherm": "gevonden",
+          "klik": {
+            "computer": "#recipes button[onclick=\"filterFolderCategory('demo-pat')\"]",
+            "telefoon": "button[onclick='openFolderChooser()']"
+          },
+          "toon": "#recipeGrid",
+          "nl": {
+            "kop": "Ook op ingrediënt",
+            "tekst": "Op ‘citroen’ staat de hollandaise erbij, want daar zit citroensap in. Je kunt ook via je mappen kijken.",
+            "beeld": "De zoekresultaten voor citroen: Citroengel, Hollandaise en Karnemelkijs."
+          }
+        },
+        {
+          "id": "map",
+          "scherm": "map",
+          "klik": "#folderDetail .savour-v13-row[onclick*='demo-mousse']",
+          "nl": {
+            "kop": "Mappen zoals jij werkt",
+            "tekst": "Bijvoorbeeld per post. Zo heeft elke partie zijn eigen recepten bij de hand.",
+            "beeld": "De map Patisserie met zeven recepten, waaronder Chocolademousse."
+          }
+        }
+      ]
+    },
+    {
+      "id": "keuken",
+      "nl": {
+        "titel": "In de keuken"
+      },
+      "stappen": [
+        {
+          "id": "omrekenen",
+          "scherm": "recept",
+          "klik": "#detail button[onclick='setRecipeFactor(5)']",
+          "toon": "#rpIngredients",
+          "nl": {
+            "kop": "Van 8 naar 40 personen",
+            "tekst": "Eén klik en Savour rekent de hoeveelheden om.",
+            "beeld": "Het recept Chocolademousse voor 8 personen, met knoppen om te omrekenen."
+          }
+        },
+        {
+          "id": "omgerekend",
+          "scherm": "omgerekend",
+          "klik": "#detail button[onclick='toggleCookMode()']",
+          "toon": "#rpIngredients",
+          "nl": {
+            "kop": "Zonder rekenfouten",
+            "tekst": "200 gram chocolade wordt 1000 gram. Met ‘Origineel’ ga je terug.",
+            "beeld": "Hetzelfde recept voor 40 personen, met alle ingrediënten keer vijf."
+          }
+        },
+        {
+          "id": "kookmodus",
+          "scherm": "kookmodus",
+          "klik": "#rpIngredients li label",
+          "nl": {
+            "kop": "Leesbaar vanaf de werkbank",
+            "tekst": "Grote tekst, zonder menu’s. Vink af wat je hebt afgewogen.",
+            "beeld": "De kookmodus: ingrediënten en bereiding in grote letters."
+          }
+        }
+      ]
+    },
+    {
+      "id": "samenwerken",
+      "nl": {
+        "titel": "Samenwerken"
+      },
+      "stappen": [
+        {
+          "id": "team",
+          "scherm": "team",
+          "heel": true,
+          "klik": "button.kt-tool[onclick*='brigade']",
+          "nl": {
+            "kop": "Eén receptenboek voor de hele keuken",
+            "tekst": "Pas je een recept aan, dan ziet iedereen de nieuwe versie. Een team maken hoort bij Pro; meekijken is gratis.",
+            "beeld": "Een keukenteam met mappen, een MEP-lijst en gedeelde recepten."
+          }
+        },
+        {
+          "id": "brigade",
+          "scherm": "brigade",
+          "heel": true,
+          "klik": "button.btn[onclick*='startWerkvloerPreview']",
+          "nl": {
+            "kop": "Ieder zijn eigen rol",
+            "tekst": "De sous-chef bewerkt (met Pro), de kok bekijkt en rekent om. De werkvloer ziet alleen de recepten van de zaak.",
+            "beeld": "De brigade met een eigenaar, een sous-chef, een kok en een werkvloer-account."
+          }
+        },
+        {
+          "id": "werkvloer",
+          "scherm": "werkvloer",
+          "klik": "#recipes .savour-v13-row[onclick*='demo-mousse']",
+          "nl": {
+            "kop": "Zo ziet de werkvloer het",
+            "tekst": "Je medewerker staat meteen in de juiste recepten. Deze accounts horen bij een jaarabonnement Savour Zakelijk.",
+            "beeld": "De receptenlijst zoals een werkvloer-account die ziet."
+          }
+        },
+        {
+          "id": "werkvloer-recept",
+          "scherm": "werkvloer-recept",
+          "klik": "#werkvloerPreviewBar button",
+          "toon": "#detail .rp-actions",
+          "nl": {
+            "kop": "Alles bekijken, niets veranderen",
+            "tekst": "De knop Bewerken is er niet. Omrekenen, printen en de kookmodus werken wel.",
+            "beeld": "Een recept in een werkvloer-account, zonder de knop Bewerken."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mep",
+      "nl": {
+        "titel": "MEP-lijsten"
+      },
+      "stappen": [
+        {
+          "id": "mep-lijsten",
+          "scherm": "mep-lijsten",
+          "heel": true,
+          "klik": "button[onclick='newMepList()']",
+          "nl": {
+            "kop": "Je mise en place per post",
+            "tekst": "Een lijst maken hoort bij Pro. Afvinken kan iedereen in het team.",
+            "beeld": "Het overzicht van de MEP-lijsten: Garde en Patisserie."
+          }
+        },
+        {
+          "id": "mep-bewerken",
+          "scherm": "mep-bewerken",
+          "klik": ".mep-recipe-link",
+          "toon": ".mep-sec-name",
+          "nl": {
+            "kop": "Het recept zit eraan vast",
+            "tekst": "Wie de mousse moet maken, opent het recept vanaf de lijst.",
+            "beeld": "De MEP-lijst Patisserie bewerken: elk onderdeel heeft een portie en een gekoppeld recept."
+          }
+        },
+        {
+          "id": "mep-couverts",
+          "scherm": "mep-lijst",
+          "klik": ".mep-cover-mini",
+          "toon": ".mep-page-name",
+          "nl": {
+            "kop": "Vul de couverts in",
+            "tekst": "Bij 40 couverts van 80 gram staat er: 3,2 kg mousse.",
+            "beeld": "De MEP-lijst met 40 couverts en per onderdeel de totale hoeveelheid."
+          }
+        },
+        {
+          "id": "mep-afvinken",
+          "scherm": "mep-lijst",
+          "toestel": "telefoon",
+          "klik": "li.st-nodig label",
+          "toon": "li.st-klaar",
+          "nl": {
+            "kop": "Afvinken waar je staat",
+            "tekst": "Je collega’s zien meteen wat klaar is, door wie en hoe laat.",
+            "beeld": "De MEP-lijst op een telefoon; de chocolademousse is afgevinkt door Chef Anna."
+          }
+        },
+        {
+          "id": "mep-printen",
+          "scherm": "mep-lijst",
+          "klik": "button[onclick='printMepList()']",
+          "nl": {
+            "kop": "Liever op papier?",
+            "tekst": "Print dezelfde lijst.",
+            "beeld": "De MEP-lijst met de knop Printen."
+          }
+        },
+        {
+          "id": "mep-print",
+          "scherm": "mep-print",
+          "zoom": 1.6,
+          "klik": "#mepPrint .mep-sheet-sec",
+          "nl": {
+            "kop": "Eén A4 aan de muur",
+            "tekst": "Met hokjes en zonder datum, dus elke dag te gebruiken.",
+            "beeld": "De geprinte MEP-lijst Patisserie op A4."
+          }
+        }
+      ]
+    },
+    {
+      "id": "allergenen",
+      "nl": {
+        "titel": "Allergenen en foodcost"
+      },
+      "stappen": [
+        {
+          "id": "allergenen-menu",
+          "scherm": "allergenen-menu",
+          "klik": ".rp-menu button[onclick='openAllergenCard()']",
+          "nl": {
+            "kop": "Vraag van tafel 12?",
+            "tekst": "De allergenen staan bij het recept. Dat hoort bij Pro.",
+            "beeld": "Het recept Chocolademousse met het menu open, met daarin Allergenenkaart."
+          }
+        },
+        {
+          "id": "allergenenkaart",
+          "scherm": "allergenenkaart",
+          "klik": "#allergenCard .sv-dialog-x",
+          "toon": "#allergenCard table",
+          "nl": {
+            "kop": "Je ziet waar het in zit",
+            "tekst": "Per ingrediënt, voor alle 14 allergenen. Weet Savour iets niet zeker, dan staat er een vraagteken.",
+            "beeld": "De allergenenkaart van Chocolademousse: eieren, soja en melk."
+          }
+        },
+        {
+          "id": "foodcost",
+          "scherm": "foodcost",
+          "klik": ".fc-big",
+          "toon": ".fc-side",
+          "nl": {
+            "kop": "Wat kost dit bord?",
+            "tekst": "Vul je inkoopprijzen in en je ziet kostprijs, adviesprijs en marge. Rekenen met je eigen recepten komt binnenkort.",
+            "beeld": "Foodcost, Snel rekenen: ingrediënten met inkoopprijs en daarnaast het resultaat."
+          }
+        }
+      ]
+    },
+    {
+      "id": "delen",
+      "nl": {
+        "titel": "Printen en delen"
+      },
+      "stappen": [
+        {
+          "id": "print-keuze",
+          "scherm": "print-keuze",
+          "klik": "#printOptions button[type='submit']",
+          "toon": "#printOptions .print-sizes",
+          "nl": {
+            "kop": "Voor de map aan de pass",
+            "tekst": "Print op A4 of A5.",
+            "beeld": "Het printvenster met de keuze A4 of A5."
+          }
+        },
+        {
+          "id": "print-recept",
+          "scherm": "print-recept",
+          "zoom": 1.6,
+          "klik": "#printBundle .print-brand-logo",
+          "nl": {
+            "kop": "Met het logo van je zaak",
+            "tekst": "Printen is gratis; je eigen logo hoort bij Pro.",
+            "beeld": "Het geprinte recept Chocolademousse met een logo bovenaan."
+          }
+        },
+        {
+          "id": "delen",
+          "scherm": "delen",
+          "klik": "#shareModal button[onclick='shareWhatsApp()']",
+          "toon": "#shareLinkState",
+          "nl": {
+            "kop": "Stuur het door",
+            "tekst": "Jij bepaalt hoelang de link werkt.",
+            "beeld": "Het venster Recept delen met een link, de tijd dat hij werkt en knoppen voor WhatsApp, Telegram, SMS en e-mail."
+          }
+        },
+        {
+          "id": "gedeeld",
+          "scherm": "gedeeld-recept",
+          "toestel": "telefoon",
+          "klik": "#detail button[onclick='setRecipeFactor(5)']",
+          "nl": {
+            "kop": "Geen account nodig",
+            "tekst": "De ander ziet het recept en kan het omrekenen, maar niet bewerken.",
+            "beeld": "Het gedeelde recept op een telefoon, zonder account."
+          }
+        }
+      ]
+    }
+  ]
+}
