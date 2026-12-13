@@ -469,7 +469,7 @@ function renderAdminStats() {
       (d.recent_people || [])
         .map(
           v =>
-            `<tr><td>${adminFlag(v.country)}</td><td>${adminFormatDate(v.last)}</td><td>${adminEscape(v.visits)}</td><td>${v.pages.map(adminEscape).join('<br>')}</td><td>${adminEscape(v.platform === 'native_app' ? 'Native app' : v.platform === 'mobile_web' ? 'Mobiel web' : 'Desktop web')}</td><td title="${adminEscape(v.user_agent || '')}">${adminEscape(adminDevice(v.user_agent))}</td><td title="${adminEscape(v.referrer || '')}">${adminEscape(v.source || v.referrer || 'Direct')}</td></tr>`
+            `<tr><td>${adminFlag(v.country)}${adminVisitorAccount(v)}</td><td>${adminFormatDate(v.last)}</td><td>${adminEscape(v.visits)}</td><td>${v.pages.map(adminEscape).join('<br>')}</td><td>${adminEscape(v.platform === 'native_app' ? 'Native app' : v.platform === 'mobile_web' ? 'Mobiel web' : 'Desktop web')}</td><td title="${adminEscape(v.user_agent || '')}">${adminEscape(adminDevice(v.user_agent))}</td><td title="${adminEscape(v.referrer || '')}">${adminEscape(v.source || v.referrer || 'Direct')}</td></tr>`
         )
         .join('') || '<tr><td colspan="7">Nog geen bezoekers.</td></tr>';
   renderAdminHome();
@@ -549,6 +549,15 @@ function adminTime(v) {
   return isNaN(d) || !v ? '' : d.toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' });
 }
 
+// Naam en e-mail van het account bij een bezoeker (api/admin.js, account_id; alleen apparaten die sinds
+// 13 december 2026 inlogden). Leeg als het account onbekend is.
+function adminVisitorAccount(v) {
+  const a = v?.account_id && adminAccounts.find(x => x.id === v.account_id);
+  return a
+    ? `<span class="admin-visitor-account"><b>${adminEscape(a.name || a.email)}</b><small>${adminEscape(a.email || '')}</small></span>`
+    : '';
+}
+
 function adminHomeBars(list, label) {
   if (!list.length) return '<p class="admin-note">Vandaag nog geen bezoekers.</p>';
   const max = Math.max(1, ...list.map(x => x.n));
@@ -577,8 +586,7 @@ function adminHomeOnline(nowAccounts, t) {
 }
 
 // Wie er vandaag was: eerst de accounts (bij naam, uit de accountactiviteit), daarna elke bezoeker van vandaag met
-// land, bron en of het een vaste gebruiker is. Welk account bij welke bezoeker hoort, slaat Savour niet op: de
-// bezoeken zijn anoniem (privacyverklaring, artikel 9).
+// land, bron, of het een vaste gebruiker is en (als bekend) welk account.
 function adminHomeToday(t) {
   const accounts = adminAccounts
     .filter(a => !a.is_admin && a.id !== currentUser?.id && (a.active_now || a.activity?.today))
@@ -602,14 +610,14 @@ function adminHomeToday(t) {
   const rows = (t?.people || [])
     .map(
       p =>
-        `<tr${p.online ? ' class="is-online"' : ''}><td>${adminFlag(p.country)}</td><td>${p.online ? '<span class="admin-active-dot"></span> ' : ''}${adminEscape(adminTime(p.last))}</td><td>${kind(p)}</td><td title="${adminEscape(p.referrer || '')}">${adminEscape(p.source)}<small>${adminEscape(p.source_group)}</small></td><td>${adminEscape(p.visits)}</td><td>${p.pages.map(adminEscape).join('<br>')}</td><td title="${adminEscape(p.user_agent || '')}">${adminEscape(adminDevice(p.user_agent))}</td></tr>`
+        `<tr${p.online ? ' class="is-online"' : ''}><td>${adminFlag(p.country)}</td><td>${p.online ? '<span class="admin-active-dot"></span> ' : ''}${adminEscape(adminTime(p.last))}</td><td>${adminVisitorAccount(p)}${kind(p)}</td><td title="${adminEscape(p.referrer || '')}">${adminEscape(p.source)}<small>${adminEscape(p.source_group)}</small></td><td>${adminEscape(p.visits)}</td><td>${p.pages.map(adminEscape).join('<br>')}</td><td title="${adminEscape(p.user_agent || '')}">${adminEscape(adminDevice(p.user_agent))}</td></tr>`
     )
     .join('');
   return `<section class="admin-panel"><div class="admin-panel-head"><div><div class="admin-kicker">VANDAAG</div><h2>Wie er vandaag was</h2></div><span class="admin-count">${adminEscape(accounts.length)} accounts · ${adminEscape(t?.unique ?? 0)} bezoekers, waarvan ${adminEscape(t?.accounts ?? 0)} met account</span></div>
     <h3 class="admin-subhead">Accounts die Savour vandaag gebruikten</h3>${chips}
     <h3 class="admin-subhead">Alle bezoekers van vandaag</h3>
     <div class="admin-table-wrap" style="max-height:520px;overflow-y:auto"><table class="admin-table"><thead><tr><th>Land</th><th>Laatst</th><th>Wie</th><th>Bron</th><th>Bezoeken</th><th>Pagina's</th><th>Apparaat</th></tr></thead><tbody>${rows || '<tr><td colspan="7">Vandaag nog geen bezoekers.</td></tr>'}</tbody></table></div>
-    <p class="admin-note">Bezoeken zijn anoniem: Savour ziet of een bezoeker een vaste gebruiker is (het apparaat logde eerder in), maar slaat niet op welk account het is. De accounts hierboven komen uit de accountactiviteit. Robots en je eigen apparaten tellen niet mee.</p></section>`;
+    <p class="admin-note">Bij een bezoeker staat het account als dat apparaat sinds 13 december 2026 heeft ingelogd (privacyverklaring artikel 9). Oudere apparaten krijgen een naam zodra die persoon weer inlogt. Robots en je eigen apparaten tellen niet mee.</p></section>`;
 }
 
 // Acties: wat er op je wacht, met een knop naar het tabblad.
@@ -1919,7 +1927,7 @@ function renderAdminNewVisitors(d) {
       (d.new_people || [])
         .map(
           v =>
-            `<tr><td>${adminFlag(v.country)} ${adminFormatDate(v.first)}${v.account === 'aangemeld' ? '<small><span class="admin-badge pro">account gemaakt</span></small>' : ''}${v.visits > 1 ? `<small>${adminEscape(v.visits)} bezoeken</small>` : ''}</td><td title="${adminEscape(v.referrer || '')}">${adminEscape(v.source)}<small>${adminEscape(v.source_group)}</small></td><td>${v.pages.map(adminEscape).join('<br>')}</td><td title="${adminEscape(v.user_agent || '')}">${adminEscape(adminDevice(v.user_agent))}</td></tr>`
+            `<tr><td>${adminFlag(v.country)} ${adminFormatDate(v.first)}${v.account === 'aangemeld' ? `<small><span class="admin-badge pro">account gemaakt</span></small>${adminVisitorAccount(v)}` : ''}${v.visits > 1 ? `<small>${adminEscape(v.visits)} bezoeken</small>` : ''}</td><td title="${adminEscape(v.referrer || '')}">${adminEscape(v.source)}<small>${adminEscape(v.source_group)}</small></td><td>${v.pages.map(adminEscape).join('<br>')}</td><td title="${adminEscape(v.user_agent || '')}">${adminEscape(adminDevice(v.user_agent))}</td></tr>`
         )
         .join('') || '<tr><td colspan="4">Deze week nog geen nieuwe bezoekers.</td></tr>';
 }
