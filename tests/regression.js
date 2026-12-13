@@ -78,6 +78,25 @@
       errors.push(name + ': ' + e.message);
     }
     await wait(120);
+    // Animaties die eindeloos herhalen (de demofilm bovenaan de startpagina) tijdens het meten op hun begin zetten;
+    // andere animaties (inschuiven, vensters) eerst laten afronden, maar nooit langer dan 1,5 s wachten.
+    const loops = document.getAnimations().filter(a => a.effect?.getComputedTiming?.().iterations === Infinity);
+    loops.forEach(a => {
+      a.pause();
+      a.currentTime = 0;
+    });
+    await Promise.race([
+      Promise.all(
+        document
+          .getAnimations()
+          .filter(a => !loops.includes(a))
+          .map(a => a.finished.catch(() => null))
+      ),
+      wait(1500)
+    ]);
+    // Een melding (toast) verdwijnt na 1,8 s: wel of niet in beeld hangt van de snelheid af, dus niet meten.
+    const toastEl = document.getElementById('toast');
+    if (toastEl) toastEl.style.display = 'none';
     const html = capture();
     window.__regression = window.__regression || {};
     window.__regression[name] = html;
@@ -85,7 +104,16 @@
     const css = styleCapture();
     window.__regressionStyle = window.__regressionStyle || {};
     window.__regressionStyle[name] = css;
+    loops.forEach(a => a.play());
     results[name + ' #stijl'] = hash(css) + ':' + css.length;
+  };
+  // Recept openen dat moet bestaan: staat het id niet (meer) in de demo, dan een fout in plaats van stil niets doen
+  // (zo liep de test vanaf november ongemerkt mis toen de demorecepten nieuwe id's kregen).
+  const openExisting = (id, context) => {
+    if (!findRecipe(id)) throw new Error(`demorecept ${id} bestaat niet`);
+    openRecipe(id, context);
+    if (!document.getElementById('detail')?.classList.contains('active'))
+      throw new Error(`recept ${id} ging niet open`);
   };
   // Wacht tot de lettertypen geladen zijn: anders verschillen breedtes en daarmee de opmaakmeting.
   await document.fonts.ready;
@@ -107,9 +135,9 @@
     if (s) s.value = '';
     renderRecipes();
   });
-  await step('09-detail', () => openRecipe('demo-r3'));
+  await step('09-detail', () => openExisting('demo-hollandaise'));
   // Omrekenen zit in het ⋯-menu; de uitkomst staat direct in het recept.
-  await step('10-scale-open', () => openRecipe('demo-r0'));
+  await step('10-scale-open', () => openExisting('demo-beurre'));
   await step('11-scale-calc', () => setRecipeFactor(3));
   await step('12-favorites', () => {
     document.querySelectorAll('.modal.open').forEach(m => m.classList.remove('open'));
@@ -122,7 +150,7 @@
   });
   await step('15-folder-detail', () => openFolder('demo-garde'));
   await step('16-shared', () => openShared('demo-shared'));
-  await step('16b-shared-recipe-of-colleague', () => openRecipe('demo-anna-0', 'shared'));
+  await step('16b-shared-recipe-of-colleague', () => openExisting('demo-anna-brulee', 'shared'));
   await step('16c-back-to-shared', () => openShared('demo-shared'));
   await step('17-shared-manage', () => go('sharedMapManage'));
   await step('18-folder-manage', () => go('folderManage'));
@@ -137,8 +165,8 @@
   await step('25-bulk-select', () => bulkModalSelectAll());
   await step('26-bulk-delete-two', async () => {
     bulkModalClear();
-    bulkSelectedIds.add('demo-r0');
-    bulkSelectedIds.add('demo-r1');
+    bulkSelectedIds.add('demo-marshmallow');
+    bulkSelectedIds.add('demo-kalfsfond');
     // Verwijderen vraagt eerst om bevestiging in het Savour-venster; de test klikt op "Verwijderen".
     const done = deleteBulkModalSelection();
     await wait(50);
