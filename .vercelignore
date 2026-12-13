@@ -1,2 +1,14 @@
 beelden-origineel
 advertenties
+# Werkbestanden: horen niet online (controle 2026-12-10, B1). Lokaal werkt alles gewoon door.
+docs
+supabase
+tools
+tests
+CLAUDE.md
+README.md
+local-server.mjs
+start_savour.bat
+ingredientenlijst-savour.csv
+_tmp-*
+.claude

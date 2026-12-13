@@ -1,9 +1,9 @@
 {
   "git": {
     "deploymentEnabled": {
-      "concepten": false,
-      "desktopmenu": false,
-      "sport": false
+      "**": false,
+      "main": true,
+      "savour-3": true
     }
   },
   "functions": {

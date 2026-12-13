@@ -46,7 +46,9 @@ function recipeRowHtml(r, i, context) {
     title = String(r?.title || ''),
     fav = Array.isArray(favorites) && favorites.includes(r.id);
   return (
-    '<div class="savour-v13-row savour-v27-row" role="button" tabindex="0" onclick="openRecipe(\'' +
+    '<div class="savour-v13-row savour-v27-row' +
+    (isRecipeLocked(r.id) ? ' is-locked' : '') +
+    '" role="button" tabindex="0" onclick="openRecipe(\'' +
     id +
     "','" +
     context +
@@ -61,6 +63,7 @@ function recipeRowHtml(r, i, context) {
     '</span><span class="savour-v13-name">' +
     esc(title) +
     (r.concept ? ' <span class="concept-label">' + esc(t('Concept · nog controleren')) + '</span>' : '') +
+    (isRecipeLocked(r.id) ? ' <span class="concept-label recipe-lock-label">' + esc(t('Op slot')) + '</span>' : '') +
     '</span><button class="savour-v27-favorite" title="' +
     (fav ? 'Verwijder uit favorieten' : 'Toevoegen aan favorieten') +
     '" aria-label="' +

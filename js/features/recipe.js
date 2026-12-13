@@ -47,6 +47,8 @@ function recipeEyebrow(r, own) {
 }
 
 function openRecipe(id, context = 'library') {
+  // Zonder Pro staan recepten boven de 100 op slot (lockedRecipeIds in js/features/pro.js).
+  if (isRecipeLocked(id)) return showRecipeLocked();
   // Alleen vanuit een lijst onthouden (niet als je van het ene recept naar het andere gaat).
   if (!$('detail')?.classList.contains('active')) recipeReturnScroll = window.scrollY;
   currentId = id;

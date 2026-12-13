@@ -167,7 +167,8 @@ function printBrandHtml(brand) {
 }
 
 function printBundleHtml(list, { brand = null, options = {}, title = '' } = {}) {
-  list = uniqueRecipes(list);
+  // Recepten die zonder Pro op slot staan, gaan niet mee (lockedRecipeIds in js/features/pro.js).
+  list = uniqueRecipes(list).filter(r => !isRecipeLocked(r.id));
   const top = printBrandHtml(brand);
   const day = new Date().toLocaleDateString(currentLanguage === 'nl' ? 'nl-NL' : currentLanguage, {
     day: 'numeric',
