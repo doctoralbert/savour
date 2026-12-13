@@ -395,7 +395,7 @@ async function appSessionExpired() {
 
 // Herkomst van het account voor /admin (api/admin.js, accountSource): één keer per account per browser de
 // anonieme bezoekers-id meesturen. De server bewaart alleen het label (bijv. "Google"), niet de bezoeken,
-// en onthoudt dat deze id bij een account hoort (api/admin.js, markAccountDevice), niet bij welk.
+// en onthoudt bij welk account deze id hoort (api/admin.js, markAccountDevice; privacyverklaring artikel 9).
 async function sendAccountSource() {
   if (!currentUser || demoMode || !navigator.onLine || /^(localhost|127\.)/.test(location.hostname)) return;
   const visitor = (() => {
@@ -407,10 +407,11 @@ async function sendAccountSource() {
   })();
   if (!visitor) return;
   // Twee meldingen, elk één keer per account per browser: hoe het account Savour vond, en dat dit apparaat bij
-  // een account hoort (zodat /admin echt nieuwe bezoekers apart telt; niet bij welk account).
+  // dit account hoort (zodat /admin echt nieuwe bezoekers apart telt en bij een bezoeker de naam ziet).
+  // 'savour_device2_': sinds 2026-12-13 bewaart de server ook het account, dus elke browser meldt zich één keer opnieuw.
   for (const [action, doneKey] of [
     ['herkomst', 'savour_source_sent_' + currentUser.id],
-    ['apparaat', 'savour_device_sent_' + currentUser.id]
+    ['apparaat', 'savour_device2_sent_' + currentUser.id]
   ]) {
     try {
       if (localStorage.getItem(doneKey)) continue;

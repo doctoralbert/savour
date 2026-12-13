@@ -1676,3 +1676,15 @@ body.savour-light .admin-chip b {
     font-size: 34px;
   }
 }
+
+/* Beheer: account bij een bezoeker (naam met e-mail eronder). */
+.admin-visitor-account {
+  display: flex;
+  flex-direction: column;
+  margin: 4px 0;
+  color: #e8ca8d;
+  line-height: 1.3;
+}
+.admin-visitor-account small {
+  color: #8a948f;
+}

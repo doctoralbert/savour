@@ -324,12 +324,20 @@ async function accountSource(user, visitor) {
 // Apparaten van accounts: om echt nieuwe bezoekers te tellen. De app meldt één keer per account per browser de
 // anonieme bezoekers-id. Bewaard wordt alleen de id met "bestaand" (het account bestond al vóór het eerste bezoek
 // van dit apparaat: een vaste gebruiker op een ander apparaat) of "aangemeld" (deze bezoeker maakte hier zijn
-// account). Niet bij welk account: de bezoeken blijven los van het account (zie de privacyverklaring).
+// account). Sinds 2026-12-13 ook bij welk account (u), zodat het beheer bij een bezoeker de naam ziet (op verzoek
+// van de eigenaar; privacyverklaring artikel 9 aangepast). Een apparaat dat al bekend was, krijgt het account erbij.
 const ACCOUNT_DEVICES = 'account_devices';
 async function markAccountDevice(user, visitor) {
   if (!/^[0-9a-f-]{36}$/i.test(String(visitor || ''))) return { ok: false };
   const list = await settingList(ACCOUNT_DEVICES);
-  if (list.some(d => d.v === visitor)) return { ok: true };
+  const known = list.find(d => d.v === visitor);
+  if (known) {
+    if (known.u !== user.id) {
+      known.u = user.id;
+      await saveSettingList(ACCOUNT_DEVICES, list);
+    }
+    return { ok: true };
+  }
   const first = await select(
     'site_visits',
     `select=visited_at&visitor_id=eq.${visitor}&order=visited_at.asc&limit=1`
@@ -337,7 +345,10 @@ async function markAccountDevice(user, visitor) {
   // Geen bezoek bekend (bijv. alleen de app geopend): dan telt dit apparaat ook niet als nieuwe bezoeker.
   const firstAt = Date.parse(first?.[0]?.visited_at || '') || Date.now();
   const existing = Date.parse(user.created_at) < firstAt - 3600000;
-  await saveSettingList(ACCOUNT_DEVICES, [{ v: visitor, e: existing ? 1 : 0 }, ...list].slice(0, 20000));
+  await saveSettingList(
+    ACCOUNT_DEVICES,
+    [{ v: visitor, e: existing ? 1 : 0, u: user.id }, ...list].slice(0, 20000)
+  );
   return { ok: true };
 }
 
@@ -459,6 +470,8 @@ async function visitorStats(ownIds = [], accountDevices = []) {
   const own = new Set(ownIds);
   // Apparaat van een account: 1 = vaste gebruiker (telt niet als nieuw), 0 = maakte hier zijn account.
   const deviceOf = new Map(accountDevices.map(d => [d.v, d.e]));
+  // Bij welk account een apparaat hoort (alleen apparaten die sinds 2026-12-13 inlogden).
+  const userOf = new Map(accountDevices.filter(d => d.u).map(d => [d.v, d.u]));
   const all = await allVisits();
   const bots = crawlerIds(all);
   for (const id of staleBrowserIds(all)) bots.add(id);
@@ -490,7 +503,8 @@ async function visitorStats(ownIds = [], accountDevices = []) {
         user_agent: v.user_agent,
         platform: platformOf(v),
         country: v.country || '',
-        account: deviceOf.has(id) ? (deviceOf.get(id) ? 'bestaand' : 'aangemeld') : ''
+        account: deviceOf.has(id) ? (deviceOf.get(id) ? 'bestaand' : 'aangemeld') : '',
+        account_id: userOf.get(id) || ''
       };
       people.set(id, p);
     }
@@ -600,6 +614,7 @@ async function visitorStats(ownIds = [], accountDevices = []) {
         user_agent: p.user_agent,
         platform: p.platform,
         account: p.account,
+        account_id: p.account_id,
         first_visit: amsterdamDay(p.first) === today,
         online: Date.parse(p.last) > tenMinutes
       }))
@@ -2654,7 +2669,7 @@ export default async function handler(req, res) {
   // Geen (geldige) inlog-sleutel is iets anders dan geen beheerder: de pagina ververst dan zelf de sessie.
   if (!user) return res.status(401).json({ error: 'Sessie verlopen. Log opnieuw in.' });
   // Voor elk ingelogd account (geen beheerder nodig): herkomst één keer vastleggen.
-  // Voor elk ingelogd account: dit apparaat hoort bij een account (markAccountDevice), zonder te bewaren bij welk.
+  // Voor elk ingelogd account: dit apparaat hoort bij dit account (markAccountDevice).
   if (req.body?.action === 'apparaat') {
     if (!hasServiceRole()) return res.status(200).json({ ok: false });
     try {
