@@ -187,28 +187,21 @@ const ROOT = new URL('../', import.meta.url);
 // dag. Eenmalig gespreid tussen de echte eerste blogdag (22 oktober 2026) en 23 november 2026, in dezelfde volgorde
 // en nooit vóór de echte start. Vastgelegd in tools/blog-datums.json, zodat de datums niet opnieuw verschuiven als er
 // een artikel bijkomt. Nieuwe artikelen krijgen gewoon hun eigen datum (en komen op verschillende dagen online).
+// 2026-12-13 (controle B6, op verzoek van de eigenaar): opnieuw gespreid, nu alle artikelen tussen 22 oktober en de
+// dag van het spreiden, met zoveel mogelijk dagen ertussen en nooit twee op één dag. Opnieuw spreiden (alleen als de
+// eigenaar dat vraagt): BLOG_RESPREAD=1 node tools/build-seo.mjs.
 {
   const file = new URL('tools/blog-datums.json', ROOT);
+  const today =
+    process.env.BLOG_TODAY || new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Amsterdam' }).format(new Date());
   let map = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
-  if (!map) {
-    const start = Date.UTC(2026, 9, 22);
-    const end = Date.UTC(2026, 10, 23);
-    const days = (end - start) / 86400000;
-    const order = POSTS.map((p, i) => ({ p, i })).sort((a, b) => a.p.date.localeCompare(b.p.date) || b.i - a.i);
-    map = {};
-    // Gelijk verdeeld, maar nooit vroeger dan de echte datum van het artikel.
-    order.forEach(({ p }, k) => {
-      const day = Math.round((k * days) / (order.length - 1));
-      const spread = new Date(start + day * 86400000).toISOString().slice(0, 10);
-      map[p.en.slug] = spread < p.date ? p.date : spread;
-    });
+  if (!map || process.env.BLOG_RESPREAD) {
+    map = spreadBlogDates(POSTS, map || {}, '2026-10-22', today);
     fs.writeFileSync(file, JSON.stringify(map, null, 2) + '\n', 'utf8');
   }
   for (const p of POSTS) if (map[p.en.slug]) p.date = map[p.en.slug];
   // Ingepland: een artikel met een datum na vandaag (Amsterdam) komt nog niet op de site. Testen of covers maken vóór
   // die dag: BLOG_TODAY=2026-11-24 node tools/build-seo.mjs (daarna gewoon opnieuw bouwen zonder BLOG_TODAY).
-  const today =
-    process.env.BLOG_TODAY || new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Amsterdam' }).format(new Date());
   for (let i = POSTS.length - 1; i >= 0; i--)
     if (POSTS[i].date > today) {
       console.log(`Ingepland, nog niet gepubliceerd: ${POSTS[i].nl.slug} (${POSTS[i].date})`);
@@ -822,6 +815,41 @@ const EXPERT = {
     subject: 'Question pour un expert'
   }
 };
+// Spreidt de blogartikelen (tot en met `end`) over de dagen van `start` tot en met `end`: zelfde volgorde als nu,
+// zo gelijk mogelijk verdeeld, met zo groot mogelijke vaste afstand en nooit vroeger dan de echte datum van een
+// artikel (p.date uit de bron). Artikelen die nog ingepland staan (na `end`) houden hun eigen datum.
+function spreadBlogDates(posts, oldMap, start, end) {
+  const DAY = 86400000;
+  const toDay = s => Math.round(Date.parse(s + 'T00:00:00Z') / DAY);
+  const toDate = d => new Date(d * DAY).toISOString().slice(0, 10);
+  const s0 = toDay(start);
+  const e0 = toDay(end);
+  const live = posts
+    .map((p, i) => ({ p, i, real: Math.max(toDay(p.date), s0), now: oldMap[p.en.slug] || p.date }))
+    .filter(x => x.p.date <= end)
+    .sort((a, b) => a.now.localeCompare(b.now) || a.real - b.real || b.i - a.i);
+  const n = live.length;
+  const map = {};
+  for (const p of posts) if (p.date > end && oldMap[p.en.slug]) map[p.en.slug] = oldMap[p.en.slug];
+  if (!n) return map;
+  // Probeer de grootste afstand g: gelijk verdeeld als doel, maar nooit vóór de echte datum of te dicht op de vorige.
+  const tryGap = g => {
+    const days = [];
+    for (let k = 0; k < n; k++) {
+      const target = n === 1 ? s0 : s0 + Math.round((k * (e0 - s0)) / (n - 1));
+      const d = Math.max(target, live[k].real, k ? days[k - 1] + g : s0);
+      if (d > e0) return null;
+      days.push(d);
+    }
+    return days;
+  };
+  let best = null;
+  for (let g = Math.max(1, Math.floor((e0 - s0) / Math.max(1, n - 1))); g >= 1 && !best; g--) best = tryGap(g);
+  if (!best) throw new Error('Blogdatums: te veel artikelen voor het aantal dagen.');
+  live.forEach((x, k) => (map[x.p.en.slug] = toDate(best[k])));
+  return map;
+}
+
 function expertDialog(lang) {
   const e = EXPERT[lang];
   return `<div class="svc-dialog" id="expertDialog" hidden><div class="svc-dialog-box" role="dialog" aria-modal="true" aria-labelledby="expertDialogTitle"><button type="button" class="svc-dialog-close" data-svc-close aria-label="${esc(UI[lang].close)}">×</button><h2 id="expertDialogTitle">${esc(e.btn)}</h2><p class="svc-dialog-note">${esc(e.note)}</p>${contactForm(lang, e.subject)}</div></div>`;
