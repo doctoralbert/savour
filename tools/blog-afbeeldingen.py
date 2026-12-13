@@ -317,6 +317,7 @@ ONDERWERP = {
     'allergenen-regels-horeca': ('allergen', ['Regels', 'Rules', 'Vorschriften', 'Normativa', 'Réglementation']),
     'gratis-foodcost-calculator': ('calc', ['Gratis calculator', 'Free calculator', 'Kostenloser Rechner', 'Calculadora gratis', 'Calculateur gratuit']),
     'recepten-omrekenen-omrekentabel': ('scale', ['Omrekentabel', 'Conversion chart', 'Umrechnungstabelle', 'Tabla de conversión', 'Tableau de conversion']),
+    'rondleiding-door-savour': ('route', ['Rondleiding', 'Tour', 'Rundgang', 'Recorrido', 'Visite']),
     'receptuurblad-voorbeeld': ('doc', ['Receptuurblad', 'Recipe card', 'Rezepturblatt', 'Hoja de receta', 'Fiche recette']),
     'mep-lijsten-in-savour': ('check', ['MEP-lijsten', 'Prep lists', 'MEP-Listen', 'Listas MEP', 'Listes MEP']),
     'savour-voor-bartenders': ('wave', ['Bar', 'Bar', 'Bar', 'Bar', 'Bar']),
@@ -376,14 +377,20 @@ COVER_PHOTOS_FILE = os.path.join(ROOT, 'tools', 'blog-covers.json')
 COVER_PHOTOS = json.load(open(COVER_PHOTOS_FILE, encoding='utf-8')) if os.path.exists(COVER_PHOTOS_FILE) else {}
 
 
+# Waar het onderwerp van links naar rechts zit (0 tot 1), alleen voor foto's waar het midden van de foto leeg is.
+FOCUS_X = {'assets/keuken/page-app.jpg': 0.94}
+# Origineel zonder keurmerk, als dat anders half in de uitsnede valt (het logo staat al op de kaart).
+ORIGINEEL = {'assets/keuken/page-app.jpg': 'beelden-origineel/keuken/page-app.jpg'}
+
+
 def round_photo(path, pos, r):
     """Vierkante uitsnede van de foto rond het brandpunt (zoals object-position op de site), op cirkelmaat."""
-    src = Image.open(os.path.join(ROOT, path)).convert('RGB')
+    src = Image.open(os.path.join(ROOT, ORIGINEEL.get(path, path))).convert('RGB')
     w, h = src.size
     side = min(w, h)
     m = re.search(r'(\d+)%', pos.split()[-1]) if pos else None
     fy = int(m.group(1)) / 100 if m else 0.5
-    left = (w - side) // 2
+    left = int((w - side) * FOCUS_X.get(path, 0.5))
     top = int((h - side) * fy)
     crop = src.crop((left, top, left + side, top + side))
     # Iets donkerder, zodat de foto rustig naast de titel staat.
@@ -441,14 +448,14 @@ def cover(key, lang, title):
 
 def rect_photo(path, pos, w, h):
     """Uitsnede van de foto op maat w x h rond het brandpunt (zoals object-position op de site)."""
-    src = Image.open(os.path.join(ROOT, path)).convert('RGB')
+    src = Image.open(os.path.join(ROOT, ORIGINEEL.get(path, path))).convert('RGB')
     sw, sh = src.size
     scale = max(w * S / sw, h * S / sh)
     src = src.resize((round(sw * scale), round(sh * scale)), Image.LANCZOS)
     sw, sh = src.size
     m = re.search(r'(\d+)%', pos.split()[-1]) if pos else None
     fy = int(m.group(1)) / 100 if m else 0.5
-    left = (sw - w * S) // 2
+    left = int((sw - w * S) * FOCUS_X.get(path, 0.5))
     top = int((sh - h * S) * fy)
     crop = src.crop((left, top, left + w * S, top + h * S))
     return Image.blend(crop, Image.new('RGB', crop.size, DEEP), 0.1)
