@@ -2,9 +2,10 @@
 //
 //   npm run rondleiding              alles
 //   npm run rondleiding importeren   alleen dit hoofdstuk
+//   npm run rondleiding en           alleen deze taal (mag samen: npm run rondleiding en importeren)
 //
 // Start zelf de lokale server en een onzichtbare Chrome (of Edge), opent de demo op computer- en telefoonformaat
-// en schrijft rondleiding/schermen/<taal>/. Stappen: rondleiding/stappen.json. Schermen: tools/rondleiding/schermen.mjs.
+// en schrijft rondleiding/schermen/<taal>/ (alle vijf de talen). Stappen: rondleiding/stappen.json. Schermen: tools/rondleiding/schermen.mjs.
 // Staat een klikplek niet (zichtbaar) op het scherm, dan stopt het script met een melding en blijft alles zoals het was.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -13,12 +14,12 @@ import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { zipSync, strToU8 } from 'fflate';
-import { SCHERMEN, WORD } from './rondleiding/schermen.mjs';
+import { schermenVoor } from './rondleiding/schermen.mjs';
+import { TALEN } from './rondleiding/paginas.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const TAAL = 'nl';
-const UIT = path.join(ROOT, 'rondleiding', 'schermen', TAAL);
-const MAX_MB = 5;
+const map = taal => path.join(ROOT, 'rondleiding', 'schermen', taal);
+const MAX_MB = 5; // per taal: een bezoeker laadt alleen zijn eigen taal
 const APPARATEN = {
   computer: { width: 1280, height: 800, deviceScaleFactor: 1.5, mobile: false },
   telefoon: { width: 390, height: 844, deviceScaleFactor: 2, mobile: true }
@@ -39,8 +40,8 @@ const papier = breed => {
 const slaap = ms => new Promise(r => setTimeout(r, ms));
 const voor = (waarde, apparaat) => (waarde && typeof waarde === 'object' ? waarde[apparaat] : waarde);
 
-// Een klein, echt Word-bestand maken van WORD.regels.
-function wordBase64() {
+// Een klein, echt Word-bestand maken van de regels in schermen.mjs.
+function wordBase64(regels) {
   const xml = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const p = r =>
     Array.isArray(r)
@@ -64,9 +65,7 @@ function wordBase64() {
       'word/styles.xml': strToU8(
         `${kop}<w:styles ${w}><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/></w:style></w:styles>`
       ),
-      'word/document.xml': strToU8(
-        `${kop}<w:document ${w}><w:body>${WORD.regels.map(p).join('')}</w:body></w:document>`
-      )
+      'word/document.xml': strToU8(`${kop}<w:document ${w}><w:body>${regels.map(p).join('')}</w:body></w:document>`)
     })
   ).toString('base64');
 }
@@ -121,8 +120,11 @@ const browser = [
 ].find(f => f && fs.existsSync(f));
 if (!browser) throw new Error('Chrome of Edge niet gevonden. Zet het pad in de omgevingsvariabele CHROME.');
 
-const { hoofdstukken } = JSON.parse(fs.readFileSync(path.join(ROOT, 'rondleiding', 'stappen.json'), 'utf8'));
-const alleen = process.argv[2];
+const teksten = JSON.parse(fs.readFileSync(path.join(ROOT, 'rondleiding', 'stappen.json'), 'utf8'));
+const { hoofdstukken } = teksten;
+const keuzes = process.argv.slice(2);
+const talen = TALEN.some(t => keuzes.includes(t)) ? TALEN.filter(t => keuzes.includes(t)) : TALEN;
+const alleen = keuzes.find(k => !TALEN.includes(k));
 if (alleen && !hoofdstukken.some(h => h.id === alleen)) throw new Error(`Hoofdstuk "${alleen}" bestaat niet.`);
 const alleStappen = hoofdstukken.flatMap(h => h.stappen.map(s => ({ ...s, hoofdstuk: h.id })));
 const stappen = alleStappen.filter(s => !alleen || s.hoofdstuk === alleen);
@@ -150,8 +152,7 @@ const chrome = spawn(
 );
 
 const fouten = [];
-const beelden = new Map();
-const posities = {};
+const perTaal = {};
 try {
   const basis = `http://127.0.0.1:${POORT}`;
   await probeer(async () => (await fetch(`${basis}/robots.txt`)).ok, 20, 'De lokale server starten');
@@ -176,37 +177,43 @@ try {
   await cdp.stuur('Network.enable');
   // Nooit iets meetellen of wegschrijven tijdens het vastleggen.
   await cdp.stuur('Network.setBlockedURLs', { urls: ['*/rest/v1/site_visits*', '*/auth/v1/*', '*/api/*'] });
-  await cdp.stuur('Page.addScriptToEvaluateOnNewDocument', {
-    source: `try {
+  for (const TAAL of talen) {
+    const { SCHERMEN, WORD } = schermenVoor(TAAL);
+    const beelden = new Map();
+    const posities = {};
+    perTaal[TAAL] = { beelden, posities };
+    console.log(`\n${TAAL}`);
+    const { identifier } = await cdp.stuur('Page.addScriptToEvaluateOnNewDocument', {
+      source: `try {
       localStorage.setItem('savour_intern', '1');
       localStorage.setItem('savour_lang', '${TAAL}');
       // Alleen laten zien wat er ook op savour.page staat (foodcostTestOn).
       localStorage.setItem('savour_foodcost_live', '1');
     } catch (_) {}`
-  });
+    });
 
-  const word = wordBase64();
-  for (const [apparaat, maat] of Object.entries(APPARATEN)) {
-    posities[apparaat] = {};
-    await cdp.stuur('Emulation.setDeviceMetricsOverride', maat);
-    await cdp.stuur('Emulation.setTouchEmulationEnabled', { enabled: maat.mobile });
-    // Een stap met toestel "telefoon" is ook op de computer een telefoonscherm: geen computerbeeld nodig.
-    const hier = stappen.filter(s => apparaat === 'telefoon' || s.toestel !== 'telefoon');
-    for (const naam of [...new Set(hier.map(s => s.scherm))]) {
-      const scherm = SCHERMEN[naam];
-      if (!scherm) throw new Error(`Scherm "${naam}" staat niet in tools/rondleiding/schermen.mjs.`);
-      try {
-        await cdp.stuur('Emulation.setEmulatedMedia', { media: scherm.print ? 'print' : 'screen' });
-        await cdp.stuur('Page.navigate', { url: `${basis}/?demo=1&intern&s=${naam}` });
-        await probeer(
-          () =>
-            inPagina(
-              `return typeof demoMode !== 'undefined' && demoMode && !!document.querySelector('#recipeGrid > *') && document.readyState === 'complete' && performance.getEntriesByType('navigation')[0].name.includes('s=${naam}')`
-            ).catch(() => false),
-          25,
-          'De demo openen'
-        );
-        await inPagina(`
+    const word = wordBase64(WORD.regels);
+    for (const [apparaat, maat] of Object.entries(APPARATEN)) {
+      posities[apparaat] = {};
+      await cdp.stuur('Emulation.setDeviceMetricsOverride', maat);
+      await cdp.stuur('Emulation.setTouchEmulationEnabled', { enabled: maat.mobile });
+      // Een stap met toestel "telefoon" is ook op de computer een telefoonscherm: geen computerbeeld nodig.
+      const hier = stappen.filter(s => apparaat === 'telefoon' || s.toestel !== 'telefoon');
+      for (const naam of [...new Set(hier.map(s => s.scherm))]) {
+        const scherm = SCHERMEN[naam];
+        if (!scherm) throw new Error(`Scherm "${naam}" staat niet in tools/rondleiding/schermen.mjs.`);
+        try {
+          await cdp.stuur('Emulation.setEmulatedMedia', { media: scherm.print ? 'print' : 'screen' });
+          await cdp.stuur('Page.navigate', { url: `${basis}/?demo=1&intern&s=${TAAL}-${naam}` });
+          await probeer(
+            () =>
+              inPagina(
+                `return typeof demoMode !== 'undefined' && demoMode && !!document.querySelector('#recipeGrid > *') && document.readyState === 'complete' && performance.getEntriesByType('navigation')[0].name.includes('s=${TAAL}-${naam}')`
+              ).catch(() => false),
+            25,
+            'De demo openen'
+          );
+          await inPagina(`
           window.wacht = ms => new Promise(r => setTimeout(r, ms));
           window.wordBestand = async () => new File(
             [Uint8Array.from(atob('${word}'), c => c.charCodeAt(0))], ${JSON.stringify(WORD.naam)},
@@ -229,8 +236,8 @@ try {
           await Promise.race([wacht(3000), Promise.all([...document.images].map(i => i.decode().catch(() => {})))]);
           await wacht(300);
         `);
-        for (const stap of hier.filter(s => s.scherm === naam)) {
-          const plek = await inPagina(`
+          for (const stap of hier.filter(s => s.scherm === naam)) {
+            const plek = await inPagina(`
             const W = innerWidth, H = innerHeight;
             const vak = sel => {
               const el = [...document.querySelectorAll(sel)].find(x => x.getClientRects().length);
@@ -251,43 +258,46 @@ try {
             const toon = ${JSON.stringify(voor(stap.toon, apparaat) || '')};
             return { klik: klik.v, ...(toon ? { toon: vak(toon).v } : {}) };
           `);
-          posities[apparaat][stap.id] = plek;
+            posities[apparaat][stap.id] = plek;
+          }
+          const { data } = await cdp.stuur('Page.captureScreenshot', { format: 'webp', quality: 78 });
+          const beeld = Buffer.from(data, 'base64');
+          beelden.set(`${apparaat}/${naam}.webp`, beeld);
+          const v = createHash('sha1').update(beeld).digest('hex').slice(0, 8);
+          for (const stap of hier.filter(s => s.scherm === naam))
+            posities[apparaat][stap.id].beeld = `${apparaat}/${naam}.webp?v=${v}`;
+          console.log(`  ${apparaat.padEnd(9)} ${naam.padEnd(20)} ${Math.round(beeld.length / 1024)} kB`);
+        } catch (e) {
+          fouten.push(`${TAAL} · ${apparaat} · ${naam}: ${e.message}`);
+          console.log(`  ${apparaat.padEnd(9)} ${naam.padEnd(20)} MISLUKT: ${e.message}`);
         }
-        const { data } = await cdp.stuur('Page.captureScreenshot', { format: 'webp', quality: 78 });
-        const beeld = Buffer.from(data, 'base64');
-        beelden.set(`${apparaat}/${naam}.webp`, beeld);
-        const v = createHash('sha1').update(beeld).digest('hex').slice(0, 8);
-        for (const stap of hier.filter(s => s.scherm === naam))
-          posities[apparaat][stap.id].beeld = `${apparaat}/${naam}.webp?v=${v}`;
-        console.log(`  ${apparaat.padEnd(9)} ${naam.padEnd(20)} ${Math.round(beeld.length / 1024)} kB`);
-      } catch (e) {
-        fouten.push(`${apparaat} · ${naam}: ${e.message}`);
-        console.log(`  ${apparaat.padEnd(9)} ${naam.padEnd(20)} MISLUKT: ${e.message}`);
       }
     }
-  }
 
-  // De deelafbeelding (WhatsApp, mail) uit tools/rondleiding/deel.html, met de verse schermen.
-  if (!fouten.length) {
-    const deel = fs
-      .readFileSync(path.join(ROOT, 'tools', 'rondleiding', 'deel.html'), 'utf8')
-      .replace(/\{\{(\w+)\/([\w-]+)\}\}/g, (_, a, n) => {
-        const b = beelden.get(`${a}/${n}.webp`) || fs.readFileSync(path.join(UIT, a, `${n}.webp`));
-        return `data:image/webp;base64,${b.toString('base64')}`;
+    // De deelafbeelding (WhatsApp, mail) uit tools/rondleiding/deel.html, met de verse schermen.
+    if (!fouten.length) {
+      const deel = fs
+        .readFileSync(path.join(ROOT, 'tools', 'rondleiding', 'deel.html'), 'utf8')
+        .replace(/\{\{(\w+)\}\}/g, (_, k) => (k === 'taal' ? TAAL : teksten[TAAL].pagina[k]))
+        .replace(/\{\{(\w+)\/([\w-]+)\}\}/g, (_, a, n) => {
+          const b = beelden.get(`${a}/${n}.webp`) || fs.readFileSync(path.join(map(TAAL), a, `${n}.webp`));
+          return `data:image/webp;base64,${b.toString('base64')}`;
+        });
+      const bestand = path.join(profiel, 'deel.html');
+      fs.writeFileSync(bestand, deel);
+      await cdp.stuur('Emulation.setDeviceMetricsOverride', {
+        width: 1200,
+        height: 630,
+        deviceScaleFactor: 1,
+        mobile: false
       });
-    const map = path.join(profiel, 'deel.html');
-    fs.writeFileSync(map, deel);
-    await cdp.stuur('Emulation.setDeviceMetricsOverride', {
-      width: 1200,
-      height: 630,
-      deviceScaleFactor: 1,
-      mobile: false
-    });
-    await cdp.stuur('Page.navigate', { url: 'file:///' + map.replace(/\\/g, '/') });
-    await slaap(800);
-    await inPagina('await document.fonts.ready; await Promise.all([...document.images].map(i => i.decode()));');
-    const { data } = await cdp.stuur('Page.captureScreenshot', { format: 'jpeg', quality: 84 });
-    beelden.set('../../deel.jpg', Buffer.from(data, 'base64'));
+      await cdp.stuur('Page.navigate', { url: 'file:///' + bestand.replace(/\\/g, '/') });
+      await slaap(800);
+      await inPagina('await document.fonts.ready; await Promise.all([...document.images].map(i => i.decode()));');
+      const { data } = await cdp.stuur('Page.captureScreenshot', { format: 'jpeg', quality: 84 });
+      beelden.set('deel.jpg', Buffer.from(data, 'base64'));
+    }
+    await cdp.stuur('Page.removeScriptToEvaluateOnNewDocument', { identifier });
   }
   await cdp.stuur('Browser.close').catch(() => {});
 } finally {
@@ -305,30 +315,33 @@ if (fouten.length) {
 }
 
 // Pas nu wegschrijven: of alles klopt, of er verandert niets.
-const bestand = path.join(UIT, 'posities.json');
-const oud = fs.existsSync(bestand) ? JSON.parse(fs.readFileSync(bestand, 'utf8')) : {};
-const nieuw = {};
-for (const [a, maat] of Object.entries(APPARATEN)) {
-  const samen = { ...oud[a]?.stappen, ...posities[a] };
-  nieuw[a] = {
-    maat: [maat.width, maat.height],
-    stappen: Object.fromEntries(alleStappen.filter(s => samen[s.id]).map(s => [s.id, samen[s.id]]))
-  };
-  fs.mkdirSync(path.join(UIT, a), { recursive: true });
+for (const [TAAL, { beelden, posities }] of Object.entries(perTaal)) {
+  const UIT = map(TAAL);
+  const bestand = path.join(UIT, 'posities.json');
+  const oud = fs.existsSync(bestand) ? JSON.parse(fs.readFileSync(bestand, 'utf8')) : {};
+  const nieuw = {};
+  for (const [a, maat] of Object.entries(APPARATEN)) {
+    const samen = { ...oud[a]?.stappen, ...posities[a] };
+    nieuw[a] = {
+      maat: [maat.width, maat.height],
+      stappen: Object.fromEntries(alleStappen.filter(s => samen[s.id]).map(s => [s.id, samen[s.id]]))
+    };
+    fs.mkdirSync(path.join(UIT, a), { recursive: true });
+  }
+  for (const [naam, beeld] of beelden) fs.writeFileSync(path.join(UIT, naam), beeld);
+  fs.writeFileSync(bestand, JSON.stringify(nieuw) + '\n');
+  // Schermen die geen stap meer gebruikt opruimen.
+  const nodig = new Set(alleStappen.map(s => `${s.scherm}.webp`));
+  let totaal = fs.statSync(path.join(UIT, 'deel.jpg')).size;
+  for (const a of Object.keys(APPARATEN))
+    for (const f of fs.readdirSync(path.join(UIT, a)))
+      if (nodig.has(f)) totaal += fs.statSync(path.join(UIT, a, f)).size;
+      else fs.unlinkSync(path.join(UIT, a, f));
+  const mb = totaal / 1048576;
+  console.log(`${TAAL} klaar: ${beelden.size} beelden, samen ${mb.toFixed(2)} MB (hooguit ${MAX_MB}).`);
+  if (mb > MAX_MB) {
+    console.error('Te groot: verlaag de kwaliteit in tools/rondleiding-vastleggen.mjs.');
+    process.exitCode = 1;
+  }
 }
-for (const [naam, beeld] of beelden) fs.writeFileSync(path.join(UIT, naam), beeld);
-fs.writeFileSync(bestand, JSON.stringify(nieuw) + '\n');
-// Schermen die geen stap meer gebruikt opruimen.
-const nodig = new Set(alleStappen.map(s => `${s.scherm}.webp`));
-let totaal = fs.statSync(path.join(UIT, '..', '..', 'deel.jpg')).size;
-for (const a of Object.keys(APPARATEN))
-  for (const f of fs.readdirSync(path.join(UIT, a)))
-    if (nodig.has(f)) totaal += fs.statSync(path.join(UIT, a, f)).size;
-    else fs.unlinkSync(path.join(UIT, a, f));
-const mb = totaal / 1048576;
-console.log(`\nKlaar: ${beelden.size} beelden, samen ${mb.toFixed(2)} MB (hooguit ${MAX_MB}).`);
-if (mb > MAX_MB) {
-  console.error('Te groot: verlaag de kwaliteit in tools/rondleiding-vastleggen.mjs.');
-  process.exit(1);
-}
-process.exit(0);
+process.exit();

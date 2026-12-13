@@ -1,6 +1,9 @@
 // Franse vertalingen, naast tools/vertalingen.mjs: Nederlandse brontekst → Frans.
 // Nieuwe interfacetekst? Zet hier ook de Franse regel; node tools/build-i18n.mjs meldt wat ontbreekt.
 export const stringsFr = {
+  '＋ Nieuwe MEP-lijst': '＋ Nouvelle liste MEP',
+  '＋ Medewerker aanmaken': '＋ Créer un employé',
+  'Log in': 'Connexion',
   'Je betaling voor Savour Pro is niet gelukt': 'Ton paiement pour Savour Pro n’a pas abouti',
   'Betaal vandaag nog, anders gaat Savour Pro op pauze tot de betaling rond is.':
     'Paie encore aujourd’hui, sinon Savour Pro sera mis en pause jusqu’à ce que le paiement soit réglé.',
@@ -3323,6 +3326,7 @@ export const patternsFr = {
   '^Geen recept gevonden met “(.+)”\\.$': 'Aucune recette trouvée avec « $1 ».',
   '^(\\d+) couverts$': '$1 couverts',
   '^Met couverts en hoeveelheden: (.+)$': 'Avec couverts et quantités : $1',
+  '^(\\d+) van (\\d+) klaar · vandaag$': '$1 sur $2 prêts · aujourd’hui',
   '^(\\d+) van (\\d+) klaar$': '$1 sur $2 prêts',
   '^(\\d+) op voorraad$': '$1 en stock',
   '^(\\d+) bezig$': '$1 en cours',

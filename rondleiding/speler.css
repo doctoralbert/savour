@@ -132,6 +132,23 @@ button {
   font-size: 15px;
   font-weight: 600;
 }
+/* Taalkeuze onder het startscherm */
+.rl-talen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin-top: 40px;
+}
+.rl-talen a {
+  padding: 10px 0;
+  color: var(--inkt-2);
+  font-size: 15px;
+  text-decoration: none;
+}
+.rl-talen a:hover,
+.rl-talen a[aria-current] {
+  color: var(--goud);
+}
 .rl-inhoud {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));

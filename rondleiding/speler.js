@@ -11,6 +11,11 @@
   const venster = $('venster');
 
   toonBedrijf();
+  // Andere taal: de bedrijfsnaam en het onderwerp gaan mee.
+  $('talen').onclick = e => {
+    const a = e.target.closest('a');
+    if (a) a.href = a.pathname + location.search + location.hash;
+  };
   let data, posities;
   try {
     [data, posities] = await Promise.all([haal('/rondleiding/stappen.json'), haal(MAP + 'posities.json')]);
@@ -150,7 +155,7 @@
   function tel(deel) {
     if (geteld.has(deel)) return;
     geteld.add(deel);
-    window.savourTelBezoek?.(`/rondleiding/${deel}`);
+    window.savourTelBezoek?.(`${woord.pad}/${deel}`);
   }
 
   function menu(open) {

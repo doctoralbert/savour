@@ -1,13 +1,12 @@
 <!doctype html>
-<!-- Rondleiding van Savour: doorklikbare demo met vastgelegde schermen. Teksten: stappen.json. Schermen vernieuwen:
-     npm run rondleiding. Uitleg: tools/rondleiding/LEESMIJ.md. Andere taal: deze pagina vertaald met een eigen
-     lang, en per stap een blok met die taalcode in stappen.json. -->
+<!-- Gemaakt door tools/rondleiding/paginas.mjs uit tools/rondleiding/pagina.html en rondleiding/stappen.json. Niet met
+     de hand aanpassen. Uitleg: tools/rondleiding/LEESMIJ.md. -->
 <html lang="nl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Rondleiding door Savour</title>
-<meta name="description" content="Klik zelf door Savour: van losse kladjes en Word-bestanden naar één receptenboek voor je hele keuken. Geen account nodig.">
+<meta name="description" content="Klik zelf door Savour: van losse kladjes naar één receptenboek voor je hele keuken. Geen account nodig.">
 <meta name="robots" content="noindex">
 <!-- De bedrijfsnaam uit ?voor= gaat nooit als verwijzer mee naar een andere pagina (en dus ook niet in de telling). -->
 <meta name="referrer" content="origin">
@@ -17,7 +16,7 @@
 <meta property="og:title" content="Rondleiding door Savour">
 <meta property="og:description" content="Klik zelf door Savour: van losse kladjes naar één receptenboek voor je hele keuken. Geen account nodig.">
 <meta property="og:url" content="https://savour.page/rondleiding">
-<meta property="og:image" content="https://savour.page/rondleiding/deel.jpg">
+<meta property="og:image" content="https://savour.page/rondleiding/schermen/nl/deel.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Savour op een computer en een telefoon">
@@ -29,10 +28,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display&display=swap" rel="stylesheet">
 <link rel="preload" as="fetch" href="/rondleiding/stappen.json" crossorigin>
 <link rel="preload" as="fetch" href="/rondleiding/schermen/nl/posities.json" crossorigin>
-<link rel="stylesheet" href="/rondleiding/speler.css?v=15593ae851">
-<script src="/js/country.js?v=15593ae851" defer></script>
-<script src="/js/site.js?v=15593ae851" defer></script>
-<script src="/rondleiding/speler.js?v=15593ae851" defer></script>
+<link rel="stylesheet" href="/rondleiding/speler.css?v=86936938f5">
+<script src="/js/country.js?v=86936938f5" defer></script>
+<script src="/js/site.js?v=86936938f5" defer></script>
+<script src="/rondleiding/speler.js?v=86936938f5" defer></script>
 </head>
 <body>
 <main class="rl-blad" id="start">
@@ -44,6 +43,7 @@
     <div class="rl-knoppen"><button type="button" class="rl-knop goud" id="begin">Start de rondleiding</button><span class="rl-duur" id="duur" hidden></span></div>
     <h2>Dit ga je zien</h2>
     <ol class="rl-inhoud" id="inhoud"></ol>
+    <nav class="rl-talen" id="talen" aria-label="Taal"><a href="/rondleiding" lang="nl" hreflang="nl" aria-current="page">Nederlands</a><a href="/en/tour" lang="en" hreflang="en">English</a><a href="/de/rundgang" lang="de" hreflang="de">Deutsch</a><a href="/es/recorrido" lang="es" hreflang="es">Español</a><a href="/fr/visite" lang="fr" hreflang="fr">Français</a></nav>
   </div>
 </main>
 

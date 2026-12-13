@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 import { strings, patterns } from './vertalingen.mjs';
+import { maakPaginas as maakRondleiding } from './rondleiding/paginas.mjs';
 import { UI, KLADJE, FEATURES, AUDIENCES, STORY, HOME, POSTS } from './site-content.mjs';
 import { EXTRA_LANGS } from './site-content-extra.mjs';
 import { KLADJE_REAL } from './site-kladje.mjs';
@@ -2624,6 +2625,9 @@ const HOME_META = {
     fs.writeFileSync(new URL('site/admin/index.html', ROOT), x, 'utf8');
   }
 }
+
+// ---- Rondleiding (/rondleiding en per taal): eigen sjabloon, niet in de sitemap ----
+maakRondleiding();
 
 // ---- Versienummer op CSS en JS ----
 // Elke wijziging in css/ of js/ geeft een ander nummer (?v=...) in index.html en alle pagina's. Zo haalt de

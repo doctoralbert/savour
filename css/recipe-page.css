@@ -1856,4 +1856,16 @@ body.guest-recipe .guest-bar {
     font-size: 17px;
     letter-spacing: 0.18em;
   }
+  /* Langere knoppen (Frans: "Commencer gratuitement") passen dan ook naast het logo. */
+  body.guest-recipe .guest-bar {
+    gap: var(--sv-space-2);
+  }
+  html:lang(fr) body.guest-recipe #appShell #guestBar .btn {
+    padding: 0 8px !important;
+    font-size: 12px !important;
+  }
+  html:lang(fr) body.guest-recipe .guest-brand {
+    font-size: 15px;
+    letter-spacing: 0.1em;
+  }
 }

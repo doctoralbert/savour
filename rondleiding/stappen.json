@@ -1,19 +1,197 @@
 {
   "uitleg": "Teksten en volgorde van de rondleiding. Kop en tekst mag je vrij aanpassen; dat is meteen goed. Verander je scherm, klik of toon (of de volgorde van schermen), draai dan: npm run rondleiding. Uitleg: tools/rondleiding/LEESMIJ.md",
   "nl": {
+    "pad": "/rondleiding",
     "duur": "3 tot 4 minuten",
     "duurtekst": "Duurt ongeveer {duur}.",
     "stap": "Stap {n} van {totaal}",
     "klik": "Klik hier",
     "vorige": "Vorige stap",
     "volgende": "Volgende stap",
-    "laadfout": "Dit scherm kon niet worden geladen. Controleer je verbinding en probeer het opnieuw."
+    "laadfout": "Dit scherm kon niet worden geladen. Controleer je verbinding en probeer het opnieuw.",
+    "pagina": {
+      "titel": "Rondleiding door Savour",
+      "beschrijving": "Klik zelf door Savour: van losse kladjes naar één receptenboek voor je hele keuken. Geen account nodig.",
+      "deelkop": "Klik zelf door Savour",
+      "deeltekst": "Van losse kladjes naar één receptenboek voor je hele keuken.",
+      "deelbeeld": "Savour op een computer en een telefoon",
+      "voor": "Rondleiding voor",
+      "kop": "Van losse kladjes naar één receptenboek voor je hele keuken",
+      "inleiding": "Klik zelf door Savour en zie wat het voor jouw keuken doet. Je hebt geen account nodig.",
+      "start": "Start de rondleiding",
+      "inhoud": "Dit ga je zien",
+      "hoofdstukken": "Hoofdstukken",
+      "voortgang": "Voortgang",
+      "taal": "Taal",
+      "eindkop": "Eén receptenboek waar je hele keuken op kan rekenen",
+      "einde": [
+        ["Je recepten op één plek.", "Uit Word, Excel, PDF of van een kladje, en jij keurt ze goed."],
+        ["Klaar voor de keuken.", "Zoeken, omrekenen, afvinken en printen, op elk apparaat."],
+        ["Samen met je team.", "Iedereen ziet dezelfde recepten; jij bepaalt wie ze kan aanpassen."]
+      ],
+      "contact": "Neem contact op",
+      "demo": "Probeer de demo",
+      "opnieuw": "Rondleiding opnieuw bekijken",
+      "zonderjs": "Voor de rondleiding is JavaScript nodig. Je kunt ons ook mailen: contact@savour.page."
+    }
+  },
+  "en": {
+    "pad": "/en/tour",
+    "duur": "3 to 4 minutes",
+    "duurtekst": "Takes about {duur}.",
+    "stap": "Step {n} of {totaal}",
+    "klik": "Click here",
+    "vorige": "Previous step",
+    "volgende": "Next step",
+    "laadfout": "This screen could not be loaded. Check your connection and try again.",
+    "pagina": {
+      "titel": "A tour of Savour",
+      "beschrijving": "Click through Savour yourself: from loose notes to one recipe book for your whole kitchen. No account needed.",
+      "deelkop": "Click through Savour yourself",
+      "deeltekst": "From loose notes to one recipe book for your whole kitchen.",
+      "deelbeeld": "Savour on a computer and a phone",
+      "voor": "Tour for",
+      "kop": "From loose notes to one recipe book for your whole kitchen",
+      "inleiding": "Click through Savour yourself and see what it does for your kitchen. You don’t need an account.",
+      "start": "Start the tour",
+      "inhoud": "What you will see",
+      "hoofdstukken": "Chapters",
+      "voortgang": "Progress",
+      "taal": "Language",
+      "eindkop": "One recipe book your whole kitchen can count on",
+      "einde": [
+        ["Your recipes in one place.", "From Word, Excel, PDF or a handwritten note, and you approve them."],
+        ["Ready for the kitchen.", "Search, scale, tick off and print, on any device."],
+        ["Together with your team.", "Everyone sees the same recipes; you decide who can change them."]
+      ],
+      "contact": "Get in touch",
+      "demo": "Try the demo",
+      "opnieuw": "Watch the tour again",
+      "zonderjs": "The tour needs JavaScript. You can also email us: contact@savour.page."
+    }
+  },
+  "de": {
+    "pad": "/de/rundgang",
+    "duur": "3 bis 4 Minuten",
+    "duurtekst": "Dauert etwa {duur}.",
+    "stap": "Schritt {n} von {totaal}",
+    "klik": "Hier klicken",
+    "vorige": "Vorheriger Schritt",
+    "volgende": "Nächster Schritt",
+    "laadfout": "Dieser Bildschirm konnte nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.",
+    "pagina": {
+      "titel": "Rundgang durch Savour",
+      "beschrijving": "Klick dich selbst durch Savour: von losen Zetteln zu einem Rezeptbuch für deine ganze Küche. Ohne Konto.",
+      "deelkop": "Klick dich selbst durch Savour",
+      "deeltekst": "Von losen Zetteln zu einem Rezeptbuch für deine ganze Küche.",
+      "deelbeeld": "Savour auf einem Computer und einem Handy",
+      "voor": "Rundgang für",
+      "kop": "Von losen Zetteln zu einem Rezeptbuch für deine ganze Küche",
+      "inleiding": "Klick dich selbst durch Savour und sieh, was es für deine Küche tut. Du brauchst kein Konto.",
+      "start": "Rundgang starten",
+      "inhoud": "Das siehst du",
+      "hoofdstukken": "Kapitel",
+      "voortgang": "Fortschritt",
+      "taal": "Sprache",
+      "eindkop": "Ein Rezeptbuch, auf das deine ganze Küche zählen kann",
+      "einde": [
+        ["Deine Rezepte an einem Ort.", "Aus Word, Excel, PDF oder von einem Zettel, und du gibst sie frei."],
+        ["Bereit für die Küche.", "Suchen, umrechnen, abhaken und drucken, auf jedem Gerät."],
+        ["Zusammen mit deinem Team.", "Alle sehen dieselben Rezepte; du bestimmst, wer sie ändern darf."]
+      ],
+      "contact": "Kontakt aufnehmen",
+      "demo": "Demo ausprobieren",
+      "opnieuw": "Rundgang noch einmal ansehen",
+      "zonderjs": "Für den Rundgang wird JavaScript benötigt. Du kannst uns auch mailen: contact@savour.page."
+    }
+  },
+  "es": {
+    "pad": "/es/recorrido",
+    "duur": "de 3 a 4 minutos",
+    "duurtekst": "Dura {duur}.",
+    "stap": "Paso {n} de {totaal}",
+    "klik": "Haz clic aquí",
+    "vorige": "Paso anterior",
+    "volgende": "Paso siguiente",
+    "laadfout": "No se ha podido cargar esta pantalla. Comprueba tu conexión e inténtalo de nuevo.",
+    "pagina": {
+      "titel": "Recorrido por Savour",
+      "beschrijving": "Recorre Savour tú mismo: de notas sueltas a un solo recetario para toda tu cocina. Sin cuenta.",
+      "deelkop": "Recorre Savour tú mismo",
+      "deeltekst": "De notas sueltas a un solo recetario para toda tu cocina.",
+      "deelbeeld": "Savour en un ordenador y un teléfono",
+      "voor": "Recorrido para",
+      "kop": "De notas sueltas a un solo recetario para toda tu cocina",
+      "inleiding": "Recorre Savour tú mismo y mira lo que hace por tu cocina. No necesitas una cuenta.",
+      "start": "Empezar el recorrido",
+      "inhoud": "Lo que vas a ver",
+      "hoofdstukken": "Capítulos",
+      "voortgang": "Progreso",
+      "taal": "Idioma",
+      "eindkop": "Un recetario con el que puede contar toda tu cocina",
+      "einde": [
+        ["Tus recetas en un solo lugar.", "Desde Word, Excel, PDF o una nota a mano, y tú las apruebas."],
+        ["Listas para la cocina.", "Busca, escala, marca e imprime, en cualquier dispositivo."],
+        ["Junto con tu equipo.", "Todos ven las mismas recetas; tú decides quién puede cambiarlas."]
+      ],
+      "contact": "Ponte en contacto",
+      "demo": "Probar la demo",
+      "opnieuw": "Volver a ver el recorrido",
+      "zonderjs": "El recorrido necesita JavaScript. También puedes escribirnos: contact@savour.page."
+    }
+  },
+  "fr": {
+    "pad": "/fr/visite",
+    "duur": "3 à 4 minutes",
+    "duurtekst": "Dure environ {duur}.",
+    "stap": "Étape {n} sur {totaal}",
+    "klik": "Clique ici",
+    "vorige": "Étape précédente",
+    "volgende": "Étape suivante",
+    "laadfout": "Cet écran n’a pas pu être chargé. Vérifie ta connexion et réessaie.",
+    "pagina": {
+      "titel": "Visite de Savour",
+      "beschrijving": "Parcours Savour toi-même : des notes éparses à un seul livre de recettes pour toute ta cuisine. Sans compte.",
+      "deelkop": "Parcours Savour toi-même",
+      "deeltekst": "Des notes éparses à un seul livre de recettes pour toute ta cuisine.",
+      "deelbeeld": "Savour sur un ordinateur et un téléphone",
+      "voor": "Visite pour",
+      "kop": "Des notes éparses à un seul livre de recettes pour toute ta cuisine",
+      "inleiding": "Parcours Savour toi-même et vois ce qu’il apporte à ta cuisine. Tu n’as pas besoin de compte.",
+      "start": "Commencer la visite",
+      "inhoud": "Ce que tu vas voir",
+      "hoofdstukken": "Chapitres",
+      "voortgang": "Progression",
+      "taal": "Langue",
+      "eindkop": "Un livre de recettes sur lequel toute ta cuisine peut compter",
+      "einde": [
+        ["Tes recettes au même endroit.", "Depuis Word, Excel, PDF ou une note manuscrite, et c’est toi qui valides."],
+        ["Prêt pour la cuisine.", "Rechercher, convertir, cocher et imprimer, sur tous les appareils."],
+        ["Avec ton équipe.", "Tout le monde voit les mêmes recettes ; tu décides qui peut les modifier."]
+      ],
+      "contact": "Nous contacter",
+      "demo": "Essayer la démo",
+      "opnieuw": "Revoir la visite",
+      "zonderjs": "La visite a besoin de JavaScript. Tu peux aussi nous écrire : contact@savour.page."
+    }
   },
   "hoofdstukken": [
     {
       "id": "importeren",
       "nl": {
         "titel": "Importeren"
+      },
+      "en": {
+        "titel": "Importing"
+      },
+      "de": {
+        "titel": "Importieren"
+      },
+      "es": {
+        "titel": "Importar"
+      },
+      "fr": {
+        "titel": "Importer"
       },
       "stappen": [
         {
@@ -28,6 +206,26 @@
             "kop": "Alles op één plek",
             "tekst": "Hier komen al je recepten bij elkaar. We beginnen met wat nu nog in Word staat.",
             "beeld": "Savour met de lijst Alle recepten."
+          },
+          "en": {
+            "kop": "Everything in one place",
+            "tekst": "All your recipes come together here. We start with what is still in Word.",
+            "beeld": "Savour with the All recipes list."
+          },
+          "de": {
+            "kop": "Alles an einem Ort",
+            "tekst": "Hier kommen alle deine Rezepte zusammen. Wir beginnen mit dem, was jetzt noch in Word steht.",
+            "beeld": "Savour mit der Liste Alle Rezepte."
+          },
+          "es": {
+            "kop": "Todo en un solo lugar",
+            "tekst": "Aquí se reúnen todas tus recetas. Empezamos con lo que ahora está en Word.",
+            "beeld": "Savour con la lista Todas las recetas."
+          },
+          "fr": {
+            "kop": "Tout au même endroit",
+            "tekst": "Toutes tes recettes sont réunies ici. On commence par ce qui est encore dans Word.",
+            "beeld": "Savour avec la liste Toutes les recettes."
           }
         },
         {
@@ -38,6 +236,26 @@
             "kop": "Neem mee wat je al hebt",
             "tekst": "Word, Excel en digitale PDF’s leest Savour gratis. Er mogen honderden recepten in één document staan.",
             "beeld": "Recept importeren, met een keuze uit Word, PDF, Excel, foto’s en andere bronnen."
+          },
+          "en": {
+            "kop": "Bring what you already have",
+            "tekst": "Savour reads Word, Excel and digital PDFs for free. One document can hold hundreds of recipes.",
+            "beeld": "Import recipe, with a choice of Word, PDF, Excel, photos and other sources."
+          },
+          "de": {
+            "kop": "Nimm mit, was du schon hast",
+            "tekst": "Word, Excel und digitale PDFs liest Savour kostenlos. In einem Dokument dürfen Hunderte Rezepte stehen.",
+            "beeld": "Rezept importieren, mit Auswahl aus Word, PDF, Excel, Fotos und anderen Quellen."
+          },
+          "es": {
+            "kop": "Trae lo que ya tienes",
+            "tekst": "Savour lee gratis Word, Excel y PDF digitales. Un solo documento puede tener cientos de recetas.",
+            "beeld": "Importar receta, con opciones de Word, PDF, Excel, fotos y otras fuentes."
+          },
+          "fr": {
+            "kop": "Apporte ce que tu as déjà",
+            "tekst": "Savour lit gratuitement Word, Excel et les PDF numériques. Un seul document peut contenir des centaines de recettes.",
+            "beeld": "Importer une recette, avec le choix entre Word, PDF, Excel, photos et autres sources."
           }
         },
         {
@@ -49,6 +267,26 @@
             "kop": "Savour verzint niets",
             "tekst": "In je bestand ontbreekt de hoeveelheid peterselie. Savour vraagt het jou in plaats van te gokken.",
             "beeld": "Controlescherm van het recept Chimichurri, met de melding dat bij bladpeterselie de hoeveelheid ontbreekt."
+          },
+          "en": {
+            "kop": "Savour makes nothing up",
+            "tekst": "The amount of parsley is missing from your file. Savour asks you instead of guessing.",
+            "beeld": "Check screen for the Chimichurri recipe, noting that the amount of parsley is missing."
+          },
+          "de": {
+            "kop": "Savour erfindet nichts",
+            "tekst": "In deiner Datei fehlt die Menge Petersilie. Savour fragt dich, statt zu raten.",
+            "beeld": "Prüfansicht des Rezepts Chimichurri mit dem Hinweis, dass die Menge Petersilie fehlt."
+          },
+          "es": {
+            "kop": "Savour no se inventa nada",
+            "tekst": "En tu archivo falta la cantidad de perejil. Savour te pregunta en vez de adivinar.",
+            "beeld": "Pantalla de revisión de la receta Chimichurri, con el aviso de que falta la cantidad de perejil."
+          },
+          "fr": {
+            "kop": "Savour n’invente rien",
+            "tekst": "La quantité de persil manque dans ton fichier. Savour te la demande au lieu de deviner.",
+            "beeld": "Écran de vérification de la recette Chimichurri, signalant qu’il manque la quantité de persil."
           }
         },
         {
@@ -60,6 +298,26 @@
             "kop": "Jij keurt het goed",
             "tekst": "Je ziet wat er gelezen is en past aan wat niet klopt. Tot je het goedkeurt, blijft het een concept.",
             "beeld": "Controlescherm waarin alles duidelijk gelezen is, met de knop Alles goedkeuren."
+          },
+          "en": {
+            "kop": "You approve it",
+            "tekst": "You see what was read and fix what isn’t right. Until you approve it, it stays a draft.",
+            "beeld": "Check screen where everything was read clearly, with the Approve all button."
+          },
+          "de": {
+            "kop": "Du gibst es frei",
+            "tekst": "Du siehst, was gelesen wurde, und korrigierst, was nicht stimmt. Bis du es freigibst, bleibt es ein Entwurf.",
+            "beeld": "Prüfansicht, in der alles klar gelesen wurde, mit der Schaltfläche Alle freigeben."
+          },
+          "es": {
+            "kop": "Tú lo apruebas",
+            "tekst": "Ves lo que se ha leído y corriges lo que no está bien. Hasta que lo apruebes, sigue siendo un borrador.",
+            "beeld": "Pantalla de revisión con todo leído con claridad y el botón Aprobar todo."
+          },
+          "fr": {
+            "kop": "C’est toi qui valides",
+            "tekst": "Tu vois ce qui a été lu et tu corriges ce qui ne va pas. Tant que tu n’as pas validé, cela reste un brouillon.",
+            "beeld": "Écran de vérification où tout a été lu clairement, avec le bouton Tout valider."
           }
         },
         {
@@ -70,6 +328,26 @@
             "kop": "En dat kladje?",
             "tekst": "Maak een foto van je handgeschreven recept. De AI leest het uit; dat hoort bij Savour Pro.",
             "beeld": "Recept importeren, met de keuze Foto maken met je camera."
+          },
+          "en": {
+            "kop": "And that scribbled note?",
+            "tekst": "Take a photo of your handwritten recipe. The AI reads it for you; that is part of Savour Pro.",
+            "beeld": "Import recipe, with the option to take a photo with your camera."
+          },
+          "de": {
+            "kop": "Und der Zettel?",
+            "tekst": "Mach ein Foto von deinem handgeschriebenen Rezept. Die KI liest es aus; das gehört zu Savour Pro.",
+            "beeld": "Rezept importieren, mit der Auswahl, ein Foto mit der Kamera aufzunehmen."
+          },
+          "es": {
+            "kop": "¿Y esa nota a mano?",
+            "tekst": "Haz una foto de tu receta manuscrita. La IA la lee por ti; eso forma parte de Savour Pro.",
+            "beeld": "Importar receta, con la opción de hacer una foto con la cámara."
+          },
+          "fr": {
+            "kop": "Et cette note griffonnée ?",
+            "tekst": "Prends en photo ta recette manuscrite. L’IA la lit pour toi ; cela fait partie de Savour Pro.",
+            "beeld": "Importer une recette, avec l’option de prendre une photo avec l’appareil."
           }
         },
         {
@@ -81,6 +359,26 @@
             "kop": "Leg het naast je foto",
             "tekst": "Staat er een 8 of een 6? Wat de AI niet zeker kon lezen, is gemarkeerd. Jij kijkt het na en keurt het goed.",
             "beeld": "Foto van een handgeschreven kladje met daaronder wat de AI heeft gelezen en de markering 8 eieren of 6 eieren."
+          },
+          "en": {
+            "kop": "Check it against your photo",
+            "tekst": "Is that an 8 or a 6? What the AI couldn’t read for certain is marked; this note is Dutch, and Savour never translates your recipe.",
+            "beeld": "Photo of a handwritten Dutch note with what the AI read below it, and the mark 8 or 6 eggs."
+          },
+          "de": {
+            "kop": "Leg es neben dein Foto",
+            "tekst": "Steht da eine 8 oder eine 6? Was die KI nicht sicher lesen konnte, ist markiert; dieser Zettel ist niederländisch, denn Savour übersetzt dein Rezept nie.",
+            "beeld": "Foto eines handgeschriebenen niederländischen Zettels, darunter was die KI gelesen hat, mit der Markierung 8 oder 6 Eier."
+          },
+          "es": {
+            "kop": "Compáralo con tu foto",
+            "tekst": "¿Pone un 8 o un 6? Lo que la IA no pudo leer con seguridad queda marcado; esta nota está en neerlandés, y Savour nunca traduce tu receta.",
+            "beeld": "Foto de una nota manuscrita en neerlandés, debajo lo que leyó la IA, con la marca de 8 o 6 huevos."
+          },
+          "fr": {
+            "kop": "Compare avec ta photo",
+            "tekst": "C’est un 8 ou un 6 ? Ce que l’IA n’a pas pu lire avec certitude est signalé ; cette note est en néerlandais, et Savour ne traduit jamais ta recette.",
+            "beeld": "Photo d’une note manuscrite en néerlandais, avec en dessous ce que l’IA a lu et le doute 8 ou 6 œufs."
           }
         }
       ]
@@ -89,6 +387,18 @@
       "id": "terugvinden",
       "nl": {
         "titel": "Terugvinden"
+      },
+      "en": {
+        "titel": "Finding recipes"
+      },
+      "de": {
+        "titel": "Wiederfinden"
+      },
+      "es": {
+        "titel": "Encontrar"
+      },
+      "fr": {
+        "titel": "Retrouver"
       },
       "stappen": [
         {
@@ -100,6 +410,26 @@
             "kop": "Zoek op wat je weet",
             "tekst": "Een naam of een ingrediënt is genoeg.",
             "beeld": "Alle recepten, met het zoekveld bovenaan."
+          },
+          "en": {
+            "kop": "Search for what you know",
+            "tekst": "A name or an ingredient is enough.",
+            "beeld": "All recipes, with the search field at the top."
+          },
+          "de": {
+            "kop": "Such, was du weißt",
+            "tekst": "Ein Name oder eine Zutat reicht.",
+            "beeld": "Alle Rezepte, mit dem Suchfeld oben."
+          },
+          "es": {
+            "kop": "Busca por lo que sabes",
+            "tekst": "Basta con un nombre o un ingrediente.",
+            "beeld": "Todas las recetas, con el buscador arriba."
+          },
+          "fr": {
+            "kop": "Cherche ce que tu connais",
+            "tekst": "Un nom ou un ingrédient suffit.",
+            "beeld": "Toutes les recettes, avec le champ de recherche en haut."
           }
         },
         {
@@ -114,6 +444,26 @@
             "kop": "Ook op ingrediënt",
             "tekst": "Op ‘citroen’ staat de hollandaise erbij, want daar zit citroensap in. Je kunt ook via je mappen kijken.",
             "beeld": "De zoekresultaten voor citroen: Citroengel, Hollandaise en Karnemelkijs."
+          },
+          "en": {
+            "kop": "By ingredient too",
+            "tekst": "Search ‘lemon’ and the hollandaise is there too, because it contains lemon juice. You can also look through your folders.",
+            "beeld": "The search results for lemon: Lemon gel, Hollandaise and Buttermilk ice cream."
+          },
+          "de": {
+            "kop": "Auch nach Zutat",
+            "tekst": "Bei „Zitrone“ ist auch die Hollandaise dabei, denn sie enthält Zitronensaft. Du kannst auch über deine Ordner suchen.",
+            "beeld": "Die Suchergebnisse für Zitrone: Zitronengel, Sauce hollandaise und Buttermilcheis."
+          },
+          "es": {
+            "kop": "También por ingrediente",
+            "tekst": "Con «limón» sale también la holandesa, porque lleva zumo de limón. También puedes mirar por carpetas.",
+            "beeld": "Los resultados de limón: Gel de limón, Salsa holandesa y Helado de suero de mantequilla."
+          },
+          "fr": {
+            "kop": "Par ingrédient aussi",
+            "tekst": "Avec « citron », la hollandaise apparaît aussi, car elle contient du jus de citron. Tu peux aussi passer par tes dossiers.",
+            "beeld": "Les résultats pour citron : Gel de citron, Sauce hollandaise et Glace au lait ribot."
           }
         },
         {
@@ -124,6 +474,26 @@
             "kop": "Mappen zoals jij werkt",
             "tekst": "Bijvoorbeeld per post. Zo heeft elke partie zijn eigen recepten bij de hand.",
             "beeld": "De map Patisserie met zeven recepten, waaronder Chocolademousse."
+          },
+          "en": {
+            "kop": "Folders the way you work",
+            "tekst": "One per station, for example. That way every section has its own recipes at hand.",
+            "beeld": "The Patisserie folder with seven recipes, including Chocolate mousse."
+          },
+          "de": {
+            "kop": "Ordner, wie du arbeitest",
+            "tekst": "Zum Beispiel pro Posten. So hat jeder Posten seine eigenen Rezepte zur Hand.",
+            "beeld": "Der Ordner Patisserie mit sieben Rezepten, darunter Mousse au Chocolat."
+          },
+          "es": {
+            "kop": "Carpetas a tu manera",
+            "tekst": "Por ejemplo, una por partida. Así cada partida tiene a mano sus propias recetas.",
+            "beeld": "La carpeta Patisserie con siete recetas, entre ellas Mousse de chocolate."
+          },
+          "fr": {
+            "kop": "Des dossiers à ta façon",
+            "tekst": "Par poste, par exemple. Chaque partie a ainsi ses propres recettes sous la main.",
+            "beeld": "Le dossier Patisserie avec sept recettes, dont la Mousse au chocolat."
           }
         }
       ]
@@ -132,6 +502,18 @@
       "id": "keuken",
       "nl": {
         "titel": "In de keuken"
+      },
+      "en": {
+        "titel": "In the kitchen"
+      },
+      "de": {
+        "titel": "In der Küche"
+      },
+      "es": {
+        "titel": "En la cocina"
+      },
+      "fr": {
+        "titel": "En cuisine"
       },
       "stappen": [
         {
@@ -143,6 +525,26 @@
             "kop": "Van 8 naar 40 personen",
             "tekst": "Eén klik en Savour rekent de hoeveelheden om.",
             "beeld": "Het recept Chocolademousse voor 8 personen, met knoppen om te omrekenen."
+          },
+          "en": {
+            "kop": "From 8 to 40 portions",
+            "tekst": "One click and Savour scales the quantities.",
+            "beeld": "The Chocolate mousse recipe for 8 portions, with scaling buttons."
+          },
+          "de": {
+            "kop": "Von 8 auf 40 Personen",
+            "tekst": "Ein Klick und Savour rechnet die Mengen um.",
+            "beeld": "Das Rezept Mousse au Chocolat für 8 Personen, mit Tasten zum Umrechnen."
+          },
+          "es": {
+            "kop": "De 8 a 40 personas",
+            "tekst": "Un clic y Savour recalcula las cantidades.",
+            "beeld": "La receta Mousse de chocolate para 8 personas, con botones para escalar."
+          },
+          "fr": {
+            "kop": "De 8 à 40 personnes",
+            "tekst": "Un clic et Savour convertit les quantités.",
+            "beeld": "La recette Mousse au chocolat pour 8 personnes, avec des boutons de conversion."
           }
         },
         {
@@ -154,6 +556,26 @@
             "kop": "Zonder rekenfouten",
             "tekst": "200 gram chocolade wordt 1000 gram. Met ‘Origineel’ ga je terug.",
             "beeld": "Hetzelfde recept voor 40 personen, met alle ingrediënten keer vijf."
+          },
+          "en": {
+            "kop": "No maths mistakes",
+            "tekst": "200 grams of chocolate becomes 1000 grams. ‘Original’ takes you back.",
+            "beeld": "The same recipe for 40 portions, with every ingredient times five."
+          },
+          "de": {
+            "kop": "Ohne Rechenfehler",
+            "tekst": "Aus 200 Gramm Schokolade werden 1000 Gramm. Mit „Original“ gehst du zurück.",
+            "beeld": "Dasselbe Rezept für 40 Personen, mit allen Zutaten mal fünf."
+          },
+          "es": {
+            "kop": "Sin errores de cálculo",
+            "tekst": "200 gramos de chocolate pasan a ser 1000. Con «Original» vuelves atrás.",
+            "beeld": "La misma receta para 40 personas, con todos los ingredientes por cinco."
+          },
+          "fr": {
+            "kop": "Sans erreur de calcul",
+            "tekst": "200 grammes de chocolat deviennent 1000 grammes. « Original » te ramène au départ.",
+            "beeld": "La même recette pour 40 personnes, avec tous les ingrédients multipliés par cinq."
           }
         },
         {
@@ -164,6 +586,26 @@
             "kop": "Leesbaar vanaf de werkbank",
             "tekst": "Grote tekst, zonder menu’s. Vink af wat je hebt afgewogen.",
             "beeld": "De kookmodus: ingrediënten en bereiding in grote letters."
+          },
+          "en": {
+            "kop": "Readable from your bench",
+            "tekst": "Large text, no menus. Tick off what you have weighed.",
+            "beeld": "Cooking mode: ingredients and method in large letters."
+          },
+          "de": {
+            "kop": "Lesbar vom Arbeitstisch aus",
+            "tekst": "Große Schrift, ohne Menüs. Hake ab, was du abgewogen hast.",
+            "beeld": "Der Kochmodus: Zutaten und Zubereitung in großer Schrift."
+          },
+          "es": {
+            "kop": "Se lee desde tu mesa de trabajo",
+            "tekst": "Letra grande, sin menús. Marca lo que ya has pesado.",
+            "beeld": "El modo cocina: ingredientes y elaboración en letra grande."
+          },
+          "fr": {
+            "kop": "Lisible depuis ton plan de travail",
+            "tekst": "Grands caractères, sans menus. Coche ce que tu as pesé.",
+            "beeld": "Le mode cuisine : ingrédients et préparation en grands caractères."
           }
         }
       ]
@@ -172,6 +614,18 @@
       "id": "samenwerken",
       "nl": {
         "titel": "Samenwerken"
+      },
+      "en": {
+        "titel": "Working together"
+      },
+      "de": {
+        "titel": "Zusammenarbeiten"
+      },
+      "es": {
+        "titel": "En equipo"
+      },
+      "fr": {
+        "titel": "En équipe"
       },
       "stappen": [
         {
@@ -183,6 +637,26 @@
             "kop": "Eén receptenboek voor de hele keuken",
             "tekst": "Pas je een recept aan, dan ziet iedereen de nieuwe versie. Een team maken hoort bij Pro; meekijken is gratis.",
             "beeld": "Een keukenteam met mappen, een MEP-lijst en gedeelde recepten."
+          },
+          "en": {
+            "kop": "One recipe book for the whole kitchen",
+            "tekst": "Change a recipe and everyone sees the new version. Creating a team is part of Pro; viewing along is free.",
+            "beeld": "A kitchen team with folders, a prep list and shared recipes."
+          },
+          "de": {
+            "kop": "Ein Rezeptbuch für die ganze Küche",
+            "tekst": "Änderst du ein Rezept, sehen alle die neue Version. Ein Team anlegen gehört zu Pro; mitlesen ist kostenlos.",
+            "beeld": "Ein Küchenteam mit Ordnern, einer MEP-Liste und geteilten Rezepten."
+          },
+          "es": {
+            "kop": "Un recetario para toda la cocina",
+            "tekst": "Si cambias una receta, todos ven la nueva versión. Crear un equipo es de Pro; consultarlo es gratis.",
+            "beeld": "Un equipo de cocina con carpetas, una lista MEP y recetas compartidas."
+          },
+          "fr": {
+            "kop": "Un livre de recettes pour toute la cuisine",
+            "tekst": "Tu modifies une recette et tout le monde voit la nouvelle version. Créer une équipe fait partie de Pro ; consulter est gratuit.",
+            "beeld": "Une équipe de cuisine avec des dossiers, une liste MEP et des recettes partagées."
           }
         },
         {
@@ -194,6 +668,26 @@
             "kop": "Ieder zijn eigen rol",
             "tekst": "De sous-chef bewerkt (met Pro), de kok bekijkt en rekent om. De werkvloer ziet alleen de recepten van de zaak.",
             "beeld": "De brigade met een eigenaar, een sous-chef, een kok en een werkvloer-account."
+          },
+          "en": {
+            "kop": "Everyone has their own role",
+            "tekst": "The sous-chef edits (with Pro), the cook views and scales. Shop floor staff only see the recipes of the business.",
+            "beeld": "The brigade with an owner, a sous-chef, a cook and a shop floor account."
+          },
+          "de": {
+            "kop": "Jeder hat seine Rolle",
+            "tekst": "Der Sous-Chef bearbeitet (mit Pro), der Koch liest und rechnet um. Ein Mitarbeiterkonto sieht nur die Rezepte des Betriebs.",
+            "beeld": "Die Brigade mit Inhaber, Sous-Chef, Koch und einem Mitarbeiterkonto."
+          },
+          "es": {
+            "kop": "Cada uno con su función",
+            "tekst": "El segundo de cocina edita (con Pro), el cocinero consulta y escala. El personal de planta solo ve las recetas del negocio.",
+            "beeld": "La brigada con un propietario, un segundo de cocina, un cocinero y una cuenta de personal."
+          },
+          "fr": {
+            "kop": "À chacun son rôle",
+            "tekst": "Le sous-chef modifie (avec Pro), le cuisinier consulte et convertit. Un compte atelier ne voit que les recettes de la maison.",
+            "beeld": "La brigade avec un propriétaire, un sous-chef, un cuisinier et un compte atelier."
           }
         },
         {
@@ -204,6 +698,26 @@
             "kop": "Zo ziet de werkvloer het",
             "tekst": "Je medewerker staat meteen in de juiste recepten. Deze accounts horen bij een jaarabonnement Savour Zakelijk.",
             "beeld": "De receptenlijst zoals een werkvloer-account die ziet."
+          },
+          "en": {
+            "kop": "What your staff see",
+            "tekst": "They land straight in the right recipes. These accounts come with a yearly Savour Business plan.",
+            "beeld": "The recipe list as a shop floor account sees it."
+          },
+          "de": {
+            "kop": "So sieht es dein Personal",
+            "tekst": "Es landet direkt bei den richtigen Rezepten. Diese Konten gehören zu einem Jahres-Abo Savour Business.",
+            "beeld": "Die Rezeptliste, wie ein Mitarbeiterkonto sie sieht."
+          },
+          "es": {
+            "kop": "Así lo ve tu personal",
+            "tekst": "Entra directamente en las recetas correctas. Estas cuentas van con un plan anual Savour Empresa.",
+            "beeld": "La lista de recetas tal como la ve una cuenta de personal."
+          },
+          "fr": {
+            "kop": "Ce que voit ton personnel",
+            "tekst": "Il arrive directement dans les bonnes recettes. Ces comptes vont avec un abonnement annuel Savour Entreprise.",
+            "beeld": "La liste des recettes telle que la voit un compte atelier."
           }
         },
         {
@@ -215,6 +729,26 @@
             "kop": "Alles bekijken, niets veranderen",
             "tekst": "De knop Bewerken is er niet. Omrekenen, printen en de kookmodus werken wel.",
             "beeld": "Een recept in een werkvloer-account, zonder de knop Bewerken."
+          },
+          "en": {
+            "kop": "See everything, change nothing",
+            "tekst": "There is no Edit button. Scaling, printing and cooking mode do work.",
+            "beeld": "A recipe in a shop floor account, without the Edit button."
+          },
+          "de": {
+            "kop": "Alles ansehen, nichts ändern",
+            "tekst": "Die Schaltfläche Bearbeiten fehlt. Umrechnen, Drucken und der Kochmodus funktionieren.",
+            "beeld": "Ein Rezept in einem Mitarbeiterkonto, ohne die Schaltfläche Bearbeiten."
+          },
+          "es": {
+            "kop": "Verlo todo, sin cambiar nada",
+            "tekst": "No aparece el botón Editar. Escalar, imprimir y el modo cocina sí funcionan.",
+            "beeld": "Una receta en una cuenta de personal, sin el botón Editar."
+          },
+          "fr": {
+            "kop": "Tout voir, ne rien changer",
+            "tekst": "Le bouton Modifier n’y est pas. Convertir, imprimer et le mode cuisine fonctionnent.",
+            "beeld": "Une recette dans un compte atelier, sans le bouton Modifier."
           }
         }
       ]
@@ -223,6 +757,18 @@
       "id": "mep",
       "nl": {
         "titel": "MEP-lijsten"
+      },
+      "en": {
+        "titel": "Prep lists"
+      },
+      "de": {
+        "titel": "MEP-Listen"
+      },
+      "es": {
+        "titel": "Listas MEP"
+      },
+      "fr": {
+        "titel": "Listes MEP"
       },
       "stappen": [
         {
@@ -234,6 +780,26 @@
             "kop": "Je mise en place per post",
             "tekst": "Een lijst maken hoort bij Pro. Afvinken kan iedereen in het team.",
             "beeld": "Het overzicht van de MEP-lijsten: Garde en Patisserie."
+          },
+          "en": {
+            "kop": "Your mise en place per station",
+            "tekst": "Creating a list is part of Pro. Everyone in the team can tick things off.",
+            "beeld": "The overview of prep lists: Garde manger and Pastry."
+          },
+          "de": {
+            "kop": "Deine Mise en Place pro Posten",
+            "tekst": "Eine Liste anlegen gehört zu Pro. Abhaken kann jeder im Team.",
+            "beeld": "Die Übersicht der MEP-Listen: Garde-Manger und Patisserie."
+          },
+          "es": {
+            "kop": "Tu mise en place por partida",
+            "tekst": "Crear una lista es de Pro. Cualquiera del equipo puede marcar.",
+            "beeld": "El resumen de las listas MEP: Cuarto frío y Pastelería."
+          },
+          "fr": {
+            "kop": "Ta mise en place par poste",
+            "tekst": "Créer une liste fait partie de Pro. Tout le monde dans l’équipe peut cocher.",
+            "beeld": "L’aperçu des listes MEP : garde-manger et pâtisserie."
           }
         },
         {
@@ -245,6 +811,26 @@
             "kop": "Het recept zit eraan vast",
             "tekst": "Wie de mousse moet maken, opent het recept vanaf de lijst.",
             "beeld": "De MEP-lijst Patisserie bewerken: elk onderdeel heeft een portie en een gekoppeld recept."
+          },
+          "en": {
+            "kop": "The recipe is attached",
+            "tekst": "Whoever makes the mousse opens the recipe from the list.",
+            "beeld": "Editing the Pastry prep list: each item has a portion and a linked recipe."
+          },
+          "de": {
+            "kop": "Das Rezept hängt dran",
+            "tekst": "Wer die Mousse macht, öffnet das Rezept direkt aus der Liste.",
+            "beeld": "Die MEP-Liste Patisserie bearbeiten: Jede Position hat eine Portion und ein verknüpftes Rezept."
+          },
+          "es": {
+            "kop": "La receta va unida",
+            "tekst": "Quien tiene que hacer la mousse abre la receta desde la lista.",
+            "beeld": "Editar la lista MEP Pastelería: cada elemento tiene una ración y una receta vinculada."
+          },
+          "fr": {
+            "kop": "La recette est attachée",
+            "tekst": "Celui ou celle qui fait la mousse ouvre la recette depuis la liste.",
+            "beeld": "Modifier la liste MEP Pâtisserie : chaque élément a une portion et une recette liée."
           }
         },
         {
@@ -256,6 +842,26 @@
             "kop": "Vul de couverts in",
             "tekst": "Bij 40 couverts van 80 gram staat er: 3,2 kg mousse.",
             "beeld": "De MEP-lijst met 40 couverts en per onderdeel de totale hoeveelheid."
+          },
+          "en": {
+            "kop": "Fill in the covers",
+            "tekst": "For 40 covers at 80 grams it says: 3.2 kg of mousse.",
+            "beeld": "The prep list with 40 covers and the total amount per item."
+          },
+          "de": {
+            "kop": "Trag die Gedecke ein",
+            "tekst": "Bei 40 Gedecken mit je 80 Gramm steht da: 3,2 kg Mousse.",
+            "beeld": "Die MEP-Liste mit 40 Gedecken und der Gesamtmenge pro Position."
+          },
+          "es": {
+            "kop": "Pon los cubiertos",
+            "tekst": "Con 40 cubiertos de 80 gramos, pone: 3,2 kg de mousse.",
+            "beeld": "La lista MEP con 40 cubiertos y la cantidad total por elemento."
+          },
+          "fr": {
+            "kop": "Indique les couverts",
+            "tekst": "Pour 40 couverts à 80 grammes, il affiche : 3,2 kg de mousse.",
+            "beeld": "La liste MEP avec 40 couverts et la quantité totale par élément."
           }
         },
         {
@@ -268,6 +874,26 @@
             "kop": "Afvinken waar je staat",
             "tekst": "Je collega’s zien meteen wat klaar is, door wie en hoe laat.",
             "beeld": "De MEP-lijst op een telefoon; de chocolademousse is afgevinkt door Chef Anna."
+          },
+          "en": {
+            "kop": "Tick off where you stand",
+            "tekst": "Your colleagues see right away what is done, by whom and at what time.",
+            "beeld": "The prep list on a phone; Chef Anna has ticked off the chocolate mousse."
+          },
+          "de": {
+            "kop": "Abhaken, wo du gerade stehst",
+            "tekst": "Deine Kollegen sehen sofort, was fertig ist, von wem und wann.",
+            "beeld": "Die MEP-Liste auf einem Handy; die Mousse au Chocolat ist von Anna abgehakt."
+          },
+          "es": {
+            "kop": "Marca donde estés",
+            "tekst": "Tus compañeros ven al momento qué está listo, quién lo hizo y a qué hora.",
+            "beeld": "La lista MEP en un teléfono; Anna ha marcado la mousse de chocolate."
+          },
+          "fr": {
+            "kop": "Coche là où tu es",
+            "tekst": "Tes collègues voient tout de suite ce qui est prêt, par qui et à quelle heure.",
+            "beeld": "La liste MEP sur un téléphone ; Anna a coché la mousse au chocolat."
           }
         },
         {
@@ -278,6 +904,26 @@
             "kop": "Liever op papier?",
             "tekst": "Print dezelfde lijst.",
             "beeld": "De MEP-lijst met de knop Printen."
+          },
+          "en": {
+            "kop": "Prefer paper?",
+            "tekst": "Print the same list.",
+            "beeld": "The prep list with the Print button."
+          },
+          "de": {
+            "kop": "Lieber auf Papier?",
+            "tekst": "Druck dieselbe Liste.",
+            "beeld": "Die MEP-Liste mit der Schaltfläche Drucken."
+          },
+          "es": {
+            "kop": "¿Prefieres papel?",
+            "tekst": "Imprime la misma lista.",
+            "beeld": "La lista MEP con el botón Imprimir."
+          },
+          "fr": {
+            "kop": "Plutôt sur papier ?",
+            "tekst": "Imprime la même liste.",
+            "beeld": "La liste MEP avec le bouton Imprimer."
           }
         },
         {
@@ -289,6 +935,26 @@
             "kop": "Eén A4 aan de muur",
             "tekst": "Met hokjes en zonder datum, dus elke dag te gebruiken.",
             "beeld": "De geprinte MEP-lijst Patisserie op A4."
+          },
+          "en": {
+            "kop": "One A4 on the wall",
+            "tekst": "With tick boxes and no date, so you can use it every day.",
+            "beeld": "The printed Pastry prep list on A4."
+          },
+          "de": {
+            "kop": "Ein A4-Blatt an der Wand",
+            "tekst": "Mit Kästchen und ohne Datum, also jeden Tag zu gebrauchen.",
+            "beeld": "Die gedruckte MEP-Liste Patisserie auf A4."
+          },
+          "es": {
+            "kop": "Un A4 en la pared",
+            "tekst": "Con casillas y sin fecha, para usarla cada día.",
+            "beeld": "La lista MEP Pastelería impresa en A4."
+          },
+          "fr": {
+            "kop": "Une feuille A4 au mur",
+            "tekst": "Avec des cases et sans date, donc utilisable chaque jour.",
+            "beeld": "La liste MEP Pâtisserie imprimée en A4."
           }
         }
       ]
@@ -297,6 +963,18 @@
       "id": "allergenen",
       "nl": {
         "titel": "Allergenen en foodcost"
+      },
+      "en": {
+        "titel": "Allergens and food cost"
+      },
+      "de": {
+        "titel": "Allergene und Wareneinsatz"
+      },
+      "es": {
+        "titel": "Alérgenos y escandallo"
+      },
+      "fr": {
+        "titel": "Allergènes et coût matière"
       },
       "stappen": [
         {
@@ -307,6 +985,26 @@
             "kop": "Vraag van tafel 12?",
             "tekst": "De allergenen staan bij het recept. Dat hoort bij Pro.",
             "beeld": "Het recept Chocolademousse met het menu open, met daarin Allergenenkaart."
+          },
+          "en": {
+            "kop": "A question from table 12?",
+            "tekst": "The allergens are with the recipe. That is part of Pro.",
+            "beeld": "The Chocolate mousse recipe with the menu open, showing Allergen chart."
+          },
+          "de": {
+            "kop": "Frage von Tisch 12?",
+            "tekst": "Die Allergene stehen beim Rezept. Das gehört zu Pro.",
+            "beeld": "Das Rezept Mousse au Chocolat mit offenem Menü, darin die Allergenkarte."
+          },
+          "es": {
+            "kop": "¿Una pregunta de la mesa 12?",
+            "tekst": "Los alérgenos están con la receta. Eso es de Pro.",
+            "beeld": "La receta Mousse de chocolate con el menú abierto y la Carta de alérgenos."
+          },
+          "fr": {
+            "kop": "Une question de la table 12 ?",
+            "tekst": "Les allergènes sont avec la recette. Cela fait partie de Pro.",
+            "beeld": "La recette Mousse au chocolat avec le menu ouvert, dont la Carte des allergènes."
           }
         },
         {
@@ -318,6 +1016,26 @@
             "kop": "Je ziet waar het in zit",
             "tekst": "Per ingrediënt, voor alle 14 allergenen. Weet Savour iets niet zeker, dan staat er een vraagteken.",
             "beeld": "De allergenenkaart van Chocolademousse: eieren, soja en melk."
+          },
+          "en": {
+            "kop": "You see where it is",
+            "tekst": "Per ingredient, for all 14 allergens. If Savour isn’t sure, it shows a question mark.",
+            "beeld": "The allergen chart for Chocolate mousse: eggs, soy and milk."
+          },
+          "de": {
+            "kop": "Du siehst, wo es drin ist",
+            "tekst": "Pro Zutat, für alle 14 Allergene. Ist sich Savour nicht sicher, steht dort ein Fragezeichen.",
+            "beeld": "Die Allergenkarte von Mousse au Chocolat: Eier, Soja und Milch."
+          },
+          "es": {
+            "kop": "Ves dónde está",
+            "tekst": "Por ingrediente, para los 14 alérgenos. Si Savour no está seguro, pone un signo de interrogación.",
+            "beeld": "La carta de alérgenos de Mousse de chocolate: huevos, soja y leche."
+          },
+          "fr": {
+            "kop": "Tu vois où il se trouve",
+            "tekst": "Par ingrédient, pour les 14 allergènes. Si Savour n’est pas sûr, il affiche un point d’interrogation.",
+            "beeld": "La carte des allergènes de la Mousse au chocolat : œufs, soja et lait."
           }
         },
         {
@@ -329,6 +1047,26 @@
             "kop": "Wat kost dit bord?",
             "tekst": "Vul je inkoopprijzen in en je ziet kostprijs, adviesprijs en marge. Rekenen met je eigen recepten komt binnenkort.",
             "beeld": "Foodcost, Snel rekenen: ingrediënten met inkoopprijs en daarnaast het resultaat."
+          },
+          "en": {
+            "kop": "What does this plate cost?",
+            "tekst": "Fill in your purchase prices and you see cost, suggested price and margin. Calculating with your own recipes is coming soon.",
+            "beeld": "Food cost, Quick calculation: ingredients with purchase price and the result next to it."
+          },
+          "de": {
+            "kop": "Was kostet dieser Teller?",
+            "tekst": "Trag deine Einkaufspreise ein und du siehst Kosten, Richtpreis und Marge. Rechnen mit deinen eigenen Rezepten kommt bald.",
+            "beeld": "Wareneinsatz, Schnell rechnen: Zutaten mit Einkaufspreis und daneben das Ergebnis."
+          },
+          "es": {
+            "kop": "¿Cuánto cuesta este plato?",
+            "tekst": "Pon tus precios de compra y ves coste, precio recomendado y margen. Pronto podrás calcular con tus propias recetas.",
+            "beeld": "Escandallo, Cálculo rápido: ingredientes con precio de compra y al lado el resultado."
+          },
+          "fr": {
+            "kop": "Combien coûte cette assiette ?",
+            "tekst": "Saisis tes prix d’achat et tu vois le coût, le prix conseillé et la marge. Le calcul avec tes propres recettes arrive bientôt.",
+            "beeld": "Coût matière, Calcul rapide : ingrédients avec prix d’achat et le résultat à côté."
           }
         }
       ]
@@ -337,6 +1075,18 @@
       "id": "delen",
       "nl": {
         "titel": "Printen en delen"
+      },
+      "en": {
+        "titel": "Printing and sharing"
+      },
+      "de": {
+        "titel": "Drucken und teilen"
+      },
+      "es": {
+        "titel": "Imprimir y compartir"
+      },
+      "fr": {
+        "titel": "Imprimer et partager"
       },
       "stappen": [
         {
@@ -348,6 +1098,26 @@
             "kop": "Voor de map aan de pass",
             "tekst": "Print op A4 of A5.",
             "beeld": "Het printvenster met de keuze A4 of A5."
+          },
+          "en": {
+            "kop": "For the folder at the pass",
+            "tekst": "Print on A4 or A5.",
+            "beeld": "The print window with a choice of A4 or A5."
+          },
+          "de": {
+            "kop": "Für die Mappe am Pass",
+            "tekst": "Druck auf A4 oder A5.",
+            "beeld": "Das Druckfenster mit der Auswahl A4 oder A5."
+          },
+          "es": {
+            "kop": "Para la carpeta del pase",
+            "tekst": "Imprime en A4 o A5.",
+            "beeld": "La ventana de impresión con la opción A4 o A5."
+          },
+          "fr": {
+            "kop": "Pour le classeur au passe",
+            "tekst": "Imprime en A4 ou A5.",
+            "beeld": "La fenêtre d’impression avec le choix A4 ou A5."
           }
         },
         {
@@ -359,6 +1129,26 @@
             "kop": "Met het logo van je zaak",
             "tekst": "Printen is gratis; je eigen logo hoort bij Pro.",
             "beeld": "Het geprinte recept Chocolademousse met een logo bovenaan."
+          },
+          "en": {
+            "kop": "With your own logo",
+            "tekst": "Printing is free; your own logo is part of Pro.",
+            "beeld": "The printed Chocolate mousse recipe with a logo at the top."
+          },
+          "de": {
+            "kop": "Mit dem Logo deines Betriebs",
+            "tekst": "Drucken ist kostenlos; dein eigenes Logo gehört zu Pro.",
+            "beeld": "Das gedruckte Rezept Mousse au Chocolat mit einem Logo oben."
+          },
+          "es": {
+            "kop": "Con el logo de tu negocio",
+            "tekst": "Imprimir es gratis; tu propio logo es de Pro.",
+            "beeld": "La receta impresa Mousse de chocolate con un logo arriba."
+          },
+          "fr": {
+            "kop": "Avec le logo de ta maison",
+            "tekst": "Imprimer est gratuit ; ton propre logo fait partie de Pro.",
+            "beeld": "La recette imprimée Mousse au chocolat avec un logo en haut."
           }
         },
         {
@@ -370,6 +1160,26 @@
             "kop": "Stuur het door",
             "tekst": "Jij bepaalt hoelang de link werkt.",
             "beeld": "Het venster Recept delen met een link, de tijd dat hij werkt en knoppen voor WhatsApp, Telegram, SMS en e-mail."
+          },
+          "en": {
+            "kop": "Pass it on",
+            "tekst": "You decide how long the link works.",
+            "beeld": "The Share recipe window with a link, how long it works, and buttons for WhatsApp, Telegram, SMS and email."
+          },
+          "de": {
+            "kop": "Schick es weiter",
+            "tekst": "Du bestimmst, wie lange der Link funktioniert.",
+            "beeld": "Das Fenster Rezept teilen mit Link, Gültigkeit und Schaltflächen für WhatsApp, Telegram, SMS und E-Mail."
+          },
+          "es": {
+            "kop": "Envíala",
+            "tekst": "Tú decides cuánto tiempo funciona el enlace.",
+            "beeld": "La ventana Compartir receta con un enlace, su duración y botones de WhatsApp, Telegram, SMS y correo."
+          },
+          "fr": {
+            "kop": "Envoie-la",
+            "tekst": "Tu décides combien de temps le lien fonctionne.",
+            "beeld": "La fenêtre Partager la recette avec un lien, sa durée et des boutons WhatsApp, Telegram, SMS et e-mail."
           }
         },
         {
@@ -381,6 +1191,26 @@
             "kop": "Geen account nodig",
             "tekst": "De ander ziet het recept en kan het omrekenen, maar niet bewerken.",
             "beeld": "Het gedeelde recept op een telefoon, zonder account."
+          },
+          "en": {
+            "kop": "No account needed",
+            "tekst": "The other person sees the recipe and can scale it, but not edit it.",
+            "beeld": "The shared recipe on a phone, without an account."
+          },
+          "de": {
+            "kop": "Kein Konto nötig",
+            "tekst": "Die andere Person sieht das Rezept und kann es umrechnen, aber nicht bearbeiten.",
+            "beeld": "Das geteilte Rezept auf einem Handy, ohne Konto."
+          },
+          "es": {
+            "kop": "Sin cuenta",
+            "tekst": "La otra persona ve la receta y puede escalarla, pero no editarla.",
+            "beeld": "La receta compartida en un teléfono, sin cuenta."
+          },
+          "fr": {
+            "kop": "Sans compte",
+            "tekst": "L’autre personne voit la recette et peut la convertir, mais pas la modifier.",
+            "beeld": "La recette partagée sur un téléphone, sans compte."
           }
         }
       ]

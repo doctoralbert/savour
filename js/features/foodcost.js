@@ -57,7 +57,7 @@ function fcLineAmount(line) {
 function fcYieldAmount(text) {
   const y = parseYield(text);
   if (!y) return null;
-  const word = y.unit.split(' ')[0];
+  const word = y.unit.toLowerCase().split(' ')[0];
   const unit = UNIT_INFO.get(word) || UNIT_INFO.get(word.replace(/\.$/, '')) || null;
   const a = fcAmountOf(y.value, unit, unit ? '' : word);
   return { ...a, portion: !unit && (!word || FC_PORTION_WORDS.has(fcWord(word))) };

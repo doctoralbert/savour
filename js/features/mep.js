@@ -1083,7 +1083,9 @@ function mepTime(iso) {
 function mepAmount(it, covers) {
   if (it.portion_qty == null) return null;
   const unit = (it.portion_unit || '').trim();
-  const each = `${formatNumber(Number(it.portion_qty))}${unit ? ' ' + unit : ''}`;
+  // Komma of punt volgens de taal, net als bij het omrekenen (js/features/scale.js).
+  const num = n => (scaleDecimalComma() ? formatNumber(n) : formatNumber(n).replace(',', '.'));
+  const each = `${num(Number(it.portion_qty))}${unit ? ' ' + unit : ''}`;
   if (!covers) return { total: '', each: `${each} ${t('p.p.')}` };
   let total = covers * Number(it.portion_qty);
   let u = unit;
@@ -1097,7 +1099,7 @@ function mepAmount(it, covers) {
     total /= 100;
     u = 'l';
   }
-  return { total: `${formatNumber(Math.round(total * 100) / 100)}${u ? ' ' + u : ''}`, each: `${covers} × ${each}` };
+  return { total: `${num(Math.round(total * 100) / 100)}${u ? ' ' + u : ''}`, each: `${covers} × ${each}` };
 }
 
 function mepStatusOf(itemId) {

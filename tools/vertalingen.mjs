@@ -1,5 +1,9 @@
 // Brontabel voor de vertalingen: [Nederlands, Engels, Duits, Spaans].
 export const strings = [
+  // ---- Gevonden bij de rondleiding in vijf talen (2026-12-13) ----
+  ['＋ Nieuwe MEP-lijst', '＋ New prep list', '＋ Neue MEP-Liste', '＋ Nueva lista MEP'],
+  ['＋ Medewerker aanmaken', '＋ Create staff member', '＋ Mitarbeiter anlegen', '＋ Crear empleado'],
+  ['Log in', 'Log in', 'Anmelden', 'Iniciar sesión'],
   // ---- Melding bij een mislukte betaling (2026-12-10) ----
   [
     'Je betaling voor Savour Pro is niet gelukt',
@@ -9542,6 +9546,7 @@ export const patterns = [
     'Mit Gedecken und Mengen: $1',
     'Con cubiertos y cantidades: $1'
   ],
+  ['^(\\d+) van (\\d+) klaar · vandaag$', '$1 of $2 done · today', '$1 von $2 fertig · heute', '$1 de $2 listos · hoy'],
   ['^(\\d+) van (\\d+) klaar$', '$1 of $2 done', '$1 von $2 fertig', '$1 de $2 listos'],
   ['^(\\d+) op voorraad$', '$1 in stock', '$1 auf Vorrat', '$1 en stock'],
   ['^(\\d+) bezig$', '$1 in progress', '$1 in Arbeit', '$1 en curso'],
