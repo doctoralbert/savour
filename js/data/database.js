@@ -254,6 +254,8 @@ async function loadDatabaseState() {
   renderCategoryNav();
   renderSharedNav();
   renderNotifications();
+  // Verzoeken om een gedeeld recept over te nemen (js/features/recipe-copy.js); los, zodat het laden niet wacht.
+  loadCopyRequests();
   return true;
 }
 

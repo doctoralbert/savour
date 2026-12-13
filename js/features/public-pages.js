@@ -142,48 +142,46 @@ function showPublicShell(id) {
   window.scrollTo(0, 0);
 }
 
-// Gedeeld recept (/r/<slug>) in de site-stijl, met de hoeveelheden vet en onderaan een uitnodiging om zelf te beginnen.
-// De kop voor WhatsApp en andere apps (titel en voorbeeldplaatje) maakt api/recept.js.
+// Gedeeld recept (/r/<slug>) zonder account. Sinds 2026-12-13 precies hetzelfde receptscherm als ingelogd
+// (openRecipe in de app-schil, body.guest-recipe verbergt de menu's van de app). Bekijken, omrekenen (ook "Meer
+// omrekenen"), kookmodus en printen kunnen zonder account; overnemen of om toestemming vragen leidt naar een account
+// (guestCopyRecipe). De kop voor WhatsApp en andere apps (titel en voorbeeldplaatje) maakt api/recept.js.
 async function openPublicRecipeBySlug(slug) {
   try {
     const { data, error } = await supabaseClient.rpc('get_public_recipe_by_slug', { _slug: slug });
     if (error) throw error;
-    showPublicShell('publicRecipeShell');
     if (!data) {
+      showPublicShell('publicRecipeShell');
       $('publicRecipeContent').innerHTML = publicNotice(
         'Dit recept wordt niet meer gedeeld',
         'De maker heeft de link uitgezet, of de tijd waarin de link werkte is voorbij. Vraag de maker om een nieuwe link.'
       );
       return;
     }
-    const ingredients = Array.isArray(data.ingredients) ? data.ingredients : [];
-    const steps = Array.isArray(data.steps) ? data.steps : [];
     document.title = `${data.title || 'Recept'} · Savour`;
-    publicRecipe = { ingredients: ingredients.map(String), base: parseYield(data.yield_text) };
-    const ingredient = (x, i) =>
-      recipePartName(x)
-        ? `<li class="rp-part-head">${esc(recipePartName(x))}</li>`
-        : `<li data-ing="${i}">${ingredientHtml(String(x), 1)}</li>`;
-    const base = publicRecipe.base;
-    // Opbrengst omrekenen (min/plus of zelf typen, alleen bij een opbrengst met een getal) en kookmodus, samen in één
-    // rustig blok. Overnemen kan hier niet: dat kan alleen ingelogd, in de app.
-    const yieldHtml = base
-      ? `<div class="share-yield-tool" role="group" aria-label="Opbrengst omrekenen"><span class="share-yield-label">Opbrengst</span><div class="share-yield-row"><div class="share-stepper"><button type="button" onclick="stepPublicYield(-1)" aria-label="Minder">−</button><input id="pubYieldInput" inputmode="decimal" value="${esc(formatNumber(base.value))}" oninput="setPublicYield(this.value)" aria-label="Nieuwe opbrengst"><button type="button" onclick="stepPublicYield(1)" aria-label="Meer">+</button></div><b class="share-yield-unit" translate="no">${esc(base.unit)}</b></div>${recipeMultipliersHtml('setPublicFactor')}<div class="share-yield-meta"><small id="pubYieldFactor"></small><button type="button" id="pubYieldReset" class="share-yield-reset" onclick="setPublicYield('${escJs(formatNumber(base.value))}', true)" hidden>Origineel</button></div></div>`
-      : data.yield_text
-        ? `<div class="share-yield-tool"><span class="share-yield-label">Opbrengst</span><b class="share-yield-unit" translate="no">${esc(data.yield_text)}</b>${recipeMultipliersHtml('setPublicFactor')}<div class="share-yield-meta"><small id="pubYieldFactor"></small><button type="button" id="pubYieldReset" class="share-yield-reset" onclick="setPublicFactor(1)" hidden>Origineel</button></div></div>`
-        : ingredients.length
-          ? `<div class="share-yield-tool"><span class="share-yield-label">Omrekenen</span>${recipeMultipliersHtml('setPublicFactor')}<div class="share-yield-meta"><small id="pubYieldFactor"></small><button type="button" id="pubYieldReset" class="share-yield-reset" onclick="setPublicFactor(1)" hidden>Origineel</button></div></div>`
-          : '';
-    $('publicRecipeContent').innerHTML =
-      `<article class="share-recipe"><header class="share-recipe-head"><span class="share-recipe-tag">Gedeeld recept</span><h1 translate="no">${esc(data.title || 'Recept')}</h1>${
-        data.description ? `<p class="site-lead" translate="no">${esc(data.description)}</p>` : ''
-      }<div class="share-recipe-bar">${yieldHtml}<button type="button" class="site-btn share-cook-btn" onclick="toggleCookMode()">Kookmodus</button></div></header>${
-        data.photo_url ? `<img class="share-recipe-photo" src="${esc(data.photo_url)}" alt="">` : ''
-      }<div class="share-recipe-cols"><section><h2>Ingrediënten</h2><ul class="share-recipe-ingredients" id="pubIngredients" translate="no">${ingredients.map(ingredient).join('')}</ul></section>${
-        steps.length
-          ? `<section><h2>Bereiding</h2><ol class="share-recipe-steps" translate="no">${steps.map((x, i) => (recipePartName(x) ? `<li class="rp-part-head">${esc(recipePartName(x))}</li>` : `<li value="${recipeStepNumbers(steps)[i]}">${esc(String(x))}</li>`)).join('')}</ol></section>`
-          : ''
-      }</div><aside class="share-recipe-cta"><div><h2>Ook je eigen recepten zo overzichtelijk?</h2><p>Savour zet je Word-bestanden, PDF's en kladjes om in één receptenboek, op computer en telefoon, voor je hele keuken.</p></div><div class="site-cta-row"><a class="site-btn solid" href="/?auth=signup" data-auth="signup">Gratis beginnen</a><a class="site-btn" href="/">Meer over Savour</a></div></aside></article>`;
+    const recipe = linkRecipeFrom(data, slug);
+    recipe.allowCopy = (await recipeAllowsCopy(data.id)) === true;
+    recipe.guest = true;
+    linkRecipes = [recipe, ...linkRecipes.filter(r => String(r.id) !== String(recipe.id))];
+    $('landingView').style.display = 'none';
+    for (const shell of ['publicInfoShell', 'publicRecipeShell', 'publicInviteShell'])
+      if ($(shell)) $(shell).style.display = 'none';
+    document.body.classList.add('guest-recipe');
+    $('appShell').style.display = 'grid';
+    openRecipe(recipe.id, 'link');
+    // Bovenbalk: logo naar de startpagina, inloggen en een account maken (in plaats van de menu's van de app).
+    if (!$('guestBar'))
+      document
+        .querySelector('#appShell .topbar')
+        ?.insertAdjacentHTML(
+          'afterbegin',
+          `<div id="guestBar" class="guest-bar"><a class="sv-wordmark guest-brand" href="/" translate="no">SAVOUR</a><span class="guest-bar-actions"><button type="button" class="btn" onclick="openAuth('login')">${esc(t('Log in'))}</button><button type="button" class="btn gold" onclick="openAuth('signup')">${esc(t('Gratis beginnen'))}</button></span></div>`
+        );
+    $('detailWrap').insertAdjacentHTML(
+      'beforeend',
+      `<aside class="guest-cta"><div><h2>${esc(t('Ook je eigen recepten zo overzichtelijk?'))}</h2><p>${esc(t("Savour zet je Word-bestanden, PDF's en kladjes om in één receptenboek, op computer en telefoon, voor je hele keuken."))}</p></div><div class="guest-cta-actions"><button type="button" class="btn gold" onclick="openAuth('signup')">${esc(t('Gratis beginnen'))}</button><a class="btn" href="/">${esc(t('Meer over Savour'))}</a></div></aside>`
+    );
+    window.scrollTo(0, 0);
   } catch (e) {
     console.error('Publiek recept laden mislukt', e);
     showPublicShell('publicRecipeShell');
@@ -194,42 +192,29 @@ async function openPublicRecipeBySlug(slug) {
   }
 }
 
-// Het openbare recept dat nu open is (omrekenen zonder account).
-let publicRecipe = null;
-
-function setPublicYield(value, reset) {
-  const base = publicRecipe?.base;
-  if (!base) return;
-  if (reset && $('pubYieldInput')) $('pubYieldInput').value = value;
-  const target = parseAmount(String(value).trim());
-  if (!Number.isFinite(target) || target <= 0) return;
-  applyPublicFactor(target / base.value);
+// Gedeeld recept als recept-object voor de app (alleen-lezen).
+function linkRecipeFrom(data, slug) {
+  return {
+    id: data.id,
+    title: data.title || 'Recept',
+    yield: data.yield_text || '',
+    description: data.description || '',
+    ingredients: Array.isArray(data.ingredients) ? data.ingredients.map(String) : [],
+    steps: Array.isArray(data.steps) ? data.steps.map(String) : [],
+    photo: data.photo_url || '',
+    category: 'Gedeeld recept',
+    shared: true,
+    linkSlug: slug
+  };
 }
 
-// Snelknoppen ½× 2× 3× 4×, ook als het recept geen opbrengst heeft.
-function setPublicFactor(factor) {
-  const base = publicRecipe?.base;
-  if (base && $('pubYieldInput')) return setPublicYield(formatNumber(base.value * factor), true);
-  applyPublicFactor(factor);
-}
-
-function applyPublicFactor(factor) {
-  markRecipeFactor(document.querySelector('.share-recipe-bar') || document, factor);
-  document.querySelectorAll('#pubIngredients [data-ing]').forEach(li => {
-    li.innerHTML = ingredientHtml(publicRecipe.ingredients[Number(li.dataset.ing)], factor);
-  });
-  if ($('pubYieldFactor')) $('pubYieldFactor').textContent = factor === 1 ? '' : `× ${formatNumber(factor)}`;
-  $('pubYieldReset')?.toggleAttribute('hidden', factor === 1);
-}
-
-function stepPublicYield(direction) {
-  const base = publicRecipe?.base;
-  const input = $('pubYieldInput');
-  if (!base || !input) return;
-  const step = base.value >= 2 ? 1 : 0.5;
-  const current = parseAmount(input.value) || base.value;
-  input.value = formatNumber(Math.max(step, Math.round((current + direction * step) / step) * step));
-  setPublicYield(input.value);
+// Zonder account op "Overnemen" of "Toestemming vragen": onthouden en een account laten maken (of inloggen).
+// Na het inloggen opent Savour het recept in de app en doet dan meteen wat de bezoeker wilde (openLinkRecipe).
+function guestCopyRecipe(slug) {
+  try {
+    localStorage.setItem('savour_pending_copy', slug);
+  } catch (_) {}
+  openAuth('signup');
 }
 
 // Gedeeld recept openen terwijl je bent ingelogd: in je eigen app, alleen-lezen. Je kunt het bekijken, omrekenen
@@ -242,26 +227,26 @@ async function openLinkRecipe(slug) {
       toast('Dit recept wordt niet meer gedeeld');
       return;
     }
+    document.body.classList.remove('guest-recipe');
     // Je eigen recept: dan gewoon zoals altijd.
     if (recipes.some(r => String(r.id) === String(data.id))) {
       openRecipe(data.id);
       return;
     }
-    const recipe = {
-      id: data.id,
-      title: data.title || 'Recept',
-      yield: data.yield_text || '',
-      description: data.description || '',
-      ingredients: Array.isArray(data.ingredients) ? data.ingredients.map(String) : [],
-      steps: Array.isArray(data.steps) ? data.steps.map(String) : [],
-      photo: data.photo_url || '',
-      category: 'Gedeeld recept',
-      shared: true,
-      linkSlug: slug,
-      allowCopy: (await recipeAllowsCopy(data.id)) === true
-    };
+    const recipe = linkRecipeFrom(data, slug);
+    recipe.allowCopy = (await recipeAllowsCopy(data.id)) === true;
     linkRecipes = [recipe, ...linkRecipes.filter(r => String(r.id) !== String(recipe.id))];
     openRecipe(recipe.id, 'link');
+    // Zonder account op "Overnemen" gedrukt en nu ingelogd: dat meteen afmaken.
+    let pending = null;
+    try {
+      pending = localStorage.getItem('savour_pending_copy');
+      localStorage.removeItem('savour_pending_copy');
+    } catch (_) {}
+    if (pending === slug) {
+      if (recipe.allowCopy) await copyLinkRecipe(recipe.id);
+      else await requestRecipeCopy(slug);
+    }
   } catch (e) {
     console.error('Gedeeld recept openen mislukt', e);
     toast('Dit gedeelde recept kon niet worden geladen');
