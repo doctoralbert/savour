@@ -4041,6 +4041,34 @@ body.cook-mode #publicRecipeShell .share-recipe-head h1 {
   .site-header .site-actions > .site-btn.solid {
     display: none;
   }
+  /* Taalknop blijft op telefoon en tablet bovenin naast het logo (niet alleen in het menu). */
+  .site-header .site-lang {
+    display: block;
+  }
+  .site-header .site-lang summary {
+    min-width: 40px;
+    height: 40px;
+    padding: 0 8px;
+  }
+}
+@media (max-width: 360px) {
+  .site-header .site-logo {
+    font-size: 15px;
+    letter-spacing: 0.18em;
+  }
+  .site-header .site-actions {
+    gap: 0;
+  }
+  .site-header .site-theme {
+    width: 34px;
+  }
+  .site-header .site-lang summary {
+    min-width: 34px;
+    padding: 0 4px;
+  }
+  .site-header .site-login {
+    padding: 9px 6px;
+  }
 }
 .site-menu-btn {
   border-radius: 6px;
