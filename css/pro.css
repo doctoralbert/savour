@@ -1688,3 +1688,172 @@ body.savour-light .admin-chip b {
 .admin-visitor-account small {
   color: #8a948f;
 }
+
+/* ---- Grafieken in het beheer (2026-12-13): modern en rustig. Kaart zonder rand, gestippeld raster op de
+   achtergrond, dunne lijnen (2px) met een zacht verloop, staafjes met een ronde bovenkant, en bij aanwijzen een
+   kruislijn, een stip op de lijn en een zwevend kaartje (adminChartTips). ---- */
+.admin-chart-wrap {
+  height: 280px;
+  border: 0;
+  border-radius: var(--sv-radius-lg);
+  background: radial-gradient(120% 90% at 50% 0%, rgba(192, 147, 60, 0.07), transparent 60%), #0a1112;
+}
+.fin-chart {
+  padding: 6px 4px 0;
+  border-radius: var(--sv-radius-lg);
+}
+.fin-grid {
+  stroke: #1f2a2a;
+  stroke-width: 1;
+  stroke-dasharray: 2 5;
+}
+.fin-grid.is-base {
+  stroke: #2f3c3b;
+  stroke-dasharray: none;
+}
+.fin-axis {
+  fill: #75807b;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.chart-line {
+  fill: none;
+  stroke: var(--c, #c0933c);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.chart-end-dot {
+  fill: var(--c);
+  stroke: #0a1112;
+  stroke-width: 2;
+}
+.chart-end-label {
+  fill: #eee8dc;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.chart-cross {
+  stroke: rgba(238, 232, 220, 0.28);
+  stroke-width: 1;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.chart-hover-dot {
+  fill: var(--c);
+  stroke: #0a1112;
+  stroke-width: 2;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.fin-hit:hover .chart-cross,
+.fin-hit:hover .chart-hover-dot {
+  opacity: 1;
+}
+.fin-hit:hover rect[fill='transparent'] {
+  fill: transparent;
+}
+.chart-bar {
+  transition: opacity 0.15s;
+}
+/* Staafjes: de maand onder de muis licht op, de rest wordt rustiger. */
+.chart-bars:hover .fin-hit:not(:hover) .chart-bar {
+  opacity: 0.38;
+}
+.chart-bars .fin-hit:hover .chart-band {
+  fill: rgba(238, 232, 220, 0.035);
+}
+.fin-legend {
+  gap: 18px;
+  color: #b9c0ba;
+  font-size: var(--sv-fs-xs);
+}
+.fin-legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.chart-tip {
+  position: fixed;
+  z-index: 60;
+  display: grid;
+  gap: 3px;
+  min-width: 140px;
+  max-width: 300px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(17, 25, 26, 0.94);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(8px);
+  color: #dcd6c9;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.chart-tip[hidden] {
+  display: none;
+}
+.chart-tip b {
+  margin-bottom: 2px;
+  color: #f3ede1;
+  font-weight: 600;
+}
+
+/* Staafjes in HTML (nieuwe accounts per week, nieuwe recepten per week): rond aan de bovenkant, goud verloop,
+   aanwijzen licht één week op. */
+.admin-growth-bars,
+.admin-weeks {
+  gap: 10px;
+  padding-top: 6px;
+  background-image: repeating-linear-gradient(to top, transparent 0 39px, rgba(238, 232, 220, 0.05) 39px 40px);
+}
+.admin-growth-bar .bar,
+.admin-week b {
+  width: 56%;
+  max-width: 30px;
+  justify-self: center;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(180deg, #d9b25f, #8c6c2c);
+  transition:
+    opacity 0.15s,
+    filter 0.15s;
+}
+.admin-growth-bars:hover .admin-growth-bar:not(:hover) .bar,
+.admin-weeks:hover .admin-week:not(:hover) b {
+  opacity: 0.4;
+}
+.admin-growth-bar:hover .bar,
+.admin-week:hover b {
+  filter: brightness(1.15);
+}
+.admin-growth-bar .count,
+.admin-week small {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.admin-growth-bar .week,
+.admin-week span {
+  color: #75807b;
+}
+
+/* Trechter: dunne balken met een verloop, de grootste daling in koraal. */
+.funnel {
+  gap: 12px;
+}
+.funnel-row i {
+  height: 10px;
+  background: #151e1e;
+}
+.funnel-row b {
+  background: linear-gradient(90deg, #8c6c2c, #d9b25f);
+}
+.funnel-row.is-worst b {
+  background: linear-gradient(90deg, #8c4a35, #d8694a);
+}
+.funnel-row strong {
+  font-variant-numeric: tabular-nums;
+}
