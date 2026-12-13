@@ -146,6 +146,9 @@ function showAdminTab(tab) {
   if (tab === 'lezer') loadAdminReader();
   if (tab === 'zoekmachines') loadAdminSearch();
   if (tab === 'paginas') loadAdminPages();
+  // Op de echte breedte tekenen: een verborgen tabblad heeft geen breedte.
+  if (tab === 'bezoekers' && adminDashData.days)
+    requestAnimationFrame(() => renderAdminVisitorChart(adminDashData.days));
   try {
     sessionStorage.setItem('savour_admin_tab', tab);
   } catch (_) {}
@@ -2486,55 +2489,139 @@ function alertAdmin(message) {
   askConfirm(`Dat lukte niet\n\n${message}`, { confirmLabel: 'OK' });
 }
 
+// ---- Grafieken in het beheer (2026-12-13, modern en rustig): dunne lijnen met een vloeiende curve en een zacht
+// verloop eronder, staafjes met alleen een ronde bovenkant, een gestippeld raster op de achtergrond, en bij
+// aanwijzen een verticale lijn met de waarden in een zwevend kaartje. Kleuren getest op kleurenblindheid
+// (dataviz-validator, donker): goud en blauw samen; groen/rood alleen voor winst/verlies (met de nullijn erbij).
+const CHART_GOLD = '#c0933c';
+const CHART_BLUE = '#4f8fd6';
+
+// Vloeiende lijn door punten die nooit over- of onderschiet (monotone kubische curve, Fritsch-Carlson).
+function adminSmoothPath(pts) {
+  if (!pts.length) return '';
+  if (pts.length < 3) return pts.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+  const n = pts.length;
+  const d = [];
+  const m = [];
+  for (let i = 0; i < n - 1; i++) d.push((pts[i + 1].y - pts[i].y) / (pts[i + 1].x - pts[i].x || 1));
+  m.push(d[0]);
+  for (let i = 1; i < n - 1; i++) m.push(d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2);
+  m.push(d[n - 2]);
+  for (let i = 0; i < n - 1; i++) {
+    if (!d[i]) {
+      m[i] = m[i + 1] = 0;
+      continue;
+    }
+    const a = m[i] / d[i];
+    const b = m[i + 1] / d[i];
+    const s = a * a + b * b;
+    if (s > 9) {
+      const t = 3 / Math.sqrt(s);
+      m[i] = t * a * d[i];
+      m[i + 1] = t * b * d[i];
+    }
+  }
+  let out = `M${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+  for (let i = 0; i < n - 1; i++) {
+    const h = (pts[i + 1].x - pts[i].x) / 3;
+    out += ` C${(pts[i].x + h).toFixed(1)} ${(pts[i].y + m[i] * h).toFixed(1)} ${(pts[i + 1].x - h).toFixed(1)} ${(pts[i + 1].y - m[i + 1] * h).toFixed(1)} ${pts[i + 1].x.toFixed(1)} ${pts[i + 1].y.toFixed(1)}`;
+  }
+  return out;
+}
+
+// Staafje met alleen aan de kant van de waarde een ronde hoek (4px); bij een negatieve waarde de onderkant.
+function adminBarPath(x, y0, w, h, down = false) {
+  if (h <= 0) return '';
+  const r = Math.min(4, w / 2, h);
+  if (down)
+    return `M${x} ${y0} H${x + w} V${y0 + h - r} Q${x + w} ${y0 + h} ${x + w - r} ${y0 + h} H${x + r} Q${x} ${y0 + h} ${x} ${y0 + h - r} Z`;
+  return `M${x} ${y0} V${y0 - h + r} Q${x} ${y0 - h} ${x + r} ${y0 - h} H${x + w - r} Q${x + w} ${y0 - h} ${x + w} ${y0 - h + r} V${y0} Z`;
+}
+
+// Mooie bovengrens voor de as (een rond getal net boven de hoogste waarde), zodat de rasterlijnen ronde getallen zijn.
+function adminNiceMax(v) {
+  if (!(v > 0)) return 1;
+  const p = 10 ** Math.floor(Math.log10(v));
+  return [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].map(f => f * p).find(x => x >= v);
+}
+
+// Zwevend kaartje bij aanwijzen, voor elke grafiek in het beheer (element met class fin-hit en data-tip
+// "Titel: waarde · waarde"). Eén keer aanzetten; werkt daarna ook voor grafieken die later getekend worden.
+let adminChartTipsOn = false;
+function adminChartTips() {
+  if (adminChartTipsOn) return;
+  adminChartTipsOn = true;
+  const tip = document.createElement('div');
+  tip.className = 'chart-tip';
+  tip.hidden = true;
+  document.body.appendChild(tip);
+  document.addEventListener('mousemove', e => {
+    const hit = e.target.closest?.('.fin-hit');
+    if (!hit?.dataset.tip) {
+      tip.hidden = true;
+      return;
+    }
+    const text = hit.dataset.tip;
+    const at = text.indexOf(': ');
+    const title = at > 0 ? text.slice(0, at) : '';
+    const rest = at > 0 ? text.slice(at + 2) : text;
+    tip.innerHTML = `${title ? `<b>${adminEscape(title)}</b>` : ''}${rest
+      .split(' · ')
+      .map(x => `<span>${adminEscape(x)}</span>`)
+      .join('')}`;
+    tip.hidden = false;
+    const w = tip.offsetWidth;
+    tip.style.left = `${e.clientX + 16 + w > innerWidth ? e.clientX - w - 16 : e.clientX + 16}px`;
+    tip.style.top = `${Math.max(8, e.clientY - tip.offsetHeight - 12)}px`;
+  });
+}
+
+// Unieke bezoekers per dag (30 dagen): vloeiende lijn met een zacht verloop, de laatste dag met zijn waarde, en
+// bij aanwijzen de dag met het aantal. Getekend op de echte breedte, zodat letters niet uitrekken.
 function renderAdminVisitorChart(rows) {
   const svg = $('adminVisitorChart');
   if (!svg) return;
-  const data = (rows || []).map(r => ({
-    label: String(r.label || ''),
-    count: Number(r.count) || 0,
-    cumulative: Number(r.cumulative) || 0
-  }));
+  adminChartTips();
+  const data = (rows || []).map(r => ({ label: String(r.label || ''), count: Number(r.count) || 0 }));
+  const W = Math.round(svg.clientWidth) || 900;
+  const H = Math.round(svg.clientHeight) || 260;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.setAttribute('preserveAspectRatio', 'none');
   if (!data.length) {
-    svg.innerHTML =
-      '<text x="450" y="130" text-anchor="middle" class="admin-chart-label">Nog geen bezoekersdata.</text>';
+    svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" class="fin-axis">Nog geen bezoekersdata.</text>`;
     return;
   }
-  const W = 900,
-    H = 260,
-    L = 46,
-    R = 18,
-    T = 18,
-    B = 38,
+  const L = 40,
+    R = 44,
+    T = 16,
+    B = 30,
     iw = W - L - R,
     ih = H - T - B,
-    max = Math.max(1, ...data.map(x => x.count));
-  const pts = data.map((x, i) => {
-    const px = L + (data.length === 1 ? iw / 2 : i * (iw / (data.length - 1)));
-    const py = T + ih - (x.count / max) * ih;
-    return { ...x, px, py };
-  });
-  const path = pts.map((p, i) => `${i ? 'L' : 'M'} ${p.px.toFixed(1)} ${p.py.toFixed(1)}`).join(' ');
-  const area = `M ${pts[0].px.toFixed(1)} ${T + ih} L ${pts.map(p => `${p.px.toFixed(1)} ${p.py.toFixed(1)}`).join(' L ')} L ${pts[pts.length - 1].px.toFixed(1)} ${T + ih} Z`;
-  const grids = [0, 0.25, 0.5, 0.75, 1]
-    .map(v => {
-      const y = T + ih - v * ih;
-      return `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" class="admin-chart-grid"/><text x="${L - 8}" y="${y + 4}" text-anchor="end" class="admin-chart-label">${Math.round(max * v)}</text>`;
+    max = adminNiceMax(Math.max(1, ...data.map(x => x.count)));
+  const x = i => L + (data.length === 1 ? iw / 2 : (i * iw) / (data.length - 1));
+  const y = v => T + ih - (v / max) * ih;
+  const pts = data.map((d, i) => ({ x: x(i), y: y(d.count) }));
+  const line = adminSmoothPath(pts);
+  const area = `${line} L${pts[pts.length - 1].x.toFixed(1)} ${T + ih} L${pts[0].x.toFixed(1)} ${T + ih} Z`;
+  const grid = [0, 0.5, 1]
+    .map(
+      f =>
+        `<line x1="${L}" x2="${W - R}" y1="${y(max * f)}" y2="${y(max * f)}" class="fin-grid${f ? '' : ' is-base'}"/><text x="${L - 8}" y="${y(max * f) + 4}" text-anchor="end" class="fin-axis">${Math.round(max * f)}</text>`
+    )
+    .join('');
+  const every = Math.max(1, Math.ceil(data.length / 6));
+  const band = iw / Math.max(1, data.length - 1);
+  const hits = data
+    .map((d, i) => {
+      const label =
+        i % every === 0 && i < data.length - every / 2
+          ? `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" class="fin-axis">${adminEscape(d.label)}</text>`
+          : '';
+      return `<g class="fin-hit" data-tip="${adminEscape(`${d.label}: ${d.count} unieke bezoekers`)}"><rect x="${x(i) - band / 2}" y="${T}" width="${band}" height="${ih}" fill="transparent"/><line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${T + ih}" class="chart-cross"/><circle cx="${x(i)}" cy="${y(d.count)}" r="5" class="chart-hover-dot" style="--c:${CHART_GOLD}"/>${label}</g>`;
     })
     .join('');
-  const labels = pts
-    .filter((_, i) => i === 0 || i === pts.length - 1 || i % Math.max(1, Math.ceil(pts.length / 6)) === 0)
-    .map(
-      p =>
-        `<text x="${p.px}" y="${H - 10}" text-anchor="middle" class="admin-chart-label">${adminEscape(p.label)}</text>`
-    )
-    .join('');
-  const dots = pts
-    .map(
-      p =>
-        `<circle cx="${p.px}" cy="${p.py}" r="3.5" class="admin-chart-dot"><title>${adminEscape(p.label)}: ${p.count} unieke bezoekers</title></circle>`
-    )
-    .join('');
-  svg.innerHTML = `<defs><linearGradient id="adminChartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#d0ad60" stop-opacity=".65"/><stop offset="100%" stop-color="#d0ad60" stop-opacity="0"/></linearGradient></defs>${grids}<path d="${area}" class="admin-chart-area"/><path d="${path}" class="admin-chart-line"/>${dots}${labels}`;
+  const last = pts[pts.length - 1];
+  svg.innerHTML = `<defs><linearGradient id="adminChartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="${CHART_GOLD}" stop-opacity=".32"/><stop offset="100%" stop-color="${CHART_GOLD}" stop-opacity="0"/></linearGradient></defs>${grid}<path d="${area}" fill="url(#adminChartFill)"/><path d="${line}" class="chart-line" style="--c:${CHART_GOLD}"/><circle cx="${last.x}" cy="${last.y}" r="4" class="chart-end-dot" style="--c:${CHART_GOLD}"/><text x="${last.x + 9}" y="${last.y + 4}" class="chart-end-label">${data[data.length - 1].count}</text><text x="${W - R + 9}" y="${H - 8}" class="fin-axis">${adminEscape(data[data.length - 1].label)}</text>${hits}`;
 }
 
 function savourAnalyticsPlatform() {
@@ -2643,8 +2730,8 @@ async function logSavourVisit(path) {
 // ---- Zoekmachines: Google Search Console en Bing (api/_lib/zoekmachines.js). De server haalt de cijfers elke nacht op;
 // hier een grafiek per land, de belangrijkste cijfers tegen de periode ervoor, en zoektermen en pagina's. ----
 
-const SEARCH_GOOGLE = '#b28515';
-const SEARCH_BING = '#4a8fd9';
+const SEARCH_GOOGLE = CHART_GOLD;
+const SEARCH_BING = CHART_BLUE;
 const SEARCH_METRICS = {
   impressions: 'Vertoningen',
   clicks: 'Klikken',
@@ -2821,26 +2908,37 @@ function searchChart(d, metric) {
     .map(f => low + span * f)
     .map(
       v =>
-        `<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" class="fin-grid"></line><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" class="fin-axis">${adminEscape(searchValue(metric, v))}</text>`
+        `<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" class="fin-grid${v === low ? ' is-base' : ''}"></line><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" class="fin-axis">${adminEscape(searchValue(metric, v))}</text>`
     )
     .join('');
   const paths = lines
-    .map(l => {
-      let pen = 'M';
-      const dPath = l.points
-        .map((p, i) => {
-          if (p[metric] == null) {
-            pen = 'M';
-            return '';
-          }
-          const seg = `${pen}${x(i).toFixed(1)} ${y(p[metric]).toFixed(1)}`;
-          pen = 'L';
-          return seg;
+    .map((l, n) => {
+      // Dagen zonder cijfer breken de lijn; elk stuk krijgt een vloeiende curve.
+      const parts = [[]];
+      l.points.forEach((p, k) => {
+        if (p[metric] == null) parts.push([]);
+        else parts[parts.length - 1].push({ x: x(k), y: y(p[metric]) });
+      });
+      return parts
+        .filter(p => p.length)
+        .map(p => {
+          const d = adminSmoothPath(p);
+          const base = H - B;
+          const fill =
+            lines.length === 1 && !invert && p.length > 1
+              ? `<path d="${d} L${p[p.length - 1].x.toFixed(1)} ${base} L${p[0].x.toFixed(1)} ${base} Z" fill="url(#searchFill${n})"></path>`
+              : '';
+          return `${fill}<path d="${d}" class="chart-line" style="--c:${l.color}"></path>`;
         })
-        .join(' ');
-      return `<path d="${dPath}" fill="none" stroke="${l.color}" stroke-width="2" stroke-linejoin="round"></path>`;
+        .join('');
     })
     .join('');
+  const defs = `<defs>${lines
+    .map(
+      (l, n) =>
+        `<linearGradient id="searchFill${n}" x1="0" x2="0" y1="${invert ? 1 : 0}" y2="${invert ? 0 : 1}"><stop offset="0%" stop-color="${l.color}" stop-opacity=".28"/><stop offset="100%" stop-color="${l.color}" stop-opacity="0"/></linearGradient>`
+    )
+    .join('')}</defs>`;
   const every = Math.max(1, Math.ceil(count / 7));
   const hits = lines[0].points
     .map((p, i) => {
@@ -2849,17 +2947,20 @@ function searchChart(d, metric) {
         .join(' · ')}`;
       const label =
         i % every === 0 || i === count - 1
-          ? `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" class="fin-axis">${adminEscape(searchDayLabel(p.label))}</text>`
+          ? `<text x="${x(i)}" y="${H - 8}" text-anchor="${i === count - 1 ? 'end' : i ? 'middle' : 'start'}" class="fin-axis">${adminEscape(searchDayLabel(p.label))}</text>`
           : '';
       const band = (W - L) / count;
       const dots = lines
-        .filter(l => l.points[i][metric] != null && count <= 60)
-        .map(l => `<circle cx="${x(i)}" cy="${y(l.points[i][metric])}" r="3" fill="${l.color}"></circle>`)
+        .filter(l => l.points[i][metric] != null)
+        .map(
+          l =>
+            `<circle cx="${x(i)}" cy="${y(l.points[i][metric])}" r="5" class="chart-hover-dot" style="--c:${l.color}"></circle>`
+        )
         .join('');
-      return `<g class="fin-hit" data-tip="${adminEscape(tip)}"><rect x="${x(i) - band / 2}" y="0" width="${band}" height="${H - B}" fill="transparent"></rect>${dots}${label}</g>`;
+      return `<g class="fin-hit" data-tip="${adminEscape(tip)}"><rect x="${x(i) - band / 2}" y="0" width="${band}" height="${H - B}" fill="transparent"></rect><line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${H - B}" class="chart-cross"></line>${dots}${label}</g>`;
     })
     .join('');
-  return `${lines.length > 1 ? finLegend(lines) : ''}<div class="fin-chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${adminEscape(SEARCH_METRICS[metric])} per ${weekly ? 'week' : 'dag'}">${grid}${paths}${hits}</svg></div>`;
+  return `${lines.length > 1 ? finLegend(lines) : ''}<div class="fin-chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${adminEscape(SEARCH_METRICS[metric])} per ${weekly ? 'week' : 'dag'}">${defs}${grid}${paths}${hits}</svg></div>`;
 }
 
 function searchItemsTable(title, kicker, list, label) {
@@ -2987,26 +3088,16 @@ function renderAdminSearch() {
     ${!d.country ? searchItemsTable('Zoektermen in Bing', 'BING', items.bing?.query, 'Zoekterm') : ''}
     ${!d.country ? searchItemsTable("Pagina's in Bing", 'BING', items.bing?.page, 'Pagina') : ''}
     ${items.bing?.query?.length && !d.country ? '<p class="admin-footnote">Bing geeft zoektermen en pagina\'s per week; de positie is zoals Bing hem doorgeeft.</p>' : ''}
-    <div id="searchTip" class="fin-tip" hidden></div>`;
-
-  const tip = $('searchTip');
-  host.querySelectorAll('.fin-hit').forEach(el => {
-    el.addEventListener('mousemove', e => {
-      tip.textContent = el.dataset.tip;
-      tip.hidden = false;
-      tip.style.left = `${Math.min(innerWidth - 300, e.clientX + 14)}px`;
-      tip.style.top = `${e.clientY + 14}px`;
-    });
-    el.addEventListener('mouseleave', () => (tip.hidden = true));
-  });
+    `;
+  adminChartTips();
 }
 
 // ---- Financiën: omzet, kosten, winst en uren (api/admin.js). Cijfers zijn een hulpmiddel, geen boekhouding. ----
 
-const FIN_REVENUE = '#b28515';
-const FIN_COST = '#4a8fd9';
-const FIN_PROFIT = '#38a97c';
-const FIN_LOSS = '#d9694a';
+const FIN_REVENUE = CHART_GOLD;
+const FIN_COST = CHART_BLUE;
+const FIN_PROFIT = '#3fa877';
+const FIN_LOSS = '#d8694a';
 const KOR_LIMIT = 20000;
 const PRO_MONTH_PRICE = 2.99;
 let adminFinance = null;
@@ -3062,70 +3153,97 @@ const finMonthLabel = (month, long) =>
   );
 
 function finBars(rows, series, label, labelOf = finMonthLabel) {
+  adminChartTips();
   const W = 720,
     H = 230,
-    L = 72,
+    L = 64,
     B = 26,
-    T = 10;
+    T = 12;
   const values = rows.flatMap(r => series.map(s => r[s.key]));
-  const top = Math.max(...values, 0) || 1;
-  const low = Math.min(...values, 0);
-  const span = top - low;
+  const top = adminNiceMax(Math.max(...values, 0)) || 1;
+  const rawLow = Math.min(...values, 0);
+  const low = rawLow < 0 ? -adminNiceMax(-rawLow) : 0;
+  const span = top - low || 1;
   const y = v => T + ((top - v) / span) * (H - T - B);
   const band = (W - L) / rows.length;
-  const width = Math.min(18, (band - 8) / series.length - 2);
+  // Dun en met lucht: hooguit 22px breed, 2px tussen staafjes van dezelfde maand.
+  const width = Math.max(3, Math.min(22, (band * 0.62) / series.length - 2));
   const grid = [top, top / 2, 0, ...(low < 0 ? [low] : [])]
     .filter((v, i, list) => list.slice(0, i).every(o => Math.abs(y(o) - y(v)) > 16))
     .map(
       v =>
-        `<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" class="fin-grid"></line><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" class="fin-axis">${adminEscape(adminMoney(v).replace(',00', ''))}</text>`
+        `<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" class="fin-grid${v === 0 ? ' is-base' : ''}"></line><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" class="fin-axis">${adminEscape(adminMoney(v).replace(',00', ''))}</text>`
     )
     .join('');
   const bars = rows
     .map((r, i) => {
-      const x0 = L + i * band + (band - series.length * (width + 2)) / 2;
+      const x0 = L + i * band + (band - series.length * (width + 2) + 2) / 2;
       const marks = series
         .map((s, n) => {
-          const v = r[s.key];
+          const v = r[s.key] || 0;
           const color = s.color || (v < 0 ? FIN_LOSS : FIN_PROFIT);
           const h = Math.max(v ? 2 : 0, Math.abs(y(v) - y(0)));
-          return `<rect x="${x0 + n * (width + 2)}" y="${v < 0 ? y(0) : y(0) - h}" width="${width}" height="${h}" rx="3" fill="${color}"></rect>`;
+          return `<path d="${adminBarPath(x0 + n * (width + 2), y(0), width, h, v < 0)}" fill="${color}" class="chart-bar"></path>`;
         })
         .join('');
       const tip = `${labelOf(r.month, true, i)}: ${series.map(s => `${s.name} ${adminMoney(r[s.key])}`).join(' · ')}`;
-      return `<g class="fin-hit" data-tip="${adminEscape(tip)}"><rect x="${L + i * band}" y="0" width="${band}" height="${H}" fill="transparent"></rect>${marks}<text x="${L + i * band + band / 2}" y="${H - 8}" text-anchor="middle" class="fin-axis">${adminEscape(labelOf(r.month, false, i))}</text></g>`;
+      return `<g class="fin-hit" data-tip="${adminEscape(tip)}"><rect x="${L + i * band}" y="0" width="${band}" height="${H - B}" rx="6" fill="transparent" class="chart-band"></rect>${marks}<text x="${L + i * band + band / 2}" y="${H - 8}" text-anchor="middle" class="fin-axis">${adminEscape(labelOf(r.month, false, i))}</text></g>`;
     })
     .join('');
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${adminEscape(label)}">${grid}${bars}</svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${adminEscape(label)}" class="chart-bars">${grid}${bars}</svg>`;
 }
 
+// Totale winst sinds de start, per maand opgeteld: vloeiende lijn, groen boven nul en rood eronder, met een zacht
+// verloop naar de nullijn en de stand van nu aan het eind.
 function finLine(rows) {
+  adminChartTips();
   const W = 720,
     H = 190,
-    L = 72,
+    L = 64,
+    R = 70,
     B = 26,
-    T = 10;
+    T = 14;
   let sum = 0;
   const points = rows.map(r => ({ ...r, total: (sum += r.profit) }));
-  const top = Math.max(...points.map(p => p.total), 0) || 1;
-  const low = Math.min(...points.map(p => p.total), 0);
+  const rawTop = Math.max(...points.map(p => p.total), 0);
+  const rawLow = Math.min(...points.map(p => p.total), 0);
+  const top = rawTop > 0 ? adminNiceMax(rawTop) : 0;
+  const low = rawLow < 0 ? -adminNiceMax(-rawLow) : 0;
   const span = top - low || 1;
   const y = v => T + ((top - v) / span) * (H - T - B);
-  const x = i => L + ((W - L - 12) / Math.max(1, points.length - 1)) * i;
-  const line = points.map((p, i) => `${i ? 'L' : 'M'}${x(i)} ${y(p.total)}`).join(' ');
-  const zero = `<line x1="${L}" x2="${W}" y1="${y(0)}" y2="${y(0)}" class="fin-grid"></line><text x="${L - 6}" y="${y(0) + 4}" text-anchor="end" class="fin-axis">€ 0</text>`;
-  const dots = points
+  const x = i => L + ((W - L - R) / Math.max(1, points.length - 1)) * i;
+  const pts = points.map((p, i) => ({ x: x(i), y: y(p.total) }));
+  const line = adminSmoothPath(pts);
+  const zeroY = y(0);
+  const area = `${line} L${pts[pts.length - 1].x.toFixed(1)} ${zeroY} L${pts[0].x.toFixed(1)} ${zeroY} Z`;
+  // Boven de nullijn groen, eronder rood: één verloop met een harde overgang op de nullijn.
+  const cut = (((zeroY - T) / (H - T - B)) * 100).toFixed(2);
+  const grid = [top, 0, ...(low < 0 ? [low] : [])]
+    .filter((v, i, list) => list.indexOf(v) === i)
     .map(
-      (p, i) =>
-        `<g class="fin-hit" data-tip="${adminEscape(`${finMonthLabel(p.month, true)}: totaal ${adminMoney(p.total)}`)}"><rect x="${x(i) - 24}" y="0" width="48" height="${H}" fill="transparent"></rect><circle cx="${x(i)}" cy="${y(p.total)}" r="4" fill="${FIN_REVENUE}"></circle></g>`
+      v =>
+        `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="fin-grid${v === 0 ? ' is-base' : ''}"></line><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" class="fin-axis">${adminEscape(adminMoney(v).replace(',00', ''))}</text>`
     )
     .join('');
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Totale winst sinds de start">${zero}<path d="${line}" fill="none" stroke="${FIN_REVENUE}" stroke-width="2"></path>${dots}</svg>`;
+  const band = (W - L - R) / Math.max(1, points.length - 1);
+  const hits = points
+    .map(
+      (p, i) =>
+        `<g class="fin-hit" data-tip="${adminEscape(`${finMonthLabel(p.month, true)}: totaal ${adminMoney(p.total)} · deze maand ${adminMoney(p.profit)}`)}"><rect x="${x(i) - band / 2}" y="${T}" width="${band}" height="${H - T - B}" fill="transparent"></rect><line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${H - B}" class="chart-cross"></line><circle cx="${x(i)}" cy="${y(p.total)}" r="5" class="chart-hover-dot" style="--c:${p.total < 0 ? FIN_LOSS : FIN_PROFIT}"></circle><text x="${x(i)}" y="${H - 8}" text-anchor="middle" class="fin-axis">${adminEscape(points.length > 8 && i % 2 ? '' : finMonthLabel(p.month))}</text></g>`
+    )
+    .join('');
+  const last = points[points.length - 1];
+  const lastPt = pts[pts.length - 1];
+  const lastColor = last.total < 0 ? FIN_LOSS : FIN_PROFIT;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Totale winst sinds de start"><defs>
+      <linearGradient id="finLineStroke" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${T}" y2="${H - B}"><stop offset="${cut}%" stop-color="${FIN_PROFIT}"/><stop offset="${cut}%" stop-color="${FIN_LOSS}"/></linearGradient>
+      <linearGradient id="finLineFill" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${T}" y2="${H - B}"><stop offset="0%" stop-color="${FIN_PROFIT}" stop-opacity=".28"/><stop offset="${cut}%" stop-color="${FIN_PROFIT}" stop-opacity="0"/><stop offset="${cut}%" stop-color="${FIN_LOSS}" stop-opacity="0"/><stop offset="100%" stop-color="${FIN_LOSS}" stop-opacity=".28"/></linearGradient>
+    </defs>${grid}<path d="${area}" fill="url(#finLineFill)"></path><path d="${line}" class="chart-line" style="--c:url(#finLineStroke)"></path><circle cx="${lastPt.x}" cy="${lastPt.y}" r="4" class="chart-end-dot" style="--c:${lastColor}"></circle><text x="${lastPt.x + 10}" y="${lastPt.y + 4}" class="chart-end-label">${adminEscape(adminMoney(last.total).replace(',00', ''))}</text>${hits}</svg>`;
 }
 
 // AI-kosten (OpenAI): per maand en per dag, wat een AI-import gemiddeld kost en wat er op de factuur staat (dollar).
 // De bedragen komen rechtstreeks van OpenAI (admin-sleutel) en worden elke keer bij het openen opgehaald.
-const FIN_AI = '#8a6fd1';
+const FIN_AI = '#8f74d8';
 function financeAiHtml(d, all) {
   const detail = d.openai_detail;
   if (!detail) return '';
@@ -3349,19 +3467,8 @@ function renderAdminFinance() {
         .join('')}</tbody></table></div>
       <p class="admin-footnote">Hulpmiddel, geen boekhouding. Advertenties zijn schattingen van Google en dollars zijn afgerond omgerekend.</p>
     </section>
-    <div id="finTip" class="fin-tip" hidden></div>`;
-
-  // Hover: waarde bij elke maand. De tabel hierboven toont dezelfde cijfers zonder muis.
-  const tip = $('finTip');
-  host.querySelectorAll('.fin-hit').forEach(g => {
-    g.addEventListener('mousemove', e => {
-      tip.textContent = g.dataset.tip;
-      tip.hidden = false;
-      tip.style.left = `${Math.min(innerWidth - 300, e.clientX + 14)}px`;
-      tip.style.top = `${e.clientY + 14}px`;
-    });
-    g.addEventListener('mouseleave', () => (tip.hidden = true));
-  });
+    `;
+  adminChartTips();
 }
 
 const count0 = v => (Number(v) || 0).toLocaleString('nl-NL');
