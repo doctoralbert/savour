@@ -966,7 +966,9 @@ body.savour-light .admin-chip b {
     grid-column: 1;
     grid-row: 1 / span 30;
     position: sticky;
-    top: 24px;
+    top: 100px; /* onder de vaste balk bovenaan (76px), anders schuift het menu eroverheen */
+    max-height: calc(100vh - 116px);
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
     flex-wrap: nowrap;
