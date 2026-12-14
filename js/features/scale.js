@@ -1,8 +1,9 @@
 // Recept omrekenen naar een andere opbrengst.
 // De rekenkern begrijpt hoeveelheden ("1", "1,5", "1/2", "1 1/2", "½", "1½", "2-3", "1.000") en eenheden in het
 // Nederlands en Engels (tl/el, tsp/tbsp/cup, g/kg, ml/l, oz/lb). Na het omrekenen kiest hij een handige eenheid
-// binnen dezelfde familie (20 tl → 6 ⅔ el, 24 tbsp → 1 ½ cup, 0,25 kg → 250 g) en rondt hij netjes af:
-// lepels en cups als breuk, grammen en milliliters als heel getal. Het originele recept verandert nooit.
+// binnen dezelfde familie (20 tl → 6 ⅔ el, 24 tbsp → 1 ½ cup, 0,25 kg → 250 g) en toont hij de precieze
+// uitkomst: kilo's en liters tot op de gram en milliliter, lepels, cups en stuks als breuk als die klopt en anders als
+// decimaal getal (14 december 2026: daarvoor werd 11,25 kg afgerond op 11,5 kg). Het originele recept verandert nooit.
 
 const FRACTION_CHARS = {
   '½': 1 / 2,
@@ -161,7 +162,8 @@ function scaleDecimalComma() {
   return typeof currentLanguage === 'undefined' || currentLanguage !== 'en';
 }
 
-// Als breuk (lepels, cups, stuks, ounces): 6.667 → "6 ⅔", 0.5 → "½". Op ⅛, ⅓ of ⅔ afgerond.
+// Als breuk (lepels, cups, stuks, ounces): 6.667 → "6 ⅔", 0.5 → "½". Alleen als de breuk precies klopt;
+// anders een decimaal getal (2,6), nooit de dichtstbijzijnde breuk.
 function formatFraction(n) {
   const whole = Math.floor(n + 1e-9);
   const rest = n - whole;
@@ -180,19 +182,16 @@ function formatFraction(n) {
   ];
   let best = options[0];
   for (const o of options) if (Math.abs(rest - o[0]) < Math.abs(rest - best[0])) best = o;
+  if (Math.abs(rest - best[0]) > 0.002 || n < 0.002) return formatDecimal(n);
   const w = best[0] === 1 ? whole + 1 : whole;
   if (!best[1]) return String(w);
   return w ? `${w} ${best[1]}` : best[1];
 }
 
-// Als decimaal getal (grammen, liters): niet meer cijfers dan je op een weegschaal ziet.
-function formatDecimal(n) {
-  let v;
-  if (n >= 100) v = Math.round(n);
-  else if (n >= 10) v = Math.round(n * 2) / 2;
-  else if (n >= 1) v = Math.round(n * 10) / 10;
-  else v = Math.round(n * 100) / 100;
-  const s = String(v);
+// Als decimaal getal, precies: hooguit 2 cijfers achter de komma (grammen, milliliters) of 3 (kilo's, liters en alles
+// onder de 10; onder de 0,1 vier). Alleen een uitkomst die niet opgaat, zoals 1000 g ÷ 3, wordt daar afgerond.
+function formatDecimal(n, digits = 2) {
+  const s = String(+(n + 1e-9).toFixed(n < 0.1 ? 4 : n < 10 ? 3 : digits) || (n > 0 ? +n.toPrecision(2) : 0)); // nooit "0" bij heel weinig
   return scaleDecimalComma() ? s.replace('.', ',') : s;
 }
 
@@ -234,7 +233,7 @@ function pickUnit(valueInBase, unit, unitText) {
     // vanaf 2 cups altijd cups.
     if (lang === 'en' && valueInBase >= 60 - 1e-9) {
       const cups = valueInBase / 240;
-      const clean = [0, 1 / 4, 1 / 3, 1 / 2, 2 / 3, 3 / 4, 1].some(f => Math.abs(cups - Math.floor(cups) - f) < 0.02);
+      const clean = [0, 1 / 4, 1 / 3, 1 / 2, 2 / 3, 3 / 4, 1].some(f => Math.abs(cups - Math.floor(cups) - f) < 0.002);
       if (clean || cups >= 2) size = 240;
     }
     if (lang !== 'en' && valueInBase > 150 + 1e-9) {
@@ -256,8 +255,9 @@ function pickUnit(valueInBase, unit, unitText) {
     return { value: valueInBase / unit.base, word: unitText, fraction: false };
   }
   if (unit.family === 'imperial') {
-    if (valueInBase >= 453.6 - 1e-6) {
-      const v = valueInBase / 453.6;
+    const v = valueInBase / 453.6;
+    // Ounces worden alleen ponden als dat een precieze breuk geeft (24 oz = 1 ½ lb, maar 17 oz blijft 17 oz).
+    if (v >= 1 - 1e-6 && (unit.base > 400 || Math.abs(v * 8 - Math.round(v * 8)) < 0.002)) {
       return { value: v, word: v > 1 ? 'lb' : 'lb', fraction: true };
     }
     return { value: valueInBase / 28.35, word: 'oz', fraction: true };
@@ -380,7 +380,8 @@ function scaleIngredient(line, factor = 1) {
   const unitText = p.unitText;
   // Bereik ("2-3 el"): beide getallen omrekenen, eenheid laten staan.
   if (p.value2 != null && Number.isFinite(p.value2)) {
-    const fmt = v => (p.unit && !p.unit.family.match(/spoon|imperial/) ? formatDecimal(v) : formatFraction(v));
+    const fmt = v =>
+      p.unit && !p.unit.family.match(/spoon|imperial/) ? formatDecimal(v, p.unit.base > 1 ? 3 : 2) : formatFraction(v);
     return {
       qty: `${fmt(p.value * factor)}-${fmt(p.value2 * factor)}${unitText ? ' ' + unitText : ''}`,
       rest: p.rest.trim(),
@@ -402,7 +403,9 @@ function scaleIngredient(line, factor = 1) {
       ? { ...p.unit, family: 'flimperial' }
       : p.unit;
   const pick = pickUnit(scaled * unit.base, unit, unitText);
-  const num = pick.fraction ? formatFraction(pick.value) : formatDecimal(pick.value);
+  const num = pick.fraction
+    ? formatFraction(pick.value)
+    : formatDecimal(pick.value, (UNIT_INFO.get(pick.word.toLowerCase())?.base || 1) > 1 ? 3 : 2);
   return { qty: `${num} ${pick.word}`, rest: p.rest.trim(), note: '' };
 }
 

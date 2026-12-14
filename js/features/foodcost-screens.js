@@ -39,8 +39,8 @@ function fcPct(n) {
   return Number.isFinite(n) ? `${formatNumber(Math.round(n * 10) / 10)}%` : '–';
 }
 function fcQty(value, unit) {
-  if (unit === 'g' && value >= 1000) return `${formatNumber(Math.round(value / 10) / 100)} kg`;
-  if (unit === 'ml' && value >= 1000) return `${formatNumber(Math.round(value / 10) / 100)} l`;
+  if (unit === 'g' && value >= 1000) return `${formatNumber(value / 1000)} kg`;
+  if (unit === 'ml' && value >= 1000) return `${formatNumber(value / 1000)} l`;
   const v = formatNumber(Math.round(value * 100) / 100);
   return unit === 'stuk' ? `${v} ${t(value === 1 ? 'stuk' : 'stuks')}` : `${v} ${unit}`;
 }
