@@ -345,10 +345,7 @@ async function markAccountDevice(user, visitor) {
   // Geen bezoek bekend (bijv. alleen de app geopend): dan telt dit apparaat ook niet als nieuwe bezoeker.
   const firstAt = Date.parse(first?.[0]?.visited_at || '') || Date.now();
   const existing = Date.parse(user.created_at) < firstAt - 3600000;
-  await saveSettingList(
-    ACCOUNT_DEVICES,
-    [{ v: visitor, e: existing ? 1 : 0, u: user.id }, ...list].slice(0, 20000)
-  );
+  await saveSettingList(ACCOUNT_DEVICES, [{ v: visitor, e: existing ? 1 : 0, u: user.id }, ...list].slice(0, 20000));
   return { ok: true };
 }
 
@@ -595,9 +592,8 @@ async function visitorStats(ownIds = [], accountDevices = []) {
     visits: todayRows.length,
     unique: todayOf.size,
     accounts: todayPeople.filter(p => p.account).length,
-    online_anonymous: new Set(
-      rows.filter(v => Date.parse(v.visited_at) > tenMinutes && !deviceOf.has(who(v))).map(who)
-    ).size,
+    online_anonymous: new Set(rows.filter(v => Date.parse(v.visited_at) > tenMinutes && !deviceOf.has(who(v))).map(who))
+      .size,
     countries: countBy(todayPeople, p => ({ name: String(p.country || '').toUpperCase() })),
     sources: countBy(todayPeople, p => ({ name: p.source[1], group: p.source[0] })),
     people: todayPeople
@@ -659,6 +655,19 @@ async function visitorStats(ownIds = [], accountDevices = []) {
         .map(p => ({ ...p, source: p.source[1], source_group: p.source[0] }))
     }
   };
+}
+
+// ---- Rondleiding: namen van zaken die de rondleiding bekeken (tabel tour_leads, supabase/2026-12-14-rondleiding-leads.sql) ----
+async function tourLeads() {
+  try {
+    const leads = await select(
+      'tour_leads',
+      'select=name,lang,opens,first_seen,last_seen&order=last_seen.desc&limit=500'
+    );
+    return { ready: true, leads: leads || [] };
+  } catch (_) {
+    return { ready: false, error: 'Draai eerst supabase/2026-12-14-rondleiding-leads.sql.' };
+  }
 }
 
 // ---- Foutenlogboek (tabel app_errors, zie js/core/errors.js) ----
@@ -2753,6 +2762,7 @@ export default async function handler(req, res) {
     if (action === 'create_account')
       return res.status(200).json(await createAccount({ email, name, organization }, siteOrigin(req)));
     if (action === 'errors') return res.status(200).json(await errorGroups());
+    if (action === 'tour_leads') return res.status(200).json(await tourLeads());
     if (action === 'ingredient_candidates') return res.status(200).json(await ingredientCandidates());
     if (action === 'ingredient_decide') return res.status(200).json(await decideIngredients(req.body?.items));
     if (action === 'ingredient_undo') return res.status(200).json(await undoIngredient(req.body?.id));

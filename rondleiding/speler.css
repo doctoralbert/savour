@@ -498,3 +498,35 @@ button {
 .sv-scroll-top {
   display: none;
 }
+/* Naam van de zaak op het beginscherm (mag leeg). */
+.rl-naam {
+  display: grid;
+  gap: 8px;
+  max-width: 420px;
+  margin-top: 30px;
+}
+.rl-naam[hidden] {
+  display: none;
+}
+.rl-naam span {
+  color: var(--inkt-2);
+  font-size: 15px;
+}
+.rl-naam input {
+  min-height: 52px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--inkt);
+  font: inherit;
+  font-size: 17px;
+}
+.rl-naam input:focus {
+  outline: 2px solid var(--goud);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+.rl-naamform .rl-naam + .rl-knoppen {
+  margin-top: 16px;
+}

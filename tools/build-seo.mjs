@@ -826,6 +826,15 @@ const EXPERT = {
     subject: 'Question pour un expert'
   }
 };
+// "Bekijk de interactieve rondleiding" (startpagina naast de demo en onderaan in de footer): naar de rondleiding in de
+// taal van de pagina. Daar vul je de naam van je zaak in (rondleiding/speler.js).
+const TOUR_CTA = {
+  nl: { path: '/rondleiding', btn: 'Bekijk de interactieve rondleiding', foot: 'Interactieve rondleiding' },
+  en: { path: '/en/tour', btn: 'Take the interactive tour', foot: 'Interactive tour' },
+  de: { path: '/de/rundgang', btn: 'Interaktiven Rundgang ansehen', foot: 'Interaktiver Rundgang' },
+  es: { path: '/es/recorrido', btn: 'Ver el recorrido interactivo', foot: 'Recorrido interactivo' },
+  fr: { path: '/fr/visite', btn: 'Voir la visite interactive', foot: 'Visite interactive' }
+};
 // Spreidt de blogartikelen (tot en met `end`) over de dagen van `start` tot en met `end`: zelfde volgorde als nu,
 // zo gelijk mogelijk verdeeld, met zo groot mogelijke vaste afstand en nooit vroeger dan de echte datum van een
 // artikel (p.date uit de bron). Artikelen die nog ingepland staan (na `end`) houden hun eigen datum.
@@ -963,7 +972,7 @@ function footer(lang, alt, inApp) {
   const li = (h, t) => `<li><a href="${h}">${esc(t)}</a></li>`;
   return `<footer class="site-foot"><div class="site-wrap">
 <div class="site-foot-top">
-<div class="site-foot-brand"><span translate="no">SAVOUR</span><p>${esc(u.footerTag)} ${esc(u.madeBy || (lang === 'nl' ? 'Gemaakt door chefs, voor chefs.' : 'Made by chefs, for chefs.'))}</p><a class="site-btn" href="${q}?auth=signup" data-auth="signup">${u.start}</a></div>
+<div class="site-foot-brand"><span translate="no">SAVOUR</span><p>${esc(u.footerTag)} ${esc(u.madeBy || (lang === 'nl' ? 'Gemaakt door chefs, voor chefs.' : 'Made by chefs, for chefs.'))}</p><a class="site-btn" href="${q}?auth=signup" data-auth="signup">${u.start}</a><a class="site-btn site-foot-tour" href="${TOUR_CTA[lang].path}">${esc(TOUR_CTA[lang].foot)}</a></div>
 <div><h4>${u.footerCols.features}</h4><ul>${FEATURES.map(f => li(href(f[lang].slug), f[lang].menu)).join('')}${REZEPTUR_PAGE[lang] ? li(href(REZEPTUR_PAGE[lang].slug), REZEPTUR_PAGE[lang].crumb) : ''}</ul></div>
 <div><h4>${u.footerCols.audience}</h4><ul>${AUDIENCES.map(a => li(href(a[lang].slug), a[lang].menu)).join('')}</ul></div>
 <div><h4>${u.footerCols.company}</h4><ul>${li(href(STORY[lang].slug), u.about)}${li(href(legacy('pro')[lang]), u.pricing)}${li(href(blogSlug[lang]), u.blog)}${li(href(legacy('contact')[lang]), u.contact)}${li(guideHref(lang, RELEASES_PAGE), GUIDE_UI[lang].releases)}</ul></div>
@@ -1427,7 +1436,7 @@ function homeBody(lang, inApp) {
     `<div class="home-plan${x.featured ? ' is-featured' : ''}"><h3>${esc(x.name)}</h3><p class="home-plan-price"><strong>${esc(x.price)}</strong>${x.per ? `<span>${esc(x.per)}</span>` : ''}</p>${x.note ? `<p class="home-plan-note">${esc(x.note)}</p>` : ''}<ul>${x.points.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`;
   return `<section class="site-hero${HERO_PHOTO ? ' has-photo' : ''}"${HERO_PHOTO ? ` style="--hero-photo:url('${HERO_PHOTO}')"` : ''}><div class="site-wrap">
 <div><h1>${esc(h.h1)}</h1><p class="site-lead">${esc(n.lead)}</p><p class="site-proof">${esc(h.proof)}</p>
-<div class="site-cta-row"><a class="site-btn solid" href="${q}?demo=1" data-demo>${u.demo}</a><button type="button" class="site-btn" data-expert-open>${esc(EXPERT[lang].btn)}</button></div><p class="site-note" style="margin-top:10px">${esc(u.demoNote)}</p></div>
+<div class="site-cta-row"><a class="site-btn solid" href="${q}?demo=1" data-demo>${u.demo}</a><a class="site-btn" href="${TOUR_CTA[lang].path}">${esc(TOUR_CTA[lang].btn)}</a><button type="button" class="site-btn" data-expert-open>${esc(EXPERT[lang].btn)}</button></div><p class="site-note" style="margin-top:10px">${esc(u.demoNote)}</p></div>
 <div class="hero-shots"><div class="hero-laptop hero-live-desk"><img src="/assets/app/bibliotheek-${lang}.jpg" alt="${esc(SHOT_ALT[lang][0])}" width="1440" height="900">${heroDesk(lang)}</div><div class="hero-phone hero-live"><img src="/assets/app/recept-${lang}.jpg" alt="${esc(SHOT_ALT[lang][1])}" width="520" height="1125">${heroLive(lang)}</div><span class="hero-sync-pill" aria-hidden="true"><i></i>${esc(HERO_BEURRE[lang].ui.sync)}</span></div>
 </div></section>${expertDialog(lang)}
 <section class="site-section"><div class="site-wrap"><div class="site-two"><h2 class="reveal">${esc(KLADJE_REAL[lang].heading)}</h2><div>${h.story.map(p => `<p>${esc(p)}</p>`).join('')}<p><a class="site-link" href="${href(STORY[lang].slug)}">${esc(h.storyLink)}</a></p></div></div>${kladje(lang, true)}</div></section>

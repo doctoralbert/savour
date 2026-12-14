@@ -28,10 +28,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display&display=swap" rel="stylesheet">
 <link rel="preload" as="fetch" href="/rondleiding/stappen.json" crossorigin>
 <link rel="preload" as="fetch" href="/rondleiding/schermen/en/posities.json" crossorigin>
-<link rel="stylesheet" href="/rondleiding/speler.css?v=636c78feaf">
-<script src="/js/country.js?v=636c78feaf" defer></script>
-<script src="/js/site.js?v=636c78feaf" defer></script>
-<script src="/rondleiding/speler.js?v=636c78feaf" defer></script>
+<link rel="stylesheet" href="/rondleiding/speler.css?v=4f6cab527d">
+<script src="/js/country.js?v=4f6cab527d" defer></script>
+<script src="/js/site.js?v=4f6cab527d" defer></script>
+<script src="/rondleiding/speler.js?v=4f6cab527d" defer></script>
 </head>
 <body>
 <main class="rl-blad" id="start">
@@ -40,7 +40,10 @@
     <p class="rl-voor" data-voor="Tour for" hidden></p>
     <h1>From loose notes to one recipe book for your whole kitchen</h1>
     <p class="rl-lead">Click through Savour yourself and see what it does for your kitchen. You don’t need an account.</p>
-    <div class="rl-knoppen"><button type="button" class="rl-knop goud" id="begin">Start the tour</button><span class="rl-duur" id="duur" hidden></span></div>
+    <form class="rl-naamform" id="naamform" action="/en/tour" method="get">
+      <label class="rl-naam" id="naamveld"><span>Name of your business (optional)</span><input type="text" name="voor" id="naam" maxlength="60" autocomplete="organization" placeholder="Example Restaurant"></label>
+      <div class="rl-knoppen"><button type="submit" class="rl-knop goud" id="begin">Start the tour</button><span class="rl-duur" id="duur" hidden></span></div>
+    </form>
     <h2>What you will see</h2>
     <ol class="rl-inhoud" id="inhoud"></ol>
     <nav class="rl-talen" id="talen" aria-label="Language"><a href="/rondleiding" lang="nl" hreflang="nl">Nederlands</a><a href="/en/tour" lang="en" hreflang="en" aria-current="page">English</a><a href="/de/rundgang" lang="de" hreflang="de">Deutsch</a><a href="/es/recorrido" lang="es" hreflang="es">Español</a><a href="/fr/visite" lang="fr" hreflang="fr">Français</a></nav>

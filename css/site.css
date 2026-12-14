@@ -7897,3 +7897,26 @@ html .site.site .site-page-head .site-crumbs {
     margin: -20px 0 24px;
   }
 }
+
+/* Footer: knop naar de interactieve rondleiding naast "Gratis beginnen" (TOUR_CTA in tools/build-seo.mjs). */
+.site-foot .site-foot-brand .site-foot-tour {
+  margin-left: 8px;
+  border-color: rgba(241, 237, 228, 0.22);
+  color: #f1ede4;
+}
+@media (max-width: 380px) {
+  .site-foot .site-foot-brand .site-foot-tour {
+    margin: 8px 0 0;
+  }
+}
+/* Startpagina: drie knoppen (demo, rondleiding, expert) iets compacter, zodat ze op de computer naast elkaar passen. */
+@media (min-width: 901px) {
+  .site-hero .site-cta-row {
+    gap: 10px;
+  }
+  .site-hero .site-cta-row .site-btn {
+    padding-left: 18px;
+    padding-right: 18px;
+    font-size: 15px;
+  }
+}

@@ -40,7 +40,10 @@
     <p class="rl-voor" data-voor="{{voor}}" hidden></p>
     <h1>{{kop}}</h1>
     <p class="rl-lead">{{inleiding}}</p>
-    <div class="rl-knoppen"><button type="button" class="rl-knop goud" id="begin">{{start}}</button><span class="rl-duur" id="duur" hidden></span></div>
+    <form class="rl-naamform" id="naamform" action="{{pad}}" method="get">
+      <label class="rl-naam" id="naamveld"><span>{{naamlabel}}</span><input type="text" name="voor" id="naam" maxlength="60" autocomplete="organization" placeholder="{{naamvoorbeeld}}"></label>
+      <div class="rl-knoppen"><button type="submit" class="rl-knop goud" id="begin">{{start}}</button><span class="rl-duur" id="duur" hidden></span></div>
+    </form>
     <h2>{{inhoud}}</h2>
     <ol class="rl-inhoud" id="inhoud"></ol>
     <nav class="rl-talen" id="talen" aria-label="{{taalkeuze}}">{{talen}}</nav>

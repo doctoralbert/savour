@@ -11,6 +11,9 @@
   const venster = $('venster');
 
   toonBedrijf();
+  // Naam van de zaak invullen en starten. Zonder JavaScript (of als de schermen niet laden) gaat het formulier gewoon
+  // naar dezelfde pagina met ?voor=…; anders zetten we de naam in het adres en beginnen meteen.
+  if (new URLSearchParams(location.search).get('voor')) $('naamveld').hidden = true;
   // Andere taal: de bedrijfsnaam en het onderwerp gaan mee.
   $('talen').onclick = e => {
     const a = e.target.closest('a');
@@ -20,8 +23,7 @@
   try {
     [data, posities] = await Promise.all([haal('/rondleiding/stappen.json'), haal(MAP + 'posities.json')]);
   } catch (_) {
-    // Geen verbinding: de startknop probeert het opnieuw.
-    $('begin').onclick = () => location.reload();
+    // Geen verbinding: de startknop verstuurt het formulier en laadt de pagina dus opnieuw.
     return;
   }
 
@@ -60,7 +62,18 @@
   laad(0);
 
   // ---- Bediening ----
-  $('begin').onclick = () => ga(0);
+  $('naamform').onsubmit = e => {
+    e.preventDefault();
+    const naam = $('naam').value.trim();
+    if (naam) {
+      const zoek = new URLSearchParams(location.search);
+      zoek.set('voor', naam);
+      history.replaceState(null, '', `${location.pathname}?${zoek}${location.hash}`);
+      toonBedrijf();
+      $('naamveld').hidden = true;
+    }
+    ga(0);
+  };
   $('opnieuw').onclick = () => ga(0);
   $('vorige').onclick = () => (nu > 0 ? ga(nu - 1) : blad('start'));
   $('volgende').onclick = () => ga(nu + 1);
@@ -135,6 +148,31 @@
       el.textContent = `${el.dataset.voor} ${naam}`;
       el.hidden = false;
     });
+    bewaarLead(naam);
+  }
+
+  // De naam van de zaak als lead (Beheer → Groei, tabel tour_leads via savour_tour_lead). Alleen de naam en de taal,
+  // één keer per naam per browser, alleen op savour.page en niet vanaf eigen apparaten (?intern) of robots.
+  function bewaarLead(naam) {
+    try {
+      if (!/(^|\.)savour\.page$/.test(location.hostname) || navigator.webdriver) return;
+      if (/bot|crawl|spider|headless|lighthouse|preview/i.test(navigator.userAgent || '')) return;
+      if (localStorage.getItem('savour_intern')) return;
+      const sleutel = 'savour_rl_lead:' + naam.toLowerCase();
+      if (localStorage.getItem(sleutel)) return;
+      localStorage.setItem(sleutel, '1');
+      fetch('https://qmzfqfmpylkgcnxsedse.supabase.co/rest/v1/rpc/savour_tour_lead', {
+        method: 'POST',
+        keepalive: true,
+        headers: {
+          'Content-Type': 'application/json',
+          apikey: 'sb_publishable_R8DGUuglOC3aFz5qv4xOgw_UGdQUyiD'
+        },
+        body: JSON.stringify({ p_name: naam, p_lang: TAAL })
+      }).catch(() => {});
+    } catch (_) {
+      // Geen opslag in deze browser: dan geen lead, de rondleiding werkt gewoon.
+    }
   }
 
   function eersteVan(h) {

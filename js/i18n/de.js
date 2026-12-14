@@ -2,6 +2,8 @@
 window.SAVOUR_I18N = window.SAVOUR_I18N || {};
 window.SAVOUR_I18N.de = {
   strings: {
+    "Vul je bij de rondleiding de naam van je zaak in, dan bewaren we die naam en de taal van de rondleiding, zodat we weten welke zaken Savour bekijken. We vragen daarbij geen e-mailadres of andere gegevens. Wil je dat we de naam weghalen, mail dan naar contact@savour.page.": "Wenn du beim Rundgang den Namen deines Betriebs eingibst, speichern wir diesen Namen und die Sprache des Rundgangs, damit wir wissen, welche Betriebe sich Savour ansehen. Wir fragen dabei keine E-Mail-Adresse und keine anderen Daten ab. Wenn wir den Namen entfernen sollen, schreib an contact@savour.page.",
+    "Laatst bijgewerkt: 14 december 2026.": "Zuletzt aktualisiert: 14. Dezember 2026.",
     "＋ Nieuwe MEP-lijst": "＋ Neue MEP-Liste",
     "＋ Medewerker aanmaken": "＋ Mitarbeiter anlegen",
     "Log in": "Anmelden",

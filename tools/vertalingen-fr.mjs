@@ -1,6 +1,9 @@
 // Franse vertalingen, naast tools/vertalingen.mjs: Nederlandse brontekst → Frans.
 // Nieuwe interfacetekst? Zet hier ook de Franse regel; node tools/build-i18n.mjs meldt wat ontbreekt.
 export const stringsFr = {
+  'Vul je bij de rondleiding de naam van je zaak in, dan bewaren we die naam en de taal van de rondleiding, zodat we weten welke zaken Savour bekijken. We vragen daarbij geen e-mailadres of andere gegevens. Wil je dat we de naam weghalen, mail dan naar contact@savour.page.':
+    'Si tu saisis le nom de ton établissement pendant la visite, nous gardons ce nom et la langue de la visite, pour savoir quels établissements découvrent Savour. Nous ne demandons ni adresse e-mail ni autre donnée. Si tu veux que nous supprimions le nom, écris à contact@savour.page.',
+  'Laatst bijgewerkt: 14 december 2026.': 'Dernière mise à jour : 14 décembre 2026.',
   '＋ Nieuwe MEP-lijst': '＋ Nouvelle liste MEP',
   '＋ Medewerker aanmaken': '＋ Créer un employé',
   'Log in': 'Connexion',

@@ -1,5 +1,18 @@
 // Brontabel voor de vertalingen: [Nederlands, Engels, Duits, Spaans].
 export const strings = [
+  // ---- Rondleiding: naam van de zaak als lead (2026-12-14) ----
+  [
+    'Vul je bij de rondleiding de naam van je zaak in, dan bewaren we die naam en de taal van de rondleiding, zodat we weten welke zaken Savour bekijken. We vragen daarbij geen e-mailadres of andere gegevens. Wil je dat we de naam weghalen, mail dan naar contact@savour.page.',
+    'If you enter the name of your business in the tour, we keep that name and the language of the tour, so we know which businesses look at Savour. We don’t ask for an email address or any other details. If you want us to remove the name, email contact@savour.page.',
+    'Wenn du beim Rundgang den Namen deines Betriebs eingibst, speichern wir diesen Namen und die Sprache des Rundgangs, damit wir wissen, welche Betriebe sich Savour ansehen. Wir fragen dabei keine E-Mail-Adresse und keine anderen Daten ab. Wenn wir den Namen entfernen sollen, schreib an contact@savour.page.',
+    'Si escribes el nombre de tu negocio en el recorrido, guardamos ese nombre y el idioma del recorrido, para saber qué negocios ven Savour. No pedimos correo electrónico ni otros datos. Si quieres que borremos el nombre, escribe a contact@savour.page.'
+  ],
+  [
+    'Laatst bijgewerkt: 14 december 2026.',
+    'Last updated: 14 December 2026.',
+    'Zuletzt aktualisiert: 14. Dezember 2026.',
+    'Última actualización: 14 de diciembre de 2026.'
+  ],
   // ---- Gevonden bij de rondleiding in vijf talen (2026-12-13) ----
   ['＋ Nieuwe MEP-lijst', '＋ New prep list', '＋ Neue MEP-Liste', '＋ Nueva lista MEP'],
   ['＋ Medewerker aanmaken', '＋ Create staff member', '＋ Mitarbeiter anlegen', '＋ Crear empleado'],
