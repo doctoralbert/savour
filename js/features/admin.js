@@ -1722,13 +1722,15 @@ function adminInboundOpen() {
   adminMessageOpen = null;
   renderAdminMessages();
   if (!adminInbound) adminInboundRun();
+  // Op de telefoon staat dit onder de lijst: er meteen naartoe.
+  requestAnimationFrame(() => $('adminMessageView')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
 }
 
-async function adminInboundRun(verify = false) {
-  adminInbound = { busy: true, ...(adminInbound || {}) };
+async function adminInboundRun(verify = false, key = '') {
+  adminInbound = { ...(adminInbound || {}), busy: true, error: '' };
   renderAdminMessages();
   try {
-    adminInbound = await adminApi('mail_setup', { verify });
+    adminInbound = await adminApi('mail_setup', { verify, key });
   } catch (e) {
     adminInbound = { error: e.message };
   }
@@ -1750,6 +1752,17 @@ function adminInboundHtml() {
     <header class="mail-compose-head"><h3>Mail ontvangen in het beheer</h3><button type="button" class="admin-ghost" onclick="adminMailFolder(adminMailbox.folder)">Sluiten</button></header>
     ${d.busy ? '<p class="admin-note">Bezig met Resend…</p>' : ''}
     ${d.error ? `<p class="admin-note is-bad">${adminEscape(d.error)}</p>` : ''}
+    ${
+      /Full access/.test(d.error || '')
+        ? `<ol class="mail-steps">
+      <li>Open <b>resend.com</b> en log in. Ga naar <b>API Keys</b> en tik op <b>Create API Key</b>.</li>
+      <li>Naam: <b>Savour ontvangen</b>. Permission: <b>Full access</b>. Tik op <b>Add</b>.</li>
+      <li>Kopieer de sleutel (begint met <b>re_</b>, je ziet hem maar één keer) en plak hem hier:</li>
+    </ol>
+    <label class="mail-field is-block"><span>Resend-sleutel</span><input id="inboundKey" autocomplete="off" placeholder="re_…"></label>
+    <div class="mail-compose-actions"><button type="button" class="admin-ghost is-primary" onclick="adminInboundRun(false, $('inboundKey').value)">Opslaan en instellen</button></div>`
+        : ''
+    }
     ${
       d.domain
         ? `<ol class="mail-steps">

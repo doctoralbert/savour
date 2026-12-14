@@ -293,7 +293,7 @@ export async function receiveInbound(req, res) {
   }
   if (event.type !== 'email.received' || !event.data?.email_id)
     return res.status(200).json({ ok: true, skipped: true });
-  const key = process.env.RESEND_API_KEY;
+  const key = await resendKey();
   const id = String(event.data.email_id);
   const response = await fetch(`https://api.resend.com/emails/receiving/${encodeURIComponent(id)}`, {
     headers: { Authorization: `Bearer ${key}` }
@@ -335,7 +335,7 @@ export async function receiveInbound(req, res) {
 
 // Bijlagen van een binnengekomen mail: tijdelijke downloadlinks van Resend.
 export async function inboundAttachments(externalId) {
-  const key = process.env.RESEND_API_KEY;
+  const key = await resendKey();
   if (!externalId) throw fail('Geen mail.');
   const response = await fetch(
     `https://api.resend.com/emails/receiving/${encodeURIComponent(externalId)}/attachments`,
@@ -367,8 +367,15 @@ async function saveSetting(key, value) {
   await insertReturning('admin_settings', [{ key, value }]);
 }
 
+// Sleutel voor ontvangen en instellen: een Resend-sleutel met volledige toegang. Plak je die in het beheer, dan staat
+// hij in admin_settings 'resend_full_key' (alleen de server leest hem); anders RESEND_API_KEY uit Vercel.
+const FULL_KEY = 'resend_full_key';
+async function resendKey() {
+  return (await setting(FULL_KEY)) || process.env.RESEND_API_KEY || '';
+}
+
 async function resend(path, { method = 'GET', body } = {}) {
-  const key = process.env.RESEND_API_KEY;
+  const key = await resendKey();
   if (!key) throw fail('RESEND_API_KEY ontbreekt in Vercel.', 503);
   const response = await fetch(`https://api.resend.com${path}`, {
     method,
@@ -380,7 +387,7 @@ async function resend(path, { method = 'GET', body } = {}) {
     const msg = String(data.message || data.name || response.status);
     if (response.status === 401 || response.status === 403 || /restricted|permission|not allowed/i.test(msg))
       throw fail(
-        'De Resend-sleutel in Vercel mag alleen versturen. Maak in Resend (API Keys) een sleutel met "Full access" en zet die als RESEND_API_KEY in Vercel.',
+        'De Resend-sleutel mag alleen versturen. Maak in Resend een sleutel met "Full access" en plak die hieronder.',
         403
       );
     throw fail(`Resend: ${msg}`, 502);
@@ -390,6 +397,12 @@ async function resend(path, { method = 'GET', body } = {}) {
 
 async function inboundSetup(body = {}) {
   const steps = [];
+  if (body.key) {
+    const k = String(body.key).trim();
+    if (!/^re_[\w-]{10,}$/.test(k)) throw fail('Dit lijkt geen Resend-sleutel (die begint met re_).');
+    await saveSetting(FULL_KEY, k);
+    steps.push('Sleutel bewaard.');
+  }
   // 1. Het subdomein voor ontvangen.
   const list = await resend('/domains');
   let domain = (list.data || []).find(d => d.name === INBOUND_DOMAIN);
