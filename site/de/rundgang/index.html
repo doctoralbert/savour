@@ -28,10 +28,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display&display=swap" rel="stylesheet">
 <link rel="preload" as="fetch" href="/rondleiding/stappen.json" crossorigin>
 <link rel="preload" as="fetch" href="/rondleiding/schermen/de/posities.json" crossorigin>
-<link rel="stylesheet" href="/rondleiding/speler.css?v=636c78feaf">
-<script src="/js/country.js?v=636c78feaf" defer></script>
-<script src="/js/site.js?v=636c78feaf" defer></script>
-<script src="/rondleiding/speler.js?v=636c78feaf" defer></script>
+<link rel="stylesheet" href="/rondleiding/speler.css?v=4f6cab527d">
+<script src="/js/country.js?v=4f6cab527d" defer></script>
+<script src="/js/site.js?v=4f6cab527d" defer></script>
+<script src="/rondleiding/speler.js?v=4f6cab527d" defer></script>
 </head>
 <body>
 <main class="rl-blad" id="start">
@@ -40,7 +40,10 @@
     <p class="rl-voor" data-voor="Rundgang für" hidden></p>
     <h1>Von losen Zetteln zu einem Rezeptbuch für deine ganze Küche</h1>
     <p class="rl-lead">Klick dich selbst durch Savour und sieh, was es für deine Küche tut. Du brauchst kein Konto.</p>
-    <div class="rl-knoppen"><button type="button" class="rl-knop goud" id="begin">Rundgang starten</button><span class="rl-duur" id="duur" hidden></span></div>
+    <form class="rl-naamform" id="naamform" action="/de/rundgang" method="get">
+      <label class="rl-naam" id="naamveld"><span>Name deines Betriebs (optional)</span><input type="text" name="voor" id="naam" maxlength="60" autocomplete="organization" placeholder="Restaurant Beispiel"></label>
+      <div class="rl-knoppen"><button type="submit" class="rl-knop goud" id="begin">Rundgang starten</button><span class="rl-duur" id="duur" hidden></span></div>
+    </form>
     <h2>Das siehst du</h2>
     <ol class="rl-inhoud" id="inhoud"></ol>
     <nav class="rl-talen" id="talen" aria-label="Sprache"><a href="/rondleiding" lang="nl" hreflang="nl">Nederlands</a><a href="/en/tour" lang="en" hreflang="en">English</a><a href="/de/rundgang" lang="de" hreflang="de" aria-current="page">Deutsch</a><a href="/es/recorrido" lang="es" hreflang="es">Español</a><a href="/fr/visite" lang="fr" hreflang="fr">Français</a></nav>

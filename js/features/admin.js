@@ -127,31 +127,130 @@ async function adminLogin() {
 }
 
 // Tabbladen: Overzicht, Bezoekers, Accounts, Referral, Inladen, Berichten, Fouten, Advertenties. De keuze blijft bewaard tijdens het bezoek.
+// Beheer v3 (14 december 2026): menu links, samengevoegde tabbladen. Een oud tabblad (bijv. 'ai' uit een knop bij
+// Acties) opent zijn groep en springt naar dat onderdeel.
+const ADMIN_TAB_GROUP = {
+  nieuwsbrief: 'groei',
+  referral: 'groei',
+  leads: 'groei',
+  bezoekers: 'website',
+  paginas: 'website',
+  zoekmachines: 'website',
+  advertenties: 'financien',
+  lezer: 'import',
+  ingredienten: 'import',
+  ai: 'import'
+};
+const ADMIN_TAB_HEAD = {
+  overzicht: ['OVERZICHT', 'Welkom terug', 'Vandaag, deze maand en wat er op je wacht.'],
+  accounts: ['KLANTEN', 'Accounts', 'Wie Savour gebruikt, met abonnement en activiteit.'],
+  keukenteams: ['KLANTEN', 'Keukenteams', 'Alle keukenteams en hoe ze Savour gebruiken.'],
+  groei: ['GROEI', 'Groei', 'Rondleiding, nieuwsbrief en collega’s die collega’s uitnodigen.'],
+  website: ['GROEI', 'Website', 'Bezoekers, pagina’s en zoekmachines.'],
+  financien: ['GELD', 'Financiën', 'Omzet, kosten en AdSense.'],
+  berichten: ['INBOX', 'Berichten', 'Contact en bugmeldingen.'],
+  inladen: ['INBOX', 'Import service', 'Aanvragen en aanleveringen.'],
+  fouten: ['INBOX', 'Fouten', 'Fouten in de app, gegroepeerd.'],
+  import: ['INHOUD', 'Import & AI', 'Savour-lezer, ingrediëntenlijst en AI-gebruik.']
+};
+
 function showAdminTab(tab) {
+  const part = ADMIN_TAB_GROUP[tab] ? tab : null;
+  if (part) tab = ADMIN_TAB_GROUP[tab];
   const tabs = [...document.querySelectorAll('.admin-tab')].map(t => t.dataset.adminTab);
   if (!tabs.includes(tab)) tab = 'overzicht';
   document.querySelectorAll('.admin-tab').forEach(t => t.classList.toggle('is-on', t.dataset.adminTab === tab));
   document.querySelectorAll('.admin-tabs button').forEach(b => b.classList.toggle('is-on', b.dataset.adminTab === tab));
+  const [kicker, title, lead] = ADMIN_TAB_HEAD[tab] || ADMIN_TAB_HEAD.overzicht;
+  if ($('adminHeadKicker')) $('adminHeadKicker').textContent = kicker;
+  if ($('adminHeadTitle')) $('adminHeadTitle').textContent = title;
+  if ($('adminHeadLead')) $('adminHeadLead').textContent = lead;
   // Op telefoon schuift het menu opzij: het gekozen tabblad in beeld.
   document
     .querySelector(`.admin-tabs button[data-admin-tab="${tab}"]`)
     ?.scrollIntoView({ block: 'nearest', inline: 'center' });
-  if (tab === 'nieuwsbrief' && !adminNews) loadAdminNewsletter();
+  if (tab === 'groei') {
+    if (!adminNews) loadAdminNewsletter();
+    loadAdminLeads();
+  }
   if (tab === 'keukenteams') loadAdminTeams();
-  if (tab === 'ingredienten' && !adminIngredients) loadAdminIngredients();
-  if (tab === 'ai') {
+  if (tab === 'import') {
+    if (!adminIngredients) loadAdminIngredients();
     loadAdminAi();
     loadAdminImports();
+    loadAdminReader();
   }
-  if (tab === 'lezer') loadAdminReader();
-  if (tab === 'zoekmachines') loadAdminSearch();
-  if (tab === 'paginas') loadAdminPages();
-  // Op de echte breedte tekenen: een verborgen tabblad heeft geen breedte.
-  if (tab === 'bezoekers' && adminDashData.days)
-    requestAnimationFrame(() => renderAdminVisitorChart(adminDashData.days));
+  if (tab === 'website') {
+    loadAdminSearch();
+    loadAdminPages();
+    // Op de echte breedte tekenen: een verborgen tabblad heeft geen breedte.
+    if (adminDashData.days) requestAnimationFrame(() => renderAdminVisitorChart(adminDashData.days));
+  }
+  if (part) requestAnimationFrame(() => adminJump(part));
+  else window.scrollTo({ top: 0 });
   try {
     sessionStorage.setItem('savour_admin_tab', tab);
   } catch (_) {}
+}
+
+// Binnen een samengevoegd tabblad naar een onderdeel springen (knoppen bovenaan, of vanuit Acties).
+function adminJump(part) {
+  $(`adminPart-${part}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// Het getal bij Import & AI in het menu: alles wat bij de Savour-lezer, ingrediënten en AI-gebruik openstaat.
+function adminSyncGroupBadges() {
+  const group = $('adminImportGroupBadge');
+  if (!group) return;
+  const n = ['adminReaderBadge', 'adminIngredientBadge', 'adminAiBadge']
+    .map(id => $(id))
+    .filter(b => b && !b.hidden)
+    .reduce((sum, b) => sum + (Number(b.textContent) || 0), 0);
+  group.hidden = !n;
+  group.textContent = n || '';
+}
+
+// ---- Rondleiding: zaken die hun naam invulden (api/admin.js → tourLeads, supabase/2026-12-14-rondleiding-leads.sql) ----
+let adminLeads = null;
+async function loadAdminLeads() {
+  try {
+    adminLeads = await adminApi('tour_leads');
+  } catch (error) {
+    if (error.expired) return;
+    adminLeads = { ready: false, error: error.message };
+  }
+  renderAdminLeads();
+  renderAdminHomeActions();
+}
+
+// Nieuwe zaken in de laatste 24 uur (voor Acties op het overzicht).
+function adminLeadsNew() {
+  const since = Date.now() - 86400000;
+  return (adminLeads?.leads || []).filter(l => new Date(l.first_seen).getTime() > since);
+}
+
+function renderAdminLeads() {
+  const host = $('adminLeadsBody');
+  const d = adminLeads;
+  if (!host || !d) return;
+  if (!d.ready) {
+    host.innerHTML = `<p class="admin-note">${adminEscape(d.error || 'Laden mislukt.')}</p>`;
+    return;
+  }
+  const lang = { nl: 'Nederlands', en: 'Engels', de: 'Duits', es: 'Spaans', fr: 'Frans' };
+  const fresh = new Set(adminLeadsNew());
+  if ($('adminLeadsCount'))
+    $('adminLeadsCount').textContent =
+      `${d.leads.length} ${d.leads.length === 1 ? 'zaak' : 'zaken'} · ${fresh.size} nieuw vandaag`;
+  const rows = d.leads
+    .map(
+      l =>
+        `<tr><td><b>${adminEscape(l.name)}</b>${fresh.has(l) ? ' <span class="admin-badge gift">nieuw</span>' : ''}</td><td>${adminEscape(lang[l.lang] || l.lang || '–')}</td><td>${adminEscape(l.opens)}</td><td>${adminFormatDate(l.first_seen)}</td><td>${adminFormatDate(l.last_seen)} ${adminEscape(adminTime(l.last_seen))}</td></tr>`
+    )
+    .join('');
+  host.innerHTML = rows
+    ? `<div class="admin-table-wrap" style="max-height:520px;overflow-y:auto"><table class="admin-table"><thead><tr><th>Zaak</th><th>Taal</th><th>Keer geopend</th><th>Eerste keer</th><th>Laatst</th></tr></thead><tbody>${rows}</tbody></table></div>`
+    : '<p class="admin-note">Nog geen zaken: zodra iemand de naam van zijn zaak invult, staat hij hier.</p>';
 }
 
 // ---- AdSense: inkomsten in het beheer (api/admin.js). Sleutels blijven op de server. ----
@@ -520,30 +619,97 @@ function renderAdminHome() {
   const money = v => (v == null ? '—' : adminEscape(adminMoney(v)));
   const ai = month ? month.categories['AI (OpenAI)'] : null;
   const prevAi = prev ? prev.categories['AI (OpenAI)'] : null;
-  // Winst of verlies: het belangrijkste getal, groot bovenaan; groen bij winst, rood bij verlies.
-  const sign = v => (v == null ? '' : v < 0 ? 'is-loss' : 'is-profit');
-  const profit = total
-    ? `<div class="kpi kpi-profit ${sign(total.profit)}"><div class="kpi-top"><span class="kpi-icon" aria-hidden="true">Σ</span><span class="kpi-label">${total.profit < 0 ? 'Totaal verlies' : 'Totale winst'} sinds ${adminEscape(finMonthLabel(total.since, true))}</span></div><div class="kpi-value">${money(total.profit)}</div><div class="kpi-sub"><span>omzet ${adminEscape(adminMoney(total.revenue))} · kosten ${adminEscape(adminMoney(total.costs))}</span></div></div>
-      <div class="kpi kpi-profit-month ${sign(month?.profit)}"><div class="kpi-top"><span class="kpi-icon" aria-hidden="true">±</span><span class="kpi-label">${month?.profit < 0 ? 'Verlies' : 'Winst'} deze maand</span></div><div class="kpi-value">${money(month?.profit)}</div><div class="kpi-sub">${adminTrend(month?.profit, prev?.profit)}${prev ? `<span>vorige maand ${adminEscape(adminMoney(prev.profit))}</span>` : ''}</div></div>`
-    : '';
-  host.innerHTML = `<div class="kpi-profit-row">${profit}</div><div class="kpi-grid">
+  const monthName = m => (m ? finMonthLabel(m.month, true).replace(/ \d{4}$/, '') : '');
+  const thisMonth = monthName(month) || new Date().toLocaleDateString('nl-NL', { month: 'long' });
+  host.innerHTML = `<div class="home-cards">
+      ${adminHomeCard('Totale omzet', thisMonth, month?.revenue, prev?.revenue, monthName(prev))}
+      ${adminHomeCard('Totale kosten', thisMonth, month?.costs, prev?.costs, monthName(prev), true)}
+      ${adminHomeCard('Bruto winst', thisMonth, month?.profit, prev?.profit, monthName(prev))}
+    </div>
+    <section class="admin-panel admin-home-actions"><div class="admin-panel-head"><div class="home-actions-title"><span id="adminActionsCount" class="home-actions-count" hidden></span><h2>Acties</h2><span class="home-actions-chip">Wacht op jou</span></div></div><div id="adminHomeActions"></div></section>
+    <section class="admin-panel"><div class="admin-panel-head"><div><div class="admin-kicker">GELD</div><h2>Omzet &amp; winst ${new Date().getFullYear()}</h2></div><div class="home-legend"><span><i style="--c:${CHART_GOLD}"></i>Omzet</span><span><i style="--c:#1d1b17"></i>Winst</span></div></div><div class="admin-chart-wrap"><svg id="adminHomeChart" viewBox="0 0 900 260" preserveAspectRatio="none" aria-label="Omzet en winst per maand"></svg></div>${total ? `<p class="admin-note">${total.profit < 0 ? 'Totaal verlies' : 'Totale winst'} sinds ${adminEscape(finMonthLabel(total.since, true))}: <b class="${total.profit < 0 ? 'is-loss' : 'is-profit'}">${money(total.profit)}</b> · omzet ${adminEscape(adminMoney(total.revenue))} · kosten ${adminEscape(adminMoney(total.costs))}</p>` : ''}</section>
+    <div class="kpi-grid">
       ${kpi('◉', 'Bezoeken vandaag', adminEscape(t?.visits ?? '—'), 'keer Savour geopend')}
       ${kpi('◎', 'Unieke bezoekers vandaag', adminEscape(t?.unique ?? '—'), yesterday == null ? '' : `gisteren ${yesterday}`, adminTrend(t?.unique, yesterday))}
       ${kpi('<i class="admin-active-dot"></i>', 'Nu online', adminEscape(t ? online : '—'), t ? `${nowAccounts.length} met account · ${t.online_anonymous} bezoekers` : '')}
-      ${kpi('€', 'Omzet deze maand', money(month?.revenue), prev ? `vorige maand ${adminMoney(prev.revenue)}` : 'abonnementen en advertenties', adminTrend(month?.revenue, prev?.revenue))}
-      ${kpi('↘', 'Kosten deze maand', money(month?.costs), prev ? `vorige maand ${adminMoney(prev.costs)}` : 'alle kosten samen', adminTrend(month?.costs, prev?.costs, true))}
       ${kpi('✦', 'OpenAI-kosten', money(ai), prevAi != null ? `vorige maand ${adminMoney(prevAi)}` : 'deze maand', adminTrend(ai, prevAi, true))}
     </div>
-    <div class="admin-home-row">
-      <section class="admin-panel admin-home-actions"><div class="admin-panel-head"><div><div class="admin-kicker">ACTIES</div><h2>Wacht op jou</h2></div></div><div id="adminHomeActions"></div></section>
+    <div class="admin-home-row is-three">
       <section class="admin-panel"><div class="admin-panel-head"><div><div class="admin-kicker">LIVE</div><h2>Nu online</h2></div><span class="admin-count">afgelopen 10 minuten</span></div>${adminHomeOnline(nowAccounts, t)}</section>
-    </div>
-    <div class="admin-home-row">
       <section class="admin-panel"><div class="admin-panel-head"><div><div class="admin-kicker">VANDAAG</div><h2>Per land</h2></div><span class="admin-count">unieke bezoekers</span></div>${adminHomeBars(t?.countries || [], x => `${adminFlag(x.name)} ${adminEscape(x.name ? adminCountryNames?.of(x.name) || x.name : 'Onbekend')}`)}</section>
-      <section class="admin-panel"><div class="admin-panel-head"><div><div class="admin-kicker">VANDAAG</div><h2>Per bron</h2></div><span class="admin-count">eerste bron per bezoeker</span></div>${adminHomeBars(t?.sources || [], x => `${adminEscape(x.name)}<small>${adminEscape(x.group || '')}</small>`)}</section>
+      <section class="admin-panel"><div class="admin-panel-head"><div><div class="admin-kicker">VANDAAG</div><h2>Per bron</h2></div><span class="admin-count">eerste bron</span></div>${adminHomeBars(t?.sources || [], x => `${adminEscape(x.name)}<small>${adminEscape(x.group || '')}</small>`)}</section>
     </div>
     ${adminHomeToday(t)}`;
   renderAdminHomeActions();
+  requestAnimationFrame(renderAdminHomeChart);
+}
+
+// Grote kaart bovenaan het overzicht (zoals Totale omzet, november): bedrag, verschil met de vorige maand als
+// pilletje en eronder of het steeg, daalde of gelijk bleef. Bij kosten is stijgen slecht.
+function adminHomeCard(label, monthName, now, prev, prevName, costs = false) {
+  const pct = now != null && prev ? ((now - prev) / Math.abs(prev)) * 100 : null;
+  const flat = pct != null && Math.abs(pct) < 2;
+  const good = pct != null && !flat && (costs ? pct < 0 : pct > 0);
+  const cls = pct == null ? '' : flat ? 'is-flat' : good ? 'is-good' : 'is-bad';
+  const pill =
+    pct == null
+      ? ''
+      : `<span class="home-card-pill ${cls}">${flat ? '→' : pct > 0 ? '↗' : '↘'} ${pct > 0 ? '+' : ''}${pct.toLocaleString('nl-NL', { maximumFractionDigits: 1 })}%</span>`;
+  const word = pct == null ? '' : flat ? 'Stabiel' : pct > 0 ? 'Stijging' : 'Daling';
+  const value = now == null ? '—' : adminEscape(adminMoney(now));
+  return `<div class="home-card ${!costs && now < 0 ? 'is-loss' : ''}"><div class="home-card-top"><div><span class="home-card-label">${adminEscape(label)}</span><span class="home-card-month">${adminEscape(monthName)}</span></div>${pill}</div><div class="home-card-value">${value}</div><div class="home-card-foot">${word ? `<b class="${cls}">${word} t.o.v. vorige maand</b><span>t.o.v. ${adminEscape(prevName)}</span>` : '<span>Nog geen vorige maand om mee te vergelijken</span>'}</div></div>`;
+}
+
+// Omzet en winst per maand van dit jaar (uit Financiën): twee vloeiende lijnen, omzet met een zacht goud verloop.
+function renderAdminHomeChart() {
+  const svg = $('adminHomeChart');
+  if (!svg) return;
+  adminChartTips();
+  const year = String(new Date().getFullYear());
+  const rows = (adminFinance ? financeRows(adminFinance) : []).filter(
+    r => r.month.startsWith(year) && r.month <= new Date().toISOString().slice(0, 7)
+  );
+  const W = Math.round(svg.clientWidth) || 900;
+  const H = Math.round(svg.clientHeight) || 260;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  if (!rows.length) {
+    svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" class="fin-axis">${adminFinance ? 'Nog geen cijfers voor dit jaar.' : 'Laden…'}</text>`;
+    return;
+  }
+  const L = 64,
+    R = 20,
+    T = 16,
+    B = 30,
+    iw = W - L - R,
+    ih = H - T - B;
+  const vals = rows.flatMap(r => [r.revenue, r.profit]);
+  const max = adminNiceMax(Math.max(1, ...vals));
+  const min = Math.min(0, ...vals) < 0 ? -adminNiceMax(-Math.min(...vals)) : 0;
+  const x = i => L + (rows.length === 1 ? iw / 2 : (i * iw) / (rows.length - 1));
+  const y = v => T + ih - ((v - min) / (max - min)) * ih;
+  const ptsOf = key => rows.map((r, i) => ({ x: x(i), y: y(r[key]) }));
+  const rev = ptsOf('revenue');
+  const pro = ptsOf('profit');
+  const revLine = adminSmoothPath(rev);
+  const area = `${revLine} L${rev[rev.length - 1].x.toFixed(1)} ${y(Math.max(min, 0))} L${rev[0].x.toFixed(1)} ${y(Math.max(min, 0))} Z`;
+  const euro = v => `€${Math.round(v).toLocaleString('nl-NL')}`;
+  // Lijnen op min, midden en max, en op 0 als er verlies was; labels die te dicht op elkaar staan vallen weg.
+  const grid = [min, (min + max) / 2, max, ...(min < 0 ? [0] : [])]
+    .filter((v, i, a) => a.indexOf(v) === i)
+    .filter((v, i, a) => v === 0 || !a.some(w => w === 0 && w !== v && Math.abs(y(w) - y(v)) < 18))
+    .map(
+      v =>
+        `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="fin-grid${v === 0 ? ' is-base' : ''}"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" class="fin-axis">${euro(v)}</text>`
+    )
+    .join('');
+  const band = iw / Math.max(1, rows.length - 1);
+  const hits = rows
+    .map(
+      (r, i) =>
+        `<g class="fin-hit" data-tip="${adminEscape(`${finMonthLabel(r.month, true)}: omzet ${adminMoney(r.revenue)} · kosten ${adminMoney(r.costs)} · winst ${adminMoney(r.profit)}`)}"><rect x="${x(i) - band / 2}" y="${T}" width="${band}" height="${ih}" fill="transparent"/><line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${T + ih}" class="chart-cross"/><circle cx="${x(i)}" cy="${y(r.revenue)}" r="5" class="chart-hover-dot" style="--c:${CHART_GOLD}"/><circle cx="${x(i)}" cy="${y(r.profit)}" r="5" class="chart-hover-dot" style="--c:#1d1b17"/><text x="${x(i)}" y="${H - 8}" text-anchor="middle" class="fin-axis">${adminEscape(finMonthLabel(r.month))}</text></g>`
+    )
+    .join('');
+  svg.innerHTML = `<defs><linearGradient id="adminHomeFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="${CHART_GOLD}" stop-opacity=".28"/><stop offset="100%" stop-color="${CHART_GOLD}" stop-opacity="0"/></linearGradient></defs>${grid}<path d="${area}" fill="url(#adminHomeFill)"/><path d="${revLine}" class="chart-line" style="--c:${CHART_GOLD}"/><path d="${adminSmoothPath(pro)}" class="chart-line is-profit" style="--c:#1d1b17"/>${hits}`;
 }
 
 // Alleen de tijd (vandaag), bijv. 14:05.
@@ -623,40 +789,128 @@ function adminHomeToday(t) {
     <p class="admin-note">Bij een bezoeker staat het account als dat apparaat sinds 13 december 2026 heeft ingelogd (privacyverklaring artikel 9). Oudere apparaten krijgen een naam zodra die persoon weer inlogt. Robots en je eigen apparaten tellen niet mee.</p></section>`;
 }
 
-// Acties: wat er op je wacht, met een knop naar het tabblad.
+// Acties: alles wat je aandacht vraagt of wat je moet goedkeuren, met een knop naar de plek waar het staat.
+// Eerst wat op jou wacht (goedkeuren, beantwoorden), daarna wat je moet weten. Elk onderdeel telt pas mee als het
+// geladen is; een onderdeel dat niet laadt, laat de rest gewoon staan.
 function renderAdminHomeActions() {
   const host = $('adminHomeActions');
   if (!host) return;
+  const n = (count, one, more) => `${count} ${count === 1 ? one : more}`;
   const unread = adminMessages.filter(m => !m.read_at).length;
   const intakes = adminIntakes.filter(i => ['aanvraag', 'ingediend'].includes(i.status)).length;
   const reminderTest = adminReminders && adminReminders.mode !== 'aan';
+  const lessons = (adminLearning?.lessons || []).filter(l => l.status === 'voorstel').length;
+  const allergens = (adminLearning?.allergen || []).filter(x => x.listed?.status !== 'approved').length;
+  const examples = adminReader?.examples_open || 0;
+  const ingredients = adminIngredients?.todo?.length || 0;
+  const weekAgo = Date.now() - 7 * 86400000;
+  const failed = adminImportList.filter(
+    u => u.status === 'mislukt' && new Date(u.created_at).getTime() > weekAgo
+  ).length;
+  const unpaid = adminAccounts.filter(a => /betaling mislukt|niet betaald/.test(a.label || '')).length;
+  const leads = adminLeadsNew().length;
+  // [aantal, wat, uitleg, tabblad, knop, soort]
   const items = [
-    [unread, `${unread} ongelezen ${unread === 1 ? 'bericht' : 'berichten'}`, 'berichten', 'Lezen'],
+    [
+      lessons,
+      n(lessons, 'les voor de AI wacht', 'lessen voor de AI wachten') + ' op goedkeuring',
+      'Voorstellen uit de dagelijkse controle; de AI gebruikt ze pas na Aanzetten.',
+      'lezer',
+      'Bekijken',
+      'approve'
+    ],
+    [
+      allergens,
+      n(allergens, 'allergeenkeuze', 'allergeenkeuzes') + ' van koks om over te nemen',
+      'Koks kozen andere allergenen dan Savour dacht.',
+      'lezer',
+      'Bekijken',
+      'approve'
+    ],
+    [
+      ingredients,
+      n(ingredients, 'nieuw ingrediënt', 'nieuwe ingrediënten') + ' om goed te keuren',
+      'Namen die Savour nog niet kent.',
+      'ingredienten',
+      'Beoordelen',
+      'approve'
+    ],
+    [
+      examples,
+      n(examples, 'voorbeeld', 'voorbeelden') + ' voor de Savour-lezer',
+      'Gedeeld door koks; maak er een lezer-test van.',
+      'lezer',
+      'Bekijken',
+      'approve'
+    ],
     [
       intakes,
-      `${intakes} ${intakes === 1 ? 'aanvraag wacht' : 'aanvragen wachten'} bij Inladen`,
+      n(intakes, 'aanvraag wacht', 'aanvragen wachten') + ' bij Import service',
+      '',
       'inladen',
-      'Bekijken'
+      'Bekijken',
+      'approve'
+    ],
+    [
+      unread,
+      n(unread, 'ongelezen bericht', 'ongelezen berichten'),
+      'Contact en bugmeldingen.',
+      'berichten',
+      'Lezen',
+      'approve'
+    ],
+    [
+      unpaid,
+      n(unpaid, 'account met', 'accounts met') + ' een mislukte betaling',
+      'Pro gaat na 3 dagen op pauze.',
+      'accounts',
+      'Bekijken',
+      'info'
+    ],
+    [
+      failed,
+      n(failed, 'mislukte import', 'mislukte imports') + ' deze week',
+      'Het origineel staat bij Geïmporteerde bestanden.',
+      'ai',
+      'Bekijken',
+      'info'
     ],
     [
       adminErrorsToday,
-      `${adminErrorsToday} ${adminErrorsToday === 1 ? 'fout' : 'fouten'} in de app, laatste 24 uur`,
+      n(adminErrorsToday, 'fout', 'fouten') + ' in de app, laatste 24 uur',
+      '',
       'fouten',
-      'Bekijken'
+      'Bekijken',
+      'info'
     ],
     [
       adminAiFlagged,
-      `${adminAiFlagged} ${adminAiFlagged === 1 ? 'account' : 'accounts'} met opvallend AI-gebruik`,
+      n(adminAiFlagged, 'account', 'accounts') + ' met opvallend AI-gebruik',
+      '',
       'ai',
-      'Bekijken'
+      'Bekijken',
+      'info'
     ],
-    [reminderTest, 'Herinneringsmails staan nog in de teststand', 'nieuwsbrief', 'Instellen']
+    [
+      leads,
+      n(leads, 'nieuwe zaak bekeek', 'nieuwe zaken bekeken') + ' de rondleiding',
+      (adminLeadsNew()[0]?.name || '') + (leads > 1 ? ' en meer' : ''),
+      'leads',
+      'Bekijken',
+      'info'
+    ],
+    [reminderTest, 'Herinneringsmails staan nog in de teststand', '', 'nieuwsbrief', 'Instellen', 'info']
   ].filter(x => x[0]);
+  const count = $('adminActionsCount');
+  if (count) {
+    count.hidden = !items.length;
+    count.textContent = items.length || '';
+  }
   host.innerHTML = items.length
     ? `<ul class="home-actions">${items
         .map(
-          ([, text, tab, label]) =>
-            `<li><span>${adminEscape(text)}</span><button type="button" class="admin-ghost" onclick="showAdminTab('${tab}')">${label} →</button></li>`
+          ([, text, detail, tab, label, kind]) =>
+            `<li class="is-${kind}"><span class="home-action-dot" aria-hidden="true"></span><div><b>${adminEscape(text)}</b>${detail ? `<small>${adminEscape(detail)}</small>` : ''}</div><button type="button" class="admin-ghost" onclick="showAdminTab('${tab}')">${label} →</button></li>`
         )
         .join('')}</ul>`
     : '<p class="admin-note">Niets dat op je wacht.</p>';
@@ -696,6 +950,12 @@ async function loadAdminDashboard() {
   loadAdminIntakes();
   loadAdminAdsense();
   loadAdminFinance();
+  // Voor Acties: wat bij de Savour-lezer (en de lessen), de ingrediënten en de rondleiding openstaat.
+  loadAdminReader();
+  loadAdminLeads();
+  setTimeout(() => {
+    if (!adminIngredients) loadAdminIngredients();
+  }, 1500);
   // Voor Acties op de startpagina: staan de herinneringsmails nog in de teststand?
   adminApi('reminder_status')
     .then(r => {
@@ -812,6 +1072,7 @@ async function loadAdminAi() {
       badge.hidden = !d.totals.flagged;
       badge.textContent = d.totals.flagged || '';
     }
+    adminSyncGroupBadges();
     adminAiFlagged = d.totals.flagged || 0;
     renderAdminHomeActions();
     const dash = v => (d.log ? adminEscape(v) : '–');
@@ -2193,6 +2454,8 @@ function renderAdminReader() {
     badge.hidden = !d.examples_open;
     badge.textContent = d.examples_open || '';
   }
+  adminSyncGroupBadges();
+  renderAdminHomeActions();
   if (!d.ready) {
     host.innerHTML = '<p class="admin-note">Draai eerst supabase/2026-11-10-lezer-leren.sql.</p>';
     return;
@@ -2244,6 +2507,7 @@ async function loadAdminLearning() {
     adminLearning = { ready: false, error: error.message };
   }
   renderAdminLearning();
+  renderAdminHomeActions();
 }
 
 function renderAdminLearning() {
@@ -3934,6 +4198,8 @@ function renderAdminIngredients() {
     badge.hidden = !todo.length;
     badge.textContent = todo.length;
   }
+  adminSyncGroupBadges();
+  renderAdminHomeActions();
   const rows = shown
     .slice(0, 300)
     .map(

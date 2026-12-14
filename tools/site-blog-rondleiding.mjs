@@ -1,6 +1,6 @@
 // Blog: rondleiding door Savour, met de naam van je eigen zaak (2026-12-15), in vijf talen. Klopt met
 // rondleiding/stappen.json (zeven onderwerpen, 3 tot 4 minuten) en rondleiding/speler.js (?voor=, alleen op het
-// begin- en eindscherm, niet bewaard). De knop is het blok { tour: … } in tools/build-seo.mjs: een gewoon formulier
+// begin- en eindscherm; alleen de naam wordt als lead bewaard, api/rondleiding.js). De knop is het blok { tour: … } in tools/build-seo.mjs: een gewoon formulier
 // dat de rondleiding opent, werkt dus ook zonder JavaScript op deze pagina.
 // Beelden: assets/blog/rondleiding/start-<taal>.webp en stap-<taal>.webp, met een verzonnen zaaknaam.
 
@@ -19,35 +19,35 @@ const TOUR = {
     label: 'Naam van je zaak',
     placeholder: 'Restaurant Voorbeeld',
     button: 'Start mijn rondleiding',
-    note: 'De naam staat alleen in je eigen link. We slaan hem niet op.'
+    note: 'We bewaren alleen de naam van je zaak, zodat we weten welke zaken Savour bekijken. Geen e-mail, geen andere gegevens.'
   },
   en: {
     path: '/en/tour',
     label: 'Name of your business',
     placeholder: 'Example Restaurant',
     button: 'Start my tour',
-    note: 'The name is only in your own link. We don’t store it.'
+    note: 'We only keep the name of your business, so we know which businesses look at Savour. No email, no other details.'
   },
   de: {
     path: '/de/rundgang',
     label: 'Name deines Betriebs',
     placeholder: 'Restaurant Beispiel',
     button: 'Meinen Rundgang starten',
-    note: 'Der Name steht nur in deinem eigenen Link. Wir speichern ihn nicht.'
+    note: 'Wir speichern nur den Namen deines Betriebs, damit wir wissen, welche Betriebe sich Savour ansehen. Keine E-Mail, keine anderen Daten.'
   },
   es: {
     path: '/es/recorrido',
     label: 'Nombre de tu negocio',
     placeholder: 'Restaurante Ejemplo',
     button: 'Empezar mi recorrido',
-    note: 'El nombre solo está en tu propio enlace. No lo guardamos.'
+    note: 'Solo guardamos el nombre de tu negocio, para saber qué negocios ven Savour. Sin correo ni otros datos.'
   },
   fr: {
     path: '/fr/visite',
     label: 'Nom de ton établissement',
     placeholder: 'Restaurant Exemple',
     button: 'Commencer ma visite',
-    note: 'Le nom figure uniquement dans ton propre lien. Nous ne l’enregistrons pas.'
+    note: 'Nous gardons uniquement le nom de ton établissement, pour savoir quels établissements découvrent Savour. Pas d’e-mail, aucune autre donnée.'
   }
 };
 
@@ -139,7 +139,7 @@ export const TOUR_POST = {
             ],
             [
               'Bewaren jullie de naam die ik invul?',
-              'Nee. De naam staat alleen in de link. Wie die link krijgt, kan de naam dus wel lezen.'
+              'Alleen de naam van je zaak, zodat we weten welke zaken Savour bekijken. Geen e-mail en geen andere gegevens. De naam staat ook in de link: wie die link krijgt, kan hem lezen.'
             ]
           ]
         }
@@ -241,7 +241,7 @@ export const TOUR_POST = {
             ],
             [
               'Do you store the name I enter?',
-              'No. The name is only in the link. Anyone who receives that link can read the name, though.'
+              'Only the name of your business, so we know which businesses look at Savour. No email and no other details. The name is also in the link: anyone who receives that link can read it.'
             ]
           ]
         }
@@ -352,7 +352,7 @@ export const TOUR_POST_DE = {
             ],
             [
               'Speichert ihr den Namen, den ich eingebe?',
-              'Nein. Der Name steht nur im Link. Wer den Link bekommt, kann den Namen also lesen.'
+              'Nur den Namen deines Betriebs, damit wir wissen, welche Betriebe sich Savour ansehen. Keine E-Mail und keine anderen Daten. Der Name steht auch im Link: Wer den Link bekommt, kann ihn lesen.'
             ]
           ]
         }
@@ -457,7 +457,7 @@ export const TOUR_POST_ES = {
             ],
             [
               '¿Guardáis el nombre que escribo?',
-              'No. El nombre solo está en el enlace. Quien reciba el enlace sí puede leer el nombre.'
+              'Solo el nombre de tu negocio, para saber qué negocios ven Savour. Sin correo ni otros datos. El nombre también está en el enlace: quien lo reciba puede leerlo.'
             ]
           ]
         }
@@ -565,7 +565,7 @@ export const TOUR_POST_FR = {
             ],
             [
               'Enregistrez-vous le nom que je saisis ?',
-              'Non. Le nom figure uniquement dans le lien. La personne qui reçoit ce lien peut donc le lire.'
+              'Uniquement le nom de ton établissement, pour savoir quels établissements découvrent Savour. Pas d’e-mail ni d’autres données. Le nom figure aussi dans le lien : la personne qui le reçoit peut le lire.'
             ]
           ]
         }
