@@ -1,22 +1,22 @@
 {
  "https://savour.page/": {
-  "hash": "4c7392ad44dcd74d",
+  "hash": "47b8db7122963543",
   "date": "2026-12-14"
  },
  "https://savour.page/en": {
-  "hash": "5e285bc07a1b90ed",
+  "hash": "de2dee7bf1fc8f8c",
   "date": "2026-12-14"
  },
  "https://savour.page/de": {
-  "hash": "5f48c9e738c24f00",
+  "hash": "0954ad72b5fad03e",
   "date": "2026-12-14"
  },
  "https://savour.page/es": {
-  "hash": "cd387c881906a016",
+  "hash": "92198a258dd93171",
   "date": "2026-12-14"
  },
  "https://savour.page/fr": {
-  "hash": "da001a6951a297c1",
+  "hash": "ab6676a0225cd526",
   "date": "2026-12-14"
  },
  "https://savour.page/recepten-digitaliseren": {
@@ -64,7 +64,7 @@
   "date": "2026-12-05"
  },
  "https://savour.page/blog": {
-  "hash": "9115b56da98194e1",
+  "hash": "140a60482e07d7d6",
   "date": "2026-12-14"
  },
  "https://savour.page/blog/receptenmap-laten-overzetten": {
@@ -212,7 +212,7 @@
   "date": "2026-11-22"
  },
  "https://savour.page/en/blog": {
-  "hash": "2e1a589c5d854e71",
+  "hash": "d7815f6d2698ae06",
   "date": "2026-12-14"
  },
  "https://savour.page/en/blog/have-your-recipe-folder-moved-over": {
@@ -360,7 +360,7 @@
   "date": "2026-12-05"
  },
  "https://savour.page/de/blog": {
-  "hash": "097f33ae4058fea5",
+  "hash": "072ca3b9ac2e2232",
   "date": "2026-12-14"
  },
  "https://savour.page/de/blog/rezeptordner-uebertragen-lassen": {
@@ -508,7 +508,7 @@
   "date": "2026-12-05"
  },
  "https://savour.page/es/blog": {
-  "hash": "55d3e00f1137e82d",
+  "hash": "9b96aafe0b13e4bb",
   "date": "2026-12-14"
  },
  "https://savour.page/es/blog/traspasar-tu-recetario": {
@@ -656,7 +656,7 @@
   "date": "2026-12-05"
  },
  "https://savour.page/fr/blog": {
-  "hash": "f24ce6e053cc5dd6",
+  "hash": "8962cf7f11918b20",
   "date": "2026-12-14"
  },
  "https://savour.page/fr/blog/transferer-son-classeur-de-recettes": {
@@ -1120,43 +1120,43 @@
   "date": "2026-11-22"
  },
  "https://savour.page/blog/pagina-2": {
-  "hash": "f90139c4e302dda1",
+  "hash": "2615cee5b461c881",
   "date": "2026-12-14"
  },
  "https://savour.page/blog/pagina-3": {
-  "hash": "6ca0283ed18d5ed4",
+  "hash": "e275957a0fd386f0",
   "date": "2026-12-14"
  },
  "https://savour.page/en/blog/page-2": {
-  "hash": "eb703af2cb0b4b99",
+  "hash": "572c3540b6179f1e",
   "date": "2026-12-14"
  },
  "https://savour.page/en/blog/page-3": {
-  "hash": "a1a95e46382e4c73",
+  "hash": "9b59a1d462b43a7a",
   "date": "2026-12-14"
  },
  "https://savour.page/de/blog/seite-2": {
-  "hash": "905018be37805723",
+  "hash": "a5e380150349823f",
   "date": "2026-12-14"
  },
  "https://savour.page/de/blog/seite-3": {
-  "hash": "b01fdeed8daaba9e",
+  "hash": "19edb0f7a0ea8955",
   "date": "2026-12-14"
  },
  "https://savour.page/es/blog/pagina-2": {
-  "hash": "f0d525da9be0fb58",
+  "hash": "c1f9ad77df2b8810",
   "date": "2026-12-14"
  },
  "https://savour.page/es/blog/pagina-3": {
-  "hash": "ef223af556bc1ef6",
+  "hash": "8e02b94f30ad71e1",
   "date": "2026-12-14"
  },
  "https://savour.page/fr/blog/page-2": {
-  "hash": "b366ddee0df53717",
+  "hash": "9c6abf374424986a",
   "date": "2026-12-14"
  },
  "https://savour.page/fr/blog/page-3": {
-  "hash": "b796fcd6afc8c620",
+  "hash": "ea61dbae2beae5ec",
   "date": "2026-12-14"
  },
  "https://savour.page/release-notes-pagina-2": {
@@ -1240,7 +1240,7 @@
   "date": "2026-11-22"
  },
  "https://savour.page/blog/pagina-4": {
-  "hash": "e6f3452748e86f2a",
+  "hash": "19d2c7069bda9a06",
   "date": "2026-12-14"
  },
  "https://savour.page/blog/kosten-en-marges-restaurant": {
@@ -1248,7 +1248,7 @@
   "date": "2026-12-06"
  },
  "https://savour.page/en/blog/page-4": {
-  "hash": "99fa0787044a7b10",
+  "hash": "7d12afdccd81f750",
   "date": "2026-12-14"
  },
  "https://savour.page/en/blog/restaurant-costs-and-margins": {
@@ -1256,7 +1256,7 @@
   "date": "2026-12-06"
  },
  "https://savour.page/de/blog/seite-4": {
-  "hash": "fa150276600962ca",
+  "hash": "aaeeda86ae837938",
   "date": "2026-12-14"
  },
  "https://savour.page/de/blog/kosten-und-margen-restaurant": {
@@ -1264,7 +1264,7 @@
   "date": "2026-12-06"
  },
  "https://savour.page/es/blog/pagina-4": {
-  "hash": "9417ab4ec0b0ed28",
+  "hash": "7c9d5a64fdb4db41",
   "date": "2026-12-14"
  },
  "https://savour.page/es/blog/costes-y-margenes-restaurante": {
@@ -1272,7 +1272,7 @@
   "date": "2026-12-06"
  },
  "https://savour.page/fr/blog/page-4": {
-  "hash": "42565e4a39c9a41b",
+  "hash": "320b876f08aef7da",
   "date": "2026-12-14"
  },
  "https://savour.page/fr/blog/couts-et-marges-restaurant": {
@@ -1358,26 +1358,6 @@
  "https://savour.page/fr/blog/calculer-food-cost": {
   "hash": "3eac08df7da3ec20",
   "date": "2026-12-06"
- },
- "https://savour.page/alternatief-voor-paprika": {
-  "hash": "61b2f73c3c5e4b24",
-  "date": "2026-12-05"
- },
- "https://savour.page/en/paprika-alternative": {
-  "hash": "c05574d529fcb700",
-  "date": "2026-12-05"
- },
- "https://savour.page/de/paprika-alternative": {
-  "hash": "f0552ab518bdf193",
-  "date": "2026-12-05"
- },
- "https://savour.page/es/alternativa-a-paprika": {
-  "hash": "552ec07e98e5980b",
-  "date": "2026-12-05"
- },
- "https://savour.page/fr/alternative-a-paprika": {
-  "hash": "e5bba545b6a9372d",
-  "date": "2026-12-05"
  },
  "https://savour.page/mep-lijsten": {
   "hash": "41c26c2653f19dee",
@@ -1488,7 +1468,7 @@
   "date": "2026-12-08"
  },
  "https://savour.page/blog/pagina-5": {
-  "hash": "3387d948945848ea",
+  "hash": "4f8b6e765847b88d",
   "date": "2026-12-14"
  },
  "https://savour.page/blog/savour-voor-cateraars": {
@@ -1508,7 +1488,7 @@
   "date": "2026-12-08"
  },
  "https://savour.page/en/blog/page-5": {
-  "hash": "18a8b93614a9e25c",
+  "hash": "06f67034b16ee8ac",
   "date": "2026-12-14"
  },
  "https://savour.page/en/blog/savour-for-caterers": {
@@ -1528,7 +1508,7 @@
   "date": "2026-12-08"
  },
  "https://savour.page/de/blog/seite-5": {
-  "hash": "4a549973e4328786",
+  "hash": "f9bd1dbe71d1971d",
   "date": "2026-12-14"
  },
  "https://savour.page/de/blog/savour-fuer-caterer": {
@@ -1548,7 +1528,7 @@
   "date": "2026-12-08"
  },
  "https://savour.page/es/blog/pagina-5": {
-  "hash": "ae6bd42fc6ceebaa",
+  "hash": "5bf9d11df457c595",
   "date": "2026-12-14"
  },
  "https://savour.page/es/blog/savour-para-catering": {
@@ -1568,7 +1548,7 @@
   "date": "2026-12-05"
  },
  "https://savour.page/fr/blog/page-5": {
-  "hash": "809bccfa2944e028",
+  "hash": "548e921954b0b7e3",
   "date": "2026-12-14"
  },
  "https://savour.page/fr/blog/savour-pour-traiteurs": {
@@ -1721,6 +1701,26 @@
  },
  "https://savour.page/fr/blog/visite-de-savour": {
   "hash": "839a01572f824557",
+  "date": "2026-12-14"
+ },
+ "https://savour.page/blog/alternatief-voor-paprika": {
+  "hash": "f48f6a2e40a00c2f",
+  "date": "2026-12-14"
+ },
+ "https://savour.page/en/blog/paprika-alternative": {
+  "hash": "060c043e3df29bb6",
+  "date": "2026-12-14"
+ },
+ "https://savour.page/de/blog/paprika-alternative": {
+  "hash": "3115cd27ebe1948f",
+  "date": "2026-12-14"
+ },
+ "https://savour.page/es/blog/alternativa-a-paprika": {
+  "hash": "4c8a60ed10ac86a5",
+  "date": "2026-12-14"
+ },
+ "https://savour.page/fr/blog/alternative-a-paprika": {
+  "hash": "74db0c1d8d8692fc",
   "date": "2026-12-14"
  }
 }

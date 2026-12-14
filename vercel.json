@@ -2075,6 +2075,31 @@
       "source": "/fr/manuel-glossaire",
       "destination": "/fr/manuel-problemes-de-connexion#woordenlijst",
       "permanent": true
+    },
+    {
+      "source": "/alternatief-voor-paprika",
+      "destination": "/blog/alternatief-voor-paprika",
+      "permanent": true
+    },
+    {
+      "source": "/en/paprika-alternative",
+      "destination": "/en/blog/paprika-alternative",
+      "permanent": true
+    },
+    {
+      "source": "/de/paprika-alternative",
+      "destination": "/de/blog/paprika-alternative",
+      "permanent": true
+    },
+    {
+      "source": "/es/alternativa-a-paprika",
+      "destination": "/es/blog/alternativa-a-paprika",
+      "permanent": true
+    },
+    {
+      "source": "/fr/alternative-a-paprika",
+      "destination": "/fr/blog/alternative-a-paprika",
+      "permanent": true
     }
   ],
   "rewrites": [

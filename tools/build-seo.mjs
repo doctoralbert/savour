@@ -83,6 +83,7 @@ import { SCALE_POST, SCALE_POST_DE, SCALE_POST_ES, SCALE_POST_FR } from './site-
 import { TOUR_POST, TOUR_POST_DE, TOUR_POST_ES, TOUR_POST_FR } from './site-blog-rondleiding.mjs';
 import { PAPRIKA_PAGE } from './site-paprika.mjs';
 import { PAPRIKA_POST, PAPRIKA_POST_DE, PAPRIKA_POST_ES, PAPRIKA_POST_FR } from './site-blog-paprika.mjs';
+import { IJS_POST, IJS_POST_DE, IJS_POST_ES, IJS_POST_FR } from './site-blog-ijs.mjs';
 import { REZEPTUR_PAGE } from './site-rezeptur.mjs';
 import { PAGE_RICH } from './site-page-rich.mjs';
 import { HOME_NEXT } from './site-home.mjs';
@@ -141,6 +142,7 @@ for (const [P, ...rest] of [
     WERKVLOER_POST_DE,
     SCALE_POST_DE,
     PAPRIKA_POST_DE,
+    IJS_POST_DE,
     TOUR_POST_DE
   ],
   [
@@ -153,6 +155,7 @@ for (const [P, ...rest] of [
     WERKVLOER_POST_ES,
     SCALE_POST_ES,
     PAPRIKA_POST_ES,
+    IJS_POST_ES,
     TOUR_POST_ES
   ],
   [
@@ -165,6 +168,7 @@ for (const [P, ...rest] of [
     WERKVLOER_POST_FR,
     SCALE_POST_FR,
     PAPRIKA_POST_FR,
+    IJS_POST_FR,
     TOUR_POST_FR
   ]
 ])
@@ -178,10 +182,11 @@ KLADJE_REAL.fr = KLADJE_FR;
 
 // Nieuwste blogartikelen eerst.
 POSTS.unshift(
-  PAPRIKA_POST,
+  IJS_POST,
   SCALE_POST,
   TOUR_POST,
   WERKVLOER_POST,
+  PAPRIKA_POST,
   PRICE_POST,
   ALLERGEN_RULES_POST,
   RECIPE_SHEET_POST,
@@ -208,6 +213,7 @@ const ROOT = new URL('../', import.meta.url);
 // 2026-12-13 (controle B6, op verzoek van de eigenaar): opnieuw gespreid, nu alle artikelen tussen 22 oktober en de
 // dag van het spreiden, met zoveel mogelijk dagen ertussen en nooit twee op één dag. Opnieuw spreiden (alleen als de
 // eigenaar dat vraagt): BLOG_RESPREAD=1 node tools/build-seo.mjs.
+const SCHEDULED = new Set();
 {
   const file = new URL('tools/blog-datums.json', ROOT);
   const today =
@@ -223,6 +229,7 @@ const ROOT = new URL('../', import.meta.url);
   for (let i = POSTS.length - 1; i >= 0; i--)
     if (POSTS[i].date > today) {
       console.log(`Ingepland, nog niet gepubliceerd: ${POSTS[i].nl.slug} (${POSTS[i].date})`);
+      SCHEDULED.add(POSTS[i].id);
       POSTS.splice(i, 1);
     }
   // Nieuwste eerst, zoals in het blogoverzicht.
@@ -989,7 +996,7 @@ function footer(lang, alt, inApp) {
   const li = (h, t) => `<li><a href="${h}">${esc(t)}</a></li>`;
   return `<footer class="site-foot"><div class="site-wrap">
 <div class="site-foot-top">
-<div class="site-foot-brand"><span translate="no">SAVOUR</span><p>${esc(u.footerTag)} ${esc(u.madeBy || (lang === 'nl' ? 'Gemaakt door chefs, voor chefs.' : 'Made by chefs, for chefs.'))}</p><a class="site-btn" href="${q}?auth=signup" data-auth="signup">${u.start}</a><a class="site-btn site-foot-tour" href="${TOUR_CTA[lang].path}">${esc(TOUR_CTA[lang].foot)}</a></div>
+<div class="site-foot-brand"><span translate="no">SAVOUR</span><p>${esc(u.footerTag)} ${esc(u.madeBy || (lang === 'nl' ? 'Gemaakt door chefs, voor chefs.' : 'Made by chefs, for chefs.'))}</p><div class="site-foot-btns"><a class="site-btn" href="${q}?auth=signup" data-auth="signup">${u.start}</a><a class="site-btn site-foot-tour" href="${TOUR_CTA[lang].path}">${esc(TOUR_CTA[lang].foot)}</a></div></div>
 <div><h4>${u.footerCols.features}</h4><ul>${FEATURES.map(f => li(href(f[lang].slug), f[lang].menu)).join('')}${REZEPTUR_PAGE[lang] ? li(href(REZEPTUR_PAGE[lang].slug), REZEPTUR_PAGE[lang].crumb) : ''}</ul></div>
 <div><h4>${u.footerCols.audience}</h4><ul>${AUDIENCES.map(a => li(href(a[lang].slug), a[lang].menu)).join('')}</ul></div>
 <div><h4>${u.footerCols.company}</h4><ul>${li(href(STORY[lang].slug), u.about)}${li(href(legacy('pro')[lang]), u.pricing)}${li(href(blogSlug[lang]), u.blog)}${li(href(legacy('contact')[lang]), u.contact)}${li(guideHref(lang, RELEASES_PAGE), GUIDE_UI[lang].releases)}</ul></div>
@@ -1045,7 +1052,7 @@ const PAGE_POSTS = {
   bar: ['bar', 'mep', 'verkoopprijs'],
   patisserie: ['patisserie', 'allergenen', 'verkoopprijs', 'rezepturblatt'],
   catering: ['catering', 'mep', 'allergenregels', 'verkoopprijs'],
-  ijs: ['patisserie', 'scaling', 'allergenregels', 'verkoopprijs', 'team'],
+  ijs: ['ijs', 'patisserie', 'scaling', 'allergenregels', 'verkoopprijs', 'team'],
   cloud: ['database', 'offline'],
   inladen: ['overzetten', 'import'],
   roadmap: ['community', 'ai-horeca', 'foodcost', 'roadmap', 'allergenen'],
@@ -1066,7 +1073,7 @@ const postById = id => {
   return p;
 };
 const blogRelated = (id, lang) => {
-  const list = (PAGE_POSTS[id] || []).map(postById);
+  const list = (PAGE_POSTS[id] || []).filter(x => !SCHEDULED.has(x)).map(postById);
   return list.length
     ? `<section class="site-related"><div class="site-wrap site-narrow"><h2>${FROM_BLOG[lang]}</h2><ul class="site-rows">${list
         .map(
@@ -1103,7 +1110,7 @@ const rows = (items, lang) =>
 function ctaBlock(lang, inApp) {
   const u = UI[lang];
   const q = homePath(lang);
-  return `<section class="site-cta with-photo"><div class="site-wrap"><h2 class="reveal">${esc(u.ctaTitle)}</h2><p>${esc(u.ctaText)}</p><div class="site-cta-row"><a class="site-btn solid" href="${q}?auth=signup" data-auth="signup">${u.start}</a><a class="site-btn" href="${q}?demo=1" data-demo>${u.demo}</a></div></div></section>`;
+  return `<section class="site-cta with-photo"><div class="site-wrap"><h2 class="reveal">${esc(u.ctaTitle)}</h2><p>${esc(u.ctaText)}</p><div class="site-cta-row"><a class="site-btn solid" href="${q}?auth=signup" data-auth="signup">${u.start}</a><a class="site-btn" href="${q}?demo=1" data-demo>${u.demo}</a><a class="site-btn" href="${TOUR_CTA[lang].path}">${esc(TOUR_CTA[lang].foot)}</a></div></div></section>`;
 }
 
 // ---- Import service ----

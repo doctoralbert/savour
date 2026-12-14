@@ -7898,16 +7898,26 @@ html .site.site .site-page-head .site-crumbs {
   }
 }
 
-/* Footer: knop naar de interactieve rondleiding naast "Gratis beginnen" (TOUR_CTA in tools/build-seo.mjs). */
+/* Footer: "Gratis beginnen" en de interactieve rondleiding (TOUR_CTA in tools/build-seo.mjs), links uitgelijnd: onder
+   elkaar en even breed in de smalle kolom, naast elkaar waar er plek is (telefoon en tablet). */
+.site-foot-btns {
+  display: inline-grid;
+  gap: 8px;
+}
+.site-foot-btns .site-btn {
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
+}
+@media (max-width: 1100px) and (min-width: 381px) {
+  .site-foot-btns {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
 .site-foot .site-foot-brand .site-foot-tour {
-  margin-left: 8px;
   border-color: rgba(241, 237, 228, 0.22);
   color: #f1ede4;
-}
-@media (max-width: 380px) {
-  .site-foot .site-foot-brand .site-foot-tour {
-    margin: 8px 0 0;
-  }
 }
 /* Startpagina: drie knoppen (demo, rondleiding, expert) iets compacter, zodat ze op de computer naast elkaar passen. */
 @media (min-width: 901px) {

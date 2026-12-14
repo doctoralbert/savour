@@ -196,6 +196,13 @@ def icon(d, kind, cx, cy, r, col):
         circ(145, 150, 20)
         line((73, 90), (127, 60))
         line((73, 110), (127, 140))
+    elif kind == 'ice':  # ijsje: bol op een hoorn
+        arc(100, 78, 42, 160, 20)
+        line((52, 95), (148, 95))
+        line((60, 95), (100, 175))
+        line((140, 95), (100, 175))
+        line((82, 95), (118, 138))
+        line((118, 95), (82, 138))
     elif kind == 'scale':
         line((100, 40), (100, 165))
         line((60, 165), (140, 165))
@@ -317,6 +324,7 @@ ONDERWERP = {
     'allergenen-regels-horeca': ('allergen', ['Regels', 'Rules', 'Vorschriften', 'Normativa', 'Réglementation']),
     'gratis-foodcost-calculator': ('calc', ['Gratis calculator', 'Free calculator', 'Kostenloser Rechner', 'Calculadora gratis', 'Calculateur gratuit']),
     'recepten-omrekenen-omrekentabel': ('scale', ['Omrekentabel', 'Conversion chart', 'Umrechnungstabelle', 'Tabla de conversión', 'Tableau de conversion']),
+    'savour-voor-ijsmakers': ('ice', ['IJsmakers', 'Ice cream makers', 'Eismacher', 'Heladeros', 'Glaciers']),
     'alternatief-voor-paprika': ('transfer', ['Overstappen', 'Switching', 'Umstieg', 'Cambiar de app', 'Changer d’app']),
     'rondleiding-door-savour': ('route', ['Rondleiding', 'Tour', 'Rundgang', 'Recorrido', 'Visite']),
     'receptuurblad-voorbeeld': ('doc', ['Receptuurblad', 'Recipe card', 'Rezepturblatt', 'Hoja de receta', 'Fiche recette']),
