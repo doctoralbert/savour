@@ -85,9 +85,10 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  const trustedCdn = /^(cdn\.jsdelivr\.net|unpkg\.com|fonts\.googleapis\.com|fonts\.gstatic\.com|cdnjs\.cloudflare\.com)$/.test(
-    url.hostname
-  );
+  const trustedCdn =
+    /^(cdn\.jsdelivr\.net|unpkg\.com|fonts\.googleapis\.com|fonts\.gstatic\.com|cdnjs\.cloudflare\.com)$/.test(
+      url.hostname
+    );
   if (!sameOrigin && !trustedCdn) return;
   event.respondWith(
     caches.match(req).then(hit => {
@@ -101,6 +102,42 @@ self.addEventListener('fetch', event => {
         })
         .catch(() => hit || Response.error());
       return hit || fresh;
+    })
+  );
+});
+
+// Pop-upmeldingen voor de beheerder (api/_lib/push.js): nieuwe mail, nieuwe gebruiker, nieuwe betalende gebruiker.
+self.addEventListener('push', event => {
+  let data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch {
+    data = { title: 'Savour', body: event.data ? event.data.text() : '' };
+  }
+  event.waitUntil(
+    self.registration.showNotification(data.title || 'Savour', {
+      body: data.body || '',
+      icon: '/assets/icons/beheer-192.png?v=2',
+      badge: '/assets/icons/beheer-192.png?v=2',
+      tag: data.tag || undefined,
+      data: { url: data.url || '/admin' }
+    })
+  );
+});
+
+// Tik op de melding: het beheer openen (een open venster krijgt de voorkeur).
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  const url = event.notification.data?.url || '/admin';
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+      const open = list.find(c => new URL(c.url).pathname.startsWith('/admin'));
+      if (open)
+        return open
+          .navigate(url)
+          .then(c => (c || open).focus())
+          .catch(() => open.focus());
+      return self.clients.openWindow(url);
     })
   );
 });

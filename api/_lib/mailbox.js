@@ -5,6 +5,7 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { select, insertReturning, update, remove, storageUpload } from './supabase-admin.js';
 import { SAVOUR_CONTACT, LOGIN_NAME_DOMAIN } from './mail.js';
+import { pushAdmin } from './push.js';
 
 const SUPABASE_URL = process.env.SUPABASE_URL || 'https://qmzfqfmpylkgcnxsedse.supabase.co';
 const SIGNATURE_KEY = 'mail_signature';
@@ -330,6 +331,13 @@ export async function receiveInbound(req, res) {
     if (/duplicate|23505|unique/i.test(e.message || '')) return res.status(200).json({ ok: true, duplicate: true });
     throw e;
   }
+  // Pop-upmelding voor de beheerder (api/_lib/push.js).
+  await pushAdmin({
+    title: `Nieuwe mail van ${row.name || row.email}`,
+    body: row.subject || row.message.slice(0, 140),
+    url: '/admin#berichten',
+    tag: `mail-${id}`
+  });
   return res.status(200).json({ ok: true });
 }
 

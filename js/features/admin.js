@@ -66,6 +66,76 @@ function adminApplyTheme() {
   document.querySelectorAll('.admin-theme-mobile').forEach(b => (b.textContent = dark ? '☀' : '☾'));
 }
 
+// Pop-upmeldingen op dit apparaat (api/_lib/push.js): nieuwe mail of bericht, nieuwe gebruiker, nieuwe betalende
+// gebruiker. Op een iPhone werkt dit alleen als het beheer op het beginscherm staat (Deel → Zet op beginscherm).
+function adminPushSupported() {
+  return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+}
+
+async function adminPushCurrent() {
+  if (!adminPushSupported()) return null;
+  const reg = await navigator.serviceWorker.getRegistration('/');
+  return (await reg?.pushManager.getSubscription()) || null;
+}
+
+async function adminPushLabel() {
+  const on = !!(await adminPushCurrent().catch(() => null)) && Notification.permission === 'granted';
+  const btn = $('adminPushBtn');
+  if (btn) btn.textContent = on ? '🔔 Meldingen aan' : '🔕 Meldingen uit';
+  document.querySelectorAll('.admin-push-mobile').forEach(b => (b.textContent = on ? '🔔' : '🔕'));
+}
+
+const adminPushKey = b64 => {
+  const pad = '='.repeat((4 - (b64.length % 4)) % 4);
+  const raw = atob((b64 + pad).replace(/-/g, '+').replace(/_/g, '/'));
+  return Uint8Array.from(raw, c => c.charCodeAt(0));
+};
+
+async function adminPushToggle() {
+  if (!adminPushSupported()) {
+    const ios = /iPhone|iPad/i.test(navigator.userAgent);
+    return alertAdmin(
+      ios
+        ? 'Op een iPhone werken meldingen alleen vanuit de app op je beginscherm. Open savour.page/admin in Safari, tik op Deel → Zet op beginscherm, open het beheer vanaf het beginscherm en tik dan op 🔔.'
+        : 'Deze browser kan geen meldingen tonen.'
+    );
+  }
+  try {
+    const current = await adminPushCurrent();
+    if (current && Notification.permission === 'granted') {
+      if (!(await askConfirm('Meldingen op dit apparaat uitzetten?', { confirmLabel: 'Uitzetten' }))) return;
+      await adminApi('push_unsubscribe', { endpoint: current.endpoint }).catch(() => {});
+      await current.unsubscribe();
+      toast('Meldingen staan uit op dit apparaat');
+      return adminPushLabel();
+    }
+    const permission = await Notification.requestPermission();
+    if (permission !== 'granted') {
+      alertAdmin(
+        'Meldingen zijn geweigerd. Zet ze aan in de instellingen van je browser of telefoon voor savour.page.'
+      );
+      return adminPushLabel();
+    }
+    const reg =
+      (await navigator.serviceWorker.getRegistration('/')) || (await navigator.serviceWorker.register('/sw.js'));
+    await navigator.serviceWorker.ready;
+    const { key } = await adminApi('push_key');
+    const sub =
+      current || (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: adminPushKey(key) }));
+    const device = /iPhone|iPad/i.test(navigator.userAgent)
+      ? 'iPhone'
+      : /Android/i.test(navigator.userAgent)
+        ? 'Android'
+        : 'Computer';
+    await adminApi('push_subscribe', { subscription: sub.toJSON(), device });
+    await adminApi('push_test');
+    toast('Meldingen staan aan: nieuwe mail, nieuwe gebruiker en nieuwe betalende gebruiker');
+  } catch (e) {
+    alertAdmin('Meldingen aanzetten lukte niet: ' + (e?.message || e));
+  }
+  adminPushLabel();
+}
+
 function adminToggleTheme() {
   const dark = !$('adminShell')?.classList.contains('admin-dark');
   try {
@@ -1154,6 +1224,7 @@ async function loadAdminDashboard() {
     refresh.textContent = '↻ Verversen…';
   }
   adminDashData = {};
+  adminPushLabel().catch(() => {});
   try {
     let { data, error } = await supabaseClient.rpc('get_savour_admin_dashboard');
     // "not authorized" na een verlopen sessie (bijv. de telefoon die een tijd dicht was): eerst verversen.

@@ -1,5 +1,6 @@
 import { insert, hasServiceRole, findUserByEmail } from './_lib/supabase-admin.js';
 import { sendMail } from './_lib/mail.js';
+import { pushAdmin } from './_lib/push.js';
 
 // Bugmeldingen én contactberichten (kind: 'contact') van de publieke pagina's, per mail naar contact@savour.page.
 export default async function handler(req, res) {
@@ -56,6 +57,13 @@ export default async function handler(req, res) {
         language: clean(language).slice(0, 10) || null,
         has_screenshot: !!screenshot
       }).catch(err => console.error('Bericht bewaren mislukt', err));
+    // Pop-upmelding voor de beheerder (api/_lib/push.js).
+    await pushAdmin({
+      title: isContact ? `Nieuw bericht van ${n || e}` : `Nieuwe bugmelding van ${n || e}`,
+      body: s || m.slice(0, 140),
+      url: '/admin#berichten',
+      tag: 'bericht'
+    });
 
     const resendKey = process.env.RESEND_API_KEY;
     if (!resendKey) {
