@@ -317,6 +317,7 @@ ONDERWERP = {
     'allergenen-regels-horeca': ('allergen', ['Regels', 'Rules', 'Vorschriften', 'Normativa', 'Réglementation']),
     'gratis-foodcost-calculator': ('calc', ['Gratis calculator', 'Free calculator', 'Kostenloser Rechner', 'Calculadora gratis', 'Calculateur gratuit']),
     'recepten-omrekenen-omrekentabel': ('scale', ['Omrekentabel', 'Conversion chart', 'Umrechnungstabelle', 'Tabla de conversión', 'Tableau de conversion']),
+    'alternatief-voor-paprika': ('transfer', ['Overstappen', 'Switching', 'Umstieg', 'Cambiar de app', 'Changer d’app']),
     'rondleiding-door-savour': ('route', ['Rondleiding', 'Tour', 'Rundgang', 'Recorrido', 'Visite']),
     'receptuurblad-voorbeeld': ('doc', ['Receptuurblad', 'Recipe card', 'Rezepturblatt', 'Hoja de receta', 'Fiche recette']),
     'mep-lijsten-in-savour': ('check', ['MEP-lijsten', 'Prep lists', 'MEP-Listen', 'Listas MEP', 'Listes MEP']),

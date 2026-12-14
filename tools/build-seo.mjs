@@ -82,6 +82,7 @@ import { WERKVLOER_POST, WERKVLOER_POST_DE, WERKVLOER_POST_ES, WERKVLOER_POST_FR
 import { SCALE_POST, SCALE_POST_DE, SCALE_POST_ES, SCALE_POST_FR } from './site-blog-omrekenen.mjs';
 import { TOUR_POST, TOUR_POST_DE, TOUR_POST_ES, TOUR_POST_FR } from './site-blog-rondleiding.mjs';
 import { PAPRIKA_PAGE } from './site-paprika.mjs';
+import { PAPRIKA_POST, PAPRIKA_POST_DE, PAPRIKA_POST_ES, PAPRIKA_POST_FR } from './site-blog-paprika.mjs';
 import { REZEPTUR_PAGE } from './site-rezeptur.mjs';
 import { PAGE_RICH } from './site-page-rich.mjs';
 import { HOME_NEXT } from './site-home.mjs';
@@ -139,6 +140,7 @@ for (const [P, ...rest] of [
     PRICE_POST_DE,
     WERKVLOER_POST_DE,
     SCALE_POST_DE,
+    PAPRIKA_POST_DE,
     TOUR_POST_DE
   ],
   [
@@ -150,6 +152,7 @@ for (const [P, ...rest] of [
     PRICE_POST_ES,
     WERKVLOER_POST_ES,
     SCALE_POST_ES,
+    PAPRIKA_POST_ES,
     TOUR_POST_ES
   ],
   [
@@ -161,6 +164,7 @@ for (const [P, ...rest] of [
     PRICE_POST_FR,
     WERKVLOER_POST_FR,
     SCALE_POST_FR,
+    PAPRIKA_POST_FR,
     TOUR_POST_FR
   ]
 ])
@@ -174,6 +178,7 @@ KLADJE_REAL.fr = KLADJE_FR;
 
 // Nieuwste blogartikelen eerst.
 POSTS.unshift(
+  PAPRIKA_POST,
   SCALE_POST,
   TOUR_POST,
   WERKVLOER_POST,
@@ -223,6 +228,15 @@ const ROOT = new URL('../', import.meta.url);
   // Nieuwste eerst, zoals in het blogoverzicht.
   POSTS.sort((a, b) => b.date.localeCompare(a.date));
 }
+// Het blog "Alternatief voor Paprika" vervangt de losse pagina (tools/site-paprika.mjs) op de dag dat het live gaat: de pagina
+// verdwijnt, de oude adressen sturen door en links op de site gaan meteen naar het blog. Tot die dag blijft alles zoals het was.
+const PAPRIKA_MOVED = POSTS.includes(PAPRIKA_POST)
+  ? ['nl', 'en', 'de', 'es', 'fr'].map(l => ({
+      source: `/${PAPRIKA_PAGE[l].slug}`,
+      destination: `/${PAPRIKA_POST[l]?.slug || { de: PAPRIKA_POST_DE, es: PAPRIKA_POST_ES, fr: PAPRIKA_POST_FR }[l][PAPRIKA_POST.en.slug].slug}`,
+      permanent: true
+    }))
+  : [];
 // Achtergrondfoto achter de bovenkant van de homepage. Alleen als het bestand bestaat; zonder bestand is de
 // homepage zoals eerst (terugdraaien = assets/keuken/hero-keuken.jpg weghalen en opnieuw bouwen).
 const HERO_FILE = new URL('assets/keuken/hero-keuken.jpg', ROOT);
@@ -2014,8 +2028,9 @@ for (const lang of LANGS) {
         )}</div></section>${blogRelated(a.id, lang)}`
     });
   }
-  // Alternatief voor Paprika (tools/site-paprika.mjs): uitleg, vergelijkingstabel en vragen (ook als FAQPage).
-  {
+  // Alternatief voor Paprika (tools/site-paprika.mjs): uitleg, vergelijkingstabel en vragen (ook als FAQPage). Alleen tot
+  // het blog live is (PAPRIKA_MOVED).
+  if (!PAPRIKA_MOVED.length) {
     const t = PAPRIKA_PAGE[lang];
     page({
       lang,
@@ -2472,7 +2487,7 @@ function releaseList(list, lang, gu) {
 // Elk onderwerp staat nu in zijn hoofdstuk. Het oude adres van een losse pagina stuurt (301) door naar dat stuk, en
 // de oude map in site/ gaat weg. Handmatige doorverwijzingen in vercel.json blijven staan.
 {
-  const moves = GUIDE_CHAPTERS.flatMap(ch =>
+  const guideMoves = GUIDE_CHAPTERS.flatMap(ch =>
     ch.pages.slice(1).flatMap(g =>
       Object.keys(GUIDE_HOME).map(l => ({
         source: href(g[l].slug),
@@ -2481,6 +2496,7 @@ function releaseList(list, lang, gu) {
       }))
     )
   );
+  const moves = [...guideMoves, ...PAPRIKA_MOVED];
   const file = new URL('vercel.json', ROOT);
   const config = JSON.parse(fs.readFileSync(file, 'utf8'));
   const sources = new Set(moves.map(m => m.source));
@@ -2680,9 +2696,10 @@ maakRondleiding();
     html.replace(/<a ([^>]*?)href="([^"]*\?(?:auth|demo|info)=[^"]*)"([^>]*)>/g, (all, before, url, after) =>
       /\srel=/.test(` ${before}${after}`) ? all : `<a ${before}href="${url}" rel="nofollow"${after}>`
     );
+  const moved = html => PAPRIKA_MOVED.reduce((t, m) => t.replaceAll(`href="${m.source}"`, `href="${m.destination}"`), html);
   const stamp = html =>
     nofollow(
-      html.replace(
+      moved(html).replace(
         /((?:href|src)="\/(?:css\/[^"?]+|js\/[^"?]+|rondleiding\/[^"?]+\.(?:css|js)))(\?v=[^"]*)?"/g,
         `$1?v=${v}"`
       )
