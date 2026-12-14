@@ -603,12 +603,13 @@ function renderAdminAdsense(r) {
       : '';
 
   // Grafiek van de laatste 30 dagen.
+  adminChartTips();
   const top = Math.max(...days.map(earned), 0);
   const chart = days.length
     ? `<h3 class="adsense-title">Laatste 30 dagen</h3><div class="adsense-chart" role="img" aria-label="Inkomsten per dag">${days
         .map(
           d =>
-            `<i title="${adminEscape(`${dayName(d.DATE)}: ${money(earned(d))}`)}" style="height:${top ? Math.max(2, (earned(d) / top) * 100) : 2}%"></i>`
+            `<span class="fin-hit" data-tip="${adminEscape(`${dayName(d.DATE)}: ${money(earned(d))}`)}"><i style="height:${top ? Math.max(2, (earned(d) / top) * 100) : 2}%"></i></span>`
         )
         .join('')}</div>`
     : '';
@@ -2670,7 +2671,7 @@ function renderAdminActivity(a) {
   const bars = a.weeks
     .map(
       w =>
-        `<div class="admin-week" title="${adminEscape(`Week van ${day(w.week)}: ${w.recipes} recepten door ${w.accounts} accounts`)}"><b style="height:${Math.max(2, (w.recipes / top) * 100)}%"></b><span>${adminEscape(day(w.week))}</span><small>${w.recipes}</small></div>`
+        `<div class="admin-week fin-hit" data-tip="${adminEscape(`Week van ${day(w.week)}: ${w.recipes} recepten · ${w.accounts} accounts`)}"><b style="height:${Math.max(2, (w.recipes / top) * 100)}%"></b><span>${adminEscape(day(w.week))}</span><small>${w.recipes}</small></div>`
     )
     .join('');
   host.innerHTML = `<div class="admin-stats-grid">
@@ -3709,6 +3710,9 @@ function adminChartTips() {
     tip.style.left = `${e.clientX + 16 + w > innerWidth ? e.clientX - w - 16 : e.clientX + 16}px`;
     tip.style.top = `${Math.max(8, e.clientY - tip.offsetHeight - 12)}px`;
   });
+  // Muis uit het venster of scrollen: het balkje mag niet blijven hangen.
+  document.documentElement.addEventListener('mouseleave', () => (tip.hidden = true));
+  document.addEventListener('scroll', () => (tip.hidden = true), true);
 }
 
 // Unieke bezoekers per dag (30 dagen): vloeiende lijn met een zacht verloop, de laatste dag met zijn waarde, en
@@ -3752,7 +3756,7 @@ function renderAdminVisitorChart(rows) {
         i % every === 0 && i < data.length - every / 2
           ? `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" class="fin-axis">${adminEscape(d.label)}</text>`
           : '';
-      return `<g class="fin-hit" data-tip="${adminEscape(`${d.label}: ${d.count} unieke bezoekers`)}"><rect x="${x(i) - band / 2}" y="${T}" width="${band}" height="${ih}" fill="transparent"/><line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${T + ih}" class="chart-cross"/><circle cx="${x(i)}" cy="${y(d.count)}" r="5" class="chart-hover-dot" style="--c:${CHART_GOLD}"/>${label}</g>`;
+      return `<g class="fin-hit" data-tip="${adminEscape(`${d.label}: ${d.count} ${d.count === 1 ? 'bezoeker' : 'bezoekers'}`)}"><rect x="${x(i) - band / 2}" y="${T}" width="${band}" height="${ih}" fill="transparent"/><line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${T + ih}" class="chart-cross"/><circle cx="${x(i)}" cy="${y(d.count)}" r="5" class="chart-hover-dot" style="--c:${CHART_GOLD}"/>${label}</g>`;
     })
     .join('');
   const last = pts[pts.length - 1];
@@ -4377,7 +4381,9 @@ function finLine(rows) {
 }
 
 // AI-kosten (OpenAI): per maand en per dag, wat een AI-import gemiddeld kost en wat er op de factuur staat (dollar).
-// De bedragen komen rechtstreeks van OpenAI (admin-sleutel) en worden elke keer bij het openen opgehaald.
+// De bedragen komen rechtstreeks van OpenAI (admin-sleutel), hooguit één keer per uur (openAiMonths in api/admin.js).
+const finStamp = at =>
+  new Date(at).toLocaleString('nl-NL', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 const FIN_AI = '#8f74d8';
 function financeAiHtml(d, all) {
   const detail = d.openai_detail;
@@ -4412,7 +4418,7 @@ function financeAiHtml(d, all) {
         <div><h3 class="adsense-title">Per maand</h3><div class="fin-chart">${finBars(rows, [{ key: 'ai', name: 'OpenAI', color: FIN_AI }], 'OpenAI-kosten per maand')}</div></div>
         <div><h3 class="adsense-title">Per dag, afgelopen 30 dagen</h3><div class="fin-chart">${finBars(dayRows, [{ key: 'ai', name: 'OpenAI', color: FIN_AI }], 'OpenAI-kosten per dag', dayLabel)}</div></div>
       </div>
-      <p class="admin-footnote">Rechtstreeks van OpenAI, bijgewerkt telkens als je dit scherm opent (OpenAI verwerkt kosten met enkele uren vertraging). OpenAI rekent in dollars; omgerekend tegen een vaste koers van ${adminEscape(detail.rate.toLocaleString('nl-NL'))}. Voor de boekhouding telt het bedrag op je bankafschrift of creditcard.</p>
+      <p class="admin-footnote">Rechtstreeks van OpenAI${detail.at ? `, opgehaald op ${adminEscape(finStamp(detail.at))}` : ''}. Savour vraagt ze hooguit één keer per uur op; OpenAI verwerkt kosten met enkele uren vertraging. OpenAI rekent in dollars; omgerekend tegen een vaste koers van ${adminEscape(detail.rate.toLocaleString('nl-NL'))}. Voor de boekhouding telt het bedrag op je bankafschrift of creditcard.</p>
     </section>`;
 }
 
@@ -4524,7 +4530,7 @@ function renderAdminFinance() {
   host.innerHTML = `
     <div class="fin-periods" role="group" aria-label="Periode">${period('all', 'Altijd')}${period('year', 'Jaar')}${period('month', 'Maand')}</div>
     ${missing.length ? `<p class="admin-note">Nog niet meegeteld: ${adminEscape(missing.join(', '))}.</p>` : ''}
-    ${d.openai_error ? `<p class="admin-note">${adminEscape(d.openai_error)}</p>` : ''}
+    ${d.openai_error ? `<p class="admin-note">${adminEscape(d.openai_error)}${d.openai_detail?.at ? ` Je ziet de bedragen van ${adminEscape(finStamp(d.openai_detail.at))}.` : ''}</p>` : ''}
     <div class="admin-stats-grid fin-hero">
       ${finTile('Omzet', adminMoney(revenue), 'abonnementen, import service en advertenties')}
       ${finTile('Kosten', adminMoney(costs), 'eigen kosten, betaalkosten en AI')}

@@ -9,13 +9,35 @@
 const reportedErrors = new Set();
 let errorReportCount = 0;
 
+// Valt de verbinding even weg tijdens het openen, dan ontbreken er scripts en werkt Savour maar half (14 december 2026:
+// twee keer een hele reeks bestanden in één seconde). Dan één keer opnieuw laden; pas als het daarna weer misgaat, is
+// het een melding waard. Nooit na het openen (er kan dan iets ingevuld zijn) en niet bij een link uit een e-mail.
+const SCRIPT_RETRY_KEY = 'savour_script_retry';
+let scriptReloadPending = false;
+
+function reloadAfterFailedScript(url) {
+  if (scriptReloadPending) return true;
+  try {
+    if (document.readyState === 'complete' || !url.startsWith(`${location.origin}/`)) return false;
+    if (/token_hash=|access_token=/.test(location.href)) return false;
+    if (Date.now() - Number(sessionStorage.getItem(SCRIPT_RETRY_KEY) || 0) < 5 * 60000) return false;
+    sessionStorage.setItem(SCRIPT_RETRY_KEY, String(Date.now()));
+  } catch (_) {
+    return false; // zonder sessionStorage zou dit eindeloos kunnen herladen
+  }
+  scriptReloadPending = true;
+  location.reload();
+  return true;
+}
+
 function reportError(message, { source = '', line = null, col = null, stack = '' } = {}) {
   try {
     const clean = s => String(s || '').replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, '[e-mail]');
     const origin = location.origin;
     const msg = clean(message).trim().slice(0, 500);
     const src = String(source || '').replace(origin, '');
-    if (!msg || errorReportCount >= 10) return;
+    // De pagina wordt al opnieuw geladen: wat nu nog misgaat, komt door het ontbrekende script.
+    if (!msg || errorReportCount >= 10 || scriptReloadPending) return;
     // Ruis van browser-extensies en bekende onschuldige meldingen negeren.
     if (/ResizeObserver loop|^Script error\.?$|extension:\/\//i.test(`${msg} ${src} ${stack}`)) return;
     const key = `${msg}|${src}|${line}`;
@@ -68,6 +90,7 @@ window.addEventListener(
       return;
     // Geen internet (bijv. telefoon in de kelder) of de pagina wordt al verlaten: dan breekt het laden af zonder fout van Savour.
     if (failed && (navigator.onLine === false || window.__savourLeaving)) return;
+    if (failed && reloadAfterFailedScript(failed)) return;
     if (failed) reportError(`Bestand kon niet laden: ${failed.replace(location.origin, '')}`);
     else reportError(e.message, { source: e.filename, line: e.lineno, col: e.colno, stack: e.error?.stack });
   },
