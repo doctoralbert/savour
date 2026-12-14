@@ -6,7 +6,7 @@ export const SAVOUR_CONTACT = 'contact@savour.page';
 
 // Medewerkers zonder e-mail (inlognaam, api/team-invite.js) hebben een adres op dit domein. Daar gaat nooit mail heen.
 export const LOGIN_NAME_DOMAIN = 'medewerker.savour.page';
-const mailable = to =>
+export const mailable = to =>
   !!to &&
   !String(to)
     .toLowerCase()

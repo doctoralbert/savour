@@ -28,7 +28,8 @@ import {
   reminderMail,
   newsUnsubscribeUrl,
   SAVOUR_CONTACT,
-  LOGIN_NAME_DOMAIN
+  LOGIN_NAME_DOMAIN,
+  mailable
 } from './mail.js';
 import { fetchSearchStats, searchTrendText } from './zoekmachines.js';
 
@@ -328,7 +329,14 @@ async function sendReminderMails() {
     throw e;
   }
   const test = mode !== 'aan';
+  // Alleen echte adressen (geen medewerkers met inlognaam). Fout tot 2026-12-14: sendMailBatch liet die stil weg,
+  // waardoor de telling verschoof, de verkeerde mensen als "verstuurd" werden vastgelegd en anderen de volgende
+  // nacht dezelfde mail nog eens kregen.
+  list = list.filter(p => mailable(p.email));
   if (test) list = list.slice(0, REMINDER_TEST_MAX);
+  if (!list.length) return { mode, sent: 0 };
+  // Eerst vastleggen, dan versturen: gaat het versturen mis, dan liever geen mail dan twee keer dezelfde.
+  for (const p of list) await insert('reminder_mails', { user_id: p.id, kind: p.kind, recipes: p.count || null, test });
   const mails = list.map(p => {
     const unsubscribeUrl = newsUnsubscribeUrl(p.id, p.lang);
     return {
@@ -344,11 +352,7 @@ async function sendReminderMails() {
       headers: { 'List-Unsubscribe': `<${unsubscribeUrl}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' }
     };
   });
-  if (!mails.length) return { mode, sent: 0 };
   const sent = await sendMailBatch(mails);
-  // Vastleggen wat er verstuurd is: zo krijgt niemand dezelfde mail twee keer (testmails apart, met test = true).
-  for (const p of list.slice(0, sent))
-    await insert('reminder_mails', { user_id: p.id, kind: p.kind, recipes: p.count || null, test });
   return { mode, sent, concept: list.filter(p => p.kind === 'concept').length };
 }
 
