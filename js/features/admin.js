@@ -54,7 +54,30 @@ function adminSessionExpired() {
   if (err) err.textContent = 'Je sessie is verlopen. Log opnieuw in.';
 }
 
+// Licht of donker beheer (knop onderin het menu). Bewaard in deze browser; standaard licht.
+function adminApplyTheme() {
+  let dark = false;
+  try {
+    dark = localStorage.getItem('savour_admin_theme') === 'dark';
+  } catch (_) {}
+  $('adminShell')?.classList.toggle('admin-dark', dark);
+  const btn = $('adminThemeBtn');
+  if (btn) btn.textContent = dark ? '☀ Licht' : '☾ Donker';
+  document.querySelectorAll('.admin-theme-mobile').forEach(b => (b.textContent = dark ? '☀' : '☾'));
+}
+
+function adminToggleTheme() {
+  const dark = !$('adminShell')?.classList.contains('admin-dark');
+  try {
+    localStorage.setItem('savour_admin_theme', dark ? 'dark' : 'light');
+  } catch (_) {}
+  adminApplyTheme();
+  // Grafieken opnieuw tekenen met de kleuren van het nieuwe thema.
+  requestAnimationFrame(renderAdminHomeChart);
+}
+
 function adminRenderLogin() {
+  adminApplyTheme();
   document.body.classList.remove('auth-booting');
   adminSetVisible('landingView', false);
   adminSetVisible('appShell', false);
@@ -134,6 +157,7 @@ const ADMIN_TAB_GROUP = {
   referral: 'groei',
   leads: 'groei',
   bezoekers: 'website',
+  rondleiding: 'website',
   paginas: 'website',
   zoekmachines: 'website',
   advertenties: 'financien',
@@ -181,6 +205,7 @@ function showAdminTab(tab) {
     loadAdminReader();
   }
   if (tab === 'website') {
+    loadAdminTourStats();
     loadAdminSearch();
     loadAdminPages();
     // Op de echte breedte tekenen: een verborgen tabblad heeft geen breedte.
@@ -221,6 +246,92 @@ async function loadAdminLeads() {
   }
   renderAdminLeads();
   renderAdminHomeActions();
+}
+
+// ---- Rondleiding volgen (Beheer → Website → Rondleiding, api/admin.js → tourStats) ----
+// Hoeveel bezoekers de rondleiding openden, startten, elk hoofdstuk bereikten en uitkeken, per taal, met de laatste
+// bezoekers. De hoofdstukken en hun namen komen uit rondleiding/stappen.json. Alleen anonieme bezoek-ids.
+let adminTour = null;
+let adminTourDays = 30;
+async function loadAdminTourStats(days) {
+  if (days) adminTourDays = days;
+  const host = $('adminTourBody');
+  if (!host) return;
+  try {
+    const [stats, steps] = await Promise.all([
+      adminApi('tour_stats', { days: adminTourDays, own_visitor: adminOwnVisitorId() }),
+      adminTour?.steps
+        ? Promise.resolve(adminTour.steps)
+        : fetch('/rondleiding/stappen.json')
+            .then(r => r.json())
+            .catch(() => null)
+    ]);
+    adminTour = { ...stats, steps };
+    if (!adminLeads) await loadAdminLeads();
+    renderAdminTourStats();
+  } catch (e) {
+    if (!e.expired)
+      host.innerHTML = `<p class="admin-note">Rondleiding kon niet worden geladen: ${adminEscape(e.message)}</p>`;
+  }
+}
+
+function renderAdminTourStats() {
+  const host = $('adminTourBody');
+  const d = adminTour;
+  if (!host || !d) return;
+  const visits = d.visits || [];
+  const reached = part => new Set(visits.filter(v => part === '*' || v.part === part).map(v => v.v)).size;
+  const opened = reached('*');
+  const pct = n => (opened ? `${Math.round((n / opened) * 100)}%` : '–');
+  const chapters = (d.steps?.hoofdstukken || []).filter(h => h.stappen?.length);
+  const since = Date.now() - d.days * 86400000;
+  const names = (adminLeads?.leads || []).filter(l => new Date(l.first_seen).getTime() > since).length;
+  const tile = (label, value, sub) =>
+    `<div class="admin-stat"><div class="label">${adminEscape(label)}</div><div class="value">${adminEscape(value)}</div><div class="sub">${adminEscape(sub)}</div></div>`;
+  const funnel = [
+    ['Geopend', opened],
+    ['Gestart', reached('start')],
+    ...chapters.map(h => [h.nl?.titel || h.id, reached(h.id)]),
+    ['Uitgekeken', reached('einde')]
+  ];
+  const bar = (label, n) =>
+    `<div class="home-bar"><span class="home-bar-label">${adminEscape(label)}</span><i><b style="width:${opened ? Math.round((n / opened) * 100) : 0}%"></b></i><strong>${adminEscape(n)}<small> ${pct(n)}</small></strong></div>`;
+  const langName = { nl: 'Nederlands', en: 'Engels', de: 'Duits', es: 'Spaans', fr: 'Frans' };
+  const perLang = Object.keys(langName)
+    .map(l => [l, new Set(visits.filter(v => v.lang === l).map(v => v.v)).size])
+    .filter(x => x[1]);
+  // Per bezoeker: wanneer, waarvandaan, welke taal en hoe ver hij kwam.
+  const order = ['open', 'start', ...chapters.map(h => h.id), 'einde'];
+  const people = new Map();
+  for (const v of visits) {
+    const p = people.get(v.v) || { last: v.at, lang: v.lang, country: v.country, far: 0 };
+    if (v.at > p.last) p.last = v.at;
+    p.far = Math.max(p.far, order.indexOf(v.part));
+    p.country = p.country || v.country;
+    people.set(v.v, p);
+  }
+  const farLabel = i =>
+    i <= 0 ? 'Alleen geopend' : i === 1 ? 'Gestart' : order[i] === 'einde' ? 'Uitgekeken' : funnel[i]?.[0] || order[i];
+  const recent = [...people.values()]
+    .sort((a, b) => (a.last < b.last ? 1 : -1))
+    .slice(0, 15)
+    .map(
+      p =>
+        `<tr><td>${adminFormatDate(p.last)}</td><td>${adminFlag(p.country)} ${adminEscape(p.country ? adminCountryNames?.of(p.country) || p.country : 'Onbekend')}</td><td>${adminEscape(langName[p.lang] || p.lang)}</td><td>${p.far === order.length - 1 ? '<span class="admin-badge gift">Uitgekeken</span>' : adminEscape(farLabel(p.far))}</td></tr>`
+    )
+    .join('');
+  host.innerHTML = `<div class="admin-stats-grid">
+      ${tile('Geopend', opened, `bezoekers, laatste ${d.days} dagen`)}
+      ${tile('Gestart', reached('start'), `${pct(reached('start'))} van wie opende`)}
+      ${tile('Uitgekeken', reached('einde'), `${pct(reached('einde'))} kwam tot het einde`)}
+      ${tile('Naam ingevuld', names, 'zaken bij Groei → Rondleiding')}
+    </div>
+    <h3 class="admin-subhead">Hoe ver komen bezoekers</h3>
+    ${opened ? `<div class="home-bars">${funnel.map(([l, n]) => bar(l, n)).join('')}</div>` : '<p class="admin-note">Nog niemand heeft de rondleiding geopend in deze periode.</p>'}
+    ${perLang.length ? `<h3 class="admin-subhead">Per taal</h3><div class="home-bars">${perLang.map(([l, n]) => bar(langName[l], n)).join('')}</div>` : ''}
+    <h3 class="admin-subhead">Laatste bezoekers van de rondleiding</h3>
+    <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Laatst</th><th>Land</th><th>Taal</th><th>Kwam tot</th></tr></thead><tbody>${recent || '<tr><td colspan="4">Nog geen bezoekers.</td></tr>'}</tbody></table></div>
+    <p class="admin-footnote">Anoniem geteld met de gewone bezoektelling: openen, starten, elk hoofdstuk en het einde. Je eigen apparaten en robots tellen niet mee. De naam van een zaak wordt nooit aan een bezoek gekoppeld.</p>`;
 }
 
 // Nieuwe zaken in de laatste 24 uur (voor Acties op het overzicht).
@@ -436,6 +547,7 @@ function renderAdminAdsense(r) {
 }
 
 async function adminShowDashboard(user) {
+  adminApplyTheme();
   adminSetVisible('adminLoginView', false);
   adminSetVisible('adminDashboardView', true);
   let tab = 'overzicht';
@@ -614,26 +726,23 @@ function renderAdminHome() {
   const { now: month, prev, total } = adminHomeMonth();
   const nowAccounts = adminAccounts.filter(a => a.active_now && !a.is_admin && a.id !== currentUser?.id);
   const online = nowAccounts.length + (t?.online_anonymous || 0);
-  const kpi = (icon, label, value, sub, trend = '') =>
-    `<div class="kpi"><div class="kpi-top"><span class="kpi-icon" aria-hidden="true">${icon}</span><span class="kpi-label">${adminEscape(label)}</span></div><div class="kpi-value">${value}</div><div class="kpi-sub">${trend}${sub ? `<span>${adminEscape(sub)}</span>` : ''}</div></div>`;
   const money = v => (v == null ? '—' : adminEscape(adminMoney(v)));
   const ai = month ? month.categories['AI (OpenAI)'] : null;
   const prevAi = prev ? prev.categories['AI (OpenAI)'] : null;
   const monthName = m => (m ? finMonthLabel(m.month, true).replace(/ \d{4}$/, '') : '');
   const thisMonth = monthName(month) || new Date().toLocaleDateString('nl-NL', { month: 'long' });
   host.innerHTML = `<div class="home-cards">
-      ${adminHomeCard('Totale omzet', thisMonth, month?.revenue, prev?.revenue, monthName(prev))}
-      ${adminHomeCard('Totale kosten', thisMonth, month?.costs, prev?.costs, monthName(prev), true)}
+      ${adminHomeCard('Omzet', thisMonth, month?.revenue, prev?.revenue, monthName(prev))}
+      ${adminHomeCard('Kosten', thisMonth, month?.costs, prev?.costs, monthName(prev), true)}
       ${adminHomeTotalCard(total)}
     </div>
-    <section class="admin-panel admin-home-actions"><div class="admin-panel-head"><div class="home-actions-title"><span id="adminActionsCount" class="home-actions-count" hidden></span><h2>Acties</h2><span class="home-actions-chip">Wacht op jou</span></div></div><div id="adminHomeActions"></div></section>
-    <section class="admin-panel"><div class="admin-panel-head"><div><div class="admin-kicker">GELD</div><h2>Omzet &amp; winst ${new Date().getFullYear()}</h2></div><div class="home-legend"><span><i style="--c:${CHART_GOLD}"></i>Omzet</span><span><i style="--c:#1d1b17"></i>Winst</span></div></div><div class="admin-chart-wrap"><svg id="adminHomeChart" viewBox="0 0 900 260" preserveAspectRatio="none" aria-label="Omzet en winst per maand"></svg></div></section>
-    <div class="kpi-grid">
-      ${kpi('◉', 'Bezoeken vandaag', adminEscape(t?.visits ?? '—'), 'keer Savour geopend')}
-      ${kpi('◎', 'Unieke bezoekers vandaag', adminEscape(t?.unique ?? '—'), yesterday == null ? '' : `gisteren ${yesterday}`, adminTrend(t?.unique, yesterday))}
-      ${kpi('<i class="admin-active-dot"></i>', 'Nu online', adminEscape(t ? online : '—'), t ? `${nowAccounts.length} met account · ${t.online_anonymous} bezoekers` : '')}
-      ${kpi('✦', 'OpenAI-kosten', money(ai), prevAi != null ? `vorige maand ${adminMoney(prevAi)}` : 'deze maand', adminTrend(ai, prevAi, true))}
+    <div class="home-today">
+      ${adminHomeStat('Bezoeken vandaag', t?.visits, 'keer Savour geopend', adminTrend(t?.visits, null))}
+      ${adminHomeStat('Unieke bezoekers', t?.unique, yesterday == null ? 'vandaag' : `gisteren ${yesterday}`, adminTrend(t?.unique, yesterday))}
+      ${adminHomeStat('Online in de app', t ? nowAccounts.length : null, t ? `${online} online in totaal` : '', '', true)}
     </div>
+    <section class="admin-panel admin-home-actions"><div class="admin-panel-head"><div class="home-actions-title"><span id="adminActionsCount" class="home-actions-count" hidden></span><h2>Acties</h2><span class="home-actions-chip">Wacht op jou</span></div></div><div id="adminHomeActions"></div></section>
+    <section class="admin-panel"><div class="admin-panel-head"><div><div class="admin-kicker">GELD</div><h2>Omzet &amp; winst ${new Date().getFullYear()}</h2></div><div class="home-legend"><span><i style="--c:${CHART_GOLD}"></i>Omzet</span><span><i style="--c:var(--a-ink)"></i>Winst</span></div></div><div class="admin-chart-wrap"><svg id="adminHomeChart" viewBox="0 0 900 260" preserveAspectRatio="none" aria-label="Omzet en winst per maand"></svg></div><p class="admin-note">OpenAI deze maand: <b>${money(ai)}</b>${prevAi != null ? ` · vorige maand ${adminEscape(adminMoney(prevAi))}` : ''}</p></section>
     <div class="admin-home-row is-three">
       <section class="admin-panel"><div class="admin-panel-head"><div><div class="admin-kicker">LIVE</div><h2>Nu online</h2></div><span class="admin-count">afgelopen 10 minuten</span></div>${adminHomeOnline(nowAccounts, t)}</section>
       <section class="admin-panel"><div class="admin-panel-head"><div><div class="admin-kicker">VANDAAG</div><h2>Per land</h2></div><span class="admin-count">unieke bezoekers</span></div>${adminHomeBars(t?.countries || [], x => `${adminFlag(x.name)} ${adminEscape(x.name ? adminCountryNames?.of(x.name) || x.name : 'Onbekend')}`)}</section>
@@ -641,7 +750,28 @@ function renderAdminHome() {
     </div>
     ${adminHomeToday(t)}`;
   renderAdminHomeActions();
+  renderAdminOnlineTop(nowAccounts, t);
   requestAnimationFrame(renderAdminHomeChart);
+}
+
+// Klein getal onder de geldkaarten: bezoeken, unieke bezoekers en wie er nu in de app is.
+function adminHomeStat(label, value, sub, trend = '', live = false) {
+  return `<div class="home-stat${live ? ' is-live' : ''}"><span class="home-stat-label">${live ? '<i class="admin-active-dot"></i>' : ''}${adminEscape(label)}</span><b>${value == null ? '—' : adminEscape(value)}</b><small>${trend}${sub ? `<span>${adminEscape(sub)}</span>` : ''}</small></div>`;
+}
+
+// Bovenin op elk tabblad: wie er nu online is. Namen van accounts in de app, en hoeveel bezoekers zonder account.
+function renderAdminOnlineTop(nowAccounts, t) {
+  const host = $('adminOnlineTop');
+  if (!host) return;
+  if (!t) {
+    host.innerHTML = '';
+    return;
+  }
+  const anon = t.online_anonymous || 0;
+  const total = nowAccounts.length + anon;
+  const names = nowAccounts.map(a => `<span class="online-top-name">${adminEscape(a.name || a.email)}</span>`).join('');
+  host.className = `admin-online-top${total ? ' is-on' : ''}`;
+  host.innerHTML = `<span class="online-top-count"><i class="admin-active-dot"></i><b>${total}</b> online</span>${names}${anon ? `<span class="online-top-anon">+${anon} ${anon === 1 ? 'bezoeker' : 'bezoekers'} op de site</span>` : ''}${total ? '' : '<span class="online-top-anon">Nu niemand</span>'}`;
 }
 
 // Grote kaart bovenaan het overzicht (zoals Totale omzet, november): bedrag, verschil met de vorige maand als
@@ -714,10 +844,10 @@ function renderAdminHomeChart() {
   const hits = rows
     .map(
       (r, i) =>
-        `<g class="fin-hit" data-tip="${adminEscape(`${finMonthLabel(r.month, true)}: omzet ${adminMoney(r.revenue)} · kosten ${adminMoney(r.costs)} · winst ${adminMoney(r.profit)}`)}"><rect x="${x(i) - band / 2}" y="${T}" width="${band}" height="${ih}" fill="transparent"/><line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${T + ih}" class="chart-cross"/><circle cx="${x(i)}" cy="${y(r.revenue)}" r="5" class="chart-hover-dot" style="--c:${CHART_GOLD}"/><circle cx="${x(i)}" cy="${y(r.profit)}" r="5" class="chart-hover-dot" style="--c:#1d1b17"/><text x="${x(i)}" y="${H - 8}" text-anchor="middle" class="fin-axis">${adminEscape(finMonthLabel(r.month))}</text></g>`
+        `<g class="fin-hit" data-tip="${adminEscape(`${finMonthLabel(r.month, true)}: omzet ${adminMoney(r.revenue)} · kosten ${adminMoney(r.costs)} · winst ${adminMoney(r.profit)}`)}"><rect x="${x(i) - band / 2}" y="${T}" width="${band}" height="${ih}" fill="transparent"/><line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${T + ih}" class="chart-cross"/><circle cx="${x(i)}" cy="${y(r.revenue)}" r="5" class="chart-hover-dot" style="--c:${CHART_GOLD}"/><circle cx="${x(i)}" cy="${y(r.profit)}" r="5" class="chart-hover-dot" style="--c:var(--a-ink)"/><text x="${x(i)}" y="${H - 8}" text-anchor="middle" class="fin-axis">${adminEscape(finMonthLabel(r.month))}</text></g>`
     )
     .join('');
-  svg.innerHTML = `<defs><linearGradient id="adminHomeFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="${CHART_GOLD}" stop-opacity=".28"/><stop offset="100%" stop-color="${CHART_GOLD}" stop-opacity="0"/></linearGradient></defs>${grid}<path d="${area}" fill="url(#adminHomeFill)"/><path d="${revLine}" class="chart-line" style="--c:${CHART_GOLD}"/><path d="${adminSmoothPath(pro)}" class="chart-line is-profit" style="--c:#1d1b17"/>${hits}`;
+  svg.innerHTML = `<defs><linearGradient id="adminHomeFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="${CHART_GOLD}" stop-opacity=".28"/><stop offset="100%" stop-color="${CHART_GOLD}" stop-opacity="0"/></linearGradient></defs>${grid}<path d="${area}" fill="url(#adminHomeFill)"/><path d="${revLine}" class="chart-line" style="--c:${CHART_GOLD}"/><path d="${adminSmoothPath(pro)}" class="chart-line is-profit" style="--c:var(--a-ink)"/>${hits}`;
 }
 
 // Alleen de tijd (vandaag), bijv. 14:05.
@@ -2071,32 +2201,71 @@ function renderAdminFunnel(funnel) {
 function renderAdminGrowth(accounts) {
   const host = $('adminGrowth');
   if (!host) return;
-  const monday = d => {
-    const x = new Date(d);
-    x.setHours(0, 0, 0, 0);
-    x.setDate(x.getDate() - ((x.getDay() + 6) % 7));
-    return x;
-  };
-  const thisWeek = monday(new Date());
-  const weeks = Array.from({ length: 8 }, (_, i) => {
-    const start = new Date(thisWeek);
-    start.setDate(start.getDate() - (7 - i) * 7);
-    return { start, count: 0 };
-  });
-  for (const a of accounts) {
-    const w = monday(a.created_at).getTime();
-    const hit = weeks.find(x => x.start.getTime() === w);
-    if (hit) hit.count++;
+  adminChartTips();
+  // Nieuwe accounts per maand (staafjes) en het totaal aan het eind van elke maand (lijn), vanaf de eerste maand.
+  const monthOf = d => new Date(d).toISOString().slice(0, 7);
+  const now = monthOf(Date.now());
+  const first = accounts.map(a => monthOf(a.created_at)).sort()[0] || now;
+  const months = [];
+  for (let [y, m] = first.split('-').map(Number); ; m++) {
+    if (m > 12) [y, m] = [y + 1, 1];
+    const key = `${y}-${String(m).padStart(2, '0')}`;
+    months.push(key);
+    if (key >= now || months.length > 60) break;
   }
-  const max = Math.max(1, ...weeks.map(w => w.count));
-  const total = weeks.reduce((n, w) => n + w.count, 0);
-  const label = d => d.toLocaleDateString('nl-NL', { day: 'numeric', month: 'short' });
-  host.innerHTML = `<div class="admin-growth-total"><b>${total}</b><span>nieuwe accounts in 8 weken · ${accounts.length} in totaal</span></div><div class="admin-growth-bars">${weeks
+  const rows = months.map(month => ({ month, count: accounts.filter(a => monthOf(a.created_at) === month).length }));
+  let running = 0;
+  for (const r of rows) r.total = running += r.count;
+  const thisMonth = rows[rows.length - 1]?.count || 0;
+  const prev = rows.length > 1 ? rows[rows.length - 2].count : null;
+  const W = 900,
+    H = 280,
+    L = 44,
+    R = 44,
+    T = 24,
+    B = 34,
+    iw = W - L - R,
+    ih = H - T - B;
+  const maxBar = adminNiceMax(Math.max(1, ...rows.map(r => r.count)));
+  const maxTotal = adminNiceMax(Math.max(1, ...rows.map(r => r.total)));
+  const band = iw / rows.length;
+  const bw = Math.min(56, band * 0.56);
+  const cx = i => L + band * i + band / 2;
+  const yBar = v => T + ih - (v / maxBar) * ih;
+  const yTot = v => T + ih - (v / maxTotal) * ih;
+  const bars = rows
     .map(
-      w =>
-        `<div class="admin-growth-bar" title="Week van ${adminEscape(label(w.start))}: ${w.count} nieuwe accounts"><span class="count">${w.count}</span><span class="bar" style="height:${Math.round((w.count / max) * 100)}%"></span><span class="week">${adminEscape(label(w.start))}</span></div>`
+      (r, i) =>
+        `<g class="fin-hit" data-tip="${adminEscape(`${finMonthLabel(r.month, true)}: ${r.count} nieuwe accounts · ${r.total} in totaal`)}"><rect x="${cx(i) - band / 2}" y="${T}" width="${band}" height="${ih}" fill="transparent"/><path d="${adminBarPath(cx(i) - bw / 2, T + ih, bw, (r.count / maxBar) * ih)}" class="growth-bar"/><text x="${cx(i)}" y="${yBar(r.count) - 7}" text-anchor="middle" class="growth-count">${r.count}</text><text x="${cx(i)}" y="${H - 10}" text-anchor="middle" class="fin-axis">${adminEscape(finMonthLabel(r.month))}</text></g>`
     )
-    .join('')}</div>`;
+    .join('');
+  const line = adminSmoothPath(rows.map((r, i) => ({ x: cx(i), y: yTot(r.total) })));
+  const last = rows[rows.length - 1];
+  const grid = [0, 0.5, 1]
+    .map(
+      f =>
+        `<line x1="${L}" x2="${W - R}" y1="${T + ih - f * ih}" y2="${T + ih - f * ih}" class="fin-grid${f ? '' : ' is-base'}"/>`
+    )
+    .join('');
+  host.innerHTML = `<div class="admin-growth-total"><b>${thisMonth}</b><span>nieuwe accounts deze maand${prev == null ? '' : ` · vorige maand ${prev}`} · ${accounts.length} in totaal</span></div>
+    <div class="home-legend"><span><i style="--c:${CHART_GOLD}"></i>Nieuwe accounts per maand</span><span><i style="--c:var(--a-ink, var(--a-ink))"></i>Totaal</span></div>
+    <svg class="growth-chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Nieuwe accounts per maand">${grid}${bars}<path d="${line}" class="chart-line growth-total" style="--c:var(--a-ink, var(--a-ink))"/><circle cx="${cx(rows.length - 1)}" cy="${yTot(last.total)}" r="4" class="chart-end-dot" style="--c:var(--a-ink, var(--a-ink))"/><text x="${cx(rows.length - 1) + 8}" y="${yTot(last.total) - 8}" class="chart-end-label">${last.total}</text></svg>`;
+}
+
+// Account als testaccount markeren (of niet meer): testaccounts krijgen nooit een herinneringsmail.
+async function adminToggleTest(userId, test) {
+  const a = adminAccounts.find(x => x.id === userId);
+  if (!a) return;
+  const before = { test: a.test, test_marked: a.test_marked };
+  Object.assign(a, { test_marked: test, test: test || (a.test && !a.test_marked) });
+  renderAdminAccounts();
+  try {
+    await adminApi('test_account', { user_id: userId, test });
+  } catch (e) {
+    Object.assign(a, before);
+    renderAdminAccounts();
+    alertAdmin(e.message);
+  }
 }
 
 function renderAdminAccounts() {
@@ -2147,6 +2316,11 @@ function renderAdminAccounts() {
           ? ''
           : `<button class="admin-ghost" onclick="adminConfirmAccount('${a.id}')">Bevestigen</button>`;
         const remove = `<button class="admin-ghost admin-danger" onclick="adminDeleteAccount('${a.id}')">Verwijderen</button>`;
+        // Testaccount: krijgt nooit een herinneringsmail. Herkend aan je eigen apparaten, of zelf aangezet.
+        const testBtn =
+          a.test && !a.test_marked
+            ? ''
+            : `<button class="admin-ghost" onclick="adminToggleTest('${a.id}', ${!a.test_marked})">${a.test_marked ? 'Geen testaccount' : 'Testaccount'}</button>`;
         const aiLimit =
           a.ai_limits_ready && a.type !== 'trial'
             ? `<button class="admin-ghost" onclick="adminSetAiLimit('${a.id}')">AI-grens</button>`
@@ -2158,7 +2332,7 @@ function renderAdminAccounts() {
         const org = a.staff_owner
           ? `${adminEscape(a.organization || '—')}<small>medewerker van ${adminEscape(a.staff_owner)}</small>`
           : adminEscape(a.organization || '—');
-        return `<tr><td>${adminFlag(a.country)} ${adminEscape(a.name || '—')}</td><td>${login}${a.confirmed ? '' : ' <span class="admin-badge warn">niet bevestigd</span>'}</td><td>${org}</td><td><span class="admin-badge ${adminEscape(a.type)}">${adminEscape(a.label)}</span>${until}</td><td>${adminEscape(a.recipes)}</td><td>${adminEscape(a.ai_total ?? 0)}<small> ${adminEscape(a.ai_this_month)} deze maand</small></td><td>${adminAiLimitCell(a)}</td><td>${adminFormatDate(a.created_at)}</td><td>${adminLastActive(a)}</td><td>${adminVisits(a)}</td><td>${adminDeviceDays(a)}</td><td>${adminSourceCell(a)}</td><td><div class="admin-actions">${confirm}${action}${aiLimit}${remove}</div></td></tr>`;
+        return `<tr><td>${adminFlag(a.country)} ${adminEscape(a.name || '—')}${a.test ? ` <span class="admin-badge" title="${a.test_marked ? 'Zelf gemarkeerd' : 'Ingelogd op een apparaat van jou'}">test</span>` : ''}</td><td>${login}${a.confirmed ? '' : ' <span class="admin-badge warn">niet bevestigd</span>'}</td><td>${org}</td><td><span class="admin-badge ${adminEscape(a.type)}">${adminEscape(a.label)}</span>${until}</td><td>${adminEscape(a.recipes)}</td><td>${adminEscape(a.ai_total ?? 0)}<small> ${adminEscape(a.ai_this_month)} deze maand</small></td><td>${adminAiLimitCell(a)}</td><td>${adminFormatDate(a.created_at)}</td><td>${adminLastActive(a)}</td><td>${adminVisits(a)}</td><td>${adminDeviceDays(a)}</td><td>${adminSourceCell(a)}</td><td><div class="admin-actions">${confirm}${action}${aiLimit}${testBtn}${remove}</div></td></tr>`;
       })
       .join('') ||
     (adminArchiveOpen
@@ -2428,13 +2602,38 @@ function renderAdminTeams() {
           gifts
             ? `<button class="admin-ghost" onclick="adminRevokeTeamGift('${adminEscape(t.id)}')">Team-cadeau intrekken</button>`
             : ''
-        }`;
+        }<button class="admin-ghost admin-danger" onclick="adminDeleteTeam('${adminEscape(t.id)}')">Verwijderen</button>`;
         return `<tr><td>${adminEscape(t.name || '—')}</td><td>${adminEscape(o?.name || '—')}<small>${adminEscape(o?.email || '')}</small></td><td>${status}<small>${withPro} van ${people.length} met Pro</small></td><td>${adminEscape(t.members)}</td><td>${adminEscape(t.recipes)}</td><td>${adminFormatDate(t.created_at)}</td><td><div class="admin-actions">${action}</div></td></tr>`;
       })
       .join('') || '<tr><td colspan="7">Nog geen keukenteams.</td></tr>';
 }
 
 // Pro voor een heel keukenteam: de eigenaar en elk lid krijgen cadeau-Pro. Wie al betaalt, slaat de server over.
+// Keukenteam verwijderen: eerst een venster met wat er verdwijnt, dan het woord VERWIJDEREN overtypen. Pas daarna
+// verwijdert de server het team (api/admin.js → deleteTeam), met de teamrecepten, MEP-lijsten en leden. De accounts
+// van de leden en de eigen recepten van de eigenaar blijven staan.
+async function adminDeleteTeam(mapId) {
+  const t = (adminTeams || []).find(x => x.id === mapId);
+  if (!t) return;
+  const owner = adminAccounts.find(a => a.id === t.owner_id);
+  const ownerName = owner ? owner.name || owner.email : 'onbekend';
+  const word = await askText(
+    `Keukenteam "${t.name || 'zonder naam'}" van ${ownerName} definitief verwijderen?\n\nDit verdwijnt: ${t.recipes} teamrecepten, de MEP-lijsten en mappen van het team, en ${t.members} ${t.members === 1 ? 'lid' : 'leden'} uit het team. De accounts zelf en de eigen recepten van de eigenaar blijven staan. Dit kan niet ongedaan worden.\n\nTyp VERWIJDEREN om te bevestigen.`,
+    '',
+    { confirmLabel: 'Definitief verwijderen' }
+  );
+  if (word == null) return;
+  if (word.trim() !== 'VERWIJDEREN')
+    return alertAdmin('Niet verwijderd: het woord klopte niet. Typ VERWIJDEREN in hoofdletters.');
+  try {
+    await adminApi('delete_team', { map_id: mapId, confirm: word.trim() });
+    adminTeams = adminTeams.filter(x => x.id !== mapId);
+    renderAdminTeams();
+  } catch (e) {
+    alertAdmin(`Verwijderen lukte niet: ${e.message}`);
+  }
+}
+
 async function adminGiftTeam(mapId) {
   const t = (adminTeams || []).find(x => x.id === mapId);
   const days = await askChoice(

@@ -1,0 +1,815 @@
+/* Gemaakt door tools/admin-kleuren.py: niet met de hand aanpassen. De oude vaste kleuren van het beheer als
+   kleurvariabelen (licht en donker staan in css/admin-licht.css). */
+.admin-shell {
+  background: var(--a-card);
+  color: var(--a-ink);
+}
+.admin-shell .admin-bg {
+  background: none;
+}
+.admin-shell .admin-login-card {
+  border: 1px solid var(--a-line);
+  background: none;
+  box-shadow: var(--a-shadow);
+}
+.admin-shell .admin-brand {
+  color: var(--a-gold-text);
+}
+.admin-shell .admin-kicker {
+  color: var(--a-gold-text);
+}
+.admin-shell .admin-login-card :is(h1, .page-h1),
+.admin-shell .admin-head :is(h1, .page-h1) {
+  color: var(--a-ink);
+}
+.admin-shell .admin-login-card p,
+.admin-shell .admin-head p {
+  color: var(--a-ink-2);
+}
+.admin-shell .admin-field label {
+  color: var(--a-ink-2);
+}
+.admin-shell .admin-field input {
+  border: 1px solid var(--a-line);
+  background: var(--a-card);
+  color: var(--a-ink);
+}
+.admin-shell .admin-field input:focus {
+  border-color: var(--a-gold);
+  box-shadow: var(--a-shadow);
+}
+.admin-shell .admin-primary {
+  border: 1px solid var(--a-gold);
+  background: var(--a-gold-brand);
+  color: var(--a-ink);
+}
+.admin-shell .admin-primary:hover {
+  background: var(--a-gold-brand);
+}
+.admin-shell .admin-forgot {
+  color: var(--a-gold-text);
+}
+.admin-shell .admin-error {
+  color: var(--a-ink-2);
+}
+.admin-shell .admin-back {
+  color: var(--a-ink-3);
+}
+.admin-shell .admin-topbar {
+  border-bottom: 1px solid var(--a-line);
+  background: var(--a-card);
+}
+.admin-shell .admin-title {
+  color: var(--a-ink-3);
+}
+.admin-shell .admin-top-actions {
+  color: var(--a-ink-3);
+}
+.admin-shell .admin-ghost,
+.admin-shell .admin-refresh {
+  border: 1px solid var(--a-line);
+  background: var(--a-card);
+  color: var(--a-ink);
+}
+.admin-shell .admin-ghost:hover,
+.admin-shell .admin-refresh:hover {
+  border-color: var(--a-line);
+  color: var(--a-gold-text);
+}
+.admin-shell .admin-active-now {
+  color: var(--a-ink);
+}
+.admin-shell .admin-active-now small {
+  color: var(--a-ink-3);
+}
+.admin-shell .admin-active-dot {
+  background: var(--a-good);
+  box-shadow: var(--a-shadow);
+}
+.admin-shell .admin-sources {
+  color: var(--a-ink);
+}
+.admin-shell .admin-sources small,
+.admin-shell .admin-muted {
+  color: var(--a-ink-3);
+}
+.admin-shell .admin-badge.active-now {
+  color: var(--a-good);
+  border-color: var(--a-good);
+}
+.admin-shell .admin-stat {
+  border: 1px solid var(--a-line);
+  background: var(--a-card);
+}
+.admin-shell .admin-stat .label {
+  color: var(--a-ink-3);
+}
+.admin-shell .admin-stat .value {
+  color: var(--a-ink);
+}
+.admin-shell .admin-stat .sub {
+  color: var(--a-ink-3);
+}
+.admin-shell .admin-panel {
+  border: 1px solid var(--a-line);
+  background: var(--a-card);
+}
+.admin-shell .admin-panel h2 {
+  color: var(--a-ink);
+}
+.admin-shell .admin-count {
+  color: var(--a-gold-text);
+}
+.admin-shell .traffic-box {
+  border: 1px solid var(--a-line);
+  background: var(--a-card);
+}
+.admin-shell .traffic-box b {
+  color: var(--a-ink);
+}
+.admin-shell .traffic-box span {
+  color: var(--a-ink-3);
+}
+.admin-shell .admin-table th {
+  color: var(--a-ink-3);
+  border-bottom: 1px solid var(--a-line);
+}
+.admin-shell .admin-table td {
+  border-bottom: 1px solid var(--a-line);
+  color: var(--a-ink);
+}
+.admin-shell .admin-table td small {
+  color: var(--a-ink-3);
+}
+.admin-shell .admin-footnote {
+  color: var(--a-ink-3);
+}
+.admin-shell .admin-chart-wrap {
+  border: 1px solid var(--a-line);
+  background: var(--a-card);
+}
+.admin-shell .admin-chart-grid {
+  stroke: var(--a-line);
+}
+.admin-shell .admin-chart-line {
+  stroke: var(--a-gold);
+}
+.admin-shell .admin-chart-dot {
+  fill: var(--a-gold-text);
+}
+.admin-shell .admin-chart-label {
+  fill: var(--a-ink-3);
+}
+.admin-shell .admin-adsense-grid > div {
+  border: 1px solid var(--a-line);
+  background: var(--a-card);
+}
+.admin-shell .adsense-label {
+  color: var(--a-ink-3);
+}
+.admin-shell .admin-adsense-grid strong {
+  color: var(--a-ink);
+}
+.admin-shell .admin-adsense-grid strong.adsense-money {
+  color: var(--a-gold-text);
+}
+.admin-shell .admin-adsense-grid small {
+  color: var(--a-ink-3);
+}
+.admin-shell .adsense-title {
+  color: var(--a-ink);
+}
+.admin-shell .admin-adsense-grid strong.adsense-insight {
+  color: var(--a-gold-text);
+}
+.admin-shell .adsense-payout {
+  border: 1px solid var(--a-line);
+  background: var(--a-card);
+  color: var(--a-ink);
+}
+.admin-shell .adsense-payout i {
+  background: var(--a-card);
+}
+.admin-shell .adsense-payout i b {
+  background: var(--a-gold-brand);
+}
+.admin-shell .adsense-chart {
+  border: 1px solid var(--a-line);
+  background: var(--a-card);
+}
+.admin-shell .adsense-chart i {
+  background: var(--a-gold-brand);
+}
+.admin-shell .fin-periods button {
+  border: 1px solid var(--a-line);
+  color: var(--a-ink);
+}
+.admin-shell .fin-periods button.is-on {
+  border-color: var(--a-gold);
+  background: var(--a-gold-brand);
+  color: var(--a-ink);
+}
+.admin-shell .fin-grid {
+  stroke: var(--a-line);
+}
+.admin-shell .fin-axis {
+  fill: var(--a-ink-3);
+}
+.admin-shell .fin-hit:hover rect[fill='transparent'] {
+  fill: var(--a-ink-3);
+}
+.admin-shell .fin-legend {
+  color: var(--a-ink-2);
+}
+.admin-shell .fin-cats > div {
+  color: var(--a-ink-2);
+}
+.admin-shell .fin-cats i {
+  background: var(--a-card);
+}
+.admin-shell .fin-cats b {
+  background: var(--a-card);
+}
+.admin-shell .fin-cats strong {
+  color: var(--a-ink);
+}
+.admin-shell .fin-form input,
+.admin-shell .fin-form select {
+  border: 1px solid var(--a-line);
+  background: var(--a-card);
+  color: var(--a-ink);
+}
+.admin-shell .fin-tip {
+  border: 1px solid var(--a-line);
+  background: var(--a-card);
+  color: var(--a-ink);
+}
+.admin-shell .admin-up {
+  color: var(--a-good);
+}
+.admin-shell .admin-down {
+  color: var(--a-gold-text);
+}
+.admin-shell .search-country {
+  color: var(--a-ink-2);
+}
+.admin-shell .admin-table tr.is-on td {
+  background: var(--a-gold-soft);
+}
+.admin-shell .funnel-row {
+  color: var(--a-ink-2);
+}
+.admin-shell .funnel-row i {
+  background: var(--a-card);
+}
+.admin-shell .funnel-row b {
+  background: var(--a-gold-brand);
+}
+.admin-shell .funnel-row strong {
+  color: var(--a-ink);
+}
+.admin-shell .funnel-row small {
+  color: var(--a-ink-3);
+}
+.admin-shell .funnel-row.is-worst small {
+  color: var(--a-gold-text);
+}
+.admin-shell .admin-filter input,
+.admin-shell .admin-filter select {
+  border: 1px solid var(--a-line);
+  background: var(--a-card);
+  color: var(--a-ink);
+}
+.admin-shell .admin-select {
+  border: 1px solid var(--a-line);
+  background: var(--a-card);
+  color: var(--a-ink);
+}
+.admin-shell .admin-chip {
+  border: 1px solid var(--a-line);
+  color: var(--a-ink-2);
+}
+.admin-shell .admin-chip b {
+  color: var(--a-gold-text);
+}
+.admin-shell .admin-table td small {
+  color: var(--a-ink-3);
+}
+.admin-shell .admin-badge {
+  border: 1px solid var(--a-line);
+  color: var(--a-ink-2);
+}
+.admin-shell .admin-badge.pro,
+.admin-shell .admin-badge.team {
+  border-color: var(--a-gold);
+  color: var(--a-gold-text);
+}
+.admin-shell .admin-badge.gift {
+  border-color: var(--a-good);
+  color: var(--a-good);
+}
+.admin-shell .admin-badge.trial {
+  border-color: var(--a-line);
+  color: var(--a-ink-2);
+}
+.admin-shell .admin-badge.warn {
+  border-color: var(--a-gold);
+  color: var(--a-gold-text);
+}
+.admin-shell .admin-growth-total {
+  color: var(--a-ink-3);
+}
+.admin-shell .admin-growth-total b {
+  color: var(--a-ink);
+}
+.admin-shell .admin-growth-bar {
+  color: var(--a-ink-3);
+}
+.admin-shell .admin-growth-bar .bar {
+  background: none;
+}
+.admin-shell .admin-growth-bar .count {
+  color: var(--a-ink);
+}
+.admin-shell .admin-ghost.admin-danger {
+  color: var(--a-gold-text);
+  border-color: var(--a-line);
+}
+.admin-shell .admin-ghost.admin-danger:hover {
+  color: var(--a-bad);
+  border-color: var(--a-bad);
+}
+.admin-shell .admin-tabs {
+  background: none;
+}
+.admin-shell .admin-tabs button {
+  border: 1px solid var(--a-line);
+  background: var(--a-card);
+  color: var(--a-ink-2);
+}
+.admin-shell .admin-tabs button:hover {
+  border-color: var(--a-line);
+  color: var(--a-gold-text);
+}
+.admin-shell .admin-tabs button.is-on {
+  background: var(--a-gold-brand);
+  border-color: var(--a-gold);
+  color: var(--a-ink);
+}
+.admin-shell .admin-week {
+  color: var(--a-ink-3);
+}
+.admin-shell .admin-week b {
+  background: var(--a-gold-brand);
+}
+.admin-shell .admin-week small {
+  color: var(--a-ink);
+}
+.admin-shell .admin-tab-group > span {
+  color: var(--a-ink-3);
+}
+.admin-shell .admin-tab-badge {
+  background: var(--a-bad);
+  color: var(--a-ink);
+}
+.admin-shell .admin-panel-note {
+  color: var(--a-ink-3);
+}
+.admin-shell .admin-error-msg {
+  color: var(--a-ink-2);
+}
+.admin-shell .admin-error-msg small {
+  color: var(--a-ink-3);
+}
+.admin-shell .admin-referral-mail {
+  color: var(--a-ink-3);
+}
+.admin-shell .admin-referral-status {
+  border: 1px solid var(--a-line);
+  color: var(--a-ink-2);
+}
+.admin-shell .admin-referral-status.is-on {
+  border-color: var(--a-gold);
+  color: var(--a-gold-text);
+}
+.admin-shell .admin-referral-status.is-wait {
+  border-color: var(--a-gold);
+  color: var(--a-gold-text);
+}
+.admin-shell .admin-intake-link input {
+  border: 1px solid var(--a-line);
+  background: var(--a-card);
+  color: var(--a-ink-2);
+}
+.admin-shell .admin-intake-setup {
+  border: 1px solid var(--a-line);
+}
+.admin-shell .admin-intake-setup summary {
+  color: var(--a-gold-text);
+}
+.admin-shell .admin-intake-setup input[type='email'] {
+  border: 1px solid var(--a-line);
+  background: var(--a-card);
+  color: var(--a-ink-2);
+}
+.admin-shell .admin-intake-h {
+  color: var(--a-ink-3);
+}
+.admin-shell .admin-intake-files small {
+  color: var(--a-ink-3);
+}
+.admin-shell .admin-link {
+  color: var(--a-gold-text);
+}
+.admin-shell .admin-message-actions select {
+  border: 1px solid var(--a-line);
+  background: var(--a-card);
+  color: var(--a-ink);
+}
+.admin-shell .admin-intake-step {
+  border: 1px solid var(--a-gold);
+}
+.admin-shell .admin-intake-step label {
+  color: var(--a-ink-3);
+}
+.admin-shell .admin-intake-step input,
+.admin-shell .admin-drafts input,
+.admin-shell .admin-drafts textarea,
+.admin-shell .admin-drafts select {
+  border: 1px solid var(--a-line);
+  background: var(--a-card);
+  color: var(--a-ink);
+}
+.admin-shell .admin-draft {
+  border: 1px solid var(--a-line);
+}
+.admin-shell .admin-draft.is-review {
+  border-color: var(--a-gold);
+}
+.admin-shell .admin-draft small {
+  color: var(--a-ink-3);
+}
+.admin-shell .admin-draft details label {
+  color: var(--a-ink-3);
+}
+.admin-shell .admin-draft details summary {
+  color: var(--a-gold-text);
+}
+.admin-shell .admin-intake-step .admin-check {
+  color: var(--a-ink);
+}
+.admin-shell .admin-intake-archive {
+  border-top: 1px solid var(--a-line);
+}
+.admin-shell .admin-intake-archive > summary {
+  color: var(--a-ink-3);
+}
+.admin-shell .admin-flag {
+  box-shadow: var(--a-shadow);
+}
+.admin-shell .admin-flag-none {
+  color: var(--a-ink-3);
+}
+.admin-shell .news-field input,
+.admin-shell .news-field select,
+.admin-shell .news-field textarea {
+  border: 1px solid var(--a-line);
+  background: var(--a-card);
+  color: var(--a-ink);
+}
+.admin-shell .news-people label {
+  border: 1px solid var(--a-line);
+}
+.admin-shell .news-preview iframe {
+  background: var(--a-card);
+}
+.admin-shell .admin-tabs button {
+  color: var(--a-ink-2);
+}
+.admin-shell .admin-tabs button:hover {
+  background: var(--a-tint);
+  color: var(--a-ink);
+}
+.admin-shell .admin-tabs button.is-on {
+  background: var(--a-gold-soft);
+  color: var(--a-gold-text);
+}
+@media (min-width: 1000px) {
+  .admin-shell .admin-main > .admin-tabs {
+    border-right: 1px solid var(--a-line);
+  }
+}
+@media (max-width: 999px) {
+  .admin-shell .admin-tabs {
+    border-bottom: 1px solid var(--a-line);
+  }
+}
+.admin-shell .admin-tab-count {
+  background: var(--a-gold-soft);
+  color: var(--sv-gold, var(--a-gold-text));
+}
+.admin-shell .admin-ingredient-bulk:not(:empty) {
+  border: 1px solid var(--a-gold);
+}
+.admin-shell .admin-read b {
+  color: var(--sv-gold, var(--a-gold-text));
+}
+.admin-shell .admin-ghost.is-primary {
+  border-color: var(--sv-gold, var(--a-gold));
+  color: var(--sv-gold, var(--a-gold-text));
+}
+.admin-shell .admin-muted {
+  color: var(--sv-text-3, var(--a-ink-3));
+}
+.admin-shell .admin-ai-table tr.is-flagged td {
+  background: var(--a-gold-soft);
+}
+.admin-shell .admin-ai-flag {
+  border: 1px solid var(--a-gold);
+  color: var(--a-gold-text);
+}
+.admin-shell .admin-reader-detail td {
+  background: var(--a-gold-soft);
+}
+.admin-shell .admin-reader-done {
+  background: var(--sv-gold, var(--a-gold-brand));
+  color: var(--sv-on-gold, var(--a-ink));
+}
+.admin-shell .admin-reader-open {
+  border: 2px solid var(--sv-line-strong, var(--a-line));
+}
+.admin-shell .kpi {
+  background: none;
+}
+.admin-shell .kpi-icon {
+  background: var(--a-gold-soft);
+  color: var(--a-gold-text);
+}
+.admin-shell .kpi-label {
+  color: var(--a-ink-2);
+}
+.admin-shell .kpi-value {
+  color: var(--a-ink);
+}
+.admin-shell .kpi-sub {
+  color: var(--a-ink-3);
+}
+.admin-shell .kpi-trend {
+  background: var(--a-tint);
+  color: var(--a-ink-2);
+}
+.admin-shell .kpi-trend.is-good {
+  background: var(--a-good-bg);
+  color: var(--a-good);
+}
+.admin-shell .kpi-trend.is-bad {
+  background: var(--a-gold-soft);
+  color: var(--a-gold-text);
+}
+.admin-shell .admin-home .admin-panel,
+.admin-shell .inbox,
+.admin-shell .news-sent-item {
+  background: none;
+  box-shadow: var(--a-shadow);
+}
+.admin-shell .home-actions li {
+  border-bottom: 1px solid var(--a-line);
+  color: var(--a-ink);
+}
+.admin-shell .home-actions li::before {
+  background: var(--a-gold-brand);
+}
+.admin-shell .home-online li {
+  border-bottom: 1px solid var(--a-line);
+  color: var(--a-ink);
+}
+.admin-shell .home-online small {
+  color: var(--a-ink-3);
+}
+.admin-shell .admin-active-dot.is-anon {
+  background: var(--a-card);
+  box-shadow: var(--a-shadow);
+}
+.admin-shell .home-bar {
+  color: var(--a-ink);
+}
+.admin-shell .home-bar-label small {
+  color: var(--a-ink-3);
+}
+.admin-shell .home-bar i {
+  background: var(--a-card);
+}
+.admin-shell .home-bar b {
+  background: none;
+}
+.admin-shell .home-account {
+  background: var(--a-card);
+  color: var(--a-ink);
+}
+.admin-shell .home-account small {
+  color: var(--a-ink-3);
+}
+.admin-shell .home-account.is-now {
+  background: var(--a-good-bg);
+}
+.admin-shell .admin-table tr.is-online td {
+  background: var(--a-good-bg);
+}
+.admin-shell .inbox-list {
+  border-right: 1px solid var(--a-line);
+}
+.admin-shell .inbox-tools {
+  border-bottom: 1px solid var(--a-line);
+}
+.admin-shell .inbox-filter button {
+  background: var(--a-card);
+  color: var(--a-ink-2);
+}
+.admin-shell .inbox-filter button.is-on {
+  background: var(--a-gold-soft);
+  color: var(--a-gold-text);
+}
+.admin-shell .inbox-row {
+  border-bottom: 1px solid var(--a-line);
+  color: var(--a-ink-2);
+}
+.admin-shell .inbox-row:hover {
+  background: var(--a-tint);
+}
+.admin-shell .inbox-row.is-open {
+  background: var(--a-gold-soft);
+}
+.admin-shell .inbox-avatar {
+  background: var(--a-card);
+  color: var(--a-gold-text);
+}
+.admin-shell .inbox-avatar.is-bug {
+  background: var(--a-gold-soft);
+  color: var(--a-gold-text);
+}
+.admin-shell .inbox-line time {
+  color: var(--a-ink-3);
+}
+.admin-shell .inbox-snippet {
+  color: var(--a-ink-3);
+}
+.admin-shell .inbox-row.is-unread .inbox-line b,
+.admin-shell .inbox-row.is-unread .inbox-subject {
+  color: var(--a-ink);
+}
+.admin-shell .inbox-row.is-unread .inbox-avatar {
+  box-shadow: var(--a-shadow);
+}
+.admin-shell .inbox-view.is-empty {
+  color: var(--a-ink-3);
+}
+.admin-shell .inbox-view h3 {
+  color: var(--a-ink);
+}
+.admin-shell .inbox-from {
+  color: var(--a-ink);
+}
+.admin-shell .inbox-from a {
+  color: var(--a-gold-text);
+}
+.admin-shell .inbox-meta {
+  color: var(--a-ink-3);
+}
+.admin-shell .inbox-view .admin-message-text {
+  border-top: 1px solid var(--a-line);
+  border-bottom: 1px solid var(--a-line);
+  color: var(--a-ink);
+}
+.admin-shell .admin-ghost.is-primary {
+  border-color: var(--a-gold);
+  background: var(--a-gold-brand);
+  color: var(--a-ink);
+}
+@media (max-width: 899px) {
+  .admin-shell .inbox-list {
+    border-bottom: 1px solid var(--a-line);
+  }
+}
+.admin-shell .news-sent-item summary {
+  color: var(--a-ink);
+}
+.admin-shell .news-sent-item time {
+  color: var(--a-ink-3);
+}
+.admin-shell .news-sent-to li {
+  color: var(--a-ink);
+}
+.admin-shell .news-sent-to small {
+  color: var(--a-ink-3);
+}
+.admin-shell .kpi.is-profit .kpi-value {
+  color: var(--a-good);
+}
+.admin-shell .kpi.is-loss .kpi-value {
+  color: var(--a-gold-text);
+}
+.admin-shell .kpi-profit.is-profit {
+  background: none;
+}
+.admin-shell .kpi-profit.is-loss {
+  background: none;
+}
+.admin-shell .admin-visitor-account {
+  color: var(--a-gold-text);
+}
+.admin-shell .admin-visitor-account small {
+  color: var(--a-ink-3);
+}
+.admin-shell .admin-chart-wrap {
+  background: none;
+}
+.admin-shell .fin-grid {
+  stroke: var(--a-line);
+}
+.admin-shell .fin-grid.is-base {
+  stroke: var(--a-line);
+}
+.admin-shell .fin-axis {
+  fill: var(--a-ink-3);
+}
+.admin-shell .chart-line {
+  stroke: var(--c, var(--a-gold));
+}
+.admin-shell .chart-end-dot {
+  stroke: var(--a-line);
+}
+.admin-shell .chart-end-label {
+  fill: var(--a-ink);
+}
+.admin-shell .chart-cross {
+  stroke: var(--a-ink-3);
+}
+.admin-shell .chart-hover-dot {
+  stroke: var(--a-line);
+}
+.admin-shell .chart-bars .fin-hit:hover .chart-band {
+  fill: var(--a-ink-3);
+}
+.admin-shell .fin-legend {
+  color: var(--a-ink-2);
+}
+.admin-shell .chart-tip {
+  background: var(--a-card);
+  box-shadow: var(--a-shadow);
+  color: var(--a-ink);
+}
+.admin-shell .chart-tip b {
+  color: var(--a-ink);
+}
+.admin-shell .admin-growth-bar .bar,
+.admin-shell .admin-week b {
+  background: none;
+}
+.admin-shell .admin-growth-bar .week,
+.admin-shell .admin-week span {
+  color: var(--a-ink-3);
+}
+.admin-shell .funnel-row i {
+  background: var(--a-card);
+}
+.admin-shell .funnel-row b {
+  background: none;
+}
+.admin-shell .funnel-row.is-worst b {
+  background: none;
+}
+.admin-shell .admin-tab-badge-gold {
+  background: var(--gold, var(--a-gold-brand)) !important;
+  color: var(--a-ink) !important;
+}
+.admin-shell .admin-message {
+  border: 1px solid var(--sv-line, var(--a-line));
+}
+.admin-shell .admin-message.is-unread .admin-message-dot {
+  background: var(--gold, var(--a-gold-brand));
+}
+.admin-shell .admin-message.is-unread summary b {
+  color: var(--gold, var(--a-gold-text));
+}
+.admin-shell .admin-message-kind {
+  border: 1px solid var(--sv-line, var(--a-line));
+  color: var(--sv-text-2, var(--a-ink-2));
+}
+.admin-shell .admin-message-kind.is-bug {
+  border-color: var(--a-line);
+  color: var(--a-gold-text);
+}
+.admin-shell .admin-message-from,
+.admin-shell .admin-message time {
+  color: var(--sv-text-2, var(--a-ink-2));
+}
+.admin-shell .admin-message-meta {
+  color: var(--sv-text-2, var(--a-ink-2));
+}
+.admin-shell .admin-message-meta a {
+  color: var(--gold, var(--a-gold-text));
+}
+.admin-shell .admin-tabs button.is-on .admin-tab-badge-gold {
+  background: var(--a-card) !important;
+  color: var(--gold, var(--a-gold-text)) !important;
+}

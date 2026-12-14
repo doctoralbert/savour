@@ -200,6 +200,34 @@ function reminderLanguage(profile) {
   return profile?.country && !['NL', 'BE'].includes(profile.country) ? 'en' : 'nl';
 }
 
+// Testaccounts (2026-12-14, op verzoek van de eigenaar: nooit een herinneringsmail): de beheerder zelf (heeft
+// own_visitor_ids, zie ownVisitorIds in api/admin.js), elk account dat ooit inlogde op een apparaat van de beheerder
+// (admin_settings 'account_devices' tegen own_visitor_ids), en wat in Beheer → Accounts als testaccount is gemarkeerd
+// (admin_settings 'test_accounts').
+export const TEST_ACCOUNTS_KEY = 'test_accounts';
+export async function testAccountIds(users) {
+  const [devices, marked] = await Promise.all([
+    select('admin_settings', 'key=eq.account_devices&select=value')
+      .then(rows => {
+        try {
+          const list = JSON.parse(rows?.[0]?.value || '[]');
+          return Array.isArray(list) ? list : [];
+        } catch {
+          return [];
+        }
+      })
+      .catch(() => []),
+    select('admin_settings', `key=eq.${TEST_ACCOUNTS_KEY}&select=value`)
+      .then(settingJsonList)
+      .catch(() => [])
+  ]);
+  const admins = (users || []).filter(u => Array.isArray(u.app_metadata?.own_visitor_ids));
+  const own = new Set(admins.flatMap(u => u.app_metadata.own_visitor_ids));
+  const ids = new Set([...admins.map(u => u.id), ...marked]);
+  for (const d of devices) if (d?.u && own.has(d.v)) ids.add(d.u);
+  return ids;
+}
+
 // Wie nu een herinnering moet krijgen (zonder te versturen). Ook gebruikt voor het voorbeeld in /admin.
 export async function reminderCandidates(mode) {
   const sentRows = await select(
@@ -223,8 +251,11 @@ export async function reminderCandidates(mode) {
   const teamMember = new Set(
     (members || []).filter(m => ownerOf.get(m.shared_map_id) !== m.user_id).map(m => m.user_id)
   );
+  const testIds = await testAccountIds(users);
+  // Werkvloer en testaccounts nooit (2026-12-14): ook een account met alleen een inlognaam (login_name).
   const isStaff = u =>
-    Boolean(u.app_metadata?.created_by || u.app_metadata?.werkvloer_team) ||
+    testIds.has(u.id) ||
+    Boolean(u.app_metadata?.created_by || u.app_metadata?.werkvloer_team || u.app_metadata?.login_name) ||
     String(u.email || '')
       .toLowerCase()
       .endsWith(`@${LOGIN_NAME_DOMAIN}`) ||

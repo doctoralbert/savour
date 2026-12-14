@@ -4,26 +4,64 @@
    zodat de app zelf (donker met goud) niet verandert. Opbouw in index.html (#adminDashboardView.admin-v3). */
 
 .admin-shell {
+  /* Licht (standaard) */
   --a-bg: #f4f3ef;
   --a-side: #fbfaf7;
   --a-card: #ffffff;
-  --a-ink: #17150f;
-  --a-ink-2: #5f5b52;
-  --a-ink-3: #8c877c;
-  --a-line: #e8e5de;
-  --a-line-2: #f0eee8;
+  --a-tint: #f7f6f2;
+  --a-tint-2: #eeece6;
+  --a-ink: #15130e;
+  --a-ink-2: #48443b;
+  --a-ink-3: #6b665c;
+  --a-line: #e2dfd7;
+  --a-line-2: #ecebe5;
+  --a-line-strong: #cbc6ba;
   --a-gold: #b8862f;
+  --a-gold-text: #84601f;
   --a-gold-brand: #e8ca8d;
+  --a-gold-hover: #edd39f;
   --a-gold-soft: #f8f0dd;
-  --a-good: #1f7a45;
-  --a-good-bg: #e5f3ea;
-  --a-bad: #b23b26;
-  --a-bad-bg: #fbe8e4;
-  --a-shadow: 0 1px 2px rgba(23, 21, 15, 0.04), 0 8px 28px rgba(23, 21, 15, 0.06);
+  --a-good: #1c7340;
+  --a-good-bg: #e3f2e8;
+  --a-bad: #a8361f;
+  --a-bad-bg: #fae6e1;
+  --a-on-ink: #ffffff;
+  --a-tip: #15130e;
+  --a-shadow: 0 1px 2px rgba(23, 21, 15, 0.05), 0 8px 28px rgba(23, 21, 15, 0.07);
+  --a-shadow-sm: 0 1px 2px rgba(23, 21, 15, 0.08);
   background: var(--a-bg);
   color: var(--a-ink);
   font-family: 'Inter', var(--sv-font);
+  font-size: 15px;
   color-scheme: light;
+}
+/* Donker (knop "☾ Donker" onderin het menu, adminToggleTheme): zelfde opbouw, donkere kleuren met goud. */
+.admin-shell.admin-dark {
+  --a-bg: #0b0e0f;
+  --a-side: #0f1314;
+  --a-card: #151a1b;
+  --a-tint: #1b2122;
+  --a-tint-2: #232b2c;
+  --a-ink: #f2ede3;
+  --a-ink-2: #d3ccbe;
+  --a-ink-3: #a9a294;
+  --a-line: #2b3334;
+  --a-line-2: #222a2b;
+  --a-line-strong: #3d4748;
+  --a-gold: #e8ca8d;
+  --a-gold-text: #ebcf96;
+  --a-gold-brand: #e8ca8d;
+  --a-gold-hover: #f1dbab;
+  --a-gold-soft: rgba(232, 202, 141, 0.13);
+  --a-good: #74d39b;
+  --a-good-bg: rgba(116, 211, 155, 0.14);
+  --a-bad: #f2927b;
+  --a-bad-bg: rgba(242, 146, 123, 0.14);
+  --a-on-ink: #15130e;
+  --a-tip: #2a3233;
+  --a-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 10px 30px rgba(0, 0, 0, 0.3);
+  --a-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
 }
 .admin-shell .admin-bg {
   display: none;
@@ -105,7 +143,7 @@
     0 4px 14px rgba(184, 134, 47, 0.22);
 }
 .admin-v3 .admin-sync:hover {
-  background: #edd39f;
+  background: var(--a-gold-hover);
   color: var(--a-ink);
 }
 .admin-v3 .admin-sync:disabled {
@@ -159,7 +197,7 @@
   white-space: nowrap;
 }
 .admin-v3 .admin-tabs button:hover {
-  background: #f0eee8;
+  background: var(--a-tint-2);
   color: var(--a-ink);
 }
 .admin-v3 .admin-tabs button.is-on {
@@ -167,7 +205,7 @@
   color: var(--a-ink);
   font-weight: 600;
   box-shadow:
-    0 1px 2px rgba(23, 21, 15, 0.06),
+    var(--a-shadow-sm),
     0 0 0 1px var(--a-line);
 }
 .admin-v3 .admin-nav-icon {
@@ -190,7 +228,7 @@
   padding: 0 6px;
   border-radius: 10px;
   background: var(--a-bad);
-  color: #fff;
+  color: var(--a-on-ink);
   font-size: 11px;
   font-weight: 700;
   line-height: 20px;
@@ -278,7 +316,7 @@
   color: var(--a-ink);
 }
 .admin-shell .admin-table th {
-  background: #faf9f6;
+  background: var(--a-tint);
   color: var(--a-ink-2);
   border-color: var(--a-line);
   font-weight: 600;
@@ -288,7 +326,7 @@
   color: var(--a-ink);
 }
 .admin-shell .admin-table tbody tr:hover td {
-  background: #fbfaf6;
+  background: var(--a-tint);
 }
 .admin-shell .admin-table td small {
   color: var(--a-ink-3);
@@ -318,7 +356,7 @@
 .admin-shell .admin-primary {
   background: var(--a-ink);
   border-color: var(--a-ink);
-  color: #fff;
+  color: var(--a-on-ink);
 }
 .admin-shell .admin-danger {
   color: var(--a-bad);
@@ -334,13 +372,13 @@
   border-color: var(--a-gold);
 }
 .admin-shell .admin-badge {
-  background: #f0eee8;
+  background: var(--a-tint-2);
   color: var(--a-ink-2);
   border-color: transparent;
 }
 .admin-shell .admin-badge.pro {
   background: var(--a-gold-soft);
-  color: #7a5617;
+  color: var(--a-gold-text);
 }
 .admin-shell .admin-badge.gift {
   background: var(--a-good-bg);
@@ -371,7 +409,7 @@
   border: 0;
 }
 .admin-shell .kpi-trend {
-  background: #efeeea;
+  background: var(--a-tint-2);
   color: var(--a-ink-2);
 }
 .admin-shell .kpi-trend.is-good {
@@ -420,7 +458,7 @@
   border-radius: 999px;
   font-size: 12.5px;
   font-weight: 600;
-  background: #efeeea;
+  background: var(--a-tint-2);
   color: var(--a-ink-2);
 }
 .admin-v3 .home-card-pill.is-good {
@@ -564,10 +602,10 @@
   stroke: var(--a-line);
 }
 .admin-shell .fin-grid.is-base {
-  stroke: #d7d3ca;
+  stroke: var(--a-line-strong);
 }
 .admin-shell .chart-cross {
-  stroke: #d7d3ca;
+  stroke: var(--a-line-strong);
 }
 .admin-shell .chart-line.is-profit {
   stroke-dasharray: 0;
@@ -583,7 +621,8 @@
   color: var(--a-bad);
 }
 .chart-tip {
-  background: #17150f;
+  /* Hangt aan body (buiten het beheer): vaste kleuren, leesbaar in beide thema's. */
+  background: #15130e;
   color: #fff;
   border: 0;
 }
@@ -599,7 +638,7 @@
   background: var(--a-gold-brand);
 }
 .admin-shell .home-account {
-  background: #faf9f6;
+  background: var(--a-tint);
   border-color: var(--a-line);
   color: var(--a-ink);
 }
@@ -737,8 +776,8 @@
   border-color: var(--a-gold);
 }
 .admin-shell code {
-  background: #f3efe5;
-  color: #7a5617;
+  background: var(--a-gold-soft);
+  color: var(--a-gold-text);
 }
 .admin-v3 .home-card.is-gain .home-card-value {
   color: var(--a-good);
@@ -769,7 +808,7 @@
 
 /* Fouten: de melding leesbaar op wit (was lichtroze voor het donkere beheer). */
 .admin-shell .admin-error-msg {
-  color: #8a2f1f;
+  color: var(--a-bad);
 }
 .admin-shell .admin-error-msg small,
 .admin-shell .admin-error-agent {
@@ -835,4 +874,324 @@
     max-width: none;
     word-break: break-word;
   }
+}
+
+/* ---- Beheer v3.1 (14 december 2026): beter leesbaar, online bovenin, compacte cijfers op de telefoon ---- */
+
+/* Leesbaarheid: iets grotere letters en meer contrast voor kleine tekst. */
+.admin-shell .admin-table {
+  font-size: 14px;
+}
+.admin-shell .admin-table th {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+.admin-shell .admin-table td small,
+.admin-shell .admin-panel small,
+.admin-shell .admin-count {
+  font-size: 13px;
+}
+.admin-shell :is(.admin-note, .admin-panel-note, .admin-footnote) {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.admin-shell .admin-kicker {
+  font-size: 12px;
+  color: var(--a-ink-3);
+}
+.admin-v3 .admin-tabs button {
+  font-size: 15px;
+}
+.admin-shell :is(.admin-stat .label, .admin-stat .sub, .kpi-label, .kpi-sub) {
+  color: var(--a-ink-2);
+}
+.admin-shell :is(.admin-stat .value) {
+  color: var(--a-ink);
+}
+.admin-shell .admin-badge.warn {
+  background: var(--a-bad-bg);
+  color: var(--a-bad);
+}
+.admin-shell .growth-bar {
+  fill: var(--a-gold-brand);
+}
+.admin-shell .growth-count {
+  fill: var(--a-ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+.admin-shell .growth-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-top: 8px;
+}
+.admin-shell .home-bar strong small {
+  color: var(--a-ink-3);
+  font-weight: 500;
+}
+
+/* Kopje boven elk onderdeel van een samengevoegd tabblad (Groei, Website, Financiën, Import & AI). */
+.admin-v3 .admin-part-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 30px 0 12px;
+  font:
+    700 21px/1.2 'Inter',
+    var(--sv-font);
+  letter-spacing: -0.02em;
+  color: var(--a-ink);
+}
+.admin-v3 .admin-part-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--a-line);
+}
+.admin-v3 .admin-subnav + [data-admin-part] .admin-part-title {
+  margin-top: 4px;
+}
+
+/* Wie er online is, bovenin op elk tabblad */
+.admin-v3 .admin-head {
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.admin-online-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  max-width: 560px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--a-card);
+  box-shadow: var(--a-shadow);
+  font-size: 14px;
+  color: var(--a-ink-2);
+}
+.admin-online-top:empty {
+  display: none;
+}
+.admin-online-top .online-top-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--a-ink);
+}
+.admin-online-top .online-top-count b {
+  font-size: 20px;
+}
+.admin-online-top.is-on .online-top-count .admin-active-dot {
+  background: #2fbf6a;
+  box-shadow: 0 0 0 4px rgba(47, 191, 106, 0.2);
+  animation: admin-online-pulse 2s ease-in-out infinite;
+}
+.admin-online-top:not(.is-on) .online-top-count .admin-active-dot {
+  background: var(--a-ink-3);
+  box-shadow: none;
+  animation: none;
+}
+@keyframes admin-online-pulse {
+  50% {
+    box-shadow: 0 0 0 7px rgba(47, 191, 106, 0.08);
+  }
+}
+.admin-online-top .online-top-name {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--a-good-bg);
+  color: var(--a-good);
+  font-weight: 600;
+}
+.admin-online-top .online-top-anon {
+  color: var(--a-ink-2);
+}
+
+/* Onder de geldkaarten: bezoeken, unieke bezoekers en online in de app */
+.admin-v3 .home-today {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.admin-v3 .home-stat {
+  display: grid;
+  gap: 6px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: var(--a-card);
+  box-shadow: var(--a-shadow);
+}
+.admin-v3 .home-stat-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--a-ink-2);
+}
+.admin-v3 .home-stat b {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--a-ink);
+  font-variant-numeric: tabular-nums;
+}
+.admin-v3 .home-stat small {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--a-ink-3);
+}
+.admin-v3 .home-stat.is-live .admin-active-dot {
+  background: #2fbf6a;
+}
+
+/* Menu: thema-knop */
+.admin-v3 .admin-side-top {
+  display: flex;
+  gap: 8px;
+}
+.admin-v3 .admin-side-top .admin-sync {
+  flex: 1;
+}
+.admin-v3 .admin-theme-mobile {
+  display: none;
+}
+.admin-v3 .admin-side-buttons {
+  display: flex;
+  gap: 8px;
+}
+.admin-v3 .admin-side-buttons .admin-ghost {
+  flex: 1;
+  padding: 8px 10px;
+  font-size: 13px;
+}
+.admin-shell .admin-side-foot {
+  color: var(--a-ink-3);
+}
+
+/* Telefoon: drie geldkaarten en drie bezoekcijfers naast elkaar, klein en compact */
+@media (max-width: 699px) {
+  .admin-v3 .home-cards,
+  .admin-v3 .home-today {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .admin-v3 .home-card {
+    padding: 11px 10px 10px;
+    border-radius: 13px;
+  }
+  .admin-v3 .home-card-top {
+    display: block;
+  }
+  .admin-v3 .home-card-label {
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .admin-v3 .home-card-month {
+    font-size: 11px;
+  }
+  .admin-v3 .home-card-pill {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 2px 6px;
+    font-size: 11px;
+  }
+  .admin-v3 .home-card-value {
+    margin: 6px 0 4px;
+    font-size: clamp(15px, 4.6vw, 19px);
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .admin-v3 .home-card-foot {
+    font-size: 11px;
+    line-height: 1.3;
+  }
+  .admin-v3 .home-card-foot span {
+    display: none;
+  }
+  .admin-v3 .home-stat {
+    padding: 10px;
+    border-radius: 13px;
+    gap: 2px;
+  }
+  .admin-v3 .home-stat-label {
+    font-size: 11.5px;
+    line-height: 1.25;
+    gap: 5px;
+  }
+  .admin-v3 .home-stat b {
+    font-size: 22px;
+  }
+  .admin-v3 .home-stat small {
+    font-size: 11px;
+  }
+  .admin-v3 .home-stat small .kpi-trend {
+    display: none;
+  }
+  .admin-online-top {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+  }
+  .admin-v3 .admin-theme-mobile {
+    display: inline-flex;
+    padding: 0 12px;
+  }
+  .admin-v3 .admin-side-top .admin-sync {
+    flex: none;
+  }
+  .admin-v3 .admin-part-title {
+    font-size: 18px;
+    margin-top: 22px;
+  }
+}
+@media (max-width: 999px) {
+  .admin-v3 .admin-side-top {
+    justify-self: end;
+  }
+}
+/* Op goud altijd donkere tekst, ook in het donkere thema. */
+.admin-shell :is(.admin-sync, .admin-sync:hover, .home-actions-count, .admin-tab-badge-gold, .admin-primary) {
+  color: #15130e;
+}
+/* Accounts: grafiek per maand onder elkaar (de oude groeiweergave stond naast elkaar). */
+.admin-shell .admin-growth {
+  display: block;
+  height: auto;
+}
+.admin-shell .admin-growth-total {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.admin-shell .admin-growth-total b {
+  font:
+    700 30px/1 'Inter',
+    var(--sv-font);
+  color: var(--a-ink);
+}
+.admin-shell .admin-growth-total span {
+  color: var(--a-ink-2);
+}
+.admin-shell .admin-panel-head {
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.admin-shell .admin-stat .value {
+  font-family: 'Inter', var(--sv-font);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.admin-shell .home-bar strong {
+  white-space: nowrap;
 }
