@@ -1,4 +1,4 @@
-// Blog "Alternatief voor Paprika" (2026-12-14), in vijf talen. Live op 16 december 2026 (één artikel per dag). Vervangt dan de
+// Blog "Alternatief voor Paprika" (2026-12-14), in vijf talen. Datum 11 december 2026, gekozen door de eigenaar (die dag was nog vrij). Vervangt dan de
 // losse pagina uit tools/site-paprika.mjs: build-seo laat de oude adressen doorverwijzen (PAPRIKA_MOVED).
 // Over Paprika: paprikaapp.com en de handleiding van Paprika 4 (help/v4/ios: pricing en settings), gecontroleerd op
 // 14 december 2026. Prijzen van Premium staan daar niet (verschillen per regio), dus noemen we ze niet. Over allergenen,
@@ -10,7 +10,7 @@ const shot = (name, lang, alt, caption) => ({ shot: `/assets/app/${name}-${lang}
 
 export const PAPRIKA_POST = {
   id: 'paprika',
-  date: '2026-12-16',
+  date: '2026-12-11',
   photo: 'pageKoks',
   rich: true,
   nl: {
@@ -63,7 +63,7 @@ export const PAPRIKA_POST = {
             ['Weekmenu, boodschappen en voorraadkast', 'ja', 'nee'],
             ['Werkt op', 'iPhone, iPad, Mac, Android en Windows', 'elke browser, en als app op telefoon en tablet']
           ],
-          note: 'Gecontroleerd op 14 december 2026, op paprikaapp.com en in Savour.'
+          note: 'Gecontroleerd in december 2026, op paprikaapp.com en in Savour.'
         }
       ],
       [
@@ -153,7 +153,7 @@ export const PAPRIKA_POST = {
             ['Meal plans, groceries and pantry', 'yes', 'no'],
             ['Works on', 'iPhone, iPad, Mac, Android and Windows', 'any browser, and as an app on phone and tablet']
           ],
-          note: 'Checked on 14 December 2026, on paprikaapp.com and in Savour.'
+          note: 'Checked in December 2026, on paprikaapp.com and in Savour.'
         }
       ],
       [
@@ -246,7 +246,7 @@ export const PAPRIKA_POST_DE = {
             ['Wochenplan, Einkauf und Vorrat', 'ja', 'nein'],
             ['Läuft auf', 'iPhone, iPad, Mac, Android und Windows', 'jedem Browser, und als App auf Handy und Tablet']
           ],
-          note: 'Geprüft am 14. Dezember 2026, auf paprikaapp.com und in Savour.'
+          note: 'Geprüft im Dezember 2026, auf paprikaapp.com und in Savour.'
         }
       ],
       [
@@ -339,7 +339,7 @@ export const PAPRIKA_POST_ES = {
             ['Menú semanal, compra y despensa', 'sí', 'no'],
             ['Funciona en', 'iPhone, iPad, Mac, Android y Windows', 'cualquier navegador, y como app en móvil y tablet']
           ],
-          note: 'Comprobado el 14 de diciembre de 2026, en paprikaapp.com y en Savour.'
+          note: 'Comprobado en diciembre de 2026, en paprikaapp.com y en Savour.'
         }
       ],
       [
@@ -432,7 +432,7 @@ export const PAPRIKA_POST_FR = {
             ['Menus, courses et garde-manger', 'oui', 'non'],
             ['Fonctionne sur', 'iPhone, iPad, Mac, Android et Windows', 'tout navigateur, et en app sur téléphone et tablette']
           ],
-          note: 'Vérifié le 14 décembre 2026, sur paprikaapp.com et dans Savour.'
+          note: 'Vérifié en décembre 2026, sur paprikaapp.com et dans Savour.'
         }
       ],
       [
