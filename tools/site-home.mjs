@@ -54,7 +54,7 @@ export const HOME_NEXT = {
       ['Zijn mijn recepten van mij?', 'Ja. Je recepten zijn afgeschermd per account en alleen zichtbaar voor jou en wie je uitnodigt. Een back-up download je wanneer je wilt.'],
       ['Wat gebeurt er als ik stop met Pro?', 'Alles blijft staan. Je kunt alleen geen nieuwe recepten toevoegen boven de 100, en een keukenteam van jou staat op slot tot je weer Pro hebt.'],
       ['Werkt Savour op de telefoon in de keuken?', 'Ja, op elke telefoon, tablet en computer, ook offline. In de kookmodus zie je het recept groot en blijft je scherm aan.'],
-      ["Werkt Savour ook voor patisserie, catering of de bar?", "Ja. Er zijn eigen pagina’s voor [patissiers en banketbakkers](/voor-patissiers-en-banketbakkers), [cateraars](/voor-cateraars) en [bartenders en barista’s](/voor-bartenders): omrekenen op stuks of gasten, MEP-lijsten per event en allergenen per gebak of drank."]
+      ["Werkt Savour ook voor patisserie, catering of de bar?", "Ja. Er zijn eigen pagina’s voor [patissiers en banketbakkers](/voor-patissiers-en-banketbakkers), [ijsmakers](/voor-ijsmakers), [cateraars](/voor-cateraars) en [bartenders en barista’s](/voor-bartenders): omrekenen op stuks of gasten, MEP-lijsten per event en allergenen per gebak of drank."]
     ]
   },
   en: {
@@ -107,7 +107,7 @@ export const HOME_NEXT = {
       ['Are my recipes mine?', 'Yes. Your recipes are protected per account and only visible to you and the people you invite. You can download a backup whenever you like.'],
       ['What happens if I stop Pro?', 'Everything stays. You just cannot add new recipes beyond 100, and a kitchen team of yours is locked until you have Pro again.'],
       ['Does Savour work on a phone in the kitchen?', 'Yes, on every phone, tablet and computer, offline too. In cooking mode you see the recipe large and your screen stays on.'],
-      ["Does Savour work for pastry, catering or the bar?", "Yes. There are pages for [pastry chefs and bakers](/en/for-pastry-chefs-and-bakers), [caterers](/en/for-caterers) and [bartenders and baristas](/en/for-bartenders): scaling by pieces or guests, prep lists per event and allergens per pastry or drink."]
+      ["Does Savour work for pastry, catering or the bar?", "Yes. There are pages for [pastry chefs and bakers](/en/for-pastry-chefs-and-bakers), [ice cream makers](/en/for-ice-cream-makers), [caterers](/en/for-caterers) and [bartenders and baristas](/en/for-bartenders): scaling by pieces or guests, prep lists per event and allergens per pastry or drink."]
     ]
   },
   de: {
@@ -160,7 +160,7 @@ export const HOME_NEXT = {
       ['Gehören meine Rezepte mir?', 'Ja. Deine Rezepte sind pro Konto geschützt und nur für dich und die Personen sichtbar, die du einlädst. Ein Backup lädst du herunter, wann du willst.'],
       ['Was passiert, wenn ich Pro beende?', 'Alles bleibt erhalten. Du kannst nur keine neuen Rezepte über 100 hinzufügen, und dein Küchenteam ist gesperrt, bis du wieder Pro hast.'],
       ['Funktioniert Savour auf dem Handy in der Küche?', 'Ja, auf jedem Handy, Tablet und Computer, auch offline. Im Kochmodus siehst du das Rezept groß und dein Bildschirm bleibt an.'],
-      ["Funktioniert Savour auch für Patisserie, Catering oder die Bar?", "Ja. Es gibt eigene Seiten für [Patissiers und Konditoren](/de/fuer-patissiers-und-konditoren), [Caterer](/de/fuer-caterer) und [Bartender und Baristas](/de/fuer-bartender): Umrechnen nach Stück oder Gästen, MEP-Listen pro Event und Allergene pro Gebäck oder Drink."]
+      ["Funktioniert Savour auch für Patisserie, Catering oder die Bar?", "Ja. Es gibt eigene Seiten für [Patissiers und Konditoren](/de/fuer-patissiers-und-konditoren), [Eismacher](/de/fuer-eismacher), [Caterer](/de/fuer-caterer) und [Bartender und Baristas](/de/fuer-bartender): Umrechnen nach Stück oder Gästen, MEP-Listen pro Event und Allergene pro Gebäck oder Drink."]
     ]
   },
   es: {
@@ -213,7 +213,7 @@ export const HOME_NEXT = {
       ['¿Mis recetas son mías?', 'Sí. Tus recetas están protegidas por cuenta y solo las ves tú y quien invites. Descargas una copia de seguridad cuando quieras.'],
       ['¿Qué pasa si dejo Pro?', 'Todo se queda. Solo no puedes añadir recetas nuevas más allá de 100, y tu equipo de cocina queda bloqueado hasta que vuelvas a tener Pro.'],
       ['¿Funciona Savour en el móvil en la cocina?', 'Sí, en cualquier móvil, tablet y ordenador, también sin conexión. En el modo cocina ves la receta en grande y la pantalla no se apaga.'],
-      ["¿Sirve Savour para pastelería, catering o la barra?", "Sí. Hay páginas propias para [pasteleros y reposteros](/es/para-pasteleros-y-reposteros), [catering](/es/para-catering) y [bartenders y baristas](/es/para-bartenders): escalar por unidades o invitados, listas MEP por evento y alérgenos por pastel o bebida."]
+      ["¿Sirve Savour para pastelería, catering o la barra?", "Sí. Hay páginas propias para [pasteleros y reposteros](/es/para-pasteleros-y-reposteros), [heladeros](/es/para-heladeros), [catering](/es/para-catering) y [bartenders y baristas](/es/para-bartenders): escalar por unidades o invitados, listas MEP por evento y alérgenos por pastel o bebida."]
     ]
   },
   fr: {
@@ -266,7 +266,7 @@ export const HOME_NEXT = {
       ['Mes recettes sont-elles à moi ?', 'Oui. Tes recettes sont protégées par compte et visibles seulement par toi et les personnes que tu invites. Tu télécharges une sauvegarde quand tu veux.'],
       ['Que se passe-t-il si j’arrête Pro ?', 'Tout reste. Tu ne peux simplement plus ajouter de recettes au-delà de 100, et ton équipe de cuisine est verrouillée jusqu’à ce que tu aies de nouveau Pro.'],
       ['Savour fonctionne-t-il sur le téléphone en cuisine ?', 'Oui, sur chaque téléphone, tablette et ordinateur, même hors ligne. En mode cuisine, tu vois la recette en grand et ton écran reste allumé.'],
-      ["Savour convient-il à la pâtisserie, au traiteur ou au bar ?", "Oui. Il existe des pages pour les [pâtissiers et boulangers](/fr/pour-patissiers-et-boulangers), les [traiteurs](/fr/pour-traiteurs) et les [bartenders et baristas](/fr/pour-bartenders) : conversion à la pièce ou par invités, listes MEP par événement et allergènes par pâtisserie ou boisson."]
+      ["Savour convient-il à la pâtisserie, au traiteur ou au bar ?", "Oui. Il existe des pages pour les [pâtissiers et boulangers](/fr/pour-patissiers-et-boulangers), les [glaciers](/fr/pour-glaciers), les [traiteurs](/fr/pour-traiteurs) et les [bartenders et baristas](/fr/pour-bartenders) : conversion à la pièce ou par invités, listes MEP par événement et allergènes par pâtisserie ou boisson."]
     ]
   }
 };
