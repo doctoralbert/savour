@@ -725,7 +725,6 @@ function renderAdminHome() {
   const yesterday = days.length > 1 ? days[days.length - 2].count : null;
   const { now: month, prev, total } = adminHomeMonth();
   const nowAccounts = adminAccounts.filter(a => a.active_now && !a.is_admin && a.id !== currentUser?.id);
-  const online = nowAccounts.length + (t?.online_anonymous || 0);
   const money = v => (v == null ? '—' : adminEscape(adminMoney(v)));
   const ai = month ? month.categories['AI (OpenAI)'] : null;
   const prevAi = prev ? prev.categories['AI (OpenAI)'] : null;
@@ -739,7 +738,7 @@ function renderAdminHome() {
     <div class="home-today">
       ${adminHomeStat('Bezoeken vandaag', t?.visits, 'keer Savour geopend', adminTrend(t?.visits, null))}
       ${adminHomeStat('Unieke bezoekers', t?.unique, yesterday == null ? 'vandaag' : `gisteren ${yesterday}`, adminTrend(t?.unique, yesterday))}
-      ${adminHomeStat('Online in de app', t ? nowAccounts.length : null, t ? `${online} online in totaal` : '', '', true)}
+      ${adminHomeStat('Nieuwe bezoekers', adminDashData.new_today, 'eerste bezoek, zonder vaste gebruikers')}
     </div>
     <section class="admin-panel admin-home-actions"><div class="admin-panel-head"><div class="home-actions-title"><span id="adminActionsCount" class="home-actions-count" hidden></span><h2>Acties</h2><span class="home-actions-chip">Wacht op jou</span></div></div><div id="adminHomeActions"></div></section>
     <section class="admin-panel"><div class="admin-panel-head"><div><div class="admin-kicker">GELD</div><h2>Omzet &amp; winst ${new Date().getFullYear()}</h2></div><div class="home-legend"><span><i style="--c:${CHART_GOLD}"></i>Omzet</span><span><i style="--c:var(--a-ink)"></i>Winst</span></div></div><div class="admin-chart-wrap"><svg id="adminHomeChart" viewBox="0 0 900 260" preserveAspectRatio="none" aria-label="Omzet en winst per maand"></svg></div><p class="admin-note">OpenAI deze maand: <b>${money(ai)}</b>${prevAi != null ? ` · vorige maand ${adminEscape(adminMoney(prevAi))}` : ''}</p></section>
