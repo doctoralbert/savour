@@ -766,3 +766,73 @@
     justify-content: flex-start;
   }
 }
+
+/* Fouten: de melding leesbaar op wit (was lichtroze voor het donkere beheer). */
+.admin-shell .admin-error-msg {
+  color: #8a2f1f;
+}
+.admin-shell .admin-error-msg small,
+.admin-shell .admin-error-agent {
+  color: var(--a-ink-3);
+}
+/* Telefoon: elke fout als kaartje onder elkaar (melding, dan aantal, laatst, pagina en apparaat met een label),
+   in plaats van een brede tabel waar maar twee kolommen van in beeld passen. */
+@media (max-width: 699px) {
+  .admin-shell .admin-errors thead {
+    display: none;
+  }
+  .admin-shell .admin-errors,
+  .admin-shell .admin-errors tbody,
+  .admin-shell .admin-errors tr,
+  .admin-shell .admin-errors td {
+    display: block;
+    width: auto;
+  }
+  .admin-shell .admin-errors tr {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--a-line);
+  }
+  .admin-shell .admin-errors {
+    min-width: 0;
+    table-layout: auto;
+  }
+  .admin-shell .admin-errors td,
+  .admin-shell .admin-errors .admin-error-msg {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    max-width: none;
+  }
+  .admin-shell .admin-errors td {
+    padding: 2px 0;
+    border: 0;
+    font-size: 13px;
+    color: var(--a-ink-2);
+  }
+  .admin-shell .admin-errors td:first-child {
+    padding-bottom: 6px;
+  }
+  .admin-shell .admin-errors td:nth-child(2)::before {
+    content: 'Aantal: ';
+    color: var(--a-ink-3);
+  }
+  .admin-shell .admin-errors td:nth-child(3)::before {
+    content: 'Laatst: ';
+    color: var(--a-ink-3);
+  }
+  .admin-shell .admin-errors td:nth-child(4)::before {
+    content: 'Pagina: ';
+    color: var(--a-ink-3);
+  }
+  .admin-shell .admin-errors td:nth-child(5)::before {
+    content: 'Apparaat: ';
+    color: var(--a-ink-3);
+  }
+  .admin-shell .admin-errors td[colspan]::before {
+    content: none;
+  }
+  .admin-shell .admin-error-agent {
+    max-width: none;
+    word-break: break-word;
+  }
+}
