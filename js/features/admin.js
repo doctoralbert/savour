@@ -61,10 +61,24 @@ function adminApplyTheme() {
     dark = localStorage.getItem('savour_admin_theme') === 'dark';
   } catch (_) {}
   $('adminShell')?.classList.toggle('admin-dark', dark);
-  const btn = $('adminThemeBtn');
-  if (btn) btn.textContent = dark ? '☀ Licht' : '☾ Donker';
-  document.querySelectorAll('.admin-theme-mobile').forEach(b => (b.textContent = dark ? '☀' : '☾'));
+  document.querySelectorAll('[data-admin-theme]').forEach(b => {
+    b.innerHTML = adminIcon(dark ? 'sun' : 'moon');
+    b.title = dark ? 'Licht' : 'Donker';
+  });
 }
+
+// Lijniconen van het beheer (zelfde stijl als het menu in index.html): dun, afgerond, in de tekstkleur.
+const ADMIN_ICONS = {
+  refresh:
+    '<path d="M19.5 11A7.5 7.5 0 0 0 6 6.6L4.5 8"/><path d="M4.5 3.8V8h4.2"/><path d="M4.5 13A7.5 7.5 0 0 0 18 17.4l1.5-1.4"/><path d="M19.5 20.2V16h-4.2"/>',
+  bell: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+  belloff:
+    '<path d="M6 16v-5a6 6 0 0 1 9.6-4.8M18 11v5l1.5 2H8"/><path d="M10 20.5a2 2 0 0 0 4 0"/><path d="M4 4l16 16"/>',
+  moon: '<path d="M19.5 14.5A7.8 7.8 0 0 1 9.5 4.5a7 7 0 1 0 10 10z"/>',
+  sun: '<circle cx="12" cy="12" r="3.8"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/>'
+};
+const adminIcon = name =>
+  `<svg class="a-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ADMIN_ICONS[name] || ''}</svg>`;
 
 // Pop-upmeldingen op dit apparaat (api/_lib/push.js): nieuwe mail of bericht, nieuwe gebruiker, nieuwe betalende
 // gebruiker. Op een iPhone werkt dit alleen als het beheer op het beginscherm staat (Deel → Zet op beginscherm).
@@ -80,9 +94,11 @@ async function adminPushCurrent() {
 
 async function adminPushLabel() {
   const on = !!(await adminPushCurrent().catch(() => null)) && Notification.permission === 'granted';
-  const btn = $('adminPushBtn');
-  if (btn) btn.textContent = on ? '🔔 Meldingen aan' : '🔕 Meldingen uit';
-  document.querySelectorAll('.admin-push-mobile').forEach(b => (b.textContent = on ? '🔔' : '🔕'));
+  document.querySelectorAll('[data-admin-push]').forEach(b => {
+    b.innerHTML = adminIcon(on ? 'bell' : 'belloff');
+    b.title = on ? 'Meldingen staan aan op dit apparaat' : 'Meldingen staan uit';
+    b.classList.toggle('is-on', on);
+  });
 }
 
 const adminPushKey = b64 => {
@@ -1221,7 +1237,7 @@ async function loadAdminDashboard() {
   const refresh = $('adminRefreshBtn');
   if (refresh) {
     refresh.disabled = true;
-    refresh.textContent = '↻ Verversen…';
+    refresh.innerHTML = `${adminIcon('refresh')}<span>Verversen…</span>`;
   }
   adminDashData = {};
   adminPushLabel().catch(() => {});
@@ -1271,7 +1287,7 @@ async function loadAdminDashboard() {
   } finally {
     if (refresh) {
       refresh.disabled = false;
-      refresh.textContent = '↻ Vernieuwen';
+      refresh.innerHTML = `${adminIcon('refresh')}<span>Vernieuwen</span>`;
     }
   }
 }
