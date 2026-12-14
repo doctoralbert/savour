@@ -8,6 +8,8 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import { strings, patterns } from './vertalingen.mjs';
 import { maakPaginas as maakRondleiding } from './rondleiding/paginas.mjs';
+import { pagePrint } from './sitemap-datum.mjs';
+import { READ_NEXT, HOME_HANDY, PAGE_MORE, POST_MORE } from './site-handig.mjs';
 import { UI, KLADJE, FEATURES, AUDIENCES, STORY, HOME, POSTS } from './site-content.mjs';
 import { EXTRA_LANGS } from './site-content-extra.mjs';
 import { KLADJE_REAL } from './site-kladje.mjs';
@@ -715,10 +717,11 @@ const readMinutes = t => {
     .split(/\s+/).length;
   return Math.max(1, Math.round(words / 200));
 };
-// Drie andere artikelen onder een uitgebreid artikel: de volgende in het archief.
+// Andere artikelen onder een uitgebreid artikel: op onderwerp (READ_NEXT in tools/site-handig.mjs), anders de volgende drie.
 const moreReading = (n, lang) =>
-  `<nav class="post-more" aria-label="${esc(MORE[lang])}"><h2>${esc(MORE[lang])}</h2><ul>${[1, 2, 3]
-    .map(k => POSTS[(n + k) % POSTS.length])
+  `<nav class="post-more" aria-label="${esc(MORE[lang])}"><h2>${esc(MORE[lang])}</h2><ul>${(
+    READ_NEXT[POSTS[n].id]?.map(id => POSTS.find(q => q.id === id)).filter(Boolean).slice(0, 3) || [1, 2, 3].map(k => POSTS[(n + k) % POSTS.length])
+  )
     .map(q => `<li><a href="${href(q[lang].slug)}">${esc(q[lang].title)}${postDate(q, lang)}</a></li>`)
     .join('')}</ul></nav>`;
 const BLOG_TITLE = {
@@ -1018,21 +1021,22 @@ const AUDIENCE_FEATURES = {
 // "Uit het blog" met deze artikelen (post-id's), onder een artikel de pagina's die ernaar verwijzen.
 const PAGE_POSTS = {
   digitise: ['import', 'notes', 'overzetten', 'messy', 'trust', 'ai-horeca'],
-  organise: ['folders', 'structure', 'messy', 'standard'],
+  organise: ['folders', 'structure', 'messy', 'standard', 'rezepturblatt'],
   share: ['sharing', 'team', 'sharedfolders', 'onboarding'],
-  scale: ['scaling', 'standard', 'kosten', 'kerntemperaturen'],
-  print: ['logo', 'messy'],
-  allergens: ['allergenen', 'foodcost'],
-  mep: ['mep'],
-  bar: ['bar', 'mep'],
-  patisserie: ['patisserie', 'allergenen'],
-  catering: ['catering', 'mep'],
-  ijs: ['patisserie', 'scaling', 'team', 'allergenen'],
+  scale: ['scaling', 'rezepturblatt', 'standard', 'kosten', 'kerntemperaturen'],
+  print: ['logo', 'rezepturblatt', 'messy'],
+  allergens: ['allergenregels', 'allergenen', 'foodcost'],
+  mep: ['mep', 'catering'],
+  werkvloer: ['werkvloer', 'onboarding', 'team'],
+  bar: ['bar', 'mep', 'verkoopprijs'],
+  patisserie: ['patisserie', 'allergenen', 'verkoopprijs', 'rezepturblatt'],
+  catering: ['catering', 'mep', 'allergenregels', 'verkoopprijs'],
+  ijs: ['patisserie', 'scaling', 'allergenregels', 'verkoopprijs', 'team'],
   cloud: ['database', 'offline'],
   inladen: ['overzetten', 'import'],
   roadmap: ['community', 'ai-horeca', 'foodcost', 'roadmap', 'allergenen'],
-  chefs: ['choose', 'vergelijking', 'kosten', 'kerntemperaturen', 'sous-vide', 'allergenen'],
-  brigade: ['team', 'onboarding', 'hospitality', 'cijfers', 'kosten', 'foodcost', 'allergenen']
+  chefs: ['verkoopprijs', 'rezepturblatt', 'kerntemperaturen', 'sous-vide', 'allergenregels', 'choose', 'vergelijking'],
+  brigade: ['werkvloer', 'team', 'onboarding', 'verkoopprijs', 'hospitality', 'cijfers', 'allergenregels']
 };
 const FROM_BLOG = { nl: 'Uit het blog', en: 'From the blog', de: 'Aus dem Blog', es: 'Del blog', fr: 'Du blog' };
 const POST_PAGES = {
@@ -1055,13 +1059,15 @@ const blogRelated = (id, lang) => {
           p =>
             `<li><a href="${href(p[lang].slug)}"><b>${esc(p[lang].title)}</b><span>${esc(p[lang].desc)}</span><i aria-hidden="true">→</i></a></li>`
         )
-        .join('')}</ul></div></section>`
+        .join('')}${PAGE_MORE[id] ? handyRow(...PAGE_MORE[id][lang]) : ''}</ul></div></section>`
     : '';
 };
+const handyRow = (slug, name, short) =>
+  `<li><a href="${href(slug)}"><b>${esc(name)}</b><span>${esc(short)}</span><i aria-hidden="true">→</i></a></li>`;
 const postPages = (p, lang) => {
   const list = [...FEATURES, ...AUDIENCES].filter(x => (PAGE_POSTS[x.id] || []).includes(p.id));
   return list.length
-    ? `<section class="site-related"><div class="site-wrap site-narrow"><h2>${POST_PAGES[lang]}</h2>${rows(list, lang)}</div></section>`
+    ? `<section class="site-related"><div class="site-wrap site-narrow"><h2>${POST_PAGES[lang]}</h2>${rows(list, lang).replace('</ul>', `${POST_MORE[p.id] ? handyRow(...POST_MORE[p.id][lang]) : ''}</ul>`)}</div></section>`
     : '';
 };
 // Functies in het menu. In het Duits staat Rezepturverwaltung (tools/site-rezeptur.mjs) erbij, vóór wat nog komt.
@@ -1446,6 +1452,7 @@ function homeBody(lang, inApp) {
 ${serviceBand(lang)}
 <section class="site-section"><div class="site-wrap"><h2 class="reveal">${esc(n.trustTitle)}</h2><div class="home-trust">${n.trust.map(([t, d]) => `<div><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('')}</div></div></section>
 <section class="site-section tint"><div class="site-wrap site-two"><h2 class="reveal">${esc(h.faqTitle)}</h2><div class="site-faq">${n.faq.map(([qq, a]) => `<details><summary>${esc(qq)}</summary><p>${proseText(a)}</p></details>`).join('')}</div></div></section>
+<section class="site-section"><div class="site-wrap"><h2 class="reveal">${esc(HOME_HANDY[lang].title)}</h2><ul class="site-rows">${HOME_HANDY[lang].items.map(([id, name, short]) => handyRow(postById(id)[lang].slug, name, short)).join('')}</ul></div></section>
 ${ctaBlock(lang, inApp)}`;
 }
 
@@ -2715,20 +2722,17 @@ maakRondleiding();
 // ---- Sitemap ----
 // lastmod is de dag waarop de tekst van een pagina echt veranderde, niet de dag van het bouwen: zoekmachines
 // negeren een datum die bij elke bouwronde verspringt. Per pagina bewaren we een vingerafdruk van de inhoud
-// (zonder versienummers en witruimte) in tools/sitemap-datums.json; alleen bij een andere afdruk komt er een nieuwe datum.
+// (tools/sitemap-datum.mjs) in tools/sitemap-datums.json; alleen bij een andere afdruk komt er een nieuwe datum.
 const today = new Date().toISOString().slice(0, 10);
 const DATES_FILE = new URL('tools/sitemap-datums.json', ROOT);
 const dates = fs.existsSync(DATES_FILE) ? JSON.parse(fs.readFileSync(DATES_FILE, 'utf8')) : {};
-const { createHash: sitemapHash } = await import('node:crypto');
-const lastmod = (loc, file, onlySite) => {
-  let t = read(file);
-  // Startpagina's: alleen de kop en de startpagina zelf; de app eronder verandert los van de tekst.
-  if (onlySite) t = t.slice(0, t.indexOf('</head>')) + (t.match(/<!-- SITE:START[\s\S]*?<!-- SITE:END -->/) || [''])[0];
-  const print = sitemapHash('sha1')
-    .update(t.replace(/\?v=[^"'&\s)]*/g, '').replace(/\s+/g, ''))
-    .digest('hex')
-    .slice(0, 16);
+const lastmod = (loc, file) => {
+  const html = read(file);
+  const print = pagePrint(html);
+  // Een artikel is nooit ouder dan zijn eigen publicatiedatum.
+  const posted = (html.match(/"datePublished":\s*"(\d{4}-\d\d-\d\d)/) || [, ''])[1];
   if (dates[loc]?.hash !== print) dates[loc] = { hash: print, date: today };
+  if (posted > dates[loc].date) dates[loc].date = posted;
   return dates[loc].date;
 };
 const homeAlts = [
@@ -2760,7 +2764,7 @@ const urls = [
         h,
         homeAlts,
         n ? '0.8' : '1.0',
-        lastmod(h, l === 'nl' ? 'index.html' : `site/index-${l}.html`, true),
+        lastmod(h, l === 'nl' ? 'index.html' : `site/index-${l}.html`),
         imagesFor(l)
       )
     ),
