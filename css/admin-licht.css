@@ -624,11 +624,55 @@
 .admin-v3 .is-loss {
   color: var(--a-bad);
 }
+/* Waarde bij aanwijzen: een klein tekstbalkje. Hangt aan body (buiten het beheer, dat op z-index 10000 staat), dus
+   daarboven en met vaste kleuren, leesbaar in beide thema's. */
 .chart-tip {
-  /* Hangt aan body (buiten het beheer): vaste kleuren, leesbaar in beide thema's. */
+  z-index: 10020;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 12px;
+  min-width: 0;
+  max-width: min(460px, calc(100vw - 16px));
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 7px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
   background: #15130e;
   color: #fff;
-  border: 0;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.chart-tip[hidden] {
+  display: none;
+}
+.chart-tip b {
+  margin: 0;
+  color: #d8cfba;
+  font-weight: 500;
+}
+.chart-tip span {
+  font-weight: 600;
+  white-space: nowrap;
+}
+/* Geen vlak over de grafiek bij aanwijzen; bij staafjes hooguit een zweem achter de gekozen maand. */
+.admin-shell .fin-hit:hover rect[fill='transparent'] {
+  fill: transparent;
+}
+.admin-shell .chart-bars .fin-hit:hover rect.chart-band {
+  fill: var(--a-ink-3);
+  fill-opacity: 0.1;
+}
+/* AdSense per dag: de hele kolom reageert, ook boven een laag staafje. */
+.admin-shell .adsense-chart .fin-hit {
+  display: flex;
+  flex: 1 1 0;
+  align-items: flex-end;
+  min-width: 0;
+  height: 100%;
+}
+.admin-shell .adsense-chart .fin-hit:hover i {
+  filter: brightness(1.2);
 }
 
 /* Rijen met panelen op het overzicht */

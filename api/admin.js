@@ -51,6 +51,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import { siteOrigin } from './_lib/origin.js';
 import { stripe, hasStripe, PLAN_MONTHLY_EUR } from './_lib/stripe.js';
 import { MEASURED_HOURS } from './_lib/uren.js';
+import { openAiMonths, EUR_PER_USD } from './_lib/openai-kosten.js';
 
 const ADMIN_EMAILS = (process.env.ADMIN_EMAILS || 'schreurs.jop@gmail.com')
   .split(',')
@@ -99,27 +100,14 @@ function accountType(user, sub, ownOrg, memberOrg) {
   return { type: 'free', label: 'Gratis' };
 }
 
-// Echte OpenAI-kosten deze maand, als er een admin-sleutel is (OpenAI → Settings → Admin keys).
+// Echte OpenAI-kosten deze maand, als er een admin-sleutel is (OpenAI → Settings → Admin keys). Uit dezelfde bewaarde
+// cijfers als Financiën (openAiMonths), zodat het openen van het beheer niet steeds opnieuw bij OpenAI aanklopt.
 async function openAiCostsThisMonth() {
-  const key = process.env.OPENAI_ADMIN_KEY;
-  if (!key) return null;
-  const start = new Date();
-  start.setUTCDate(1);
-  start.setUTCHours(0, 0, 0, 0);
+  if (!process.env.OPENAI_ADMIN_KEY) return null;
   try {
-    const response = await fetch(
-      `https://api.openai.com/v1/organization/costs?start_time=${Math.floor(start / 1000)}&limit=31`,
-      { headers: { Authorization: `Bearer ${key}` } }
-    );
-    if (!response.ok) {
-      const body = await response.json().catch(() => ({}));
-      console.error('OpenAI-kosten deze maand', response.status, body?.error?.message || '');
-      return null;
-    }
-    const data = await response.json();
-    const usd = (data.data || [])
-      .flatMap(bucket => bucket.results || [])
-      .reduce((sum, r) => sum + Number(r.amount?.value || 0), 0);
+    const costs = await openAiMonths(financeMonths(await settingList(FINANCE_COSTS)));
+    if (!costs.usd) return null;
+    const usd = costs.usd[new Date().toISOString().slice(0, 7)] || 0;
     return { usd: Math.round(usd * 100) / 100 };
   } catch {
     return null;
@@ -2355,7 +2343,6 @@ const FINANCE_COSTS = 'finance_costs';
 const FINANCE_HOURS = 'finance_hours';
 const COST_CATEGORIES = ['Software', 'Hosting', 'AI', 'Marketing', 'Administratie', 'Overig'];
 const HOUR_SOURCES = ['Claude-chat', 'ChatGPT', 'Zelf gewerkt', 'Overig'];
-const EUR_PER_USD = 0.92; // Vaste afronding: OpenAI rekent in dollars.
 
 async function settingList(key) {
   const rows = await select('admin_settings', `key=eq.${key}&select=value`);
@@ -2452,48 +2439,6 @@ async function adsenseMonths(months) {
   return Object.fromEntries(report.rows.map(r => [r.MONTH, Number(r.ESTIMATED_EARNINGS) || 0]));
 }
 
-// AI-kosten uit OpenAI (admin-sleutel): per maand in euro (voor de winst) en in dollar (zoals op de factuur),
-// en per dag van de afgelopen 30 dagen. Lukt het niet, dan de reden, zodat het beheerscherm laat zien wat er mis is
-// in plaats van stil niets te tellen.
-async function openAiMonths(months) {
-  const key = process.env.OPENAI_ADMIN_KEY;
-  if (!key) return { error: 'OPENAI_ADMIN_KEY staat niet in Vercel.' };
-  const start = Math.floor(Date.parse(`${months[0]}-01T00:00:00Z`) / 1000);
-  const eur = {};
-  const usd = {};
-  const days = {};
-  let pageToken = '';
-  for (let page = 0; page < 6; page++) {
-    const response = await fetch(
-      `https://api.openai.com/v1/organization/costs?start_time=${start}&bucket_width=1d&limit=180${pageToken}`,
-      { headers: { Authorization: `Bearer ${key}` } }
-    );
-    if (!response.ok) {
-      const body = await response.json().catch(() => ({}));
-      console.error('OpenAI-kosten', response.status, body?.error?.message || '');
-      const why =
-        response.status === 401
-          ? 'de sleutel wordt niet geaccepteerd (verlopen, ingetrokken of geen admin-sleutel)'
-          : response.status === 403
-            ? 'de sleutel mag de kosten niet inzien (maak een admin-sleutel met leesrechten)'
-            : `OpenAI gaf foutcode ${response.status}`;
-      return { error: `OpenAI-kosten niet opgehaald: ${why}.` };
-    }
-    const data = await response.json();
-    for (const bucket of data.data || []) {
-      const day = new Date(bucket.start_time * 1000).toISOString().slice(0, 10);
-      const month = day.slice(0, 7);
-      const amount = (bucket.results || []).reduce((t, r) => t + (Number(r.amount?.value) || 0), 0);
-      usd[month] = (usd[month] || 0) + amount;
-      eur[month] = (eur[month] || 0) + amount * EUR_PER_USD;
-      days[day] = (days[day] || 0) + amount;
-    }
-    if (!data.has_more || !data.next_page) break;
-    pageToken = `&page=${encodeURIComponent(data.next_page)}`;
-  }
-  return { eur, usd, days, rate: EUR_PER_USD };
-}
-
 async function financeOverview() {
   const [costs, hours] = await Promise.all([settingList(FINANCE_COSTS), settingList(FINANCE_HOURS)]);
   const months = financeMonths(costs);
@@ -2511,8 +2456,8 @@ async function financeOverview() {
     months,
     stripe: stripeData,
     ads,
-    openai: openai && !openai.error ? openai.eur : null,
-    openai_detail: openai && !openai.error ? { usd: openai.usd, days: openai.days, rate: openai.rate } : null,
+    openai: openai?.eur || null,
+    openai_detail: openai?.usd ? { usd: openai.usd, days: openai.days, rate: openai.rate, at: openai.at } : null,
     openai_error: openai?.error || (openai ? '' : 'OpenAI-kosten niet opgehaald: geen verbinding met OpenAI.'),
     ai_imports: aiImports,
     costs,
