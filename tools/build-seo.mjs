@@ -78,6 +78,7 @@ import {
 import { PRICE_POST, PRICE_POST_DE, PRICE_POST_ES, PRICE_POST_FR } from './site-blog-verkoopprijs.mjs';
 import { WERKVLOER_POST, WERKVLOER_POST_DE, WERKVLOER_POST_ES, WERKVLOER_POST_FR } from './site-blog-werkvloer.mjs';
 import { SCALE_POST, SCALE_POST_DE, SCALE_POST_ES, SCALE_POST_FR } from './site-blog-omrekenen.mjs';
+import { TOUR_POST, TOUR_POST_DE, TOUR_POST_ES, TOUR_POST_FR } from './site-blog-rondleiding.mjs';
 import { PAPRIKA_PAGE } from './site-paprika.mjs';
 import { REZEPTUR_PAGE } from './site-rezeptur.mjs';
 import { PAGE_RICH } from './site-page-rich.mjs';
@@ -135,7 +136,8 @@ for (const [P, ...rest] of [
     RECIPE_SHEET_POST_DE,
     PRICE_POST_DE,
     WERKVLOER_POST_DE,
-    SCALE_POST_DE
+    SCALE_POST_DE,
+    TOUR_POST_DE
   ],
   [
     ES,
@@ -145,7 +147,8 @@ for (const [P, ...rest] of [
     RECIPE_SHEET_POST_ES,
     PRICE_POST_ES,
     WERKVLOER_POST_ES,
-    SCALE_POST_ES
+    SCALE_POST_ES,
+    TOUR_POST_ES
   ],
   [
     FR,
@@ -155,7 +158,8 @@ for (const [P, ...rest] of [
     RECIPE_SHEET_POST_FR,
     PRICE_POST_FR,
     WERKVLOER_POST_FR,
-    SCALE_POST_FR
+    SCALE_POST_FR,
+    TOUR_POST_FR
   ]
 ])
   Object.assign(P.posts, ...rest);
@@ -168,6 +172,7 @@ KLADJE_REAL.fr = KLADJE_FR;
 
 // Nieuwste blogartikelen eerst.
 POSTS.unshift(
+  TOUR_POST,
   SCALE_POST,
   WERKVLOER_POST,
   PRICE_POST,
@@ -1690,6 +1695,7 @@ const PHOTOS = {
   blogStandaardrecepturen: ['blog-standaardrecepturen.jpg', '75% 55%'],
   blogSousVide: ['blog-sous-vide.jpg', '75% 55%'],
   blogVanWord: ['blog-van-word.jpg', '75% 55%'],
+  blogRondleiding: ['page-app.jpg', '75% 55%'],
   gidsTips: ['gids-tips.jpg', '75% 55%']
 };
 // Eigen foto per blog (Nederlands adres zonder blog/); anders `photo` in de blogdefinitie of de vaste rij.
@@ -1894,6 +1900,10 @@ const postBlock = x => {
   // Gratis foodcost calculator (js/foodcost-calc.js, geladen door js/site.js): { calculator: 'foodcost', noscript: tekst }
   if (x.calculator)
     return `<div class="fc-calc" data-calc="${esc(x.calculator)}"><noscript><p>${esc(x.noscript || '')}</p></noscript></div>`;
+  // Rondleiding op naam van je zaak: { tour: { path, label, placeholder, button, note } }. Een gewoon formulier dat de
+  // rondleiding opent met ?voor=…; rondleiding/speler.js toont de naam alleen als tekst.
+  if (x.tour)
+    return `<form class="post-tour" action="${x.tour.path}" method="get"><label><span>${esc(x.tour.label)}</span><input type="text" name="voor" maxlength="60" autocomplete="organization" placeholder="${esc(x.tour.placeholder)}"></label><button class="site-btn solid" type="submit">${esc(x.tour.button)}</button><small>${esc(x.tour.note)}</small></form>`;
   // Verwijzing naar een pagina of artikel: { see: [kop, pad, tekst] }
   if (x.see)
     return `<a class="post-see" href="${x.see[1]}"><b>${esc(x.see[0])}</b><span>${esc(x.see[2])}</span><i aria-hidden="true">→</i></a>`;

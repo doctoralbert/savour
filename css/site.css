@@ -1700,6 +1700,55 @@ html.site-light .site .post-card:hover {
 .post-faq {
   margin: 20px 0;
 }
+/* Rondleiding op naam van je zaak (blog): naam invullen en starten. */
+.post-tour {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 12px;
+  margin: 28px 0;
+  padding: 22px;
+  border-radius: 16px;
+  background: var(--paper-2, rgba(127, 127, 127, 0.08));
+}
+.post-tour label {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  font: 600 15px/1.3 var(--sans);
+}
+.post-tour input {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px var(--sans);
+}
+.post-tour input::placeholder {
+  color: var(--ink-3);
+}
+.post-tour input:focus {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+.post-tour .site-btn {
+  height: 48px;
+}
+.post-tour small {
+  grid-column: 1 / -1;
+  font-size: 14px;
+  color: var(--ink-3);
+}
+@media (max-width: 600px) {
+  .post-tour {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+}
 .post-see {
   display: grid;
   grid-template-columns: 1fr auto;
