@@ -295,7 +295,7 @@ function showAdminTab(tab) {
     loadAdminSearch();
     loadAdminPages();
     // Op de echte breedte tekenen: een verborgen tabblad heeft geen breedte.
-    if (adminDashData.days) requestAnimationFrame(() => renderAdminVisitorChart(adminDashData.days));
+    if (adminDashData.days) requestAnimationFrame(renderAdminVisitorPeriod);
   }
   if (part) requestAnimationFrame(() => adminJump(part));
   else window.scrollTo({ top: 0 });
@@ -2695,12 +2695,14 @@ async function loadAdminOverview() {
       totals: t,
       funnel,
       visitor_days: visitorDays,
+      visitor_ranges: visitorRanges,
       visitor_stats: visitorNumbers
     } = await adminApi('overview', { own_visitor: adminOwnVisitorId() });
     // Bezoekers (cijfers, per dag, platform en laatste bezoeken) komen van de server, uit site_visits.
     if (Array.isArray(visitorDays)) {
-      renderAdminVisitorChart(visitorDays);
       adminDashData.days = visitorDays;
+      adminDashData.ranges = visitorRanges;
+      renderAdminVisitorPeriod();
     }
     if (visitorNumbers) {
       Object.assign(adminDashData, visitorNumbers);
@@ -3715,13 +3717,50 @@ function adminChartTips() {
   document.addEventListener('scroll', () => (tip.hidden = true), true);
 }
 
-// Unieke bezoekers per dag (30 dagen): vloeiende lijn met een zacht verloop, de laatste dag met zijn waarde, en
+// Periode van de bezoekersgrafiek: maand en 3 maanden per dag, jaar en alles per week of per maand
+// (visitorRanges in api/_lib/bezoekers-grafiek.js). De keuze blijft staan zolang het beheer open is.
+let adminVisitorPeriod = 'month';
+const ADMIN_VISITOR_PERIODS = [
+  ['month', 'Maand'],
+  ['quarter', '3 maanden'],
+  ['year', 'Jaar'],
+  ['all', 'All time']
+];
+
+function setAdminVisitorPeriod(key) {
+  adminVisitorPeriod = key;
+  renderAdminVisitorPeriod();
+}
+
+function renderAdminVisitorPeriod() {
+  const range = adminDashData.ranges?.[adminVisitorPeriod];
+  renderAdminVisitorChart(range?.rows || adminDashData.days);
+  if (!range || !$('adminVisitorPeriods')) return;
+  $('adminVisitorPeriods').innerHTML = ADMIN_VISITOR_PERIODS.map(
+    ([key, label]) =>
+      `<button type="button" class="${key === adminVisitorPeriod ? 'is-on' : ''}" aria-pressed="${key === adminVisitorPeriod}" onclick="setAdminVisitorPeriod('${key}')">${label}</button>`
+  ).join('');
+  $('adminVisitorTitle').textContent = `Bezoekers per ${range.unit}`;
+  const since = new Date(`${range.from}T12:00:00`).toLocaleDateString('nl-NL', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  });
+  $('adminVisitorCount').textContent =
+    `${range.unique.toLocaleString('nl-NL')} verschillende bezoekers sinds ${since}`;
+}
+
+// Unieke bezoekers per dag, week of maand: vloeiende lijn met een zacht verloop, de laatste dag met zijn waarde, en
 // bij aanwijzen de dag met het aantal. Getekend op de echte breedte, zodat letters niet uitrekken.
 function renderAdminVisitorChart(rows) {
   const svg = $('adminVisitorChart');
   if (!svg) return;
   adminChartTips();
-  const data = (rows || []).map(r => ({ label: String(r.label || ''), count: Number(r.count) || 0 }));
+  const data = (rows || []).map(r => ({
+    label: String(r.label || ''),
+    tip: String(r.tip || r.label || ''),
+    count: Number(r.count) || 0
+  }));
   const W = Math.round(svg.clientWidth) || 900;
   const H = Math.round(svg.clientHeight) || 260;
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
@@ -3756,11 +3795,11 @@ function renderAdminVisitorChart(rows) {
         i % every === 0 && i < data.length - every / 2
           ? `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" class="fin-axis">${adminEscape(d.label)}</text>`
           : '';
-      return `<g class="fin-hit" data-tip="${adminEscape(`${d.label}: ${d.count} ${d.count === 1 ? 'bezoeker' : 'bezoekers'}`)}"><rect x="${x(i) - band / 2}" y="${T}" width="${band}" height="${ih}" fill="transparent"/><line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${T + ih}" class="chart-cross"/><circle cx="${x(i)}" cy="${y(d.count)}" r="5" class="chart-hover-dot" style="--c:${CHART_GOLD}"/>${label}</g>`;
+      return `<g class="fin-hit" data-tip="${adminEscape(`${d.tip}: ${d.count} ${d.count === 1 ? 'bezoeker' : 'bezoekers'}`)}"><rect x="${x(i) - band / 2}" y="${T}" width="${band}" height="${ih}" fill="transparent"/><line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${T + ih}" class="chart-cross"/><circle cx="${x(i)}" cy="${y(d.count)}" r="5" class="chart-hover-dot" style="--c:${CHART_GOLD}"/>${label}</g>`;
     })
     .join('');
   const last = pts[pts.length - 1];
-  svg.innerHTML = `<defs><linearGradient id="adminChartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="${CHART_GOLD}" stop-opacity=".32"/><stop offset="100%" stop-color="${CHART_GOLD}" stop-opacity="0"/></linearGradient></defs>${grid}<path d="${area}" fill="url(#adminChartFill)"/><path d="${line}" class="chart-line" style="--c:${CHART_GOLD}"/><circle cx="${last.x}" cy="${last.y}" r="4" class="chart-end-dot" style="--c:${CHART_GOLD}"/><text x="${last.x + 9}" y="${last.y + 4}" class="chart-end-label">${data[data.length - 1].count}</text><text x="${W - R + 9}" y="${H - 8}" class="fin-axis">${adminEscape(data[data.length - 1].label)}</text>${hits}`;
+  svg.innerHTML = `<defs><linearGradient id="adminChartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="${CHART_GOLD}" stop-opacity=".32"/><stop offset="100%" stop-color="${CHART_GOLD}" stop-opacity="0"/></linearGradient></defs>${grid}<path d="${area}" fill="url(#adminChartFill)"/><path d="${line}" class="chart-line" style="--c:${CHART_GOLD}"/><circle cx="${last.x}" cy="${last.y}" r="4" class="chart-end-dot" style="--c:${CHART_GOLD}"/><text x="${last.x + 9}" y="${last.y + 4}" class="chart-end-label">${data[data.length - 1].count}</text><text x="${W - 6}" y="${H - 8}" text-anchor="end" class="fin-axis">${adminEscape(data[data.length - 1].label)}</text>${hits}`;
 }
 
 function savourAnalyticsPlatform() {
