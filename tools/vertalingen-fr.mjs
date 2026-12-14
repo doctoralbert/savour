@@ -2199,6 +2199,11 @@ export const stringsFr = {
     'Pas encore d’équipe de cuisine. Crée la première avec ＋ Nouvelle équipe de cuisine.',
   'Savour zet een kopie in het keukenteam. Je eigen recept blijft staan; wijzigingen in het team gelden alleen daar.':
     'Savour met une copie dans l’équipe de cuisine. Ta propre recette reste ; les modifications dans l’équipe ne valent que là.',
+  'Je recept blijft van jou en staat ook in het keukenteam. Pas je het aan, dan verandert het op beide plekken.':
+    'Ta recette reste la tienne et se trouve aussi dans l’équipe de cuisine. Si tu la modifies, elle change aux deux endroits.',
+  '1 recept in het keukenteam gezet': '1 recette ajoutée à l’équipe de cuisine',
+  'recepten in het keukenteam gezet': 'recettes ajoutées à l’équipe de cuisine',
+  'Deze recepten staan al in het keukenteam': 'Ces recettes sont déjà dans l’équipe de cuisine',
   '1 recept als kopie in het keukenteam gezet': '1 recette copiée dans l’équipe de cuisine',
   'recepten als kopie in het keukenteam gezet': 'recettes copiées dans l’équipe de cuisine',
   '1 recept over om te controleren.': 'Il reste 1 recette à vérifier.',

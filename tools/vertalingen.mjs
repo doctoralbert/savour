@@ -6161,6 +6161,30 @@ export const strings = [
     'Savour pone una copia en el equipo de cocina. Tu propia receta se queda; los cambios en el equipo solo valen allí.'
   ],
   [
+    'Je recept blijft van jou en staat ook in het keukenteam. Pas je het aan, dan verandert het op beide plekken.',
+    'Your recipe stays yours and is also in the kitchen team. Change it and it changes in both places.',
+    'Dein Rezept bleibt deins und steht auch im Küchenteam. Änderst du es, ändert es sich an beiden Stellen.',
+    'Tu receta sigue siendo tuya y también está en el equipo de cocina. Si la cambias, cambia en los dos sitios.'
+  ],
+  [
+    '1 recept in het keukenteam gezet',
+    '1 recipe added to the kitchen team',
+    '1 Rezept ins Küchenteam gelegt',
+    '1 receta añadida al equipo de cocina'
+  ],
+  [
+    'recepten in het keukenteam gezet',
+    'recipes added to the kitchen team',
+    'Rezepte ins Küchenteam gelegt',
+    'recetas añadidas al equipo de cocina'
+  ],
+  [
+    'Deze recepten staan al in het keukenteam',
+    'These recipes are already in the kitchen team',
+    'Diese Rezepte sind schon im Küchenteam',
+    'Estas recetas ya están en el equipo de cocina'
+  ],
+  [
     '1 recept als kopie in het keukenteam gezet',
     '1 recipe copied to the kitchen team',
     '1 Rezept als Kopie ins Küchenteam gelegt',

@@ -512,12 +512,25 @@ async function loadSharedRecipes() {
   // categorieën per recept) pas na supabase/2026-12-07-teamrecept-meer-categorieen.sql.
   let withTeamCat = true;
   let withTeamCats = true;
+  let withSource = true;
   for (let i = 0; i < ids.length; i += 100) {
     const teamCols = () => (withTeamCat ? ',team_category' + (withTeamCats ? ',team_categories' : '') : '');
     let { data, error } = await supabaseClient
       .from('recipes')
-      .select((withEditor ? cols + ',updated_by,notes,ingredient_links' : cols) + teamCols())
+      .select(
+        (withEditor ? cols + ',updated_by,notes,ingredient_links' : cols) +
+          teamCols() +
+          (withSource ? ',source_recipe_id' : '')
+      )
       .in('id', ids.slice(i, i + 100));
+    // source_recipe_id bestaat pas na supabase/2026-12-14-keukenteam-gekoppeld.sql.
+    if (error && withSource && /source_recipe_id/.test(error.message || '')) {
+      withSource = false;
+      ({ data, error } = await supabaseClient
+        .from('recipes')
+        .select((withEditor ? cols + ',updated_by,notes,ingredient_links' : cols) + teamCols())
+        .in('id', ids.slice(i, i + 100)));
+    }
     if (error && withTeamCats && /team_categories/.test(error.message || '')) {
       withTeamCats = false;
       ({ data, error } = await supabaseClient
@@ -574,6 +587,8 @@ async function loadSharedRecipes() {
     links: r.ingredient_links || {},
     shared: true,
     teamId: r.team_id || null,
+    // Het eigen recept waaraan dit teamrecept gekoppeld is (zelfde inhoud, past mee aan).
+    sourceId: r.source_recipe_id || null,
     // Categorie binnen het keukenteam (leeg = geen); de teamnaam blijft in category. Een recept kan in meer
     // categorieën staan (teamCategoryList, de eerste is teamCategory); zie recipeTeamCats.
     teamCategory: r.team_category || '',
