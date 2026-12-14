@@ -1,6 +1,5 @@
 // Gratis gereedschap "Recept omrekenen" op de website (tools/site-gereedschap.mjs). Wordt door js/site.js alleen geladen
-// op een pagina met <div class="rs-calc">, samen met js/features/scale.js: dezelfde rekenregels als de app,
-// alleen kilo's en liters nauwkeuriger (exactQty).
+// op een pagina met <div class="rs-calc">, samen met js/features/scale.js: dezelfde rekenregels als de app.
 // Er wordt niets verstuurd of bewaard: de tekst blijft in het venster staan tot de bezoeker de pagina sluit.
 // Wat niet zeker omgerekend kan worden ("naar smaak", een regel zonder hoeveelheid, een tweede gewicht in de regel),
 // blijft letterlijk staan en krijgt een opmerking.
@@ -304,21 +303,6 @@
       var f = factorFromIngredient(line, have);
       return f == null ? NaN : f;
     }
-    // Kilo's en liters tot op de gram en milliliter: de app rondt die af op wat je snel afleest (11,25 kg wordt 11,5 kg).
-    function exactQty(line, f) {
-      var p = parseIngredientAmount(line);
-      if (f === 1 || !p || !p.unit || !/^(mass|volume)$/.test(p.unit.family)) return '';
-      var range = p.value2 != null && isFinite(p.value2);
-      var pick = range
-        ? { value: p.value * f, word: p.unitText }
-        : pickUnit(p.value * f * p.unit.base, p.unit, p.unitText);
-      var info = UNIT_INFO.get(String(pick.word).toLowerCase());
-      if (!info || info.base !== 1000) return '';
-      var fmt = function (v) {
-        return new Intl.NumberFormat(locale, { maximumFractionDigits: 3, useGrouping: false }).format(v);
-      };
-      return fmt(pick.value) + (range ? '-' + fmt(p.value2 * f) : '') + ' ' + pick.word;
-    }
     function scaleOne(line, f) {
       if (recipePartName(line)) return { qty: '', rest: line, head: true, note: '' };
       var r = scaleIngredient(line, f);
@@ -330,7 +314,7 @@
         var more = r.rest.match(/(^|[^\dx×])\s*(\d[\d.,]*)\s*([a-zA-Z]+)\b/);
         if (more && UNIT_INFO.get(more[3].toLowerCase()) && !/^\s*[x×]/i.test(r.rest)) note = t.second;
       }
-      return { qty: (note !== t.asIs && exactQty(line, f)) || r.qty, rest: r.rest, note: note };
+      return { qty: r.qty, rest: r.rest, note: note };
     }
     function update() {
       var list = lines();
