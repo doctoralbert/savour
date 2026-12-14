@@ -102,7 +102,9 @@ Vercel bouwt alleen `main` en de testtak `savour-3` (`vercel.json` → `git.depl
   foto erin zetten en `node tools/keurmerk.mjs` draaien. Waar de site een foto bijsnijdt (bovenaan een pagina, duo's)
   staat hetzelfde keurmerkje als laag erop (`PHOTO_MARK` in `tools/build-seo.mjs`, `.photo-mark` in `css/site.css`). De originelen staan in `beelden-origineel/` (niet online, `.vercelignore`).
   Prompts voor nieuwe sfeerfoto's: `docs/beelden-gemini.md`.
-- Nieuwe pagina's live gezet? Draai daarna `npm run indexnow`: dat meldt alleen nieuwe adressen uit `sitemap.xml` bij Bing aan.
+- Live gezet? Draai daarna `npm run indexnow`: dat meldt nieuwe en gewijzigde adressen uit `sitemap.xml` bij Bing aan (`npm run indexnow -- --kijk` toont ze eerst).
+- Wijzigingsdatum in de sitemap: alleen als de tekst van de pagina zelf verandert (`tools/sitemap-datum.mjs`), niet door menu, footer of "Lees ook".
+- Links tussen artikelen ("Lees ook"), de lijst "Handig in elke keuken" op de startpagina en extra regels onder pagina's: `tools/site-handig.mjs`. Nieuw artikel? Geef het daar een regel en zet het bij twee of drie andere.
 - Savour verwijdert nooit zelf gegevens zonder dat de gebruiker daarom vraagt (zie `js/data/duplicates.js`).
 - Links uit e-mails (bevestigen, wachtwoord herstellen) worden afgehandeld in `readAuthRedirect`/`handleAuthRedirect` (`js/features/auth.js`).
 
