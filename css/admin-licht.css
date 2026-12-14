@@ -740,3 +740,29 @@
   background: #f3efe5;
   color: #7a5617;
 }
+.admin-v3 .home-card.is-gain .home-card-value {
+  color: var(--a-good);
+}
+.admin-v3 .home-action-btns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.admin-v3 .home-action-btns .admin-ghost {
+  padding: 7px 11px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.admin-v3 .home-action-done {
+  color: var(--a-good);
+}
+@media (max-width: 699px) {
+  .admin-v3 .home-actions li {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .admin-v3 .home-action-btns {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+}

@@ -53,7 +53,7 @@ const TOUR = {
 
 export const TOUR_POST = {
   id: 'rondleiding',
-  date: '2026-12-15',
+  date: '2026-12-14',
   rich: true,
   photo: 'blogRondleiding',
   nl: {

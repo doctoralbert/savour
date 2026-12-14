@@ -4,7 +4,7 @@
 // (waar het misgaat): dit artikel is de rekenkant, met een tabel om te bewaren.
 // De omrekeningen in de tabel zijn de vaste waarden waarmee Savour zelf rekent (js/features/scale.js, UNIT_DEFS):
 // tl 5 ml, el 15 ml, cup 240 ml, fl oz 30 ml, oz 28,35 g, lb 453,6 g. Alle receptgetallen zijn rekenvoorbeelden.
-// Live op 14 december 2026 (één artikel per dag; 13 december had al een artikel). Bijgewerkt naar de huidige opmaak:
+// Live op 15 december 2026 (één artikel per dag; 14 december werd het blog over de rondleiding). Bijgewerkt naar de huidige opmaak:
 // "Omrekenen in Savour" nu met stappen (post-steps) en het scherm Omrekenen (assets/app/meer-omrekenen-*.jpg), en
 // klopt met js/features/scale.js (RECIPE_FACTORS ½× 1× 2× 5× 10×, eigen factor, Omrekenen op opbrengst of Ik heb,
 // eigen batchknoppen met Pro of per keukenteam, nette eenheden en breuken).
@@ -17,7 +17,7 @@ const KEY = 'en/blog/recipe-scaling-conversion-chart';
 
 export const SCALE_POST = {
   id: 'omrekenen',
-  date: '2026-12-14',
+  date: '2026-12-15',
   photo: 'gidsOmrekenen',
   rich: true,
   nl: {

@@ -172,8 +172,8 @@ KLADJE_REAL.fr = KLADJE_FR;
 
 // Nieuwste blogartikelen eerst.
 POSTS.unshift(
-  TOUR_POST,
   SCALE_POST,
+  TOUR_POST,
   WERKVLOER_POST,
   PRICE_POST,
   ALLERGEN_RULES_POST,
