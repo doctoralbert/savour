@@ -1,4 +1,4 @@
-// Gratis foodcost calculator op de website (blog "Gratis foodcost calculator", 2026-11-24). Wordt door js/site.js
+// Gratis foodcost calculator op de website (eigen pagina, tools/site-gereedschap.mjs). Wordt door js/site.js
 // alleen geladen op een pagina met <div class="fc-calc">. Eenvoudig en los van de app: niets wordt opgeslagen behalve
 // in deze browser (localStorage). De uitgebreide calculator in Savour (vanuit recepten, prijslijsten van leveranciers)
 // is een apart project (docs/opdracht-foodcost-calculator.md).

@@ -974,7 +974,7 @@
     });
   }
 
-  // Gratis foodcost calculator (blog): het script alleen laden op een pagina met de calculator, met dezelfde versie
+  // Gratis foodcost calculator (tools/site-gereedschap.mjs): het script alleen laden op een pagina met de calculator, met dezelfde versie
   // als dit bestand (?v=...), zodat de browser altijd de juiste haalt.
   function setupFoodcostCalc() {
     if (!document.querySelector('.fc-calc') || window.__svFcLoaded) return;
@@ -987,8 +987,23 @@
     document.head.appendChild(s);
   }
 
+  // Gratis gereedschap "Recept omrekenen": eerst de rekenregels van de app, dan het gereedschap zelf.
+  function setupRecipeConverter() {
+    if (!document.querySelector('.rs-calc') || window.__svRsLoaded) return;
+    window.__svRsLoaded = true;
+    var me = document.querySelector('script[src*="/js/site.js"]');
+    var v = me && (me.getAttribute('src').match(/\?v=[^"&]*/) || [''])[0];
+    ['/js/features/scale.js', '/js/recept-omrekenen.js'].forEach(function (src) {
+      var s = document.createElement('script');
+      s.src = src + (v || '');
+      s.async = false;
+      document.head.appendChild(s);
+    });
+  }
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', setupFoodcostCalc);
+    document.addEventListener('DOMContentLoaded', setupRecipeConverter);
     document.addEventListener('DOMContentLoaded', setupLightbox);
     document.addEventListener('DOMContentLoaded', setupScrollTop);
     document.addEventListener('DOMContentLoaded', setup);
@@ -997,6 +1012,7 @@
     document.addEventListener('DOMContentLoaded', setupIngredientList);
   } else {
     setupFoodcostCalc();
+    setupRecipeConverter();
     setupLightbox();
     setupScrollTop();
     setup();
