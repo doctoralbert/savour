@@ -1,3 +1,4 @@
+import { TOOLS } from './site-gereedschap.mjs';
 // Links tussen de artikelen en vanaf de startpagina. Google bezoekt vooral pagina's waar andere pagina's naar verwijzen:
 // in december 2026 waren 35 nieuwere pagina's nog nooit bezocht, omdat bijna niets ernaar linkte (docs/plan-seo-geo-december-2026.md).
 
@@ -47,12 +48,11 @@ export const READ_NEXT = {
   structure: ['folders', 'messy', 'rezepturblatt']
 };
 
-// Startpagina: naslag en gereedschap dat ook zonder account werkt. Per taal de kop, daarna [post-id, naam, korte uitleg].
+// Startpagina: naslag die ook zonder account werkt; het gratis gereedschap (tools/site-gereedschap.mjs) staat erboven. Per taal de kop, daarna [post-id, naam, korte uitleg].
 export const HOME_HANDY = {
   nl: {
     title: 'Handig in elke keuken',
     items: [
-      ['verkoopprijs', 'Foodcost-calculator', 'Reken kostprijs, verkoopprijs en marge per bord uit. Gratis, zonder account.'],
       ['rezepturblatt', 'Receptuurblad', 'Wat erop hoort, met een leeg voorbeeld om over te nemen.'],
       ['allergenregels', 'Allergenenregels', 'De 14 allergenen en wat de wet vraagt in Nederland en België.'],
       ['kerntemperaturen', 'Kerntemperaturen', 'Vlees, gevogelte, vis en schaaldieren in één overzicht.'],
@@ -62,7 +62,6 @@ export const HOME_HANDY = {
   en: {
     title: 'Handy in any kitchen',
     items: [
-      ['verkoopprijs', 'Food cost calculator', 'Work out cost, menu price and margin per plate. Free, no account.'],
       ['rezepturblatt', 'Recipe card template', 'What belongs on it, with a blank template to copy.'],
       ['allergenregels', 'Allergen rules', 'The 14 allergens and what the law asks in the UK and EU.'],
       ['kerntemperaturen', 'Core temperatures', 'Meat, poultry, fish and shellfish at a glance.'],
@@ -72,7 +71,6 @@ export const HOME_HANDY = {
   de: {
     title: 'Praktisch für jede Küche',
     items: [
-      ['verkoopprijs', 'Wareneinsatz-Rechner', 'Kosten, Verkaufspreis und Rohertrag pro Teller berechnen. Kostenlos, ohne Konto.'],
       ['rezepturblatt', 'Rezepturblatt', 'Was darauf gehört, mit leerer Vorlage zum Übernehmen.'],
       ['allergenregels', 'Allergenkennzeichnung', 'Die 14 Allergene und die Regeln in DE, AT und CH.'],
       ['kerntemperaturen', 'Kerntemperaturen', 'Fleisch, Geflügel, Fisch und Meeresfrüchte auf einen Blick.'],
@@ -82,7 +80,6 @@ export const HOME_HANDY = {
   es: {
     title: 'Útil en cualquier cocina',
     items: [
-      ['verkoopprijs', 'Calculadora de food cost', 'Calcula el coste, el precio de venta y el margen por plato. Gratis, sin cuenta.'],
       ['rezepturblatt', 'Hoja de receta', 'Qué debe llevar, con una plantilla en blanco para copiar.'],
       ['allergenregels', 'Normativa de alérgenos', 'Los 14 alérgenos y lo que exige la ley en España.'],
       ['kerntemperaturen', 'Temperaturas internas', 'Carne, aves, pescado y marisco en un solo vistazo.'],
@@ -92,7 +89,6 @@ export const HOME_HANDY = {
   fr: {
     title: 'Utile dans toutes les cuisines',
     items: [
-      ['verkoopprijs', 'Calculateur de food cost', 'Calcule le coût, le prix de vente et la marge par assiette. Gratuit, sans compte.'],
       ['rezepturblatt', 'Fiche recette', 'Ce qu’elle doit contenir, avec un modèle vierge à reprendre.'],
       ['allergenregels', 'Règles sur les allergènes', 'Les 14 allergènes et ce que demande la loi en France, en Belgique et en Suisse.'],
       ['kerntemperaturen', 'Températures à cœur', 'Viande, volaille, poisson et fruits de mer en un coup d’œil.'],
@@ -110,7 +106,7 @@ const MEP_GUIDE = {
   es: ['es/manual-listas-mep', 'Manual de listas MEP', 'Paso a paso: crear una lista, marcarla e imprimirla.'],
   fr: ['fr/manuel-listes-mep', 'Manuel des listes MEP', 'Pas à pas : créer une liste, la cocher et l’imprimer.']
 };
-const ALLERGEN_LIST = {
+export const ALLERGEN_LIST = {
   nl: ['ingredientenlijst-allergenen', 'Ingrediëntenlijst met allergenen', 'Zoek een ingrediënt op en zie welke allergenen erin zitten.'],
   en: ['en/ingredient-list-allergens', 'Ingredient list with allergens', 'Look up an ingredient and see which allergens it contains.'],
   de: ['de/zutatenliste-allergene', 'Zutatenliste mit Allergenen', 'Zutat nachschlagen und sehen, welche Allergene sie enthält.'],
@@ -124,7 +120,8 @@ const PAPRIKA = {
   es: ['es/alternativa-a-paprika', 'Alternativa a Paprika', 'Paprika y Savour lado a lado, para quien trabaja en una cocina profesional.'],
   fr: ['fr/alternative-a-paprika', 'Alternative à Paprika', 'Paprika et Savour côte à côte, pour qui travaille en cuisine professionnelle.']
 };
-export const PAGE_MORE = { mep: MEP_GUIDE, allergens: ALLERGEN_LIST, digitise: PAPRIKA };
+const tool = id => Object.fromEntries(['nl', 'en', 'de', 'es', 'fr'].map(l => { const x = TOOLS.find(q => q.id === id)[l]; return [l, [x.slug, x.menu, x.short]]; }));
+export const PAGE_MORE = { scale: tool('omrekenen'), mep: MEP_GUIDE, allergens: ALLERGEN_LIST, digitise: PAPRIKA };
 export const POST_MORE = {
   allergenregels: ALLERGEN_LIST,
   allergenen: ALLERGEN_LIST,

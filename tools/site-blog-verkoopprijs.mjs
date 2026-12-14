@@ -1,10 +1,11 @@
-// Blog: gratis foodcost calculator (gepland voor 2026-11-24), in vijf talen, met de calculator uit js/foodcost-calc.js
-// bovenaan. Eerst gepland als "Verkoopprijs berekenen"; op verzoek van de eigenaar een gratis calculator geworden.
-// Aanvulling op "Foodcost berekenen" (formules en opbrengst staan daar): dit artikel gaat over prijzen, marge in euro's
-// en wanneer je opnieuw rekent. Geïnspireerd door de onderwerpen van de foodcost-calculator van Apicbase, in eigen
-// woorden en eigen voorbeelden; geen cijfers van hen overgenomen. Alle bedragen zijn rekenvoorbeelden, geen gemiddelden.
+// Blog: verkoopprijs berekenen (2026-11-24), in vijf talen. Was tot 14 december 2026 "Gratis foodcost calculator", met de
+// calculator bovenaan. Die heeft nu een eigen pagina (tools/site-gereedschap.mjs); dit artikel gaat over de prijs op de
+// kaart en verwijst bovenaan naar de calculator (POST_TOOL). De adressen zijn hetzelfde gebleven.
+// Aanvulling op "Foodcost berekenen" (formules en opbrengst staan daar). Geïnspireerd door de onderwerpen van de
+// foodcost-calculator van Apicbase, in eigen woorden en met eigen voorbeelden; geen cijfers van hen overgenomen.
 // Btw alleen voor Nederland (9% op eten); in de andere talen "de btw van je land" (niet nagekeken per land).
-// Savour heeft de foodcost calculator nog niet: alleen verwijzen naar het artikel "binnenkort".
+// Alle bedragen zijn rekenvoorbeelden. Savour rekent nog geen foodcost vanuit recepten: alleen verwijzen naar het
+// artikel "binnenkort".
 
 const KEY = 'en/blog/free-food-cost-calculator';
 
@@ -18,14 +19,12 @@ export const PRICE_POST = {
   rich: true,
   nl: {
     slug: 'blog/gratis-foodcost-calculator',
-    title: "Gratis foodcost calculator: kostprijs en verkoopprijs per gerecht",
-    desc: "Gratis foodcost calculator voor de horeca: reken de kostprijs per portie uit met opbrengst, kies je doel-foodcost en zie direct de adviesprijs, je foodcost en de marge per bord. Zonder account.",
-    h1: "Gratis foodcost calculator: kostprijs, foodcost en verkoopprijs",
-    lead: "Vul je ingrediënten in en zie meteen wat een portie kost, welke prijs bij je doel past en wat je per bord overhoudt. Gratis en zonder account. Daaronder lees je hoe je de uitkomst gebruikt.",
-    brief: ["De calculator rekent met de opbrengst: wat je wegsnijdt, betaal je ook.","Kies je doel-foodcost en zie de adviesprijs zonder en met btw.","Vul je eigen kaartprijs in en zie je foodcost en de marge per bord in euro’s."],
+    title: "Verkoopprijs berekenen: van kostprijs naar menuprijs",
+    desc: "Zo bereken je de verkoopprijs van een gerecht: de bordkost gedeeld door je doel-foodcost, dan btw en afronden. Met rekenvoorbeeld, marge per bord en wanneer je opnieuw rekent.",
+    h1: "Verkoopprijs berekenen: van kostprijs naar menuprijs",
+    lead: "Je weet wat een bord kost. Maar wat vraag je ervoor? Zo kom je van de kostprijs bij een prijs op je kaart, en zie je wat je per bord overhoudt.",
+    brief: ["Verkoopprijs zonder btw = bordkost ÷ doel-foodcost.", "Reken altijd zonder btw en tel die er pas daarna bij.", "Kijk naar de marge in euro’s, niet alleen naar het percentage."],
     sections: [
-      ["De calculator", "Begin met een gerecht en het aantal porties. Weet je niet waar je moet beginnen? Kies Voorbeeld laden.", { calculator: 'foodcost', noscript: "Zet JavaScript aan om de calculator te gebruiken." }],
-      ["Zo gebruik je hem", "In vier stappen van inkoopprijs naar kaartprijs.", { steps: [["Ingrediënten","Per ingrediënt de hoeveelheid per recept, de inkoopprijs en waar die prijs voor geldt (per kilo, liter of stuk)."],["Opbrengst","Het deel dat overblijft na schoonmaken of uitbenen. Haal je 850 gram uit een kilo, vul dan 85 in."],["Porties","Voor hoeveel porties het recept is. De calculator deelt de kosten daardoor."],["Doel en prijs","Schuif je doel-foodcost en lees de adviesprijs af, of vul je eigen kaartprijs in voor je foodcost en marge."]] }],
       [
         'Eerst de bordkost',
         'Alles begint bij wat één portie kost: elk ingrediënt met zijn hoeveelheid, de inkoopprijs en de opbrengst na schoonmaken, opgeteld. Hoe je dat precies uitrekent, met een volledig voorbeeld, staat in [Foodcost berekenen](/blog/foodcost-berekenen). Hier gaan we verder waar dat artikel ophoudt: wat vraag je voor dat bord?'
@@ -79,7 +78,7 @@ export const PRICE_POST = {
       ],
       [
         'Zo helpt Savour',
-        'Een goede prijs begint bij een recept dat klopt: vaste hoeveelheden, een vaste opbrengst en de juiste portie. Dat is wat Savour vandaag doet, met [standaardrecepturen](/blog/standaardrecepturen-in-de-keuken) die je omrekent naar elke hoeveelheid. Deze gratis calculator rekent één gerecht tegelijk. In Savour komt een uitgebreide foodcost calculator die rekent vanuit je eigen recepten, met de prijslijst van je leverancier en je eigen korting, door basisrecepten heen: [lees wat er komt](/blog/foodcost-calculator).'
+        'Een goede prijs begint bij een recept dat klopt: vaste hoeveelheden, een vaste opbrengst en de juiste portie. Dat is wat Savour vandaag doet, met [standaardrecepturen](/blog/standaardrecepturen-in-de-keuken) die je omrekent naar elke hoeveelheid. De [gratis foodcost-calculator](/foodcost-calculator) rekent één gerecht tegelijk. In Savour komt een uitgebreide foodcost calculator die rekent vanuit je eigen recepten, met de prijslijst van je leverancier en je eigen korting, door basisrecepten heen: [lees wat er komt](/blog/foodcost-calculator).'
       ],
       [
         'Veelgestelde vragen',
@@ -98,14 +97,12 @@ export const PRICE_POST = {
   },
   en: {
     slug: KEY,
-    title: "Free food cost calculator: plate cost and menu price per dish",
-    desc: "Free food cost calculator for restaurants: work out the cost per portion with yield, choose your target food cost and see the suggested price, your food cost and the margin per plate. No account needed.",
-    h1: "Free food cost calculator: plate cost, food cost and menu price",
-    lead: "Enter your ingredients and see right away what a portion costs, which price fits your target and what you keep per plate. Free, no account. Below you read how to use the result.",
-    brief: ["The calculator works with yield: what you trim, you pay for too.","Choose your target food cost and see the suggested price before and with tax.","Enter your own menu price and see your food cost and the margin per plate in money."],
+    title: "Menu pricing: from plate cost to menu price",
+    desc: "How to price a dish: divide the plate cost by your target food cost, then add tax and round. With a worked example, margin per plate and when to recalculate.",
+    h1: "Menu pricing: from plate cost to menu price",
+    lead: "You know what a plate costs. But what do you charge for it? This is how you get from cost to a price on your menu, and see what you keep per plate.",
+    brief: ["Price before tax = plate cost ÷ target food cost.", "Always calculate without tax and add it afterwards.", "Look at the margin in money, not only at the percentage."],
     sections: [
-      ["The calculator", "Start with a dish and the number of portions. Not sure where to start? Choose Load example.", { calculator: 'foodcost', noscript: "Turn on JavaScript to use the calculator." }],
-      ["How to use it", "From purchase price to menu price in four steps.", { steps: [["Ingredients","Per ingredient the quantity in the recipe, the purchase price and what that price is for (per kilo, litre or piece)."],["Yield","The share left after trimming or boning. If you get 850 grams from a kilo, enter 85."],["Portions","How many portions the recipe makes. The calculator divides the cost by it."],["Target and price","Slide your target food cost and read the suggested price, or enter your own menu price for your food cost and margin."]] }],
       [
         'Start with the plate cost',
         'It all starts with what one portion costs: every ingredient with its quantity, the purchase price and the yield after trimming, added up. How to work that out, with a full example, is in [How to calculate food cost](/en/blog/how-to-calculate-food-cost). Here we carry on where that article stops: what do you charge for that plate?'
@@ -159,7 +156,7 @@ export const PRICE_POST = {
       ],
       [
         'How Savour helps',
-        'A good price starts with a recipe that is right: fixed quantities, a fixed yield and the right portion. That is what Savour does today, with [standardised recipes](/en/blog/standardised-recipes) you scale to any quantity. This free calculator works out one dish at a time. Savour is getting a full food cost calculator that works from your own recipes, with your supplier’s price list and your own discount, through base recipes: [read what is coming](/en/blog/food-cost-calculator).'
+        'A good price starts with a recipe that is right: fixed quantities, a fixed yield and the right portion. That is what Savour does today, with [standardised recipes](/en/blog/standardised-recipes) you scale to any quantity. The [free food cost calculator](/en/food-cost-calculator) works out one dish at a time. Savour is getting a full food cost calculator that works from your own recipes, with your supplier’s price list and your own discount, through base recipes: [read what is coming](/en/blog/food-cost-calculator).'
       ],
       [
         'Frequently asked questions',
@@ -181,14 +178,12 @@ export const PRICE_POST = {
 export const PRICE_POST_DE = {
   [KEY]: {
     slug: 'de/blog/wareneinsatz-rechner-kostenlos',
-    title: "Kostenloser Wareneinsatz-Rechner: Kosten und Verkaufspreis pro Gericht",
-    desc: "Kostenloser Wareneinsatz-Rechner für die Gastronomie: Kosten pro Portion mit Ausbeute berechnen, Ziel-Wareneinsatz wählen und sofort Preisvorschlag, Wareneinsatz und Rohertrag pro Teller sehen. Ohne Konto.",
-    h1: "Kostenloser Wareneinsatz-Rechner: Kosten, Wareneinsatz und Verkaufspreis",
-    lead: "Trag deine Zutaten ein und sieh sofort, was eine Portion kostet, welcher Preis zu deinem Ziel passt und was pro Teller übrig bleibt. Kostenlos und ohne Konto. Darunter liest du, wie du das Ergebnis nutzt.",
-    brief: ["Der Rechner rechnet mit der Ausbeute: Was du wegschneidest, bezahlst du auch.","Wähle deinen Ziel-Wareneinsatz und sieh den Preisvorschlag netto und brutto.","Trag deinen eigenen Kartenpreis ein und sieh deinen Wareneinsatz und den Rohertrag pro Teller in Euro."],
+    title: "Verkaufspreis berechnen: vom Wareneinsatz zum Kartenpreis",
+    desc: "So berechnest du den Verkaufspreis eines Gerichts: Kosten pro Teller durch den Ziel-Wareneinsatz, dann Mehrwertsteuer und Runden. Mit Rechenbeispiel und Rohertrag pro Teller.",
+    h1: "Verkaufspreis berechnen: vom Wareneinsatz zum Kartenpreis",
+    lead: "Du weißt, was ein Teller kostet. Aber was verlangst du dafür? So kommst du von den Kosten zum Preis auf der Karte und siehst, was pro Teller übrig bleibt.",
+    brief: ["Netto-Verkaufspreis = Kosten pro Teller ÷ Ziel-Wareneinsatz.", "Rechne immer netto und schlag die Mehrwertsteuer erst danach auf.", "Schau auf den Rohertrag in Euro, nicht nur auf den Prozentsatz."],
     sections: [
-      ["Der Rechner", "Beginne mit einem Gericht und der Zahl der Portionen. Unsicher, wo du anfangen sollst? Wähle Beispiel laden.", { calculator: 'foodcost', noscript: "Aktiviere JavaScript, um den Rechner zu nutzen." }],
-      ["So nutzt du ihn", "In vier Schritten vom Einkaufspreis zum Kartenpreis.", { steps: [["Zutaten","Pro Zutat die Menge in der Rezeptur, den Einkaufspreis und wofür dieser Preis gilt (pro Kilo, Liter oder Stück)."],["Ausbeute","Der Teil, der nach dem Putzen oder Auslösen übrig bleibt. Bekommst du 850 Gramm aus einem Kilo, trag 85 ein."],["Portionen","Für wie viele Portionen die Rezeptur ist. Der Rechner teilt die Kosten dadurch."],["Ziel und Preis","Schiebe deinen Ziel-Wareneinsatz und lies den Preisvorschlag ab, oder trag deinen eigenen Kartenpreis für Wareneinsatz und Rohertrag ein."]] }],
       [
         'Zuerst der Wareneinsatz pro Teller',
         'Alles beginnt mit dem, was eine Portion kostet: jede Zutat mit Menge, Einkaufspreis und Ausbeute nach dem Putzen, zusammengezählt. Wie du das genau berechnest, mit einem vollständigen Beispiel, steht in [Wareneinsatz berechnen](/de/blog/wareneinsatz-berechnen). Hier geht es dort weiter, wo dieser Artikel aufhört: Was verlangst du für den Teller?'
@@ -242,7 +237,7 @@ export const PRICE_POST_DE = {
       ],
       [
         'So hilft Savour',
-        'Ein guter Preis beginnt mit einer Rezeptur, die stimmt: feste Mengen, feste Ausbeute und die richtige Portion. Das macht Savour heute, mit [Standardrezepturen](/de/blog/standardrezepturen-gastronomie), die du auf jede Menge hochrechnest, und der [Rezepturverwaltung](/de/rezepturverwaltung). Dieser kostenlose Rechner rechnet ein Gericht nach dem anderen. In Savour kommt ein umfassender Wareneinsatz-Rechner, der aus deinen eigenen Rezepturen rechnet, mit der Preisliste deines Lieferanten und deinem eigenen Rabatt, auch über Grundrezepte: [lies, was kommt](/de/blog/wareneinsatz-rechner).'
+        'Ein guter Preis beginnt mit einer Rezeptur, die stimmt: feste Mengen, feste Ausbeute und die richtige Portion. Das macht Savour heute, mit [Standardrezepturen](/de/blog/standardrezepturen-gastronomie), die du auf jede Menge hochrechnest, und der [Rezepturverwaltung](/de/rezepturverwaltung). Der [kostenlose Wareneinsatz-Rechner](/de/wareneinsatz-rechner) rechnet ein Gericht nach dem anderen. In Savour kommt ein umfassender Wareneinsatz-Rechner, der aus deinen eigenen Rezepturen rechnet, mit der Preisliste deines Lieferanten und deinem eigenen Rabatt, auch über Grundrezepte: [lies, was kommt](/de/blog/wareneinsatz-rechner).'
       ],
       [
         'Häufige Fragen',
@@ -264,14 +259,12 @@ export const PRICE_POST_DE = {
 export const PRICE_POST_ES = {
   [KEY]: {
     slug: 'es/blog/calculadora-food-cost-gratis',
-    title: "Calculadora de food cost gratis: coste y precio de venta por plato",
-    desc: "Calculadora de food cost gratis para hostelería: calcula el coste por ración con rendimiento, elige tu food cost objetivo y ve al instante el precio sugerido, tu food cost y el margen por plato. Sin cuenta.",
-    h1: "Calculadora de food cost gratis: coste, food cost y precio de venta",
-    lead: "Introduce tus ingredientes y ve al momento lo que cuesta una ración, qué precio encaja con tu objetivo y cuánto te queda por plato. Gratis y sin cuenta. Debajo lees cómo usar el resultado.",
-    brief: ["La calculadora tiene en cuenta el rendimiento: lo que recortas, también lo pagas.","Elige tu food cost objetivo y ve el precio sugerido sin y con IVA.","Introduce tu propio precio de carta y ve tu food cost y el margen por plato en euros."],
+    title: "Calcular el precio de venta: del coste al precio de carta",
+    desc: "Cómo calcular el precio de venta de un plato: el coste por ración entre tu food cost objetivo, luego el IVA y el redondeo. Con ejemplo, margen por plato y cuándo recalcular.",
+    h1: "Calcular el precio de venta: del coste al precio de carta",
+    lead: "Sabes lo que cuesta un plato. Pero ¿cuánto cobras por él? Así pasas del coste al precio de tu carta y ves cuánto te queda por plato.",
+    brief: ["Precio sin IVA = coste por ración ÷ food cost objetivo.", "Calcula siempre sin IVA y súmalo después.", "Mira el margen en euros, no solo el porcentaje."],
     sections: [
-      ["La calculadora", "Empieza con un plato y el número de raciones. ¿No sabes por dónde empezar? Elige Cargar ejemplo.", { calculator: 'foodcost', noscript: "Activa JavaScript para usar la calculadora." }],
-      ["Cómo se usa", "Del precio de compra al precio de carta en cuatro pasos.", { steps: [["Ingredientes","Por ingrediente, la cantidad en la receta, el precio de compra y a qué se refiere ese precio (por kilo, litro o unidad)."],["Rendimiento","La parte que queda después de limpiar o deshuesar. Si sacas 850 gramos de un kilo, introduce 85."],["Raciones","Cuántas raciones da la receta. La calculadora divide el coste entre ellas."],["Objetivo y precio","Mueve tu food cost objetivo y lee el precio sugerido, o introduce tu propio precio de carta para ver tu food cost y margen."]] }],
       [
         'Primero el coste por ración',
         'Todo empieza por lo que cuesta una ración: cada ingrediente con su cantidad, su precio de compra y el rendimiento después de limpiar, sumados. Cómo se calcula, con un ejemplo completo, está en [Cómo calcular el food cost](/es/blog/como-calcular-food-cost). Aquí seguimos donde termina ese artículo: ¿cuánto cobras por ese plato?'
@@ -325,7 +318,7 @@ export const PRICE_POST_ES = {
       ],
       [
         'Cómo ayuda Savour',
-        'Un buen precio empieza con una receta correcta: cantidades fijas, un rendimiento fijo y la ración adecuada. Eso es lo que hace Savour hoy, con [fichas técnicas](/es/blog/fichas-tecnicas-de-cocina) que escalas a cualquier cantidad. Esta calculadora gratuita calcula un plato cada vez. Savour tendrá una calculadora de food cost completa que calcula a partir de tus propias recetas, con la lista de precios de tu proveedor y tu propio descuento, también a través de las elaboraciones base: [lee lo que viene](/es/blog/calculadora-food-cost).'
+        'Un buen precio empieza con una receta correcta: cantidades fijas, un rendimiento fijo y la ración adecuada. Eso es lo que hace Savour hoy, con [fichas técnicas](/es/blog/fichas-tecnicas-de-cocina) que escalas a cualquier cantidad. La [calculadora de food cost gratis](/es/calculadora-food-cost) calcula un plato cada vez. Savour tendrá una calculadora de food cost completa que calcula a partir de tus propias recetas, con la lista de precios de tu proveedor y tu propio descuento, también a través de las elaboraciones base: [lee lo que viene](/es/blog/calculadora-food-cost).'
       ],
       [
         'Preguntas frecuentes',
@@ -347,14 +340,12 @@ export const PRICE_POST_ES = {
 export const PRICE_POST_FR = {
   [KEY]: {
     slug: 'fr/blog/calculateur-food-cost-gratuit',
-    title: "Calculateur de food cost gratuit : coût et prix de vente par plat",
-    desc: "Calculateur de food cost gratuit pour la restauration : calcule le coût matière par portion avec le rendement, choisis ton food cost cible et vois aussitôt le prix conseillé, ton food cost et la marge par assiette. Sans compte.",
-    h1: "Calculateur de food cost gratuit : coût matière, food cost et prix de vente",
-    lead: "Saisis tes ingrédients et vois aussitôt ce que coûte une portion, quel prix correspond à ton objectif et ce qu’il te reste par assiette. Gratuit et sans compte. En dessous, tu lis comment utiliser le résultat.",
-    brief: ["Le calculateur tient compte du rendement : ce que tu pares, tu le paies aussi.","Choisis ton food cost cible et vois le prix conseillé HT et TTC.","Saisis ton propre prix carte et vois ton food cost et la marge par assiette en euros."],
+    title: "Calculer le prix de vente : du coût matière au prix carte",
+    desc: "Comment calculer le prix de vente d’un plat : le coût par portion divisé par ton food cost cible, puis la TVA et l’arrondi. Avec un exemple, la marge par assiette et quand recalculer.",
+    h1: "Calculer le prix de vente : du coût matière au prix carte",
+    lead: "Tu sais ce que coûte une assiette. Mais combien la vends-tu ? Voici comment passer du coût au prix sur ta carte, et voir ce qu’il te reste par assiette.",
+    brief: ["Prix HT = coût matière par portion ÷ food cost cible.", "Calcule toujours hors taxes et ajoute la TVA ensuite.", "Regarde la marge en euros, pas seulement le pourcentage."],
     sections: [
-      ["Le calculateur", "Commence par un plat et le nombre de portions. Tu ne sais pas par où commencer ? Choisis Charger l’exemple.", { calculator: 'foodcost', noscript: "Active JavaScript pour utiliser le calculateur." }],
-      ["Comment l’utiliser", "Du prix d’achat au prix carte en quatre étapes.", { steps: [["Ingrédients","Pour chaque ingrédient, la quantité dans la recette, le prix d’achat et l’unité de ce prix (au kilo, au litre ou à la pièce)."],["Rendement","La part qui reste après parage ou désossage. Si tu obtiens 850 grammes d’un kilo, saisis 85."],["Portions","Le nombre de portions de la recette. Le calculateur divise le coût par ce nombre."],["Objectif et prix","Fais glisser ton food cost cible et lis le prix conseillé, ou saisis ton propre prix carte pour ton food cost et ta marge."]] }],
       [
         'D’abord le coût matière',
         'Tout commence par ce que coûte une portion : chaque ingrédient avec sa quantité, son prix d’achat et le rendement après parage, additionnés. Comment le calculer, avec un exemple complet : [Calculer le food cost](/fr/blog/calculer-food-cost). Ici, on reprend là où cet article s’arrête : combien demandes-tu pour cette assiette ?'
@@ -408,7 +399,7 @@ export const PRICE_POST_FR = {
       ],
       [
         'Comment Savour aide',
-        'Un bon prix commence par une recette juste : des quantités fixes, un rendement fixe et la bonne portion. C’est ce que fait Savour aujourd’hui, avec des [fiches techniques](/fr/blog/fiches-techniques-cuisine) que tu adaptes à toute quantité. Ce calculateur gratuit calcule un plat à la fois. Savour aura un calculateur de food cost complet qui part de tes propres recettes, avec la liste de prix de ton fournisseur et ta propre remise, y compris les préparations de base : [découvre ce qui arrive](/fr/blog/calculateur-food-cost).'
+        'Un bon prix commence par une recette juste : des quantités fixes, un rendement fixe et la bonne portion. C’est ce que fait Savour aujourd’hui, avec des [fiches techniques](/fr/blog/fiches-techniques-cuisine) que tu adaptes à toute quantité. Le [calculateur de food cost gratuit](/fr/calculateur-food-cost) calcule un plat à la fois. Savour aura un calculateur de food cost complet qui part de tes propres recettes, avec la liste de prix de ton fournisseur et ta propre remise, y compris les préparations de base : [découvre ce qui arrive](/fr/blog/calculateur-food-cost).'
       ],
       [
         'Questions fréquentes',

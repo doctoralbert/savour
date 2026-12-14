@@ -9,7 +9,7 @@ import vm from 'node:vm';
 import { strings, patterns } from './vertalingen.mjs';
 import { maakPaginas as maakRondleiding } from './rondleiding/paginas.mjs';
 import { pagePrint } from './sitemap-datum.mjs';
-import { READ_NEXT, HOME_HANDY, PAGE_MORE, POST_MORE } from './site-handig.mjs';
+import { READ_NEXT, HOME_HANDY, PAGE_MORE, POST_MORE, ALLERGEN_LIST } from './site-handig.mjs';
 import { UI, KLADJE, FEATURES, AUDIENCES, STORY, HOME, POSTS } from './site-content.mjs';
 import { EXTRA_LANGS } from './site-content-extra.mjs';
 import { KLADJE_REAL } from './site-kladje.mjs';
@@ -84,6 +84,7 @@ import { TOUR_POST, TOUR_POST_DE, TOUR_POST_ES, TOUR_POST_FR } from './site-blog
 import { PAPRIKA_PAGE } from './site-paprika.mjs';
 import { PAPRIKA_POST, PAPRIKA_POST_DE, PAPRIKA_POST_ES, PAPRIKA_POST_FR } from './site-blog-paprika.mjs';
 import { IJS_POST, IJS_POST_DE, IJS_POST_ES, IJS_POST_FR } from './site-blog-ijs.mjs';
+import { TOOLS, TOOLS_TITLE, POST_TOOL } from './site-gereedschap.mjs';
 import { REZEPTUR_PAGE } from './site-rezeptur.mjs';
 import { PAGE_RICH } from './site-page-rich.mjs';
 import { HOME_NEXT } from './site-home.mjs';
@@ -570,6 +571,13 @@ for (const [slug, langs] of Object.entries(BLOG_RICH)) {
     if (r.add) t.sections.push(...r.add);
   }
 }
+// Verwijzing naar het gratis gereedschap (tools/site-gereedschap.mjs), onder de eerste sectie van het artikel.
+for (const [id, tool] of Object.entries(POST_TOOL)) {
+  const p = POSTS.find(q => q.id === id);
+  if (!p) continue; // nog ingepland
+  const x = TOOLS.find(q => q.id === tool);
+  for (const lang of LANGS) p[lang].sections[0].push({ see: [x[lang].menu, `/${x[lang].slug}`, x[lang].short] });
+}
 // Wat Savour nu ook kan (tools/site-blog-nu.mjs): één sectie achteraan, na de uitgebreide opmaak.
 for (const [slug, langs] of Object.entries(BLOG_NU)) {
   const p = richNeed(
@@ -998,7 +1006,7 @@ function footer(lang, alt, inApp) {
 <div class="site-foot-top">
 <div class="site-foot-brand"><span translate="no">SAVOUR</span><p>${esc(u.footerTag)} ${esc(u.madeBy || (lang === 'nl' ? 'Gemaakt door chefs, voor chefs.' : 'Made by chefs, for chefs.'))}</p><div class="site-foot-btns"><a class="site-btn" href="${q}?auth=signup" data-auth="signup">${u.start}</a><a class="site-btn site-foot-tour" href="${TOUR_CTA[lang].path}">${esc(TOUR_CTA[lang].foot)}</a></div></div>
 <div><h4>${u.footerCols.features}</h4><ul>${FEATURES.map(f => li(href(f[lang].slug), f[lang].menu)).join('')}${REZEPTUR_PAGE[lang] ? li(href(REZEPTUR_PAGE[lang].slug), REZEPTUR_PAGE[lang].crumb) : ''}</ul></div>
-<div><h4>${u.footerCols.audience}</h4><ul>${AUDIENCES.map(a => li(href(a[lang].slug), a[lang].menu)).join('')}</ul></div>
+<div><h4>${u.footerCols.audience}</h4><ul>${AUDIENCES.map(a => li(href(a[lang].slug), a[lang].menu)).join('')}</ul><h4 class="is-second">${TOOLS_TITLE[lang]}</h4><ul>${TOOLS.map(x => li(href(x[lang].slug), x[lang].menu)).join('')}</ul></div>
 <div><h4>${u.footerCols.company}</h4><ul>${li(href(STORY[lang].slug), u.about)}${li(href(legacy('pro')[lang]), u.pricing)}${li(href(blogSlug[lang]), u.blog)}${li(href(legacy('contact')[lang]), u.contact)}${li(guideHref(lang, RELEASES_PAGE), GUIDE_UI[lang].releases)}</ul></div>
 <div><h4>${u.footerCols.help}</h4><ul>${li(href(legacy('faq')[lang]), u.faq)}${GUIDE_HOME[lang] ? '' : li(href(legacy('guide')[lang]), u.guide)}${li(guideHref(lang, GUIDE_HOME), GUIDE_UI[lang].footer)}${li(href(APP_PAGE[lang].slug), APP_PAGE[lang].menu)}${li(`${q}?info=bug`, u.bug)}<li><a href="${q}?auth=login" data-auth="login">${u.login}</a></li></ul></div>
 </div>
@@ -1473,7 +1481,7 @@ function homeBody(lang, inApp) {
 ${serviceBand(lang)}
 <section class="site-section"><div class="site-wrap"><h2 class="reveal">${esc(n.trustTitle)}</h2><div class="home-trust">${n.trust.map(([t, d]) => `<div><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('')}</div></div></section>
 <section class="site-section tint"><div class="site-wrap site-two"><h2 class="reveal">${esc(h.faqTitle)}</h2><div class="site-faq">${n.faq.map(([qq, a]) => `<details><summary>${esc(qq)}</summary><p>${proseText(a)}</p></details>`).join('')}</div></div></section>
-<section class="site-section"><div class="site-wrap"><h2 class="reveal">${esc(HOME_HANDY[lang].title)}</h2><ul class="site-rows">${HOME_HANDY[lang].items.map(([id, name, short]) => handyRow(postById(id)[lang].slug, name, short)).join('')}</ul></div></section>
+<section class="site-section"><div class="site-wrap"><h2 class="reveal">${esc(HOME_HANDY[lang].title)}</h2><ul class="site-rows">${TOOLS.map(x => handyRow(x[lang].slug, x[lang].menu, x[lang].short)).join('')}${HOME_HANDY[lang].items.map(([id, name, short]) => handyRow(postById(id)[lang].slug, name, short)).join('')}</ul></div></section>
 ${ctaBlock(lang, inApp)}`;
 }
 
@@ -1934,9 +1942,6 @@ const postBlock = x => {
   // Vragen en antwoorden: { faq: [[vraag, antwoord], ...] }
   if (x.faq)
     return `<div class="site-faq post-faq">${x.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${proseText(a)}</p></details>`).join('')}</div>`;
-  // Gratis foodcost calculator (js/foodcost-calc.js, geladen door js/site.js): { calculator: 'foodcost', noscript: tekst }
-  if (x.calculator)
-    return `<div class="fc-calc" data-calc="${esc(x.calculator)}"><noscript><p>${esc(x.noscript || '')}</p></noscript></div>`;
   // Rondleiding op naam van je zaak: { tour: { path, label, placeholder, button, note } }. Een gewoon formulier dat de
   // rondleiding opent met ?voor=…; rondleiding/speler.js toont de naam alleen als tekst.
   if (x.tour)
@@ -2092,6 +2097,49 @@ for (const lang of LANGS) {
           )
           .join('')}</div></section>` +
         `<section class="site-section tint"><div class="site-wrap site-two"><h2 class="reveal">${esc(FAQ_TITLE[lang])}</h2><div class="site-faq">${t.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${proseText(a)}</p></details>`).join('')}</div></div></section>`
+    });
+  }
+  // Gratis gereedschap (tools/site-gereedschap.mjs): het gereedschap bovenaan, daaronder korte uitleg en vragen.
+  for (const x of TOOLS) {
+    const t = x[lang];
+    const scale = FEATURES.find(f => f.id === 'scale');
+    const sections = JSON.parse(JSON.stringify(t.sections).replaceAll('(@scale)', `(${href(scale[lang].slug)})`));
+    const other = TOOLS.filter(y => y !== x);
+    page({
+      lang,
+      slugs: slugsOf(x),
+      title: t.title,
+      desc: t.desc,
+      crumbs: [[t.menu]],
+      schema: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'WebApplication',
+          name: t.h1,
+          description: t.desc,
+          url: url(t.slug),
+          inLanguage: lang,
+          applicationCategory: 'BusinessApplication',
+          operatingSystem: 'Web',
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+          publisher: ORG
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: t.faq.map(([q, a]) => ({
+            '@type': 'Question',
+            name: q,
+            acceptedAnswer: { '@type': 'Answer', text: a }
+          }))
+        }
+      ],
+      body: c =>
+        pageTop(c, t.h1, t.lead, x.photo) +
+        `<section class="tool-wrap"><div class="site-wrap"><div class="${x.box}"><noscript><p>${esc(t.noscript)}</p></noscript></div></div></section>` +
+        `<article class="site-article tool-text"><div class="site-wrap site-narrow site-prose">${sectionsHtml(sections)}</div></article>` +
+        `<section class="site-section tint"><div class="site-wrap site-two"><h2 class="reveal">${esc(FAQ_TITLE[lang])}</h2><div class="site-faq">${t.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${proseText(a)}</p></details>`).join('')}</div></div></section>` +
+        `<section class="site-related"><div class="site-wrap site-narrow"><h2>${TOOLS_TITLE[lang]}</h2><ul class="site-rows">${other.map(y => handyRow(y[lang].slug, y[lang].menu, y[lang].short)).join('')}${handyRow(...ALLERGEN_LIST[lang])}</ul></div></section>`
     });
   }
   // Over ons
@@ -2738,6 +2786,12 @@ maakRondleiding();
         `- [${p.en.title}](${url(p.en.slug)}) · [NL](${url(p.nl.slug)}) · [DE](${url(p.de.slug)}) · [ES](${url(p.es.slug)}) · [FR](${url(p.fr.slug)})`
     ).join('\n') +
     '\n\n';
+  const tools =
+    '## Free tools\n\n' +
+    TOOLS.map(x => `- [${x.en.menu}](${url(x.en.slug)}): ${x.en.short} · ${['nl', 'de', 'es', 'fr'].map(l => `[${l.toUpperCase()}](${url(x[l].slug)})`).join(' · ')}`).join('\n') +
+    '\n\n';
+  if (/## Free tools\n[\s\S]*?(?=## )/.test(t)) t = t.replace(/## Free tools\n[\s\S]*?(?=## )/, () => tools);
+  else t = t.replace('## Blog\n', () => tools + '## Blog\n');
   if (/## Blog\n[\s\S]*?(?=## )/.test(t)) t = t.replace(/## Blog\n[\s\S]*?(?=## )/, () => blog);
   else t = t.replace('## Company', () => blog + '## Company');
   fs.writeFileSync(file, t, 'utf8');

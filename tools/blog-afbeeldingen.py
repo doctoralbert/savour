@@ -322,7 +322,7 @@ ONDERWERP = {
     'standaardrecepturen-in-de-keuken': ('check', ['Standaardrecepturen', 'Standard recipes', 'Standardrezepturen', 'Fichas técnicas', 'Fiches techniques']),
     'van-word-naar-receptenboek': ('doc', ['Importeren', 'Importing', 'Importieren', 'Importar', 'Importer']),
     'allergenen-regels-horeca': ('allergen', ['Regels', 'Rules', 'Vorschriften', 'Normativa', 'Réglementation']),
-    'gratis-foodcost-calculator': ('calc', ['Gratis calculator', 'Free calculator', 'Kostenloser Rechner', 'Calculadora gratis', 'Calculateur gratuit']),
+    'gratis-foodcost-calculator': ('calc', ['Verkoopprijs', 'Menu pricing', 'Verkaufspreis', 'Precio de venta', 'Prix de vente']),
     'recepten-omrekenen-omrekentabel': ('scale', ['Omrekentabel', 'Conversion chart', 'Umrechnungstabelle', 'Tabla de conversión', 'Tableau de conversion']),
     'savour-voor-ijsmakers': ('ice', ['IJsmakers', 'Ice cream makers', 'Eismacher', 'Heladeros', 'Glaciers']),
     'alternatief-voor-paprika': ('transfer', ['Overstappen', 'Switching', 'Umstieg', 'Cambiar de app', 'Changer d’app']),

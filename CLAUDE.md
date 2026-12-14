@@ -105,6 +105,7 @@ Vercel bouwt alleen `main` en de testtak `savour-3` (`vercel.json` → `git.depl
 - Live gezet? Draai daarna `npm run indexnow`: dat meldt nieuwe en gewijzigde adressen uit `sitemap.xml` bij Bing aan (`npm run indexnow -- --kijk` toont ze eerst).
 - Wijzigingsdatum in de sitemap: alleen als de tekst van de pagina zelf verandert (`tools/sitemap-datum.mjs`), niet door menu, footer of "Lees ook".
 - Links tussen artikelen ("Lees ook"), de lijst "Handig in elke keuken" op de startpagina en extra regels onder pagina's: `tools/site-handig.mjs`. Nieuw artikel? Geef het daar een regel en zet het bij twee of drie andere.
+- Gratis gereedschap (14 december 2026, vijf talen, zonder account): losse pagina's `/recept-omrekenen` (`js/recept-omrekenen.js`, rekent met `js/features/scale.js`) en `/foodcost-calculator` (`js/foodcost-calc.js`), teksten in `tools/site-gereedschap.mjs`. Nieuw gereedschap: daar toevoegen; footer, startpagina en `llms.txt` volgen vanzelf. Er wordt niets naar Savour gestuurd.
 - Savour verwijdert nooit zelf gegevens zonder dat de gebruiker daarom vraagt (zie `js/data/duplicates.js`).
 - Links uit e-mails (bevestigen, wachtwoord herstellen) worden afgehandeld in `readAuthRedirect`/`handleAuthRedirect` (`js/features/auth.js`).
 
