@@ -273,6 +273,9 @@ export async function reminderCandidates(mode) {
   const out = [];
   for (const u of users) {
     if (!u.email || !(u.email_confirmed_at || u.confirmed_at) || off.has(u.id) || isStaff(u)) continue;
+    // Hard maximum (2026-12-14, op verzoek van de eigenaar): per persoon ooit maar één herinneringsmail, welke soort
+    // ook. Wie er al een kreeg, krijgt er nooit meer een.
+    if (lastSent.has(`${u.id}:concept`) || lastSent.has(`${u.id}:eerste-recepten`)) continue;
     const profile = profileOf.get(u.id) || {};
     const person = {
       id: u.id,
