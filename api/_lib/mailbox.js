@@ -2,6 +2,7 @@
 // bijlagen, concepten bewaren, verzonden mails terugzien, prullenbak, en een eigen handtekening (tekst en afbeelding).
 // Versturen via Resend vanaf contact@savour.page; antwoorden komen in het gewone postvak van contact@savour.page.
 // Tabellen: admin_mails, admin_settings 'mail_signature' (supabase/2026-12-14-mailbox.sql). Alleen via api/admin.js.
+import { createHmac, timingSafeEqual } from 'node:crypto';
 import { select, insertReturning, update, remove, storageUpload } from './supabase-admin.js';
 import { SAVOUR_CONTACT, LOGIN_NAME_DOMAIN } from './mail.js';
 
@@ -212,5 +213,135 @@ export async function mailboxAction(action, body) {
   if (action === 'mail_delete') return deleteMail(body);
   if (action === 'mail_signature') return saveSignature(body);
   if (action === 'mail_signature_image') return signatureImage(body);
+  if (action === 'mail_attachments') {
+    const rows = await select('contact_messages', `select=external_id&id=eq.${Number(body.id)}`);
+    return inboundAttachments(rows?.[0]?.external_id);
+  }
   throw fail('Onbekende actie.');
+}
+
+// ---- Binnenkomende mail (Resend Receiving) ----
+// TransIP stuurt een kopie van elke mail aan contact@savour.page door naar inbox@post.savour.page; daar ontvangt Resend
+// hem en stuurt het signaal email.received naar /api/admin?taak=inbound. Wij controleren de handtekening van Resend
+// (Svix, RESEND_WEBHOOK_SECRET), halen de volledige mail op en zetten hem in Postvak IN (contact_messages, soort 'mail').
+// Mails van Savour zelf (meldingen vanaf contact@savour.page) slaan we over: die staan er al.
+
+async function rawBody(req) {
+  const chunks = [];
+  try {
+    for await (const chunk of req) chunks.push(typeof chunk === 'string' ? Buffer.from(chunk) : chunk);
+  } catch (_) {
+    // al gelezen
+  }
+  if (chunks.length) return Buffer.concat(chunks).toString('utf8');
+  if (typeof req.body === 'string') return req.body;
+  return req.body ? JSON.stringify(req.body) : '';
+}
+
+function validSignature(body, headers) {
+  const secret = process.env.RESEND_WEBHOOK_SECRET || '';
+  const id = headers['svix-id'] || headers['webhook-id'];
+  const ts = headers['svix-timestamp'] || headers['webhook-timestamp'];
+  const sigs = String(headers['svix-signature'] || headers['webhook-signature'] || '');
+  if (!secret || !id || !ts || !sigs) return false;
+  if (Math.abs(Date.now() / 1000 - Number(ts)) > 300) return false;
+  const key = Buffer.from(secret.replace(/^whsec_/, ''), 'base64');
+  const expected = createHmac('sha256', key).update(`${id}.${ts}.${body}`).digest();
+  return sigs.split(' ').some(part => {
+    const value = part.split(',')[1];
+    if (!value) return false;
+    const given = Buffer.from(value, 'base64');
+    return given.length === expected.length && timingSafeEqual(given, expected);
+  });
+}
+
+// "Naam <adres@x.nl>" → { name, email }
+function parseFrom(from) {
+  const s = String(from || '').trim();
+  const m = s.match(/^\s*"?([^"<]*)"?\s*<([^>]+)>/);
+  return m ? { name: m[1].trim(), email: m[2].trim() } : { name: '', email: s };
+}
+
+// HTML zonder opmaak, als er geen platte tekst is.
+function htmlToText(html) {
+  return String(html || '')
+    .replace(/<(style|script)[\s\S]*?<\/\1>/gi, '')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/(p|div|li|tr|h\d)>/gi, '\n')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
+export async function receiveInbound(req, res) {
+  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+  const body = await rawBody(req);
+  if (!validSignature(body, req.headers || {})) return res.status(401).json({ error: 'Ongeldige handtekening' });
+  let event;
+  try {
+    event = JSON.parse(body);
+  } catch {
+    return res.status(400).json({ error: 'Geen JSON' });
+  }
+  if (event.type !== 'email.received' || !event.data?.email_id)
+    return res.status(200).json({ ok: true, skipped: true });
+  const key = process.env.RESEND_API_KEY;
+  const id = String(event.data.email_id);
+  const response = await fetch(`https://api.resend.com/emails/receiving/${encodeURIComponent(id)}`, {
+    headers: { Authorization: `Bearer ${key}` }
+  });
+  // Lukt het ophalen niet, dan een fout: Resend probeert het later opnieuw.
+  if (!response.ok) return res.status(502).json({ error: `Ophalen mislukt (${response.status})` });
+  const mail = await response.json();
+  const from = parseFrom(mail.from || event.data.from);
+  if (from.email.toLowerCase() === SAVOUR_CONTACT) return res.status(200).json({ ok: true, skipped: 'eigen melding' });
+  const text = String(mail.text || '').trim() || htmlToText(mail.html);
+  const row = {
+    kind: 'mail',
+    external_id: id,
+    name: from.name.slice(0, 200),
+    email: from.email.slice(0, 320),
+    subject: String(mail.subject || event.data.subject || '').slice(0, 500),
+    message: text.slice(0, 100000) || '(lege mail)',
+    to_addr: []
+      .concat(mail.to || event.data.to || [])
+      .join(', ')
+      .slice(0, 1000),
+    attachments: (mail.attachments || event.data.attachments || []).map(a => ({
+      id: a.id,
+      name: a.filename,
+      type: a.content_type,
+      size: a.size || null
+    })),
+    created_at: mail.created_at || event.data.created_at || new Date().toISOString()
+  };
+  try {
+    await insertReturning('contact_messages', [row]);
+  } catch (e) {
+    // Dezelfde mail nog een keer (Resend stuurt soms dubbel): al binnen.
+    if (/duplicate|23505|unique/i.test(e.message || '')) return res.status(200).json({ ok: true, duplicate: true });
+    throw e;
+  }
+  return res.status(200).json({ ok: true });
+}
+
+// Bijlagen van een binnengekomen mail: tijdelijke downloadlinks van Resend.
+export async function inboundAttachments(externalId) {
+  const key = process.env.RESEND_API_KEY;
+  if (!externalId) throw fail('Geen mail.');
+  const response = await fetch(
+    `https://api.resend.com/emails/receiving/${encodeURIComponent(externalId)}/attachments`,
+    { headers: { Authorization: `Bearer ${key}` } }
+  );
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) throw fail(`Bijlagen ophalen mislukt: ${result.message || response.status}`, 502);
+  return {
+    attachments: (result.data || []).map(a => ({ name: a.filename, url: a.download_url, size: a.size }))
+  };
 }

@@ -1052,19 +1052,27 @@ function adminActionList() {
       tab: 'ai',
       go: 'Bekijken'
     });
-  // Verstuurde herinneringsmails (concepten open of nog geen recepten), laatste 7 dagen, zonder testmails.
-  (adminReminders?.sent || [])
+  // Verstuurde herinneringsmails (concepten open of nog geen recepten), laatste 7 dagen, zonder testmails: samen in
+  // één actie, met één keer Klaar voor allemaal. Een nieuwe mail komt er later vanzelf als nieuwe actie bij.
+  const reminders = (adminReminders?.sent || [])
     .filter(r => !r.test && new Date(r.sent_at).getTime() > weekAgo)
-    .forEach(r =>
-      items.push({
-        key: `herinnering:${r.user_id}:${r.sent_at}`,
-        kind: 'info',
-        text: `Herinneringsmail verstuurd aan ${who(r.user_id)}`,
-        detail: `${r.kind === 'concept' ? `${r.recipes || 'Een paar'} concepten staan nog open` : 'Had nog geen recepten'} · ${adminFormatDate(r.sent_at)}`,
-        tab: 'nieuwsbrief',
-        go: 'Bekijken'
-      })
-    );
+    .map(r => ({ ...r, key: `herinnering:${r.user_id}:${r.sent_at}` }))
+    .filter(r => !adminActionsDone.has(r.key));
+  if (reminders.length)
+    items.push({
+      key: reminders.map(r => r.key).join('|'),
+      keys: reminders.map(r => r.key),
+      kind: 'info',
+      text: `${n(reminders.length, 'herinneringsmail', 'herinneringsmails')} verstuurd`,
+      detail: reminders
+        .map(
+          r =>
+            `${who(r.user_id)} (${r.kind === 'concept' ? `${r.recipes || 'een paar'} concepten open` : 'nog geen recepten'})`
+        )
+        .join(' · '),
+      tab: 'nieuwsbrief',
+      go: 'Bekijken'
+    });
   if (adminReminders && adminReminders.mode !== 'aan')
     items.push({
       key: 'herinnering-teststand',
@@ -1110,11 +1118,14 @@ async function adminActionDo(i, what) {
   const x = adminActionItems[i];
   if (!x) return;
   if (what === 'done') {
+    const keys = x.keys || [x.key];
+    keys.forEach(k => adminActionsDone.add(k));
     adminActionsDone.add(x.key);
     renderAdminHomeActions();
     try {
-      await adminApi('action_done', { key: x.key });
+      await adminApi('action_done', { keys });
     } catch (e) {
+      keys.forEach(k => adminActionsDone.delete(k));
       adminActionsDone.delete(x.key);
       renderAdminHomeActions();
       alertAdmin(`Afvinken lukte niet: ${e.message}`);
@@ -1685,6 +1696,24 @@ function adminDeleteMessage(id) {
   return adminTrash('bericht', id);
 }
 
+// Bijlagen van een binnengekomen mail: tijdelijke downloadlinks van Resend (een uur geldig).
+async function adminInboundFiles(id) {
+  const host = $('mailInboundFiles');
+  try {
+    const r = await adminApi('mail_attachments', { id });
+    if (host)
+      host.innerHTML =
+        (r.attachments || [])
+          .map(
+            f =>
+              `<a class="mail-file" href="${adminEscape(f.url)}" target="_blank" rel="noopener">📎 ${adminEscape(f.name)}${f.size ? ` <small>${adminFileSize(f.size)}</small>` : ''}</a>`
+          )
+          .join('') || '<span class="admin-note">Geen bijlagen gevonden.</span>';
+  } catch (e) {
+    alertAdmin(e.message);
+  }
+}
+
 // ---- Handtekening ----
 function adminSignatureEdit() {
   adminMailbox.compose = null;
@@ -1825,13 +1854,13 @@ function renderAdminMessages() {
   if (mb.folder === 'inbox') {
     const tab = (key, label, n) =>
       `<button type="button" class="${adminMessageFilter === key ? 'is-on' : ''}" onclick="setAdminMessageFilter('${key}')">${label}${n ? ` <small>${n}</small>` : ''}</button>`;
-    tools = `<nav class="inbox-filter">${tab('all', 'Alles', 0)}${tab('unread', 'Ongelezen', unread)}${tab('contact', 'Contact', 0)}${tab('bug', 'Bugs', live.filter(m => m.kind === 'bug' && !m.read_at).length)}</nav>`;
+    tools = `<nav class="inbox-filter">${tab('all', 'Alles', 0)}${tab('unread', 'Ongelezen', unread)}${tab('mail', 'Mail', live.filter(m => m.kind === 'mail' && !m.read_at).length)}${tab('contact', 'Contact', 0)}${tab('bug', 'Bugs', live.filter(m => m.kind === 'bug' && !m.read_at).length)}</nav>`;
     rows = live
       .filter(
         m =>
           (adminMessageFilter === 'all' ||
             (adminMessageFilter === 'unread' && !m.read_at) ||
-            (adminMessageFilter === 'bug' ? m.kind === 'bug' : adminMessageFilter === 'contact' && m.kind !== 'bug')) &&
+            (adminMessageFilter === 'bug' ? m.kind === 'bug' : adminMessageFilter === m.kind)) &&
           hit(m.subject, m.name, m.email, m.message)
       )
       .map(msgRow)
@@ -1883,9 +1912,9 @@ function renderAdminMessages() {
     const actions = open.deleted_at
       ? `<button type="button" class="admin-ghost" onclick="adminTrash('bericht', ${Number(open.id)}, 'terug')">Terugzetten</button><button type="button" class="admin-ghost admin-danger" onclick="adminTrash('bericht', ${Number(open.id)}, 'definitief')">Definitief verwijderen</button>`
       : `<button type="button" class="admin-ghost is-primary" onclick="adminReplyMessage(${Number(open.id)})">↩ Beantwoorden</button><button type="button" class="admin-ghost" onclick="adminForwardMessage(${Number(open.id)})">↪ Doorsturen</button>${open.read_at ? `<button type="button" class="admin-ghost" onclick="adminMarkMessage(${Number(open.id)}, false)">Markeer als ongelezen</button>` : ''}<button type="button" class="admin-ghost admin-danger" onclick="adminTrash('bericht', ${Number(open.id)})">Verwijderen</button>`;
-    view = `<article class="inbox-view" id="adminMessageView"><header><div><span class="admin-message-kind ${open.kind === 'bug' ? 'is-bug' : ''}">${open.kind === 'bug' ? 'Bugmelding' : 'Contact'}</span><h3>${adminEscape(open.subject || '(geen onderwerp)')}</h3><p class="inbox-from"><b>${adminEscape(open.name || '')}</b> ${adminEscape(open.email || '')}</p><p class="inbox-meta">${adminFormatDate(open.created_at)}${open.page ? ` · pagina ${adminEscape(open.page)}` : ''}${open.language ? ` · taal ${adminEscape(open.language)}` : ''}${open.has_screenshot ? ' · screenshot staat in de mail' : ''}</p></div></header>
+    view = `<article class="inbox-view" id="adminMessageView"><header><div><span class="admin-message-kind ${open.kind === 'bug' ? 'is-bug' : ''}">${{ bug: 'Bugmelding', mail: 'Mail' }[open.kind] || 'Contact'}</span><h3>${adminEscape(open.subject || '(geen onderwerp)')}</h3><p class="inbox-from"><b>${adminEscape(open.name || '')}</b> ${adminEscape(open.email || '')}</p><p class="inbox-meta">${adminFormatDate(open.created_at)}${open.page ? ` · pagina ${adminEscape(open.page)}` : ''}${open.language ? ` · taal ${adminEscape(open.language)}` : ''}${open.has_screenshot ? ' · screenshot staat in de mail' : ''}</p></div></header>
       <div class="admin-message-actions">${actions}</div>
-      <div class="admin-message-text">${adminEscape(open.message)}</div>${thread}</article>`;
+      <div class="admin-message-text">${adminEscape(open.message)}</div>${(open.attachments || []).length ? `<div class="mail-files" id="mailInboundFiles">${open.attachments.map(f => `<span class="mail-file">📎 ${adminEscape(f.name)}</span>`).join('')}<button type="button" class="admin-ghost" onclick="adminInboundFiles(${Number(open.id)})">Bijlagen openen</button></div>` : ''}${thread}</article>`;
   } else if (mb.open && mails.find(x => x.id === mb.open)) {
     const x = mails.find(y => y.id === mb.open);
     const files = (x.attachments || [])

@@ -44,7 +44,7 @@ import {
 } from './_lib/supabase-admin.js';
 import { newsletterMail, newsToken, newsUnsubscribeUrl, reminderMail, sendMail, sendMailBatch } from './_lib/mail.js';
 import { intakeMail } from './_lib/intake-mail.js';
-import { mailboxAction } from './_lib/mailbox.js';
+import { mailboxAction, receiveInbound } from './_lib/mailbox.js';
 import { INTAKE_BUCKET, PACKAGES, FREE_INTRO, FREE_GIVEN_OUTSIDE, deliverLink, packageLabel } from './_lib/intake.js';
 import { createHash, randomBytes } from 'node:crypto';
 import { siteOrigin } from './_lib/origin.js';
@@ -690,11 +690,20 @@ async function actionsDone() {
     return settingList(ACTIONS_DONE);
   }
 }
-async function setActionDone(key, done) {
-  key = String(key || '').slice(0, 300);
-  if (!key) throw new Error('Geen actie.');
-  if (done) await insertIgnore('admin_actions_done', [{ key }], 'key');
-  else await remove('admin_actions_done', `key=eq.${encodeURIComponent(key)}`);
+async function setActionDone(keys, done) {
+  keys = []
+    .concat(keys || [])
+    .map(k => String(k || '').slice(0, 300))
+    .filter(Boolean)
+    .slice(0, 200);
+  if (!keys.length) throw new Error('Geen actie.');
+  if (done)
+    await insertIgnore(
+      'admin_actions_done',
+      keys.map(key => ({ key })),
+      'key'
+    );
+  else for (const key of keys) await remove('admin_actions_done', `key=eq.${encodeURIComponent(key)}`);
   return { ok: true };
 }
 
@@ -2764,6 +2773,8 @@ async function kerstSave(lijst) {
 export default async function handler(req, res) {
   // Nachtelijk onderhoud (Vercel Cron, met CRON_SECRET): zie api/_lib/onderhoud.js.
   if (req.query?.taak === 'onderhoud' || req.query?.taak === 'rapport') return runMaintenance(req, res);
+  // Binnenkomende mail van Resend (email.received), vóór alles wat de body leest: de handtekening gaat over de ruwe body.
+  if (req.query?.taak === 'inbound') return receiveInbound(req, res);
   if (req.query?.afmelden) return newsUnsubscribe(req, res);
   if (req.query?.cijfers && req.method === 'GET') return siteFigures(res);
   if (req.query?.kerst && req.method === 'GET') return kerstRead(res);
@@ -2866,7 +2877,7 @@ export default async function handler(req, res) {
     }
     if (action === 'actions_done') return res.status(200).json({ done: await actionsDone() });
     if (action === 'action_done')
-      return res.status(200).json(await setActionDone(req.body?.key, req.body?.done !== false));
+      return res.status(200).json(await setActionDone(req.body?.keys || req.body?.key, req.body?.done !== false));
     if (action === 'ingredient_candidates') return res.status(200).json(await ingredientCandidates());
     if (action === 'ingredient_decide') return res.status(200).json(await decideIngredients(req.body?.items));
     if (action === 'ingredient_undo') return res.status(200).json(await undoIngredient(req.body?.id));
