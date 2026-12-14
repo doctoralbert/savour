@@ -52,6 +52,7 @@ import { siteOrigin } from './_lib/origin.js';
 import { stripe, hasStripe, PLAN_MONTHLY_EUR } from './_lib/stripe.js';
 import { MEASURED_HOURS } from './_lib/uren.js';
 import { openAiMonths, EUR_PER_USD } from './_lib/openai-kosten.js';
+import { visitorRanges } from './_lib/bezoekers-grafiek.js';
 
 const ADMIN_EMAILS = (process.env.ADMIN_EMAILS || 'schreurs.jop@gmail.com')
   .split(',')
@@ -614,6 +615,10 @@ async function visitorStats(ownIds = [], accountDevices = []) {
   };
   return {
     days,
+    ranges: visitorRanges(
+      rows.map(v => ({ day: amsterdamDay(v.visited_at), who: who(v) })),
+      today
+    ),
     stats: {
       new_today: fresh.filter(firstToday).length,
       new_week: fresh.filter(firstWeek).length,
@@ -1412,6 +1417,7 @@ async function overview(user, ownVisitor) {
     accounts,
     funnel,
     visitor_days: visitors?.days || null,
+    visitor_ranges: visitors?.ranges || null,
     visitor_stats: visitors?.stats || null,
     totals: {
       accounts: accounts.length,

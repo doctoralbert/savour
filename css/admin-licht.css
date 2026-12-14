@@ -655,6 +655,15 @@
   font-weight: 600;
   white-space: nowrap;
 }
+/* Gekozen periode: donkere letters op goud, ook in het donkere thema. */
+.admin-shell .fin-periods button.is-on {
+  color: #1c1810;
+}
+/* Periodekeuze boven de bezoekersgrafiek. */
+.admin-shell .visitor-periods {
+  width: fit-content;
+  margin: 0 0 12px;
+}
 /* Geen vlak over de grafiek bij aanwijzen; bij staafjes hooguit een zweem achter de gekozen maand. */
 .admin-shell .fin-hit:hover rect[fill='transparent'] {
   fill: transparent;
