@@ -44,6 +44,7 @@ import {
 } from './_lib/supabase-admin.js';
 import { newsletterMail, newsToken, newsUnsubscribeUrl, reminderMail, sendMail, sendMailBatch } from './_lib/mail.js';
 import { intakeMail } from './_lib/intake-mail.js';
+import { mailboxAction } from './_lib/mailbox.js';
 import { INTAKE_BUCKET, PACKAGES, FREE_INTRO, FREE_GIVEN_OUTSIDE, deliverLink, packageLabel } from './_lib/intake.js';
 import { createHash, randomBytes } from 'node:crypto';
 import { siteOrigin } from './_lib/origin.js';
@@ -677,16 +678,24 @@ async function tourLeads() {
   }
 }
 
-// ---- Acties op het overzicht die je hebt afgevinkt (admin_settings 'acties_afgevinkt'): een lijst sleutels, zodat
-// het op al je apparaten weg is. Komt er iets nieuws bij, dan heeft dat een andere sleutel en verschijnt het weer.
+// ---- Acties op het overzicht die je hebt afgevinkt: één rij per actie in admin_actions_done
+// (supabase/2026-12-14-mailbox.sql), zodat snel na elkaar afvinken niets overschrijft en het op al je apparaten weg
+// blijft. Komt er iets nieuws bij, dan heeft dat een andere sleutel en verschijnt het. Zonder de SQL: de oude lijst.
 const ACTIONS_DONE = 'acties_afgevinkt';
+async function actionsDone() {
+  try {
+    const rows = await selectAll('admin_actions_done', 'select=key&order=done_at');
+    return rows.map(r => r.key);
+  } catch (_) {
+    return settingList(ACTIONS_DONE);
+  }
+}
 async function setActionDone(key, done) {
-  key = String(key || '').slice(0, 200);
+  key = String(key || '').slice(0, 300);
   if (!key) throw new Error('Geen actie.');
-  const list = (await settingList(ACTIONS_DONE)).filter(k => k !== key);
-  if (done) list.push(key);
-  await saveSettingList(ACTIONS_DONE, list.slice(-500));
-  return { done: list.slice(-500) };
+  if (done) await insertIgnore('admin_actions_done', [{ key }], 'key');
+  else await remove('admin_actions_done', `key=eq.${encodeURIComponent(key)}`);
+  return { ok: true };
 }
 
 // ---- Rondleiding volgen (Beheer → Website → Rondleiding): rondleiding/speler.js telt via de gewone bezoektelling
@@ -858,14 +867,23 @@ async function referralOverview() {
 async function contactMessages() {
   const rows = await select(
     'contact_messages',
-    'select=id,created_at,kind,name,email,subject,message,page,language,has_screenshot,read_at&order=created_at.desc&limit=300'
+    'select=id,created_at,kind,name,email,subject,message,page,language,has_screenshot,read_at,deleted_at&order=created_at.desc&limit=500'
+  ).catch(() =>
+    // Zonder supabase/2026-12-14-mailbox.sql (geen kolom deleted_at): zoals vroeger.
+    select(
+      'contact_messages',
+      'select=id,created_at,kind,name,email,subject,message,page,language,has_screenshot,read_at&order=created_at.desc&limit=500'
+    )
   );
-  return { messages: rows || [], unread: (rows || []).filter(r => !r.read_at).length };
+  const live = (rows || []).filter(r => !r.deleted_at);
+  return { messages: rows || [], unread: live.filter(r => !r.read_at).length };
 }
 
 async function unreadMessages() {
   try {
-    const rows = await select('contact_messages', 'select=id&read_at=is.null&limit=1000');
+    const rows = await select('contact_messages', 'select=id&read_at=is.null&deleted_at=is.null&limit=1000').catch(() =>
+      select('contact_messages', 'select=id&read_at=is.null&limit=1000')
+    );
     return (rows || []).length;
   } catch {
     return 0;
@@ -878,9 +896,14 @@ async function markMessage(id, read) {
   return { ok: true };
 }
 
-async function deleteMessage(id) {
+// Verwijderen gaat eerst naar de prullenbak (deleted_at); vanuit de prullenbak definitief, of terugzetten.
+async function deleteMessage(id, mode) {
   if (!Number.isInteger(Number(id))) throw Object.assign(new Error('Onbekend bericht.'), { status: 400 });
-  await remove('contact_messages', `id=eq.${Number(id)}`);
+  if (mode === 'definitief') await remove('contact_messages', `id=eq.${Number(id)}`);
+  else
+    await update('contact_messages', `id=eq.${Number(id)}`, {
+      deleted_at: mode === 'terug' ? null : new Date().toISOString()
+    });
   return { ok: true };
 }
 
@@ -2841,7 +2864,7 @@ export default async function handler(req, res) {
       await saveSettingList(TEST_ACCOUNTS_KEY, list);
       return res.status(200).json({ test: req.body?.test !== false });
     }
-    if (action === 'actions_done') return res.status(200).json({ done: await settingList(ACTIONS_DONE) });
+    if (action === 'actions_done') return res.status(200).json({ done: await actionsDone() });
     if (action === 'action_done')
       return res.status(200).json(await setActionDone(req.body?.key, req.body?.done !== false));
     if (action === 'ingredient_candidates') return res.status(200).json(await ingredientCandidates());
@@ -2890,7 +2913,9 @@ export default async function handler(req, res) {
     if (action === 'import_uploads') return res.status(200).json(await importUploads());
     if (action === 'import_upload_file') return res.status(200).json(await importUploadFile(req.body?.id));
     if (action === 'import_upload_view') return res.status(200).json(await importUploadView(req.body?.id));
-    if (action === 'delete_message') return res.status(200).json(await deleteMessage(req.body?.id));
+    if (action === 'delete_message') return res.status(200).json(await deleteMessage(req.body?.id, req.body?.mode));
+    if (String(action || '').startsWith('mail_'))
+      return res.status(200).json(await mailboxAction(action, req.body || {}));
     if (action === 'mark_message')
       return res.status(200).json(await markMessage(req.body?.id, req.body?.read !== false));
     if (action === 'clear_errors') return res.status(200).json(await clearErrors());

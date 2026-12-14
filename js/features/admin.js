@@ -172,7 +172,7 @@ const ADMIN_TAB_HEAD = {
   groei: ['GROEI', 'Groei', 'Rondleiding, nieuwsbrief en collega’s die collega’s uitnodigen.'],
   website: ['GROEI', 'Website', 'Bezoekers, pagina’s en zoekmachines.'],
   financien: ['GELD', 'Financiën', 'Omzet, kosten en AdSense.'],
-  berichten: ['INBOX', 'Berichten', 'Contact en bugmeldingen.'],
+  berichten: ['INBOX', 'Berichten', 'Mailbox: postvak, verzonden, concepten en prullenbak.'],
   inladen: ['INBOX', 'Import service', 'Aanvragen en aanleveringen.'],
   fouten: ['INBOX', 'Fouten', 'Fouten in de app, gegroepeerd.'],
   import: ['INHOUD', 'Import & AI', 'Savour-lezer, ingrediëntenlijst en AI-gebruik.']
@@ -945,7 +945,7 @@ function adminActionList() {
   const items = [];
   // Openstaande mails (contact en bugmeldingen): elk apart, gelezen = klaar.
   adminMessages
-    .filter(m => !m.read_at)
+    .filter(m => !m.read_at && !m.deleted_at)
     .forEach(m =>
       items.push({
         key: `bericht:${m.id}`,
@@ -1417,104 +1417,504 @@ async function loadAdminMessages() {
     const d = await adminApi('messages');
     adminMessages = d.messages || [];
     renderAdminMessages();
+    loadAdminMailbox();
   } catch (e) {
     host.innerHTML = `<p class="admin-panel-note">Berichten konden niet worden geladen: ${adminEscape(e.message)}. Is supabase/2026-10-25-berichten.sql uitgevoerd?</p>`;
   }
 }
 
-// Berichten als inbox (beheer v2): links de lijst met filter en zoeken, rechts het gekozen bericht. Op de telefoon
-// staat het bericht onder de lijst.
+// ---- Berichten als mailbox (beheer v3.2, 14 december 2026; api/_lib/mailbox.js) ----
+// Links de mappen (Postvak IN, Verzonden, Concepten, Prullenbak) en de lijst, rechts het gekozen bericht of het
+// schrijfvenster. Nieuwe mail, beantwoorden en doorsturen met cc, bcc en bijlagen; concepten bewaren; je eigen
+// handtekening (tekst en afbeelding) onder elke mail. Antwoorden van ontvangers komen binnen in het postvak van
+// contact@savour.page; in Postvak IN staan de berichten van het contactformulier en "Probleem melden".
 let adminMessageOpen = null;
 let adminMessageFilter = 'all';
+let adminMailbox = { folder: 'inbox', mails: [], signature: null, open: null, compose: null, ready: false };
+
+const adminLiveMessages = () => adminMessages.filter(m => !m.deleted_at);
 
 function setAdminMessageFilter(filter) {
   adminMessageFilter = filter;
   renderAdminMessages();
 }
 
+async function loadAdminMailbox() {
+  try {
+    const d = await adminApi('mail_list');
+    adminMailbox.mails = d.mails || [];
+    adminMailbox.signature = d.signature || null;
+    adminMailbox.ready = true;
+  } catch (e) {
+    adminMailbox.error = e.message;
+  }
+  renderAdminMessages();
+}
+
+function adminMailFolder(folder) {
+  adminMailbox.folder = folder;
+  adminMailbox.open = null;
+  adminMailbox.compose = null;
+  adminMessageOpen = null;
+  renderAdminMessages();
+}
+
 function openAdminMessage(id) {
+  adminMailbox.compose = null;
+  adminMailbox.open = null;
   adminMessageOpen = id;
   const m = adminMessages.find(x => x.id === id);
-  if (m && !m.read_at) adminMarkMessage(id, true);
+  if (m && !m.read_at && !m.deleted_at) adminMarkMessage(id, true);
   else renderAdminMessages();
   if (window.innerWidth < 900) $('adminMessageView')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-function renderAdminMessages() {
-  const host = $('adminMessages');
-  if (!host) return;
-  const unread = adminMessages.filter(m => !m.read_at).length;
-  renderAdminMessageBadge(unread);
-  if (!adminMessages.length) {
-    host.innerHTML = '<p class="admin-panel-note">Nog geen berichten.</p>';
-    return;
+function openAdminMail(id) {
+  const mail = adminMailbox.mails.find(x => x.id === id);
+  if (!mail) return;
+  adminMessageOpen = null;
+  if (mail.status === 'concept' && !mail.deleted_at) return adminCompose({ draft: mail });
+  adminMailbox.compose = null;
+  adminMailbox.open = id;
+  renderAdminMessages();
+  if (window.innerWidth < 900) $('adminMessageView')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// Datum zoals in een mailprogramma: vandaag alleen de tijd, anders de datum.
+function adminMailDate(v) {
+  const d = new Date(v || 0);
+  if (!v || isNaN(d)) return '';
+  return d.toDateString() === new Date().toDateString()
+    ? d.toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' })
+    : d.toLocaleDateString('nl-NL', { day: 'numeric', month: 'short' });
+}
+
+const adminQuote = text =>
+  String(text || '')
+    .split('\n')
+    .map(l => `> ${l}`)
+    .join('\n');
+
+// Schrijfvenster openen: nieuw, als antwoord op een bericht, doorsturen, of een concept verder schrijven.
+function adminCompose({ to = '', subject = '', body = '', replyTo = null, draft = null } = {}) {
+  adminMailbox.open = null;
+  adminMessageOpen = replyTo || adminMessageOpen;
+  adminMailbox.compose = draft
+    ? {
+        id: draft.id,
+        to: draft.to_addr,
+        cc: draft.cc,
+        bcc: draft.bcc,
+        subject: draft.subject,
+        body: draft.body,
+        replyTo: draft.reply_to_message,
+        files: [],
+        showCc: !!(draft.cc || draft.bcc),
+        signature: true
+      }
+    : { id: null, to, cc: '', bcc: '', subject, body, replyTo, files: [], showCc: false, signature: true };
+  renderAdminMessages();
+  requestAnimationFrame(() => {
+    const field = adminMailbox.compose?.to ? $('mailBody') : $('mailTo');
+    field?.focus();
+    if (field?.id === 'mailBody') field.setSelectionRange(0, 0);
+    if (window.innerWidth < 900) $('adminMessageView')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+}
+
+function adminReplyMessage(id) {
+  const m = adminMessages.find(x => x.id === id);
+  if (!m) return;
+  const subject = /^re:/i.test(m.subject || '') ? m.subject : `Re: ${m.subject || ''}`.trim();
+  const head = `Op ${adminFormatDate(m.created_at)} schreef ${m.name || m.email}:`;
+  adminCompose({
+    to: m.name ? `${m.name} <${m.email}>` : m.email,
+    subject,
+    body: `\n\n${head}\n${adminQuote(m.message)}`,
+    replyTo: m.id
+  });
+}
+
+function adminForwardMessage(id) {
+  const m = adminMessages.find(x => x.id === id);
+  if (!m) return;
+  adminCompose({
+    subject: `Fwd: ${m.subject || ''}`.trim(),
+    body: `\n\n---------- Doorgestuurd bericht ----------\nVan: ${m.name || ''} <${m.email}>\nDatum: ${adminFormatDate(m.created_at)}\nOnderwerp: ${m.subject || ''}\n\n${m.message || ''}`
+  });
+}
+
+function adminForwardMail(id, again = false) {
+  const mail = adminMailbox.mails.find(x => x.id === id);
+  if (!mail) return;
+  if (again)
+    return adminCompose({ to: mail.to_addr, subject: mail.subject, body: mail.body, replyTo: mail.reply_to_message });
+  adminCompose({
+    subject: `Fwd: ${mail.subject || ''}`.trim(),
+    body: `\n\n---------- Doorgestuurd bericht ----------\nAan: ${mail.to_addr}\nDatum: ${adminFormatDate(mail.sent_at || mail.updated_at)}\nOnderwerp: ${mail.subject}\n\n${mail.body}`
+  });
+}
+
+// Wat er in het schrijfvenster staat bewaren in adminMailbox.compose (bij elke toetsaanslag, zonder opnieuw te tekenen).
+function adminComposeField(field, value) {
+  if (adminMailbox.compose) adminMailbox.compose[field] = value;
+}
+
+async function adminComposeFiles(input) {
+  const c = adminMailbox.compose;
+  if (!c) return;
+  for (const file of input.files || []) {
+    const data = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result).split(',')[1] || '');
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+    c.files.push({ name: file.name, type: file.type, size: file.size, data });
   }
-  const q = ($('adminMessageSearch')?.value || '').trim().toLowerCase();
-  const list = adminMessages.filter(
-    m =>
-      (adminMessageFilter === 'all' ||
-        (adminMessageFilter === 'unread' && !m.read_at) ||
-        (adminMessageFilter === 'bug' ? m.kind === 'bug' : adminMessageFilter === 'contact' && m.kind !== 'bug')) &&
-      (!q ||
-        [m.subject, m.name, m.email, m.message].some(v =>
-          String(v || '')
-            .toLowerCase()
-            .includes(q)
-        ))
-  );
-  const open = adminMessages.find(m => m.id === adminMessageOpen) || null;
-  const initials = m =>
-    String(m.name || m.email || '?')
+  input.value = '';
+  if (c.files.reduce((n, f) => n + f.size, 0) > 3 * 1024 * 1024) alertAdmin('Bijlagen samen mogen hooguit 3 MB zijn.');
+  renderAdminMessages();
+}
+
+function adminComposeRemoveFile(i) {
+  adminMailbox.compose?.files.splice(i, 1);
+  renderAdminMessages();
+}
+
+async function adminComposeSend() {
+  const c = adminMailbox.compose;
+  if (!c) return;
+  const btn = $('mailSendBtn');
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = 'Versturen…';
+  }
+  try {
+    await adminApi('mail_send', {
+      id: c.id,
+      to: c.to,
+      cc: c.cc,
+      bcc: c.bcc,
+      subject: c.subject,
+      body: c.body,
+      reply_to_message: c.replyTo,
+      signature: c.signature,
+      attachments: c.files.map(f => ({ name: f.name, data: f.data }))
+    });
+    if (c.replyTo) {
+      const m = adminMessages.find(x => x.id === c.replyTo);
+      if (m && !m.read_at) m.read_at = new Date().toISOString();
+    }
+    adminMailbox.compose = null;
+    toast('Mail verstuurd');
+    adminMailbox.folder = c.replyTo ? adminMailbox.folder : 'sent';
+    await loadAdminMailbox();
+  } catch (e) {
+    alertAdmin(e.message || 'Versturen mislukt.');
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = 'Versturen';
+    }
+    loadAdminMailbox();
+  }
+}
+
+async function adminComposeSaveDraft(close = true) {
+  const c = adminMailbox.compose;
+  if (!c) return;
+  try {
+    const r = await adminApi('mail_draft', {
+      id: c.id,
+      to: c.to,
+      cc: c.cc,
+      bcc: c.bcc,
+      subject: c.subject,
+      body: c.body,
+      reply_to_message: c.replyTo
+    });
+    c.id = r.id;
+    if (close) adminMailbox.compose = null;
+    toast(c.files.length ? 'Concept bewaard (bijlagen worden niet bewaard)' : 'Concept bewaard');
+    await loadAdminMailbox();
+  } catch (e) {
+    alertAdmin(e.message);
+  }
+}
+
+async function adminComposeCancel() {
+  const c = adminMailbox.compose;
+  if (!c) return;
+  const filled = [c.to, c.subject, c.body].some(v => String(v || '').trim());
+  if (filled && (await askConfirm('Wil je deze mail als concept bewaren?', { confirmLabel: 'Concept bewaren' })))
+    return adminComposeSaveDraft();
+  adminMailbox.compose = null;
+  renderAdminMessages();
+}
+
+// Verwijderen: eerst naar de prullenbak, vanuit de prullenbak definitief. kind = 'bericht' of 'mail'.
+async function adminTrash(kind, id, mode = 'prullenbak') {
+  if (
+    mode === 'definitief' &&
+    !(await askConfirm('Definitief verwijderen? Dit kan niet ongedaan worden.', { danger: true }))
+  )
+    return;
+  try {
+    if (kind === 'bericht') {
+      await adminApi('delete_message', { id, mode });
+      const m = adminMessages.find(x => x.id === id);
+      if (mode === 'definitief') adminMessages = adminMessages.filter(x => x.id !== id);
+      else if (m) m.deleted_at = mode === 'terug' ? null : new Date().toISOString();
+      if (adminMessageOpen === id) adminMessageOpen = null;
+    } else {
+      await adminApi('mail_delete', { id, mode });
+      const mail = adminMailbox.mails.find(x => x.id === id);
+      if (mode === 'definitief') adminMailbox.mails = adminMailbox.mails.filter(x => x.id !== id);
+      else if (mail) mail.deleted_at = mode === 'terug' ? null : new Date().toISOString();
+      if (adminMailbox.open === id) adminMailbox.open = null;
+      if (adminMailbox.compose?.id === id) adminMailbox.compose = null;
+    }
+    renderAdminMessages();
+    renderAdminHomeActions();
+  } catch (e) {
+    alertAdmin(e.message);
+  }
+}
+
+// Bericht uit de oude knop (Acties en elders): naar de prullenbak.
+function adminDeleteMessage(id) {
+  return adminTrash('bericht', id);
+}
+
+// ---- Handtekening ----
+function adminSignatureEdit() {
+  adminMailbox.compose = null;
+  adminMailbox.open = 'handtekening';
+  adminMessageOpen = null;
+  renderAdminMessages();
+}
+
+function adminSignatureHtml(sig) {
+  if (!sig) return '';
+  return `${sig.text ? `<div class="mail-sig-text">${adminEscape(sig.text).replace(/\n/g, '<br>')}</div>` : ''}${sig.image ? `<img class="mail-sig-img" src="${adminEscape(sig.image)}" alt="Handtekening" style="max-width:${Number(sig.width) || 600}px">` : ''}`;
+}
+
+async function adminSignatureSave() {
+  const sig = {
+    text: $('sigText')?.value || '',
+    image: $('sigImage')?.value.trim() || '',
+    width: Number($('sigWidth')?.value) || 600
+  };
+  try {
+    const r = await adminApi('mail_signature', sig);
+    adminMailbox.signature = r.signature;
+    toast('Handtekening bewaard');
+    renderAdminMessages();
+  } catch (e) {
+    alertAdmin(e.message);
+  }
+}
+
+async function adminSignatureUpload(input) {
+  const file = input.files?.[0];
+  if (!file) return;
+  try {
+    const data = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result).split(',')[1] || '');
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+    const r = await adminApi('mail_signature_image', { type: file.type, data });
+    if ($('sigImage')) $('sigImage').value = r.url;
+    if ($('sigPreviewImg')) $('sigPreviewImg').src = r.url;
+    toast('Afbeelding geladen. Klik op Opslaan.');
+  } catch (e) {
+    alertAdmin(e.message);
+  }
+}
+
+// ---- Tekenen ----
+function adminMailInitials(text) {
+  return (
+    String(text || '?')
+      .replace(/<.*>/, '')
       .trim()
       .split(/[\s@.]+/)
       .slice(0, 2)
       .map(w => w[0] || '')
       .join('')
-      .toUpperCase();
-  const tab = (key, label, n) =>
-    `<button type="button" class="${adminMessageFilter === key ? 'is-on' : ''}" onclick="setAdminMessageFilter('${key}')">${label}${n ? ` <small>${n}</small>` : ''}</button>`;
-  const rows =
-    list
-      .map(
+      .toUpperCase() || '?'
+  );
+}
+
+function adminComposeHtml(c) {
+  const accounts = adminAccounts
+    .filter(a => a.email && !String(a.email).endsWith('@medewerker.savour.page'))
+    .slice(0, 400)
+    .map(a => `<option value="${adminEscape(a.name ? `${a.name} <${a.email}>` : a.email)}"></option>`)
+    .join('');
+  const total = c.files.reduce((n, f) => n + f.size, 0);
+  const files = c.files
+    .map(
+      (f, i) =>
+        `<span class="mail-file">📎 ${adminEscape(f.name)} <small>${adminFileSize(f.size)}</small><button type="button" aria-label="Weghalen" onclick="adminComposeRemoveFile(${i})">×</button></span>`
+    )
+    .join('');
+  const field = (id, label, key, extra = '') =>
+    `<label class="mail-field"><span>${label}</span><input id="${id}" ${extra} value="${adminEscape(c[key] || '')}" oninput="adminComposeField('${key}', this.value)"></label>`;
+  return `<article class="inbox-view mail-compose" id="adminMessageView">
+    <header class="mail-compose-head"><h3>${c.replyTo ? 'Antwoord' : c.id ? 'Concept' : 'Nieuwe mail'}</h3><button type="button" class="admin-ghost" onclick="adminComposeCancel()">Sluiten</button></header>
+    <p class="mail-from">Van: Jop Schreurs | Savour &lt;contact@savour.page&gt;</p>
+    ${field('mailTo', 'Aan', 'to', 'list="mailAccounts" autocomplete="off" placeholder="naam@voorbeeld.nl, meer adressen met een komma"')}
+    <datalist id="mailAccounts">${accounts}</datalist>
+    ${c.showCc ? field('mailCc', 'Cc', 'cc') + field('mailBcc', 'Bcc', 'bcc') : '<button type="button" class="mail-cc-toggle" onclick="adminMailbox.compose.showCc=true;renderAdminMessages()">Cc / Bcc toevoegen</button>'}
+    ${field('mailSubject', 'Onderwerp', 'subject')}
+    <textarea id="mailBody" class="mail-body" rows="14" placeholder="Schrijf je bericht" oninput="adminComposeField('body', this.value)">${adminEscape(c.body || '')}</textarea>
+    <div class="mail-files">${files}<label class="admin-ghost mail-attach">📎 Bijlage toevoegen<input type="file" multiple hidden onchange="adminComposeFiles(this)"></label>${total ? `<small>${adminFileSize(total)} van 3 MB</small>` : ''}</div>
+    <label class="mail-sig-check"><input type="checkbox" ${c.signature ? 'checked' : ''} onchange="adminMailbox.compose.signature=this.checked;renderAdminMessages()"> Handtekening toevoegen <button type="button" class="mail-link" onclick="adminSignatureEdit()">aanpassen</button></label>
+    ${c.signature ? `<div class="mail-sig-preview">${adminSignatureHtml(adminMailbox.signature) || '<small>Nog geen handtekening.</small>'}</div>` : ''}
+    <div class="mail-compose-actions"><button type="button" id="mailSendBtn" class="admin-ghost is-primary" onclick="adminComposeSend()">Versturen</button><button type="button" class="admin-ghost" onclick="adminComposeSaveDraft()">Concept bewaren</button>${c.id ? `<button type="button" class="admin-ghost admin-danger" onclick="adminTrash('mail', ${Number(c.id)})">Concept weggooien</button>` : ''}</div>
+  </article>`;
+}
+
+function adminSignatureEditorHtml() {
+  const sig = adminMailbox.signature || { text: '', image: '', width: 600 };
+  return `<article class="inbox-view mail-compose" id="adminMessageView">
+    <header class="mail-compose-head"><h3>Handtekening</h3><button type="button" class="admin-ghost" onclick="adminMailFolder(adminMailbox.folder)">Sluiten</button></header>
+    <p class="admin-note">Staat onder elke mail die je vanuit het beheer verstuurt. Eerst de tekst, daaronder de afbeelding.</p>
+    <label class="mail-field is-block"><span>Tekst</span><textarea id="sigText" rows="5">${adminEscape(sig.text || '')}</textarea></label>
+    <label class="mail-field is-block"><span>Afbeelding (adres)</span><input id="sigImage" value="${adminEscape(sig.image || '')}" placeholder="https://…" oninput="$('sigPreviewImg').src=this.value"></label>
+    <div class="mail-sig-tools"><label class="admin-ghost mail-attach">Andere afbeelding kiezen<input type="file" accept="image/png,image/jpeg,image/gif,image/webp" hidden onchange="adminSignatureUpload(this)"></label><label class="mail-field is-inline"><span>Breedte</span><input id="sigWidth" type="number" min="120" max="700" step="10" value="${Number(sig.width) || 600}"></label><button type="button" class="admin-ghost" onclick="$('sigImage').value='';$('sigPreviewImg').removeAttribute('src')">Afbeelding weghalen</button></div>
+    <div class="mail-sig-preview"><img id="sigPreviewImg" class="mail-sig-img" ${sig.image ? `src="${adminEscape(sig.image)}"` : ''} alt=""></div>
+    <div class="mail-compose-actions"><button type="button" class="admin-ghost is-primary" onclick="adminSignatureSave()">Opslaan</button></div>
+  </article>`;
+}
+
+function renderAdminMessages() {
+  const host = $('adminMessages');
+  if (!host) return;
+  const live = adminLiveMessages();
+  const unread = live.filter(m => !m.read_at).length;
+  renderAdminMessageBadge(unread);
+  const mb = adminMailbox;
+  const mails = mb.mails || [];
+  const sent = mails.filter(x => !x.deleted_at && x.status !== 'concept');
+  const drafts = mails.filter(x => !x.deleted_at && x.status === 'concept');
+  const trashMsgs = adminMessages.filter(m => m.deleted_at);
+  const trashMails = mails.filter(x => x.deleted_at);
+  const q = ($('adminMessageSearch')?.value || '').trim().toLowerCase();
+  const hit = (...v) =>
+    !q ||
+    v.some(x =>
+      String(x || '')
+        .toLowerCase()
+        .includes(q)
+    );
+  const folderBtn = (key, label, n, icon) =>
+    `<button type="button" class="${mb.folder === key ? 'is-on' : ''}" onclick="adminMailFolder('${key}')"><span aria-hidden="true">${icon}</span>${label}${n ? `<small>${n}</small>` : ''}</button>`;
+  const msgRow = m =>
+    `<button type="button" class="inbox-row${m.read_at || m.deleted_at ? '' : ' is-unread'}${m.id === adminMessageOpen ? ' is-open' : ''}" onclick="openAdminMessage(${Number(m.id)})"><span class="inbox-avatar${m.kind === 'bug' ? ' is-bug' : ''}">${adminEscape(adminMailInitials(m.name || m.email))}</span><span class="inbox-main"><span class="inbox-line"><b>${adminEscape(m.name || m.email || 'Onbekend')}</b><time>${adminMailDate(m.created_at)}</time></span><span class="inbox-subject">${m.kind === 'bug' ? '<span class="admin-message-kind is-bug">Bug</span> ' : ''}${adminEscape(m.subject || '(geen onderwerp)')}${mails.some(x => x.reply_to_message === m.id && x.status === 'verzonden') ? ' <span class="mail-replied" title="Beantwoord">↩</span>' : ''}</span><span class="inbox-snippet">${adminEscape(String(m.message || '').slice(0, 110))}</span></span></button>`;
+  const mailRow = x =>
+    `<button type="button" class="inbox-row${x.id === mb.open || x.id === mb.compose?.id ? ' is-open' : ''}" onclick="openAdminMail(${Number(x.id)})"><span class="inbox-avatar is-out">${adminEscape(adminMailInitials(x.to_addr))}</span><span class="inbox-main"><span class="inbox-line"><b>${x.status === 'concept' ? '<span class="mail-draft-label">Concept</span> ' : ''}Aan: ${adminEscape(x.to_addr || '(nog niemand)')}</b><time>${adminMailDate(x.sent_at || x.updated_at)}</time></span><span class="inbox-subject">${x.status === 'mislukt' ? '<span class="admin-message-kind is-bug">Mislukt</span> ' : ''}${adminEscape(x.subject || '(geen onderwerp)')}${(x.attachments || []).length ? ' 📎' : ''}</span><span class="inbox-snippet">${adminEscape(
+      String(x.body || '')
+        .replace(/\n>.*$/s, '')
+        .slice(0, 110)
+    )}</span></span></button>`;
+  let rows = '';
+  let tools = '';
+  if (mb.folder === 'inbox') {
+    const tab = (key, label, n) =>
+      `<button type="button" class="${adminMessageFilter === key ? 'is-on' : ''}" onclick="setAdminMessageFilter('${key}')">${label}${n ? ` <small>${n}</small>` : ''}</button>`;
+    tools = `<nav class="inbox-filter">${tab('all', 'Alles', 0)}${tab('unread', 'Ongelezen', unread)}${tab('contact', 'Contact', 0)}${tab('bug', 'Bugs', live.filter(m => m.kind === 'bug' && !m.read_at).length)}</nav>`;
+    rows = live
+      .filter(
         m =>
-          `<button type="button" class="inbox-row${m.read_at ? '' : ' is-unread'}${m.id === adminMessageOpen ? ' is-open' : ''}" onclick="openAdminMessage(${Number(m.id)})"><span class="inbox-avatar${m.kind === 'bug' ? ' is-bug' : ''}">${adminEscape(initials(m))}</span><span class="inbox-main"><span class="inbox-line"><b>${adminEscape(m.name || m.email || 'Onbekend')}</b><time>${adminFormatDate(m.created_at)}</time></span><span class="inbox-subject">${m.kind === 'bug' ? '<span class="admin-message-kind is-bug">Bug</span> ' : ''}${adminEscape(m.subject || '(geen onderwerp)')}</span><span class="inbox-snippet">${adminEscape(String(m.message || '').slice(0, 110))}</span></span></button>`
+          (adminMessageFilter === 'all' ||
+            (adminMessageFilter === 'unread' && !m.read_at) ||
+            (adminMessageFilter === 'bug' ? m.kind === 'bug' : adminMessageFilter === 'contact' && m.kind !== 'bug')) &&
+          hit(m.subject, m.name, m.email, m.message)
       )
-      .join('') || '<p class="admin-note">Geen berichten met dit filter.</p>';
-  const reply = m => `mailto:${adminEscape(m.email)}?subject=${encodeURIComponent('Re: ' + (m.subject || ''))}`;
-  const view = open
-    ? `<article class="inbox-view" id="adminMessageView"><header><div><span class="admin-message-kind ${open.kind === 'bug' ? 'is-bug' : ''}">${open.kind === 'bug' ? 'Bugmelding' : 'Contact'}</span><h3>${adminEscape(open.subject || '(geen onderwerp)')}</h3><p class="inbox-from"><b>${adminEscape(open.name || '')}</b> <a href="${reply(open)}">${adminEscape(open.email)}</a></p><p class="inbox-meta">${adminFormatDate(open.created_at)}${open.page ? ` · pagina ${adminEscape(open.page)}` : ''}${open.has_screenshot ? ' · screenshot staat in de mail' : ''}</p></div></header>
-      <div class="admin-message-text">${adminEscape(open.message)}</div>
-      <div class="admin-message-actions"><a class="admin-ghost is-primary" href="${reply(open)}">Beantwoorden</a>${open.read_at ? `<button type="button" class="admin-ghost" onclick="adminMarkMessage(${Number(open.id)}, false)">Markeer als ongelezen</button>` : ''}<button type="button" class="admin-ghost admin-danger" onclick="adminDeleteMessage(${Number(open.id)})">Verwijderen</button></div></article>`
-    : '<div class="inbox-view is-empty" id="adminMessageView"><p>Kies links een bericht.</p></div>';
+      .map(msgRow)
+      .join('');
+  } else if (mb.folder === 'sent')
+    rows = sent
+      .filter(x => hit(x.to_addr, x.cc, x.subject, x.body))
+      .map(mailRow)
+      .join('');
+  else if (mb.folder === 'drafts')
+    rows = drafts
+      .filter(x => hit(x.to_addr, x.subject, x.body))
+      .map(mailRow)
+      .join('');
+  else
+    rows =
+      trashMsgs
+        .filter(m => hit(m.subject, m.name, m.email, m.message))
+        .map(msgRow)
+        .join('') +
+      trashMails
+        .filter(x => hit(x.to_addr, x.subject, x.body))
+        .map(mailRow)
+        .join('');
+  if (!rows)
+    rows = `<p class="admin-note">${mb.folder === 'inbox' ? 'Geen berichten met dit filter.' : mb.folder === 'sent' ? (mb.ready ? 'Nog niets verstuurd vanuit het beheer.' : mb.error ? `Laden mislukt: ${adminEscape(mb.error)}` : 'Laden…') : mb.folder === 'drafts' ? 'Geen concepten.' : 'De prullenbak is leeg.'}</p>`;
+
+  let view;
+  if (mb.compose) view = adminComposeHtml(mb.compose);
+  else if (mb.open === 'handtekening') view = adminSignatureEditorHtml();
+  else if (adminMessageOpen && adminMessages.find(m => m.id === adminMessageOpen)) {
+    const open = adminMessages.find(m => m.id === adminMessageOpen);
+    const replies = mails
+      .filter(x => x.reply_to_message === open.id && x.status !== 'concept' && !x.deleted_at)
+      .sort((a, b) => (a.sent_at < b.sent_at ? -1 : 1));
+    const thread = replies.length
+      ? `<div class="mail-thread"><h4>Jouw ${replies.length === 1 ? 'antwoord' : 'antwoorden'}</h4>${replies
+          .map(
+            x =>
+              `<button type="button" class="mail-thread-item" onclick="openAdminMail(${Number(x.id)})"><b>${adminFormatDate(x.sent_at)}</b><span>${adminEscape(
+                String(x.body || '')
+                  .replace(/\n>.*$/s, '')
+                  .trim()
+                  .slice(0, 220)
+              )}</span></button>`
+          )
+          .join('')}</div>`
+      : '';
+    const actions = open.deleted_at
+      ? `<button type="button" class="admin-ghost" onclick="adminTrash('bericht', ${Number(open.id)}, 'terug')">Terugzetten</button><button type="button" class="admin-ghost admin-danger" onclick="adminTrash('bericht', ${Number(open.id)}, 'definitief')">Definitief verwijderen</button>`
+      : `<button type="button" class="admin-ghost is-primary" onclick="adminReplyMessage(${Number(open.id)})">↩ Beantwoorden</button><button type="button" class="admin-ghost" onclick="adminForwardMessage(${Number(open.id)})">↪ Doorsturen</button>${open.read_at ? `<button type="button" class="admin-ghost" onclick="adminMarkMessage(${Number(open.id)}, false)">Markeer als ongelezen</button>` : ''}<button type="button" class="admin-ghost admin-danger" onclick="adminTrash('bericht', ${Number(open.id)})">Verwijderen</button>`;
+    view = `<article class="inbox-view" id="adminMessageView"><header><div><span class="admin-message-kind ${open.kind === 'bug' ? 'is-bug' : ''}">${open.kind === 'bug' ? 'Bugmelding' : 'Contact'}</span><h3>${adminEscape(open.subject || '(geen onderwerp)')}</h3><p class="inbox-from"><b>${adminEscape(open.name || '')}</b> ${adminEscape(open.email || '')}</p><p class="inbox-meta">${adminFormatDate(open.created_at)}${open.page ? ` · pagina ${adminEscape(open.page)}` : ''}${open.language ? ` · taal ${adminEscape(open.language)}` : ''}${open.has_screenshot ? ' · screenshot staat in de mail' : ''}</p></div></header>
+      <div class="admin-message-actions">${actions}</div>
+      <div class="admin-message-text">${adminEscape(open.message)}</div>${thread}</article>`;
+  } else if (mb.open && mails.find(x => x.id === mb.open)) {
+    const x = mails.find(y => y.id === mb.open);
+    const files = (x.attachments || [])
+      .map(f => `<span class="mail-file">📎 ${adminEscape(f.name)} <small>${adminFileSize(f.size)}</small></span>`)
+      .join('');
+    const actions = x.deleted_at
+      ? `<button type="button" class="admin-ghost" onclick="adminTrash('mail', ${Number(x.id)}, 'terug')">Terugzetten</button><button type="button" class="admin-ghost admin-danger" onclick="adminTrash('mail', ${Number(x.id)}, 'definitief')">Definitief verwijderen</button>`
+      : `<button type="button" class="admin-ghost is-primary" onclick="adminForwardMail(${Number(x.id)}, true)">Opnieuw versturen</button><button type="button" class="admin-ghost" onclick="adminForwardMail(${Number(x.id)})">↪ Doorsturen</button><button type="button" class="admin-ghost admin-danger" onclick="adminTrash('mail', ${Number(x.id)})">Verwijderen</button>`;
+    view = `<article class="inbox-view" id="adminMessageView"><header><div><span class="admin-message-kind ${x.status === 'mislukt' ? 'is-bug' : ''}">${x.status === 'mislukt' ? 'Niet verstuurd' : 'Verzonden'}</span><h3>${adminEscape(x.subject || '(geen onderwerp)')}</h3><p class="inbox-from">Aan: <b>${adminEscape(x.to_addr)}</b>${x.cc ? `<br>Cc: ${adminEscape(x.cc)}` : ''}${x.bcc ? `<br>Bcc: ${adminEscape(x.bcc)}` : ''}</p><p class="inbox-meta">${adminFormatDate(x.sent_at || x.updated_at)}${x.error ? ` · ${adminEscape(x.error)}` : ''}</p></div></header>
+      <div class="admin-message-actions">${actions}</div>
+      <div class="admin-message-text">${adminEscape(x.body)}</div>${files ? `<div class="mail-files">${files}</div>` : ''}<div class="mail-sig-preview is-sent">${adminSignatureHtml(adminMailbox.signature)}</div></article>`;
+  } else
+    view =
+      '<div class="inbox-view is-empty" id="adminMessageView"><p>Kies links een bericht, of schrijf een nieuwe mail.</p></div>';
+
   const focused = document.activeElement?.id === 'adminMessageSearch';
-  host.innerHTML = `<div class="inbox">
-    <div class="inbox-list"><div class="inbox-tools"><input id="adminMessageSearch" type="search" placeholder="Zoek in berichten" value="${adminEscape(q)}" oninput="renderAdminMessages()"><nav class="inbox-filter">${tab('all', 'Alles', 0)}${tab('unread', 'Ongelezen', unread)}${tab('contact', 'Contact', 0)}${tab('bug', 'Bugs', adminMessages.filter(m => m.kind === 'bug' && !m.read_at).length)}</nav></div><div class="inbox-rows">${rows}</div></div>
+  host.innerHTML = `<div class="inbox mailbox">
+    <div class="inbox-list">
+      <div class="mail-top"><button type="button" class="admin-ghost is-primary mail-new" onclick="adminCompose()">✎ Nieuwe mail</button><button type="button" class="admin-ghost" onclick="adminSignatureEdit()">Handtekening</button></div>
+      <nav class="mail-folders">${folderBtn('inbox', 'Postvak IN', unread, '📥')}${folderBtn('sent', 'Verzonden', 0, '📤')}${folderBtn('drafts', 'Concepten', drafts.length, '📝')}${folderBtn('trash', 'Prullenbak', 0, '🗑')}</nav>
+      <div class="inbox-tools"><input id="adminMessageSearch" type="search" placeholder="Zoek in ${mb.folder === 'inbox' ? 'berichten' : 'deze map'}" value="${adminEscape(q)}" oninput="renderAdminMessages()">${tools}</div>
+      <div class="inbox-rows">${rows}</div>
+    </div>
     ${view}</div>`;
   if (focused) {
     const input = $('adminMessageSearch');
     input.focus();
     input.setSelectionRange(input.value.length, input.value.length);
-  }
-}
-
-// Bericht definitief verwijderen (alleen uit /admin; de mail in contact@savour.page blijft staan).
-async function adminDeleteMessage(id) {
-  const m = adminMessages.find(x => x.id === id);
-  if (!m) return;
-  if (
-    !(await askConfirm(
-      `Bericht verwijderen?\n\n“${m.subject || '(geen onderwerp)'}” van ${m.name || m.email} wordt uit admin verwijderd. De mail in contact@savour.page blijft staan.`,
-      { confirmLabel: 'Verwijderen', danger: true }
-    ))
-  )
-    return;
-  try {
-    await adminApi('delete_message', { id });
-    adminMessages = adminMessages.filter(x => x.id !== id);
-    if (adminMessageOpen === id) adminMessageOpen = null;
-    renderAdminMessages();
-  } catch (e) {
-    toast(e.message || 'Het bericht kon niet worden verwijderd');
   }
 }
 
