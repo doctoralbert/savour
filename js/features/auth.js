@@ -2,6 +2,7 @@
 
 function openAuth(mode) {
   authMode = mode;
+  hideMailSent();
   // Het venster volgt het thema van de website (licht of donker), want het opent boven de publieke pagina's.
   $('authModal').classList.toggle('savour-light', document.documentElement.classList.contains('site-light'));
   $('authModal').classList.add('open');
@@ -116,6 +117,90 @@ async function saveLoginChoices(email, password, name) {
 
 function closeAuth() {
   $('authModal').classList.remove('open');
+  hideMailSent();
+}
+
+// ---- "Kijk in je e-mail": blijft staan na account aanmaken en wachtwoord vergeten (2026-12-14) ----
+// Eerst was dit een melding van twee tellen. Wie die miste, dacht dat het account klaar was, kon niet inloggen en
+// haakte af. Soorten: 'confirm' (net aangemeld), 'unconfirmed' (inloggen met een onbevestigd adres) en 'reset'.
+const MAIL_SENT_WAIT = 60; // Supabase stuurt hooguit één mail per minuut naar hetzelfde adres
+let mailSentKind = 'confirm';
+let mailSentEmail = '';
+let mailSentTimer = null;
+
+function showMailSent(kind, email) {
+  mailSentKind = kind;
+  mailSentEmail = email;
+  const reset = kind === 'reset';
+  $('authSentTitle').textContent = reset ? t('Kijk in je e-mail') : t('Bijna klaar: open je mail');
+  $('authSentIntro').textContent = reset
+    ? t('Heb je een account met dit adres, dan krijg je een mail op:')
+    : t('We hebben een mail gestuurd naar:');
+  $('authSentEmail').textContent = email;
+  $('authSentText').textContent = reset
+    ? t('Klik in die mail op de link en kies een nieuw wachtwoord. De link werkt één keer en maar een uur.')
+    : t('Klik in die mail op de link. Daarna kun je meteen beginnen; tot die tijd kun je nog niet inloggen.');
+  $('authSentStatus').textContent = '';
+  $('authModal').classList.add('open', 'mail-sent');
+  // Bij inloggen met een onbevestigd adres is er net geen mail verstuurd: dan mag het meteen opnieuw.
+  mailSentCountdown(kind === 'unconfirmed' ? 0 : MAIL_SENT_WAIT);
+  $('authSentTitle').focus();
+}
+
+function hideMailSent() {
+  clearInterval(mailSentTimer);
+  $('authModal').classList.remove('mail-sent');
+}
+
+function mailSentCountdown(seconds) {
+  clearInterval(mailSentTimer);
+  const until = Date.now() + seconds * 1000;
+  const tick = () => {
+    const left = Math.ceil((until - Date.now()) / 1000);
+    $('authSentAgain').disabled = left > 0;
+    $('authSentAgain').textContent = left > 0 ? t(`Opnieuw sturen over ${left} s`) : t('Mail opnieuw sturen');
+    if (left <= 0) clearInterval(mailSentTimer);
+  };
+  mailSentTimer = setInterval(tick, 1000);
+  tick();
+}
+
+async function resendSentMail() {
+  const email = mailSentEmail;
+  const kind = mailSentKind;
+  $('authSentAgain').disabled = true;
+  $('authSentStatus').textContent = '';
+  let error = null;
+  try {
+    ({ error } =
+      kind === 'reset'
+        ? await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/' })
+        : await supabaseClient.auth.resend({ type: 'signup', email }));
+  } catch (e) {
+    error = e;
+  }
+  // Intussen gesloten of een ander adres gekozen: niets meer aanpassen.
+  if (!$('authModal').classList.contains('mail-sent') || mailSentEmail !== email) return;
+  if (error) console.warn('Mail opnieuw sturen mislukt:', error.message);
+  $('authSentStatus').textContent = !error
+    ? t('Nieuwe mail verstuurd. Gebruik de nieuwste; oudere links werken niet meer.')
+    : /rate limit|security purposes/i.test(error.message || '')
+      ? t('Er zijn tijdelijk te veel e-mails aangevraagd. Probeer het later opnieuw.')
+      : t('De mail kon niet worden verstuurd. Probeer het later opnieuw.');
+  mailSentCountdown(error ? 0 : MAIL_SENT_WAIT);
+}
+
+// Typefout in het adres: terug naar het formulier, met het adres erin om te verbeteren.
+function changeSentEmail() {
+  openAuth(mailSentKind === 'confirm' ? 'signup' : 'login');
+  $('authEmail').value = mailSentEmail;
+  $('authEmail').focus();
+}
+
+// Al bevestigd (bijvoorbeeld op je telefoon): inloggen met hetzelfde adres.
+function loginFromMailSent() {
+  openAuth('login');
+  $('authEmail').value = mailSentEmail;
 }
 
 // Medewerkers zonder e-mail loggen in met een inlognaam ("lisa.ijsboerinneke"); hun account heeft een adres op dit
@@ -147,7 +232,7 @@ async function forgotPassword() {
   try {
     const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/' });
     if (error) throw error;
-    toast(t('Controleer je e-mail voor een link om je wachtwoord opnieuw in te stellen'));
+    showMailSent('reset', email);
   } catch (e) {
     console.error(e);
     toast(e.message || t('Wachtwoord herstellen is mislukt'));
@@ -206,11 +291,11 @@ async function submitAuth() {
         body: JSON.stringify({ kind: 'signup', email, language: currentLanguage })
       }).catch(() => {});
       saveLoginChoices(email, password, name);
-      closeAuth();
       if (data.session) {
+        closeAuth();
         const ok = await startDatabaseSession(data.user);
         if (ok) toast(authWelcome(account.name || name || data.user.email));
-      } else toast(t('Account aangemaakt — controleer je e-mail om te bevestigen'));
+      } else showMailSent('confirm', email);
     } else {
       let { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
       // Inlognaam van een medewerker die ook een eigen e-mailadres kreeg: de server zoekt dat adres op (alleen bij
@@ -237,20 +322,7 @@ async function submitAuth() {
     // Gewone situaties bij inloggen zijn geen fout in de app: niet in het foutenlogboek, wel een duidelijke uitleg.
     if (/email not confirmed/i.test(raw)) {
       console.warn('Inloggen: e-mailadres nog niet bevestigd');
-      const again = await askConfirm(
-        `${t('Bevestig eerst je e-mailadres')}\n\n${t('We hebben je een e-mail gestuurd met een link om je account te bevestigen. Kijk ook in je spam. Geen mail gekregen? Dan sturen we een nieuwe.')}`,
-        { confirmLabel: t('Nieuwe bevestigingsmail sturen') }
-      );
-      if (again) {
-        const { error } = await supabaseClient.auth.resend({ type: 'signup', email });
-        toast(
-          error
-            ? /rate limit/i.test(error.message || '')
-              ? t('Er zijn tijdelijk te veel e-mails aangevraagd. Probeer het later opnieuw.')
-              : t('De bevestigingsmail kon niet worden verstuurd. Probeer het later opnieuw.')
-            : t('Nieuwe bevestigingsmail verstuurd. Kijk ook in je spam.')
-        );
-      }
+      showMailSent('unconfirmed', email);
       return;
     }
     let msg = raw || t('Inloggen is mislukt');
