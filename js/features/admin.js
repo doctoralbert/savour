@@ -1714,6 +1714,56 @@ async function adminInboundFiles(id) {
   }
 }
 
+// ---- Mail ontvangen instellen (api/_lib/mailbox.js → inboundSetup): de server regelt Resend, jij TransIP ----
+let adminInbound = null;
+function adminInboundOpen() {
+  adminMailbox.compose = null;
+  adminMailbox.open = 'ontvangen';
+  adminMessageOpen = null;
+  renderAdminMessages();
+  if (!adminInbound) adminInboundRun();
+}
+
+async function adminInboundRun(verify = false) {
+  adminInbound = { busy: true, ...(adminInbound || {}) };
+  renderAdminMessages();
+  try {
+    adminInbound = await adminApi('mail_setup', { verify });
+  } catch (e) {
+    adminInbound = { error: e.message };
+  }
+  renderAdminMessages();
+}
+
+function adminInboundHtml() {
+  const d = adminInbound || {};
+  const mx = (d.records || []).filter(r => r.type === 'MX');
+  const host = r => (!r.name || r.name === '@' ? 'post' : r.name);
+  const ok = d.status === 'verified';
+  const rec = mx
+    .map(
+      r =>
+        `<div class="mail-dns"><div><span>Naam</span><b>${adminEscape(host(r))}</b></div><div><span>Type</span><b>MX</b></div><div><span>Prioriteit</span><b>${adminEscape(r.priority ?? 10)}</b></div><div class="is-wide"><span>Waarde</span><b translate="no">${adminEscape(r.value)}</b><button type="button" class="admin-ghost" onclick="navigator.clipboard?.writeText('${escJs(r.value)}');toast('Gekopieerd')">Kopiëren</button></div><div><span>Status</span><b>${r.status === 'verified' ? '✓ gevonden' : 'nog niet gevonden'}</b></div></div>`
+    )
+    .join('');
+  return `<article class="inbox-view mail-compose" id="adminMessageView">
+    <header class="mail-compose-head"><h3>Mail ontvangen in het beheer</h3><button type="button" class="admin-ghost" onclick="adminMailFolder(adminMailbox.folder)">Sluiten</button></header>
+    ${d.busy ? '<p class="admin-note">Bezig met Resend…</p>' : ''}
+    ${d.error ? `<p class="admin-note is-bad">${adminEscape(d.error)}</p>` : ''}
+    ${
+      d.domain
+        ? `<ol class="mail-steps">
+      <li class="${d.webhook && d.secret ? 'is-done' : ''}"><b>Resend</b> — door Savour zelf geregeld: ${adminEscape(d.domain)} ontvangt mail en stuurt die naar het beheer. ${d.webhook && d.secret ? '✓' : 'Nog niet klaar, probeer opnieuw.'}</li>
+      <li class="${ok ? 'is-done' : ''}"><b>TransIP → Domeinen → savour.page → DNS</b>: voeg dit record toe en sla op. ${ok ? '✓ Gevonden.' : 'Daarna hieronder op Controleren (het kan een kwartier duren).'}${rec}</li>
+      <li><b>TransIP → E-mail → contact@savour.page</b>: zet doorsturen aan naar <b translate="no">${adminEscape(d.address)}</b> <button type="button" class="admin-ghost" onclick="navigator.clipboard?.writeText('${escJs(d.address)}');toast('Gekopieerd')">Kopiëren</button>, en laat een kopie in je eigen postvak staan.</li>
+      <li><b>Testen</b>: stuur vanaf je eigen mail iets naar contact@savour.page. Binnen een minuut staat het hier in Postvak IN onder Mail.</li>
+    </ol>
+    <div class="mail-compose-actions"><button type="button" class="admin-ghost is-primary" onclick="adminInboundRun(true)">Controleren</button></div>`
+        : ''
+    }
+  </article>`;
+}
+
 // ---- Handtekening ----
 function adminSignatureEdit() {
   adminMailbox.compose = null;
@@ -1891,6 +1941,7 @@ function renderAdminMessages() {
   let view;
   if (mb.compose) view = adminComposeHtml(mb.compose);
   else if (mb.open === 'handtekening') view = adminSignatureEditorHtml();
+  else if (mb.open === 'ontvangen') view = adminInboundHtml();
   else if (adminMessageOpen && adminMessages.find(m => m.id === adminMessageOpen)) {
     const open = adminMessages.find(m => m.id === adminMessageOpen);
     const replies = mails
@@ -1933,7 +1984,7 @@ function renderAdminMessages() {
   const focused = document.activeElement?.id === 'adminMessageSearch';
   host.innerHTML = `<div class="inbox mailbox">
     <div class="inbox-list">
-      <div class="mail-top"><button type="button" class="admin-ghost is-primary mail-new" onclick="adminCompose()">✎ Nieuwe mail</button><button type="button" class="admin-ghost" onclick="adminSignatureEdit()">Handtekening</button></div>
+      <div class="mail-top"><button type="button" class="admin-ghost is-primary mail-new" onclick="adminCompose()">✎ Nieuwe mail</button><button type="button" class="admin-ghost" onclick="adminSignatureEdit()">Handtekening</button></div><button type="button" class="mail-setup-link" onclick="adminInboundOpen()">✉ Mail ontvangen instellen</button>
       <nav class="mail-folders">${folderBtn('inbox', 'Postvak IN', unread, '📥')}${folderBtn('sent', 'Verzonden', 0, '📤')}${folderBtn('drafts', 'Concepten', drafts.length, '📝')}${folderBtn('trash', 'Prullenbak', 0, '🗑')}</nav>
       <div class="inbox-tools"><input id="adminMessageSearch" type="search" placeholder="Zoek in ${mb.folder === 'inbox' ? 'berichten' : 'deze map'}" value="${adminEscape(q)}" oninput="renderAdminMessages()">${tools}</div>
       <div class="inbox-rows">${rows}</div>
