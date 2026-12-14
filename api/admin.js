@@ -1,7 +1,14 @@
 // Beheerscherm (/admin): accounts met hun abonnement, Pro cadeau geven, omzet en AI-kosten.
 // Alleen voor beheerders: het e-mailadres van de ingelogde gebruiker moet in ADMIN_EMAILS staan
 // (Vercel, komma-gescheiden). Wachtwoorden staan nooit in de code; inloggen gaat via Supabase.
-import { runMaintenance, reminderMode, reminderCandidates, REMINDER_MODE_KEY } from './_lib/onderhoud.js';
+import {
+  runMaintenance,
+  reminderMode,
+  reminderCandidates,
+  REMINDER_MODE_KEY,
+  testAccountIds,
+  TEST_ACCOUNTS_KEY
+} from './_lib/onderhoud.js';
 import {
   searchAuthUrl,
   searchConnect,
@@ -682,6 +689,53 @@ async function setActionDone(key, done) {
   return { done: list.slice(-500) };
 }
 
+// ---- Rondleiding volgen (Beheer → Website → Rondleiding): rondleiding/speler.js telt via de gewone bezoektelling
+// (site_visits) het openen (/rondleiding), starten (/rondleiding/start), elk hoofdstuk en het einde, per taal
+// (/en/tour, /de/rundgang, /es/recorrido, /fr/visite). Zelfde filters als de bezoekers: geen eigen apparaten of robots.
+const TOUR_PATHS = {
+  '/rondleiding': 'nl',
+  '/en/tour': 'en',
+  '/de/rundgang': 'de',
+  '/es/recorrido': 'es',
+  '/fr/visite': 'fr'
+};
+async function tourStats(user, ownVisitor, days = 30) {
+  const own = new Set(await ownVisitorIds(user, ownVisitor));
+  const since = Date.now() - Math.max(1, Math.min(365, Number(days) || 30)) * 86400000;
+  const all = await allVisits();
+  const bots = crawlerIds(all);
+  for (const id of staleBrowserIds(all)) bots.add(id);
+  const visits = [];
+  for (const v of all) {
+    if (own.has(v.visitor_id) || bots.has(v.visitor_id) || !isVisitor(v.user_agent)) continue;
+    if (Date.parse(v.visited_at) < since) continue;
+    const path = String(v.path || '').split('?')[0];
+    const base = Object.keys(TOUR_PATHS).find(p => path === p || path.startsWith(`${p}/`));
+    if (!base) continue;
+    visits.push({
+      v: v.visitor_id,
+      lang: TOUR_PATHS[base],
+      part: path.slice(base.length + 1) || 'open',
+      at: v.visited_at,
+      country: v.country || null
+    });
+  }
+  return { days: Math.round((Date.now() - since) / 86400000), visits };
+}
+
+// ---- Keukenteam verwijderen (Beheer → Keukenteams, op verzoek van de eigenaar 2026-12-14) ----
+// Alleen met het woord VERWIJDEREN (ook hier gecontroleerd, niet alleen in de browser). De database ruimt via
+// "on delete cascade" de leden, teamrecepten, mappen, MEP-lijsten en producten van het team op; de accounts zelf en
+// de eigen recepten van de eigenaar blijven staan. Een aanvraag bij de import service houdt alleen geen team meer.
+async function deleteTeam(mapId, confirm) {
+  if (confirm !== 'VERWIJDEREN') throw new Error('Typ VERWIJDEREN om te bevestigen.');
+  if (!/^[0-9a-f-]{36}$/i.test(String(mapId || ''))) throw new Error('Onbekend keukenteam.');
+  const found = await select('shared_maps', `select=id,name&id=eq.${mapId}`);
+  if (!found?.length) throw new Error('Dit keukenteam bestaat niet meer.');
+  await remove('shared_maps', `id=eq.${mapId}`);
+  return { ok: true, name: found[0].name };
+}
+
 // ---- Foutenlogboek (tabel app_errors, zie js/core/errors.js) ----
 // Laatste 30 dagen, gegroepeerd per fout: hoe vaak, wanneer het laatst, op welke pagina's en apparaten.
 async function errorGroups() {
@@ -1170,6 +1224,8 @@ async function overview(user, ownVisitor) {
     selectAll('shared_map_members', 'select=shared_map_id,user_id&order=shared_map_id,user_id').catch(() => [])
   ]);
   const ownLimitOf = await aiLimitOverrides();
+  const testIds = await testAccountIds(users).catch(() => new Set());
+  const markedTest = new Set(await settingList(TEST_ACCOUNTS_KEY).catch(() => []));
   const accountDevices = await settingList(ACCOUNT_DEVICES).catch(() => []);
   const visitors = await visitorStats(await ownVisitorIds(user, ownVisitor), accountDevices).catch(e => {
     console.error('Bezoekers laden mislukt', e);
@@ -1283,6 +1339,9 @@ async function overview(user, ownVisitor) {
         // Beheerder (ADMIN_EMAILS): niet in de accountlijst van het beheer.
         is_admin: ADMIN_EMAILS.includes(String(u.email || '').toLowerCase()),
         confirmed: !!(u.email_confirmed_at || u.confirmed_at),
+        // Testaccount (krijgt nooit een herinneringsmail): zelf gemarkeerd, of herkend aan je eigen apparaten.
+        test: testIds.has(u.id),
+        test_marked: markedTest.has(u.id),
         recipes: Number(s.recipes || 0),
         recipes_new_30: recipesNew30.get(u.id) || 0,
         recipes_edited_30: recipesEdited30.get(u.id) || 0,
@@ -2775,6 +2834,13 @@ export default async function handler(req, res) {
       return res.status(200).json(await createAccount({ email, name, organization }, siteOrigin(req)));
     if (action === 'errors') return res.status(200).json(await errorGroups());
     if (action === 'tour_leads') return res.status(200).json(await tourLeads());
+    if (action === 'tour_stats') return res.status(200).json(await tourStats(user, ownVisitor, days));
+    if (action === 'test_account' && userId) {
+      const list = (await settingList(TEST_ACCOUNTS_KEY)).filter(id => id !== userId);
+      if (req.body?.test !== false) list.push(userId);
+      await saveSettingList(TEST_ACCOUNTS_KEY, list);
+      return res.status(200).json({ test: req.body?.test !== false });
+    }
     if (action === 'actions_done') return res.status(200).json({ done: await settingList(ACTIONS_DONE) });
     if (action === 'action_done')
       return res.status(200).json(await setActionDone(req.body?.key, req.body?.done !== false));
@@ -2783,6 +2849,8 @@ export default async function handler(req, res) {
     if (action === 'ingredient_undo') return res.status(200).json(await undoIngredient(req.body?.id));
     if (action === 'activity') return res.status(200).json(await activity());
     if (action === 'kitchen_teams') return res.status(200).json(await kitchenTeams());
+    if (action === 'delete_team' && req.body?.map_id)
+      return res.status(200).json(await deleteTeam(req.body.map_id, req.body.confirm));
     if (action === 'gift_team' && req.body?.map_id) return res.status(200).json(await giftTeam(req.body.map_id, days));
     if (action === 'revoke_team_gift' && req.body?.map_id)
       return res.status(200).json(await revokeTeamGift(req.body.map_id));
