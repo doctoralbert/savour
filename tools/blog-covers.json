@@ -1,4 +1,12 @@
 {
+  "alternatief-voor-paprika": {
+    "photo": "assets/keuken/page-koks.jpg",
+    "pos": "center 60%"
+  },
+  "recepten-omrekenen-omrekentabel": {
+    "photo": "assets/keuken/gids-omrekenen.jpg",
+    "pos": "center 60%"
+  },
   "rondleiding-door-savour": {
     "photo": "assets/keuken/page-app.jpg",
     "pos": "75% 55%"
