@@ -245,7 +245,7 @@ function renderAdminLeads() {
   const rows = d.leads
     .map(
       l =>
-        `<tr><td><b>${adminEscape(l.name)}</b>${fresh.has(l) ? ' <span class="admin-badge gift">nieuw</span>' : ''}</td><td>${adminEscape(lang[l.lang] || l.lang || '–')}</td><td>${adminEscape(l.opens)}</td><td>${adminFormatDate(l.first_seen)}</td><td>${adminFormatDate(l.last_seen)} ${adminEscape(adminTime(l.last_seen))}</td></tr>`
+        `<tr><td><b>${adminEscape(l.name)}</b>${fresh.has(l) ? ' <span class="admin-badge gift">nieuw</span>' : ''}</td><td>${adminEscape(lang[l.lang] || l.lang || '–')}</td><td>${adminEscape(l.opens)}</td><td>${adminFormatDate(l.first_seen)}</td><td>${adminFormatDate(l.last_seen)}</td></tr>`
     )
     .join('');
   host.innerHTML = rows
@@ -624,10 +624,10 @@ function renderAdminHome() {
   host.innerHTML = `<div class="home-cards">
       ${adminHomeCard('Totale omzet', thisMonth, month?.revenue, prev?.revenue, monthName(prev))}
       ${adminHomeCard('Totale kosten', thisMonth, month?.costs, prev?.costs, monthName(prev), true)}
-      ${adminHomeCard('Bruto winst', thisMonth, month?.profit, prev?.profit, monthName(prev))}
+      ${adminHomeTotalCard(total)}
     </div>
     <section class="admin-panel admin-home-actions"><div class="admin-panel-head"><div class="home-actions-title"><span id="adminActionsCount" class="home-actions-count" hidden></span><h2>Acties</h2><span class="home-actions-chip">Wacht op jou</span></div></div><div id="adminHomeActions"></div></section>
-    <section class="admin-panel"><div class="admin-panel-head"><div><div class="admin-kicker">GELD</div><h2>Omzet &amp; winst ${new Date().getFullYear()}</h2></div><div class="home-legend"><span><i style="--c:${CHART_GOLD}"></i>Omzet</span><span><i style="--c:#1d1b17"></i>Winst</span></div></div><div class="admin-chart-wrap"><svg id="adminHomeChart" viewBox="0 0 900 260" preserveAspectRatio="none" aria-label="Omzet en winst per maand"></svg></div>${total ? `<p class="admin-note">${total.profit < 0 ? 'Totaal verlies' : 'Totale winst'} sinds ${adminEscape(finMonthLabel(total.since, true))}: <b class="${total.profit < 0 ? 'is-loss' : 'is-profit'}">${money(total.profit)}</b> · omzet ${adminEscape(adminMoney(total.revenue))} · kosten ${adminEscape(adminMoney(total.costs))}</p>` : ''}</section>
+    <section class="admin-panel"><div class="admin-panel-head"><div><div class="admin-kicker">GELD</div><h2>Omzet &amp; winst ${new Date().getFullYear()}</h2></div><div class="home-legend"><span><i style="--c:${CHART_GOLD}"></i>Omzet</span><span><i style="--c:#1d1b17"></i>Winst</span></div></div><div class="admin-chart-wrap"><svg id="adminHomeChart" viewBox="0 0 900 260" preserveAspectRatio="none" aria-label="Omzet en winst per maand"></svg></div></section>
     <div class="kpi-grid">
       ${kpi('◉', 'Bezoeken vandaag', adminEscape(t?.visits ?? '—'), 'keer Savour geopend')}
       ${kpi('◎', 'Unieke bezoekers vandaag', adminEscape(t?.unique ?? '—'), yesterday == null ? '' : `gisteren ${yesterday}`, adminTrend(t?.unique, yesterday))}
@@ -658,6 +658,14 @@ function adminHomeCard(label, monthName, now, prev, prevName, costs = false) {
   const word = pct == null ? '' : flat ? 'Stabiel' : pct > 0 ? 'Stijging' : 'Daling';
   const value = now == null ? '—' : adminEscape(adminMoney(now));
   return `<div class="home-card ${!costs && now < 0 ? 'is-loss' : ''}"><div class="home-card-top"><div><span class="home-card-label">${adminEscape(label)}</span><span class="home-card-month">${adminEscape(monthName)}</span></div>${pill}</div><div class="home-card-value">${value}</div><div class="home-card-foot">${word ? `<b class="${cls}">${word} t.o.v. vorige maand</b><span>t.o.v. ${adminEscape(prevName)}</span>` : '<span>Nog geen vorige maand om mee te vergelijken</span>'}</div></div>`;
+}
+
+// Rechtse kaart: winst of verlies sinds de start (alle omzet min alle kosten, t/m deze maand), groen of rood.
+function adminHomeTotalCard(total) {
+  if (!total)
+    return '<div class="home-card"><div class="home-card-top"><div><span class="home-card-label">Winst sinds de start</span></div></div><div class="home-card-value">—</div><div class="home-card-foot"><span>Laden…</span></div></div>';
+  const loss = total.profit < 0;
+  return `<div class="home-card ${loss ? 'is-loss' : 'is-gain'}"><div class="home-card-top"><div><span class="home-card-label">${loss ? 'Verlies' : 'Winst'} sinds de start</span><span class="home-card-month">sinds ${adminEscape(finMonthLabel(total.since, true))}</span></div><span class="home-card-pill ${loss ? 'is-bad' : 'is-good'}">${loss ? 'verlies' : 'winst'}</span></div><div class="home-card-value">${adminEscape(adminMoney(total.profit))}</div><div class="home-card-foot"><b>Alle omzet min alle kosten</b><span>omzet ${adminEscape(adminMoney(total.revenue))} · kosten ${adminEscape(adminMoney(total.costs))}</span></div></div>`;
 }
 
 // Omzet en winst per maand van dit jaar (uit Financiën): twee vloeiende lijnen, omzet met een zacht goud verloop.
@@ -789,118 +797,170 @@ function adminHomeToday(t) {
     <p class="admin-note">Bij een bezoeker staat het account als dat apparaat sinds 13 december 2026 heeft ingelogd (privacyverklaring artikel 9). Oudere apparaten krijgen een naam zodra die persoon weer inlogt. Robots en je eigen apparaten tellen niet mee.</p></section>`;
 }
 
-// Acties: alles wat je aandacht vraagt of wat je moet goedkeuren, met een knop naar de plek waar het staat.
-// Eerst wat op jou wacht (goedkeuren, beantwoorden), daarna wat je moet weten. Elk onderdeel telt pas mee als het
-// geladen is; een onderdeel dat niet laadt, laat de rest gewoon staan.
+// Acties: alles wat je aandacht vraagt of wat je moet goedkeuren. Wat los goed te keuren is (een bericht, een les
+// voor de AI, een allergeenkeuze) heeft een eigen knop; al het andere vink je af als het klaar is. Afvinken bewaart
+// de sleutel op de server (api/admin.js → setActionDone), dus het is op elk apparaat weg; iets nieuws heeft een
+// andere sleutel en komt dan vanzelf terug.
+let adminActionsDone = new Set();
+let adminActionItems = [];
+
+function adminActionList() {
+  const n = (count, one, more) => `${count} ${count === 1 ? one : more}`;
+  const who = id => {
+    const a = adminAccounts.find(x => x.id === id);
+    return a ? a.name || a.email : 'een gebruiker';
+  };
+  const today = new Date().toISOString().slice(0, 10);
+  const weekAgo = Date.now() - 7 * 86400000;
+  const items = [];
+  // Openstaande mails (contact en bugmeldingen): elk apart, gelezen = klaar.
+  adminMessages
+    .filter(m => !m.read_at)
+    .forEach(m =>
+      items.push({
+        key: `bericht:${m.id}`,
+        kind: 'approve',
+        text: `${m.kind === 'bug' ? 'Bugmelding' : 'Mail'} van ${m.name || m.email || 'onbekend'}${m.subject ? `: ${m.subject}` : ''}`,
+        detail: String(m.message || '').slice(0, 140),
+        tab: 'berichten',
+        go: 'Openen',
+        ok: ['Gelezen', () => adminMarkMessage(m.id, true)]
+      })
+    );
+  (adminLearning?.lessons || [])
+    .filter(l => l.status === 'voorstel')
+    .forEach(l =>
+      items.push({
+        key: `les:${l.id}`,
+        kind: 'approve',
+        text: 'Les voor de AI wacht op goedkeuring',
+        detail: l.lesson,
+        tab: 'lezer',
+        go: 'Bekijken',
+        ok: ['Aanzetten', () => adminLessonStatus(l.id, 'actief')],
+        no: ['Afwijzen', () => adminLessonStatus(l.id, 'uit')]
+      })
+    );
+  (adminLearning?.allergen || []).forEach((x, i) => {
+    if (x.listed?.status === 'approved') return;
+    items.push({
+      key: `allergeen:${x.lang}:${x.name}:${(x.allergens || []).join(',')}`,
+      kind: 'approve',
+      text: `Allergenen van koks overnemen: ${x.name}`,
+      detail: `Koks kozen: ${adminAllergenNames(x.allergens || []) || 'geen'}`,
+      tab: 'lezer',
+      go: 'Bekijken',
+      ok: ['Overnemen', () => adminLearnApprove(i)]
+    });
+  });
+  const ingredients = adminIngredients?.todo?.length || 0;
+  if (ingredients)
+    items.push({
+      key: `ingredienten:${ingredients}`,
+      kind: 'approve',
+      text: n(ingredients, 'nieuw ingrediënt', 'nieuwe ingrediënten') + ' om goed te keuren',
+      detail: 'Namen die Savour nog niet kent.',
+      tab: 'ingredienten',
+      go: 'Beoordelen'
+    });
+  const examples = adminReader?.examples_open || 0;
+  if (examples)
+    items.push({
+      key: `voorbeelden:${examples}`,
+      kind: 'approve',
+      text: n(examples, 'voorbeeld', 'voorbeelden') + ' voor de Savour-lezer',
+      detail: 'Gedeeld door koks; maak er een lezer-test van.',
+      tab: 'lezer',
+      go: 'Bekijken'
+    });
+  adminIntakes
+    .filter(i => ['aanvraag', 'ingediend'].includes(i.status))
+    .forEach(i =>
+      items.push({
+        key: `intake:${i.id}:${i.status}`,
+        kind: 'approve',
+        text: `Import service: ${i.status === 'aanvraag' ? 'nieuwe aanvraag' : 'bestanden aangeleverd'} van ${i.email || 'onbekend'}`,
+        detail: adminFormatDate(i.created_at),
+        tab: 'inladen',
+        go: 'Bekijken'
+      })
+    );
+  adminAccounts
+    .filter(a => /betaling mislukt|niet betaald/.test(a.label || ''))
+    .forEach(a =>
+      items.push({
+        key: `betaling:${a.id}:${a.label}`,
+        kind: 'info',
+        text: `Betaling mislukt: ${a.name || a.email}`,
+        detail: a.label,
+        tab: 'accounts',
+        go: 'Bekijken'
+      })
+    );
+  const failed = adminImportList.filter(u => u.status === 'mislukt' && new Date(u.created_at).getTime() > weekAgo);
+  if (failed.length)
+    items.push({
+      key: `imports:${failed.map(u => u.id).join(',')}`,
+      kind: 'info',
+      text: n(failed.length, 'mislukte import', 'mislukte imports') + ' deze week',
+      detail: 'Het origineel staat bij Geïmporteerde bestanden.',
+      tab: 'ai',
+      go: 'Bekijken'
+    });
+  if (adminErrorsToday)
+    items.push({
+      key: `fouten:${today}:${adminErrorsToday}`,
+      kind: 'info',
+      text: n(adminErrorsToday, 'fout', 'fouten') + ' in de app, laatste 24 uur',
+      tab: 'fouten',
+      go: 'Bekijken'
+    });
+  if (adminAiFlagged)
+    items.push({
+      key: `ai:${today}:${adminAiFlagged}`,
+      kind: 'info',
+      text: n(adminAiFlagged, 'account', 'accounts') + ' met opvallend AI-gebruik',
+      tab: 'ai',
+      go: 'Bekijken'
+    });
+  // Verstuurde herinneringsmails (concepten open of nog geen recepten), laatste 7 dagen, zonder testmails.
+  (adminReminders?.sent || [])
+    .filter(r => !r.test && new Date(r.sent_at).getTime() > weekAgo)
+    .forEach(r =>
+      items.push({
+        key: `herinnering:${r.user_id}:${r.sent_at}`,
+        kind: 'info',
+        text: `Herinneringsmail verstuurd aan ${who(r.user_id)}`,
+        detail: `${r.kind === 'concept' ? `${r.recipes || 'Een paar'} concepten staan nog open` : 'Had nog geen recepten'} · ${adminFormatDate(r.sent_at)}`,
+        tab: 'nieuwsbrief',
+        go: 'Bekijken'
+      })
+    );
+  if (adminReminders && adminReminders.mode !== 'aan')
+    items.push({
+      key: 'herinnering-teststand',
+      kind: 'info',
+      text: 'Herinneringsmails staan nog in de teststand',
+      tab: 'nieuwsbrief',
+      go: 'Instellen'
+    });
+  adminLeadsNew().forEach(l =>
+    items.push({
+      key: `lead:${String(l.name).toLowerCase()}`,
+      kind: 'info',
+      text: `${l.name} bekeek de rondleiding`,
+      detail: adminFormatDate(l.first_seen),
+      tab: 'leads',
+      go: 'Bekijken'
+    })
+  );
+  return items.filter(x => !adminActionsDone.has(x.key));
+}
+
 function renderAdminHomeActions() {
   const host = $('adminHomeActions');
   if (!host) return;
-  const n = (count, one, more) => `${count} ${count === 1 ? one : more}`;
-  const unread = adminMessages.filter(m => !m.read_at).length;
-  const intakes = adminIntakes.filter(i => ['aanvraag', 'ingediend'].includes(i.status)).length;
-  const reminderTest = adminReminders && adminReminders.mode !== 'aan';
-  const lessons = (adminLearning?.lessons || []).filter(l => l.status === 'voorstel').length;
-  const allergens = (adminLearning?.allergen || []).filter(x => x.listed?.status !== 'approved').length;
-  const examples = adminReader?.examples_open || 0;
-  const ingredients = adminIngredients?.todo?.length || 0;
-  const weekAgo = Date.now() - 7 * 86400000;
-  const failed = adminImportList.filter(
-    u => u.status === 'mislukt' && new Date(u.created_at).getTime() > weekAgo
-  ).length;
-  const unpaid = adminAccounts.filter(a => /betaling mislukt|niet betaald/.test(a.label || '')).length;
-  const leads = adminLeadsNew().length;
-  // [aantal, wat, uitleg, tabblad, knop, soort]
-  const items = [
-    [
-      lessons,
-      n(lessons, 'les voor de AI wacht', 'lessen voor de AI wachten') + ' op goedkeuring',
-      'Voorstellen uit de dagelijkse controle; de AI gebruikt ze pas na Aanzetten.',
-      'lezer',
-      'Bekijken',
-      'approve'
-    ],
-    [
-      allergens,
-      n(allergens, 'allergeenkeuze', 'allergeenkeuzes') + ' van koks om over te nemen',
-      'Koks kozen andere allergenen dan Savour dacht.',
-      'lezer',
-      'Bekijken',
-      'approve'
-    ],
-    [
-      ingredients,
-      n(ingredients, 'nieuw ingrediënt', 'nieuwe ingrediënten') + ' om goed te keuren',
-      'Namen die Savour nog niet kent.',
-      'ingredienten',
-      'Beoordelen',
-      'approve'
-    ],
-    [
-      examples,
-      n(examples, 'voorbeeld', 'voorbeelden') + ' voor de Savour-lezer',
-      'Gedeeld door koks; maak er een lezer-test van.',
-      'lezer',
-      'Bekijken',
-      'approve'
-    ],
-    [
-      intakes,
-      n(intakes, 'aanvraag wacht', 'aanvragen wachten') + ' bij Import service',
-      '',
-      'inladen',
-      'Bekijken',
-      'approve'
-    ],
-    [
-      unread,
-      n(unread, 'ongelezen bericht', 'ongelezen berichten'),
-      'Contact en bugmeldingen.',
-      'berichten',
-      'Lezen',
-      'approve'
-    ],
-    [
-      unpaid,
-      n(unpaid, 'account met', 'accounts met') + ' een mislukte betaling',
-      'Pro gaat na 3 dagen op pauze.',
-      'accounts',
-      'Bekijken',
-      'info'
-    ],
-    [
-      failed,
-      n(failed, 'mislukte import', 'mislukte imports') + ' deze week',
-      'Het origineel staat bij Geïmporteerde bestanden.',
-      'ai',
-      'Bekijken',
-      'info'
-    ],
-    [
-      adminErrorsToday,
-      n(adminErrorsToday, 'fout', 'fouten') + ' in de app, laatste 24 uur',
-      '',
-      'fouten',
-      'Bekijken',
-      'info'
-    ],
-    [
-      adminAiFlagged,
-      n(adminAiFlagged, 'account', 'accounts') + ' met opvallend AI-gebruik',
-      '',
-      'ai',
-      'Bekijken',
-      'info'
-    ],
-    [
-      leads,
-      n(leads, 'nieuwe zaak bekeek', 'nieuwe zaken bekeken') + ' de rondleiding',
-      (adminLeadsNew()[0]?.name || '') + (leads > 1 ? ' en meer' : ''),
-      'leads',
-      'Bekijken',
-      'info'
-    ],
-    [reminderTest, 'Herinneringsmails staan nog in de teststand', '', 'nieuwsbrief', 'Instellen', 'info']
-  ].filter(x => x[0]);
+  const items = (adminActionItems = adminActionList());
   const count = $('adminActionsCount');
   if (count) {
     count.hidden = !items.length;
@@ -909,11 +969,42 @@ function renderAdminHomeActions() {
   host.innerHTML = items.length
     ? `<ul class="home-actions">${items
         .map(
-          ([, text, detail, tab, label, kind]) =>
-            `<li class="is-${kind}"><span class="home-action-dot" aria-hidden="true"></span><div><b>${adminEscape(text)}</b>${detail ? `<small>${adminEscape(detail)}</small>` : ''}</div><button type="button" class="admin-ghost" onclick="showAdminTab('${tab}')">${label} →</button></li>`
+          (x, i) =>
+            `<li class="is-${x.kind}"><span class="home-action-dot" aria-hidden="true"></span><div><b>${adminEscape(x.text)}</b>${x.detail ? `<small>${adminEscape(x.detail)}</small>` : ''}</div><div class="home-action-btns">${x.ok ? `<button type="button" class="admin-ghost is-primary" onclick="adminActionDo(${i},'ok')">${adminEscape(x.ok[0])}</button>` : ''}${x.no ? `<button type="button" class="admin-ghost" onclick="adminActionDo(${i},'no')">${adminEscape(x.no[0])}</button>` : ''}<button type="button" class="admin-ghost" onclick="showAdminTab('${x.tab}')">${adminEscape(x.go)} →</button>${x.ok ? '' : `<button type="button" class="admin-ghost home-action-done" onclick="adminActionDo(${i},'done')" title="Afvinken als voltooid">✓ Klaar</button>`}</div></li>`
         )
         .join('')}</ul>`
-    : '<p class="admin-note">Niets dat op je wacht.</p>';
+    : '<p class="admin-note">Niets dat op je wacht. Alles is afgehandeld.</p>';
+}
+
+// Knop bij een actie: goedkeuren (ok), afwijzen (no) of afvinken (done).
+async function adminActionDo(i, what) {
+  const x = adminActionItems[i];
+  if (!x) return;
+  if (what === 'done') {
+    adminActionsDone.add(x.key);
+    renderAdminHomeActions();
+    try {
+      await adminApi('action_done', { key: x.key });
+    } catch (e) {
+      adminActionsDone.delete(x.key);
+      renderAdminHomeActions();
+      alertAdmin(`Afvinken lukte niet: ${e.message}`);
+    }
+    return;
+  }
+  const fn = (what === 'ok' ? x.ok : x.no)?.[1];
+  if (!fn) return;
+  await fn();
+  renderAdminHomeActions();
+}
+
+async function loadAdminActionsDone() {
+  try {
+    adminActionsDone = new Set((await adminApi('actions_done')).done || []);
+  } catch (_) {
+    // Lijst niet geladen: alles blijft gewoon zichtbaar.
+  }
+  renderAdminHomeActions();
 }
 
 async function loadAdminDashboard() {
@@ -953,6 +1044,7 @@ async function loadAdminDashboard() {
   // Voor Acties: wat bij de Savour-lezer (en de lessen), de ingrediënten en de rondleiding openstaat.
   loadAdminReader();
   loadAdminLeads();
+  loadAdminActionsDone();
   setTimeout(() => {
     if (!adminIngredients) loadAdminIngredients();
   }, 1500);
@@ -1303,6 +1395,7 @@ async function adminMarkMessage(id, read) {
     id === 'all' || m.id === id ? { ...m, read_at: read ? m.read_at || now : null } : m
   );
   renderAdminMessages();
+  renderAdminHomeActions();
   try {
     await adminApi('mark_message', { id, read });
   } catch (e) {

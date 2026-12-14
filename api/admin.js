@@ -670,6 +670,18 @@ async function tourLeads() {
   }
 }
 
+// ---- Acties op het overzicht die je hebt afgevinkt (admin_settings 'acties_afgevinkt'): een lijst sleutels, zodat
+// het op al je apparaten weg is. Komt er iets nieuws bij, dan heeft dat een andere sleutel en verschijnt het weer.
+const ACTIONS_DONE = 'acties_afgevinkt';
+async function setActionDone(key, done) {
+  key = String(key || '').slice(0, 200);
+  if (!key) throw new Error('Geen actie.');
+  const list = (await settingList(ACTIONS_DONE)).filter(k => k !== key);
+  if (done) list.push(key);
+  await saveSettingList(ACTIONS_DONE, list.slice(-500));
+  return { done: list.slice(-500) };
+}
+
 // ---- Foutenlogboek (tabel app_errors, zie js/core/errors.js) ----
 // Laatste 30 dagen, gegroepeerd per fout: hoe vaak, wanneer het laatst, op welke pagina's en apparaten.
 async function errorGroups() {
@@ -2763,6 +2775,9 @@ export default async function handler(req, res) {
       return res.status(200).json(await createAccount({ email, name, organization }, siteOrigin(req)));
     if (action === 'errors') return res.status(200).json(await errorGroups());
     if (action === 'tour_leads') return res.status(200).json(await tourLeads());
+    if (action === 'actions_done') return res.status(200).json({ done: await settingList(ACTIONS_DONE) });
+    if (action === 'action_done')
+      return res.status(200).json(await setActionDone(req.body?.key, req.body?.done !== false));
     if (action === 'ingredient_candidates') return res.status(200).json(await ingredientCandidates());
     if (action === 'ingredient_decide') return res.status(200).json(await decideIngredients(req.body?.items));
     if (action === 'ingredient_undo') return res.status(200).json(await undoIngredient(req.body?.id));
