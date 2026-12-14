@@ -1195,3 +1195,301 @@
 .admin-shell .home-bar strong {
   white-space: nowrap;
 }
+
+/* ---- Mailbox (Berichten): mappen, schrijfvenster, handtekening ---- */
+.admin-shell .mailbox {
+  min-height: 620px;
+  border: 1px solid var(--a-line);
+  background: var(--a-card);
+}
+.admin-shell .mailbox .inbox-list {
+  border-right: 1px solid var(--a-line);
+  background: var(--a-tint);
+}
+.admin-shell .mail-top {
+  display: flex;
+  gap: 8px;
+  padding: 14px 14px 6px;
+}
+.admin-shell .mail-top .mail-new {
+  flex: 1;
+}
+.admin-shell .mail-folders {
+  display: grid;
+  gap: 2px;
+  padding: 6px 10px 10px;
+  border-bottom: 1px solid var(--a-line);
+}
+.admin-shell .mail-folders button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--a-ink-2);
+  font:
+    500 14px/1.2 'Inter',
+    var(--sv-font);
+  text-align: left;
+  cursor: pointer;
+}
+.admin-shell .mail-folders button:hover {
+  background: var(--a-tint-2);
+  color: var(--a-ink);
+}
+.admin-shell .mail-folders button.is-on {
+  background: var(--a-card);
+  color: var(--a-ink);
+  font-weight: 600;
+  box-shadow:
+    var(--a-shadow-sm),
+    0 0 0 1px var(--a-line);
+}
+.admin-shell .mail-folders small {
+  margin-left: auto;
+  min-width: 20px;
+  padding: 1px 7px;
+  border-radius: 10px;
+  background: var(--a-gold-brand);
+  color: #15130e;
+  font-weight: 700;
+  font-size: 12px;
+  text-align: center;
+}
+.admin-shell .inbox-tools {
+  border-color: var(--a-line);
+}
+.admin-shell .inbox-row {
+  border-color: var(--a-line-2);
+  color: var(--a-ink);
+}
+.admin-shell .inbox-row.is-open {
+  background: var(--a-gold-soft);
+}
+.admin-shell .inbox-avatar.is-out {
+  background: var(--a-tint-2);
+  color: var(--a-ink-2);
+}
+.admin-shell .mail-draft-label {
+  color: var(--a-bad);
+  font-weight: 600;
+}
+.admin-shell .mail-replied {
+  color: var(--a-good);
+  font-weight: 700;
+}
+.admin-shell .inbox-view .admin-message-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.admin-shell .inbox-view .admin-message-text {
+  border-color: var(--a-line);
+  color: var(--a-ink);
+  font-size: 15px;
+}
+.admin-shell .mail-thread {
+  margin-top: 18px;
+}
+.admin-shell .mail-thread h4 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--a-ink-2);
+}
+.admin-shell .mail-thread-item {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--a-line);
+  border-left: 3px solid var(--a-good);
+  border-radius: 8px;
+  background: var(--a-tint);
+  color: var(--a-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.admin-shell .mail-thread-item span {
+  color: var(--a-ink-2);
+  white-space: pre-wrap;
+}
+/* Schrijfvenster */
+.admin-shell .mail-compose {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.admin-shell .mail-compose-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.admin-shell .mail-compose-head h3 {
+  margin: 0;
+}
+.admin-shell .mail-from {
+  margin: 0;
+  color: var(--a-ink-3);
+  font-size: 13px;
+}
+.admin-shell .mail-field {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--a-line);
+  padding-bottom: 6px;
+}
+.admin-shell .mail-field span {
+  color: var(--a-ink-3);
+  font-size: 14px;
+}
+.admin-shell .mail-field input,
+.admin-shell .mail-field textarea {
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font: inherit;
+  box-sizing: border-box;
+}
+.admin-shell .mail-field.is-block {
+  grid-template-columns: 1fr;
+  border: 0;
+}
+.admin-shell .mail-field.is-inline {
+  grid-template-columns: auto 90px;
+  border: 0;
+  padding: 0;
+}
+.admin-shell .mail-cc-toggle,
+.admin-shell .mail-link {
+  justify-self: start;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--a-gold-text);
+  font: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.admin-shell .mail-body {
+  width: 100%;
+  min-height: 260px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font:
+    15px/1.55 'Inter',
+    var(--sv-font);
+  resize: vertical;
+  box-sizing: border-box;
+}
+.admin-shell .mail-files {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+.admin-shell .mail-file {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--a-tint-2);
+  color: var(--a-ink);
+  font-size: 13px;
+}
+.admin-shell .mail-file button {
+  border: 0;
+  background: none;
+  color: var(--a-ink-3);
+  font-size: 16px;
+  cursor: pointer;
+}
+.admin-shell .mail-attach {
+  cursor: pointer;
+}
+.admin-shell .mail-sig-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--a-ink-2);
+  font-size: 14px;
+}
+.admin-shell .mail-sig-preview {
+  padding: 12px 14px;
+  border: 1px dashed var(--a-line-strong);
+  border-radius: 10px;
+  color: var(--a-ink);
+  font-size: 14px;
+}
+.admin-shell .mail-sig-preview.is-sent {
+  margin-top: 14px;
+  border-style: solid;
+  opacity: 0.85;
+}
+.admin-shell .mail-sig-preview:empty {
+  display: none;
+}
+.admin-shell .mail-sig-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 10px;
+  border-radius: 8px;
+}
+.admin-shell .mail-sig-img:not([src]) {
+  display: none;
+}
+.admin-shell .mail-sig-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.admin-shell .mail-compose-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+@media (max-width: 699px) {
+  .admin-shell .mail-field {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .admin-shell .mailbox .inbox-list {
+    border-right: 0;
+    border-bottom: 1px solid var(--a-line);
+  }
+}
+.admin-v3 .admin-tabs .admin-tab-badge-gold,
+.admin-v3 .admin-tabs button.is-on .admin-tab-badge-gold {
+  background: var(--a-gold-brand) !important;
+  color: #15130e !important;
+}
+.admin-v3 .admin-tabs .admin-tab-badge:not(.admin-tab-badge-gold) {
+  background: var(--a-bad) !important;
+  color: #fff !important;
+}
+.admin-shell .admin-ghost.admin-danger {
+  color: var(--a-bad);
+}
+.admin-shell .inbox-tools input {
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  box-sizing: border-box;
+  font-weight: 400;
+}
+.admin-shell .mail-cc-toggle {
+  align-self: flex-start;
+}
