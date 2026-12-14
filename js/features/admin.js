@@ -61,9 +61,95 @@ function adminApplyTheme() {
     dark = localStorage.getItem('savour_admin_theme') === 'dark';
   } catch (_) {}
   $('adminShell')?.classList.toggle('admin-dark', dark);
-  const btn = $('adminThemeBtn');
-  if (btn) btn.textContent = dark ? '☀ Licht' : '☾ Donker';
-  document.querySelectorAll('.admin-theme-mobile').forEach(b => (b.textContent = dark ? '☀' : '☾'));
+  document.querySelectorAll('[data-admin-theme]').forEach(b => {
+    b.innerHTML = adminIcon(dark ? 'sun' : 'moon');
+    b.title = dark ? 'Licht' : 'Donker';
+  });
+}
+
+// Lijniconen van het beheer (zelfde stijl als het menu in index.html): dun, afgerond, in de tekstkleur.
+const ADMIN_ICONS = {
+  refresh:
+    '<path d="M19.5 11A7.5 7.5 0 0 0 6 6.6L4.5 8"/><path d="M4.5 3.8V8h4.2"/><path d="M4.5 13A7.5 7.5 0 0 0 18 17.4l1.5-1.4"/><path d="M19.5 20.2V16h-4.2"/>',
+  bell: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+  belloff:
+    '<path d="M6 16v-5a6 6 0 0 1 9.6-4.8M18 11v5l1.5 2H8"/><path d="M10 20.5a2 2 0 0 0 4 0"/><path d="M4 4l16 16"/>',
+  moon: '<path d="M19.5 14.5A7.8 7.8 0 0 1 9.5 4.5a7 7 0 1 0 10 10z"/>',
+  sun: '<circle cx="12" cy="12" r="3.8"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/>'
+};
+const adminIcon = name =>
+  `<svg class="a-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ADMIN_ICONS[name] || ''}</svg>`;
+
+// Pop-upmeldingen op dit apparaat (api/_lib/push.js): nieuwe mail of bericht, nieuwe gebruiker, nieuwe betalende
+// gebruiker. Op een iPhone werkt dit alleen als het beheer op het beginscherm staat (Deel → Zet op beginscherm).
+function adminPushSupported() {
+  return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+}
+
+async function adminPushCurrent() {
+  if (!adminPushSupported()) return null;
+  const reg = await navigator.serviceWorker.getRegistration('/');
+  return (await reg?.pushManager.getSubscription()) || null;
+}
+
+async function adminPushLabel() {
+  const on = !!(await adminPushCurrent().catch(() => null)) && Notification.permission === 'granted';
+  document.querySelectorAll('[data-admin-push]').forEach(b => {
+    b.innerHTML = adminIcon(on ? 'bell' : 'belloff');
+    b.title = on ? 'Meldingen staan aan op dit apparaat' : 'Meldingen staan uit';
+    b.classList.toggle('is-on', on);
+  });
+}
+
+const adminPushKey = b64 => {
+  const pad = '='.repeat((4 - (b64.length % 4)) % 4);
+  const raw = atob((b64 + pad).replace(/-/g, '+').replace(/_/g, '/'));
+  return Uint8Array.from(raw, c => c.charCodeAt(0));
+};
+
+async function adminPushToggle() {
+  if (!adminPushSupported()) {
+    const ios = /iPhone|iPad/i.test(navigator.userAgent);
+    return alertAdmin(
+      ios
+        ? 'Op een iPhone werken meldingen alleen vanuit de app op je beginscherm. Open savour.page/admin in Safari, tik op Deel → Zet op beginscherm, open het beheer vanaf het beginscherm en tik dan op 🔔.'
+        : 'Deze browser kan geen meldingen tonen.'
+    );
+  }
+  try {
+    const current = await adminPushCurrent();
+    if (current && Notification.permission === 'granted') {
+      if (!(await askConfirm('Meldingen op dit apparaat uitzetten?', { confirmLabel: 'Uitzetten' }))) return;
+      await adminApi('push_unsubscribe', { endpoint: current.endpoint }).catch(() => {});
+      await current.unsubscribe();
+      toast('Meldingen staan uit op dit apparaat');
+      return adminPushLabel();
+    }
+    const permission = await Notification.requestPermission();
+    if (permission !== 'granted') {
+      alertAdmin(
+        'Meldingen zijn geweigerd. Zet ze aan in de instellingen van je browser of telefoon voor savour.page.'
+      );
+      return adminPushLabel();
+    }
+    const reg =
+      (await navigator.serviceWorker.getRegistration('/')) || (await navigator.serviceWorker.register('/sw.js'));
+    await navigator.serviceWorker.ready;
+    const { key } = await adminApi('push_key');
+    const sub =
+      current || (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: adminPushKey(key) }));
+    const device = /iPhone|iPad/i.test(navigator.userAgent)
+      ? 'iPhone'
+      : /Android/i.test(navigator.userAgent)
+        ? 'Android'
+        : 'Computer';
+    await adminApi('push_subscribe', { subscription: sub.toJSON(), device });
+    await adminApi('push_test');
+    toast('Meldingen staan aan: nieuwe mail, nieuwe gebruiker en nieuwe betalende gebruiker');
+  } catch (e) {
+    alertAdmin('Meldingen aanzetten lukte niet: ' + (e?.message || e));
+  }
+  adminPushLabel();
 }
 
 function adminToggleTheme() {
@@ -1052,19 +1138,27 @@ function adminActionList() {
       tab: 'ai',
       go: 'Bekijken'
     });
-  // Verstuurde herinneringsmails (concepten open of nog geen recepten), laatste 7 dagen, zonder testmails.
-  (adminReminders?.sent || [])
+  // Verstuurde herinneringsmails (concepten open of nog geen recepten), laatste 7 dagen, zonder testmails: samen in
+  // één actie, met één keer Klaar voor allemaal. Een nieuwe mail komt er later vanzelf als nieuwe actie bij.
+  const reminders = (adminReminders?.sent || [])
     .filter(r => !r.test && new Date(r.sent_at).getTime() > weekAgo)
-    .forEach(r =>
-      items.push({
-        key: `herinnering:${r.user_id}:${r.sent_at}`,
-        kind: 'info',
-        text: `Herinneringsmail verstuurd aan ${who(r.user_id)}`,
-        detail: `${r.kind === 'concept' ? `${r.recipes || 'Een paar'} concepten staan nog open` : 'Had nog geen recepten'} · ${adminFormatDate(r.sent_at)}`,
-        tab: 'nieuwsbrief',
-        go: 'Bekijken'
-      })
-    );
+    .map(r => ({ ...r, key: `herinnering:${r.user_id}:${r.sent_at}` }))
+    .filter(r => !adminActionsDone.has(r.key));
+  if (reminders.length)
+    items.push({
+      key: reminders.map(r => r.key).join('|'),
+      keys: reminders.map(r => r.key),
+      kind: 'info',
+      text: `${n(reminders.length, 'herinneringsmail', 'herinneringsmails')} verstuurd`,
+      detail: reminders
+        .map(
+          r =>
+            `${who(r.user_id)} (${r.kind === 'concept' ? `${r.recipes || 'een paar'} concepten open` : 'nog geen recepten'})`
+        )
+        .join(' · '),
+      tab: 'nieuwsbrief',
+      go: 'Bekijken'
+    });
   if (adminReminders && adminReminders.mode !== 'aan')
     items.push({
       key: 'herinnering-teststand',
@@ -1110,11 +1204,14 @@ async function adminActionDo(i, what) {
   const x = adminActionItems[i];
   if (!x) return;
   if (what === 'done') {
+    const keys = x.keys || [x.key];
+    keys.forEach(k => adminActionsDone.add(k));
     adminActionsDone.add(x.key);
     renderAdminHomeActions();
     try {
-      await adminApi('action_done', { key: x.key });
+      await adminApi('action_done', { keys });
     } catch (e) {
+      keys.forEach(k => adminActionsDone.delete(k));
       adminActionsDone.delete(x.key);
       renderAdminHomeActions();
       alertAdmin(`Afvinken lukte niet: ${e.message}`);
@@ -1140,9 +1237,10 @@ async function loadAdminDashboard() {
   const refresh = $('adminRefreshBtn');
   if (refresh) {
     refresh.disabled = true;
-    refresh.textContent = '↻ Verversen…';
+    refresh.innerHTML = `${adminIcon('refresh')}<span>Verversen…</span>`;
   }
   adminDashData = {};
+  adminPushLabel().catch(() => {});
   try {
     let { data, error } = await supabaseClient.rpc('get_savour_admin_dashboard');
     // "not authorized" na een verlopen sessie (bijv. de telefoon die een tijd dicht was): eerst verversen.
@@ -1189,7 +1287,7 @@ async function loadAdminDashboard() {
   } finally {
     if (refresh) {
       refresh.disabled = false;
-      refresh.textContent = '↻ Vernieuwen';
+      refresh.innerHTML = `${adminIcon('refresh')}<span>Vernieuwen</span>`;
     }
   }
 }
@@ -1685,6 +1783,87 @@ function adminDeleteMessage(id) {
   return adminTrash('bericht', id);
 }
 
+// Bijlagen van een binnengekomen mail: tijdelijke downloadlinks van Resend (een uur geldig).
+async function adminInboundFiles(id) {
+  const host = $('mailInboundFiles');
+  try {
+    const r = await adminApi('mail_attachments', { id });
+    if (host)
+      host.innerHTML =
+        (r.attachments || [])
+          .map(
+            f =>
+              `<a class="mail-file" href="${adminEscape(f.url)}" target="_blank" rel="noopener">📎 ${adminEscape(f.name)}${f.size ? ` <small>${adminFileSize(f.size)}</small>` : ''}</a>`
+          )
+          .join('') || '<span class="admin-note">Geen bijlagen gevonden.</span>';
+  } catch (e) {
+    alertAdmin(e.message);
+  }
+}
+
+// ---- Mail ontvangen instellen (api/_lib/mailbox.js → inboundSetup): de server regelt Resend, jij TransIP ----
+let adminInbound = null;
+function adminInboundOpen() {
+  adminMailbox.compose = null;
+  adminMailbox.open = 'ontvangen';
+  adminMessageOpen = null;
+  renderAdminMessages();
+  if (!adminInbound) adminInboundRun();
+  // Op de telefoon staat dit onder de lijst: er meteen naartoe.
+  requestAnimationFrame(() => $('adminMessageView')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+}
+
+async function adminInboundRun(verify = false, key = '') {
+  adminInbound = { ...(adminInbound || {}), busy: true, error: '' };
+  renderAdminMessages();
+  try {
+    adminInbound = await adminApi('mail_setup', { verify, key });
+  } catch (e) {
+    adminInbound = { error: e.message };
+  }
+  renderAdminMessages();
+}
+
+function adminInboundHtml() {
+  const d = adminInbound || {};
+  const mx = (d.records || []).filter(r => r.type === 'MX');
+  const host = r => (!r.name || r.name === '@' ? 'post' : r.name);
+  const ok = d.status === 'verified';
+  const rec = mx
+    .map(
+      r =>
+        `<div class="mail-dns"><div><span>Naam</span><b>${adminEscape(host(r))}</b></div><div><span>Type</span><b>MX</b></div><div><span>Prioriteit</span><b>${adminEscape(r.priority ?? 10)}</b></div><div class="is-wide"><span>Waarde</span><b translate="no">${adminEscape(r.value)}</b><button type="button" class="admin-ghost" onclick="navigator.clipboard?.writeText('${escJs(r.value)}');toast('Gekopieerd')">Kopiëren</button></div><div><span>Status</span><b>${r.status === 'verified' ? '✓ gevonden' : 'nog niet gevonden'}</b></div></div>`
+    )
+    .join('');
+  return `<article class="inbox-view mail-compose" id="adminMessageView">
+    <header class="mail-compose-head"><h3>Mail ontvangen in het beheer</h3><button type="button" class="admin-ghost" onclick="adminMailFolder(adminMailbox.folder)">Sluiten</button></header>
+    ${d.busy ? '<p class="admin-note">Bezig met Resend…</p>' : ''}
+    ${d.error ? `<p class="admin-note is-bad">${adminEscape(d.error)}</p>` : ''}
+    ${
+      /Full access/.test(d.error || '')
+        ? `<ol class="mail-steps">
+      <li>Open <b>resend.com</b> en log in. Ga naar <b>API Keys</b> en tik op <b>Create API Key</b>.</li>
+      <li>Naam: <b>Savour ontvangen</b>. Permission: <b>Full access</b>. Tik op <b>Add</b>.</li>
+      <li>Kopieer de sleutel (begint met <b>re_</b>, je ziet hem maar één keer) en plak hem hier:</li>
+    </ol>
+    <label class="mail-field is-block"><span>Resend-sleutel</span><input id="inboundKey" autocomplete="off" placeholder="re_…"></label>
+    <div class="mail-compose-actions"><button type="button" class="admin-ghost is-primary" onclick="adminInboundRun(false, $('inboundKey').value)">Opslaan en instellen</button></div>`
+        : ''
+    }
+    ${
+      d.domain
+        ? `<ol class="mail-steps">
+      <li class="${d.webhook && d.secret ? 'is-done' : ''}"><b>Resend</b> — door Savour zelf geregeld: ${adminEscape(d.domain)} ontvangt mail en stuurt die naar het beheer. ${d.webhook && d.secret ? '✓' : 'Nog niet klaar, probeer opnieuw.'}</li>
+      <li class="${ok ? 'is-done' : ''}"><b>TransIP → Domeinen → savour.page → DNS</b>: voeg dit record toe en sla op. ${ok ? '✓ Gevonden.' : 'Daarna hieronder op Controleren (het kan een kwartier duren).'}${rec}</li>
+      <li><b>TransIP → E-mail → contact@savour.page</b>: zet doorsturen aan naar <b translate="no">${adminEscape(d.address)}</b> <button type="button" class="admin-ghost" onclick="navigator.clipboard?.writeText('${escJs(d.address)}');toast('Gekopieerd')">Kopiëren</button>, en laat een kopie in je eigen postvak staan.</li>
+      <li><b>Testen</b>: stuur vanaf je eigen mail iets naar contact@savour.page. Binnen een minuut staat het hier in Postvak IN onder Mail.</li>
+    </ol>
+    <div class="mail-compose-actions"><button type="button" class="admin-ghost is-primary" onclick="adminInboundRun(true)">Controleren</button></div>`
+        : ''
+    }
+  </article>`;
+}
+
 // ---- Handtekening ----
 function adminSignatureEdit() {
   adminMailbox.compose = null;
@@ -1825,13 +2004,13 @@ function renderAdminMessages() {
   if (mb.folder === 'inbox') {
     const tab = (key, label, n) =>
       `<button type="button" class="${adminMessageFilter === key ? 'is-on' : ''}" onclick="setAdminMessageFilter('${key}')">${label}${n ? ` <small>${n}</small>` : ''}</button>`;
-    tools = `<nav class="inbox-filter">${tab('all', 'Alles', 0)}${tab('unread', 'Ongelezen', unread)}${tab('contact', 'Contact', 0)}${tab('bug', 'Bugs', live.filter(m => m.kind === 'bug' && !m.read_at).length)}</nav>`;
+    tools = `<nav class="inbox-filter">${tab('all', 'Alles', 0)}${tab('unread', 'Ongelezen', unread)}${tab('mail', 'Mail', live.filter(m => m.kind === 'mail' && !m.read_at).length)}${tab('contact', 'Contact', 0)}${tab('bug', 'Bugs', live.filter(m => m.kind === 'bug' && !m.read_at).length)}</nav>`;
     rows = live
       .filter(
         m =>
           (adminMessageFilter === 'all' ||
             (adminMessageFilter === 'unread' && !m.read_at) ||
-            (adminMessageFilter === 'bug' ? m.kind === 'bug' : adminMessageFilter === 'contact' && m.kind !== 'bug')) &&
+            (adminMessageFilter === 'bug' ? m.kind === 'bug' : adminMessageFilter === m.kind)) &&
           hit(m.subject, m.name, m.email, m.message)
       )
       .map(msgRow)
@@ -1862,6 +2041,7 @@ function renderAdminMessages() {
   let view;
   if (mb.compose) view = adminComposeHtml(mb.compose);
   else if (mb.open === 'handtekening') view = adminSignatureEditorHtml();
+  else if (mb.open === 'ontvangen') view = adminInboundHtml();
   else if (adminMessageOpen && adminMessages.find(m => m.id === adminMessageOpen)) {
     const open = adminMessages.find(m => m.id === adminMessageOpen);
     const replies = mails
@@ -1883,9 +2063,9 @@ function renderAdminMessages() {
     const actions = open.deleted_at
       ? `<button type="button" class="admin-ghost" onclick="adminTrash('bericht', ${Number(open.id)}, 'terug')">Terugzetten</button><button type="button" class="admin-ghost admin-danger" onclick="adminTrash('bericht', ${Number(open.id)}, 'definitief')">Definitief verwijderen</button>`
       : `<button type="button" class="admin-ghost is-primary" onclick="adminReplyMessage(${Number(open.id)})">↩ Beantwoorden</button><button type="button" class="admin-ghost" onclick="adminForwardMessage(${Number(open.id)})">↪ Doorsturen</button>${open.read_at ? `<button type="button" class="admin-ghost" onclick="adminMarkMessage(${Number(open.id)}, false)">Markeer als ongelezen</button>` : ''}<button type="button" class="admin-ghost admin-danger" onclick="adminTrash('bericht', ${Number(open.id)})">Verwijderen</button>`;
-    view = `<article class="inbox-view" id="adminMessageView"><header><div><span class="admin-message-kind ${open.kind === 'bug' ? 'is-bug' : ''}">${open.kind === 'bug' ? 'Bugmelding' : 'Contact'}</span><h3>${adminEscape(open.subject || '(geen onderwerp)')}</h3><p class="inbox-from"><b>${adminEscape(open.name || '')}</b> ${adminEscape(open.email || '')}</p><p class="inbox-meta">${adminFormatDate(open.created_at)}${open.page ? ` · pagina ${adminEscape(open.page)}` : ''}${open.language ? ` · taal ${adminEscape(open.language)}` : ''}${open.has_screenshot ? ' · screenshot staat in de mail' : ''}</p></div></header>
+    view = `<article class="inbox-view" id="adminMessageView"><header><div><span class="admin-message-kind ${open.kind === 'bug' ? 'is-bug' : ''}">${{ bug: 'Bugmelding', mail: 'Mail' }[open.kind] || 'Contact'}</span><h3>${adminEscape(open.subject || '(geen onderwerp)')}</h3><p class="inbox-from"><b>${adminEscape(open.name || '')}</b> ${adminEscape(open.email || '')}</p><p class="inbox-meta">${adminFormatDate(open.created_at)}${open.page ? ` · pagina ${adminEscape(open.page)}` : ''}${open.language ? ` · taal ${adminEscape(open.language)}` : ''}${open.has_screenshot ? ' · screenshot staat in de mail' : ''}</p></div></header>
       <div class="admin-message-actions">${actions}</div>
-      <div class="admin-message-text">${adminEscape(open.message)}</div>${thread}</article>`;
+      <div class="admin-message-text">${adminEscape(open.message)}</div>${(open.attachments || []).length ? `<div class="mail-files" id="mailInboundFiles">${open.attachments.map(f => `<span class="mail-file">📎 ${adminEscape(f.name)}</span>`).join('')}<button type="button" class="admin-ghost" onclick="adminInboundFiles(${Number(open.id)})">Bijlagen openen</button></div>` : ''}${thread}</article>`;
   } else if (mb.open && mails.find(x => x.id === mb.open)) {
     const x = mails.find(y => y.id === mb.open);
     const files = (x.attachments || [])
@@ -1904,7 +2084,7 @@ function renderAdminMessages() {
   const focused = document.activeElement?.id === 'adminMessageSearch';
   host.innerHTML = `<div class="inbox mailbox">
     <div class="inbox-list">
-      <div class="mail-top"><button type="button" class="admin-ghost is-primary mail-new" onclick="adminCompose()">✎ Nieuwe mail</button><button type="button" class="admin-ghost" onclick="adminSignatureEdit()">Handtekening</button></div>
+      <div class="mail-top"><button type="button" class="admin-ghost is-primary mail-new" onclick="adminCompose()">✎ Nieuwe mail</button><button type="button" class="admin-ghost" onclick="adminSignatureEdit()">Handtekening</button></div><button type="button" class="mail-setup-link" onclick="adminInboundOpen()">✉ Mail ontvangen instellen</button>
       <nav class="mail-folders">${folderBtn('inbox', 'Postvak IN', unread, '📥')}${folderBtn('sent', 'Verzonden', 0, '📤')}${folderBtn('drafts', 'Concepten', drafts.length, '📝')}${folderBtn('trash', 'Prullenbak', 0, '🗑')}</nav>
       <div class="inbox-tools"><input id="adminMessageSearch" type="search" placeholder="Zoek in ${mb.folder === 'inbox' ? 'berichten' : 'deze map'}" value="${adminEscape(q)}" oninput="renderAdminMessages()">${tools}</div>
       <div class="inbox-rows">${rows}</div>

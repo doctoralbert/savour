@@ -6161,6 +6161,30 @@ export const strings = [
     'Savour pone una copia en el equipo de cocina. Tu propia receta se queda; los cambios en el equipo solo valen allí.'
   ],
   [
+    'Je recept blijft van jou en staat ook in het keukenteam. Pas je het aan, dan verandert het op beide plekken.',
+    'Your recipe stays yours and is also in the kitchen team. Change it and it changes in both places.',
+    'Dein Rezept bleibt deins und steht auch im Küchenteam. Änderst du es, ändert es sich an beiden Stellen.',
+    'Tu receta sigue siendo tuya y también está en el equipo de cocina. Si la cambias, cambia en los dos sitios.'
+  ],
+  [
+    '1 recept in het keukenteam gezet',
+    '1 recipe added to the kitchen team',
+    '1 Rezept ins Küchenteam gelegt',
+    '1 receta añadida al equipo de cocina'
+  ],
+  [
+    'recepten in het keukenteam gezet',
+    'recipes added to the kitchen team',
+    'Rezepte ins Küchenteam gelegt',
+    'recetas añadidas al equipo de cocina'
+  ],
+  [
+    'Deze recepten staan al in het keukenteam',
+    'These recipes are already in the kitchen team',
+    'Diese Rezepte sind schon im Küchenteam',
+    'Estas recetas ya están en el equipo de cocina'
+  ],
+  [
     '1 recept als kopie in het keukenteam gezet',
     '1 recipe copied to the kitchen team',
     '1 Rezept als Kopie ins Küchenteam gelegt',
@@ -9431,6 +9455,79 @@ export const strings = [
     'Want us to set everything up for you? That is part of the import service.',
     'Sollen wir alles für dich einrichten? Das gehört zum Import-Service.',
     '¿Quieres que lo configuremos todo por ti? Forma parte del servicio de importación.'
+  ],
+  // ---- Kijk in je e-mail: blijvend scherm na aanmelden en wachtwoord vergeten (2026-12-14) ----
+  [
+    'Kijk in je e-mail',
+    'Check your email',
+    'Schau in deine E-Mails',
+    'Mira tu correo'
+  ],
+  [
+    'Bijna klaar: open je mail',
+    'Almost done: open your email',
+    'Fast fertig: Öffne deine E-Mail',
+    'Casi listo: abre tu correo'
+  ],
+  [
+    'Heb je een account met dit adres, dan krijg je een mail op:',
+    'If you have an account with this address, you will get an email at:',
+    'Wenn du ein Konto mit dieser Adresse hast, bekommst du eine E-Mail an:',
+    'Si tienes una cuenta con esta dirección, recibirás un correo en:'
+  ],
+  [
+    'We hebben een mail gestuurd naar:',
+    'We sent an email to:',
+    'Wir haben eine E-Mail geschickt an:',
+    'Hemos enviado un correo a:'
+  ],
+  [
+    'Klik in die mail op de link en kies een nieuw wachtwoord. De link werkt één keer en maar een uur.',
+    'Click the link in that email and choose a new password. The link works once and only for an hour.',
+    'Klicke in dieser E-Mail auf den Link und wähle ein neues Passwort. Der Link funktioniert einmal und nur eine Stunde lang.',
+    'Haz clic en el enlace de ese correo y elige una nueva contraseña. El enlace funciona una sola vez y solo durante una hora.'
+  ],
+  [
+    'Klik in die mail op de link. Daarna kun je meteen beginnen; tot die tijd kun je nog niet inloggen.',
+    'Click the link in that email. Then you can start right away; until then you cannot log in yet.',
+    'Klicke in dieser E-Mail auf den Link. Danach kannst du sofort loslegen; bis dahin kannst du dich noch nicht anmelden.',
+    'Haz clic en el enlace de ese correo. Después puedes empezar enseguida; hasta entonces no podrás iniciar sesión.'
+  ],
+  [
+    'Geen mail gezien? Kijk ook in je spam of ongewenste mail. Kreeg je er meer dan één, gebruik dan de nieuwste.',
+    'No email? Check your spam or junk folder too. If you got more than one, use the newest.',
+    'Keine E-Mail gesehen? Schau auch im Spam-Ordner nach. Hast du mehrere bekommen, nimm die neueste.',
+    '¿No ves el correo? Mira también en spam o correo no deseado. Si has recibido varios, usa el más reciente.'
+  ],
+  [
+    'Mail opnieuw sturen',
+    'Send email again',
+    'E-Mail erneut senden',
+    'Volver a enviar el correo'
+  ],
+  [
+    'Adres aanpassen',
+    'Change address',
+    'Adresse ändern',
+    'Cambiar la dirección'
+  ],
+  [
+    'Al geklikt op de link?',
+    'Already clicked the link?',
+    'Schon auf den Link geklickt?',
+    '¿Ya has hecho clic en el enlace?'
+  ],
+  [
+    'Nieuwe mail verstuurd. Gebruik de nieuwste; oudere links werken niet meer.',
+    'New email sent. Use the newest one; older links no longer work.',
+    'Neue E-Mail gesendet. Nimm die neueste; ältere Links funktionieren nicht mehr.',
+    'Nuevo correo enviado. Usa el más reciente; los enlaces anteriores ya no funcionan.'
+  ],
+  [
+    'De mail kon niet worden verstuurd. Probeer het later opnieuw.',
+    'The email could not be sent. Please try again later.',
+    'Die E-Mail konnte nicht gesendet werden. Versuche es später erneut.',
+    'No se ha podido enviar el correo. Inténtalo de nuevo más tarde.'
   ]
 ];
 
@@ -10542,5 +10639,12 @@ export const patterns = [
     'Erlaubt: Das Rezept steht jetzt auch bei der anderen Person.',
     'Permitido: la receta ya está también en sus recetas.'
   ],
-  ['Niet toegestaan.', 'Not allowed.', 'Nicht erlaubt.', 'No permitido.']
+  ['Niet toegestaan.', 'Not allowed.', 'Nicht erlaubt.', 'No permitido.'],
+  // ---- Kijk in je e-mail: blijvend scherm na aanmelden en wachtwoord vergeten (2026-12-14) ----
+  [
+    '^Opnieuw sturen over (\\d+) s$',
+    'Send again in $1 s',
+    'Erneut senden in $1 s',
+    'Volver a enviar en $1 s'
+  ]
 ];

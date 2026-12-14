@@ -15,6 +15,7 @@ import { sendMail } from './_lib/mail.js';
 import { intakeMail } from './_lib/intake-mail.js';
 import { stripe, hasStripe, lineItemsFor } from './_lib/stripe.js';
 import { siteOrigin } from './_lib/origin.js';
+import { pushAdmin } from './_lib/push.js';
 import {
   INTAKE_BUCKET as BUCKET,
   PACKAGES,
@@ -103,6 +104,12 @@ Goedkeuren of afwijzen: /admin → Inladen.`;
     message: summary,
     language: row.language
   }).catch(e => console.warn('Inladen: niet in Berichten gezet', e.message));
+  await pushAdmin({
+    title: 'Nieuwe aanvraag import service',
+    body: `${row.restaurant} (${row.name})`,
+    url: '/admin#berichten',
+    tag: 'intake'
+  });
   await notifyAdmin(
     `Savour import service: nieuwe aanvraag van ${row.restaurant}`,
     `Nieuwe aanvraag voor de import service\n\nRestaurant: ${row.restaurant}\nNaam: ${row.name}\nE-mail: ${row.email}\nPakket: ${packageLabel(row.package) || 'weet nog niet'}\nSavour Zakelijk: ${row.seats ? `${row.seats} personen` : 'weet nog niet'}\nTaal: ${row.language}\n\n${row.request_notes || ''}\n\nGoedkeuren of afwijzen: savour.page/admin → Inladen.`

@@ -2199,6 +2199,11 @@ export const stringsFr = {
     'Pas encore d’équipe de cuisine. Crée la première avec ＋ Nouvelle équipe de cuisine.',
   'Savour zet een kopie in het keukenteam. Je eigen recept blijft staan; wijzigingen in het team gelden alleen daar.':
     'Savour met une copie dans l’équipe de cuisine. Ta propre recette reste ; les modifications dans l’équipe ne valent que là.',
+  'Je recept blijft van jou en staat ook in het keukenteam. Pas je het aan, dan verandert het op beide plekken.':
+    'Ta recette reste la tienne et se trouve aussi dans l’équipe de cuisine. Si tu la modifies, elle change aux deux endroits.',
+  '1 recept in het keukenteam gezet': '1 recette ajoutée à l’équipe de cuisine',
+  'recepten in het keukenteam gezet': 'recettes ajoutées à l’équipe de cuisine',
+  'Deze recepten staan al in het keukenteam': 'Ces recettes sont déjà dans l’équipe de cuisine',
   '1 recept als kopie in het keukenteam gezet': '1 recette copiée dans l’équipe de cuisine',
   'recepten als kopie in het keukenteam gezet': 'recettes copiées dans l’équipe de cuisine',
   '1 recept over om te controleren.': 'Il reste 1 recette à vérifier.',
@@ -3287,7 +3292,32 @@ export const stringsFr = {
   'Accounts die je als eigenaar zelf aanmaakt voor je medewerkers, met een inlognaam of een e-mailadres. Een medewerker ziet alleen de recepten van je keukenteam en kan ze omrekenen, printen en in de kookmodus lezen, maar niets veranderen. Werkvloer-accounts horen bij een jaarabonnement Savour Zakelijk 5, 10 of 25.':
     'Des comptes que tu crées toi-même en tant que propriétaire pour ton personnel, avec un nom d’utilisateur ou une adresse e-mail. Un collaborateur ne voit que les recettes de ton équipe de cuisine et peut les convertir, les imprimer et les lire en mode cuisine, mais rien modifier. Les comptes du personnel font partie d’un abonnement annuel Savour Entreprise 5, 10 ou 25.',
   'Wil je dat wij alles voor je inrichten? Dat hoort bij de import service.':
-    'Tu veux qu’on configure tout pour toi ? Cela fait partie du service d’importation.'
+    'Tu veux qu’on configure tout pour toi ? Cela fait partie du service d’importation.',
+  // ---- Kijk in je e-mail: blijvend scherm na aanmelden en wachtwoord vergeten (2026-12-14) ----
+  'Kijk in je e-mail':
+    'Regarde tes e-mails',
+  'Bijna klaar: open je mail':
+    'Presque fini : ouvre ta boîte mail',
+  'Heb je een account met dit adres, dan krijg je een mail op:':
+    'Si tu as un compte avec cette adresse, tu vas recevoir un e-mail à :',
+  'We hebben een mail gestuurd naar:':
+    'Nous avons envoyé un e-mail à :',
+  'Klik in die mail op de link en kies een nieuw wachtwoord. De link werkt één keer en maar een uur.':
+    'Clique sur le lien dans cet e-mail et choisis un nouveau mot de passe. Le lien fonctionne une seule fois, pendant une heure.',
+  'Klik in die mail op de link. Daarna kun je meteen beginnen; tot die tijd kun je nog niet inloggen.':
+    'Clique sur le lien dans cet e-mail. Ensuite, tu peux commencer tout de suite ; avant cela, tu ne peux pas encore te connecter.',
+  'Geen mail gezien? Kijk ook in je spam of ongewenste mail. Kreeg je er meer dan één, gebruik dan de nieuwste.':
+    'Pas d’e-mail ? Regarde aussi dans tes spams ou courriers indésirables. Si tu en as reçu plusieurs, utilise le plus récent.',
+  'Mail opnieuw sturen':
+    'Renvoyer l’e-mail',
+  'Adres aanpassen':
+    'Modifier l’adresse',
+  'Al geklikt op de link?':
+    'Tu as déjà cliqué sur le lien ?',
+  'Nieuwe mail verstuurd. Gebruik de nieuwste; oudere links werken niet meer.':
+    'Nouvel e-mail envoyé. Utilise le plus récent ; les anciens liens ne fonctionnent plus.',
+  'De mail kon niet worden verstuurd. Probeer het later opnieuw.':
+    'L’e-mail n’a pas pu être envoyé. Réessaie plus tard.'
 };
 export const patternsFr = {
   '^(\\d+) recepten uit een eerdere import staan nu bij je concepten$':
@@ -3648,5 +3678,8 @@ export const patternsFr = {
     'Cela n’a pas marché. L’autre personne n’a peut-être plus de place pour des recettes.',
   'Toegestaan: het recept staat nu ook bij de ander.':
     'Autorisé : la recette est maintenant aussi chez l’autre personne.',
-  'Niet toegestaan.': 'Refusé.'
+  'Niet toegestaan.': 'Refusé.',
+  // ---- Kijk in je e-mail: blijvend scherm na aanmelden en wachtwoord vergeten (2026-12-14) ----
+  '^Opnieuw sturen over (\\d+) s$':
+    'Renvoyer dans $1 s'
 };

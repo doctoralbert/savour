@@ -43,3 +43,12 @@ alter table public.contact_messages add column if not exists deleted_at timestam
 insert into storage.buckets (id, name, public)
 values ('mail-public', 'mail-public', true)
 on conflict (id) do nothing;
+
+-- Binnenkomende mail via Resend (api/_lib/mailbox.js → receiveInbound): de id van Resend (geen dubbele bij opnieuw
+-- versturen van de webhook), de namen van bijlagen en aan welk adres de mail ging.
+alter table public.contact_messages add column if not exists external_id text;
+alter table public.contact_messages add column if not exists attachments jsonb not null default '[]'::jsonb;
+alter table public.contact_messages add column if not exists to_addr text;
+create unique index if not exists contact_messages_external_id on public.contact_messages (external_id) where external_id is not null;
+alter table public.contact_messages drop constraint if exists contact_messages_kind_check;
+alter table public.contact_messages add constraint contact_messages_kind_check check (kind in ('contact', 'bug', 'mail'));

@@ -562,6 +562,37 @@
   width: 100%;
   justify-content: center;
 }
+/* "Kijk in je e-mail" (showMailSent in js/features/auth.js): in de plaats van het formulier, tot de gebruiker sluit. */
+#authModal:not(.mail-sent) #authSent,
+#authModal.mail-sent #authForm {
+  display: none !important;
+}
+.auth-sent-icon {
+  width: 44px;
+  height: 44px;
+  color: var(--sv-gold);
+  margin-bottom: 12px;
+}
+#authSent h2:focus {
+  outline: none;
+}
+#authSent p {
+  margin: 12px 0 0;
+  line-height: 1.55;
+}
+.auth-sent-intro strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+#authSent .auth-sent-status:empty {
+  display: none;
+}
+#authSent .actions .btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
 /* Telefoon: een volledig inlogscherm in plaats van een venster. Met !important, omdat foundation.css knoppen,
    labels en vensters ook zo vastlegt. */
 @media (max-width: 600px) {
@@ -653,6 +684,10 @@
     justify-content: center !important;
     padding: 16px !important;
     font-size: 16px !important;
+  }
+  #authSent .actions .btn {
+    width: 100% !important;
+    justify-content: center !important;
   }
   #authModal .auth-cancel {
     display: none !important;

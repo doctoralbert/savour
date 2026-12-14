@@ -1247,9 +1247,9 @@ function openSharedRecipePicker(id) {
   }
   currentFolder = 'shared:' + id;
   $('folderModalTitle').textContent = 'Recepten aan keukenteam toevoegen';
-  // Het team krijgt een kopie: zeg dat vooraf, anders lijkt het recept daarna dubbel te staan.
+  // Eén recept, twee plekken (2026-12-14): zeg vooraf dat aanpassen op beide plekken doorwerkt.
   $('folderModalNote').textContent = t(
-    'Savour zet een kopie in het keukenteam. Je eigen recept blijft staan; wijzigingen in het team gelden alleen daar.'
+    'Je recept blijft van jou en staat ook in het keukenteam. Pas je het aan, dan verandert het op beide plekken.'
   );
   $('folderModalNote').hidden = false;
   $('pickerSearch').value = '';
@@ -1270,9 +1270,9 @@ function openSharedFolderRecipePicker(mapId, folderId) {
   currentShared = mapId;
   currentFolder = 'sharedfolderpick:' + folderId;
   $('folderModalTitle').textContent = 'Recepten aan keukenteam toevoegen';
-  // Het team krijgt een kopie: zeg dat vooraf, anders lijkt het recept daarna dubbel te staan.
+  // Eén recept, twee plekken (2026-12-14): zeg vooraf dat aanpassen op beide plekken doorwerkt.
   $('folderModalNote').textContent = t(
-    'Savour zet een kopie in het keukenteam. Je eigen recept blijft staan; wijzigingen in het team gelden alleen daar.'
+    'Je recept blijft van jou en staat ook in het keukenteam. Pas je het aan, dan verandert het op beide plekken.'
   );
   $('folderModalNote').hidden = false;
   $('pickerSearch').value = '';
@@ -1313,9 +1313,20 @@ async function saveSharedMapSelection() {
     return;
   }
   const ids = [...document.querySelectorAll('[data-shared-check]:checked')].map(x => x.dataset.sharedCheck);
-  // Een eigen recept in het keukenteam zetten = een kopie die van het keukenteam is (team_id); je eigen
-  // recept blijft van jou. Zo blijven de recepten van de zaak bij de zaak, ook als iemand vertrekt.
-  const chosen = ids.map(rid => recipes.find(r => String(r.id) === String(rid))).filter(Boolean);
+  // Een eigen recept in het keukenteam zetten = een teamrecept (team_id) dat gekoppeld is aan je eigen recept
+  // (source_recipe_id, supabase/2026-12-14-keukenteam-gekoppeld.sql): pas je het ene aan, dan verandert het andere
+  // mee. Verwijder je je eigen recept, dan blijft het teamrecept staan: recepten van de zaak blijven bij de zaak.
+  // Wat al gekoppeld in dit team staat, komt er niet nog een keer in.
+  const linked = new Set(
+    sharedRecipes.filter(r => String(r.teamId) === String(id) && r.sourceId).map(r => String(r.sourceId))
+  );
+  const picked = ids.map(rid => recipes.find(r => String(r.id) === String(rid))).filter(Boolean);
+  const chosen = picked.filter(r => !linked.has(String(r.id)));
+  if (!chosen.length) {
+    closeFolderModal();
+    toast(t('Deze recepten staan al in het keukenteam'));
+    return;
+  }
   if (!(await teamHasRoomFor(findSharedMap(id), chosen.length))) return;
   // In de proefweek één voor één: de database telt per keer, zo komt er nooit een 11e recept bij.
   const step = Number.isFinite(teamRoomLeft(findSharedMap(id))) ? 1 : 50;
@@ -1331,6 +1342,8 @@ async function saveSharedMapSelection() {
     )
   ];
   let withCats = true;
+  // Zonder de SQL van het koppelen: een losse kopie, zoals voorheen.
+  let withLink = true;
   for (let i = 0; i < chosen.length; i += step) {
     const block = chosen.slice(i, i + step);
     const rowsFor = () =>
@@ -1347,12 +1360,17 @@ async function saveSharedMapSelection() {
           notes: r.notes || '',
           photo_url: r.photo || null
         };
+        if (withLink) row.source_recipe_id = r.id;
         if (withCats)
           Object.assign(row, { team_category: cats[0] || null, team_categories: cats.length ? cats : null });
         return row;
       });
     let { data: copies, error } = await supabaseClient.from('recipes').insert(rowsFor()).select('id');
     // Zonder de SQL van de teamcategorieën: kopiëren zonder categorie, zoals voorheen.
+    if (error && withLink && /source_recipe_id/.test(error.message || '')) {
+      withLink = false;
+      ({ data: copies, error } = await supabaseClient.from('recipes').insert(rowsFor()).select('id'));
+    }
     if (error && withCats && /team_categor/.test(error.message || '')) {
       withCats = false;
       ({ data: copies, error } = await supabaseClient.from('recipes').insert(rowsFor()).select('id'));
@@ -1373,8 +1391,8 @@ async function saveSharedMapSelection() {
   renderShared(id);
   toast(
     chosen.length === 1
-      ? t('1 recept als kopie in het keukenteam gezet')
-      : `${chosen.length} ${t('recepten als kopie in het keukenteam gezet')}`
+      ? t('1 recept in het keukenteam gezet')
+      : `${chosen.length} ${t('recepten in het keukenteam gezet')}`
   );
 }
 

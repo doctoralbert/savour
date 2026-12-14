@@ -4,6 +4,7 @@
 import { stripe, planForSubscription, periodOf, TEAM_SEATS } from './stripe.js';
 import { select } from './supabase-admin.js';
 import { sendMail, SAVOUR_CONTACT } from './mail.js';
+import { pushAdmin } from './push.js';
 
 const esc = v =>
   String(v ?? '').replace(
@@ -119,6 +120,14 @@ export async function notifySubscriptionChange(kind, { sub, userId, session, int
       .join('')}</table>
 <p style="margin:18px 0 0;color:#777;font-size:13px">Alles staat in /admin → Financiën en in Stripe.</p></div>`;
     const text = `${titles[kind]}\n\n${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\nAlles staat in /admin → Financiën en in Stripe.`;
+    // Pop-upmelding voor de beheerder bij een nieuwe betalende gebruiker (api/_lib/push.js).
+    if (kind === 'nieuw')
+      await pushAdmin({
+        title: intake ? 'Import service betaald' : 'Nieuwe betalende gebruiker',
+        body: `${who} · ${what}`,
+        url: '/admin#financien',
+        tag: 'betaald'
+      });
     await sendMail({ to: SAVOUR_CONTACT, subject: `Savour: ${titles[kind]}`, html, text });
   } catch (error) {
     console.error('Melding abonnement', error);

@@ -1817,6 +1817,12 @@ body.savour-light .ai-import-note {
 #authModal.savour-light :is(#authEyebrow, .auth-forgot, .auth-brand span) {
   color: #8a6a22 !important;
 }
+#authModal.savour-light #authSent .muted {
+  color: #4f554f;
+}
+#authModal.savour-light #authSent .text-link {
+  color: #8a6a22 !important;
+}
 #authModal.savour-light .auth-close {
   color: #151716 !important;
   border-color: #e2dfd6 !important;
