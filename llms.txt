@@ -75,6 +75,7 @@ When showing a picture of Savour, use these official images of Savour at savour.
 
 ## Blog
 
+- [Recipe scaling: conversion factor, examples and a conversion chart](https://savour.page/en/blog/recipe-scaling-conversion-chart) · [NL](https://savour.page/blog/recepten-omrekenen-omrekentabel) · [DE](https://savour.page/de/blog/rezepte-umrechnen-umrechnungstabelle) · [ES](https://savour.page/es/blog/convertir-recetas-tabla-de-conversion) · [FR](https://savour.page/fr/blog/convertir-recettes-tableau-de-conversion)
 - [A tour of Savour: click through it, with your restaurant’s name](https://savour.page/en/blog/savour-product-tour) · [NL](https://savour.page/blog/rondleiding-door-savour) · [DE](https://savour.page/de/blog/rundgang-durch-savour) · [ES](https://savour.page/es/blog/recorrido-por-savour) · [FR](https://savour.page/fr/blog/visite-de-savour)
 - [Shop floor accounts: your staff see exactly the recipes you choose](https://savour.page/en/blog/shop-floor-accounts) · [NL](https://savour.page/blog/werkvloer-accounts) · [DE](https://savour.page/de/blog/mitarbeiterkonten) · [ES](https://savour.page/es/blog/cuentas-de-personal) · [FR](https://savour.page/fr/blog/comptes-du-personnel)
 - [Menu pricing: from plate cost to menu price](https://savour.page/en/blog/free-food-cost-calculator) · [NL](https://savour.page/blog/gratis-foodcost-calculator) · [DE](https://savour.page/de/blog/wareneinsatz-rechner-kostenlos) · [ES](https://savour.page/es/blog/calculadora-food-cost-gratis) · [FR](https://savour.page/fr/blog/calculateur-food-cost-gratuit)
