@@ -4926,31 +4926,63 @@ html.sv-lightbox-open body {
    blad op één liggend A4 (.fc-sheet). ---- */
 .fc-calc {
   margin: 28px 0 36px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--paper-2);
   font-family: var(--sans);
-  overflow: visible;
+  color: var(--ink);
 }
 .fc-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 18px;
+  align-items: start;
 }
 .fc-main {
-  padding: 18px 18px 14px;
+  display: grid;
+  gap: 14px;
   min-width: 0;
 }
-.fc-side {
-  position: sticky;
-  top: 84px;
-  align-self: start;
-  padding: 18px;
-  border-left: 1px solid var(--line);
-  border-radius: 0 14px 14px 0;
-  background: var(--paper);
+.fc-card {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper-2);
+}
+.fc-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.fc-card-head h3 {
+  margin: 0;
+  font: 600 19px/1.2 var(--serif);
+  color: var(--ink);
+}
+.fc-mode {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-2);
+}
+.fc-mode button {
+  height: 38px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink-2);
+  font: 600 14px var(--sans);
+  cursor: pointer;
+}
+.fc-mode button.is-on {
+  background: var(--gold-soft);
+  color: #15120b;
 }
 .fc-calc input,
-.fc-calc select {
+.fc-calc select,
+.fc-calc textarea {
   width: 100%;
   min-width: 0;
   height: 34px;
@@ -4961,33 +4993,45 @@ html.sv-lightbox-open body {
   color: var(--ink);
   font: 14px var(--sans);
 }
+.fc-calc textarea {
+  height: auto;
+  padding: 7px 9px;
+  line-height: 1.45;
+  resize: vertical;
+}
 .fc-calc select {
   padding-right: 4px;
 }
 .fc-calc input:focus,
-.fc-calc select:focus {
+.fc-calc select:focus,
+.fc-calc textarea:focus {
   outline: 2px solid var(--gold-soft);
   outline-offset: 0;
   border-color: var(--gold-soft);
-}
-.fc-head {
-  display: grid;
-  grid-template-columns: 1fr 90px 90px;
-  gap: 10px;
-  margin-bottom: 14px;
 }
 .fc-field {
   display: grid;
   gap: 5px;
 }
-.fc-field > span,
+.fc-field > span:first-child,
 .fc-th > span,
 .fc-kicker,
-.fc-cap {
+.fc-cap,
+.fc-cap-line {
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-3);
+}
+.fc-pair {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.fc-pair em {
+  font-style: normal;
+  color: var(--ink-3);
+  font-size: 13px;
 }
 .fc-table {
   display: grid;
@@ -4995,15 +5039,12 @@ html.sv-lightbox-open body {
 }
 .fc-row {
   display: grid;
-  grid-template-columns: minmax(120px, 1.7fr) 68px 62px 78px 62px 76px 76px 24px;
+  grid-template-columns: minmax(110px, 1.6fr) 62px 58px 70px 56px 58px 54px 74px 24px;
   gap: 6px;
   align-items: center;
 }
 .fc-th {
   padding-bottom: 2px;
-}
-.fc-th .fc-th-price {
-  grid-column: span 2;
 }
 .fc-cell {
   display: grid;
@@ -5050,7 +5091,7 @@ html.sv-lightbox-open body {
   flex-wrap: wrap;
   gap: 4px 14px;
   align-items: center;
-  margin: 12px 0 4px;
+  margin: 10px 0 0;
 }
 .fc-spacer {
   flex: 1;
@@ -5059,11 +5100,12 @@ html.sv-lightbox-open body {
   height: 34px;
   padding: 0 14px;
   border: 1px solid var(--gold-soft);
-  border-radius: 6px;
+  border-radius: 8px;
   background: transparent;
   color: var(--ink);
   font: 600 13px var(--sans);
   cursor: pointer;
+  white-space: nowrap;
 }
 .fc-btn:hover {
   background: var(--gold-soft);
@@ -5082,25 +5124,195 @@ html.sv-lightbox-open body {
   text-decoration: underline;
 }
 .fc-note {
-  min-height: 1.3em;
-  margin: 6px 0 0;
+  margin: 0;
   font-size: 13px;
   color: var(--ink-3);
 }
 .fc-note.is-warn {
   color: #d98a6a;
 }
+.fc-empty {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-3);
+}
+.fc-steps {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fc-steps li {
+  display: grid;
+  grid-template-columns: 28px 1fr 24px;
+  gap: 8px;
+  align-items: start;
+}
+.fc-step-n {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: var(--gold-soft);
+  color: #15120b;
+  font: 700 13px var(--sans);
+}
+.fc-base-row {
+  display: grid;
+  grid-template-columns: 200px 1fr 130px;
+  gap: 14px;
+  align-items: end;
+}
+.fc-check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  cursor: pointer;
+}
+.fc-calc .fc-check input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex: none;
+  accent-color: var(--gold-soft);
+}
+.fc-check span {
+  display: grid;
+  gap: 2px;
+}
+.fc-check b {
+  font-size: 14px;
+}
+.fc-check small {
+  font-size: 12px;
+  color: var(--ink-3);
+  line-height: 1.4;
+}
+.fc-small {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+/* Live berekening: een goudkleurig paneel dat meeschuift. */
+.fc-side {
+  position: sticky;
+  top: 84px;
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid rgba(232, 202, 141, 0.35);
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(232, 202, 141, 0.16), rgba(232, 202, 141, 0.04) 55%), var(--paper-2);
+}
 .fc-kicker {
   color: var(--gold);
-  margin-bottom: 6px;
+}
+.fc-tile {
+  display: grid;
+  gap: 2px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: var(--paper);
+}
+.fc-tile > span,
+.fc-tile-top > span {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.fc-tile b {
+  font: 600 24px/1.15 var(--serif);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.fc-tile-main b {
+  font-size: 34px;
+  color: var(--gold-soft);
+}
+html.site-light .fc-tile-main b,
+html.site-light .fc-kicker {
+  color: var(--gold);
+}
+.fc-tile small {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink-3);
+}
+.fc-tile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.fc-lock {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--paper-2);
+  color: var(--ink);
+  font: 600 12px var(--sans);
+  cursor: pointer;
+}
+.fc-lock.is-own {
+  border-color: var(--gold-soft);
+  color: var(--gold);
+}
+.fc-own {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 0;
+}
+.fc-own em {
+  font: 600 20px var(--serif);
+  font-style: normal;
+  color: var(--ink-2);
+}
+.fc-calc .fc-own input {
+  height: 40px;
+  font: 600 20px var(--serif);
+}
+.fc-tile-fc.is-ok small {
+  color: #7fb98a;
+}
+.fc-tile-fc.is-high small {
+  color: #d98a6a;
+}
+.fc-tile-fc.is-ok b {
+  color: #8fcf9a;
+}
+.fc-tile-fc.is-high b {
+  color: #e39a78;
+}
+html.site-light .fc-tile-fc.is-ok b,
+html.site-light .fc-tile-fc.is-ok small,
+body.savour-light .fc-tile-fc.is-ok b,
+body.savour-light .fc-tile-fc.is-ok small {
+  color: #2f7d45;
+}
+html.site-light .fc-tile-fc.is-high b,
+html.site-light .fc-tile-fc.is-high small,
+body.savour-light .fc-tile-fc.is-high b,
+body.savour-light .fc-tile-fc.is-high small {
+  color: #b5552f;
+}
+body.savour-light .fc-tile-main b,
+body.savour-light .fc-kicker {
+  color: var(--gold);
 }
 .fc-line {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--line);
+  padding: 6px 2px;
   font-size: 13px;
   color: var(--ink-2);
 }
@@ -5110,69 +5322,50 @@ html.sv-lightbox-open body {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.fc-big {
-  display: grid;
-  gap: 2px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
-}
-.fc-big span {
-  font-size: 13px;
-  color: var(--ink-2);
-}
-.fc-big b {
-  font: 600 34px/1.1 var(--serif);
-  color: var(--gold-soft);
-  font-variant-numeric: tabular-nums;
-}
-html.site-light .fc-big b,
-html.site-light .fc-kicker {
-  color: var(--gold);
-}
-.fc-target {
-  padding-bottom: 4px;
-  border-bottom: 1px solid var(--line);
-}
-.fc-target .fc-line {
-  border: 0;
-  padding-bottom: 2px;
-}
-.fc-calc .fc-target input[type='range'] {
-  height: 24px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  accent-color: var(--gold-soft);
-}
-.fc-inline label {
-  white-space: nowrap;
-}
-.fc-vat {
+.fc-rounds {
   display: flex;
-  align-items: center;
-  gap: 4px;
-  margin-right: auto;
-  font-size: 13px;
+  flex-wrap: wrap;
+  gap: 6px;
 }
-.fc-calc .fc-vat input {
-  width: 54px;
-  height: 28px;
-  text-align: right;
+.fc-rounds:empty {
+  display: none;
 }
-.fc-sep {
-  height: 10px;
+.fc-cap-line {
+  width: 100%;
 }
-.fc-side .fc-field {
-  margin: 6px 0 2px;
+.fc-chip {
+  display: grid;
+  gap: 0;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 600 13px var(--sans);
+  text-align: left;
+  cursor: pointer;
+}
+.fc-chip small {
+  font-weight: 400;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+.fc-chip:hover {
+  border-color: var(--gold-soft);
+}
+.fc-set {
+  display: grid;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.fc-set-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
 }
 .fc-print {
   width: 100%;
-  margin-top: 14px;
-}
-.fc-small {
-  margin: 10px 0 0;
-  font-size: 11px;
-  color: var(--ink-3);
 }
 .fc-sheet {
   display: none;
@@ -5183,21 +5376,12 @@ html.site-light .fc-kicker {
   }
   .fc-side {
     position: static;
-    border-left: 0;
-    border-top: 1px solid var(--line);
-    border-radius: 0 0 14px 14px;
   }
 }
 @media (max-width: 760px) {
-  .fc-main,
+  .fc-card,
   .fc-side {
     padding: 14px;
-  }
-  .fc-head {
-    grid-template-columns: 1fr 1fr;
-  }
-  .fc-head .fc-dish {
-    grid-column: 1 / -1;
   }
   .fc-th {
     display: none;
@@ -5221,10 +5405,13 @@ html.site-light .fc-kicker {
     grid-column: 1 / -1;
     text-align: left;
   }
-  .fc-del {
+  .fc-row .fc-del {
     position: absolute;
     top: 15px;
     right: 14px;
+  }
+  .fc-base-row {
+    grid-template-columns: 1fr;
   }
 }
 /* Printen: alleen het blad, liggend A4 (de @page-regel zet js/foodcost-calc.js tijdens het printen). */
@@ -5308,6 +5495,18 @@ html.site-light .fc-kicker {
   .fc-sheet-warn {
     margin-top: 8pt;
     color: #b0562f;
+  }
+  .fc-sheet-h2 {
+    margin: 14px 0 6px;
+    font:
+      600 14pt Georgia,
+      serif;
+  }
+  .fc-sheet-steps {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 10pt;
+    line-height: 1.5;
   }
   .fc-sheet footer {
     margin-top: 12pt;

@@ -51,7 +51,43 @@
       vatDefault: '9',
       made: 'Gemaakt met de gratis foodcost calculator van Savour',
       printed: 'Geprint op',
-      excl: 'zonder btw'
+      excl: 'zonder btw',
+      modeDish: 'Gerecht',
+      modeBase: 'Basisrecept',
+      basePh: 'Bijv. kalfsjus',
+      name: 'Naam',
+      pack: 'Verpakking',
+      waste: 'Afval',
+      ings: 'Ingrediënten',
+      steps: 'Bereiding',
+      addStep: '+ Stap',
+      stepPh: 'Beschrijf deze stap',
+      noSteps: 'Zet de bereiding erbij, dan staat alles bij elkaar op de print.',
+      makes: 'Dit recept maakt',
+      reduce: 'Inkoken',
+      reduceHint: 'Voor sauzen, fonds en confit: hoeveel blijft er na het inkoken over?',
+      left: 'Blijft over',
+      baseHint:
+        'Een basisrecept verkoop je niet los: je ziet wat het kost per kilo, liter of stuk, om in je gerechten te gebruiken.',
+      costPer: 'Kostprijs per',
+      live: 'Live berekening',
+      priceEx: 'Verkoopprijs zonder btw',
+      priceIn: 'Verkoopprijs met btw',
+      auto: 'Auto',
+      ownShort: 'Eigen',
+      autoHint: 'Uitgerekend met je doel-foodcost. Tik op het slotje om zelf een prijs te kiezen.',
+      ownHint: 'Je eigen kaartprijs met btw. Tik op het slotje om weer uit te rekenen.',
+      lockAuto: 'Zelf een prijs kiezen',
+      lockOwn: 'Weer uitrekenen',
+      fc: 'Foodcost',
+      within: 'Binnen je doel',
+      above: 'Boven je doel',
+      settings: 'Instellingen',
+      round: 'Afgeronde prijzen met btw',
+      perDay: 'Porties per dag',
+      marginDay: 'Marge per dag',
+      marginMonth: 'Marge per maand (30 dagen)',
+      portionsHint: 'Hoeveel porties maak je van deze hoeveelheden?'
     },
     en: {
       dish: 'Dish',
@@ -96,7 +132,43 @@
       vatDefault: '',
       made: 'Made with the free food cost calculator by Savour',
       printed: 'Printed on',
-      excl: 'before tax'
+      excl: 'before tax',
+      modeDish: 'Dish',
+      modeBase: 'Base recipe',
+      basePh: 'E.g. veal jus',
+      name: 'Name',
+      pack: 'Pack size',
+      waste: 'Waste',
+      ings: 'Ingredients',
+      steps: 'Method',
+      addStep: '+ Step',
+      stepPh: 'Describe this step',
+      noSteps: 'Add the method, so everything is together on the printout.',
+      makes: 'This recipe makes',
+      reduce: 'Reduce',
+      reduceHint: 'For sauces, stocks and confit: how much is left after reducing?',
+      left: 'Remaining',
+      baseHint:
+        'You don’t sell a base recipe on its own: you see what it costs per kilo, litre or piece, to use in your dishes.',
+      costPer: 'Cost per',
+      live: 'Live calculation',
+      priceEx: 'Selling price before tax',
+      priceIn: 'Selling price with tax',
+      auto: 'Auto',
+      ownShort: 'Own',
+      autoHint: 'Calculated from your target food cost. Tap the lock to set your own price.',
+      ownHint: 'Your own menu price with tax. Tap the lock to calculate again.',
+      lockAuto: 'Set your own price',
+      lockOwn: 'Calculate again',
+      fc: 'Food cost',
+      within: 'Within your target',
+      above: 'Above your target',
+      settings: 'Settings',
+      round: 'Rounded prices with tax',
+      perDay: 'Portions per day',
+      marginDay: 'Margin per day',
+      marginMonth: 'Margin per month (30 days)',
+      portionsHint: 'How many portions do these quantities make?'
     },
     de: {
       dish: 'Gericht',
@@ -141,7 +213,43 @@
       vatDefault: '',
       made: 'Erstellt mit dem kostenlosen Wareneinsatz-Rechner von Savour',
       printed: 'Gedruckt am',
-      excl: 'netto'
+      excl: 'netto',
+      modeDish: 'Gericht',
+      modeBase: 'Grundrezept',
+      basePh: 'Z. B. Kalbsjus',
+      name: 'Name',
+      pack: 'Packung',
+      waste: 'Abfall',
+      ings: 'Zutaten',
+      steps: 'Zubereitung',
+      addStep: '+ Schritt',
+      stepPh: 'Beschreibe diesen Schritt',
+      noSteps: 'Füge die Zubereitung hinzu, dann steht alles zusammen auf dem Ausdruck.',
+      makes: 'Dieses Rezept ergibt',
+      reduce: 'Einkochen',
+      reduceHint: 'Für Saucen, Fonds und Confit: Wie viel bleibt nach dem Einkochen übrig?',
+      left: 'Bleibt übrig',
+      baseHint:
+        'Ein Grundrezept verkaufst du nicht einzeln: Du siehst, was es pro Kilo, Liter oder Stück kostet, für deine Gerichte.',
+      costPer: 'Kosten pro',
+      live: 'Live-Berechnung',
+      priceEx: 'Verkaufspreis netto',
+      priceIn: 'Verkaufspreis brutto',
+      auto: 'Auto',
+      ownShort: 'Eigen',
+      autoHint: 'Aus deinem Ziel-Wareneinsatz berechnet. Tippe auf das Schloss, um selbst einen Preis zu wählen.',
+      ownHint: 'Dein eigener Kartenpreis brutto. Tippe auf das Schloss, um wieder zu berechnen.',
+      lockAuto: 'Selbst einen Preis wählen',
+      lockOwn: 'Wieder berechnen',
+      fc: 'Wareneinsatz',
+      within: 'Innerhalb deines Ziels',
+      above: 'Über deinem Ziel',
+      settings: 'Einstellungen',
+      round: 'Gerundete Bruttopreise',
+      perDay: 'Portionen pro Tag',
+      marginDay: 'Marge pro Tag',
+      marginMonth: 'Marge pro Monat (30 Tage)',
+      portionsHint: 'Wie viele Portionen ergeben diese Mengen?'
     },
     es: {
       dish: 'Plato',
@@ -186,7 +294,43 @@
       vatDefault: '',
       made: 'Hecho con la calculadora de food cost gratuita de Savour',
       printed: 'Impreso el',
-      excl: 'sin IVA'
+      excl: 'sin IVA',
+      modeDish: 'Plato',
+      modeBase: 'Receta base',
+      basePh: 'P. ej. jugo de ternera',
+      name: 'Nombre',
+      pack: 'Envase',
+      waste: 'Merma',
+      ings: 'Ingredientes',
+      steps: 'Elaboración',
+      addStep: '+ Paso',
+      stepPh: 'Describe este paso',
+      noSteps: 'Añade la elaboración y todo quedará junto en la impresión.',
+      makes: 'Esta receta da',
+      reduce: 'Reducir',
+      reduceHint: 'Para salsas, fondos y confit: ¿cuánto queda después de reducir?',
+      left: 'Queda',
+      baseHint:
+        'Una receta base no se vende sola: ves lo que cuesta por kilo, litro o unidad, para usarla en tus platos.',
+      costPer: 'Coste por',
+      live: 'Cálculo en directo',
+      priceEx: 'Precio de venta sin IVA',
+      priceIn: 'Precio de venta con IVA',
+      auto: 'Auto',
+      ownShort: 'Propio',
+      autoHint: 'Calculado con tu food cost objetivo. Toca el candado para elegir tu propio precio.',
+      ownHint: 'Tu propio precio de carta con IVA. Toca el candado para volver a calcular.',
+      lockAuto: 'Elegir tu propio precio',
+      lockOwn: 'Volver a calcular',
+      fc: 'Food cost',
+      within: 'Dentro de tu objetivo',
+      above: 'Por encima de tu objetivo',
+      settings: 'Ajustes',
+      round: 'Precios redondeados con IVA',
+      perDay: 'Raciones al día',
+      marginDay: 'Margen al día',
+      marginMonth: 'Margen al mes (30 días)',
+      portionsHint: '¿Cuántas raciones salen de estas cantidades?'
     },
     fr: {
       dish: 'Plat',
@@ -231,7 +375,43 @@
       vatDefault: '',
       made: 'Réalisé avec le calculateur de food cost gratuit de Savour',
       printed: 'Imprimé le',
-      excl: 'HT'
+      excl: 'HT',
+      modeDish: 'Plat',
+      modeBase: 'Recette de base',
+      basePh: 'Par ex. jus de veau',
+      name: 'Nom',
+      pack: 'Conditionnement',
+      waste: 'Perte',
+      ings: 'Ingrédients',
+      steps: 'Préparation',
+      addStep: '+ Étape',
+      stepPh: 'Décris cette étape',
+      noSteps: 'Ajoute la préparation, tout sera réuni sur l’impression.',
+      makes: 'Cette recette donne',
+      reduce: 'Réduire',
+      reduceHint: 'Pour les sauces, fonds et confits : combien reste-t-il après réduction ?',
+      left: 'Reste',
+      baseHint:
+        'Une recette de base ne se vend pas seule : tu vois son coût au kilo, au litre ou à la pièce, pour tes plats.',
+      costPer: 'Coût par',
+      live: 'Calcul en direct',
+      priceEx: 'Prix de vente HT',
+      priceIn: 'Prix de vente TTC',
+      auto: 'Auto',
+      ownShort: 'Libre',
+      autoHint: 'Calculé avec ton coût matière cible. Touche le cadenas pour choisir ton prix.',
+      ownHint: 'Ton prix de carte TTC. Touche le cadenas pour recalculer.',
+      lockAuto: 'Choisir ton prix',
+      lockOwn: 'Recalculer',
+      fc: 'Coût matière',
+      within: 'Dans ton objectif',
+      above: 'Au-dessus de ton objectif',
+      settings: 'Réglages',
+      round: 'Prix arrondis TTC',
+      perDay: 'Portions par jour',
+      marginDay: 'Marge par jour',
+      marginMonth: 'Marge par mois (30 jours)',
+      portionsHint: 'Combien de portions avec ces quantités ?'
     }
   };
   // Eenheden: soort (m = massa in g, v = volume in ml, p = stuk) en factor naar g, ml of stuk.
@@ -312,6 +492,8 @@
     });
   }
 
+  // Opbouw (2026-12-17): links Gerecht/Basisrecept, ingrediënten (met verpakking en afval %), inkoken en bereiding;
+  // rechts de live berekening met het slotje voor de verkoopprijs (Auto = uit de doel-foodcost, Eigen = zelf ingevuld).
   function setup(root) {
     var lang = (document.documentElement.lang || 'nl').slice(0, 2);
     var t = T[lang] || T.nl;
@@ -319,12 +501,20 @@
     var state = load() || blank();
     function blank() {
       return {
+        mode: 'dish',
         dish: '',
         portions: '1',
         currency: 'EUR',
         target: 30,
         vat: t.vatDefault,
-        menu: '',
+        lock: 'auto',
+        own: '',
+        perDay: '',
+        makes: '',
+        makesUnit: 'l',
+        reduce: false,
+        left: '',
+        steps: [],
         rows: [row(), row(), row()]
       };
     }
@@ -335,14 +525,35 @@
         qty: v[1] || '',
         unit: v[2] || 'g',
         price: v[3] || '',
-        per: v[4] || 'kg',
-        yield: v[5] || '100'
+        pack: v[4] || '1',
+        per: v[5] || 'kg',
+        waste: v[6] || ''
       };
     }
+    // Ook een opgeslagen berekening van vóór 17 december: opbrengst % wordt afval %, de kaartprijs een eigen prijs.
     function load() {
       try {
         var s = JSON.parse(localStorage.getItem(KEY) || 'null');
-        return s && Array.isArray(s.rows) ? s : null;
+        if (!s || !Array.isArray(s.rows)) return null;
+        s.rows = s.rows.map(function (r) {
+          if (r.waste == null) {
+            var y = num(r.yield);
+            r.waste = y != null && y > 0 && y < 100 ? String(Math.round((100 - y) * 100) / 100) : '';
+          }
+          if (r.pack == null) r.pack = '1';
+          delete r.yield;
+          return r;
+        });
+        if (!s.mode) s.mode = 'dish';
+        if (!Array.isArray(s.steps)) s.steps = [];
+        if (!s.lock) {
+          var menu = num(s.menu);
+          var vat = num(s.vat) || 0;
+          s.lock = menu ? 'own' : 'auto';
+          s.own = menu ? dec2(menu * (1 + vat / 100)) : '';
+          delete s.menu;
+        }
+        return s;
       } catch (e) {
         return null;
       }
@@ -351,6 +562,11 @@
       try {
         localStorage.setItem(KEY, JSON.stringify(state));
       } catch (e) {}
+    }
+    // Getal met twee decimalen zoals je het intypt (komma, behalve in het Engels).
+    function dec2(v) {
+      var s = (Math.round(v * 100) / 100).toFixed(2);
+      return lang === 'en' ? s : s.replace('.', ',');
     }
     function money(v) {
       try {
@@ -370,16 +586,48 @@
       return u === 'st' ? t.pieceShort : u;
     }
     // Kosten van één regel, of null als er iets ontbreekt; 'x' als eenheid en prijs niet bij elkaar passen.
+    // De prijs hoort bij de verpakking: € 12 voor 2,5 kg is € 4,80 per kg. Afval: 20% weg = je koopt 1/0,8 zoveel in.
     function lineCost(r) {
       var q = num(r.qty);
       var p = num(r.price);
-      var y = num(r.yield);
+      var pack = num(r.pack);
+      var w = num(r.waste);
       if (q == null || p == null || q < 0 || p < 0) return null;
+      if (pack == null) pack = 1;
+      if (pack <= 0) return null;
       var qu = QTY[r.unit];
       var pu = PER[r.per];
       if (!qu || !pu || qu[0] !== pu[0]) return 'x';
-      var yieldFactor = y && y > 0 && y <= 100 ? y / 100 : 1;
-      return (q * qu[1] * (p / pu[1])) / yieldFactor;
+      var keep = w != null && w > 0 && w < 100 ? 1 - w / 100 : 1;
+      return (q * qu[1] * (p / (pack * pu[1]))) / keep;
+    }
+    // Wat het basisrecept oplevert, in g, ml of stuks (na inkoken), of null.
+    function baseOut() {
+      var m = num(state.makes);
+      var u = QTY[state.makesUnit];
+      if (!m || m <= 0 || !u) return null;
+      var left = num(state.left);
+      if (state.reduce) {
+        if (!left || left <= 0 || left > 100) return null;
+        m = (m * left) / 100;
+      }
+      return { amount: m * u[1], kind: u[0] };
+    }
+    // Ronde verkoopprijzen met btw net boven de uitgerekende prijs: op ,50, op ,95 en op een heel bedrag.
+    function roundPrices(v) {
+      if (!(v > 0)) return [];
+      var list = [
+        Math.ceil(v * 2) / 2,
+        Math.floor(v) + 0.95 >= v ? Math.floor(v) + 0.95 : Math.floor(v) + 1.95,
+        Math.ceil(v)
+      ];
+      return list
+        .filter(function (x, i) {
+          return x >= v - 0.001 && list.indexOf(x) === i;
+        })
+        .sort(function (a, b) {
+          return a - b;
+        });
     }
     // Alle uitkomsten in één keer; complete = er is iets ingevuld en niets ontbreekt of botst.
     function compute() {
@@ -403,9 +651,17 @@
       var complete = used > 0 && !missing && !wrong;
       var portions = num(state.portions);
       var perPortion = complete && portions && portions > 0 ? total / portions : null;
-      var advice = perPortion != null ? perPortion / (state.target / 100) : null;
       var vat = num(state.vat);
-      var menu = num(state.menu);
+      var vatF = 1 + (vat != null && vat >= 0 ? vat : 0) / 100;
+      var target = num(state.target);
+      var autoEx = perPortion != null && target > 0 && target < 100 ? perPortion / (target / 100) : null;
+      var own = num(state.own);
+      var priceIn = state.lock === 'own' ? (own > 0 ? own : null) : autoEx != null ? autoEx * vatF : null;
+      var priceEx = priceIn != null ? priceIn / vatF : null;
+      var fc = perPortion != null && priceEx ? (perPortion / priceEx) * 100 : null;
+      var margin = perPortion != null && priceEx != null ? priceEx - perPortion : null;
+      var perDay = num(state.perDay);
+      var out = state.mode === 'base' ? baseOut() : null;
       return {
         lines: lines,
         total: total,
@@ -414,10 +670,15 @@
         wrong: wrong,
         complete: complete,
         perPortion: perPortion,
-        advice: advice,
-        adviceVat: advice != null && vat != null && vat >= 0 ? advice * (1 + vat / 100) : null,
-        actual: perPortion != null && menu ? (perPortion / menu) * 100 : null,
-        margin: perPortion != null && menu ? menu - perPortion : null
+        autoIn: autoEx != null ? autoEx * vatF : null,
+        priceIn: priceIn,
+        priceEx: priceEx,
+        fc: fc,
+        margin: margin,
+        marginDay: margin != null && perDay > 0 ? margin * perDay : null,
+        out: out,
+        unitCost: complete && out ? (total / out.amount) * (out.kind === 'p' ? 1 : 1000) : null,
+        unitName: out ? (out.kind === 'm' ? 'kg' : out.kind === 'v' ? 'l' : t.piece) : ''
       };
     }
     function options(sel, list) {
@@ -430,22 +691,244 @@
     function cell(cap, html) {
       return '<label class="fc-cell"><span class="fc-cap">' + esc(cap) + '</span>' + html + '</label>';
     }
+    function input(attr, value, ph, label) {
+      return (
+        '<input ' +
+        attr +
+        ' inputmode="decimal" value="' +
+        esc(value) +
+        '"' +
+        (ph ? ' placeholder="' + esc(ph) + '"' : '') +
+        (label ? ' aria-label="' + esc(label) + '"' : '') +
+        '>'
+      );
+    }
+    function rowHtml(r, i) {
+      return (
+        '<div class="fc-row" role="row" data-i="' +
+        i +
+        '">' +
+        '<input class="fc-name" aria-label="' +
+        esc(t.ing) +
+        '" data-r="name" value="' +
+        esc(r.name) +
+        '" placeholder="' +
+        esc(t.ingPh) +
+        '">' +
+        cell(t.qty, input('data-r="qty"', r.qty, '0', t.qty)) +
+        cell(
+          t.unit,
+          '<select aria-label="' +
+            esc(t.unit) +
+            '" data-r="unit">' +
+            options(r.unit, ['g', 'kg', 'ml', 'cl', 'dl', 'l', 'st']) +
+            '</select>'
+        ) +
+        cell(t.price, input('data-r="price"', r.price, '0,00', t.price)) +
+        cell(t.pack, input('data-r="pack"', r.pack, '1', t.pack)) +
+        cell(
+          t.per,
+          '<select aria-label="' +
+            esc(t.per) +
+            '" data-r="per">' +
+            options(r.per, ['kg', 'g', 'l', 'ml', 'st']) +
+            '</select>'
+        ) +
+        cell(t.waste + ' %', input('data-r="waste"', r.waste, '0', t.waste + ' %')) +
+        '<output class="fc-cost fc-num" data-cost></output>' +
+        '<button type="button" class="fc-del" data-del aria-label="' +
+        esc(t.remove) +
+        '" title="' +
+        esc(t.remove) +
+        '">×</button></div>'
+      );
+    }
+    function stepsHtml() {
+      return state.steps.length
+        ? '<ol class="fc-steps">' +
+            state.steps
+              .map(function (s, i) {
+                return (
+                  '<li data-s="' +
+                  i +
+                  '"><span class="fc-step-n">' +
+                  (i + 1) +
+                  '</span><textarea rows="2" data-step placeholder="' +
+                  esc(t.stepPh) +
+                  '" aria-label="' +
+                  esc(t.steps + ' ' + (i + 1)) +
+                  '">' +
+                  esc(s) +
+                  '</textarea><button type="button" class="fc-del" data-delstep aria-label="' +
+                  esc(t.remove) +
+                  '" title="' +
+                  esc(t.remove) +
+                  '">×</button></li>'
+                );
+              })
+              .join('') +
+            '</ol>'
+        : '<p class="fc-empty">' + esc(t.noSteps) + '</p>';
+    }
     function render() {
+      var base = state.mode === 'base';
+      root.classList.toggle('is-base', base);
       root.innerHTML =
         '<div class="fc-grid"><div class="fc-main">' +
-        '<div class="fc-head">' +
-        '<label class="fc-field fc-dish"><span>' +
-        esc(t.dish) +
+        '<div class="fc-mode" role="tablist">' +
+        ['dish', 'base']
+          .map(function (m) {
+            return (
+              '<button type="button" role="tab" data-mode="' +
+              m +
+              '" aria-selected="' +
+              (state.mode === m) +
+              '" class="' +
+              (state.mode === m ? 'is-on' : '') +
+              '">' +
+              esc(m === 'dish' ? t.modeDish : t.modeBase) +
+              '</button>'
+            );
+          })
+          .join('') +
+        '</div>' +
+        '<section class="fc-card"><label class="fc-field fc-dish"><span>' +
+        esc(base ? t.modeBase : t.dish) +
         '</span><input data-k="dish" value="' +
         esc(state.dish) +
         '" placeholder="' +
-        esc(t.dishPh) +
-        '"></label>' +
+        esc(base ? t.basePh : t.dishPh) +
+        '"></label></section>' +
+        '<section class="fc-card"><div class="fc-card-head"><h3>' +
+        esc(t.ings) +
+        '</h3><button type="button" class="fc-btn" data-add>' +
+        esc(t.add) +
+        '</button></div>' +
+        '<div class="fc-table fcx-lines" role="table">' +
+        '<div class="fc-row fc-th" role="row"><span>' +
+        esc(t.ing) +
+        '</span><span>' +
+        esc(t.qty) +
+        '</span><span></span><span>' +
+        esc(t.price) +
+        '</span><span>' +
+        esc(t.pack) +
+        '</span><span></span><span>' +
+        esc(t.waste) +
+        ' %</span><span class="fc-num">' +
+        esc(t.cost) +
+        '</span><span></span></div>' +
+        state.rows.map(rowHtml).join('') +
+        '</div>' +
+        '<div class="fc-actions"><p class="fc-note" data-note></p><span class="fc-spacer"></span>' +
+        '<button type="button" class="fc-link" data-example>' +
+        esc(t.example) +
+        '</button><button type="button" class="fc-link" data-reset>' +
+        esc(t.reset) +
+        '</button></div></section>' +
+        (base
+          ? '<section class="fc-card fc-base"><div class="fc-base-row"><label class="fc-field"><span>' +
+            esc(t.makes) +
+            '</span><span class="fc-pair">' +
+            input('data-k="makes"', state.makes, '0', t.makes) +
+            '<select data-k="makesUnit" aria-label="' +
+            esc(t.unit) +
+            '">' +
+            options(state.makesUnit, ['g', 'kg', 'ml', 'cl', 'dl', 'l', 'st']) +
+            '</select></span></label>' +
+            '<label class="fc-check"><input type="checkbox" data-k="reduce"' +
+            (state.reduce ? ' checked' : '') +
+            '><span><b>' +
+            esc(t.reduce) +
+            '</b><small>' +
+            esc(t.reduceHint) +
+            '</small></span></label>' +
+            (state.reduce
+              ? '<label class="fc-field fc-left"><span>' +
+                esc(t.left) +
+                '</span><span class="fc-pair">' +
+                input('data-k="left"', state.left, '50', t.left) +
+                '<em>%</em></span></label>'
+              : '') +
+            '</div><p class="fc-small">' +
+            esc(t.baseHint) +
+            '</p></section>'
+          : '') +
+        '<section class="fc-card"><div class="fc-card-head"><h3>' +
+        esc(t.steps) +
+        '</h3><button type="button" class="fc-btn" data-addstep>' +
+        esc(t.addStep) +
+        '</button></div>' +
+        stepsHtml() +
+        '</section>' +
+        '</div>' +
+        '<aside class="fc-side fcx-panel" aria-live="polite">' +
+        '<div class="fc-kicker">' +
+        esc(t.live) +
+        '</div>' +
+        (base
+          ? '<div class="fc-tile"><span>' +
+            esc(t.total) +
+            '</span><b data-total>—</b></div>' +
+            '<div class="fc-tile fc-tile-main"><span data-unitlabel>' +
+            esc(t.costPer) +
+            '</span><b data-unitcost>—</b></div>'
+          : '<div class="fc-tile fc-tile-main"><span>' +
+            esc(t.perPortion) +
+            '</span><b data-portion>—</b></div>' +
+            '<div class="fc-tile"><span>' +
+            esc(t.priceEx) +
+            '</span><b data-priceex>—</b></div>' +
+            '<div class="fc-tile fc-tile-price"><div class="fc-tile-top"><span>' +
+            esc(t.priceIn) +
+            '</span><button type="button" class="fc-lock' +
+            (state.lock === 'own' ? ' is-own' : '') +
+            '" data-lock title="' +
+            esc(state.lock === 'own' ? t.lockOwn : t.lockAuto) +
+            '" aria-label="' +
+            esc(state.lock === 'own' ? t.lockOwn : t.lockAuto) +
+            '">' +
+            (state.lock === 'own'
+              ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>' +
+                esc(t.ownShort)
+              : '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>' +
+                esc(t.auto)) +
+            '</button></div>' +
+            (state.lock === 'own'
+              ? '<span class="fc-own"><em data-cur></em>' +
+                input('data-k="own"', state.own, '0,00', t.priceIn) +
+                '</span>'
+              : '<b data-pricein>—</b>') +
+            '<small>' +
+            esc(state.lock === 'own' ? t.ownHint : t.autoHint) +
+            '</small></div>' +
+            '<div class="fc-tile fc-tile-fc" data-fcbox><span>' +
+            esc(t.fc) +
+            '</span><b data-fc>—</b><small data-status></small></div>' +
+            '<div class="fc-line"><span>' +
+            esc(t.margin) +
+            '</span><b data-margin>—</b></div>' +
+            '<div class="fc-rounds" data-rounds></div>') +
+        '<div class="fc-set fcx-settings"><div class="fc-kicker">' +
+        esc(t.settings) +
+        '</div><div class="fc-set-grid">' +
+        (base
+          ? ''
+          : '<label class="fc-field"><span>' +
+            esc(t.target) +
+            '</span><span class="fc-pair">' +
+            input('data-k="target"', state.target, '30', t.target) +
+            '<em>%</em></span></label>' +
+            '<label class="fc-field"><span>' +
+            esc(t.vat) +
+            '</span><span class="fc-pair">' +
+            input('data-k="vat"', state.vat, '0', t.vat) +
+            '<em>%</em></span></label>') +
         '<label class="fc-field"><span>' +
         esc(t.portions) +
-        '</span><input data-k="portions" inputmode="decimal" value="' +
-        esc(state.portions) +
-        '"></label>' +
+        '</span>' +
+        input('data-k="portions"', state.portions, '1', t.portions) +
+        '</label>' +
         '<label class="fc-field"><span>' +
         esc(t.currency) +
         '</span><select data-k="currency">' +
@@ -455,135 +938,20 @@
           })
           .join('') +
         '</select></label></div>' +
-        '<div class="fc-table" role="table">' +
-        '<div class="fc-row fc-th" role="row"><span>' +
-        esc(t.ing) +
-        '</span><span>' +
-        esc(t.qty) +
-        // Inkoopprijs en "per" als één kop over twee kolommen: lange woorden (Purchase price) lopen anders over elkaar.
-        '</span><span></span><span class="fc-th-price">' +
-        esc(t.price) +
-        ' ' +
-        esc(t.per.toLowerCase()) +
-        '</span><span>' +
-        esc(t.yield) +
-        ' %</span><span class="fc-num">' +
-        esc(t.cost) +
-        '</span><span></span></div>' +
-        state.rows
-          .map(function (r, i) {
-            return (
-              '<div class="fc-row" role="row" data-i="' +
-              i +
-              '">' +
-              '<input class="fc-name" aria-label="' +
-              esc(t.ing) +
-              '" data-r="name" value="' +
-              esc(r.name) +
-              '" placeholder="' +
-              esc(t.ingPh) +
-              '">' +
-              cell(
-                t.qty,
-                '<input aria-label="' +
-                  esc(t.qty) +
-                  '" data-r="qty" inputmode="decimal" value="' +
-                  esc(r.qty) +
-                  '" placeholder="0">'
-              ) +
-              cell(
-                t.unit,
-                '<select aria-label="' +
-                  esc(t.unit) +
-                  '" data-r="unit">' +
-                  options(r.unit, ['g', 'kg', 'ml', 'cl', 'dl', 'l', 'st']) +
-                  '</select>'
-              ) +
-              cell(
-                t.price,
-                '<input aria-label="' +
-                  esc(t.price) +
-                  '" data-r="price" inputmode="decimal" value="' +
-                  esc(r.price) +
-                  '" placeholder="0,00">'
-              ) +
-              cell(
-                t.per,
-                '<select aria-label="' +
-                  esc(t.per) +
-                  '" data-r="per">' +
-                  options(r.per, ['kg', 'g', 'l', 'ml', 'st']) +
-                  '</select>'
-              ) +
-              cell(
-                t.yield + ' %',
-                '<input aria-label="' +
-                  esc(t.yield) +
-                  '" data-r="yield" inputmode="decimal" value="' +
-                  esc(r.yield) +
-                  '">'
-              ) +
-              '<output class="fc-cost fc-num" data-cost></output>' +
-              '<button type="button" class="fc-del" data-del aria-label="' +
-              esc(t.remove) +
-              '" title="' +
-              esc(t.remove) +
-              '">×</button></div>'
-            );
-          })
-          .join('') +
+        (base
+          ? ''
+          : '<label class="fc-field fc-perday"><span>' +
+            esc(t.perDay) +
+            '</span>' +
+            input('data-k="perDay"', state.perDay, '0', t.perDay) +
+            '</label>' +
+            '<div class="fc-line" data-dayline><span>' +
+            esc(t.marginDay) +
+            '</span><b data-marginday>—</b></div>' +
+            '<div class="fc-line" data-monthline><span>' +
+            esc(t.marginMonth) +
+            '</span><b data-marginmonth>—</b></div>') +
         '</div>' +
-        '<div class="fc-actions"><button type="button" class="fc-btn" data-add>' +
-        esc(t.add) +
-        '</button><span class="fc-spacer"></span>' +
-        '<button type="button" class="fc-link" data-example>' +
-        esc(t.example) +
-        '</button><button type="button" class="fc-link" data-reset>' +
-        esc(t.reset) +
-        '</button></div>' +
-        '<p class="fc-note" data-note></p>' +
-        '</div>' +
-        '<aside class="fc-side" aria-live="polite">' +
-        '<div class="fc-kicker">' +
-        esc(t.result) +
-        '</div>' +
-        '<div class="fc-line"><span>' +
-        esc(t.total) +
-        '</span><b data-total>—</b></div>' +
-        '<div class="fc-big"><span>' +
-        esc(t.perPortion) +
-        '</span><b data-portion>—</b></div>' +
-        '<div class="fc-target"><div class="fc-line"><span>' +
-        esc(t.target) +
-        '</span><b data-targetv>' +
-        pct(state.target) +
-        '</b></div><input type="range" min="15" max="50" step="1" data-k="target" value="' +
-        esc(state.target) +
-        '" aria-label="' +
-        esc(t.target) +
-        '"></div>' +
-        '<div class="fc-line"><span>' +
-        esc(t.advice) +
-        '</span><b data-advice>—</b></div>' +
-        '<div class="fc-line fc-inline"><label for="fcVat">' +
-        esc(t.vat) +
-        '</label><span class="fc-vat"><input id="fcVat" data-k="vat" inputmode="decimal" value="' +
-        esc(state.vat) +
-        '" placeholder="0"> %</span><b data-advicevat>—</b></div>' +
-        '<div class="fc-sep"></div>' +
-        '<label class="fc-field"><span>' +
-        esc(t.menu) +
-        '</span><input data-k="menu" inputmode="decimal" value="' +
-        esc(state.menu) +
-        '" placeholder="' +
-        esc(t.menuPh) +
-        '"></label>' +
-        '<div class="fc-line"><span>' +
-        esc(t.actual) +
-        '</span><b data-actual>—</b></div>' +
-        '<div class="fc-line"><span>' +
-        esc(t.margin) +
-        '</span><b data-margin>—</b></div>' +
         '<button type="button" class="fc-btn fc-print" data-print>' +
         esc(t.print) +
         '</button>' +
@@ -612,20 +980,56 @@
               .join(' · ');
       note.classList.toggle('is-warn', !!(d.missing || d.wrong));
       var set = function (k, v) {
-        root.querySelector('[data-' + k + ']').textContent = v;
+        var el = root.querySelector('[data-' + k + ']');
+        if (el) el.textContent = v;
       };
-      set('total', d.complete ? money(d.total) : '—');
-      set('portion', d.perPortion != null ? money(d.perPortion) : '—');
-      set('targetv', pct(state.target));
-      set('advice', d.advice != null ? money(d.advice) : '—');
-      set('advicevat', d.adviceVat != null ? money(d.adviceVat) : '—');
-      set('actual', d.actual != null ? pct(d.actual) : '—');
-      set('margin', d.margin != null ? money(d.margin) : '—');
+      if (state.mode === 'base') {
+        set('total', d.complete ? money(d.total) : '—');
+        set('unitlabel', t.costPer + (d.unitName ? ' ' + d.unitName : ''));
+        set('unitcost', d.unitCost != null ? money(d.unitCost) : '—');
+      } else {
+        set('portion', d.perPortion != null ? money(d.perPortion) : '—');
+        set('priceex', d.priceEx != null ? money(d.priceEx) : '—');
+        set('pricein', d.priceIn != null ? money(d.priceIn) : '—');
+        set('fc', d.fc != null ? pct(d.fc) : '—');
+        set('margin', d.margin != null ? money(d.margin) : '—');
+        var target = num(state.target);
+        var box = root.querySelector('[data-fcbox]');
+        var ok = d.fc != null && target > 0 ? d.fc <= target + 0.05 : null;
+        box.classList.toggle('is-ok', ok === true);
+        box.classList.toggle('is-high', ok === false);
+        set('status', ok == null ? '' : (ok ? t.within : t.above) + ' (' + pct(target) + ')');
+        set('marginday', d.marginDay != null ? money(d.marginDay) : '—');
+        set('marginmonth', d.marginDay != null ? money(d.marginDay * 30) : '—');
+        var cur = root.querySelector('[data-cur]');
+        if (cur) cur.textContent = money(0).replace(/[\d\s., ]/g, '');
+        var rounds = root.querySelector('[data-rounds]');
+        var list = state.lock === 'auto' ? roundPrices(d.autoIn) : [];
+        rounds.innerHTML = list.length
+          ? '<span class="fc-cap-line">' +
+            esc(t.round) +
+            '</span>' +
+            list
+              .map(function (v) {
+                return (
+                  '<button type="button" class="fc-chip" data-pick="' +
+                  v +
+                  '">' +
+                  esc(money(v)) +
+                  '<small>' +
+                  esc(pct((d.perPortion / (v / (1 + (num(state.vat) || 0) / 100))) * 100)) +
+                  '</small></button>'
+                );
+              })
+              .join('')
+          : '';
+      }
       save();
     }
     // Printen: een net blad op één liggend A4, los van de invulvakken.
     function printSheet() {
       var d = compute();
+      var base = state.mode === 'base';
       var day = new Date().toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });
       var rows = d.lines
         .filter(function (l) {
@@ -633,6 +1037,7 @@
         })
         .map(function (l) {
           var r = l.r;
+          var pack = num(r.pack);
           return (
             '<tr><td>' +
             esc(r.name) +
@@ -643,10 +1048,11 @@
             '</td><td class="fc-num">' +
             (num(r.price) != null ? money(num(r.price)) : '—') +
             ' / ' +
+            (pack && pack !== 1 ? esc(r.pack) + ' ' : '') +
             esc(unitLabel(r.per)) +
             '</td><td class="fc-num">' +
-            esc(r.yield || '100') +
-            '%</td><td class="fc-num">' +
+            esc(num(r.waste) ? r.waste + '%' : '—') +
+            '</td><td class="fc-num">' +
             (typeof l.c === 'number' ? money(l.c) : '—') +
             '</td></tr>'
           );
@@ -665,18 +1071,29 @@
       };
       var res =
         line(t.total, d.complete ? money(d.total) : '—') +
-        line(t.portions, state.portions || '—') +
-        line(t.perPortion, d.perPortion != null ? money(d.perPortion) : '—', true) +
-        line(t.target, pct(state.target)) +
-        line(t.advice, d.advice != null ? money(d.advice) : '—') +
-        (num(state.vat) != null
-          ? line(t.adviceVat + ' (' + state.vat + '%)', d.adviceVat != null ? money(d.adviceVat) : '—')
-          : '') +
-        (num(state.menu)
-          ? line(t.menu, money(num(state.menu))) +
-            line(t.actual, d.actual != null ? pct(d.actual) : '—') +
-            line(t.margin, d.margin != null ? money(d.margin) : '—')
-          : '');
+        (base
+          ? (d.out
+              ? line(
+                  t.makes,
+                  state.makes +
+                    ' ' +
+                    unitLabel(state.makesUnit) +
+                    (state.reduce && num(state.left) ? ' · ' + t.left + ' ' + state.left + '%' : '')
+                )
+              : '') + line(t.costPer + ' ' + d.unitName, d.unitCost != null ? money(d.unitCost) : '—', true)
+          : line(t.portions, state.portions || '—') +
+            line(t.perPortion, d.perPortion != null ? money(d.perPortion) : '—', true) +
+            line(t.target, pct(num(state.target) || 0)) +
+            line(t.priceEx, d.priceEx != null ? money(d.priceEx) : '—') +
+            line(
+              t.priceIn + (num(state.vat) != null ? ' (' + state.vat + '%)' : ''),
+              d.priceIn != null ? money(d.priceIn) : '—'
+            ) +
+            line(t.fc, d.fc != null ? pct(d.fc) : '—') +
+            line(t.margin, d.margin != null ? money(d.margin) : '—'));
+      var steps = state.steps.filter(function (s) {
+        return String(s).trim();
+      });
       var sheet = document.createElement('div');
       sheet.className = 'fc-sheet';
       sheet.innerHTML =
@@ -686,7 +1103,7 @@
         esc(day) +
         '</div></header>' +
         '<h1>' +
-        esc(state.dish || t.dish) +
+        esc(state.dish || (base ? t.modeBase : t.dish)) +
         '</h1>' +
         '<div class="fc-sheet-body"><table class="fc-sheet-ing"><thead><tr><th>' +
         esc(t.ing) +
@@ -695,7 +1112,7 @@
         '</th><th class="fc-num">' +
         esc(t.price) +
         '</th><th class="fc-num">' +
-        esc(t.yield) +
+        esc(t.waste) +
         '</th><th class="fc-num">' +
         esc(t.cost) +
         '</th></tr></thead><tbody>' +
@@ -704,6 +1121,17 @@
         '<table class="fc-sheet-res"><tbody>' +
         res +
         '</tbody></table></div>' +
+        (steps.length
+          ? '<h2 class="fc-sheet-h2">' +
+            esc(t.steps) +
+            '</h2><ol class="fc-sheet-steps">' +
+            steps
+              .map(function (s) {
+                return '<li>' + esc(s) + '</li>';
+              })
+              .join('') +
+            '</ol>'
+          : '') +
         (d.missing || d.wrong
           ? '<p class="fc-sheet-warn">' + esc(root.querySelector('[data-note]').textContent) + '</p>'
           : '') +
@@ -724,26 +1152,29 @@
       window.addEventListener('afterprint', done);
       window.print();
     }
-    root.addEventListener('input', function (e) {
-      var el = e.target;
+    function take(el) {
       var k = el.getAttribute('data-k');
       var r = el.getAttribute('data-r');
-      if (k) state[k] = k === 'target' ? Number(el.value) : el.value;
+      if (k) state[k] = el.type === 'checkbox' ? el.checked : el.value;
       if (r) state.rows[+el.closest('[data-i]').getAttribute('data-i')][r] = el.value;
+      if (el.hasAttribute('data-step')) state.steps[+el.closest('[data-s]').getAttribute('data-s')] = el.value;
+      // Iets dat de opbouw verandert (inkoken aan/uit): opnieuw tekenen.
+      if (k === 'reduce') return render();
       calc();
+    }
+    root.addEventListener('input', function (e) {
+      take(e.target);
     });
     root.addEventListener('change', function (e) {
-      var el = e.target;
-      var k = el.getAttribute('data-k');
-      var r = el.getAttribute('data-r');
-      if (k) state[k] = k === 'target' ? Number(el.value) : el.value;
-      if (r) state.rows[+el.closest('[data-i]').getAttribute('data-i')][r] = el.value;
-      calc();
+      take(e.target);
     });
     root.addEventListener('click', function (e) {
       var b = e.target.closest('button');
       if (!b) return;
-      if (b.hasAttribute('data-add')) {
+      if (b.hasAttribute('data-mode')) {
+        state.mode = b.getAttribute('data-mode');
+        render();
+      } else if (b.hasAttribute('data-add')) {
         state.rows.push(row());
         render();
         var inputs = root.querySelectorAll('.fc-row[data-i] input[data-r="name"]');
@@ -751,6 +1182,27 @@
       } else if (b.hasAttribute('data-del')) {
         state.rows.splice(+b.closest('[data-i]').getAttribute('data-i'), 1);
         if (!state.rows.length) state.rows.push(row());
+        render();
+      } else if (b.hasAttribute('data-addstep')) {
+        state.steps.push('');
+        render();
+        var steps = root.querySelectorAll('[data-step]');
+        if (steps.length) steps[steps.length - 1].focus();
+      } else if (b.hasAttribute('data-delstep')) {
+        state.steps.splice(+b.closest('[data-s]').getAttribute('data-s'), 1);
+        render();
+      } else if (b.hasAttribute('data-lock')) {
+        // Van Auto naar Eigen: begin met de uitgerekende prijs, dan hoef je alleen bij te stellen.
+        if (state.lock === 'auto') {
+          var d = compute();
+          state.lock = 'own';
+          if (d.autoIn != null) state.own = dec2(d.autoIn);
+        } else state.lock = 'auto';
+        render();
+        if (state.lock === 'own') root.querySelector('[data-k="own"]').focus();
+      } else if (b.hasAttribute('data-pick')) {
+        state.lock = 'own';
+        state.own = dec2(+b.getAttribute('data-pick'));
         render();
       } else if (b.hasAttribute('data-reset')) {
         state = blank();
@@ -763,9 +1215,11 @@
         state = blank();
         state.dish = ex[0];
         state.portions = '1';
-        state.menu = dec('17,89');
+        state.vat = '9';
+        state.lock = 'own';
+        state.own = dec('19,50');
         state.rows = EXAMPLE_ROWS.map(function (v, i) {
-          return row([ex[1][i], dec(v[0]), v[1], dec(v[2]), v[3], dec(v[4])]);
+          return row([ex[1][i], dec(v[0]), v[1], dec(v[2]), '1', v[3], v[4] === '100' ? '' : String(100 - num(v[4]))]);
         });
         render();
         root.querySelector('[data-note]').textContent = t.exampleNote;
