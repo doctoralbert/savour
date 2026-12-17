@@ -6,7 +6,7 @@
 // Over Savour: CLAUDE.md, js/features/import-apps.js (.paprikarecipes, foto gaat mee) en js/features/pro.js (gratis tot 100).
 
 const KEY = 'en/blog/paprika-alternative';
-const shot = (name, lang, alt, caption) => ({ shot: `/assets/app/${name}-${lang}.jpg`, wide: true, alt, caption });
+const shot = (name, lang, alt, caption) => ({ shot: `/assets/app/${name}-${lang}.jpg`, alt, caption });
 
 export const PAPRIKA_POST = {
   id: 'paprika',
@@ -32,7 +32,12 @@ export const PAPRIKA_POST = {
       [
         'Reden 1: je kookt met een brigade',
         'In Paprika deel je met je gezin. In een restaurant deel je met koks, hulpkrachten en een sous-chef, en die mogen niet allemaal hetzelfde. In Savour maak je een keukenteam met rollen: een sous-chef voegt recepten toe en past ze aan, een kok kijkt mee, rekent om en print. Pas jij de saus aan, dan ziet iedereen meteen de nieuwe versie. Niemand past per ongeluk jouw recept aan.',
-        shot('brigade', 'nl', 'Een keukenteam in Savour met de recepten van de zaak', 'Eén versie van elk recept, voor de hele brigade.')
+        shot(
+          'brigade',
+          'nl',
+          'Een keukenteam in Savour met de recepten van de zaak',
+          'Eén versie van elk recept, voor de hele brigade.'
+        )
       ],
       [
         'Reden 2: je rekent in couverts, niet in porties',
@@ -54,7 +59,11 @@ export const PAPRIKA_POST = {
           rows: [
             ['Gemaakt voor', 'de thuiskok', 'de chef en de brigade'],
             ['Gratis', 'tot 50 recepten, zonder synchroniseren', 'tot 100 recepten, op al je apparaten'],
-            ['Betaald', 'Premium, als abonnement (prijs verschilt per land)', 'Pro: €2,99 per maand, €8,49 per 3 maanden of €29,99 per jaar'],
+            [
+              'Betaald',
+              'Premium, als abonnement (prijs verschilt per land)',
+              'Pro: €2,99 per maand, €8,49 per 3 maanden of €29,99 per jaar'
+            ],
             ['Samenwerken', 'gezinsaccount en kookboeken delen (Premium)', 'keukenteams met rollen'],
             ['Omrekenen', 'ja', 'op couverts, stuks, gewicht of wat je nog hebt'],
             ['Allergenen per recept', 'niet genoemd op hun site', 'de 14 allergenen (Pro)'],
@@ -75,10 +84,22 @@ export const PAPRIKA_POST = {
         'Het duurt meestal een paar minuten. De stappen hieronder zijn die op een iPhone of iPad; op een computer kan het menu iets anders heten.',
         {
           steps: [
-            ['Exporteer in Paprika', 'Ga naar Settings en kies Export Recipes. Kies alle kookboeken en als formaat Paprika Recipe Format. Je krijgt een bestand dat eindigt op .paprikarecipes.'],
-            ['Maak een account in Savour', 'Gratis, zonder betaalgegevens. Nieuwe accounts krijgen 7 dagen Savour Pro.'],
-            ['Kies het bestand', 'Klik op Recept toevoegen en kies het bestand. Naam, ingrediënten, bereiding, opbrengst, notities en foto gaan mee.'],
-            ['Controleer en bewaar', 'Je ziet de recepten voordat ze worden opgeslagen. Daarna deel je ze in mappen in.']
+            [
+              'Exporteer in Paprika',
+              'Ga naar Settings en kies Export Recipes. Kies alle kookboeken en als formaat Paprika Recipe Format. Je krijgt een bestand dat eindigt op .paprikarecipes.'
+            ],
+            [
+              'Maak een account in Savour',
+              'Gratis, zonder betaalgegevens. Nieuwe accounts krijgen 7 dagen Savour Pro.'
+            ],
+            [
+              'Kies het bestand',
+              'Klik op Recept toevoegen en kies het bestand. Naam, ingrediënten, bereiding, opbrengst, notities en foto gaan mee.'
+            ],
+            [
+              'Controleer en bewaar',
+              'Je ziet de recepten voordat ze worden opgeslagen. Daarna deel je ze in mappen in.'
+            ]
           ]
         },
         {
@@ -93,15 +114,28 @@ export const PAPRIKA_POST = {
         'Meer lezen? In de handleiding staat [overstappen vanuit Paprika](/handleiding-overstappen-naar-savour#import-paprika) stap voor stap.',
         {
           faq: [
-            ['Gaan mijn foto’s mee?', 'Ja. De foto van een recept zit in het exportbestand van Paprika en komt mee, net als de notities en de opbrengst.'],
-            ['Verandert Savour iets aan mijn recepten?', 'Savour verzint niets en vertaalt je recepten niet. Het kan de opmaak netter zetten, zoals een los stapnummer vooraan weghalen. Je controleert alles zelf.'],
-            ['Moet mijn hele team betalen?', 'Nee. Meekijken, omrekenen en printen in een keukenteam is gratis. Wie een team maakt of recepten toevoegt en aanpast, heeft Savour Pro nodig.'],
-            ['Wat als ik terug wil of stop met Pro?', 'Je recepten blijven van jou. Een back-up downloaden kan altijd. Stop je met Pro, dan blijft alles bewaard; de eerste 100 recepten blijven open en de rest gaat weer open als je Pro hebt.']
+            [
+              'Gaan mijn foto’s mee?',
+              'Ja. De foto van een recept zit in het exportbestand van Paprika en komt mee, net als de notities en de opbrengst.'
+            ],
+            [
+              'Verandert Savour iets aan mijn recepten?',
+              'Savour verzint niets en vertaalt je recepten niet. Het kan de opmaak netter zetten, zoals een los stapnummer vooraan weghalen. Je controleert alles zelf.'
+            ],
+            [
+              'Moet mijn hele team betalen?',
+              'Nee. Meekijken, omrekenen en printen in een keukenteam is gratis. Wie een team maakt of recepten toevoegt en aanpast, heeft Savour Pro nodig.'
+            ],
+            [
+              'Wat als ik terug wil of stop met Pro?',
+              'Je recepten blijven van jou. Een back-up downloaden kan altijd. Stop je met Pro, dan blijft alles bewaard; de eerste 100 recepten blijven open en de rest gaat weer open als je Pro hebt.'
+            ]
           ]
         }
       ]
     ],
-    outro: 'Twijfel je? Zet tien recepten over die je deze week kookt en gebruik ze een paar dagen in de keuken. Dan weet je genoeg.'
+    outro:
+      'Twijfel je? Zet tien recepten over die je deze week kookt en gebruik ze een paar dagen in de keuken. Dan weet je genoeg.'
   },
   en: {
     slug: 'en/blog/paprika-alternative',
@@ -122,7 +156,12 @@ export const PAPRIKA_POST = {
       [
         'Reason 1: you cook with a brigade',
         'In Paprika you share with your family. In a restaurant you share with cooks, helpers and a sous-chef, and they should not all be able to do the same. In Savour you create a kitchen team with roles: a sous-chef adds and edits recipes, a cook looks them up, scales and prints. Change the sauce and everyone sees the new version right away. Nobody changes your recipe by accident.',
-        shot('brigade', 'en', 'A kitchen team in Savour with the recipes of the business', 'One version of every recipe, for the whole brigade.')
+        shot(
+          'brigade',
+          'en',
+          'A kitchen team in Savour with the recipes of the business',
+          'One version of every recipe, for the whole brigade.'
+        )
       ],
       [
         'Reason 2: you count in covers, not servings',
@@ -144,7 +183,11 @@ export const PAPRIKA_POST = {
           rows: [
             ['Made for', 'the home cook', 'the chef and the brigade'],
             ['Free', 'up to 50 recipes, without syncing', 'up to 100 recipes, on all your devices'],
-            ['Paid', 'Premium, as a subscription (price varies by region)', 'Pro: €2.99 a month, €8.49 per 3 months or €29.99 a year'],
+            [
+              'Paid',
+              'Premium, as a subscription (price varies by region)',
+              'Pro: €2.99 a month, €8.49 per 3 months or €29.99 a year'
+            ],
             ['Working together', 'family account and cookbook sharing (Premium)', 'kitchen teams with roles'],
             ['Scaling', 'yes', 'by covers, pieces, weight or what you have left'],
             ['Allergens per recipe', 'not mentioned on their site', 'the 14 allergens (Pro)'],
@@ -165,9 +208,15 @@ export const PAPRIKA_POST = {
         'It usually takes a few minutes. These are the steps on an iPhone or iPad; on a computer the menu may be named slightly differently.',
         {
           steps: [
-            ['Export in Paprika', 'Go to Settings and choose Export Recipes. Choose all cookbooks, and Paprika Recipe Format as the format. You get a file ending in .paprikarecipes.'],
+            [
+              'Export in Paprika',
+              'Go to Settings and choose Export Recipes. Choose all cookbooks, and Paprika Recipe Format as the format. You get a file ending in .paprikarecipes.'
+            ],
             ['Create an account in Savour', 'Free, no payment details. New accounts get 7 days of Savour Pro.'],
-            ['Pick the file', 'Click Add recipe and choose the file. Name, ingredients, method, yield, notes and photo come along.'],
+            [
+              'Pick the file',
+              'Click Add recipe and choose the file. Name, ingredients, method, yield, notes and photo come along.'
+            ],
             ['Check and save', 'You see the recipes before they are saved. After that you sort them into folders.']
           ]
         },
@@ -183,15 +232,28 @@ export const PAPRIKA_POST = {
         'Want to read more? The guide explains [moving from Paprika](/en/guide-moving-to-savour#import-paprika) step by step.',
         {
           faq: [
-            ['Do my photos come along?', 'Yes. The photo of a recipe is in Paprika’s export file and comes along, as do the notes and the yield.'],
-            ['Does Savour change anything in my recipes?', 'Savour invents nothing and does not translate your recipes. It may tidy the layout, such as removing a loose step number at the start. You check everything yourself.'],
-            ['Does my whole team have to pay?', 'No. Reading, scaling and printing in a kitchen team is free. Whoever creates a team, or adds and edits recipes, needs Savour Pro.'],
-            ['What if I want to go back, or stop Pro?', 'Your recipes stay yours. You can always download a backup. If you stop Pro, everything is kept; the first 100 recipes stay open and the rest open again when you have Pro.']
+            [
+              'Do my photos come along?',
+              'Yes. The photo of a recipe is in Paprika’s export file and comes along, as do the notes and the yield.'
+            ],
+            [
+              'Does Savour change anything in my recipes?',
+              'Savour invents nothing and does not translate your recipes. It may tidy the layout, such as removing a loose step number at the start. You check everything yourself.'
+            ],
+            [
+              'Does my whole team have to pay?',
+              'No. Reading, scaling and printing in a kitchen team is free. Whoever creates a team, or adds and edits recipes, needs Savour Pro.'
+            ],
+            [
+              'What if I want to go back, or stop Pro?',
+              'Your recipes stay yours. You can always download a backup. If you stop Pro, everything is kept; the first 100 recipes stay open and the rest open again when you have Pro.'
+            ]
           ]
         }
       ]
     ],
-    outro: 'Not sure? Move ten recipes you are cooking this week and use them in the kitchen for a few days. Then you will know enough.'
+    outro:
+      'Not sure? Move ten recipes you are cooking this week and use them in the kitchen for a few days. Then you will know enough.'
   }
 };
 
@@ -215,7 +277,12 @@ export const PAPRIKA_POST_DE = {
       [
         'Grund 1: Du kochst mit einer Brigade',
         'In Paprika teilst du mit deiner Familie. Im Restaurant teilst du mit Köchen, Aushilfen und einem Sous-Chef, und nicht alle sollen dasselbe dürfen. In Savour erstellst du ein Küchenteam mit Rollen: Ein Sous-Chef fügt Rezepte hinzu und ändert sie, ein Koch liest mit, rechnet um und druckt. Änderst du die Sauce, sehen alle sofort die neue Version. Niemand ändert aus Versehen dein Rezept.',
-        shot('brigade', 'de', 'Ein Küchenteam in Savour mit den Rezepten des Betriebs', 'Eine Version von jedem Rezept, für die ganze Brigade.')
+        shot(
+          'brigade',
+          'de',
+          'Ein Küchenteam in Savour mit den Rezepten des Betriebs',
+          'Eine Version von jedem Rezept, für die ganze Brigade.'
+        )
       ],
       [
         'Grund 2: Du rechnest in Gedecken, nicht in Portionen',
@@ -237,7 +304,11 @@ export const PAPRIKA_POST_DE = {
           rows: [
             ['Gemacht für', 'den Hobbykoch', 'den Küchenchef und die Brigade'],
             ['Kostenlos', 'bis 50 Rezepte, ohne Synchronisieren', 'bis 100 Rezepte, auf allen Geräten'],
-            ['Kostenpflichtig', 'Premium, als Abo (Preis je nach Region)', 'Pro: 2,99 € im Monat, 8,49 € alle 3 Monate oder 29,99 € im Jahr'],
+            [
+              'Kostenpflichtig',
+              'Premium, als Abo (Preis je nach Region)',
+              'Pro: 2,99 € im Monat, 8,49 € alle 3 Monate oder 29,99 € im Jahr'
+            ],
             ['Zusammenarbeiten', 'Familienkonto und Kochbücher teilen (Premium)', 'Küchenteams mit Rollen'],
             ['Umrechnen', 'ja', 'nach Gedecken, Stück, Gewicht oder Restmenge'],
             ['Allergene pro Rezept', 'auf der Website nicht erwähnt', 'die 14 Allergene (Pro)'],
@@ -258,10 +329,19 @@ export const PAPRIKA_POST_DE = {
         'Das dauert meistens ein paar Minuten. Die Schritte gelten für iPhone und iPad; am Computer kann das Menü etwas anders heißen.',
         {
           steps: [
-            ['In Paprika exportieren', 'Öffne die Einstellungen (Settings) und wähle Export Recipes. Nimm alle Kochbücher und als Format Paprika Recipe Format. Du bekommst eine Datei mit der Endung .paprikarecipes.'],
+            [
+              'In Paprika exportieren',
+              'Öffne die Einstellungen (Settings) und wähle Export Recipes. Nimm alle Kochbücher und als Format Paprika Recipe Format. Du bekommst eine Datei mit der Endung .paprikarecipes.'
+            ],
             ['Konto in Savour erstellen', 'Kostenlos, ohne Zahlungsdaten. Neue Konten bekommen 7 Tage Savour Pro.'],
-            ['Datei wählen', 'Klicke auf Rezept hinzufügen und wähle die Datei. Name, Zutaten, Zubereitung, Ausbeute, Notizen und Foto kommen mit.'],
-            ['Prüfen und speichern', 'Du siehst die Rezepte, bevor sie gespeichert werden. Danach sortierst du sie in Ordner.']
+            [
+              'Datei wählen',
+              'Klicke auf Rezept hinzufügen und wähle die Datei. Name, Zutaten, Zubereitung, Ausbeute, Notizen und Foto kommen mit.'
+            ],
+            [
+              'Prüfen und speichern',
+              'Du siehst die Rezepte, bevor sie gespeichert werden. Danach sortierst du sie in Ordner.'
+            ]
           ]
         },
         {
@@ -276,15 +356,28 @@ export const PAPRIKA_POST_DE = {
         'Mehr dazu? Im Handbuch steht der [Umstieg von Paprika](/de/handbuch-umstieg-auf-savour#import-paprika) Schritt für Schritt.',
         {
           faq: [
-            ['Kommen meine Fotos mit?', 'Ja. Das Foto eines Rezepts steckt in der Exportdatei von Paprika und kommt mit, ebenso die Notizen und die Ausbeute.'],
-            ['Ändert Savour etwas an meinen Rezepten?', 'Savour erfindet nichts und übersetzt deine Rezepte nicht. Es kann die Darstellung aufräumen, zum Beispiel eine lose Schrittnummer am Anfang entfernen. Du prüfst alles selbst.'],
-            ['Muss mein ganzes Team zahlen?', 'Nein. Mitlesen, umrechnen und drucken im Küchenteam ist kostenlos. Wer ein Team erstellt oder Rezepte hinzufügt und ändert, braucht Savour Pro.'],
-            ['Und wenn ich zurück will oder Pro beende?', 'Deine Rezepte bleiben deine. Eine Sicherung kannst du immer herunterladen. Beendest du Pro, bleibt alles gespeichert; die ersten 100 Rezepte bleiben offen, der Rest öffnet sich wieder, sobald du Pro hast.']
+            [
+              'Kommen meine Fotos mit?',
+              'Ja. Das Foto eines Rezepts steckt in der Exportdatei von Paprika und kommt mit, ebenso die Notizen und die Ausbeute.'
+            ],
+            [
+              'Ändert Savour etwas an meinen Rezepten?',
+              'Savour erfindet nichts und übersetzt deine Rezepte nicht. Es kann die Darstellung aufräumen, zum Beispiel eine lose Schrittnummer am Anfang entfernen. Du prüfst alles selbst.'
+            ],
+            [
+              'Muss mein ganzes Team zahlen?',
+              'Nein. Mitlesen, umrechnen und drucken im Küchenteam ist kostenlos. Wer ein Team erstellt oder Rezepte hinzufügt und ändert, braucht Savour Pro.'
+            ],
+            [
+              'Und wenn ich zurück will oder Pro beende?',
+              'Deine Rezepte bleiben deine. Eine Sicherung kannst du immer herunterladen. Beendest du Pro, bleibt alles gespeichert; die ersten 100 Rezepte bleiben offen, der Rest öffnet sich wieder, sobald du Pro hast.'
+            ]
           ]
         }
       ]
     ],
-    outro: 'Unsicher? Nimm zehn Rezepte mit, die du diese Woche kochst, und nutze sie ein paar Tage in der Küche. Dann weißt du genug.'
+    outro:
+      'Unsicher? Nimm zehn Rezepte mit, die du diese Woche kochst, und nutze sie ein paar Tage in der Küche. Dann weißt du genug.'
   }
 };
 
@@ -308,7 +401,12 @@ export const PAPRIKA_POST_ES = {
       [
         'Razón 1: cocinas con una brigada',
         'En Paprika compartes con tu familia. En un restaurante compartes con cocineros, ayudantes y un sous-chef, y no todos deben poder hacer lo mismo. En Savour creas un equipo de cocina con roles: un sous-chef añade y edita recetas, un cocinero las consulta, las escala y las imprime. Cambias la salsa y todos ven la versión nueva al instante. Nadie modifica tu receta por error.',
-        shot('brigade', 'es', 'Un equipo de cocina en Savour con las recetas del negocio', 'Una sola versión de cada receta, para toda la brigada.')
+        shot(
+          'brigade',
+          'es',
+          'Un equipo de cocina en Savour con las recetas del negocio',
+          'Una sola versión de cada receta, para toda la brigada.'
+        )
       ],
       [
         'Razón 2: cuentas en cubiertos, no en raciones',
@@ -330,8 +428,16 @@ export const PAPRIKA_POST_ES = {
           rows: [
             ['Hecha para', 'el cocinero de casa', 'el chef y la brigada'],
             ['Gratis', 'hasta 50 recetas, sin sincronizar', 'hasta 100 recetas, en todos tus dispositivos'],
-            ['De pago', 'Premium, como suscripción (el precio varía según la región)', 'Pro: 2,99 € al mes, 8,49 € cada 3 meses o 29,99 € al año'],
-            ['Trabajar juntos', 'cuenta familiar y compartir libros de recetas (Premium)', 'equipos de cocina con roles'],
+            [
+              'De pago',
+              'Premium, como suscripción (el precio varía según la región)',
+              'Pro: 2,99 € al mes, 8,49 € cada 3 meses o 29,99 € al año'
+            ],
+            [
+              'Trabajar juntos',
+              'cuenta familiar y compartir libros de recetas (Premium)',
+              'equipos de cocina con roles'
+            ],
             ['Escalar', 'sí', 'por cubiertos, piezas, peso o lo que te queda'],
             ['Alérgenos por receta', 'no se menciona en su web', 'los 14 alérgenos (Pro)'],
             ['Recetas desde una foto', 'sí (Premium)', 'sí, también notas a mano (Pro)'],
@@ -351,9 +457,15 @@ export const PAPRIKA_POST_ES = {
         'Suele llevar unos minutos. Estos son los pasos en un iPhone o iPad; en el ordenador el menú puede llamarse de otra forma.',
         {
           steps: [
-            ['Exporta en Paprika', 'Ve a los ajustes (Settings) y elige Export Recipes. Elige todos los libros de recetas y el formato Paprika Recipe Format. Obtienes un archivo que termina en .paprikarecipes.'],
+            [
+              'Exporta en Paprika',
+              'Ve a los ajustes (Settings) y elige Export Recipes. Elige todos los libros de recetas y el formato Paprika Recipe Format. Obtienes un archivo que termina en .paprikarecipes.'
+            ],
             ['Crea una cuenta en Savour', 'Gratis, sin datos de pago. Las cuentas nuevas tienen 7 días de Savour Pro.'],
-            ['Elige el archivo', 'Haz clic en Añadir receta y elige el archivo. Nombre, ingredientes, elaboración, rendimiento, notas y foto se vienen contigo.'],
+            [
+              'Elige el archivo',
+              'Haz clic en Añadir receta y elige el archivo. Nombre, ingredientes, elaboración, rendimiento, notas y foto se vienen contigo.'
+            ],
             ['Revisa y guarda', 'Ves las recetas antes de que se guarden. Después las ordenas en carpetas.']
           ]
         },
@@ -369,15 +481,28 @@ export const PAPRIKA_POST_ES = {
         '¿Quieres saber más? En el manual está explicado paso a paso cómo [cambiar desde Paprika](/es/manual-cambiar-a-savour#import-paprika).',
         {
           faq: [
-            ['¿Se vienen mis fotos?', 'Sí. La foto de una receta está en el archivo de exportación de Paprika y se viene contigo, igual que las notas y el rendimiento.'],
-            ['¿Savour cambia algo de mis recetas?', 'Savour no se inventa nada ni traduce tus recetas. Puede ordenar el formato, como quitar un número de paso suelto al principio. Tú lo revisas todo.'],
-            ['¿Tiene que pagar todo mi equipo?', 'No. Consultar, escalar e imprimir en un equipo de cocina es gratis. Quien crea un equipo, o añade y edita recetas, necesita Savour Pro.'],
-            ['¿Y si quiero volver o dejo Pro?', 'Tus recetas siguen siendo tuyas. Siempre puedes descargar una copia de seguridad. Si dejas Pro, todo queda guardado; las primeras 100 recetas siguen abiertas y el resto se abre de nuevo cuando tengas Pro.']
+            [
+              '¿Se vienen mis fotos?',
+              'Sí. La foto de una receta está en el archivo de exportación de Paprika y se viene contigo, igual que las notas y el rendimiento.'
+            ],
+            [
+              '¿Savour cambia algo de mis recetas?',
+              'Savour no se inventa nada ni traduce tus recetas. Puede ordenar el formato, como quitar un número de paso suelto al principio. Tú lo revisas todo.'
+            ],
+            [
+              '¿Tiene que pagar todo mi equipo?',
+              'No. Consultar, escalar e imprimir en un equipo de cocina es gratis. Quien crea un equipo, o añade y edita recetas, necesita Savour Pro.'
+            ],
+            [
+              '¿Y si quiero volver o dejo Pro?',
+              'Tus recetas siguen siendo tuyas. Siempre puedes descargar una copia de seguridad. Si dejas Pro, todo queda guardado; las primeras 100 recetas siguen abiertas y el resto se abre de nuevo cuando tengas Pro.'
+            ]
           ]
         }
       ]
     ],
-    outro: '¿Dudas? Pasa diez recetas que cocines esta semana y úsalas unos días en la cocina. Con eso ya sabrás lo suficiente.'
+    outro:
+      '¿Dudas? Pasa diez recetas que cocines esta semana y úsalas unos días en la cocina. Con eso ya sabrás lo suficiente.'
   }
 };
 
@@ -401,7 +526,12 @@ export const PAPRIKA_POST_FR = {
       [
         'Raison 1 : tu cuisines avec une brigade',
         'Dans Paprika, tu partages avec ta famille. Dans un restaurant, tu partages avec des cuisiniers, des extras et un sous-chef, et tous ne doivent pas pouvoir faire la même chose. Dans Savour, tu crées une équipe de cuisine avec des rôles : un sous-chef ajoute et modifie des recettes, un cuisinier les consulte, les convertit et les imprime. Tu changes la sauce, et tout le monde voit aussitôt la nouvelle version. Personne ne modifie ta recette par erreur.',
-        shot('brigade', 'fr', 'Une équipe de cuisine dans Savour avec les recettes de la maison', 'Une seule version de chaque recette, pour toute la brigade.')
+        shot(
+          'brigade',
+          'fr',
+          'Une équipe de cuisine dans Savour avec les recettes de la maison',
+          'Une seule version de chaque recette, pour toute la brigade.'
+        )
       ],
       [
         'Raison 2 : tu comptes en couverts, pas en portions',
@@ -423,14 +553,26 @@ export const PAPRIKA_POST_FR = {
           rows: [
             ['Fait pour', 'le cuisinier amateur', 'le chef et la brigade'],
             ['Gratuit', 'jusqu’à 50 recettes, sans synchronisation', 'jusqu’à 100 recettes, sur tous tes appareils'],
-            ['Payant', 'Premium, en abonnement (prix variable selon la région)', 'Pro : 2,99 € par mois, 8,49 € par 3 mois ou 29,99 € par an'],
-            ['Travailler ensemble', 'compte famille et partage de livres de recettes (Premium)', 'équipes de cuisine avec des rôles'],
+            [
+              'Payant',
+              'Premium, en abonnement (prix variable selon la région)',
+              'Pro : 2,99 € par mois, 8,49 € par 3 mois ou 29,99 € par an'
+            ],
+            [
+              'Travailler ensemble',
+              'compte famille et partage de livres de recettes (Premium)',
+              'équipes de cuisine avec des rôles'
+            ],
             ['Conversion', 'oui', 'par couverts, pièces, poids ou selon ce qu’il reste'],
             ['Allergènes par recette', 'pas mentionné sur leur site', 'les 14 allergènes (Pro)'],
             ['Recettes depuis une photo', 'oui (Premium)', 'oui, notes manuscrites comprises (Pro)'],
             ['Listes MEP', 'pas mentionné sur leur site', 'oui, à créer avec Pro, à cocher avec toute l’équipe'],
             ['Menus, courses et garde-manger', 'oui', 'non'],
-            ['Fonctionne sur', 'iPhone, iPad, Mac, Android et Windows', 'tout navigateur, et en app sur téléphone et tablette']
+            [
+              'Fonctionne sur',
+              'iPhone, iPad, Mac, Android et Windows',
+              'tout navigateur, et en app sur téléphone et tablette'
+            ]
           ],
           note: 'Vérifié en décembre 2026, sur paprikaapp.com et dans Savour.'
         }
@@ -444,10 +586,22 @@ export const PAPRIKA_POST_FR = {
         'Cela prend en général quelques minutes. Voici les étapes sur iPhone ou iPad ; sur ordinateur, le menu peut porter un autre nom.',
         {
           steps: [
-            ['Exporte dans Paprika', 'Va dans les réglages (Settings) et choisis Export Recipes. Prends tous les livres de recettes et le format Paprika Recipe Format. Tu obtiens un fichier qui se termine par .paprikarecipes.'],
-            ['Crée un compte Savour', 'Gratuit, sans données de paiement. Les nouveaux comptes ont 7 jours de Savour Pro.'],
-            ['Choisis le fichier', 'Clique sur Ajouter une recette et choisis le fichier. Le nom, les ingrédients, la préparation, le rendement, les notes et la photo suivent.'],
-            ['Vérifie et enregistre', 'Tu vois les recettes avant qu’elles soient enregistrées. Ensuite, tu les classes dans des dossiers.']
+            [
+              'Exporte dans Paprika',
+              'Va dans les réglages (Settings) et choisis Export Recipes. Prends tous les livres de recettes et le format Paprika Recipe Format. Tu obtiens un fichier qui se termine par .paprikarecipes.'
+            ],
+            [
+              'Crée un compte Savour',
+              'Gratuit, sans données de paiement. Les nouveaux comptes ont 7 jours de Savour Pro.'
+            ],
+            [
+              'Choisis le fichier',
+              'Clique sur Ajouter une recette et choisis le fichier. Le nom, les ingrédients, la préparation, le rendement, les notes et la photo suivent.'
+            ],
+            [
+              'Vérifie et enregistre',
+              'Tu vois les recettes avant qu’elles soient enregistrées. Ensuite, tu les classes dans des dossiers.'
+            ]
           ]
         },
         {
@@ -462,14 +616,27 @@ export const PAPRIKA_POST_FR = {
         'Envie d’en savoir plus ? Le manuel explique pas à pas comment [passer de Paprika à Savour](/fr/manuel-passer-a-savour#import-paprika).',
         {
           faq: [
-            ['Mes photos suivent-elles ?', 'Oui. La photo d’une recette se trouve dans le fichier d’export de Paprika et suit, tout comme les notes et le rendement.'],
-            ['Savour modifie-t-il mes recettes ?', 'Savour n’invente rien et ne traduit pas tes recettes. Il peut nettoyer la mise en page, par exemple enlever un numéro d’étape isolé au début. Tu vérifies tout toi-même.'],
-            ['Toute mon équipe doit-elle payer ?', 'Non. Consulter, convertir et imprimer dans une équipe de cuisine est gratuit. Pour créer une équipe, ou ajouter et modifier des recettes, il faut Savour Pro.'],
-            ['Et si je veux revenir ou arrêter Pro ?', 'Tes recettes restent à toi. Tu peux toujours télécharger une sauvegarde. Si tu arrêtes Pro, tout est conservé ; les 100 premières recettes restent ouvertes et les autres se rouvrent quand tu as Pro.']
+            [
+              'Mes photos suivent-elles ?',
+              'Oui. La photo d’une recette se trouve dans le fichier d’export de Paprika et suit, tout comme les notes et le rendement.'
+            ],
+            [
+              'Savour modifie-t-il mes recettes ?',
+              'Savour n’invente rien et ne traduit pas tes recettes. Il peut nettoyer la mise en page, par exemple enlever un numéro d’étape isolé au début. Tu vérifies tout toi-même.'
+            ],
+            [
+              'Toute mon équipe doit-elle payer ?',
+              'Non. Consulter, convertir et imprimer dans une équipe de cuisine est gratuit. Pour créer une équipe, ou ajouter et modifier des recettes, il faut Savour Pro.'
+            ],
+            [
+              'Et si je veux revenir ou arrêter Pro ?',
+              'Tes recettes restent à toi. Tu peux toujours télécharger une sauvegarde. Si tu arrêtes Pro, tout est conservé ; les 100 premières recettes restent ouvertes et les autres se rouvrent quand tu as Pro.'
+            ]
           ]
         }
       ]
     ],
-    outro: 'Tu hésites ? Transfère dix recettes que tu cuisines cette semaine et utilise-les quelques jours en cuisine. Tu en sauras assez.'
+    outro:
+      'Tu hésites ? Transfère dix recettes que tu cuisines cette semaine et utilise-les quelques jours en cuisine. Tu en sauras assez.'
   }
 };
