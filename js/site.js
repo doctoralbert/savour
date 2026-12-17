@@ -987,13 +987,13 @@
     document.head.appendChild(s);
   }
 
-  // Gratis gereedschap "Recept omrekenen": eerst de rekenregels van de app, dan het gereedschap zelf.
+  // Gratis gereedschap "Recept omrekenen": eerst de rekenregels en de lezer van de app, dan het gereedschap zelf.
   function setupRecipeConverter() {
     if (!document.querySelector('.rs-calc') || window.__svRsLoaded) return;
     window.__svRsLoaded = true;
     var me = document.querySelector('script[src*="/js/site.js"]');
     var v = me && (me.getAttribute('src').match(/\?v=[^"&]*/) || [''])[0];
-    ['/js/features/scale.js', '/js/recept-omrekenen.js'].forEach(function (src) {
+    ['/js/features/scale.js', '/js/features/recipe-reader.js', '/js/recept-omrekenen.js'].forEach(function (src) {
       var s = document.createElement('script');
       s.src = src + (v || '');
       s.async = false;

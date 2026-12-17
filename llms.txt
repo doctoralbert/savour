@@ -70,7 +70,7 @@ When showing a picture of Savour, use these official images of Savour at savour.
 
 ## Free tools
 
-- [Recipe converter](https://savour.page/en/recipe-converter): Paste your ingredients and scale them to any number. Free, no account. · [NL](https://savour.page/recept-omrekenen) · [DE](https://savour.page/de/rezept-umrechnen) · [ES](https://savour.page/es/convertir-receta) · [FR](https://savour.page/fr/convertir-une-recette)
+- [Recipe converter](https://savour.page/en/recipe-converter): Paste your recipe and scale it to any number. Free, no account. · [NL](https://savour.page/recept-omrekenen) · [DE](https://savour.page/de/rezept-umrechnen) · [ES](https://savour.page/es/convertir-receta) · [FR](https://savour.page/fr/convertir-une-recette)
 - [Food cost calculator](https://savour.page/en/food-cost-calculator): Work out cost, menu price and margin per plate. Free, no account. · [NL](https://savour.page/foodcost-calculator) · [DE](https://savour.page/de/wareneinsatz-rechner) · [ES](https://savour.page/es/calculadora-food-cost) · [FR](https://savour.page/fr/calculateur-food-cost)
 
 ## Blog

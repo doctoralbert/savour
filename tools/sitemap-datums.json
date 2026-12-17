@@ -1,23 +1,23 @@
 {
  "https://savour.page/": {
-  "hash": "b4348c2826c552eb",
-  "date": "2026-12-14"
+  "hash": "a6b689afcba24b5e",
+  "date": "2026-12-17"
  },
  "https://savour.page/en": {
-  "hash": "a0264af47c0172bb",
-  "date": "2026-12-14"
+  "hash": "f69d63dadd3d229a",
+  "date": "2026-12-17"
  },
  "https://savour.page/de": {
-  "hash": "5ac154ce8f3101f5",
-  "date": "2026-12-14"
+  "hash": "b68a2864a087ffc3",
+  "date": "2026-12-17"
  },
  "https://savour.page/es": {
-  "hash": "4f3fe82d67c815cd",
-  "date": "2026-12-14"
+  "hash": "b8fb44f438209157",
+  "date": "2026-12-17"
  },
  "https://savour.page/fr": {
-  "hash": "519899e40bd509b2",
-  "date": "2026-12-14"
+  "hash": "e56097becbadd2df",
+  "date": "2026-12-17"
  },
  "https://savour.page/recepten-digitaliseren": {
   "hash": "ae90846550b43cac",
@@ -65,7 +65,7 @@
  },
  "https://savour.page/blog": {
   "hash": "30399fa68f50dafa",
-  "date": "2026-12-14"
+  "date": "2026-12-16"
  },
  "https://savour.page/blog/receptenmap-laten-overzetten": {
   "hash": "0ff89377496c32c5",
@@ -124,8 +124,8 @@
   "date": "2026-12-06"
  },
  "https://savour.page/blog/recepten-opschalen-zonder-fouten": {
-  "hash": "b4384b3b7b9b4226",
-  "date": "2026-12-14"
+  "hash": "b746bec8207f982d",
+  "date": "2026-12-17"
  },
  "https://savour.page/blog/van-word-naar-receptenboek": {
   "hash": "d4e62ae196ad9ba8",
@@ -213,7 +213,7 @@
  },
  "https://savour.page/en/blog": {
   "hash": "ddd28a2abd50c9c0",
-  "date": "2026-12-14"
+  "date": "2026-12-16"
  },
  "https://savour.page/en/blog/have-your-recipe-folder-moved-over": {
   "hash": "b33b75cd3eaaf9e6",
@@ -272,8 +272,8 @@
   "date": "2026-12-06"
  },
  "https://savour.page/en/blog/scaling-recipes-without-errors": {
-  "hash": "d64f7ed18930b7dc",
-  "date": "2026-12-14"
+  "hash": "fcfac0c02fa85e3b",
+  "date": "2026-12-17"
  },
  "https://savour.page/en/blog/from-word-to-recipe-book": {
   "hash": "21b853733d9a5d0e",
@@ -361,7 +361,7 @@
  },
  "https://savour.page/de/blog": {
   "hash": "de76a44dfc62dc4b",
-  "date": "2026-12-14"
+  "date": "2026-12-16"
  },
  "https://savour.page/de/blog/rezeptordner-uebertragen-lassen": {
   "hash": "cc5cb548c3fcdfe7",
@@ -420,8 +420,8 @@
   "date": "2026-12-06"
  },
  "https://savour.page/de/blog/rezepte-hochrechnen-ohne-fehler": {
-  "hash": "236376344f19e5b8",
-  "date": "2026-12-14"
+  "hash": "fe37873805900f12",
+  "date": "2026-12-17"
  },
  "https://savour.page/de/blog/von-word-zum-rezeptbuch": {
   "hash": "7b00ccdf0553faba",
@@ -509,7 +509,7 @@
  },
  "https://savour.page/es/blog": {
   "hash": "fd1988954ee49f4a",
-  "date": "2026-12-14"
+  "date": "2026-12-16"
  },
  "https://savour.page/es/blog/traspasar-tu-recetario": {
   "hash": "ececb27a5631dd38",
@@ -568,8 +568,8 @@
   "date": "2026-12-06"
  },
  "https://savour.page/es/blog/escalar-recetas-sin-errores": {
-  "hash": "4fe8e7c1b5f1b50b",
-  "date": "2026-12-14"
+  "hash": "4b5ad51a8e4a1218",
+  "date": "2026-12-17"
  },
  "https://savour.page/es/blog/de-word-a-recetario": {
   "hash": "2acd33fd5154757b",
@@ -657,7 +657,7 @@
  },
  "https://savour.page/fr/blog": {
   "hash": "f1baee3bb9669c9b",
-  "date": "2026-12-14"
+  "date": "2026-12-16"
  },
  "https://savour.page/fr/blog/transferer-son-classeur-de-recettes": {
   "hash": "7f0098fcc0ea8565",
@@ -716,8 +716,8 @@
   "date": "2026-12-06"
  },
  "https://savour.page/fr/blog/adapter-recettes-sans-erreur": {
-  "hash": "af279aad3fa537a0",
-  "date": "2026-12-14"
+  "hash": "82004777cce3e883",
+  "date": "2026-12-17"
  },
  "https://savour.page/fr/blog/de-word-au-livre-de-recettes": {
   "hash": "77ae1a6b6323f0b3",
@@ -1121,43 +1121,43 @@
  },
  "https://savour.page/blog/pagina-2": {
   "hash": "b791a22a4bedb00b",
-  "date": "2026-12-14"
+  "date": "2026-12-16"
  },
  "https://savour.page/blog/pagina-3": {
   "hash": "9ad1be1966b6414f",
-  "date": "2026-12-14"
+  "date": "2026-12-16"
  },
  "https://savour.page/en/blog/page-2": {
   "hash": "7444c74573f5cc0f",
-  "date": "2026-12-14"
+  "date": "2026-12-16"
  },
  "https://savour.page/en/blog/page-3": {
   "hash": "249ae3ab4f2fa8de",
-  "date": "2026-12-14"
+  "date": "2026-12-16"
  },
  "https://savour.page/de/blog/seite-2": {
   "hash": "3d828c347be6b0eb",
-  "date": "2026-12-14"
+  "date": "2026-12-16"
  },
  "https://savour.page/de/blog/seite-3": {
   "hash": "957ecf47ab8b1cdb",
-  "date": "2026-12-14"
+  "date": "2026-12-16"
  },
  "https://savour.page/es/blog/pagina-2": {
   "hash": "67c8483352eec18e",
-  "date": "2026-12-14"
+  "date": "2026-12-16"
  },
  "https://savour.page/es/blog/pagina-3": {
   "hash": "f9a7ed949faf2081",
-  "date": "2026-12-14"
+  "date": "2026-12-16"
  },
  "https://savour.page/fr/blog/page-2": {
   "hash": "9a4cb8a17a386215",
-  "date": "2026-12-14"
+  "date": "2026-12-16"
  },
  "https://savour.page/fr/blog/page-3": {
   "hash": "a2c8e79e3ceb14a0",
-  "date": "2026-12-14"
+  "date": "2026-12-16"
  },
  "https://savour.page/release-notes-pagina-2": {
   "hash": "870ec6020f7637ea",
@@ -1241,7 +1241,7 @@
  },
  "https://savour.page/blog/pagina-4": {
   "hash": "ccdaee9bf34a6012",
-  "date": "2026-12-14"
+  "date": "2026-12-16"
  },
  "https://savour.page/blog/kosten-en-marges-restaurant": {
   "hash": "5916f1a67b409819",
@@ -1249,7 +1249,7 @@
  },
  "https://savour.page/en/blog/page-4": {
   "hash": "3b8b83f7ecd15294",
-  "date": "2026-12-14"
+  "date": "2026-12-16"
  },
  "https://savour.page/en/blog/restaurant-costs-and-margins": {
   "hash": "dca229b1e34bee21",
@@ -1257,7 +1257,7 @@
  },
  "https://savour.page/de/blog/seite-4": {
   "hash": "e9845f7ff568e448",
-  "date": "2026-12-14"
+  "date": "2026-12-16"
  },
  "https://savour.page/de/blog/kosten-und-margen-restaurant": {
   "hash": "bea9ec2cbae9ed63",
@@ -1265,7 +1265,7 @@
  },
  "https://savour.page/es/blog/pagina-4": {
   "hash": "f3c7590de26897e9",
-  "date": "2026-12-14"
+  "date": "2026-12-16"
  },
  "https://savour.page/es/blog/costes-y-margenes-restaurante": {
   "hash": "3bd6108df9e44ffa",
@@ -1273,7 +1273,7 @@
  },
  "https://savour.page/fr/blog/page-4": {
   "hash": "e613918acbc7fdf6",
-  "date": "2026-12-14"
+  "date": "2026-12-16"
  },
  "https://savour.page/fr/blog/couts-et-marges-restaurant": {
   "hash": "2c3b8d416497bbd1",
@@ -1469,7 +1469,7 @@
  },
  "https://savour.page/blog/pagina-5": {
   "hash": "a6e1912422eb72fd",
-  "date": "2026-12-14"
+  "date": "2026-12-16"
  },
  "https://savour.page/blog/savour-voor-cateraars": {
   "hash": "f2fa3d36a4808445",
@@ -1489,7 +1489,7 @@
  },
  "https://savour.page/en/blog/page-5": {
   "hash": "3861e36f33c8a992",
-  "date": "2026-12-14"
+  "date": "2026-12-16"
  },
  "https://savour.page/en/blog/savour-for-caterers": {
   "hash": "4f5a5847000895e3",
@@ -1509,7 +1509,7 @@
  },
  "https://savour.page/de/blog/seite-5": {
   "hash": "f47cdc2996a82094",
-  "date": "2026-12-14"
+  "date": "2026-12-16"
  },
  "https://savour.page/de/blog/savour-fuer-caterer": {
   "hash": "8d237a37aa3bc484",
@@ -1529,7 +1529,7 @@
  },
  "https://savour.page/es/blog/pagina-5": {
   "hash": "bb2807542bfd9350",
-  "date": "2026-12-14"
+  "date": "2026-12-16"
  },
  "https://savour.page/es/blog/savour-para-catering": {
   "hash": "66231d3a292676bb",
@@ -1549,7 +1549,7 @@
  },
  "https://savour.page/fr/blog/page-5": {
   "hash": "62731e27144aa6e0",
-  "date": "2026-12-14"
+  "date": "2026-12-16"
  },
  "https://savour.page/fr/blog/savour-pour-traiteurs": {
   "hash": "85d0bebd8bcac8d9",
@@ -1724,83 +1724,83 @@
   "date": "2026-12-14"
  },
  "https://savour.page/recept-omrekenen": {
-  "hash": "d08e20aa48af595e",
-  "date": "2026-12-14"
+  "hash": "f54ab2c979f57ef0",
+  "date": "2026-12-17"
  },
  "https://savour.page/foodcost-calculator": {
   "hash": "46803c1d36e162bc",
   "date": "2026-12-14"
  },
  "https://savour.page/en/recipe-converter": {
-  "hash": "7cab7890644e49fe",
-  "date": "2026-12-14"
+  "hash": "bdc5a74d93bb26c6",
+  "date": "2026-12-17"
  },
  "https://savour.page/en/food-cost-calculator": {
   "hash": "66ea01657caf5bbb",
   "date": "2026-12-14"
  },
  "https://savour.page/de/rezept-umrechnen": {
-  "hash": "fce657b129412ab8",
-  "date": "2026-12-14"
+  "hash": "460e56ca2b79b2a8",
+  "date": "2026-12-17"
  },
  "https://savour.page/de/wareneinsatz-rechner": {
   "hash": "b6dd50d4f7294a27",
   "date": "2026-12-14"
  },
  "https://savour.page/es/convertir-receta": {
-  "hash": "ef89288a681e6ff3",
-  "date": "2026-12-14"
+  "hash": "f753768e22bb6180",
+  "date": "2026-12-17"
  },
  "https://savour.page/es/calculadora-food-cost": {
   "hash": "5af5e357c42a0041",
   "date": "2026-12-14"
  },
  "https://savour.page/fr/convertir-une-recette": {
-  "hash": "0bd6af134ba4fcf8",
-  "date": "2026-12-14"
+  "hash": "973a9bbde9efc0bc",
+  "date": "2026-12-17"
  },
  "https://savour.page/fr/calculateur-food-cost": {
   "hash": "da7a514e7aa8e30f",
   "date": "2026-12-14"
  },
+ "https://savour.page/blog/recepten-omrekenen-omrekentabel": {
+  "hash": "4bb536957be017e0",
+  "date": "2026-12-17"
+ },
+ "https://savour.page/en/blog/recipe-scaling-conversion-chart": {
+  "hash": "dda49f7de90f01ec",
+  "date": "2026-12-17"
+ },
+ "https://savour.page/de/blog/rezepte-umrechnen-umrechnungstabelle": {
+  "hash": "2dba488f60a5899d",
+  "date": "2026-12-17"
+ },
+ "https://savour.page/es/blog/convertir-recetas-tabla-de-conversion": {
+  "hash": "49dbcd18d09e1e3b",
+  "date": "2026-12-17"
+ },
+ "https://savour.page/fr/blog/convertir-recettes-tableau-de-conversion": {
+  "hash": "f555dba98467a3cc",
+  "date": "2026-12-17"
+ },
  "https://savour.page/blog/savour-voor-ijsmakers": {
   "hash": "6ea6f40d1da76561",
   "date": "2026-12-16"
- },
- "https://savour.page/blog/recepten-omrekenen-omrekentabel": {
-  "hash": "bff624fe6a1a200f",
-  "date": "2026-12-15"
  },
  "https://savour.page/en/blog/savour-for-ice-cream-makers": {
   "hash": "8dcef06348b49d05",
   "date": "2026-12-16"
  },
- "https://savour.page/en/blog/recipe-scaling-conversion-chart": {
-  "hash": "23907dad4190f3eb",
-  "date": "2026-12-15"
- },
  "https://savour.page/de/blog/savour-fuer-eismacher": {
   "hash": "5066309f3a1907c9",
   "date": "2026-12-16"
- },
- "https://savour.page/de/blog/rezepte-umrechnen-umrechnungstabelle": {
-  "hash": "9254bc0fbedb1161",
-  "date": "2026-12-15"
  },
  "https://savour.page/es/blog/savour-para-heladeros": {
   "hash": "f3e17fcf8b304379",
   "date": "2026-12-16"
  },
- "https://savour.page/es/blog/convertir-recetas-tabla-de-conversion": {
-  "hash": "abaa0f916dd13698",
-  "date": "2026-12-15"
- },
  "https://savour.page/fr/blog/savour-pour-glaciers": {
   "hash": "63e7c432b03b15df",
   "date": "2026-12-16"
- },
- "https://savour.page/fr/blog/convertir-recettes-tableau-de-conversion": {
-  "hash": "373980ef3b979bfe",
-  "date": "2026-12-15"
  }
 }
