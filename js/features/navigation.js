@@ -155,6 +155,7 @@ function go(id) {
   if (id === 'community') renderCommunity();
   if (id === 'mep') renderMep();
   if (id === 'foodcost') renderFoodcost();
+  if (id === 'menus') renderMenus();
   if (id === 'pro') renderProPage($('proBody'));
   if (id === 'import') renderImportPlanNotice();
   // De eerste keer op dit scherm: korte rondleiding (js/features/tour.js).

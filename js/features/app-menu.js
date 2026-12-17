@@ -99,11 +99,22 @@ function appMenuTools(active, item, mep, floor = false) {
     id: 'tools',
     title: t('Tools'),
     intro: t('Hulpmiddelen voor in de keuken.'),
-    on: ['products', 'mep', 'foodcost'].includes(active),
+    on: ['products', 'mep', 'foodcost', 'menus'].includes(active),
     items: [
       ...(mep
         ? [item("go('mep')", t('MEP-lijsten'), t('Per post, met couverts en afvinken.'), active === 'mep', 'list')]
         : []),
+      ...(floor || !foodcostTestOn()
+        ? []
+        : [
+            item(
+              "go('menus')",
+              t('Menu’s'),
+              t('Gerechten en componenten, en daaruit je MEP-lijsten.'),
+              active === 'menus',
+              'book'
+            )
+          ]),
       ...(floor
         ? []
         : [

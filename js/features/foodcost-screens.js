@@ -869,6 +869,15 @@ async function newCostDish() {
     { name: name.trim(), components: [] }
   );
   if (!d) return;
+  // Meteen in een menu (2026-12-18): de kok werkt meestal vanuit een menu.
+  const menus = costData.menus.filter(m => !m.archived);
+  if (menus.length) {
+    const menuId = await askChoice(t('In welk menu staat dit gerecht?'), [
+      ...menus.map((m, i) => ({ value: String(m.id), label: m.name, primary: i === menus.length - 1 })),
+      { value: '', label: t('Nog in geen menu') }
+    ]);
+    if (menuId) await menusPutDish(menuId, d.id);
+  }
   if (document.querySelector('#appShell .view.active')?.id === 'foodcost') renderFoodcost();
   openDishEditor(d.id);
 }
