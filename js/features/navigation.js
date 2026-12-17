@@ -157,6 +157,8 @@ function go(id) {
   if (id === 'foodcost') renderFoodcost();
   if (id === 'pro') renderProPage($('proBody'));
   if (id === 'import') renderImportPlanNotice();
+  // De eerste keer op dit scherm: korte rondleiding (js/features/tour.js).
+  queueTour(id);
 }
 
 // Voegt eenmalig een snelknop ("+ ... toevoegen") toe onder een menulijst in de zijbalk.
@@ -234,6 +236,7 @@ function showApp(viewId = 'recipes') {
   syncAppAddress(viewId);
   renderSharedNav();
   updateProfileHeader();
+  queueTour(viewId);
 }
 
 function openMobileSearch() {

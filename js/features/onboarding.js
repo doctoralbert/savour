@@ -616,6 +616,8 @@ function renderExample() {
 // Welkomstscherm: vanzelf bij een lege bibliotheek, en altijd terug te halen via de startlijst of een voorbeeld.
 function showWelcomeFlow() {
   document.getElementById('welcomeFlow')?.remove();
+  // Een rondleiding die al liep, wacht tot het welkom dicht is (closeWelcomeFlow).
+  dropTour();
   const first = String(account?.name || '')
     .trim()
     .split(/\s+/)[0];
@@ -649,6 +651,7 @@ function showWelcomeFlow() {
 
 function closeWelcomeFlow() {
   document.getElementById('welcomeFlow')?.remove();
+  queueTour(document.querySelector('#appShell .view.active')?.id);
 }
 
 // Het kruisje: niet meer vanzelf tonen. Een keuze maken laat het wel terugkomen.

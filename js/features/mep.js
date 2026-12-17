@@ -241,8 +241,12 @@ async function renderMep() {
   // Bezig met importeren (js/features/mep-import.js): dat scherm laten staan.
   if (mepImport) return renderMepImport();
   if (mepOpenId && !mepListById(mepOpenId)) mepOpenId = null;
-  if (mepOpenId) return renderMepList();
+  if (mepOpenId) {
+    renderMepList();
+    return queueTour('mepList');
+  }
   renderMepOverview();
+  queueTour('mep');
 }
 
 function mepListMeta(l) {
