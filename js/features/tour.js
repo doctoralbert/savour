@@ -269,6 +269,16 @@ const TOURS = {
         el: '#foodcostBody .kp-tabs',
         title: 'Tabbladen',
         text: 'Begin met Snel rekenen: vul de ingrediënten en hun inkoopprijs in en je ziet meteen wat een portie kost.'
+      },
+      {
+        el: '#foodcostBody .fc-mode',
+        title: 'Gerecht of basisrecept',
+        text: 'Een gerecht reken je per portie. Een basisrecept, zoals een saus of fond, reken je per kilo, liter of stuk, zodat je het in je gerechten kunt gebruiken.'
+      },
+      {
+        el: '#foodcostBody .fcx-panel',
+        title: 'Live berekening',
+        text: 'Hier zie je meteen de kostprijs, de verkoopprijs met en zonder btw, je foodcost en je marge. Met het slotje kies je zelf een prijs.'
       }
     ]
   },
