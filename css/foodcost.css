@@ -1075,3 +1075,93 @@ body.savour-light .kp-live {
   border-top: 1px dashed var(--sv-line);
   font-size: var(--sv-fs-sm);
 }
+
+/* ---- Tools → Menu's (js/features/menus.js): gerechten als kaarten met hun componenten en partie ---- */
+.mn-dishes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--sv-space-3);
+  margin-top: var(--sv-space-3);
+}
+.mn-dish {
+  display: grid;
+  align-content: start;
+  gap: var(--sv-space-2);
+  padding: var(--sv-space-3) var(--sv-space-4);
+  border: 1px solid var(--sv-line);
+  border-radius: 14px;
+  background: var(--sv-surface);
+}
+.mn-dish-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sv-space-2);
+}
+.mn-dish-head h3 {
+  margin: 0;
+  font-family: var(--sv-font-display);
+  font-size: var(--sv-fs-lg);
+  font-weight: 600;
+}
+.mn-parts {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mn-parts li {
+  display: flex;
+  align-items: center;
+  gap: var(--sv-space-2);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--sv-line);
+  font-size: var(--sv-fs-sm);
+}
+.mn-parts li > :first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: left;
+}
+.mn-recipe {
+  color: var(--sv-text);
+  text-decoration: underline;
+  text-decoration-color: var(--sv-line-strong);
+  text-underline-offset: 3px;
+}
+.mn-post {
+  flex: none;
+  padding: 2px 10px;
+  border: 1px solid var(--sv-gold);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--sv-gold);
+  font-size: var(--sv-fs-xs);
+  cursor: pointer;
+}
+.mn-post.is-empty {
+  border-style: dashed;
+  border-color: var(--sv-line-strong);
+  color: var(--sv-text-3);
+}
+.mn-x {
+  flex: none;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--sv-text-3);
+}
+.mn-dish-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sv-space-2);
+}
+.mn-empty {
+  margin: 0;
+  font-size: var(--sv-fs-sm);
+}
+@media (max-width: 560px) {
+  .mn-dishes {
+    grid-template-columns: 1fr;
+  }
+}

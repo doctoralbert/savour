@@ -1,5 +1,105 @@
 // Brontabel voor de vertalingen: [Nederlands, Engels, Duits, Spaans].
 export const strings = [
+  // ---- Tools → Menu's (2026-12-18) ----
+  [
+    'De database is nog niet bijgewerkt. Probeer het later nog eens.',
+    'The database has not been updated yet. Please try again later.',
+    'Die Datenbank ist noch nicht aktualisiert. Versuche es später noch einmal.',
+    'La base de datos aún no está actualizada. Inténtalo más tarde.'
+  ],
+  [
+    'Werk je menu uit: de gerechten en per gerecht de componenten. Daaruit maak je je MEP-lijsten per partie, en in Foodcost zie je meteen wat het kost.',
+    'Work out your menu: the dishes and the components of each dish. From there you make your prep lists per section, and Food cost shows what it costs.',
+    'Arbeite dein Menü aus: die Gerichte und pro Gericht die Komponenten. Daraus machst du deine MEP-Listen pro Posten, und unter Wareneinsatz siehst du sofort, was es kostet.',
+    'Desarrolla tu menú: los platos y los componentes de cada plato. A partir de ahí haces tus listas de MEP por partida, y en Food cost ves enseguida lo que cuesta.'
+  ],
+  ['MEP-lijsten maken', 'Make prep lists', 'MEP-Listen erstellen', 'Crear listas de MEP'],
+  ['Foodcost bekijken', 'View food cost', 'Wareneinsatz ansehen', 'Ver food cost'],
+  ['partie?', 'section?', 'Posten?', '¿partida?'],
+  ['Partie kiezen', 'Choose section', 'Posten wählen', 'Elegir partida'],
+  [
+    'Nog geen componenten. Voeg een recept toe (bijvoorbeeld 1 portie beurre blanc) of een ingrediënt (bijvoorbeeld 160 g kabeljauwfilet).',
+    'No components yet. Add a recipe (for example 1 portion beurre blanc) or an ingredient (for example 160 g cod fillet).',
+    'Noch keine Komponenten. Füge ein Rezept hinzu (zum Beispiel 1 Portion Beurre blanc) oder eine Zutat (zum Beispiel 160 g Kabeljaufilet).',
+    'Aún no hay componentes. Añade una receta (por ejemplo 1 ración de beurre blanc) o un ingrediente (por ejemplo 160 g de filete de bacalao).'
+  ],
+  ['Uit dit menu halen', 'Remove from this menu', 'Aus diesem Menü nehmen', 'Quitar de este menú'],
+  [
+    'Geef elk component een partie (de post die het maakt). Met MEP-lijsten maken komt alles in één MEP-lijst per partie; een lijst met dezelfde naam vult Savour aan.',
+    'Give each component a section (the station that makes it). Make prep lists puts everything in one prep list per section; Savour adds to a list with the same name.',
+    'Gib jeder Komponente einen Posten (den Posten, der sie macht). Mit MEP-Listen erstellen kommt alles in eine MEP-Liste pro Posten; eine Liste mit demselben Namen ergänzt Savour.',
+    'Asigna a cada componente una partida (la que lo prepara). Con Crear listas de MEP todo va a una lista de MEP por partida; Savour completa una lista con el mismo nombre.'
+  ],
+  ['Voeg je eerste gerecht toe.', 'Add your first dish.', 'Füge dein erstes Gericht hinzu.', 'Añade tu primer plato.'],
+  ['Nieuw gerecht', 'New dish', 'Neues Gericht', 'Nuevo plato'],
+  [
+    'Dit gerecht uit dit menu halen? Het gerecht zelf blijft bestaan, ook in Foodcost.',
+    'Remove this dish from this menu? The dish itself stays, also in Food cost.',
+    'Dieses Gericht aus diesem Menü nehmen? Das Gericht selbst bleibt bestehen, auch im Wareneinsatz.',
+    '¿Quitar este plato de este menú? El plato sigue existiendo, también en Food cost.'
+  ],
+  ['Uit menu halen', 'Remove from menu', 'Aus Menü nehmen', 'Quitar del menú'],
+  [
+    'Hoeveel gaat er op één bord? Bijvoorbeeld 1 portie, 40 ml of 120 g. Het recept levert:',
+    'How much goes on one plate? For example 1 portion, 40 ml or 120 g. The recipe makes:',
+    'Wie viel kommt auf einen Teller? Zum Beispiel 1 Portion, 40 ml oder 120 g. Das Rezept ergibt:',
+    '¿Cuánto va en un plato? Por ejemplo 1 ración, 40 ml o 120 g. La receta rinde:'
+  ],
+  ['Andere partie…', 'Other section…', 'Anderer Posten…', 'Otra partida…'],
+  ['Geen partie', 'No section', 'Kein Posten', 'Sin partida'],
+  [
+    'Naam van de partie, bijvoorbeeld Garde, Saucier of Patisserie',
+    'Name of the section, for example Garde manger, Saucier or Pastry',
+    'Name des Postens, zum Beispiel Garde-manger, Saucier oder Patisserie',
+    'Nombre de la partida, por ejemplo Cuarto frío, Salsero o Pastelería'
+  ],
+  ['Welke partie maakt dit?', 'Which section makes this?', 'Welcher Posten macht das?', '¿Qué partida prepara esto?'],
+  ['MEP-lijsten klaar', 'Prep lists ready', 'MEP-Listen fertig', 'Listas de MEP listas'],
+  ['Openen', 'Open', 'Öffnen', 'Abrir'],
+  ['Niet nu', 'Not now', 'Nicht jetzt', 'Ahora no'],
+  [
+    'In welk menu staat dit gerecht?',
+    'Which menu is this dish on?',
+    'Auf welchem Menü steht dieses Gericht?',
+    '¿En qué menú está este plato?'
+  ],
+  ['Nog in geen menu', 'Not on a menu yet', 'Noch in keinem Menü', 'Aún en ningún menú'],
+  [
+    'Gerechten en componenten, en daaruit je MEP-lijsten.',
+    'Dishes and components, and your prep lists from them.',
+    'Gerichte und Komponenten, und daraus deine MEP-Listen.',
+    'Platos y componentes, y de ahí tus listas de MEP.'
+  ],
+  [
+    'Je menu met gerechten en componenten, en daaruit je MEP-lijsten.',
+    'Your menu with dishes and components, and your prep lists from it.',
+    'Dein Menü mit Gerichten und Komponenten, und daraus deine MEP-Listen.',
+    'Tu menú con platos y componentes, y de ahí tus listas de MEP.'
+  ],
+  [
+    'component heeft nog geen partie. Voor welke partie is het?',
+    'component has no section yet. Which section is it for?',
+    'Komponente hat noch keinen Posten. Für welchen Posten ist sie?',
+    'componente aún no tiene partida. ¿Para qué partida es?'
+  ],
+  [
+    'componenten hebben nog geen partie. Voor welke partie zijn ze?',
+    'components have no section yet. Which section are they for?',
+    'Komponenten haben noch keinen Posten. Für welchen Posten sind sie?',
+    'componentes aún no tienen partida. ¿Para qué partida son?'
+  ],
+  [
+    'onderdeel toegevoegd; wat er al stond, bleef staan.',
+    'item added; what was already there stayed.',
+    'Teil hinzugefügt; was schon da war, bleibt stehen.',
+    'elemento añadido; lo que ya estaba se ha quedado.'
+  ],
+  [
+    'onderdelen toegevoegd; wat er al stond, bleef staan.',
+    'items added; what was already there stayed.',
+    'Teile hinzugefügt; was schon da war, bleibt stehen.',
+    'elementos añadidos; lo que ya estaba se ha quedado.'
+  ],
   // ---- Foodcost: gerecht met live berekening en menu engineering (2026-12-18) ----
   ['Gerecht of basisrecept', 'Dish or base recipe', 'Gericht oder Grundrezept', 'Plato o receta base'],
   [
