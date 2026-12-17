@@ -873,6 +873,8 @@ async function newCostDish() {
   openDishEditor(d.id);
 }
 
+// Gerecht (2026-12-17): links de onderdelen per bord, rechts de live berekening zoals in Snel rekenen.
+// Verkoopprijs: zonder eigen prijs rekent Savour hem uit met de doel-foodcost (Auto); met het slotje kies je zelf.
 function openDishEditor(id) {
   const d = costDish(id);
   if (!d) return;
@@ -880,14 +882,42 @@ function openDishEditor(id) {
   const x = costOfDish(d);
   const did = escJs(d.id);
   const min = x.c.complete ? '' : `<em>${t('minstens')}</em>`;
-  const suggest = fcSuggestedPrice(x.c.total, x.target);
   const vat = Number(costData.settings.vat_pct ?? 9);
-  const figures = [
-    `<div class="kp-fig"><span>${t('Kostprijs per bord')}</span><b>${min}${fcMoney(x.c.total)}</b></div>`,
-    `<div class="kp-fig${x.over ? ' is-over' : ''}"><span>${t('Foodcost %')}</span><b>${x.pct != null ? (x.c.complete ? '' : '≥ ') + fcPct(x.pct) : '–'}</b><small><span>${esc(t('doel'))}</span> <span class="kp-n">${fcPct(x.target)}</span></small></div>`,
-    `<div class="kp-fig"><span>${t('Marge per bord')}</span><b>${x.sell ? (x.c.complete ? '' : '≤ ') + fcMoney(x.sell - x.c.total) : '–'}</b>${x.sell && x.c.total > 0 ? `<small><span>${esc(t('factor'))}</span> <span class="kp-n">${formatNumber(Math.round((x.sell / x.c.total) * 10) / 10)}</span></small>` : ''}</div>`
-  ].join('');
-  const price = `<div class="kp-price"><label><span>${t('Verkoopprijs')} <small>(${t('zonder btw')})</small></span><input inputmode="decimal" value="${esc(fcNum(x.sell ?? ''))}" placeholder="${esc(suggest ? fcNum(Math.round(suggest * 100) / 100) : '')}" onchange="setDishField('${did}', 'sell_price', this.value)" ${edit ? '' : 'readonly'}></label><label><span>${t('Doel foodcost (%)')}</span><input inputmode="decimal" value="${esc(fcNum(d.target_pct ?? ''))}" placeholder="${esc(fcNum(x.target))}" onchange="setDishField('${did}', 'target_pct', this.value)" ${edit ? '' : 'readonly'}></label>${x.c.total > 0 ? `<p class="kp-suggest"><span>${esc(t('Voorgestelde prijs bij'))}</span> <span class="kp-n">${fcPct(x.target)}</span>: <b>${fcMoney(suggest)}</b> <span>${esc(t('zonder btw'))}</span> (<span class="kp-n">${fcMoney(fcWithVat(suggest, vat))}</span> <span>${esc(t('met btw'))}</span>)${x.c.complete ? '' : ` <em>${esc(t('of meer: nog niet compleet'))}</em>`}</p>` : ''}${x.sell ? `<p class="kp-note"><span>${esc(t('Op de kaart'))}</span>: <span class="kp-n">${fcMoney(fcWithVat(x.sell, vat))}</span> <span>${esc(t('met btw'))}</span></p>` : ''}${x.over ? `<p class="kp-alert">${icon('alert', { size: 14 })}<span>${esc(t('Boven je doel: deze prijs geeft meer foodcost dan je wilt.'))}</span></p>` : ''}</div>`;
+  const suggest = x.c.total > 0 ? fcSuggestedPrice(x.c.total, x.target) : null;
+  const own = x.sell != null;
+  const priceEx = own ? x.sell : suggest;
+  const priceIn = priceEx != null ? fcWithVat(priceEx, vat) : null;
+  const pct = priceEx ? fcFoodcostPct(x.c.total, priceEx) : null;
+  const ok = pct != null ? pct <= x.target + 0.05 : null;
+  const margin = priceEx != null ? priceEx - x.c.total : null;
+  const lockIcon = open =>
+    `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="${open ? 'M8 11V7a4 4 0 0 1 7.5-2' : 'M8 11V7a4 4 0 0 1 8 0v4'}"/></svg>`;
+  const lock = edit
+    ? `<button type="button" class="fc-lock${own ? ' is-own' : ''}" onclick="setDishLock('${did}')" title="${esc(t(own ? 'Weer uitrekenen' : 'Zelf een prijs kiezen'))}">${lockIcon(own)}${esc(t(own ? 'Eigen' : 'Auto'))}</button>`
+    : '';
+  const rounds =
+    edit && !own && priceIn
+      ? costRoundPrices(priceIn)
+          .map(
+            v =>
+              `<button type="button" class="fc-chip" onclick="setDishPriceIn('${did}', ${v})">${esc(fcMoney(v))}<small>${esc(fcPct(fcFoodcostPct(x.c.total, fcWithoutVat(v, vat))))}</small></button>`
+          )
+          .join('')
+      : '';
+  const panel = `<aside class="kp-live fc-side">
+    <div class="fc-kicker">${esc(t('Live berekening'))}</div>
+    <div class="fc-tile fc-tile-main"><span>${esc(t('Kostprijs per bord'))}</span><b>${min}${fcMoney(x.c.total)}</b>${x.c.complete ? '' : `<small>${esc(t('Nog niet compleet: een onderdeel mist een prijs.'))}</small>`}</div>
+    <div class="fc-tile"><div class="fc-tile-top"><span>${esc(t('Verkoopprijs zonder btw'))}</span>${lock}</div>${
+      own && edit
+        ? `<span class="fc-own"><em>€</em><input inputmode="decimal" value="${esc(fcNum(Math.round(x.sell * 100) / 100))}" onchange="setDishField('${did}', 'sell_price', this.value)" aria-label="${esc(t('Verkoopprijs zonder btw'))}"></span>`
+        : `<b>${priceEx != null ? (x.c.complete || own ? '' : '≥ ') + fcMoney(priceEx) : '–'}</b>`
+    }<small>${esc(t(own ? 'Je eigen kaartprijs. Tik op het slotje om weer uit te rekenen.' : 'Uitgerekend met je doel-foodcost. Tik op het slotje om zelf een prijs te kiezen.'))}</small></div>
+    <div class="fc-tile"><span>${esc(t('Verkoopprijs met btw'))} (<span class="kp-n">${fcPct(vat)}</span>)</span><b>${priceIn != null ? fcMoney(priceIn) : '–'}</b></div>
+    <div class="fc-tile fc-tile-fc${ok === true ? ' is-ok' : ok === false ? ' is-high' : ''}"><span>${esc(t('Foodcost'))}</span><b>${pct != null ? (x.c.complete ? '' : '≥ ') + fcPct(pct) : '–'}</b>${ok == null ? '' : `<small>${esc(t(ok ? 'Binnen je doel' : 'Boven je doel'))} (<span class="kp-n">${fcPct(x.target)}</span>)</small>`}</div>
+    <div class="fc-line"><span>${esc(t('Marge per bord'))}</span><b>${margin != null ? (x.c.complete ? '' : '≤ ') + fcMoney(margin) : '–'}</b></div>
+    ${rounds ? `<div class="fc-rounds"><span class="fc-cap-line">${esc(t('Afgeronde prijzen met btw'))}</span>${rounds}</div>` : ''}
+    <div class="fc-set"><label class="fc-field"><span>${esc(t('Doel foodcost (%)'))}</span><input inputmode="decimal" value="${esc(fcNum(d.target_pct ?? ''))}" placeholder="${esc(fcNum(x.target))}" onchange="setDishField('${did}', 'target_pct', this.value)" ${edit ? '' : 'readonly'}></label></div>
+  </aside>`;
   let allergens = '';
   try {
     if (productsVisible(productScopeOf(x.r))) allergens = allergenChips(recipeAllergenInfo(x.r).allergens, 'is-small');
@@ -896,10 +926,47 @@ function openDishEditor(id) {
     ? costLinesHtml(x.r, x.c, 1, edit)
     : `<p class="muted">${esc(t('Nog geen onderdelen. Voeg een recept toe (bijvoorbeeld 1 portie beurre blanc) of een ingrediënt (bijvoorbeeld 160 g kabeljauwfilet).'))}</p>`;
   const el = costDialog(
-    `<h2 class="sv-dialog-title" translate="no">${esc(d.name)}</h2><div class="rp-cost"><div class="kp-figures">${figures}</div>${price}${allergens ? `<div class="kp-allergens kp-dish-allergens">${allergens}</div>` : ''}<h3 class="kp-sub">${esc(t('Onderdelen per bord'))}</h3>${parts}${edit ? `<div class="kp-actions"><button type="button" class="btn" onclick="addDishRecipe('${did}')">${esc(t('Recept toevoegen'))}</button><button type="button" class="btn" onclick="addDishIngredient('${did}')">${esc(t('Ingrediënt toevoegen'))}</button><span class="kp-spacer"></span><button type="button" class="btn-quiet" onclick="renameDish('${did}')">${esc(t('Naam aanpassen'))}</button><button type="button" class="btn-quiet kp-danger" onclick="removeDishAsk('${did}')">${esc(t('Gerecht verwijderen'))}</button></div>` : ''}<p class="rp-allergens-source">${esc(t('Prijzen zonder btw. Alleen jij ziet je prijzen, ook in een keukenteam.'))}</p></div>`,
+    `<h2 class="sv-dialog-title" translate="no">${esc(d.name)}</h2><div class="kp-dish-grid"><div class="kp-dish-main rp-cost"><h3 class="kp-sub">${esc(t('Onderdelen per bord'))}</h3>${parts}${edit ? `<div class="kp-actions"><button type="button" class="btn" onclick="addDishRecipe('${did}')">${esc(t('Recept toevoegen'))}</button><button type="button" class="btn" onclick="addDishIngredient('${did}')">${esc(t('Ingrediënt toevoegen'))}</button></div>` : ''}${allergens ? `<h3 class="kp-sub">${esc(t('Allergenen'))}</h3><div class="kp-allergens kp-dish-allergens">${allergens}</div>` : ''}${edit ? `<div class="kp-actions kp-dish-more"><button type="button" class="btn-quiet" onclick="renameDish('${did}')">${esc(t('Naam aanpassen'))}</button><button type="button" class="btn-quiet kp-danger" onclick="removeDishAsk('${did}')">${esc(t('Gerecht verwijderen'))}</button></div>` : ''}<p class="rp-allergens-source">${esc(t('Prijzen zonder btw. Alleen jij ziet je prijzen, ook in een keukenteam.'))}</p></div>${panel}</div>`,
     'kp-dish'
   );
   el.dataset.dish = d.id;
+}
+
+// Slotje: van Auto naar een eigen prijs (begint bij de uitgerekende prijs) of terug naar Auto.
+async function setDishLock(id) {
+  if (!costCanEdit()) return costProNotice();
+  const d = costDish(id);
+  if (!d) return;
+  const x = costOfDish(d);
+  const next = x.sell != null ? null : x.c.total > 0 ? fcSuggestedPrice(x.c.total, x.target) : null;
+  if (x.sell == null && next == null) return toast(t('Voeg eerst onderdelen met een prijs toe.'));
+  if (await saveCostDish(d, { sell_price: next == null ? null : Math.round(next * 10000) / 10000 })) {
+    costRefresh();
+    openDishEditor(id);
+  }
+}
+
+// Een afgeronde prijs met btw overnemen; opgeslagen zonder btw (4 decimalen, zodat het met btw precies klopt).
+async function setDishPriceIn(id, priceIn) {
+  if (!costCanEdit()) return costProNotice();
+  const d = costDish(id);
+  if (!d) return;
+  const vat = Number(costData.settings.vat_pct ?? 9);
+  if (await saveCostDish(d, { sell_price: Math.round(fcWithoutVat(priceIn, vat) * 10000) / 10000 })) {
+    costRefresh();
+    openDishEditor(id);
+  }
+}
+
+// Ronde prijzen met btw net boven de uitgerekende prijs: op ,50, op ,95 en op een heel bedrag.
+function costRoundPrices(v) {
+  if (!(v > 0)) return [];
+  const list = [
+    Math.ceil(v * 2) / 2,
+    Math.floor(v) + 0.95 >= v ? Math.floor(v) + 0.95 : Math.floor(v) + 1.95,
+    Math.ceil(v)
+  ];
+  return [...new Set(list.map(x => Math.round(x * 100) / 100))].filter(x => x >= v - 0.001).sort((a, b) => a - b);
 }
 
 async function setDishField(id, field, value) {
@@ -1336,11 +1403,36 @@ function costMenuHtml(menuId) {
     })
     .join('');
   const notReady = items.filter(x => x.margin == null).length;
+  // Overzicht bovenaan (2026-12-17): gemiddelde foodcost, en met verkoopcijfers omzet en marge van de kaart.
+  const priced = items.filter(x => x.sell && x.c.complete);
+  const counted = priced.filter(x => x.i.sold != null && Number(x.i.sold) > 0);
+  const turnover = counted.reduce((s, x) => s + x.sell * Number(x.i.sold), 0);
+  const avgPct = counted.length
+    ? (counted.reduce((s, x) => s + x.per * Number(x.i.sold), 0) / turnover) * 100
+    : priced.length
+      ? priced.reduce((s, x) => s + fcFoodcostPct(x.per, x.sell), 0) / priced.length
+      : null;
+  const target = Number(costData.settings.target_pct) || 30;
+  const summary = items.length
+    ? `<div class="kp-figures kp-menu-sum"><div class="kp-fig"><span>${esc(t('Gerechten'))}</span><b>${items.length}</b></div><div class="kp-fig${avgPct != null && avgPct > target ? ' is-over' : ''}"><span>${esc(t(counted.length ? 'Foodcost van de verkoop' : 'Gemiddelde foodcost'))}</span><b>${avgPct != null ? fcPct(avgPct) : '–'}</b><small><span>${esc(t('doel'))}</span> <span class="kp-n">${fcPct(target)}</span></small></div>${counted.length ? `<div class="kp-fig"><span>${esc(t('Omzet zonder btw'))}</span><b>${fcMoney(turnover)}</b></div><div class="kp-fig"><span>${esc(t('Marge van de verkoop'))}</span><b>${fcMoney(counted.reduce((s, x) => s + x.margin * Number(x.i.sold), 0))}</b></div>` : ''}</div>`
+    : '';
+  // Matrix: populair boven, winstgevend rechts; per vak de gerechten.
+  const inClass = c =>
+    items
+      .filter(x => me.classes[String(x.i.id)] === c)
+      .map(x => `<li translate="no">${esc(x.d.name)}</li>`)
+      .join('') || `<li class="muted">–</li>`;
+  const cell = (c, text) =>
+    `<div class="kp-mx-cell kp-mx-${c}"><span class="kp-class kp-${c}">${label[c]}</span><small>${esc(t(text))}</small><ul>${inClass(c)}</ul></div>`;
+  const matrix =
+    me.avgMargin != null
+      ? `<div class="kp-mx" role="group" aria-label="${esc(t('Menu engineering'))}"><span class="kp-mx-y">${esc(t('Populariteit'))} →</span><div class="kp-mx-grid">${cell('plowhorse', 'populair, weinig marge: kijk naar portie of prijs')}${cell('star', 'populair en winstgevend: zo laten')}${cell('dog', 'weinig verkocht en weinig marge: vervangen?')}${cell('puzzle', 'winstgevend, weinig verkocht: betere plek of beschrijving')}</div><span class="kp-mx-x">${esc(t('Marge per bord'))} →</span></div>`
+      : '';
   const meText =
     me.avgMargin != null
-      ? `<div class="kp-me"><p><span>${esc(t('Menu engineering volgens Kasavana en Smith: populair is minstens 70% van een gelijk aandeel'))}</span> (<span class="kp-n">${fcPct(me.popularShare * 100)}</span> <span>${esc(t('van de verkoop'))}</span>); <span>${esc(t('winstgevend is een marge van minstens het gewogen gemiddelde'))}</span> (<span class="kp-n">${fcMoney(me.avgMargin)}</span>).</p><ul class="kp-me-legend"><li><span class="kp-class kp-star">Star</span>${esc(t('populair en winstgevend: zo laten'))}</li><li><span class="kp-class kp-plowhorse">Plowhorse</span>${esc(t('populair, weinig marge: kijk naar portie of prijs'))}</li><li><span class="kp-class kp-puzzle">Puzzle</span>${esc(t('winstgevend, weinig verkocht: betere plek of beschrijving'))}</li><li><span class="kp-class kp-dog">Dog</span>${esc(t('weinig verkocht en weinig marge: vervangen?'))}</li></ul>${notReady ? `<p class="kp-note"><span class="kp-n">${notReady}</span> ${esc(t(notReady === 1 ? 'gerecht telt nog niet mee: kostprijs niet compleet of geen verkoopprijs.' : 'gerechten tellen nog niet mee: kostprijs niet compleet of geen verkoopprijs.'))}</p>` : ''}</div>`
+      ? `<div class="kp-me"><p><span>${esc(t('Menu engineering volgens Kasavana en Smith: populair is minstens 70% van een gelijk aandeel'))}</span> (<span class="kp-n">${fcPct(me.popularShare * 100)}</span> <span>${esc(t('van de verkoop'))}</span>); <span>${esc(t('winstgevend is een marge van minstens het gewogen gemiddelde'))}</span> (<span class="kp-n">${fcMoney(me.avgMargin)}</span>).</p>${notReady ? `<p class="kp-note"><span class="kp-n">${notReady}</span> ${esc(t(notReady === 1 ? 'gerecht telt nog niet mee: kostprijs niet compleet of geen verkoopprijs.' : 'gerechten tellen nog niet mee: kostprijs niet compleet of geen verkoopprijs.'))}</p>` : ''}</div>`
       : `<p class="kp-note">${esc(t('Vul per gerecht in hoe vaak het verkocht is (bijvoorbeeld uit je kassa over een maand). Dan deelt Savour je kaart in: Stars, Plowhorses, Puzzles en Dogs.'))}</p>`;
-  return `${back}<section class="kp-section">${head}<div class="kp-table kp-menu kp-card"><div class="kp-thead"><span>${t('Gerecht')}</span><span>${t('Kostprijs')}</span><span>${t('Verkoopprijs')}</span><span>Foodcost</span><span>${t('Marge')}</span><span>${t('Verkocht')}</span><span></span><span></span></div>${rows || `<p class="muted kp-none">${esc(t('Voeg gerechten toe.'))}</p>`}</div>${items.length ? meText : ''}</section>`;
+  return `${back}<section class="kp-section">${head}${summary}<div class="kp-table kp-menu kp-card"><div class="kp-thead"><span>${t('Gerecht')}</span><span>${t('Kostprijs')}</span><span>${t('Verkoopprijs')}</span><span>Foodcost</span><span>${t('Marge')}</span><span>${t('Verkocht')}</span><span></span><span></span></div>${rows || `<p class="muted kp-none">${esc(t('Voeg gerechten toe.'))}</p>`}</div>${items.length ? matrix + meText : ''}</section>`;
 }
 
 async function addCostMenuItem(menuId) {

@@ -1,5 +1,64 @@
 // Brontabel voor de vertalingen: [Nederlands, Engels, Duits, Spaans].
 export const strings = [
+  // ---- Foodcost: gerecht met live berekening en menu engineering (2026-12-18) ----
+  ['Gerecht of basisrecept', 'Dish or base recipe', 'Gericht oder Grundrezept', 'Plato o receta base'],
+  [
+    'Een gerecht reken je per portie. Een basisrecept, zoals een saus of fond, reken je per kilo, liter of stuk, zodat je het in je gerechten kunt gebruiken.',
+    'You calculate a dish per portion. A base recipe, such as a sauce or stock, you calculate per kilo, litre or piece, so you can use it in your dishes.',
+    'Ein Gericht berechnest du pro Portion. Ein Grundrezept, etwa eine Sauce oder ein Fond, berechnest du pro Kilo, Liter oder Stück, damit du es in deinen Gerichten verwenden kannst.',
+    'Un plato se calcula por ración. Una receta base, como una salsa o un fondo, se calcula por kilo, litro o unidad, para poder usarla en tus platos.'
+  ],
+  [
+    'Hier zie je meteen de kostprijs, de verkoopprijs met en zonder btw, je foodcost en je marge. Met het slotje kies je zelf een prijs.',
+    'Here you instantly see the cost price, the selling price with and without VAT, your food cost and your margin. Use the lock to set your own price.',
+    'Hier siehst du sofort den Selbstkostenpreis, den Verkaufspreis mit und ohne MwSt., deinen Wareneinsatz und deine Marge. Mit dem Schloss legst du selbst einen Preis fest.',
+    'Aquí ves al instante el coste, el precio de venta con y sin IVA, tu food cost y tu margen. Con el candado eliges tu propio precio.'
+  ],
+  ['Live berekening', 'Live calculation', 'Live-Berechnung', 'Cálculo en directo'],
+  [
+    'Nog niet compleet: een onderdeel mist een prijs.',
+    'Not complete yet: a component has no price.',
+    'Noch nicht vollständig: einem Bestandteil fehlt ein Preis.',
+    'Aún incompleto: a un componente le falta el precio.'
+  ],
+  ['Verkoopprijs zonder btw', 'Selling price excl. VAT', 'Verkaufspreis ohne MwSt.', 'Precio de venta sin IVA'],
+  ['Verkoopprijs met btw', 'Selling price incl. VAT', 'Verkaufspreis inkl. MwSt.', 'Precio de venta con IVA'],
+  ['Weer uitrekenen', 'Calculate again', 'Wieder berechnen', 'Volver a calcular'],
+  ['Zelf een prijs kiezen', 'Choose your own price', 'Eigenen Preis wählen', 'Elegir tu propio precio'],
+  ['Eigen', 'Own', 'Eigener', 'Propio'],
+  ['Auto', 'Auto', 'Auto', 'Auto'],
+  [
+    'Je eigen kaartprijs. Tik op het slotje om weer uit te rekenen.',
+    'Your own menu price. Tap the lock to calculate again.',
+    'Dein eigener Kartenpreis. Tippe auf das Schloss, um wieder zu berechnen.',
+    'Tu propio precio de carta. Toca el candado para volver a calcular.'
+  ],
+  [
+    'Uitgerekend met je doel-foodcost. Tik op het slotje om zelf een prijs te kiezen.',
+    'Calculated with your target food cost. Tap the lock to choose your own price.',
+    'Berechnet mit deinem Ziel-Wareneinsatz. Tippe auf das Schloss, um selbst einen Preis zu wählen.',
+    'Calculado con tu food cost objetivo. Toca el candado para elegir tu propio precio.'
+  ],
+  ['Binnen je doel', 'Within your target', 'Innerhalb deines Ziels', 'Dentro de tu objetivo'],
+  ['Boven je doel', 'Above your target', 'Über deinem Ziel', 'Por encima de tu objetivo'],
+  [
+    'Afgeronde prijzen met btw',
+    'Rounded prices incl. VAT',
+    'Gerundete Preise inkl. MwSt.',
+    'Precios redondeados con IVA'
+  ],
+  [
+    'Voeg eerst onderdelen met een prijs toe.',
+    'First add components with a price.',
+    'Füge zuerst Bestandteile mit Preis hinzu.',
+    'Primero añade componentes con precio.'
+  ],
+  ['Foodcost van de verkoop', 'Food cost of sales', 'Wareneinsatz der Verkäufe', 'Food cost de las ventas'],
+  ['Gemiddelde foodcost', 'Average food cost', 'Durchschnittlicher Wareneinsatz', 'Food cost medio'],
+  ['Omzet zonder btw', 'Revenue excl. VAT', 'Umsatz ohne MwSt.', 'Facturación sin IVA'],
+  ['Marge van de verkoop', 'Margin on sales', 'Marge der Verkäufe', 'Margen de las ventas'],
+  ['Menu engineering', 'Menu engineering', 'Menu Engineering', 'Ingeniería de menús'],
+  ['Populariteit', 'Popularity', 'Beliebtheit', 'Popularidad'],
   // ---- Rondleidingen per scherm (2026-12-17) ----
   ['Vorige', 'Back', 'Zurück', 'Anterior'],
   ['Rondleiding bekijken', 'Take the tour', 'Rundgang ansehen', 'Ver el recorrido'],

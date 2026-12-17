@@ -1,6 +1,33 @@
 // Franse vertalingen, naast tools/vertalingen.mjs: Nederlandse brontekst → Frans.
 // Nieuwe interfacetekst? Zet hier ook de Franse regel; node tools/build-i18n.mjs meldt wat ontbreekt.
 export const stringsFr = {
+  'Gerecht of basisrecept': 'Plat ou recette de base',
+  'Een gerecht reken je per portie. Een basisrecept, zoals een saus of fond, reken je per kilo, liter of stuk, zodat je het in je gerechten kunt gebruiken.':
+    'Un plat se calcule par portion. Une recette de base, comme une sauce ou un fond, se calcule au kilo, au litre ou à la pièce, pour l’utiliser dans tes plats.',
+  'Hier zie je meteen de kostprijs, de verkoopprijs met en zonder btw, je foodcost en je marge. Met het slotje kies je zelf een prijs.':
+    'Ici tu vois tout de suite le coût de revient, le prix de vente HT et TTC, ton food cost et ta marge. Avec le cadenas, tu choisis ton propre prix.',
+  'Live berekening': 'Calcul en direct',
+  'Nog niet compleet: een onderdeel mist een prijs.': 'Pas encore complet : un élément n’a pas de prix.',
+  'Verkoopprijs zonder btw': 'Prix de vente HT',
+  'Verkoopprijs met btw': 'Prix de vente TTC',
+  'Weer uitrekenen': 'Recalculer',
+  'Zelf een prijs kiezen': 'Choisir ton propre prix',
+  Eigen: 'Perso',
+  Auto: 'Auto',
+  'Je eigen kaartprijs. Tik op het slotje om weer uit te rekenen.':
+    'Ton propre prix de carte. Touche le cadenas pour recalculer.',
+  'Uitgerekend met je doel-foodcost. Tik op het slotje om zelf een prijs te kiezen.':
+    'Calculé avec ton food cost cible. Touche le cadenas pour choisir ton prix.',
+  'Binnen je doel': 'Dans ton objectif',
+  'Boven je doel': 'Au-dessus de ton objectif',
+  'Afgeronde prijzen met btw': 'Prix arrondis TTC',
+  'Voeg eerst onderdelen met een prijs toe.': 'Ajoute d’abord des éléments avec un prix.',
+  'Foodcost van de verkoop': 'Food cost des ventes',
+  'Gemiddelde foodcost': 'Food cost moyen',
+  'Omzet zonder btw': 'Chiffre d’affaires HT',
+  'Marge van de verkoop': 'Marge sur les ventes',
+  'Menu engineering': 'Menu engineering',
+  Populariteit: 'Popularité',
   Vorige: 'Précédent',
   'Rondleiding bekijken': 'Voir la visite guidée',
   'Welkom in je receptenbibliotheek': 'Bienvenue dans ta bibliothèque de recettes',
