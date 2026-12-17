@@ -2050,3 +2050,125 @@ body.savour-light .team-photo-frame-text b {
     background: var(--view-photo) var(--view-photo-pos, center 55%) / cover no-repeat;
   }
 }
+
+/* ---- Rondleiding (js/features/tour.js) ---- */
+.tour-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+}
+.tour-spot {
+  position: fixed;
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 2px var(--gold),
+    0 0 0 9999px rgba(3, 6, 7, 0.68);
+  transition:
+    top 0.25s ease,
+    left 0.25s ease,
+    width 0.25s ease,
+    height 0.25s ease;
+  pointer-events: none;
+}
+.tour-layer.is-center {
+  background: rgba(3, 6, 7, 0.68);
+}
+.tour-layer.is-center .tour-spot {
+  display: none;
+}
+.tour-card {
+  position: fixed;
+  width: min(380px, calc(100vw - 24px));
+  padding: 18px 20px 16px;
+  border-radius: 16px;
+  background: var(--panel2);
+  color: var(--text);
+  border: 1px solid rgba(232, 202, 141, 0.35);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+  outline: none;
+}
+.tour-layer.is-center .tour-card {
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%);
+}
+.tour-count {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+.tour-skip {
+  background: none;
+  border: 0;
+  color: inherit;
+  opacity: 0.75;
+  font: inherit;
+  letter-spacing: normal;
+  cursor: pointer;
+  padding: 4px 0;
+}
+.tour-skip:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+.tour-card h3 {
+  margin: 8px 0 6px;
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  color: var(--gold);
+}
+.tour-card p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.tour-dots {
+  display: flex;
+  gap: 5px;
+  margin: 14px 0 12px;
+}
+.tour-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(232, 202, 141, 0.28);
+}
+.tour-dots i.is-on {
+  width: 18px;
+  background: var(--gold);
+}
+.tour-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+@media (max-width: 759px) {
+  .tour-layer:not(.is-center) .tour-card {
+    left: 12px !important;
+    right: 12px;
+    top: auto !important;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    width: auto;
+  }
+}
+body.savour-light .tour-card {
+  background: #fffdf8;
+  color: #1d1a14;
+  border-color: rgba(176, 138, 62, 0.35);
+  box-shadow: 0 18px 50px rgba(40, 30, 10, 0.25);
+}
+body.savour-light .tour-card h3,
+body.savour-light .tour-count {
+  color: #8a6a2b;
+}
+body.savour-light .tour-spot {
+  box-shadow:
+    0 0 0 2px #b08a3e,
+    0 0 0 9999px rgba(20, 16, 8, 0.5);
+}
+body.savour-light .tour-layer.is-center {
+  background: rgba(20, 16, 8, 0.5);
+}

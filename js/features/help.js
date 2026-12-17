@@ -241,7 +241,7 @@ function openHelp(topic) {
       .map(([title, text]) => `<section><h3>${esc(t(title))}</h3><p>${esc(t(text))}</p></section>`)
       .join(
         ''
-      )}</div><div class="actions">${article ? `<a class="btn" href="${article}" target="_blank" rel="noopener">${esc(t('Lees het hele artikel'))}</a>` : ''}<button class="btn gold" onclick="closeHelp()">${esc(t('Begrepen'))}</button></div>`;
+      )}</div><div class="actions">${HELP_TOURS[topic] ? `<button class="btn" onclick="startTour('${HELP_TOURS[topic]}')">${esc(t('Rondleiding bekijken'))}</button>` : ''}${article ? `<a class="btn" href="${article}" target="_blank" rel="noopener">${esc(t('Lees het hele artikel'))}</a>` : ''}<button class="btn gold" onclick="closeHelp()">${esc(t('Begrepen'))}</button></div>`;
   modal.classList.add('open');
 }
 

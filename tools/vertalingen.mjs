@@ -1,5 +1,333 @@
 // Brontabel voor de vertalingen: [Nederlands, Engels, Duits, Spaans].
 export const strings = [
+  // ---- Rondleidingen per scherm (2026-12-17) ----
+  ['Vorige', 'Back', 'Zurück', 'Anterior'],
+  ['Rondleiding bekijken', 'Take the tour', 'Rundgang ansehen', 'Ver el recorrido'],
+  [
+    'Welkom in je receptenbibliotheek',
+    'Welcome to your recipe library',
+    'Willkommen in deiner Rezeptbibliothek',
+    'Bienvenido a tu biblioteca de recetas'
+  ],
+  [
+    'Hier staan al je eigen recepten. In een minuut zie je wat je hier allemaal kunt. Je kunt altijd overslaan.',
+    'All your own recipes are here. In a minute you’ll see everything you can do. You can skip at any time.',
+    'Hier stehen alle deine eigenen Rezepte. In einer Minute siehst du, was du hier alles tun kannst. Du kannst jederzeit überspringen.',
+    'Aquí están todas tus recetas. En un minuto verás todo lo que puedes hacer. Puedes saltarlo cuando quieras.'
+  ],
+  [
+    'Zoek op receptnaam, ingrediënt, component of techniek. Zo vind je ook het recept waar die ene saus in zit.',
+    'Search by recipe name, ingredient, component or technique. That way you also find the recipe that uses that one sauce.',
+    'Suche nach Rezeptname, Zutat, Komponente oder Technik. So findest du auch das Rezept, in dem diese eine Sauce steckt.',
+    'Busca por nombre de receta, ingrediente, componente o técnica. Así encuentras también la receta que lleva esa salsa.'
+  ],
+  [
+    'Zet je recepten erin vanuit Word, PDF, Excel, een webpagina of een foto van een kladje, of typ er zelf een. Savour leest het en jij controleert alles voordat het wordt opgeslagen.',
+    'Add your recipes from Word, PDF, Excel, a web page or a photo of a handwritten note, or type one yourself. Savour reads it and you check everything before it is saved.',
+    'Füge deine Rezepte aus Word, PDF, Excel, einer Webseite oder einem Foto einer Notiz hinzu, oder tippe selbst eins ein. Savour liest es, und du prüfst alles, bevor es gespeichert wird.',
+    'Añade tus recetas desde Word, PDF, Excel, una página web o una foto de una nota, o escribe una tú mismo. Savour la lee y tú lo revisas todo antes de guardarla.'
+  ],
+  ['Op beginletter', 'By first letter', 'Nach Anfangsbuchstabe', 'Por letra inicial'],
+  [
+    'Met de letters spring je meteen naar recepten die met die letter beginnen.',
+    'Use the letters to jump straight to recipes that start with that letter.',
+    'Mit den Buchstaben springst du direkt zu Rezepten, die mit diesem Buchstaben beginnen.',
+    'Con las letras saltas directamente a las recetas que empiezan por esa letra.'
+  ],
+  ['Categorieën en mappen', 'Categories and folders', 'Kategorien und Ordner', 'Categorías y carpetas'],
+  [
+    'Toon alleen één soort recept, zoals sauzen of desserts, of open een map. Met “Categorieën aanpassen” maak je je eigen indeling.',
+    'Show only one kind of recipe, such as sauces or desserts, or open a folder. With “Edit categories” you make your own layout.',
+    'Zeige nur eine Art von Rezept, etwa Saucen oder Desserts, oder öffne einen Ordner. Mit „Kategorien anpassen“ legst du deine eigene Einteilung fest.',
+    'Muestra solo un tipo de receta, como salsas o postres, o abre una carpeta. Con «Editar categorías» creas tu propia organización.'
+  ],
+  ['Je recepten', 'Your recipes', 'Deine Rezepte', 'Tus recetas'],
+  [
+    'Tik op een recept om het te openen: kookmodus, omrekenen, printen en delen. Met het sterretje zet je het bij je favorieten.',
+    'Tap a recipe to open it: cooking mode, scaling, printing and sharing. The star adds it to your favourites.',
+    'Tippe auf ein Rezept, um es zu öffnen: Kochmodus, Umrechnen, Drucken und Teilen. Mit dem Stern kommt es zu deinen Favoriten.',
+    'Toca una receta para abrirla: modo cocina, escalar, imprimir y compartir. Con la estrella la añades a tus favoritos.'
+  ],
+  [
+    'Orden recepten in mappen per partie, menu of seizoen. Een recept kan in meer mappen staan.',
+    'Sort recipes into folders by section, menu or season. A recipe can be in more than one folder.',
+    'Ordne Rezepte in Ordnern nach Posten, Menü oder Saison. Ein Rezept kann in mehreren Ordnern stehen.',
+    'Ordena las recetas en carpetas por partida, menú o temporada. Una receta puede estar en varias carpetas.'
+  ],
+  [
+    'Deel een receptenboek met je brigade. Iedereen kookt van dezelfde versie, op de eigen telefoon.',
+    'Share a recipe book with your brigade. Everyone cooks from the same version, on their own phone.',
+    'Teile ein Rezeptbuch mit deiner Brigade. Alle kochen nach derselben Version, auf dem eigenen Handy.',
+    'Comparte un recetario con tu brigada. Todos cocinan con la misma versión, en su propio móvil.'
+  ],
+  [
+    'MEP-lijsten per post, allergenen per recept en de foodcost van je gerechten.',
+    'Prep lists per section, allergens per recipe and the food cost of your dishes.',
+    'MEP-Listen pro Posten, Allergene pro Rezept und der Wareneinsatz deiner Gerichte.',
+    'Listas MEP por partida, alérgenos por receta y el food cost de tus platos.'
+  ],
+  [
+    'Je account, Savour Pro, instellingen, taal en licht of donker. Uitleg nodig? Op elk scherm staat naast de titel een i-knopje, met daarin ook deze rondleiding.',
+    'Your account, Savour Pro, settings, language and light or dark. Need help? Every screen has an i button next to the title, which also contains this tour.',
+    'Dein Konto, Savour Pro, Einstellungen, Sprache und hell oder dunkel. Brauchst du Hilfe? Auf jedem Bildschirm steht neben dem Titel ein i-Knopf, dort findest du auch diesen Rundgang.',
+    'Tu cuenta, Savour Pro, ajustes, idioma y claro u oscuro. ¿Necesitas ayuda? En cada pantalla hay un botón i junto al título, con este recorrido incluido.'
+  ],
+  ['Je recept', 'Your recipe', 'Dein Rezept', 'Tu receta'],
+  [
+    'Het recept staat er precies zoals jij het hebt ingevoerd. Hier zie je de opbrengst en hoeveel ingrediënten en stappen het heeft.',
+    'The recipe is exactly as you entered it. Here you see the yield and how many ingredients and steps it has.',
+    'Das Rezept steht genau so da, wie du es eingegeben hast. Hier siehst du die Ausbeute und wie viele Zutaten und Schritte es hat.',
+    'La receta está exactamente como la introdujiste. Aquí ves el rendimiento y cuántos ingredientes y pasos tiene.'
+  ],
+  [
+    'Grote letters en het scherm blijft aan. Handig met natte handen in de keuken.',
+    'Large text and the screen stays on. Handy with wet hands in the kitchen.',
+    'Große Schrift, und der Bildschirm bleibt an. Praktisch mit nassen Händen in der Küche.',
+    'Letra grande y la pantalla se mantiene encendida. Práctico con las manos mojadas en la cocina.'
+  ],
+  [
+    'Kies ½×, 2×, 5× of 10×, typ een eigen factor, of reken om naar het aantal porties of de hoeveelheid van één ingrediënt die je hebt. Het origineel blijft altijd bewaard.',
+    'Choose ½×, 2×, 5× or 10×, type your own factor, or scale to a number of portions or to the amount of one ingredient you have. The original is always kept.',
+    'Wähle ½×, 2×, 5× oder 10×, tippe einen eigenen Faktor ein oder rechne auf die Portionenzahl oder die Menge einer Zutat um, die du hast. Das Original bleibt immer erhalten.',
+    'Elige ½×, 2×, 5× o 10×, escribe tu propio factor o escala al número de raciones o a la cantidad de un ingrediente que tienes. El original siempre se conserva.'
+  ],
+  [
+    'Vink af wat je klaar hebt staan. De hoeveelheden rekenen mee als je omrekent.',
+    'Tick off what you have ready. The quantities change along when you scale.',
+    'Hake ab, was du bereitstehen hast. Die Mengen rechnen beim Umrechnen mit.',
+    'Marca lo que ya tienes listo. Las cantidades cambian al escalar.'
+  ],
+  [
+    'Bewerken, printen en delen',
+    'Edit, print and share',
+    'Bearbeiten, drucken und teilen',
+    'Editar, imprimir y compartir'
+  ],
+  [
+    'Pas het recept aan, print het netjes op A4 of deel een link, ook met iemand zonder account.',
+    'Edit the recipe, print it neatly on A4 or share a link, also with someone without an account.',
+    'Passe das Rezept an, drucke es sauber auf A4 oder teile einen Link, auch mit jemandem ohne Konto.',
+    'Edita la receta, imprímela bien en A4 o comparte un enlace, también con alguien sin cuenta.'
+  ],
+  [
+    'Onder deze knop zet je het recept in een map, maak je een kopie of verwijder je het.',
+    'Under this button you put the recipe in a folder, make a copy or delete it.',
+    'Unter diesem Knopf legst du das Rezept in einen Ordner, machst eine Kopie oder löschst es.',
+    'Con este botón pones la receta en una carpeta, haces una copia o la eliminas.'
+  ],
+  [
+    'Kies importeren of zelf invoeren. Importeren kan uit Word, PDF, Excel, tekst, een webpagina of een andere recepten-app; met Pro ook uit foto’s van kladjes.',
+    'Choose import or enter it yourself. You can import from Word, PDF, Excel, text, a web page or another recipe app; with Pro also from photos of notes.',
+    'Wähle Importieren oder selbst eingeben. Importieren geht aus Word, PDF, Excel, Text, einer Webseite oder einer anderen Rezept-App; mit Pro auch aus Fotos von Notizen.',
+    'Elige importar o introducirla tú. Puedes importar desde Word, PDF, Excel, texto, una página web u otra app de recetas; con Pro también desde fotos de notas.'
+  ],
+  ['Jij controleert alles', 'You check everything', 'Du prüfst alles', 'Tú lo revisas todo'],
+  [
+    'De Savour-lezer zet ingrediënten en bereiding op de goede plek. Je ziet elk recept eerst in een controlescherm: wat twijfel geeft is gemarkeerd, en pas als jij akkoord geeft wordt het opgeslagen.',
+    'The Savour reader puts ingredients and method in the right place. You first see each recipe in a review screen: anything doubtful is marked, and it is only saved once you approve.',
+    'Der Savour-Leser setzt Zutaten und Zubereitung an die richtige Stelle. Du siehst jedes Rezept zuerst in einem Prüfbildschirm: Unsicheres ist markiert, und gespeichert wird erst, wenn du zustimmst.',
+    'El lector de Savour pone ingredientes y elaboración en su sitio. Primero ves cada receta en una pantalla de revisión: lo dudoso está marcado y solo se guarda cuando tú das el visto bueno.'
+  ],
+  ['Veel tegelijk', 'Many at once', 'Viele auf einmal', 'Muchas a la vez'],
+  [
+    'Kies meerdere bestanden of een hele map tegelijk. Honderden recepten zijn zo binnen.',
+    'Choose several files or a whole folder at once. Hundreds of recipes are in quickly.',
+    'Wähle mehrere Dateien oder einen ganzen Ordner auf einmal. Hunderte Rezepte sind so schnell drin.',
+    'Elige varios archivos o una carpeta entera a la vez. Cientos de recetas entran enseguida.'
+  ],
+  ['Een map maken', 'Create a folder', 'Einen Ordner anlegen', 'Crear una carpeta'],
+  [
+    'Maak een map per partie, menu of seizoen, precies zoals jouw keuken werkt.',
+    'Create a folder per section, menu or season, just the way your kitchen works.',
+    'Lege einen Ordner pro Posten, Menü oder Saison an, genau so, wie deine Küche arbeitet.',
+    'Crea una carpeta por partida, menú o temporada, tal como trabaja tu cocina.'
+  ],
+  ['Je mappen', 'Your folders', 'Deine Ordner', 'Tus carpetas'],
+  [
+    'Open een map om recepten toe te voegen of te verwijderen. Een recept kan in meer mappen staan; het blijft één recept.',
+    'Open a folder to add or remove recipes. A recipe can be in more than one folder; it stays one recipe.',
+    'Öffne einen Ordner, um Rezepte hinzuzufügen oder zu entfernen. Ein Rezept kann in mehreren Ordnern stehen; es bleibt ein Rezept.',
+    'Abre una carpeta para añadir o quitar recetas. Una receta puede estar en varias carpetas; sigue siendo una sola receta.'
+  ],
+  ['Je keukenteam', 'Your kitchen team', 'Dein Küchenteam', 'Tu equipo de cocina'],
+  [
+    'Eén receptenboek voor de hele brigade. Past iemand een recept aan, dan ziet iedereen dat meteen.',
+    'One recipe book for the whole brigade. If someone edits a recipe, everyone sees it straight away.',
+    'Ein Rezeptbuch für die ganze Brigade. Passt jemand ein Rezept an, sehen es alle sofort.',
+    'Un recetario para toda la brigada. Si alguien cambia una receta, todos lo ven al instante.'
+  ],
+  [
+    'Nodig collega’s uit en kies hun rol: sous-chef beheert mee, kok voegt toe en bewerkt, werkvloer bekijkt alleen.',
+    'Invite colleagues and choose their role: sous-chef helps manage, cook adds and edits, floor staff only view.',
+    'Lade Kollegen ein und wähle ihre Rolle: Sous-Chef verwaltet mit, Koch fügt hinzu und bearbeitet, Mitarbeiter sehen nur.',
+    'Invita a compañeros y elige su rol: el sous-chef gestiona contigo, el cocinero añade y edita, el personal solo consulta.'
+  ],
+  [
+    'Recepten in het team zetten',
+    'Adding recipes to the team',
+    'Rezepte ins Team stellen',
+    'Poner recetas en el equipo'
+  ],
+  [
+    'Zet je eigen recepten in het team. Ze blijven gekoppeld: pas je je eigen recept aan, dan verandert het teamrecept mee.',
+    'Put your own recipes in the team. They stay linked: if you edit your own recipe, the team recipe changes too.',
+    'Stelle deine eigenen Rezepte ins Team. Sie bleiben verknüpft: Änderst du dein eigenes Rezept, ändert sich das Teamrezept mit.',
+    'Pon tus propias recetas en el equipo. Siguen vinculadas: si cambias tu receta, la del equipo cambia también.'
+  ],
+  [
+    'Receptenbibliotheek van het team',
+    'The team’s recipe library',
+    'Rezeptbibliothek des Teams',
+    'Biblioteca de recetas del equipo'
+  ],
+  [
+    'Alle recepten van het team, met zoeken. Een recept openen werkt hetzelfde als in je eigen bibliotheek.',
+    'All the team’s recipes, with search. Opening a recipe works the same as in your own library.',
+    'Alle Rezepte des Teams, mit Suche. Ein Rezept öffnen funktioniert wie in deiner eigenen Bibliothek.',
+    'Todas las recetas del equipo, con búsqueda. Abrir una receta funciona igual que en tu biblioteca.'
+  ],
+  ['Mappen in het team', 'Folders in the team', 'Ordner im Team', 'Carpetas del equipo'],
+  [
+    'Orden de teamrecepten in mappen, bijvoorbeeld per partie of per menukaart.',
+    'Sort the team recipes into folders, for example per section or per menu.',
+    'Ordne die Teamrezepte in Ordnern, zum Beispiel pro Posten oder pro Karte.',
+    'Ordena las recetas del equipo en carpetas, por ejemplo por partida o por carta.'
+  ],
+  ['MEP-lijsten van het team', 'The team’s prep lists', 'MEP-Listen des Teams', 'Listas MEP del equipo'],
+  [
+    'Elke post zijn eigen MEP-lijst. Wat iemand afvinkt, zien de anderen meteen.',
+    'Each section its own prep list. What someone ticks off, the others see straight away.',
+    'Jeder Posten seine eigene MEP-Liste. Was jemand abhakt, sehen die anderen sofort.',
+    'Cada partida su propia lista MEP. Lo que alguien marca, los demás lo ven al instante.'
+  ],
+  ['Als medewerker bekijken', 'View as staff', 'Als Mitarbeiter ansehen', 'Ver como empleado'],
+  [
+    'Zie het team zoals een medewerker het ziet, zonder iets aan te passen.',
+    'See the team the way a staff member sees it, without changing anything.',
+    'Sieh das Team so, wie ein Mitarbeiter es sieht, ohne etwas zu ändern.',
+    'Ve el equipo como lo ve un empleado, sin cambiar nada.'
+  ],
+  [
+    'Print de recepten van het team, bijvoorbeeld als map voor op de pass.',
+    'Print the team’s recipes, for example as a binder for the pass.',
+    'Drucke die Rezepte des Teams, zum Beispiel als Mappe für den Pass.',
+    'Imprime las recetas del equipo, por ejemplo como carpeta para el pase.'
+  ],
+  [
+    'Naam, foto en categorieën van het team.',
+    'The team’s name, photo and categories.',
+    'Name, Foto und Kategorien des Teams.',
+    'Nombre, foto y categorías del equipo.'
+  ],
+  [
+    'Per post een lijst met alles wat vandaag klaar moet staan: per kaart, met kopjes en onderdelen. Iedereen vinkt af op de eigen telefoon.',
+    'Per section a list of everything that has to be ready today: per menu, with headings and items. Everyone ticks off on their own phone.',
+    'Pro Posten eine Liste mit allem, was heute bereitstehen muss: pro Karte, mit Überschriften und Positionen. Alle haken auf dem eigenen Handy ab.',
+    'Por partida, una lista con todo lo que debe estar listo hoy: por carta, con apartados y elementos. Todos marcan en su propio móvil.'
+  ],
+  [
+    'Begin een lijst voor een post, zelf of voor je keukenteam.',
+    'Start a list for a section, for yourself or for your kitchen team.',
+    'Beginne eine Liste für einen Posten, für dich oder dein Küchenteam.',
+    'Empieza una lista para una partida, para ti o para tu equipo de cocina.'
+  ],
+  [
+    'Heb je al een MEP-lijst in Excel, Word of op papier? Savour leest hem in en jij keurt alles goed voordat hij wordt opgeslagen.',
+    'Already have a prep list in Excel, Word or on paper? Savour reads it in and you approve everything before it is saved.',
+    'Hast du schon eine MEP-Liste in Excel, Word oder auf Papier? Savour liest sie ein, und du bestätigst alles, bevor sie gespeichert wird.',
+    '¿Ya tienes una lista MEP en Excel, Word o papel? Savour la lee y tú lo apruebas todo antes de guardarla.'
+  ],
+  ['Je lijsten', 'Your lists', 'Deine Listen', 'Tus listas'],
+  [
+    'Open een lijst om af te vinken, te bewerken of te printen. Lijsten van je keukenteam staan eronder.',
+    'Open a list to tick off, edit or print. Your kitchen team’s lists are below.',
+    'Öffne eine Liste zum Abhaken, Bearbeiten oder Drucken. Die Listen deines Küchenteams stehen darunter.',
+    'Abre una lista para marcar, editar o imprimir. Las de tu equipo están debajo.'
+  ],
+  ['Lijst en Bewerken', 'List and Edit', 'Liste und Bearbeiten', 'Lista y Editar'],
+  [
+    'In Lijst vink je af. In Bewerken voeg je kaarten, kopjes en onderdelen toe en zet je ze in de goede volgorde.',
+    'In List you tick off. In Edit you add menus, headings and items and put them in the right order.',
+    'In Liste hakst du ab. In Bearbeiten fügst du Karten, Überschriften und Positionen hinzu und bringst sie in die richtige Reihenfolge.',
+    'En Lista marcas. En Editar añades cartas, apartados y elementos y los ordenas.'
+  ],
+  ['Couverts', 'Covers', 'Gedecke', 'Cubiertos'],
+  [
+    'Vul per kaart het aantal couverts in. Zo weet iedereen hoeveel er vandaag nodig is.',
+    'Enter the number of covers per menu. That way everyone knows how much is needed today.',
+    'Trage pro Karte die Anzahl der Gedecke ein. So weiß jeder, wie viel heute gebraucht wird.',
+    'Indica el número de cubiertos por carta. Así todos saben cuánto hace falta hoy.'
+  ],
+  ['Afvinken', 'Ticking off', 'Abhaken', 'Marcar'],
+  [
+    'Tik een onderdeel aan als het klaar is. Je collega’s zien het meteen, ook als je even geen internet hebt: Savour stuurt het later door.',
+    'Tap an item when it is done. Your colleagues see it straight away, even if you are briefly offline: Savour sends it on later.',
+    'Tippe eine Position an, wenn sie fertig ist. Deine Kollegen sehen es sofort, auch wenn du kurz kein Internet hast: Savour schickt es später nach.',
+    'Toca un elemento cuando esté listo. Tus compañeros lo ven al instante, incluso si te quedas sin internet un momento: Savour lo envía después.'
+  ],
+  [
+    'Verberg wat al klaar is, zodat je alleen ziet wat nog gedaan moet worden.',
+    'Hide what is already done, so you only see what still needs doing.',
+    'Blende aus, was schon fertig ist, damit du nur siehst, was noch zu tun ist.',
+    'Oculta lo que ya está listo para ver solo lo que falta.'
+  ],
+  ['Kookmodus en printen', 'Cooking mode and printing', 'Kochmodus und Drucken', 'Modo cocina e imprimir'],
+  [
+    'Kookmodus geeft grote letters en houdt het scherm aan. Printen zet de hele lijst op één A4.',
+    'Cooking mode gives large text and keeps the screen on. Printing puts the whole list on one A4.',
+    'Der Kochmodus zeigt große Schrift und hält den Bildschirm an. Drucken bringt die ganze Liste auf ein A4.',
+    'El modo cocina usa letra grande y mantiene la pantalla encendida. Imprimir pone toda la lista en un A4.'
+  ],
+  [
+    'Maak de lijst leeg voor een nieuwe dag, geef hem een andere naam, maak een kopie of archiveer hem.',
+    'Clear the list for a new day, rename it, make a copy or archive it.',
+    'Leere die Liste für einen neuen Tag, benenne sie um, erstelle eine Kopie oder archiviere sie.',
+    'Vacía la lista para un nuevo día, cámbiale el nombre, haz una copia o archívala.'
+  ],
+  [
+    'Savour herkent per recept de allergenen uit de ingrediënten. Jij kijkt ze na en vult aan waar nodig.',
+    'Savour recognises the allergens of each recipe from its ingredients. You check them and add to them where needed.',
+    'Savour erkennt pro Rezept die Allergene aus den Zutaten. Du prüfst sie und ergänzt, wo nötig.',
+    'Savour reconoce los alérgenos de cada receta a partir de sus ingredientes. Tú los revisas y completas cuando haga falta.'
+  ],
+  [
+    'Nakijken, ingrediënten en allergenen',
+    'Review, ingredients and allergens',
+    'Prüfen, Zutaten und Allergene',
+    'Revisar, ingredientes y alérgenos'
+  ],
+  [
+    'Onder Nakijken staat wat Savour niet zeker weet. Bij Ingrediënten leg je per product de allergenen vast; dat geldt dan voor al je recepten.',
+    'Review shows what Savour is not sure about. Under Ingredients you set the allergens per product; that then applies to all your recipes.',
+    'Unter Prüfen steht, was Savour nicht sicher weiß. Bei Zutaten legst du die Allergene pro Produkt fest; das gilt dann für alle deine Rezepte.',
+    'En Revisar está lo que Savour no sabe con seguridad. En Ingredientes fijas los alérgenos por producto; eso vale para todas tus recetas.'
+  ],
+  ['Zoeken en toevoegen', 'Search and add', 'Suchen und hinzufügen', 'Buscar y añadir'],
+  [
+    'Zoek een ingrediënt of voeg er een toe, bijvoorbeeld een eigen product van je leverancier.',
+    'Search for an ingredient or add one, for example a product from your supplier.',
+    'Suche eine Zutat oder füge eine hinzu, zum Beispiel ein Produkt deines Lieferanten.',
+    'Busca un ingrediente o añade uno, por ejemplo un producto de tu proveedor.'
+  ],
+  [
+    'Reken uit wat een gerecht kost, wat je ervoor moet vragen en wat je eraan overhoudt. Jouw prijzen zie alleen jij.',
+    'Work out what a dish costs, what to charge for it and what you keep. Only you see your prices.',
+    'Rechne aus, was ein Gericht kostet, was du dafür verlangen solltest und was dir bleibt. Deine Preise siehst nur du.',
+    'Calcula cuánto cuesta un plato, cuánto cobrar y cuánto te queda. Solo tú ves tus precios.'
+  ],
+  ['Tabbladen', 'Tabs', 'Registerkarten', 'Pestañas'],
+  [
+    'Begin met Snel rekenen: vul de ingrediënten en hun inkoopprijs in en je ziet meteen wat een portie kost.',
+    'Start with Quick calculation: enter the ingredients and their purchase price and you see straight away what a portion costs.',
+    'Beginne mit Schnell rechnen: Gib die Zutaten und ihren Einkaufspreis ein, und du siehst sofort, was eine Portion kostet.',
+    'Empieza con Cálculo rápido: introduce los ingredientes y su precio de compra y verás al instante cuánto cuesta una ración.'
+  ],
+  [
+    'Je account, Savour Pro, het logo op je prints, de weergave, het menu, categorieën en het opschonen van dubbele recepten.',
+    'Your account, Savour Pro, the logo on your prints, display, the menu, categories and cleaning up duplicate recipes.',
+    'Dein Konto, Savour Pro, das Logo auf deinen Ausdrucken, die Ansicht, das Menü, Kategorien und das Aufräumen doppelter Rezepte.',
+    'Tu cuenta, Savour Pro, el logo en tus impresiones, la vista, el menú, las categorías y la limpieza de recetas duplicadas.'
+  ],
   // ---- Rondleiding: naam van de zaak als lead (2026-12-14) ----
   [
     'Vul je bij de rondleiding de naam van je zaak in, dan bewaren we die naam en de taal van de rondleiding, zodat we weten welke zaken Savour bekijken. We vragen daarbij geen e-mailadres of andere gegevens. Wil je dat we de naam weghalen, mail dan naar contact@savour.page.',
@@ -9457,12 +9785,7 @@ export const strings = [
     '¿Quieres que lo configuremos todo por ti? Forma parte del servicio de importación.'
   ],
   // ---- Kijk in je e-mail: blijvend scherm na aanmelden en wachtwoord vergeten (2026-12-14) ----
-  [
-    'Kijk in je e-mail',
-    'Check your email',
-    'Schau in deine E-Mails',
-    'Mira tu correo'
-  ],
+  ['Kijk in je e-mail', 'Check your email', 'Schau in deine E-Mails', 'Mira tu correo'],
   [
     'Bijna klaar: open je mail',
     'Almost done: open your email',
@@ -9499,18 +9822,8 @@ export const strings = [
     'Keine E-Mail gesehen? Schau auch im Spam-Ordner nach. Hast du mehrere bekommen, nimm die neueste.',
     '¿No ves el correo? Mira también en spam o correo no deseado. Si has recibido varios, usa el más reciente.'
   ],
-  [
-    'Mail opnieuw sturen',
-    'Send email again',
-    'E-Mail erneut senden',
-    'Volver a enviar el correo'
-  ],
-  [
-    'Adres aanpassen',
-    'Change address',
-    'Adresse ändern',
-    'Cambiar la dirección'
-  ],
+  ['Mail opnieuw sturen', 'Send email again', 'E-Mail erneut senden', 'Volver a enviar el correo'],
+  ['Adres aanpassen', 'Change address', 'Adresse ändern', 'Cambiar la dirección'],
   [
     'Al geklikt op de link?',
     'Already clicked the link?',
@@ -10641,10 +10954,5 @@ export const patterns = [
   ],
   ['Niet toegestaan.', 'Not allowed.', 'Nicht erlaubt.', 'No permitido.'],
   // ---- Kijk in je e-mail: blijvend scherm na aanmelden en wachtwoord vergeten (2026-12-14) ----
-  [
-    '^Opnieuw sturen over (\\d+) s$',
-    'Send again in $1 s',
-    'Erneut senden in $1 s',
-    'Volver a enviar en $1 s'
-  ]
+  ['^Opnieuw sturen over (\\d+) s$', 'Send again in $1 s', 'Erneut senden in $1 s', 'Volver a enviar en $1 s']
 ];
