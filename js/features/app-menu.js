@@ -318,7 +318,7 @@ function appNavItemHtml(g, label) {
   if (g.direct)
     return `<div class="app-nav-item" data-nav-group="${g.id}"><button type="button" class="app-nav-btn${g.on ? ' is-on' : ''}" onclick="closeAppNav();${g.direct}">${label}</button></div>`;
   const open = appNavOpen === g.id;
-  return `<div class="app-nav-item${open ? ' is-open' : ''}" data-nav-group="${g.id}" onmouseleave="appNavLeave(this)"><button type="button" class="app-nav-btn${g.on ? ' is-on' : ''}" aria-haspopup="true" aria-expanded="${open}" onclick="toggleAppNav('${g.id}')">${label}<i aria-hidden="true"></i></button>${appNavDropHtml(g)}</div>`;
+  return `<div class="app-nav-item${open ? ' is-open' : ''}" data-nav-group="${g.id}" onmouseenter="appNavEnter(this)" onmouseleave="appNavLeave(this)"><button type="button" class="app-nav-btn${g.on ? ' is-on' : ''}" aria-haspopup="true" aria-expanded="${open}" onclick="toggleAppNav('${g.id}')">${label}<i aria-hidden="true"></i></button>${appNavDropHtml(g)}</div>`;
 }
 
 // De knoppen in de bovenbalk, en rechts Mijn Savour met je initiaal.
@@ -373,6 +373,14 @@ function closeAppNav() {
 function appNavPick(el) {
   el.closest('.app-nav-item')?.classList.add('is-picked');
   closeAppNav();
+}
+
+// Muis op een ander kopje: het lijstje dat nog openstond (aangeklikt of met de toetsenbordfocus) gaat dicht,
+// zodat er nooit twee tegelijk openstaan.
+function appNavEnter(item) {
+  if (appNavOpen && appNavOpen !== item.dataset.navGroup) closeAppNav();
+  const focused = document.activeElement?.closest?.('.app-nav-item');
+  if (focused && focused !== item) document.activeElement.blur();
 }
 
 function appNavLeave(item) {
