@@ -68,6 +68,19 @@ function ensureFoodcost() {
   return costLoading;
 }
 
+// Supabase geeft per verzoek hoogstens 1000 regels. Een prijslijst van een groothandel heeft er zo meer:
+// haal alles in delen op, anders verdwijnen producten en prijzen stil uit de berekening.
+async function costSelectAll(build) {
+  const size = 1000;
+  const data = [];
+  for (let from = 0; ; from += size) {
+    const res = await build().range(from, from + size - 1);
+    if (res.error) return res;
+    data.push(...(res.data || []));
+    if ((res.data || []).length < size) return { data, error: null };
+  }
+}
+
 async function loadFoodcost(uid) {
   const next = emptyCostData();
   next.user = uid;
@@ -80,19 +93,21 @@ async function loadFoodcost(uid) {
   const q = t => supabaseClient.from(t).select('*');
   const [products, prices, suppliers, recipesRes, menus, items, settings, imports, dishes, indications] =
     await Promise.all([
-      q('cost_products').order('name'),
-      q('cost_prices').order('valid_from', { ascending: false }).order('created_at', { ascending: false }),
+      costSelectAll(() => q('cost_products').order('name').order('id')),
+      costSelectAll(() =>
+        q('cost_prices').order('valid_from', { ascending: false }).order('created_at', { ascending: false }).order('id')
+      ),
       q('cost_suppliers').order('name'),
-      q('cost_recipes'),
+      costSelectAll(() => q('cost_recipes').order('recipe_id')),
       q('cost_menus').order('created_at'),
-      q('cost_menu_items').order('position'),
+      costSelectAll(() => q('cost_menu_items').order('position').order('id')),
       q('cost_settings').maybeSingle(),
       supabaseClient
         .from('cost_imports')
         .select('id,supplier_id,file_name,approved,created_at')
         .order('created_at', { ascending: false })
         .limit(20),
-      q('cost_dishes').order('name'),
+      costSelectAll(() => q('cost_dishes').order('name').order('id')),
       supabaseClient.rpc('savour_cost_indications')
     ]);
   if (products.error) {
