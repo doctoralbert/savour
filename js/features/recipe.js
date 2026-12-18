@@ -50,7 +50,8 @@ function openRecipe(id, context = 'library') {
   // Zonder Pro staan recepten boven de 100 op slot (lockedRecipeIds in js/features/pro.js).
   if (isRecipeLocked(id)) return showRecipeLocked();
   // Alleen vanuit een lijst onthouden (niet als je van het ene recept naar het andere gaat).
-  if (!$('detail')?.classList.contains('active')) recipeReturnScroll = window.scrollY;
+  const fromView = document.querySelector('#appShell .view.active')?.id;
+  if (fromView !== 'detail') recipeReturnScroll = window.scrollY;
   currentId = id;
   const r = findRecipe(id);
   if (!r) return;
@@ -76,6 +77,11 @@ function openRecipe(id, context = 'library') {
     recipeReturnView = 'mep';
     recipeReturnShared = null;
     recipeReturnFolder = null;
+  } else if (context === 'foodcost' || context === 'menus') {
+    // Vanuit Foodcost (een gerecht of de kostprijs van een recept) of Tools → Menu's: terug daarheen.
+    recipeReturnView = context;
+    recipeReturnShared = null;
+    recipeReturnFolder = null;
   } else if (context === 'favorite') {
     recipeReturnView = 'favorites';
     recipeReturnShared = null;
@@ -85,6 +91,8 @@ function openRecipe(id, context = 'library') {
     recipeReturnShared = null;
     recipeReturnFolder = null;
   }
+  // Wat er open stond op dat scherm (tabblad, menu, gerecht), voor Terug (viewSubState in navigation.js).
+  if (fromView !== 'detail') recipeReturnSub = fromView === recipeReturnView ? viewSubState(fromView) : null;
   const ingredients = r.ingredients?.length ? r.ingredients : [];
   const steps = r.steps?.length ? r.steps : [];
   const rid = escJs(r.id);

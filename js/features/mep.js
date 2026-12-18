@@ -243,9 +243,11 @@ async function renderMep() {
   if (mepOpenId && !mepListById(mepOpenId)) mepOpenId = null;
   if (mepOpenId) {
     renderMepList();
+    rememberViewState();
     return queueTour('mepList');
   }
   renderMepOverview();
+  rememberViewState();
   queueTour('mep');
 }
 

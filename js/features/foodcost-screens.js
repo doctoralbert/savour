@@ -11,6 +11,10 @@
 let costTab = null; // null: kies bij openen (zonder prijzen eerst Snel rekenen)
 let costFilter = 'all';
 let costMenuOpen = null;
+// Open venster voor vernieuwen en Terug (viewSubState in navigation.js): { d: gerecht-id } of { k: recept-id }.
+// Blijft staan als er een venster overheen komt (bijv. een regel van het gerecht) en verdwijnt bij sluiten.
+let costOpenFrom = null;
+let costReopen = null; // na vernieuwen of Terug: dit venster weer openen zodra de prijzen er zijn
 let costSearch = ''; // zoeken in het tabblad Recepten
 let costShowAll = false;
 const COST_LIST_STEP = 150;
@@ -103,6 +107,8 @@ async function openRecipeCostDialog(id = currentId) {
     'kp-recipe'
   );
   el.dataset.recipe = String(r.id);
+  costOpenFrom = { k: String(r.id) };
+  rememberViewState();
 }
 
 function recipeCostBody(r, c, rc) {
@@ -208,7 +214,7 @@ function openCostLine(recipeId, index) {
   if (s.recipe) {
     row(
       'Basisrecept',
-      `<button type="button" class="btn-quiet" onclick="closeCostDialog();openRecipe('${escJs(s.recipe.id)}')" translate="no">${esc(s.recipe.title)}</button>`
+      `<button type="button" class="btn-quiet" onclick="openRecipeFromCost('${escJs(s.recipe.id)}')" translate="no">${esc(s.recipe.title)}</button>`
     );
     if (s.sub) row('Kosten basisrecept', `${s.sub.complete ? '' : esc(t('minstens')) + ' '}${fcMoney(s.sub.total)}`);
     if (s.yieldAmount) row('Opbrengst basisrecept', `<span translate="no">${esc(s.recipe.yield)}</span>`);
@@ -318,7 +324,8 @@ function costDate(d) {
 }
 
 function costDialog(html, cls = '') {
-  closeCostDialog();
+  // Niet closeCostDialog: een venster over een gerecht heen houdt het gerecht als plek om naar terug te gaan.
+  $('costDialog')?.remove();
   document.body.insertAdjacentHTML(
     'beforeend',
     `<div class="modal sv-dialog open" id="costDialog" role="dialog" aria-modal="true"><div class="sv-dialog-box kp-dialog ${cls}">${modalCloseHtml()}${html}</div></div>`
@@ -327,8 +334,19 @@ function costDialog(html, cls = '') {
   closableModal(el, closeCostDialog);
   return el;
 }
+// Basisrecept openen vanuit een kostprijsvenster. Terug gaat naar waar het venster openstond: Foodcost (met het
+// gerecht of de kostprijs weer open), een MEP-lijst, of het recept waar je was (openLinkedRecipe).
+function openRecipeFromCost(id) {
+  const from = document.querySelector('#appShell .view.active')?.id;
+  if (from === 'detail') openLinkedRecipe(id);
+  else openRecipe(id, from === 'foodcost' ? 'foodcost' : from === 'mep' ? 'mep' : 'library');
+  closeCostDialog();
+}
 function closeCostDialog() {
   $('costDialog')?.remove();
+  if (!costOpenFrom) return;
+  costOpenFrom = null;
+  rememberViewState();
 }
 
 async function setCostChoice(recipeId, key, choice) {
@@ -703,21 +721,29 @@ function renderFoodcost() {
                   : costDishesHtml();
   host.innerHTML = `${costTabsHtml(tabs)}${body}${costLiveViewSwitchHtml(true)}`;
   if (costTab === 'quick') startCostQuick();
+  // Na vernieuwen of Terug vanuit een recept: het gerecht of de kostprijs die open stond weer openen.
+  const reopen = costReopen;
+  costReopen = null;
+  if (reopen?.d && costDish(reopen.d)) openDishEditor(reopen.d);
+  else if (reopen?.k && findRecipe(reopen.k)) openRecipeCostDialog(reopen.k);
+  rememberViewState();
 }
 
-function costTabsHtml(tabs) {
-  return `<div class="kp-tabs" role="tablist">${tabs.map(([id, label]) => `<button type="button" role="tab" aria-selected="${costTab === id}" class="${costTab === id ? 'is-on' : ''}" onclick="setCostTab('${id}')">${esc(t(label))}</button>`).join('')}</div>`;
+function costTabsHtml(tabs, on = costTab) {
+  return `<div class="kp-tabs" role="tablist">${tabs.map(([id, label]) => `<button type="button" role="tab" aria-selected="${on === id}" class="${on === id ? 'is-on' : ''}" onclick="setCostTab('${id}')">${esc(t(label))}</button>`).join('')}</div>`;
 }
 
 // De versie van savour.page: twee tabbladen, geen database nodig (Snel rekenen bewaart alleen in de browser).
 function renderFoodcostLive(host) {
-  if (costTab !== 'quick' && costTab !== 'soon') costTab = 'quick';
+  // costTab zelf niet veranderen: na vernieuwen is de beheerder nog niet bekend (setAdminLink) en dan moet het
+  // tabblad van de testversie (bijv. Gerechten) blijven staan.
+  const on = costTab === 'soon' ? 'soon' : 'quick';
   const tabs = [
     ['quick', 'Snel rekenen'],
     ['soon', 'Binnenkort in Savour']
   ];
-  host.innerHTML = `${costTabsHtml(tabs)}${costTab === 'soon' ? costSoonHtml() : costQuickHtml()}${costLiveViewSwitchHtml(false)}`;
-  if (costTab === 'quick') startCostQuick();
+  host.innerHTML = `${costTabsHtml(tabs, on)}${on === 'soon' ? costSoonHtml() : costQuickHtml()}${costLiveViewSwitchHtml(false)}`;
+  if (on === 'quick') startCostQuick();
 }
 
 // Eerlijke uitleg van wat we testen, zonder datums te beloven.
@@ -939,6 +965,8 @@ function openDishEditor(id) {
     'kp-dish'
   );
   el.dataset.dish = d.id;
+  costOpenFrom = { d: String(d.id) };
+  rememberViewState();
 }
 
 // Slotje: van Auto naar een eigen prijs (begint bij de uitgerekende prijs) of terug naar Auto.
