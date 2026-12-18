@@ -1799,6 +1799,7 @@ function renderProducts() {
         : ingredientsTabHtml(scope, edit);
   host.innerHTML = `${scopes.length > 1 ? productScopeTabs(scopes, scope) : ''}${status}${productsExplainHtml(scope)}${ownListOfferHtml(scope)}${foreignNamesOfferHtml(scope, edit)}${tabs}${body}`;
   if (productTab === 'list') renderProductList();
+  rememberViewState();
 }
 
 // Ingrediënten met een naam in een andere taal ("Beurre" in een Nederlandse keuken, van vóór 17-11-2026): Savour

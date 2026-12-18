@@ -218,6 +218,7 @@ function showSettingsTab(tab) {
   // Werkvloer: alleen Account en Weergave (geen abonnement, logo, categorieën of opschonen).
   if (isWerkvloer() && !['account', 'view'].includes(tab)) tab = 'account';
   settingsTab = tab;
+  rememberViewState();
   // Menu: de mappen en keukenteams in het menu, met hun volgorde (js/features/folders.js, shared-maps.js).
   if (tab === 'menu') {
     renderFolderManage();

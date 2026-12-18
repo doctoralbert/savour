@@ -18,6 +18,7 @@ function renderMenus() {
     return;
   }
   host.innerHTML = menusOpenId ? menusMenuHtml(menusOpenId) : menusListHtml();
+  rememberViewState();
 }
 
 function menusDishesOf(menuId) {
@@ -68,7 +69,7 @@ function menusMenuHtml(menuId) {
             .map((c, n) => {
               const r = c.recipe_id ? findRecipe(c.recipe_id) : null;
               const name = r
-                ? `<button type="button" class="btn-quiet mn-recipe" onclick="openRecipe('${escJs(String(r.id))}')" translate="no">${esc(c.line)}</button>`
+                ? `<button type="button" class="btn-quiet mn-recipe" onclick="openRecipe('${escJs(String(r.id))}', 'menus')" translate="no">${esc(c.line)}</button>`
                 : `<span translate="no">${esc(c.line)}</span>`;
               const post = c.post
                 ? `<span translate="no">${esc(c.post)}</span>`
