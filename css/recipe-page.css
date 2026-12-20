@@ -1869,3 +1869,15 @@ body.guest-recipe .guest-bar {
     letter-spacing: 0.1em;
   }
 }
+
+/* "In menu zetten": op de computer een knop; op de telefoon in het ⋯-menu, zodat Kookmodus de ruimte houdt. */
+@media (min-width: 761px) {
+  .rp-menu .rp-to-menu-item {
+    display: none !important;
+  }
+}
+@media (max-width: 760px) {
+  #appShell .rp-actions .rp-to-menu {
+    display: none !important;
+  }
+}

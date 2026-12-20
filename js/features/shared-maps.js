@@ -119,34 +119,10 @@ function werkvloerRoute(id) {
 }
 
 // Werkvloer aan of uit: body-klasse (css: body.savour-werkvloer verbergt eigen bibliotheek, bewerken en Pro) en
-// de knoppen onderin op de telefoon zoals gewoon Savour: Recepten en Receptenmappen (van de zaak), Keukenteams
-// (het team) en, in plaats van Recept toevoegen, de MEP-lijsten als het team die gebruikt.
-let regularBottomNav = '';
+// de knoppen onderin op de telefoon (renderBottomNav in js/features/app-menu.js).
 function syncWerkvloerMode() {
-  const m = werkvloerTeam();
-  document.body.classList.toggle('savour-werkvloer', !!m);
-  const nav = document.querySelector('.mobile-bottom-nav');
-  if (!nav) return;
-  if (!regularBottomNav) regularBottomNav = nav.innerHTML;
-  if (!m) {
-    if (nav.dataset.floor) {
-      nav.innerHTML = regularBottomNav;
-      nav.style.removeProperty('grid-template-columns');
-      delete nav.dataset.floor;
-    }
-    return;
-  }
-  const btn = (action, ico, label) =>
-    `<button type="button" onclick="${action}">${icon(ico, { size: 22 })}<small>${esc(label)}</small></button>`;
-  const items = [
-    btn("go('recipes')", 'book', t('Recepten')),
-    btn("go('folders')", 'folder', t('Mappen')),
-    btn(`openShared('${escJs(m.id)}')`, 'users', t('Keukenteams')),
-    ...(teamMepOn(m) ? [btn("go('mep')", 'list', t('MEP-lijsten'))] : [])
-  ];
-  nav.innerHTML = items.join('');
-  nav.dataset.floor = '1';
-  nav.style.setProperty('grid-template-columns', `repeat(${items.length}, 1fr)`, 'important');
+  document.body.classList.toggle('savour-werkvloer', !!werkvloerTeam());
+  renderBottomNav();
 }
 
 // Werkvloer-accounts horen bij een jaarabonnement Savour Zakelijk 5, 10 of 25 (api/team-invite.js en

@@ -425,6 +425,87 @@ export const strings = [
     'Für Zutaten, für die du noch keinen Preis hast, rechnet Savour mit einem Richtpreis: einem gerundeten Gastropreis ohne MwSt. Teilen mindestens 5 Küchen ihren Preis anonym, nimmt Savour deren Median. Niemand sieht jemals deine Preise oder wer was bezahlt.',
     'Para los ingredientes sin precio propio, Savour calcula con un precio orientativo: un precio de hostelería redondeado sin IVA. Si al menos 5 cocinas comparten su precio de forma anónima, Savour usa su mediana. Nadie ve nunca tus precios ni quién paga qué.'
   ],
+  ['In menu zetten', 'Add to menu', 'In Menü setzen', 'Añadir a un menú'],
+  ['In welk menu?', 'Which menu?', 'In welches Menü?', '¿En qué menú?'],
+  ['Nieuw menu', 'New menu', 'Neues Menü', 'Menú nuevo'],
+  [
+    'Bij welk gerecht hoort dit?',
+    'Which dish does this belong to?',
+    'Zu welchem Gericht gehört das?',
+    '¿A qué plato pertenece?'
+  ],
+  ['Staat nu in het menu:', 'Now on the menu:', 'Steht jetzt im Menü:', 'Ya está en el menú:'],
+  ['Menu openen', 'Open menu', 'Menü öffnen', 'Abrir el menú'],
+  ['Verder met dit recept', 'Continue with this recipe', 'Weiter mit diesem Rezept', 'Seguir con esta receta'],
+  ['MEP-lijsten aanvullen', 'Add to prep lists', 'MEP-Listen ergänzen', 'Completar listas MEP'],
+  [
+    'Iets veranderd aan het menu? Maak de lijsten opnieuw: Savour vult aan en haalt nooit iets weg.',
+    'Changed the menu? Make the lists again: Savour adds and never removes anything.',
+    'Etwas am Menü geändert? Erstelle die Listen erneut: Savour ergänzt und entfernt nie etwas.',
+    '¿Has cambiado el menú? Crea las listas de nuevo: Savour completa y nunca quita nada.'
+  ],
+  [
+    'Kies per gerecht welke partie wat maakt. Elke partie krijgt een eigen MEP-lijst.',
+    'Choose per dish which section makes what. Each section gets its own prep list.',
+    'Wähle pro Gericht, welcher Posten was macht. Jeder Posten bekommt eine eigene MEP-Liste.',
+    'Elige por plato qué partida hace qué. Cada partida tiene su propia lista MEP.'
+  ],
+  [
+    'component heeft nog geen partie en staat op geen enkele lijst.',
+    'component has no section yet and is not on any list.',
+    'Komponente hat noch keinen Posten und steht auf keiner Liste.',
+    'componente aún no tiene partida y no está en ninguna lista.'
+  ],
+  [
+    'componenten hebben nog geen partie en staan op geen enkele lijst.',
+    'components have no section yet and are not on any list.',
+    'Komponenten haben noch keinen Posten und stehen auf keiner Liste.',
+    'componentes aún no tienen partida y no están en ninguna lista.'
+  ],
+  [
+    'Onder Recepten staan ook je mappen: orden recepten per partie, menu of seizoen. Een recept kan in meer mappen staan.',
+    'Your folders are under Recipes too: organise recipes by section, menu or season. A recipe can be in several folders.',
+    'Unter Rezepte findest du auch deine Ordner: Ordne Rezepte nach Posten, Menü oder Saison. Ein Rezept kann in mehreren Ordnern liegen.',
+    'En Recetas también están tus carpetas: ordena las recetas por partida, menú o temporada. Una receta puede estar en varias carpetas.'
+  ],
+  [
+    'Zet je gerechten in een menu of kaart. Daar zie je ook de kostprijs, de MEP en de allergenen.',
+    'Put your dishes on a menu. There you also see the cost, the prep and the allergens.',
+    'Setze deine Gerichte in ein Menü oder eine Karte. Dort siehst du auch Kosten, MEP und Allergene.',
+    'Pon tus platos en un menú o una carta. Allí ves también el coste, la MEP y los alérgenos.'
+  ],
+  [
+    'Per post een lijst met alles wat vandaag klaar moet staan. Iedereen vinkt af op de eigen telefoon.',
+    'A list per section with everything that has to be ready today. Everyone ticks off on their own phone.',
+    'Pro Posten eine Liste mit allem, was heute bereitstehen muss. Jeder hakt auf dem eigenen Handy ab.',
+    'Una lista por partida con todo lo que debe estar listo hoy. Cada uno marca en su propio móvil.'
+  ],
+  [
+    'Reken uit wat een gerecht kost en wat je eraan overhoudt.',
+    'Work out what a dish costs and what you have left.',
+    'Rechne aus, was ein Gericht kostet und was dir bleibt.',
+    'Calcula cuánto cuesta un plato y cuánto te queda.'
+  ],
+  [
+    'Hier staan je gangenmenu’s en je à la carte kaart, per gerecht uitgewerkt met je eigen recepten.',
+    'Here are your set menus and your à la carte menu, worked out per dish with your own recipes.',
+    'Hier stehen deine Gangmenüs und deine À-la-carte-Karte, pro Gericht ausgearbeitet mit deinen eigenen Rezepten.',
+    'Aquí están tus menús de varios platos y tu carta, desarrollados por plato con tus propias recetas.'
+  ],
+  [
+    'Kies een gangenmenu of een à la carte kaart en voeg je gerechten toe.',
+    'Choose a set menu or an à la carte menu and add your dishes.',
+    'Wähle ein Gangmenü oder eine À-la-carte-Karte und füge deine Gerichte hinzu.',
+    'Elige un menú de varios platos o una carta y añade tus platos.'
+  ],
+  ['Open een menu', 'Open a menu', 'Öffne ein Menü', 'Abre un menú'],
+  [
+    'In een menu zie je bovenin vier tabbladen: de kaart, de kostprijs, de MEP en de allergenen. Alles over één menu op één plek.',
+    'In a menu you see four tabs at the top: the menu, the cost, the prep and the allergens. Everything about one menu in one place.',
+    'In einem Menü siehst du oben vier Reiter: die Karte, die Kosten, die MEP und die Allergene. Alles über ein Menü an einem Ort.',
+    'En un menú ves arriba cuatro pestañas: la carta, el coste, la MEP y los alérgenos. Todo sobre un menú en un solo lugar.'
+  ],
+  ['MEP', 'Prep', 'MEP', 'MEP'],
   ['Voeg je eerste gerecht toe.', 'Add your first dish.', 'Füge dein erstes Gericht hinzu.', 'Añade tu primer plato.'],
   ['Nieuw gerecht', 'New dish', 'Neues Gericht', 'Nuevo plato'],
   [

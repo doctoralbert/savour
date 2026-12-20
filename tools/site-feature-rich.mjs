@@ -304,7 +304,7 @@ export const FEATURE_RICH = {
         ],
         [
           'Helpt Savour ook bij de mise-en-place?',
-          'Ja. Onder Tools → MEP-lijsten maak je met Savour Pro per post een lijst met kaarten en onderdelen. Iedereen in het keukenteam vinkt live af, ook met een gratis account. [Over MEP-lijsten](@feature:mep).'
+          'Ja. Onder MEP maak je met Savour Pro per post een lijst met kaarten en onderdelen. Iedereen in het keukenteam vinkt live af, ook met een gratis account. [Over MEP-lijsten](@feature:mep).'
         ]
       ]
     },
@@ -341,7 +341,7 @@ export const FEATURE_RICH = {
         ],
         [
           'Does Savour help with mise en place too?',
-          'Yes. Under Tools → Prep lists you create a list per section with cards and items, with Savour Pro. Everyone in the kitchen team ticks off live, also with a free account. [About prep lists](@feature:mep).'
+          'Yes. Under Prep you create a list per section with cards and items, with Savour Pro. Everyone in the kitchen team ticks off live, also with a free account. [About prep lists](@feature:mep).'
         ]
       ]
     },
@@ -381,7 +381,7 @@ export const FEATURE_RICH = {
         ],
         [
           'Hilft Savour auch bei der Mise en place?',
-          'Ja. Unter Werkzeuge → MEP-Listen legst du mit Savour Pro pro Posten eine Liste mit Karten und Positionen an. Alle im Küchenteam haken live ab, auch mit einem kostenlosen Konto. [Zu den MEP-Listen](@feature:mep).'
+          'Ja. Unter MEP legst du mit Savour Pro pro Posten eine Liste mit Karten und Positionen an. Alle im Küchenteam haken live ab, auch mit einem kostenlosen Konto. [Zu den MEP-Listen](@feature:mep).'
         ]
       ]
     },
@@ -421,7 +421,7 @@ export const FEATURE_RICH = {
         ],
         [
           '¿Ayuda Savour también con la mise en place?',
-          'Sí. En Herramientas → Listas MEP creas con Savour Pro una lista por partida con tarjetas y elementos. Todo el equipo de cocina marca en directo, también con una cuenta gratuita. [Sobre las listas MEP](@feature:mep).'
+          'Sí. En MEP creas con Savour Pro una lista por partida con tarjetas y elementos. Todo el equipo de cocina marca en directo, también con una cuenta gratuita. [Sobre las listas MEP](@feature:mep).'
         ]
       ]
     },
@@ -461,7 +461,7 @@ export const FEATURE_RICH = {
         ],
         [
           'Savour aide-t-il aussi pour la mise en place ?',
-          'Oui. Dans Outils → Listes MEP, tu crées avec Savour Pro une liste par poste avec cartes et éléments. Toute l’équipe de cuisine coche en direct, même avec un compte gratuit. [Les listes MEP](@feature:mep).'
+          'Oui. Dans MEP, tu crées avec Savour Pro une liste par poste avec cartes et éléments. Toute l’équipe de cuisine coche en direct, même avec un compte gratuit. [Les listes MEP](@feature:mep).'
         ]
       ]
     }
@@ -1371,7 +1371,7 @@ export const FEATURE_RICH = {
         ],
         [
           'Helpt Savour ook bij de mise-en-place?',
-          'Ja. Onder Tools → MEP-lijsten maak je met Savour Pro per post een lijst met kaarten en onderdelen. Iedereen in het keukenteam vinkt live af, ook met een gratis account. [Over MEP-lijsten](@feature:mep).'
+          'Ja. Onder MEP maak je met Savour Pro per post een lijst met kaarten en onderdelen. Iedereen in het keukenteam vinkt live af, ook met een gratis account. [Over MEP-lijsten](@feature:mep).'
         ],
         [
           'Leert Savour van wat ik verbeter?',
@@ -1411,7 +1411,7 @@ export const FEATURE_RICH = {
         ['Do my recipes stay if I stop?', 'Yes. Your recipes are always yours; if you stop Pro, everything stays.'],
         [
           'Does Savour help with mise en place too?',
-          'Yes. Under Tools → Prep lists you create a list per section with cards and items, with Savour Pro. Everyone in the kitchen team ticks off live, also with a free account. [About prep lists](@feature:mep).'
+          'Yes. Under Prep you create a list per section with cards and items, with Savour Pro. Everyone in the kitchen team ticks off live, also with a free account. [About prep lists](@feature:mep).'
         ],
         [
           'Does Savour learn from what I correct?',
@@ -1454,7 +1454,7 @@ export const FEATURE_RICH = {
         ],
         [
           'Hilft Savour auch bei der Mise en place?',
-          'Ja. Unter Werkzeuge → MEP-Listen legst du mit Savour Pro pro Posten eine Liste mit Karten und Positionen an. Alle im Küchenteam haken live ab, auch mit einem kostenlosen Konto. [Zu den MEP-Listen](@feature:mep).'
+          'Ja. Unter MEP legst du mit Savour Pro pro Posten eine Liste mit Karten und Positionen an. Alle im Küchenteam haken live ab, auch mit einem kostenlosen Konto. [Zu den MEP-Listen](@feature:mep).'
         ],
         [
           'Lernt Savour aus dem, was ich verbessere?',
@@ -1494,7 +1494,7 @@ export const FEATURE_RICH = {
         ['¿Se quedan mis recetas si lo dejo?', 'Sí. Tus recetas siempre son tuyas; si dejas Pro, todo se queda.'],
         [
           '¿Ayuda Savour también con la mise en place?',
-          'Sí. En Herramientas → Listas MEP creas con Savour Pro una lista por partida con tarjetas y elementos. Todo el equipo de cocina marca en directo, también con una cuenta gratuita. [Sobre las listas MEP](@feature:mep).'
+          'Sí. En MEP creas con Savour Pro una lista por partida con tarjetas y elementos. Todo el equipo de cocina marca en directo, también con una cuenta gratuita. [Sobre las listas MEP](@feature:mep).'
         ],
         [
           '¿Aprende Savour de lo que corrijo?',
@@ -1537,7 +1537,7 @@ export const FEATURE_RICH = {
         ],
         [
           'Savour aide-t-il aussi pour la mise en place ?',
-          'Oui. Dans Outils → Listes MEP, tu crées avec Savour Pro une liste par poste avec cartes et éléments. Toute l’équipe de cuisine coche en direct, même avec un compte gratuit. [Les listes MEP](@feature:mep).'
+          'Oui. Dans MEP, tu crées avec Savour Pro une liste par poste avec cartes et éléments. Toute l’équipe de cuisine coche en direct, même avec un compte gratuit. [Les listes MEP](@feature:mep).'
         ],
         [
           'Savour apprend-il de ce que je corrige ?',

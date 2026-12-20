@@ -384,7 +384,7 @@ export const ES = {
         ],
         [
           'Comparación: costes, alérgenos e inventario',
-          'Aquí Meez y Galley son los más fuertes: costes que siguen tus facturas, alérgenos, nutrición, inventario y compras. Paprika no lo hace, salvo una despensa para casa. Savour tiene alérgenos por receta desde noviembre de 2026; el coste de un plato ya lo calculas en la app con Cálculo rápido (Herramientas → Escandallo); el escandallo con listas de precios de proveedores aún lo estamos probando. Si tu cocina gira sobre todo en torno a márgenes en decenas de locales, hoy Meez o Galley son la mejor opción.'
+          'Aquí Meez y Galley son los más fuertes: costes que siguen tus facturas, alérgenos, nutrición, inventario y compras. Paprika no lo hace, salvo una despensa para casa. Savour tiene alérgenos por receta desde noviembre de 2026; el coste de un plato ya lo calculas en la app con Cálculo rápido (Escandallo); el escandallo con listas de precios de proveedores aún lo estamos probando. Si tu cocina gira sobre todo en torno a márgenes en decenas de locales, hoy Meez o Galley son la mejor opción.'
         ],
         [
           'Comparación: trabajar con tu equipo',

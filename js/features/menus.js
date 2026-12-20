@@ -1,9 +1,10 @@
-// Tools → Menu's (2026-12-18): een menu uitwerken. Menu → gerechten → componenten (recepten en
-// losse ingrediënten met de hoeveelheid per bord). Dezelfde gegevens als Foodcost → Menu's en Gerechten
-// (cost_menus, cost_menu_items, cost_dishes): daar staan dezelfde menu's met de cijfers erbij.
+// Menu's (2026-12-18): een menu uitwerken, het middelpunt van kaart, kostprijs, MEP en allergenen (tabbladen). Menu → gerechten → componenten (recepten en
+// losse ingrediënten met de hoeveelheid per bord). Dezelfde gegevens als Foodcost → Gerechten
+// (cost_menus, cost_menu_items, cost_dishes); Foodcost → Menu's opent een menu hier, op het tabblad Kostprijs.
 // "MEP-lijsten maken" vraagt per component de partie (bijv. Garde, Saucier) en zet de componenten in één MEP-lijst per
 // partie (js/features/mep.js). Savour voegt alleen toe, nooit iets weg.
 let menusOpenId = null;
+let menusTab = 'card'; // tabblad van het open menu: card, cost, mep of allergens
 let menusDishOpen = null; // het gerecht dat op de menukaart openstaat om te bewerken
 
 function renderMenus() {
@@ -61,6 +62,7 @@ function menusTilesHtml(menus, open) {
 function menusOpen(id) {
   menusOpenId = id ? String(id) : null;
   menusDishOpen = null;
+  menusTab = 'card';
   renderMenus();
   window.scrollTo({ top: 0 });
 }
@@ -74,9 +76,21 @@ function menusMenuHtml(menuId) {
   const edit = costCanEdit();
   const mid = escJs(m.id);
   const dishes = menusDishesOf(m.id);
-  const back = `<button type="button" class="btn-quiet kp-back" onclick="menusOpen(null)">← ${esc(t('Menu’s'))}</button>`;
-  const actions = `<div class="kp-head-actions">${edit ? `<button type="button" class="btn btn-sm gold" onclick="menusAddDish('${mid}')">${esc(t('Gerecht toevoegen'))}</button>` : ''}${dishes.length && edit ? `<button type="button" class="btn btn-sm" onclick="menusMakeMep('${mid}')">${esc(t('MEP-lijsten maken'))}</button>` : ''}<button type="button" class="btn btn-sm" onclick="menusToFoodcost('${mid}')">${esc(t('Foodcost bekijken'))}</button>${edit ? `<button type="button" class="btn btn-sm" onclick="editCostMenu('${mid}')">${esc(t('Menu aanpassen'))}</button>` : ''}</div>`;
+  const back = `<button type="button" class="btn-quiet kp-back" onclick="menusOpen(null)">← <span>${esc(t('Menu’s'))}</span></button>`;
+  const tabs = [
+    ['card', 'Kaart'],
+    ['cost', 'Kostprijs'],
+    ['mep', 'MEP'],
+    ['allergens', 'Allergenen']
+  ];
+  const actions = `<div class="kp-head-actions">${edit ? `<button type="button" class="btn btn-sm gold" onclick="menusAddDish('${mid}')">${esc(t('Gerecht toevoegen'))}</button>` : ''}${edit ? `<button type="button" class="btn btn-sm" onclick="editCostMenu('${mid}')">${esc(t('Menu aanpassen'))}</button>` : ''}</div>`;
+  const top = `<div class="mn-bar">${back}${actions}</div><div class="kp-tabs mn-tabs" role="tablist">${tabs.map(([id, label]) => `<button type="button" role="tab" aria-selected="${menusTab === id}" class="${menusTab === id ? 'is-on' : ''}" onclick="menusSetTab('${id}')">${esc(t(label))}</button>`).join('')}</div>`;
   const isCard = m.kind !== 'arrangement';
+  if (menusTab !== 'card') {
+    const name = `<h2 class="mn-name" translate="no">${esc(m.name)}</h2>`;
+    if (menusTab === 'cost') return `${top}${name}<div class="mn-cost">${costMenuHtml(m)}</div>`;
+    return top + name + (menusTab === 'mep' ? menusMepHtml(m) : menusAllergensHtml(m));
+  }
   const body = isCard
     ? menusCardHtml(m.id)
     : `<div class="mn-courses">${dishes.map((x, n) => menusCourseHtml(x, n + 1, n === 0, n === dishes.length - 1)).join('')}</div>`;
@@ -86,7 +100,104 @@ function menusMenuHtml(menuId) {
     : edit && !menusDishOpen
       ? 'Klik op een gerecht om de componenten en hoeveelheden in te vullen.'
       : '';
-  return `<div class="mn-bar">${back}${actions}</div><section class="mn-card${isCard ? ' is-carte' : ''}"><header class="mn-card-head"><h2 translate="no">${edit ? `<button type="button" onclick="menusRenameMenu('${mid}')" title="${esc(t('Naam aanpassen'))}">${esc(m.name)}${icon('edit', { size: 18 })}</button>` : esc(m.name)}</h2><p><span>${esc(t(m.kind === 'arrangement' ? 'Gangenmenu' : 'À la carte'))}</span> · ${count}${m.period ? ` · <span translate="no">${esc(m.period)}</span>` : ''}</p></header>${body}${isCard ? '' : `<p class="mn-gang-line" data-gang-line>${menusGangLine(m)}</p>`}${note ? `<p class="mn-card-note">${esc(t(note))}</p>` : ''}</section>${isCard ? '' : menusGangsHtml(m)}`;
+  return `${top}<section class="mn-card${isCard ? ' is-carte' : ''}"><header class="mn-card-head"><h2 translate="no">${edit ? `<button type="button" onclick="menusRenameMenu('${mid}')" title="${esc(t('Naam aanpassen'))}">${esc(m.name)}${icon('edit', { size: 18 })}</button>` : esc(m.name)}</h2><p><span>${esc(t(m.kind === 'arrangement' ? 'Gangenmenu' : 'À la carte'))}</span> · ${count}${m.period ? ` · <span translate="no">${esc(m.period)}</span>` : ''}</p></header>${body}${isCard ? '' : `<p class="mn-gang-line" data-gang-line>${menusGangLine(m)}</p>`}${note ? `<p class="mn-card-note">${esc(t(note))}</p>` : ''}</section>`;
+}
+
+function menusSetTab(tab) {
+  menusTab = tab;
+  renderMenus();
+}
+
+// ---- Tabblad MEP: welke lijsten er al uit dit menu zijn gemaakt ----
+// Herkend zoals menusBuildMep ze maakt: bij een gangenmenu een kaart met de naam van het menu, bij een à la carte
+// kaart een kaart per gerecht met de naam van het menu als kopje.
+function menusMepCards(m) {
+  const same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
+  const dishes = menusDishesOf(m.id).map(x => x.d.name.slice(0, 80));
+  return mepLists
+    .filter(l => !l.archived)
+    .map(l => ({
+      l,
+      cards: mepCardsOf(l.id).filter(c =>
+        m.kind === 'arrangement'
+          ? same(c.name, m.name.slice(0, 80))
+          : dishes.some(d => same(d, c.name)) && mepSectionsOf(c.id).some(s => same(s.name, m.name.slice(0, 160)))
+      )
+    }))
+    .filter(x => x.cards.length);
+}
+
+function menusMepHtml(m) {
+  if (!mepLoaded) {
+    loadMep().then(renderMenus, e => {
+      console.error(e);
+      const host = $('menusMepWait');
+      if (host) host.textContent = mepError(e);
+    });
+    return `<p class="muted" id="menusMepWait">${esc(t('Laden…'))}</p>`;
+  }
+  const found = menusMepCards(m);
+  const parts = menusDishesOf(m.id).flatMap(x => x.d.components);
+  const open = parts.filter(c => !c.post).length;
+  const rows = found
+    .map(({ l, cards }) => {
+      const items = cards.flatMap(c => mepSectionsOf(c.id).flatMap(s => mepItemsOf(s.id)));
+      const n = items.length;
+      return `<li><button type="button" class="mep-list-row" onclick="menusOpenMep('${escJs(l.id)}','${escJs(cards[0].id)}')"><span class="mep-list-name" translate="no">${esc(l.name)}</span><span class="mep-list-meta"><span class="kp-n">${n}</span> <span>${esc(t(n === 1 ? 'onderdeel' : 'onderdelen'))}</span></span>${icon('chevron')}</button></li>`;
+    })
+    .join('');
+  const note = !parts.length
+    ? t('Voeg eerst componenten toe aan een gerecht.')
+    : found.length
+      ? t('Iets veranderd aan het menu? Maak de lijsten opnieuw: Savour vult aan en haalt nooit iets weg.')
+      : t('Kies per gerecht welke partie wat maakt. Elke partie krijgt een eigen MEP-lijst.');
+  return `<section class="kp-section"><div class="kp-section-head"><h3>${esc(t('MEP-lijsten'))}</h3>${parts.length && mepCanCreate() ? `<div class="kp-head-actions"><button type="button" class="btn btn-sm${found.length ? '' : ' gold'}" onclick="menusMakeMep('${escJs(m.id)}')">${esc(t(found.length ? 'MEP-lijsten aanvullen' : 'MEP-lijsten maken'))}</button></div>` : ''}</div>${rows ? `<ul class="mep-lists">${rows}</ul>` : ''}<p class="muted">${esc(note)}</p>${found.length && open ? `<p class="kp-note"><span class="kp-n">${open}</span> <span>${esc(t(open === 1 ? 'component heeft nog geen partie en staat op geen enkele lijst.' : 'componenten hebben nog geen partie en staan op geen enkele lijst.'))}</span></p>` : ''}</section>`;
+}
+
+function menusOpenMep(listId, cardId) {
+  mepOpenId = listId;
+  mepCardId = cardId;
+  go('mep');
+}
+
+// ---- Tabblad Allergenen: het hele menu in één tabel ----
+// Zelfde regels als bij een recept (recipeAllergenInfo): wat Savour niet zeker weet krijgt een vraagteken, nooit een
+// leeg vakje dat op "zit er niet in" lijkt.
+function menusAllergensHtml(m) {
+  const dishes = menusDishesOf(m.id);
+  if (!dishes.length) return `<p class="muted">${esc(t('Voeg je eerste gerecht toe.'))}</p>`;
+  if (!demoMode && !centralListTried)
+    ensureCentralList().then(() => {
+      if (document.querySelector('#appShell .view.active')?.id === 'menus' && menusTab === 'allergens') renderMenus();
+    });
+  const rows = dishes.map(({ d }) => {
+    const r = costDishAsRecipe(d);
+    return { d, info: recipeAllergenInfo(r), empty: !d.components.length };
+  });
+  const codes = ALLERGENS.filter(([c, , extra]) => !extra || rows.some(x => x.info.allergens.includes(c)));
+  const full = label => translateText(label) || label;
+  const head = codes
+    .map(
+      ([, label]) =>
+        `<th scope="col" class="ac-col"><span class="ac-head" translate="no">${esc(full(t(label)))}</span></th>`
+    )
+    .join('');
+  const body = rows
+    .map(({ d, info, empty }) => {
+      const unsure = empty || info.unknown.length;
+      const why = empty
+        ? t('nog geen componenten')
+        : [...new Set(info.unknown.map(u => ingredientNameOf(u.line)))].join(', ');
+      return `<tr><th scope="row"><b translate="no">${esc(d.name)}</b>${unsure ? `<small>${empty ? esc(why) : `${esc(t('nog onbekend'))}: <span translate="no">${esc(why)}</span>`}</small>` : ''}</th>${codes
+        .map(
+          ([c]) =>
+            `<td>${info.allergens.includes(c) ? `<span class="ac-dot" aria-label="${esc(t('bevat'))}"></span>` : unsure ? `<span class="ac-maybe" aria-label="${esc(t('nog niet zeker'))}">?</span>` : ''}</td>`
+        )
+        .join('')}</tr>`;
+    })
+    .join('');
+  const open = rows.some(x => x.empty || x.info.unknown.length);
+  return `<section class="kp-section"><div class="kp-section-head"><h3>${esc(t('Allergenen'))}</h3></div><div class="ac-wrap"><table class="ac-table mn-allergens"><thead><tr><th></th>${head}</tr></thead><tbody>${body}</tbody></table></div><p class="ac-note">${open ? `${icon('alert', { size: 14 })}<span>${esc(t('Nog niet compleet. Bij een vraagteken weet Savour nog niet wat erin zit.'))}</span>` : esc(t('Compleet: alle ingrediënten zijn nagekeken.'))}</p></section>`;
 }
 
 async function menusRenameMenu(id) {
@@ -546,24 +657,84 @@ async function menusAddRecipe(dishId) {
   if (!d) return;
   const rid = await pickLinkedRecipe({ id: '' }, t('Recept toevoegen'), null);
   const r = rid ? findRecipe(rid) : null;
-  if (!r) return;
+  const part = r ? await menusAskPart(r) : null;
+  if (part) await menusSaveParts(d, [...d.components, part]);
+}
+
+// Hoeveel van dit recept op één bord? Geeft het component, of null bij annuleren.
+async function menusAskPart(r) {
   const y = fcYieldAmount(r.yield);
   const suggestion = y && (y.kind === 'g' || y.kind === 'ml') ? '' : '1 ' + t('portie');
   const amount = await askText(
     `${r.title}\n\n${t('Hoeveel gaat er op één bord? Bijvoorbeeld 1 portie, 40 ml of 120 g. Het recept levert:')} ${r.yield || '–'}`,
     suggestion
   );
-  if (amount === null || !amount.trim()) return;
-  if (!parseIngredientAmount(amount.trim()))
-    return toast(t('Begin met een hoeveelheid, bijvoorbeeld 1 portie of 40 ml.'));
-  await menusSaveParts(d, [
-    ...d.components,
-    {
-      line: `${amount.trim()} ${r.title}`,
-      recipe_id: String(r.id),
-      ...(menusLastPost(r.id) ? { post: menusLastPost(r.id) } : {})
-    }
+  if (amount === null || !amount.trim()) return null;
+  if (!parseIngredientAmount(amount.trim())) {
+    toast(t('Begin met een hoeveelheid, bijvoorbeeld 1 portie of 40 ml.'));
+    return null;
+  }
+  const post = menusLastPost(r.id);
+  return { line: `${amount.trim()} ${r.title}`, recipe_id: String(r.id), ...(post ? { post } : {}) };
+}
+
+// Knop "In menu zetten" bij een recept: welk menu, welk gerecht, hoeveel per bord. Pas als alles is ingevuld wordt er
+// iets opgeslagen.
+async function recipeToMenu(recipeId) {
+  const r = findRecipe(recipeId);
+  if (!r) return;
+  if (!costCanEdit()) return costProNotice();
+  await ensureFoodcost();
+  if (costData.missing || costData.dishesMissing)
+    return toast(t('De database is nog niet bijgewerkt. Probeer het later nog eens.'));
+  const menus = costData.menus.filter(m => !m.archived);
+  let menuId = 'new';
+  if (menus.length) {
+    menuId = await askChoice(t('In welk menu?'), [
+      ...menus.map(m => ({ value: String(m.id), label: m.name })),
+      { value: 'new', label: t('Nieuw menu') }
+    ]);
+    if (menuId == null) return;
+  }
+  if (menuId === 'new') {
+    const made = await menusCreate();
+    if (!made) return;
+    menuId = String(made.id);
+  }
+  const dishes = menusDishesOf(menuId).map(x => x.d);
+  let dishId = 'new';
+  if (dishes.length) {
+    dishId = await askChoice(`${r.title}\n\n${t('Bij welk gerecht hoort dit?')}`, [
+      { value: 'new', label: t('Nieuw gerecht'), primary: true },
+      ...dishes.map(d => ({ value: String(d.id), label: d.name }))
+    ]);
+    if (dishId == null) return;
+  }
+  let name = '';
+  if (dishId === 'new') {
+    name = (await askText(t('Naam van het gerecht, zoals op de kaart'), r.title))?.trim();
+    if (!name) return;
+  }
+  const part = await menusAskPart(r);
+  if (!part) return;
+  if (dishId === 'new') {
+    const d = await saveCostDish({ id: '', name, components: [], choices: {} }, { name, components: [part] });
+    if (!d || !(await menusPutDish(menuId, d.id))) return;
+    dishId = String(d.id);
+  } else {
+    const d = costDish(dishId);
+    if (!d || !(await saveCostDish(d, { components: [...d.components, part] }))) return;
+  }
+  const m = costData.menus.find(x => String(x.id) === String(menuId));
+  const next = await askChoice(`${r.title}\n\n${t('Staat nu in het menu:')} ${m.name}`, [
+    { value: 'open', label: t('Menu openen'), primary: true },
+    { value: 'stay', label: t('Verder met dit recept') }
   ]);
+  if (next !== 'open') return;
+  menusOpenId = String(menuId);
+  menusDishOpen = dishId;
+  menusTab = 'card';
+  go('menus');
 }
 
 async function menusAddIngredient(dishId) {
@@ -607,12 +778,6 @@ function menusKnownPosts() {
   costData.dishes.forEach(d => d.components.forEach(c => add(c.post)));
   if (typeof mepLists !== 'undefined') mepLists.filter(l => !l.archived && !l.team_id).forEach(l => add(l.name));
   return [...seen.values()].sort((a, b) => a.localeCompare(b));
-}
-
-function menusToFoodcost(menuId) {
-  costTab = 'menus';
-  costMenuOpen = String(menuId);
-  go('foodcost');
 }
 
 // MEP-lijsten maken: per partie een eigen MEP-lijst (bestaande lijst met dezelfde naam wordt aangevuld).

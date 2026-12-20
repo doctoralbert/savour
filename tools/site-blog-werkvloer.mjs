@@ -27,7 +27,7 @@ export const WERKVLOER_POST = {
     sections: [
       [
         'Wat is een werkvloer-account?',
-        'Een werkvloer-account maak je als eigenaar van een keukenteam zelf aan voor een medewerker. Logt die in, dan opent Savour meteen in de recepten van jouw zaak. Er is geen eigen receptenboek, er zijn geen abonnementen en geen instellingen om in te verdwalen. Het menu ziet eruit zoals gewoon Savour: Recepten, Receptenmappen, Keukenteams en Tools. Alles daarin is van de zaak.'
+        'Een werkvloer-account maak je als eigenaar van een keukenteam zelf aan voor een medewerker. Logt die in, dan opent Savour meteen in de recepten van jouw zaak. Er is geen eigen receptenboek, er zijn geen abonnementen en geen instellingen om in te verdwalen. Het menu ziet eruit zoals gewoon Savour: Recepten met de mappen, MEP en Keukenteams. Alles daarin is van de zaak.'
       ],
       [
         'Jij bepaalt wat er te zien is',
@@ -99,7 +99,7 @@ export const WERKVLOER_POST = {
     sections: [
       [
         'What is a shop floor account?',
-        'As the owner of a kitchen team, you create a shop floor account for a staff member yourself. When they sign in, Savour opens straight in your business’s recipes. There is no personal recipe book, no subscriptions and no settings to get lost in. The menu looks like regular Savour: Recipes, Recipe folders, Kitchen teams and Tools. Everything in it belongs to the business.'
+        'As the owner of a kitchen team, you create a shop floor account for a staff member yourself. When they sign in, Savour opens straight in your business’s recipes. There is no personal recipe book, no subscriptions and no settings to get lost in. The menu looks like regular Savour: Recipes with the folders, Prep and Kitchen teams. Everything in it belongs to the business.'
       ],
       [
         'You decide what can be seen',
@@ -173,7 +173,7 @@ export const WERKVLOER_POST_DE = {
     sections: [
       [
         'Was ist ein Mitarbeiterkonto?',
-        'Als Inhaber eines Küchenteams legst du ein Mitarbeiterkonto selbst an. Meldet sich der Mitarbeiter an, öffnet Savour direkt die Rezepte deines Betriebs. Es gibt kein eigenes Rezeptbuch, keine Abos und keine Einstellungen, in denen man sich verliert. Das Menü sieht aus wie das normale Savour: Rezepte, Rezeptordner, Küchenteams und Tools. Alles darin gehört dem Betrieb.'
+        'Als Inhaber eines Küchenteams legst du ein Mitarbeiterkonto selbst an. Meldet sich der Mitarbeiter an, öffnet Savour direkt die Rezepte deines Betriebs. Es gibt kein eigenes Rezeptbuch, keine Abos und keine Einstellungen, in denen man sich verliert. Das Menü sieht aus wie das normale Savour: Rezepte mit den Ordnern, MEP und Küchenteams. Alles darin gehört dem Betrieb.'
       ],
       [
         'Du bestimmst, was zu sehen ist',
@@ -248,7 +248,7 @@ export const WERKVLOER_POST_ES = {
     sections: [
       [
         '¿Qué es una cuenta de personal?',
-        'Como propietario de un equipo de cocina, creas tú mismo una cuenta de personal para un empleado. Al iniciar sesión, Savour se abre directamente en las recetas de tu negocio. No hay recetario propio, ni suscripciones, ni ajustes en los que perderse. El menú es como el de Savour normal: Recetas, Carpetas de recetas, Equipos de cocina y Herramientas. Todo pertenece al negocio.'
+        'Como propietario de un equipo de cocina, creas tú mismo una cuenta de personal para un empleado. Al iniciar sesión, Savour se abre directamente en las recetas de tu negocio. No hay recetario propio, ni suscripciones, ni ajustes en los que perderse. El menú es como el de Savour normal: Recetas con las carpetas, MEP y Equipos de cocina. Todo pertenece al negocio.'
       ],
       [
         'Tú decides qué se ve',
@@ -323,7 +323,7 @@ export const WERKVLOER_POST_FR = {
     sections: [
       [
         'Qu’est-ce qu’un compte du personnel ?',
-        'En tant que propriétaire d’une équipe de cuisine, tu crées toi-même un compte Atelier pour un collaborateur. À la connexion, Savour s’ouvre directement sur les recettes de ton établissement. Pas de livre de recettes personnel, pas d’abonnement, pas de réglages où se perdre. Le menu ressemble au Savour habituel : Recettes, Dossiers de recettes, Équipes de cuisine et Outils. Tout appartient à l’établissement.'
+        'En tant que propriétaire d’une équipe de cuisine, tu crées toi-même un compte Atelier pour un collaborateur. À la connexion, Savour s’ouvre directement sur les recettes de ton établissement. Pas de livre de recettes personnel, pas d’abonnement, pas de réglages où se perdre. Le menu ressemble au Savour habituel : Recettes avec les dossiers, MEP et Équipes de cuisine. Tout appartient à l’établissement.'
       ],
       [
         'Tu décides de ce qui est visible',

@@ -119,7 +119,7 @@ export const GUIDE = GUIDE_GROUPS.flatMap(gr =>
 const MOVING = g => g.app || g.id === 'overstappen' || g.id === 'import-pepperplate';
 export const GUIDE_CHAPTERS = GUIDE_GROUPS.flatMap(gr => {
   const pages = GUIDE.filter(g => g.group === gr.id);
-  // MEP-lijsten zijn een eigen functie (Tools), geen onderdeel van omrekenen: een eigen hoofdstuk.
+  // MEP-lijsten zijn een eigen functie (knop MEP), geen onderdeel van omrekenen: een eigen hoofdstuk.
   if (gr.id === 'keuken')
     return [
       { id: gr.id, group: gr, pages: pages.filter(g => g.id !== 'mep-lijsten') },
@@ -174,7 +174,7 @@ const RELEASES_NL_EN = [
     version: '3.10.0',
     date: '2026-11-19',
     nl: [
-      "MEP-lijsten (Tools → MEP-lijsten): per post kaarten, kopjes en onderdelen, met couverts per kaart. De brigade vinkt live af, ook offline, en je print de lijst op één A4, staand of liggend. Maken en beheren met Pro, afvinken voor iedereen.",
+      "MEP-lijsten (MEP): per post kaarten, kopjes en onderdelen, met couverts per kaart. De brigade vinkt live af, ook offline, en je print de lijst op één A4, staand of liggend. Maken en beheren met Pro, afvinken voor iedereen.",
       "MEP-lijsten importeren uit Excel, Word, tekst of een foto; jij keurt alles goed voordat het wordt opgeslagen.",
       "Allergenen vult Savour nu zelf in: wat Savour kent, telt meteen mee, ook in een andere taal of in een afgeleide vorm. Bij merkproducten staat \"kan per merk verschillen\". Onder Nakijken staat alleen nog wat Savour niet kent.",
       "Dubbele recepten bij importeren: je ziet welke recepten er al staan en kiest overslaan, alleen de gewijzigde, of toch opslaan.",
@@ -185,7 +185,7 @@ const RELEASES_NL_EN = [
       "Savour start sneller."
     ],
     en: [
-      "Prep lists (Tools → Prep lists): cards, headings and items per section, with covers per card. The brigade ticks off live, also offline, and you print the list on one A4 page, portrait or landscape. Creating and managing with Pro, ticking off for everyone.",
+      "Prep lists (Prep): cards, headings and items per section, with covers per card. The brigade ticks off live, also offline, and you print the list on one A4 page, portrait or landscape. Creating and managing with Pro, ticking off for everyone.",
       "Import prep lists from Excel, Word, text or a photo; you approve everything before it is saved.",
       "Savour now fills in the allergens itself: whatever Savour knows counts right away, also in another language or in a derived form. Brand products show \"may differ by brand\". Under To check you only see what Savour does not know.",
       "Duplicate recipes when importing: you see which recipes are already there and choose skip, only the changed ones, or save anyway.",
