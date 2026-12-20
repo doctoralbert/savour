@@ -2,6 +2,12 @@
 window.SAVOUR_I18N = window.SAVOUR_I18N || {};
 window.SAVOUR_I18N.de = {
   strings: {
+    "Je kostprijs, nu al": "Dein Wareneinsatz, schon jetzt",
+    "Je hebt nog geen eigen inkoopprijzen. Tot die tijd rekent Savour met richtprijzen: afgeronde horecaprijzen zonder btw, te herkennen aan ≈. Kies een recept en zie meteen wat het kost.": "Du hast noch keine eigenen Einkaufspreise. Bis dahin rechnet Savour mit Richtpreisen: gerundete Gastronomiepreise ohne MwSt., erkennbar an ≈. Wähle ein Rezept und sieh sofort, was es kostet.",
+    "recept heeft al een deel van de prijs (≥). Wat nog open staat, vul je in onder Prijzen.": "Rezept hat schon einen Teil des Preises (≥). Was noch offen ist, trägst du unter Preise ein.",
+    "recepten hebben al een deel van de prijs (≥). Wat nog open staat, vul je in onder Prijzen.": "Rezepte haben schon einen Teil des Preises (≥). Was noch offen ist, trägst du unter Preise ein.",
+    "voor het hele recept": "für das ganze Rezept",
+    "recepten rekent Savour nu al helemaal uit. Met je eigen prijzen klopt het precies voor jouw keuken.": "Rezepte rechnet Savour schon vollständig aus. Mit deinen eigenen Preisen stimmt es genau für deine Küche.",
     "Prijzen": "Preise",
     "Naar prijzen": "Zu den Preisen",
     "Nog geen prijzen. Begin bij Prijzen: daar staan de ingrediënten die het vaakst in je recepten voorkomen. Of open een recept en kies in het menu ⋯ Kostprijs.": "Noch keine Preise. Fang bei Preise an: Dort stehen die Zutaten, die am häufigsten in deinen Rezepten vorkommen. Oder öffne ein Rezept und wähle im Menü ⋯ Wareneinsatz.",
