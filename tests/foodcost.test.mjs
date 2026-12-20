@@ -293,6 +293,10 @@ for (const [l, cp, g] of [
   ['3 stuks bosui lang', spring, 45]
 ])
   check('woord in de regel: ' + l, near(hinted(l, cp).cost, g / 100), hinted(l, cp));
+const perBunch = run(
+  `fcLineCost({}, '5 st stengels bleekselderij', { keyOf: x => x, recipeFor: () => null, costProductFor: () => (${JSON.stringify(celery)}), priceFor: () => ({ price: { price: 2, pack_qty: 1, pack_unit: 'stuk' } }) }, new Set())`
+);
+check('stengels bij een prijs per struik', near(perBunch.cost, 0.8), perBunch);
 check('geen gok bij uienpoeder', run(`fcWeightHint('Uienpoeder', 'stuk')`) === null);
 
 // ---- Menu engineering (Kasavana en Smith) ----
