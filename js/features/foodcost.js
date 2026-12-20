@@ -21,6 +21,10 @@ const FC_PORTION_WORDS = new Set(
   )
 );
 
+// "1 recept basisroomijs", "1/2 recept koekjesbeslag", "3 x een batch jus": zoveel keer het hele basisrecept.
+const FC_WHOLE_RECIPE =
+  /^\s*(?:\d+(?:[.,/]\d+)?|[½¼¾])\s*(?:x\s*)?(?:een\s+)?(?:recept|receptuur|batch|recipe|rezept|receta|recette)(?=\s)/i;
+
 function fcWord(w) {
   return String(w || '')
     .toLocaleLowerCase('nl-NL')
@@ -128,8 +132,10 @@ function fcLineCost(r, line, world, seen) {
     const y = fcYieldAmount(target.yield);
     const steps = { recipe: target, sub, amount, yieldAmount: y };
     if (!amount) return { ...base, status: 'geen-hoeveelheid', steps };
-    if (!y) return { ...base, status: 'geen-opbrengst', steps };
-    const share = fcShareOf(amount, y, world.recipeSettings?.(target));
+    // "1 recept basisroomijs" is het hele recept, ook als de opbrengst in gram staat of ontbreekt.
+    const whole = FC_WHOLE_RECIPE.test(line);
+    if (!y && !whole) return { ...base, status: 'geen-opbrengst', steps };
+    const share = whole ? amount.value : fcShareOf(amount, y, world.recipeSettings?.(target));
     if (share === null) return { ...base, status: 'eenheid', steps: { ...steps, need: 'opbrengst' } };
     steps.share = share;
     const cost = sub.total * share;
