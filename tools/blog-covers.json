@@ -1,4 +1,8 @@
 {
+  "hoeveel-weegt-een-ei-zonder-schaal": {
+    "photo": "assets/keuken/page-opschalen.jpg",
+    "pos": "center 55%"
+  },
   "savour-voor-ijsmakers": {
     "photo": "assets/keuken/ijs-hero.jpg",
     "pos": "center 50%"
