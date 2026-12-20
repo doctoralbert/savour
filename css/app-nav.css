@@ -1986,3 +1986,23 @@ html body.savour-light #appShell .topbar .app-add-btn {
   background: #17191a;
   color: #fff;
 }
+
+/* Alle recepten op de telefoon: Recepten verwijderen en Categorieën aanpassen achter ⋯ (recipesMoreMenu). */
+html body #appShell#appShell#appShell #recipes .recipe-page-actions .recipe-more-btn {
+  display: none !important;
+}
+@media (max-width: 680px) {
+  html body #appShell#appShell#appShell #recipes .recipe-page-actions {
+    flex-wrap: nowrap;
+  }
+  html body #appShell#appShell#appShell #recipes .recipe-page-actions .recipe-wide-only {
+    display: none !important;
+  }
+  html body #appShell#appShell#appShell #recipes .recipe-page-actions .recipe-more-btn {
+    display: inline-flex !important;
+    flex: 0 0 52px;
+    justify-content: center;
+    padding: 0 !important;
+    font-size: 22px !important;
+  }
+}

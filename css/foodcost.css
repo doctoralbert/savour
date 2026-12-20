@@ -1070,6 +1070,37 @@ body.savour-light .kp-live {
 .mn-none p {
   margin: 0;
 }
+.mn-none .mn-none-title {
+  color: var(--sv-text);
+  font-family: var(--sv-font-display);
+  font-size: 22px;
+}
+.mn-how {
+  display: grid;
+  gap: 10px;
+  max-width: 440px;
+  margin: 0 0 var(--sv-space-2);
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.mn-how li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  line-height: 1.45;
+}
+.mn-how-ic {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(232, 202, 141, 0.12);
+  color: var(--sv-gold);
+}
 /* Elk menu als een klein menukaartje */
 .mn-tiles {
   display: grid;
