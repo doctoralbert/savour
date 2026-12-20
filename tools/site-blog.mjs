@@ -571,7 +571,7 @@ export const BLOG = [
     nl: {
       slug: "blog/recepten-zonder-wifi",
       title: "Recepten zonder wifi: offline werken in de keuken",
-      desc: "In de koelcel, de kelder of op een evenement valt de wifi vaak weg. Zo open je je recepten en vink je je MEP-lijst af, ook zonder internet of bereik.",
+      desc: "In de koelcel, de kelder of op een evenement valt de wifi vaak weg. Zo open je je recepten en vink je je mep-lijst af, ook zonder internet of bereik.",
       "h1": "Recepten zonder wifi: offline werken in de keuken",
       lead: "Keukens zijn slecht voor wifi: staal, koelcellen, kelders. En net als je een recept nodig hebt, laadt er niets.",
       sections: [
@@ -856,13 +856,13 @@ export const BLOG = [
     nl: {
       slug: 'blog/roadmap',
       title: 'Roadmap: waar we aan werken in Savour',
-      desc: "Net live: allergenen die Savour zelf invult, MEP-lijsten en de community. Daarna: foodcost calculator, menu engineering en receptgeschiedenis.",
+      desc: "Net live: allergenen die Savour zelf invult, mep-lijsten en de community. Daarna: foodcost calculator, menu engineering en receptgeschiedenis.",
       h1: 'Roadmap: waar we aan werken',
       lead: 'Savour wordt gebouwd door een chef, voor chefs. Dat betekent ook dat we bouwen wat in de keuken echt nodig is, niet wat leuk klinkt in een presentatie.',
       sections: [
         [
           "Net live in Savour",
-          "Allergenen per recept, die Savour zelf invult uit de Savour-lijst, ook via basisrecepten. MEP-lijsten per post, die je brigade live afvinkt en die je op één A4 print. Een community waar koks vragen stellen en ideeën delen. En eigen pagina’s voor patissiers en banketbakkers, cateraars, en bartenders en barista’s. Savour leert bovendien van wat koks verbeteren, alleen als \"Help de Savour-lezer verbeteren\" aan staat; er verandert niets vanzelf."
+          "Allergenen per recept, die Savour zelf invult uit de Savour-lijst, ook via basisrecepten. Mep-lijsten per post, die je brigade live afvinkt en die je op één A4 print. Een community waar koks vragen stellen en ideeën delen. En eigen pagina’s voor patissiers en banketbakkers, cateraars, en bartenders en barista’s. Savour leert bovendien van wat koks verbeteren, alleen als \"Help de Savour-lezer verbeteren\" aan staat; er verandert niets vanzelf."
         ],
         [
           "Foodcost calculator",

@@ -1,5 +1,5 @@
-// MEP-lezer (2026-11-17): zet een Excel-blad, Word-tekst, geplakte tekst of de overschrijving van een foto om in
-// regels voor een MEP-lijst: kaart, kopje of onderdeel. Geen schermcode, zodat hij zonder browser te testen is
+// mep-lezer (2026-11-17): zet een Excel-blad, Word-tekst, geplakte tekst of de overschrijving van een foto om in
+// regels voor een mep-lijst: kaart, kopje of onderdeel. Geen schermcode, zodat hij zonder browser te testen is
 // (tests/mep-lezer.test.mjs). De kok controleert alles in het controlescherm (js/features/mep-import.js).
 // Net als de receptlezer verzint hij niets: een hoeveelheid haalt hij alleen uit de tekst als die er duidelijk
 // staat ("40 gram", "3x", "1 borst pp"); bij twijfel blijft de tekst zoals hij was en krijgt de regel een vlag.

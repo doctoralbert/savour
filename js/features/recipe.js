@@ -73,7 +73,7 @@ function openRecipe(id, context = 'library') {
     recipeReturnShared = null;
     recipeReturnFolder = null;
   } else if (context === 'mep') {
-    // Vanuit een MEP-lijst (js/features/mep.js): terug naar die lijst.
+    // Vanuit een mep-lijst (js/features/mep.js): terug naar die lijst.
     recipeReturnView = 'mep';
     recipeReturnShared = null;
     recipeReturnFolder = null;

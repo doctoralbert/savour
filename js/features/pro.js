@@ -414,7 +414,7 @@ function proPlansHtml(paid) {
       'AI leest foto’s en handgeschreven recepten',
       'Zelf keukenteams maken',
       'De 14 allergenen bij je recepten',
-      'MEP-lijsten maken en beheren',
+      'Mep-lijsten maken en beheren',
       'Printen met het logo van je restaurant'
     ],
     team: [
@@ -509,8 +509,8 @@ function renderProPage(host) {
         <tr><td>AI leest foto's, handgeschreven en gescande recepten</td><td>–</td><td>✓</td></tr>
         <tr><td>De 14 allergenen bij je eigen recepten</td><td>–</td><td>✓</td></tr>
         <tr><td>Allergenen zien in een keukenteam van een eigenaar met Pro</td><td>✓</td><td>✓</td></tr>
-        <tr><td>MEP-lijsten maken en beheren</td><td>–</td><td>✓</td></tr>
-        <tr><td>Afvinken op een MEP-lijst in een keukenteam</td><td>✓</td><td>✓</td></tr>
+        <tr><td>Mep-lijsten maken en beheren</td><td>–</td><td>✓</td></tr>
+        <tr><td>Afvinken op een mep-lijst in een keukenteam</td><td>✓</td><td>✓</td></tr>
         <tr><td>Printen met het logo van je restaurant</td><td>–</td><td>✓</td></tr>
         <tr><td>Een back-up van al je recepten downloaden</td><td>✓</td><td>✓</td></tr>
         <tr><td>Alle recepten downloaden naar Word</td><td>–</td><td>✓</td></tr>
@@ -528,7 +528,7 @@ function renderProPage(host) {
     <details><summary>Wat telt als een AI-import?</summary><p>Elke foto, gescande pagina of elk deel van een bestand dat de AI leest (ongeveer 8 recepten per deel). Wat de Savour-lezer zelf zeker leest, telt niet mee.</p></details>
     <details><summary>Wat als ik over de 150 heen ga?</summary><p>Dan leest de Savour-lezer verder en kun je de rest volgende maand met AI doen. Er komen nooit extra kosten bij.</p></details>
     <details><summary>Hoe zeg ik op?</summary><p>In Mijn account → Savour Pro → Abonnement beheren. Daar wijzig je ook je betaalmethode en download je facturen.</p></details>
-    <details><summary>Werkt Savour zonder internet?</summary><p>Ja, en dat is gratis. Recepten die je eenmaal hebt geopend, lees je ook in de koelcel of op locatie. Zet Savour op je beginscherm, dan opent het als een app. Wat je zonder verbinding afvinkt op een MEP-lijst, gaat mee zodra je weer online bent.</p></details>
+    <details><summary>Werkt Savour zonder internet?</summary><p>Ja, en dat is gratis. Recepten die je eenmaal hebt geopend, lees je ook in de koelcel of op locatie. Zet Savour op je beginscherm, dan opent het als een app. Wat je zonder verbinding afvinkt op een mep-lijst, gaat mee zodra je weer online bent.</p></details>
     <details><summary>Voor wie is Savour?</summary><p>Voor de professionele keuken, met dezelfde prijzen voor iedereen:</p><p><a href="/voor-koks">Koks</a> · <a href="/voor-patissiers-en-banketbakkers">Patissiers en banketbakkers</a> · <a href="/voor-keukenbrigades">Keukenbrigades</a> · <a href="/voor-cateraars">Cateraars en events</a> · <a href="/voor-bartenders">Bartenders en barista’s</a></p></details>
     </div>`;
 }

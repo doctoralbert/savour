@@ -37,7 +37,7 @@ export const BAR_AUDIENCE = {
       ],
       [
         'Mise-en-place voor de bar',
-        'Citrus persen, siropen maken, garnituren snijden, ijs klaarzetten: zet het in een MEP-lijst en vink af wat klaarstaat, samen met je team. Ook op de telefoon achter de bar, met grote letters in de kookmodus.'
+        'Citrus persen, siropen maken, garnituren snijden, ijs klaarzetten: zet het in een mep-lijst en vink af wat klaarstaat, samen met je team. Ook op de telefoon achter de bar, met grote letters in de kookmodus.'
       ],
       [
         "Voor barista’s",

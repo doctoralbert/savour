@@ -1,4 +1,4 @@
-// MEP-lijsten (mise-en-place), 2026-11-17. Eerst op savour-3.
+// mep-lijsten (mise-en-place), 2026-11-17. Eerst op savour-3.
 // Per post een lijst met kaarten (à la carte, banqueting), kopjes per gang of gerecht en de onderdelen die klaar
 // moeten staan. Tabellen en rechten: supabase/2026-11-17-mep-lijsten.sql.
 // Beheren: eigen lijst met Savour Pro (zonder Pro één lijst om te proberen), in een keukenteam wie daar mag bewerken.
@@ -46,7 +46,7 @@ function mepResetState() {
 function mepError(error) {
   const msg = String(error?.message || error || '');
   if (/mep_|does not exist|schema cache/i.test(msg) && /relation|table|schema/i.test(msg))
-    return t('MEP-lijsten worden nog ingericht. Probeer het straks opnieuw.');
+    return t('Mep-lijsten worden nog ingericht. Probeer het straks opnieuw.');
   if (/row-level security|violates|permission/i.test(msg))
     return t('Dit mag je in deze lijst niet aanpassen. Vraag de eigenaar van het keukenteam of kijk bij Savour Pro.');
   if (looksOffline(error)) return t('Geen verbinding. Probeer het opnieuw zodra je weer online bent.');
@@ -95,7 +95,7 @@ async function loadMep(force = false) {
       sections.push(...s.data);
       items.push(...it.data);
     }
-    // Lijsten van een keukenteam waar de eigenaar MEP-lijsten heeft uitgezet, blijven bewaard maar uit beeld.
+    // Lijsten van een keukenteam waar de eigenaar mep-lijsten heeft uitgezet, blijven bewaard maar uit beeld.
     mepLists = (lists || []).filter(l => !l.team_id || teamMepOn(findSharedMap(l.team_id)));
     mepCards = cards;
     mepSections = sections;
@@ -340,7 +340,7 @@ async function newMepList(teamId = null) {
   const teams = mepTeamsForNew();
   if (teamId && !teams.some(m => m.id === teamId)) teamId = null;
   if (!teamId && teams.length) {
-    const choice = await askChoice(t('Voor wie is deze MEP-lijst?'), [
+    const choice = await askChoice(t('Voor wie is deze mep-lijst?'), [
       { value: 'own', label: t('Alleen voor mij'), primary: true },
       ...teams.map(m => ({ value: m.id, label: m.name, hint: t('Keukenteam: je collega’s vinken mee af') }))
     ]);
@@ -401,7 +401,7 @@ async function deleteMepList(id) {
   )
     return;
   if (!(await mepDelete('mep_lists', id))) return;
-  toast(n ? t('MEP-lijst verwijderd') : t('Lege lijst verwijderd'));
+  toast(n ? t('Mep-lijst verwijderd') : t('Lege lijst verwijderd'));
   closeMepList();
 }
 
@@ -1279,7 +1279,7 @@ async function mepFlushQueue() {
   }
 }
 
-// De MEP-lijsten, de laatst geopende dag per lijst en de wachtrij op dit toestel bewaren (zelfde opslag als de
+// De mep-lijsten, de laatst geopende dag per lijst en de wachtrij op dit toestel bewaren (zelfde opslag als de
 // offline bibliotheek, js/data/offline.js). Niet als "ingelogd blijven" uit staat.
 async function mepSaveCache() {
   if (demoMode || !currentUser || !window.indexedDB || !staySignedIn()) return;
@@ -1403,14 +1403,14 @@ function mepShowLive() {
   el.textContent = text;
 }
 
-// ---- Lijst: de MEP-lijst in de huisstijl van Savour ----
+// ---- Lijst: de mep-lijst in de huisstijl van Savour ----
 // Zoals een recept: titel, kaarten en kopjes in kolommen, bij elk onderdeel een afvinkhokje (zoals de ingrediënten
 // van een recept) en de hoeveelheid voor de couverts van vandaag. Afvinken zet het onderdeel op klaar voor
 // vandaag, voor het hele team (zelfde dagstand als Vandaag). Kookmodus: groot en zonder menu, scherm blijft aan
 // (toggleCookMode uit js/features/recipe.js). Printen geeft het witte A4-blad (printMepList).
 
 // ---- Demo ----
-// Twee MEP-lijsten uit de demorecepten (js/data/demo-recipes.js), in de taal van de bezoeker: een eigen lijst voor de
+// Twee mep-lijsten uit de demorecepten (js/data/demo-recipes.js), in de taal van de bezoeker: een eigen lijst voor de
 // garde en een lijst van het demo-keukenteam voor de patisserie. Voor vandaag staan er couverts en heeft chef Anna
 // al iets afgevinkt, zodat je ziet hoe het werkt met een team. Niets wordt opgeslagen.
 function mepSeedDemo() {
@@ -1419,7 +1419,7 @@ function mepSeedDemo() {
   const lists = [
     {
       id: 'demo-mep-garde',
-      name: `MEP ${mepTr('Garde')}`,
+      name: `Mep ${mepTr('Garde')}`,
       team: null,
       cards: [
         [
@@ -1466,7 +1466,7 @@ function mepSeedDemo() {
     },
     {
       id: 'demo-mep-pat',
-      name: `MEP ${mepTr('Patisserie')}`,
+      name: `Mep ${mepTr('Patisserie')}`,
       team: 'demo-shared',
       cards: [
         [
@@ -1551,7 +1551,7 @@ function mepSeedDemo() {
 }
 
 // ---- Rechten (gemak; de database beslist: savour_mep_can_manage) ----
-// MEP-lijsten maken en beheren is Savour Pro (ook de proefweek). Wie geen Pro (meer) heeft, houdt zijn lijsten en kan
+// mep-lijsten maken en beheren is Savour Pro (ook de proefweek). Wie geen Pro (meer) heeft, houdt zijn lijsten en kan
 // ze bekijken, afvinken en printen. In een keukenteam: eigenaar of sous-chef met Pro.
 function mepCanManage(l) {
   if (!l) return false;
@@ -1573,7 +1573,7 @@ function mepCanCreate() {
 async function mepAskForPro() {
   if (
     await askConfirm(
-      `${t('MEP-lijsten maken is Savour Pro')}\n\n${t('Met Savour Pro maak en beheer je MEP-lijsten voor jezelf en je keukenteam. Afvinken en printen blijft voor iedereen gratis.')}`,
+      `${t('Mep-lijsten maken is Savour Pro')}\n\n${t('Met Savour Pro maak en beheer je mep-lijsten voor jezelf en je keukenteam. Afvinken en printen blijft voor iedereen gratis.')}`,
       { confirmLabel: t('Bekijk Savour Pro') }
     )
   )
@@ -1589,13 +1589,13 @@ function renderMepOverview() {
   mepReturnTeam = null;
   mepSetBand(false);
   const heading = $('mepTitle');
-  if (heading) heading.textContent = t('MEP-lijsten');
+  if (heading) heading.textContent = t('Mep-lijsten');
   // Knoppen in de fotoband, zoals bij Alle recepten.
   const headActions = $('mepHeadActions');
   if (headActions)
     headActions.innerHTML = isWerkvloer()
       ? ''
-      : `<button type="button" class="btn small gold" onclick="newMepList()">${icon('plus')}${esc(t('Nieuwe MEP-lijst'))}</button><button type="button" class="btn small" onclick="openMepImport()">${icon('download')}${esc(t('Importeren'))}</button>`;
+      : `<button type="button" class="btn small gold" onclick="newMepList()">${icon('plus')}${esc(t('Nieuwe mep-lijst'))}</button><button type="button" class="btn small" onclick="openMepImport()">${icon('download')}${esc(t('Importeren'))}</button>`;
   // Werkvloer: alleen de lopende lijsten van de zaak, niet je eigen, die van andere teams of het archief.
   const floor = werkvloerTeam();
   const visible = floor ? mepLists.filter(l => String(l.team_id) === String(floor.id) && !l.archived) : mepLists;
@@ -1619,7 +1619,7 @@ function renderMepOverview() {
             `<section class="mep-group"><h3>${g.team ? icon('users') : ''}<span${g.team ? ' translate="no"' : ''}>${esc(g.title)}</span></h3><ul class="mep-lists">${g.lists.map(mepListRow).join('')}</ul></section>`
         )
         .join('')
-    : `<div class="mep-empty"><p><b>${esc(t('Nog geen MEP-lijsten'))}</b></p><p>${esc(t('Begin met de lijst van je eigen post: kopjes per gerecht, en daaronder wat er klaar moet staan.'))}</p></div>`;
+    : `<div class="mep-empty"><p><b>${esc(t('Nog geen mep-lijsten'))}</b></p><p>${esc(t('Begin met de lijst van je eigen post: kopjes per gerecht, en daaronder wat er klaar moet staan.'))}</p></div>`;
   const arch = archived.length
     ? `<section class="mep-group mep-archived"><button type="button" class="mep-archived-toggle" onclick="mepShowArchived=!mepShowArchived;renderMepOverview()" aria-expanded="${mepShowArchived}">${esc(t('Gearchiveerd'))} (${archived.length})</button>${mepShowArchived ? `<ul class="mep-lists">${archived.map(mepListRow).join('')}</ul>` : ''}</section>`
     : '';
@@ -1679,7 +1679,7 @@ function mepBandHtml(l, mode, can) {
   const back =
     mepReturnTeam && team
       ? `<button type="button" class="back kt-back mep-back-link" onclick="closeMepList()">← <span translate="no">${esc(team.name)}</span></button>`
-      : `<button type="button" class="back kt-back mep-back-link" onclick="closeMepList()"><span aria-hidden="true">←</span>&nbsp;<span>${esc(t('Alle MEP-lijsten'))}</span></button>`;
+      : `<button type="button" class="back kt-back mep-back-link" onclick="closeMepList()"><span aria-hidden="true">←</span>&nbsp;<span>${esc(t('Alle mep-lijsten'))}</span></button>`;
   const menu = [
     // Lijst leegmaken (alle vinkjes van iedereen weg) doet de keukenleiding, niet de werkvloer.
     mode === 'overzicht' && tick && !isWerkvloer()
@@ -1714,7 +1714,7 @@ function mepBandHtml(l, mode, can) {
     mode === 'overzicht'
       ? `<p class="muted mep-band-sub" id="mepPageMeta"></p>`
       : `<p class="muted mep-band-sub"><span id="mepSaved" aria-live="polite">${esc(mepSavedText())}</span></p>`;
-  return `${back}<div class="folder-detail-head mep-band" id="mepBand"><div class="mep-band-text"><div class="eyebrow"><span>${esc(t('MEP-lijst'))}</span>${team ? `&nbsp;<span aria-hidden="true">·</span>&nbsp;<span translate="no">${esc(team.name)}</span>` : ''}${l.archived ? `&nbsp;<span aria-hidden="true">·</span>&nbsp;<span>${esc(t('Gearchiveerd'))}</span>` : ''} ${helpButton('mep')}</div><h1 translate="no">${esc(l.name)}</h1>${sub}</div><div class="mep-band-actions">${modes}<div class="mep-band-tools">${tools}</div></div></div>`;
+  return `${back}<div class="folder-detail-head mep-band" id="mepBand"><div class="mep-band-text"><div class="eyebrow"><span>${esc(t('Mep-lijst'))}</span>${team ? `&nbsp;<span aria-hidden="true">·</span>&nbsp;<span translate="no">${esc(team.name)}</span>` : ''}${l.archived ? `&nbsp;<span aria-hidden="true">·</span>&nbsp;<span>${esc(t('Gearchiveerd'))}</span>` : ''} ${helpButton('mep')}</div><h1 translate="no">${esc(l.name)}</h1>${sub}</div><div class="mep-band-actions">${modes}<div class="mep-band-tools">${tools}</div></div></div>`;
 }
 
 async function renderMepList() {
@@ -1893,18 +1893,18 @@ async function clearMepTicks() {
   toast(t('Lijst leeggemaakt'));
 }
 
-// Kookmodus: de kookmodus van recepten (menu weg, grote letters, scherm aan), voor de MEP-lijst.
+// Kookmodus: de kookmodus van recepten (menu weg, grote letters, scherm aan), voor de mep-lijst.
 function toggleMepCookMode(on) {
   if (on && mepMode !== 'overzicht') setMepMode('overzicht');
   toggleCookMode(on);
 }
 
 // ---- Op het keukenteam-scherm (js/features/shared-maps.js, renderShared) ----
-// Een blok met de MEP-lijsten van dit team en per lijst hoeveel er vandaag klaar staat. Openen gaat naar dezelfde
+// Een blok met de mep-lijsten van dit team en per lijst hoeveel er vandaag klaar staat. Openen gaat naar dezelfde
 // Lijst; "terug" brengt je weer bij het keukenteam.
 
 function teamMepHtml(m) {
-  return `<div class="kt-mep" id="ktMep" data-team="${esc(m.id)}" role="group" aria-label="${esc(t('MEP-lijsten'))}"></div>`;
+  return `<div class="kt-mep" id="ktMep" data-team="${esc(m.id)}" role="group" aria-label="${esc(t('Mep-lijsten'))}"></div>`;
 }
 
 async function renderTeamMep(m) {
@@ -1953,7 +1953,7 @@ async function renderTeamMep(m) {
     })
     .join('');
   // Kaartjes rechts in de rij Mappen (js/features/shared-maps.js): per lijst wat vandaag klaar is.
-  host.innerHTML = `<div class="kt-folders-head"><span class="kt-folders-title">${esc(t('MEP-lijsten'))}</span>${canNew ? `<span class="kt-chip-links"><button type="button" class="kt-link" onclick="newMepList('${mid}')">＋ ${esc(t('Nieuwe MEP-lijst'))}</button></span>` : ''}</div>${rows ? `<div class="kt-folder-strip">${rows}</div>` : ''}`;
+  host.innerHTML = `<div class="kt-folders-head"><span class="kt-folders-title">${esc(t('Mep-lijsten'))}</span>${canNew ? `<span class="kt-chip-links"><button type="button" class="kt-link" onclick="newMepList('${mid}')">＋ ${esc(t('Nieuwe mep-lijst'))}</button></span>` : ''}</div>${rows ? `<div class="kt-folder-strip">${rows}</div>` : ''}`;
 }
 
 function openMepFromTeam(listId, teamId) {

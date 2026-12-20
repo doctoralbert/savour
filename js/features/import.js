@@ -336,7 +336,7 @@ async function extractImportText(file) {
 
 // Alle bladen van een werkboek als cellen { row, col, text, bold }, in de volgorde van het werkboek. Getallen
 // zoals Excel ze toont: een cel met procentopmaak (0,15) wordt "15", afrondingsruis (0,1500000002) valt weg.
-// Ook gebruikt door de MEP-import (mepReadXlsx).
+// Ook gebruikt door de mep-import (mepReadXlsx).
 async function readXlsxSheets(file) {
   await ensureJSZip();
   const zip = await JSZip.loadAsync(await file.arrayBuffer());

@@ -32,7 +32,7 @@ function emptyCostData() {
 
 // ---- Testschakelaar (opdracht december 2026) ----
 // Op savour.page staat van foodcost alleen "Snel rekenen" en het tabblad "Binnenkort in Savour". Prijslijsten,
-// koppelen, gerechten, menu's, de kostprijs in het recept en bij MEP-lijsten zijn alleen te zien op de testsite
+// koppelen, gerechten, menu's, de kostprijs in het recept en bij mep-lijsten zijn alleen te zien op de testsite
 // (savour-3, lokaal, Vercel-voorbeelden) en voor de beheerder. Dit is de enige plek die dat bepaalt.
 // "Bekijk zoals op savour.page" (localStorage savour_foodcost_live) toont op de testsite de live-versie.
 const FOODCOST_LIVE_VIEW_KEY = 'savour_foodcost_live';
@@ -749,7 +749,7 @@ const DEMO_COST_PRODUCTS = [
     price: 1.5
   },
   { lines: [['mousse', 4]], pack: [1000, 'ml'], price: 4.2, packText: 'pak 1 l', density: 1 },
-  // Kruidenolie en mayonaise staan op de demo-MEP-lijst: zo zie je de grondstoffen van een service.
+  // Kruidenolie en mayonaise staan op de demo-mep-lijst: zo zie je de grondstoffen van een service.
   { lines: [['kruidenolie', 0]], pack: [1000, 'g'], price: 9 },
   { lines: [['kruidenolie', 1]], pack: [1000, 'g'], price: 18 },
   {
@@ -779,7 +779,7 @@ const DEMO_COST_RECIPES = {
   beurre: { target_pct: 30, sell_price: 4.5 },
   mousse: { sell_price: 9.5 },
   bloemkool: { sell_price: 6.5 },
-  mayonaise: { density: 0.92 }, // 1 liter mayonaise weegt 0,92 kg: de MEP-lijst rekent in gram
+  mayonaise: { density: 0.92 }, // 1 liter mayonaise weegt 0,92 kg: de mep-lijst rekent in gram
   kruidenolie: {},
   eendenjus: {}
 };

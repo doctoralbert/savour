@@ -1,7 +1,7 @@
 // Blog: Savour voor cateraars (2026-11-20), in vijf talen. Klopt met js/features/scale.js (omrekenen naar elk aantal
-// gasten), js/features/mep.js (MEP-lijst per event met couverts per kaart, live, offline, A4), js/features/products.js
+// gasten), js/features/mep.js (mep-lijst per event met couverts per kaart, live, offline, A4), js/features/products.js
 // (allergenen via basisrecepten), keukenteams, abonnementen Savour Zakelijk (js/features/pro.js) en de import service.
-// Schermen: gazpacho naar 120 personen en het A4-blad van de MEP-lijst. Foto's: assets/keuken/catering-*.jpg.
+// Schermen: gazpacho naar 120 personen en het A4-blad van de mep-lijst. Foto's: assets/keuken/catering-*.jpg.
 
 const KEY = 'en/blog/savour-for-caterers';
 const shots = lang => ({ batch: `/assets/app/catering-batch-${lang}.jpg`, a4: `/assets/app/mep-a4-${lang}.jpg` });
@@ -16,12 +16,12 @@ export const CATERING_POST = {
   nl: {
     slug: 'blog/savour-voor-cateraars',
     title: 'Savour voor cateraars en eventbedrijven',
-    desc: 'Recepten opschalen naar honderden gasten, een MEP-lijst per event met couverts per kaart, allergenen per gerecht en één receptenboek voor al je koks. Zo gebruik je Savour in de catering.',
+    desc: 'Recepten opschalen naar honderden gasten, een mep-lijst per event met couverts per kaart, allergenen per gerecht en één receptenboek voor al je koks. Zo gebruik je Savour in de catering.',
     h1: 'Savour voor cateraars: van 6 personen naar 300',
     lead: 'In de catering kook je zelden twee keer voor hetzelfde aantal gasten. Vandaag een lunch voor 40, zaterdag een bruiloft van 250, met koks die niet altijd dezelfde zijn. Zo houdt Savour het overzicht.',
     brief: [
       'Elk recept reken je om naar het aantal gasten van het event, zonder rekenmachine.',
-      'Per event een MEP-lijst met couverts per kaart; je team vinkt live af, ook zonder wifi.',
+      'Per event een mep-lijst met couverts per kaart; je team vinkt live af, ook zonder wifi.',
       'Allergenen per gerecht en één receptenboek voor vaste koks, oproepkrachten en locaties.'
     ],
     sections: [
@@ -32,12 +32,12 @@ export const CATERING_POST = {
         { shot: shots('nl').batch, alt: 'Gazpacho in Savour op de telefoon, omgerekend naar 120 personen', caption: 'Van 6 naar 120 personen: alles rekent mee.' }
       ],
       [
-        'Een MEP-lijst per event',
-        'Maak per event of per post een MEP-lijst met wat er klaar moet staan. Per kaart vul je het aantal couverts in, bijvoorbeeld het walking dinner van 250 naast de lunch van 40, en Savour rekent per onderdeel uit hoeveel je nodig hebt. Je team vinkt live af; valt de wifi weg op locatie, dan onthoudt Savour het en stuurt het zodra er weer verbinding is.',
+        'Een mep-lijst per event',
+        'Maak per event of per post een mep-lijst met wat er klaar moet staan. Per kaart vul je het aantal couverts in, bijvoorbeeld het walking dinner van 250 naast de lunch van 40, en Savour rekent per onderdeel uit hoeveel je nodig hebt. Je team vinkt live af; valt de wifi weg op locatie, dan onthoudt Savour het en stuurt het zodra er weer verbinding is.',
         { ...pass, alt: 'Een kok vinkt een prep-lijst af bij de borden', caption: 'Wat klaarstaat, vink je af; de rest van het team ziet het meteen.' },
         {
           steps: [
-            ['Open MEP', 'Maak een nieuwe lijst of kopieer die van het vorige event.'],
+            ['Open Mep-lijsten', 'Maak een nieuwe lijst of kopieer die van het vorige event.'],
             ['Kaarten en onderdelen', 'Per kaart de kopjes en wat er klaar moet staan, met de hoeveelheid per couvert.'],
             ['Couverts invullen', 'Savour rekent per onderdeel de hoeveelheid voor vandaag uit.'],
             ['Afvinken of printen', 'Live op de telefoon, of op één A4 voor de pass.']
@@ -46,8 +46,8 @@ export const CATERING_POST = {
       ],
       [
         'Op papier mee naar de locatie',
-        'Op locatie is een vel papier vaak handiger dan een telefoon. Print de MEP-lijst op één A4, staand of liggend, met hokjes om af te vinken. Datum en couverts staan er niet op, zodat je hetzelfde blad bij elk event kunt gebruiken.',
-        { shot: shots('nl').a4, alt: 'Een MEP-lijst uit Savour, geprint op één A4', caption: 'Eén A4, met hokjes, klaar voor de pass.' }
+        'Op locatie is een vel papier vaak handiger dan een telefoon. Print de mep-lijst op één A4, staand of liggend, met hokjes om af te vinken. Datum en couverts staan er niet op, zodat je hetzelfde blad bij elk event kunt gebruiken.',
+        { shot: shots('nl').a4, alt: 'Een mep-lijst uit Savour, geprint op één A4', caption: 'Eén A4, met hokjes, klaar voor de pass.' }
       ],
       [
         'Allergenen per gerecht',
@@ -89,7 +89,7 @@ export const CATERING_POST = {
         { ...pass, alt: 'A cook ticks off a prep list next to the plates', caption: 'What is ready, you tick off; the rest of the team sees it straight away.' },
         {
           steps: [
-            ['Open Prep', 'Create a new list or copy the one from the last event.'],
+            ['Open Prep lists', 'Create a new list or copy the one from the last event.'],
             ['Menus and items', 'Per menu the headings and what has to be ready, with the quantity per cover.'],
             ['Enter the covers', 'Savour works out today’s quantity for every item.'],
             ['Tick off or print', 'Live on the phone, or on one A4 for the pass.']
@@ -144,7 +144,7 @@ export const CATERING_POST_DE = {
         { ...pass, alt: 'Ein Koch hakt eine MEP-Liste neben den Tellern ab', caption: 'Was bereitsteht, hakst du ab; das Team sieht es sofort.' },
         {
           steps: [
-            ['Öffne MEP', 'Leg eine neue Liste an oder kopiere die vom letzten Event.'],
+            ['Öffne MEP-Listen', 'Leg eine neue Liste an oder kopiere die vom letzten Event.'],
             ['Karten und Posten', 'Pro Karte die Überschriften und was bereitstehen muss, mit der Menge pro Gedeck.'],
             ['Gedecke eintragen', 'Savour rechnet pro Posten die Menge für heute aus.'],
             ['Abhaken oder drucken', 'Live auf dem Handy oder auf einer A4-Seite für den Pass.']
@@ -199,7 +199,7 @@ export const CATERING_POST_ES = {
         { ...pass, alt: 'Un cocinero marca una lista MEP junto a los platos', caption: 'Lo que está listo, lo marcas; el resto del equipo lo ve al instante.' },
         {
           steps: [
-            ['Abre MEP', 'Crea una lista nueva o copia la del evento anterior.'],
+            ['Abre Listas MEP', 'Crea una lista nueva o copia la del evento anterior.'],
             ['Cartas y elementos', 'Por carta los encabezados y lo que debe estar listo, con la cantidad por cubierto.'],
             ['Indica los cubiertos', 'Savour calcula la cantidad de hoy de cada elemento.'],
             ['Marcar o imprimir', 'En directo en el móvil, o en un A4 para el pase.']
@@ -254,7 +254,7 @@ export const CATERING_POST_FR = {
         { ...pass, alt: 'Un cuisinier coche une liste MEP à côté des assiettes', caption: 'Ce qui est prêt, tu le coches ; le reste de l’équipe le voit aussitôt.' },
         {
           steps: [
-            ['Ouvre MEP', 'Crée une nouvelle liste ou copie celle du dernier événement.'],
+            ['Ouvre Listes MEP', 'Crée une nouvelle liste ou copie celle du dernier événement.'],
             ['Cartes et éléments', 'Par carte, les intitulés et ce qui doit être prêt, avec la quantité par couvert.'],
             ['Indique les couverts', 'Savour calcule la quantité du jour pour chaque élément.'],
             ['Cocher ou imprimer', 'En direct sur le téléphone, ou sur un A4 pour le passe.']

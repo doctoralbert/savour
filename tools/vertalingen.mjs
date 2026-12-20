@@ -8,12 +8,12 @@ export const strings = [
     'La base de datos aún no está actualizada. Inténtalo más tarde.'
   ],
   [
-    'Werk je menu uit: de gerechten en per gerecht de componenten. Daaruit maak je je MEP-lijsten per partie, en in Foodcost zie je meteen wat het kost.',
+    'Werk je menu uit: de gerechten en per gerecht de componenten. Daaruit maak je je mep-lijsten per partie, en in Foodcost zie je meteen wat het kost.',
     'Work out your menu: the dishes and the components of each dish. From there you make your prep lists per section, and Food cost shows what it costs.',
     'Arbeite dein Menü aus: die Gerichte und pro Gericht die Komponenten. Daraus machst du deine MEP-Listen pro Posten, und unter Wareneinsatz siehst du sofort, was es kostet.',
     'Desarrolla tu menú: los platos y los componentes de cada plato. A partir de ahí haces tus listas de MEP por partida, y en Food cost ves enseguida lo que cuesta.'
   ],
-  ['MEP-lijsten maken', 'Make prep lists', 'MEP-Listen erstellen', 'Crear listas de MEP'],
+  ['Mep-lijsten maken', 'Make prep lists', 'MEP-Listen erstellen', 'Crear listas de MEP'],
   ['Foodcost bekijken', 'View food cost', 'Wareneinsatz ansehen', 'Ver food cost'],
   ['partie?', 'section?', 'Posten?', '¿partida?'],
   ['Partie kiezen', 'Choose section', 'Posten wählen', 'Elegir partida'],
@@ -25,7 +25,7 @@ export const strings = [
   ],
   ['Uit dit menu halen', 'Remove from this menu', 'Aus diesem Menü nehmen', 'Quitar de este menú'],
   [
-    'Geef elk component een partie (de post die het maakt). Met MEP-lijsten maken komt alles in één MEP-lijst per partie; een lijst met dezelfde naam vult Savour aan.',
+    'Geef elk component een partie (de post die het maakt). Met mep-lijsten maken komt alles in één mep-lijst per partie; een lijst met dezelfde naam vult Savour aan.',
     'Give each component a section (the station that makes it). Make prep lists puts everything in one prep list per section; Savour adds to a list with the same name.',
     'Gib jeder Komponente einen Posten (den Posten, der sie macht). Mit MEP-Listen erstellen kommt alles in eine MEP-Liste pro Posten; eine Liste mit demselben Namen ergänzt Savour.',
     'Asigna a cada componente una partida (la que lo prepara). Con Crear listas de MEP todo va a una lista de MEP por partida; Savour completa una lista con el mismo nombre.'
@@ -299,7 +299,7 @@ export const strings = [
     'Indica al menos una partida.'
   ],
   [
-    'Welke partie maakt wat? Elke partie krijgt een eigen MEP-lijst; een lijst met dezelfde naam vult Savour aan. Wat leeg blijft, komt niet op een lijst.',
+    'Welke partie maakt wat? Elke partie krijgt een eigen mep-lijst; een lijst met dezelfde naam vult Savour aan. Wat leeg blijft, komt niet op een lijst.',
     'Which section makes what? Each section gets its own prep list; Savour adds to a list with the same name. Anything left empty is not put on a list.',
     'Welcher Posten macht was? Jeder Posten bekommt eine eigene MEP-Liste; eine Liste mit demselben Namen ergänzt Savour. Was leer bleibt, kommt auf keine Liste.',
     '¿Qué partida hace qué? Cada partida recibe su propia lista de MEP; Savour completa una lista con el mismo nombre. Lo que queda vacío no va a ninguna lista.'
@@ -373,7 +373,7 @@ export const strings = [
   ],
   ['bijv. 24,50', 'e.g. 24.50', 'z. B. 24,50', 'p. ej. 24,50'],
   [
-    'Je gangenmenu’s en je kaart, per gerecht uitgewerkt. Daaruit maak je je MEP-lijsten en je foodcost.',
+    'Je gangenmenu’s en je kaart, per gerecht uitgewerkt. Daaruit maak je je mep-lijsten en je foodcost.',
     'Your set menus and your à la carte menu, worked out dish by dish. They give you your prep lists and your food cost.',
     'Deine Gängemenüs und deine Karte, Gericht für Gericht ausgearbeitet. Daraus machst du deine MEP-Listen und deinen Wareneinsatz.',
     'Tus menús por pases y tu carta, plato a plato. De ahí salen tus listas de mise en place y tu food cost.'
@@ -437,7 +437,7 @@ export const strings = [
   ['Staat nu in het menu:', 'Now on the menu:', 'Steht jetzt im Menü:', 'Ya está en el menú:'],
   ['Menu openen', 'Open menu', 'Menü öffnen', 'Abrir el menú'],
   ['Verder met dit recept', 'Continue with this recipe', 'Weiter mit diesem Rezept', 'Seguir con esta receta'],
-  ['MEP-lijsten aanvullen', 'Add to prep lists', 'MEP-Listen ergänzen', 'Completar listas MEP'],
+  ['Mep-lijsten aanvullen', 'Add to prep lists', 'MEP-Listen ergänzen', 'Completar listas MEP'],
   [
     'Iets veranderd aan het menu? Maak de lijsten opnieuw: Savour vult aan en haalt nooit iets weg.',
     'Changed the menu? Make the lists again: Savour adds and never removes anything.',
@@ -445,7 +445,7 @@ export const strings = [
     '¿Has cambiado el menú? Crea las listas de nuevo: Savour completa y nunca quita nada.'
   ],
   [
-    'Kies per gerecht welke partie wat maakt. Elke partie krijgt een eigen MEP-lijst.',
+    'Kies per gerecht welke partie wat maakt. Elke partie krijgt een eigen mep-lijst.',
     'Choose per dish which section makes what. Each section gets its own prep list.',
     'Wähle pro Gericht, welcher Posten was macht. Jeder Posten bekommt eine eigene MEP-Liste.',
     'Elige por plato qué partida hace qué. Cada partida tiene su propia lista MEP.'
@@ -469,7 +469,7 @@ export const strings = [
     'En Recetas también están tus carpetas: ordena las recetas por partida, menú o temporada. Una receta puede estar en varias carpetas.'
   ],
   [
-    'Zet je gerechten in een menu of kaart. Daar zie je ook de kostprijs, de MEP en de allergenen.',
+    'Zet je gerechten in een menu of kaart. Daar zie je ook de kostprijs, de mep en de allergenen.',
     'Put your dishes on a menu. There you also see the cost, the prep and the allergens.',
     'Setze deine Gerichte in ein Menü oder eine Karte. Dort siehst du auch Kosten, MEP und Allergene.',
     'Pon tus platos en un menú o una carta. Allí ves también el coste, la MEP y los alérgenos.'
@@ -500,12 +500,39 @@ export const strings = [
   ],
   ['Open een menu', 'Open a menu', 'Öffne ein Menü', 'Abre un menú'],
   [
-    'In een menu zie je bovenin vier tabbladen: de kaart, de kostprijs, de MEP en de allergenen. Alles over één menu op één plek.',
+    'In een menu zie je bovenin vier tabbladen: de kaart, de kostprijs, de mep en de allergenen. Alles over één menu op één plek.',
     'In a menu you see four tabs at the top: the menu, the cost, the prep and the allergens. Everything about one menu in one place.',
     'In einem Menü siehst du oben vier Reiter: die Karte, die Kosten, die MEP und die Allergene. Alles über ein Menü an einem Ort.',
     'En un menú ves arriba cuatro pestañas: la carta, el coste, la MEP y los alérgenos. Todo sobre un menú en un solo lugar.'
   ],
-  ['MEP', 'Prep', 'MEP', 'MEP'],
+  ['Mep', 'Prep', 'MEP', 'MEP'],
+  ['Foodcost en mep', 'Food cost & prep', 'Wareneinsatz & MEP', 'Escandallo y MEP'],
+  ['Alle menu’s', 'All menus', 'Alle Menüs', 'Todos los menús'],
+  [
+    'Gangenmenu’s en je kaart.',
+    'Set menus and your à la carte.',
+    'Gangmenüs und deine Karte.',
+    'Menús de varios platos y tu carta.'
+  ],
+  [
+    'Kostprijs en marge per gerecht.',
+    'Cost and margin per dish.',
+    'Kosten und Marge pro Gericht.',
+    'Coste y margen por plato.'
+  ],
+  [
+    'Wat er vandaag klaar moet staan.',
+    'What has to be ready today.',
+    'Was heute bereitstehen muss.',
+    'Lo que debe estar listo hoy.'
+  ],
+  ['Van recept naar menu', 'From recipe to menu', 'Vom Rezept zum Menü', 'De la receta al menú'],
+  [
+    'Onder deze knop staan je menu’s, de foodcost van je gerechten en de mep-lijsten per post.',
+    'Under this button you find your menus, the food cost of your dishes and the prep lists per section.',
+    'Unter diesem Knopf findest du deine Menüs, den Wareneinsatz deiner Gerichte und die MEP-Listen pro Posten.',
+    'En este botón están tus menús, el escandallo de tus platos y las listas MEP por partida.'
+  ],
   ['Voeg je eerste gerecht toe.', 'Add your first dish.', 'Füge dein erstes Gericht hinzu.', 'Añade tu primer plato.'],
   ['Nieuw gerecht', 'New dish', 'Neues Gericht', 'Nuevo plato'],
   [
@@ -530,7 +557,7 @@ export const strings = [
     'Nombre de la partida, por ejemplo Cuarto frío, Salsero o Pastelería'
   ],
   ['Welke partie maakt dit?', 'Which section makes this?', 'Welcher Posten macht das?', '¿Qué partida prepara esto?'],
-  ['MEP-lijsten klaar', 'Prep lists ready', 'MEP-Listen fertig', 'Listas de MEP listas'],
+  ['Mep-lijsten klaar', 'Prep lists ready', 'MEP-Listen fertig', 'Listas de MEP listas'],
   ['Openen', 'Open', 'Öffnen', 'Abrir'],
   ['Niet nu', 'Not now', 'Nicht jetzt', 'Ahora no'],
   [
@@ -541,13 +568,13 @@ export const strings = [
   ],
   ['Nog in geen menu', 'Not on a menu yet', 'Noch in keinem Menü', 'Aún en ningún menú'],
   [
-    'Gerechten en componenten, en daaruit je MEP-lijsten.',
+    'Gerechten en componenten, en daaruit je mep-lijsten.',
     'Dishes and components, and your prep lists from them.',
     'Gerichte und Komponenten, und daraus deine MEP-Listen.',
     'Platos y componentes, y de ahí tus listas de MEP.'
   ],
   [
-    'Je menu met gerechten en componenten, en daaruit je MEP-lijsten.',
+    'Je menu met gerechten en componenten, en daaruit je mep-lijsten.',
     'Your menu with dishes and components, and your prep lists from it.',
     'Dein Menü mit Gerichten und Komponenten, und daraus deine MEP-Listen.',
     'Tu menú con platos y componentes, y de ahí tus listas de MEP.'
@@ -696,7 +723,7 @@ export const strings = [
     'Comparte un recetario con tu brigada. Todos cocinan con la misma versión, en su propio móvil.'
   ],
   [
-    'MEP-lijsten per post, allergenen per recept en de foodcost van je gerechten.',
+    'Mep-lijsten per post, allergenen per recept en de foodcost van je gerechten.',
     'Prep lists per section, allergens per recipe and the food cost of your dishes.',
     'MEP-Listen pro Posten, Allergene pro Rezept und der Wareneinsatz deiner Gerichte.',
     'Listas MEP por partida, alérgenos por receta y el food cost de tus platos.'
@@ -828,9 +855,9 @@ export const strings = [
     'Ordne die Teamrezepte in Ordnern, zum Beispiel pro Posten oder pro Karte.',
     'Ordena las recetas del equipo en carpetas, por ejemplo por partida o por carta.'
   ],
-  ['MEP-lijsten van het team', 'The team’s prep lists', 'MEP-Listen des Teams', 'Listas MEP del equipo'],
+  ['Mep-lijsten van het team', 'The team’s prep lists', 'MEP-Listen des Teams', 'Listas MEP del equipo'],
   [
-    'Elke post zijn eigen MEP-lijst. Wat iemand afvinkt, zien de anderen meteen.',
+    'Elke post zijn eigen mep-lijst. Wat iemand afvinkt, zien de anderen meteen.',
     'Each section its own prep list. What someone ticks off, the others see straight away.',
     'Jeder Posten seine eigene MEP-Liste. Was jemand abhakt, sehen die anderen sofort.',
     'Cada partida su propia lista MEP. Lo que alguien marca, los demás lo ven al instante.'
@@ -867,7 +894,7 @@ export const strings = [
     'Empieza una lista para una partida, para ti o para tu equipo de cocina.'
   ],
   [
-    'Heb je al een MEP-lijst in Excel, Word of op papier? Savour leest hem in en jij keurt alles goed voordat hij wordt opgeslagen.',
+    'Heb je al een mep-lijst in Excel, Word of op papier? Savour leest hem in en jij keurt alles goed voordat hij wordt opgeslagen.',
     'Already have a prep list in Excel, Word or on paper? Savour reads it in and you approve everything before it is saved.',
     'Hast du schon eine MEP-Liste in Excel, Word oder auf Papier? Savour liest sie ein, und du bestätigst alles, bevor sie gespeichert wird.',
     '¿Ya tienes una lista MEP en Excel, Word o papel? Savour la lee y tú lo apruebas todo antes de guardarla.'
@@ -977,7 +1004,7 @@ export const strings = [
     'Última actualización: 14 de diciembre de 2026.'
   ],
   // ---- Gevonden bij de rondleiding in vijf talen (2026-12-13) ----
-  ['＋ Nieuwe MEP-lijst', '＋ New prep list', '＋ Neue MEP-Liste', '＋ Nueva lista MEP'],
+  ['＋ Nieuwe mep-lijst', '＋ New prep list', '＋ Neue MEP-Liste', '＋ Nueva lista MEP'],
   ['＋ Medewerker aanmaken', '＋ Create staff member', '＋ Mitarbeiter anlegen', '＋ Crear empleado'],
   ['Log in', 'Log in', 'Anmelden', 'Iniciar sesión'],
   // ---- Melding bij een mislukte betaling (2026-12-10) ----
@@ -1347,7 +1374,7 @@ export const strings = [
     'Tu cuenta y tus ajustes.'
   ],
   [
-    'MEP-lijsten gebruiken in dit keukenteam',
+    'Mep-lijsten gebruiken in dit keukenteam',
     'Use MEP lists in this kitchen team',
     'MEP-Listen in diesem Küchenteam verwenden',
     'Usar listas MEP en este equipo de cocina'
@@ -1375,7 +1402,7 @@ export const strings = [
     'Añadido. Esta persona ya tenía una cuenta y puede iniciar sesión sin más.'
   ],
   [
-    'Uit: het team ziet geen MEP-lijsten. Er wordt niets verwijderd.',
+    'Uit: het team ziet geen mep-lijsten. Er wordt niets verwijderd.',
     'Off: the team does not see MEP lists. Nothing is deleted.',
     'Aus: Das Team sieht keine MEP-Listen. Es wird nichts gelöscht.',
     'Desactivado: el equipo no ve listas MEP. No se elimina nada.'
@@ -2545,13 +2572,13 @@ export const strings = [
     'En la semana de prueba la IA lee hasta 15 importaciones.'
   ],
   [
-    'MEP-lijsten maken en beheren',
+    'Mep-lijsten maken en beheren',
     'Create and manage prep lists',
     'MEP-Listen erstellen und verwalten',
     'Crear y gestionar listas MEP'
   ],
   [
-    'Afvinken op een MEP-lijst in een keukenteam',
+    'Afvinken op een mep-lijst in een keukenteam',
     'Tick off on a prep list in a kitchen team',
     'Auf einer MEP-Liste im Küchenteam abhaken',
     'Marcar en una lista MEP de un equipo de cocina'
@@ -2682,7 +2709,7 @@ export const strings = [
   ],
   ['Omzetten', 'Convert', 'Umwandeln', 'Convertir'],
   ['1 naam omgezet', '1 name converted', '1 Name umgewandelt', '1 nombre convertido'],
-  // ---- MEP-lijsten (2026-11-17, js/features/mep.js, mep-import.js) ----
+  // ---- mep-lijsten (2026-11-17, js/features/mep.js, mep-import.js) ----
   ['Hoe wil je printen?', 'How do you want to print?', 'Wie möchtest du drucken?', '¿Cómo quieres imprimir?'],
   ['A4 staand', 'A4 portrait', 'A4 Hochformat', 'A4 vertical'],
   ['A4 liggend', 'A4 landscape', 'A4 Querformat', 'A4 horizontal'],
@@ -2698,7 +2725,7 @@ export const strings = [
     'Mehr Spalten nebeneinander, praktisch bei mehreren Karten.',
     'Más columnas una al lado de otra, práctico con varias cartas.'
   ],
-  // ---- MEP-lijsten (2026-11-17, js/features/mep.js, mep-import.js) ----
+  // ---- mep-lijsten (2026-11-17, js/features/mep.js, mep-import.js) ----
   ['Couverts en hoeveelheden', 'Covers and quantities', 'Gedecke und Mengen', 'Cubiertos y cantidades'],
   [
     'Vul naast de naam van elke kaart het aantal couverts in; Savour rekent per onderdeel uit hoeveel je nodig hebt (40 couverts × 60 g = 2,4 kg). Elke dag begint de lijst leeg. Met ⋯ Lijst leegmaken haal je de vinkjes ook tussendoor weg.',
@@ -2706,7 +2733,7 @@ export const strings = [
     'Trag neben dem Namen jeder Karte die Anzahl Gedecke ein; Savour rechnet pro Posten aus, wie viel du brauchst (40 Gedecke × 60 g = 2,4 kg). Jeden Tag beginnt die Liste leer. Mit ⋯ Liste leeren entfernst du die Häkchen auch zwischendurch.',
     'Introduce junto al nombre de cada carta el número de cubiertos; Savour calcula cuánto necesitas de cada elemento (40 cubiertos × 60 g = 2,4 kg). Cada día la lista empieza vacía. Con ⋯ Vaciar lista quitas las marcas también entre medias.'
   ],
-  // ---- MEP-lijsten (2026-11-17, js/features/mep.js, mep-import.js) ----
+  // ---- mep-lijsten (2026-11-17, js/features/mep.js, mep-import.js) ----
   ['Portie', 'Portion', 'Portion', 'Ración'],
   [
     'Vul bij portie een getal in, bijvoorbeeld 40 of 0,5. Of laat het leeg.',
@@ -2721,13 +2748,13 @@ export const strings = [
     'Lo que ya está listo aparece marcado.'
   ],
   [
-    'MEP-lijsten maken is Savour Pro',
+    'Mep-lijsten maken is Savour Pro',
     'Creating prep lists is Savour Pro',
     'MEP-Listen erstellen gehört zu Savour Pro',
     'Crear listas MEP es Savour Pro'
   ],
   [
-    'Met Savour Pro maak en beheer je MEP-lijsten voor jezelf en je keukenteam. Afvinken en printen blijft voor iedereen gratis.',
+    'Met Savour Pro maak en beheer je mep-lijsten voor jezelf en je keukenteam. Afvinken en printen blijft voor iedereen gratis.',
     'With Savour Pro you create and manage prep lists for yourself and your kitchen team. Ticking off and printing stay free for everyone.',
     'Mit Savour Pro erstellst und verwaltest du MEP-Listen für dich und dein Küchenteam. Abhaken und Drucken bleiben für alle kostenlos.',
     'Con Savour Pro creas y gestionas listas MEP para ti y tu equipo de cocina. Marcar e imprimir sigue siendo gratis para todos.'
@@ -2768,7 +2795,7 @@ export const strings = [
     'Die Liste eines Postens, für das ganze Team',
     'La lista de una partida, para todo el equipo'
   ],
-  // ---- MEP-lijsten (2026-11-17, js/features/mep.js, mep-import.js) ----
+  // ---- mep-lijsten (2026-11-17, js/features/mep.js, mep-import.js) ----
   [
     'Alle kopjes en onderdelen op deze kaart gaan mee. Dit kan niet ongedaan worden gemaakt.',
     'All headings and items on this menu are deleted too. This can’t be undone.',
@@ -2818,11 +2845,11 @@ export const strings = [
     '¿Qué queda de ayer?'
   ],
   ['Wat staat er nog van vandaag?', 'What is left from today?', 'Was ist von heute noch übrig?', '¿Qué queda de hoy?'],
-  // ---- MEP-lijsten (2026-11-17, js/features/mep.js, mep-import.js) ----
-  ['Zo werken MEP-lijsten', 'How prep lists work', 'So funktionieren MEP-Listen', 'Así funcionan las listas MEP'],
+  // ---- mep-lijsten (2026-11-17, js/features/mep.js, mep-import.js) ----
+  ['Zo werken mep-lijsten', 'How prep lists work', 'So funktionieren MEP-Listen', 'Así funcionan las listas MEP'],
   ['Per post een lijst', 'One list per station', 'Pro Posten eine Liste', 'Una lista por partida'],
   [
-    'Een MEP-lijst is de lijst van je post: kaarten (à la carte, banqueting), kopjes per gang of gerecht en daaronder wat er klaar moet staan. Je leest hem van boven naar beneden, in de volgorde van het menu.',
+    'Een mep-lijst is de lijst van je post: kaarten (à la carte, banqueting), kopjes per gang of gerecht en daaronder wat er klaar moet staan. Je leest hem van boven naar beneden, in de volgorde van het menu.',
     'A prep list is the list for your station: menus (à la carte, banqueting), a heading per course or dish and below it what needs to be ready. You read it from top to bottom, in the order of the menu.',
     'Eine MEP-Liste ist die Liste deines Postens: Karten (à la carte, Bankett), Überschriften pro Gang oder Gericht und darunter, was bereitstehen muss. Du liest sie von oben nach unten, in der Reihenfolge des Menüs.',
     'Una lista MEP es la lista de tu partida: cartas (a la carta, banquetes), un título por pase o plato y debajo lo que debe estar listo. Se lee de arriba abajo, en el orden del menú.'
@@ -2843,7 +2870,7 @@ export const strings = [
   ],
   ['Samen in een keukenteam', 'Together in a kitchen team', 'Gemeinsam im Küchenteam', 'Juntos en un equipo de cocina'],
   [
-    'Een MEP-lijst in een keukenteam ziet iedereen van het team. Wat een collega afvinkt, zie je meteen, met naam en tijd. Afvinken mag iedereen, ook zonder Savour Pro. Zonder internet blijft wat je aantikt staan en gaat het mee zodra je weer verbinding hebt.',
+    'Een mep-lijst in een keukenteam ziet iedereen van het team. Wat een collega afvinkt, zie je meteen, met naam en tijd. Afvinken mag iedereen, ook zonder Savour Pro. Zonder internet blijft wat je aantikt staan en gaat het mee zodra je weer verbinding hebt.',
     'Everyone in the team sees a prep list in a kitchen team. What a colleague ticks off appears straight away, with name and time. Anyone can tick off, even without Savour Pro. Without internet what you tap stays and is sent as soon as you’re connected again.',
     'Eine MEP-Liste im Küchenteam sieht das ganze Team. Was ein Kollege abhakt, siehst du sofort, mit Name und Uhrzeit. Abhaken darf jeder, auch ohne Savour Pro. Ohne Internet bleibt, was du antippst, stehen und wird gesendet, sobald du wieder Verbindung hast.',
     'Todo el equipo ve una lista MEP de un equipo de cocina. Lo que marca un compañero aparece al instante, con nombre y hora. Cualquiera puede marcar, también sin Savour Pro. Sin internet lo que tocas se queda y se envía en cuanto vuelvas a tener conexión.'
@@ -2861,14 +2888,14 @@ export const strings = [
     'Imprime la lista en un A4, vertical u horizontal, con casillas para marcar, igual que tu lista de Excel. La fecha y los cubiertos no aparecen, así puedes usarla cada día. Con Savour Pro lleva el logo de tu restaurante.'
   ],
   [
-    'MEP-lijsten maken en beheren kan met Savour Pro. Afvinken kan iedereen in het keukenteam, ook met een gratis account. Stop je met Pro, dan blijven je lijsten bewaard.',
+    'Mep-lijsten maken en beheren kan met Savour Pro. Afvinken kan iedereen in het keukenteam, ook met een gratis account. Stop je met Pro, dan blijven je lijsten bewaard.',
     'Creating and managing prep lists works with Savour Pro. Anyone in the kitchen team can tick off, even with a free account. If you stop Pro, your lists are kept.',
     'MEP-Listen erstellen und verwalten geht mit Savour Pro. Abhaken kann jeder im Küchenteam, auch mit einem kostenlosen Konto. Hörst du mit Pro auf, bleiben deine Listen erhalten.',
     'Crear y gestionar listas MEP se hace con Savour Pro. Cualquiera del equipo de cocina puede marcar, también con una cuenta gratuita. Si dejas Pro, tus listas se conservan.'
   ],
-  // ---- MEP-lijsten (2026-11-17, js/features/mep.js, mep-import.js) ----
+  // ---- mep-lijsten (2026-11-17, js/features/mep.js, mep-import.js) ----
   [
-    'MEP-lijsten worden nog ingericht. Probeer het straks opnieuw.',
+    'Mep-lijsten worden nog ingericht. Probeer het straks opnieuw.',
     'Prep lists are still being set up. Please try again shortly.',
     'MEP-Listen werden noch eingerichtet. Versuch es gleich noch einmal.',
     'Las listas MEP aún se están preparando. Inténtalo de nuevo en un momento.'
@@ -2893,13 +2920,13 @@ export const strings = [
   ],
   ['Opgeslagen', 'Saved', 'Gespeichert', 'Guardado'],
   [
-    'Meer MEP-lijsten is Savour Pro',
+    'Meer mep-lijsten is Savour Pro',
     'More prep lists is Savour Pro',
     'Mehr MEP-Listen gibt es mit Savour Pro',
     'Más listas MEP es Savour Pro'
   ],
   [
-    'Met een gratis account probeer je één MEP-lijst. Met Savour Pro maak en beheer je zoveel lijsten als je wilt; afvinken blijft voor iedereen gratis.',
+    'Met een gratis account probeer je één mep-lijst. Met Savour Pro maak en beheer je zoveel lijsten als je wilt; afvinken blijft voor iedereen gratis.',
     'With a free account you can try one prep list. With Savour Pro you create and manage as many lists as you like; ticking off stays free for everyone.',
     'Mit einem kostenlosen Konto probierst du eine MEP-Liste aus. Mit Savour Pro erstellst und verwaltest du so viele Listen, wie du willst; Abhaken bleibt für alle kostenlos.',
     'Con una cuenta gratuita pruebas una lista MEP. Con Savour Pro creas y gestionas todas las listas que quieras; marcar sigue siendo gratis para todos.'
@@ -2907,7 +2934,7 @@ export const strings = [
   ['Probeer het opnieuw', 'Try again', 'Noch einmal versuchen', 'Inténtalo de nuevo'],
   ['1 kaart', '1 menu', '1 Karte', '1 carta'],
   ['1 onderdeel', '1 item', '1 Posten', '1 elemento'],
-  ['MEP-lijsten', 'Prep lists', 'MEP-Listen', 'Listas MEP'],
+  ['Mep-lijsten', 'Prep lists', 'MEP-Listen', 'Listas MEP'],
   ['Mijn lijsten', 'My lists', 'Meine Listen', 'Mis listas'],
   [
     'Per post een lijst met alles wat klaar moet staan. Vul de couverts in, en Savour rekent uit hoeveel je nodig hebt. Je collega’s zien live wat klaar is.',
@@ -2915,9 +2942,9 @@ export const strings = [
     'Pro Posten eine Liste mit allem, was bereitstehen muss. Trag die Gedecke ein, und Savour rechnet aus, wie viel du brauchst. Deine Kollegen sehen live, was fertig ist.',
     'Una lista por partida con todo lo que debe estar listo. Introduce los cubiertos y Savour calcula cuánto necesitas. Tus compañeros ven en directo qué está listo.'
   ],
-  ['Nieuwe MEP-lijst', 'New prep list', 'Neue MEP-Liste', 'Nueva lista MEP'],
+  ['Nieuwe mep-lijst', 'New prep list', 'Neue MEP-Liste', 'Nueva lista MEP'],
   ['Importeren', 'Import', 'Importieren', 'Importar'],
-  ['Nog geen MEP-lijsten', 'No prep lists yet', 'Noch keine MEP-Listen', 'Aún no hay listas MEP'],
+  ['Nog geen mep-lijsten', 'No prep lists yet', 'Noch keine MEP-Listen', 'Aún no hay listas MEP'],
   [
     'Begin met de lijst van je eigen post: kopjes per gerecht, en daaronder wat er klaar moet staan.',
     'Start with the list for your own station: a heading per dish, and below it what needs to be ready.',
@@ -2944,7 +2971,7 @@ export const strings = [
     'Eres sous-chef o propietario en este equipo de cocina. Editar listas es con Savour Pro.'
   ],
   [
-    'Met een gratis account beheer je één MEP-lijst. Deze lijst blijft bewaard; aanpassen kan weer met Savour Pro.',
+    'Met een gratis account beheer je één mep-lijst. Deze lijst blijft bewaard; aanpassen kan weer met Savour Pro.',
     'With a free account you manage one prep list. This list is kept; you can edit it again with Savour Pro.',
     'Mit einem kostenlosen Konto verwaltest du eine MEP-Liste. Diese Liste bleibt gespeichert; bearbeiten geht wieder mit Savour Pro.',
     'Con una cuenta gratuita gestionas una lista MEP. Esta lista se conserva; puedes volver a editarla con Savour Pro.'
@@ -2953,7 +2980,7 @@ export const strings = [
   ['Terugzetten uit archief', 'Restore from archive', 'Aus dem Archiv zurückholen', 'Restaurar del archivo'],
   ['Lijst', 'List', 'Liste', 'Lista'],
   ['Vandaag', 'Today', 'Heute', 'Hoy'],
-  ['Alle MEP-lijsten', 'All prep lists', 'Alle MEP-Listen', 'Todas las listas MEP'],
+  ['Alle mep-lijsten', 'All prep lists', 'Alle MEP-Listen', 'Todas las listas MEP'],
   [
     'Deze lijst heeft nog geen kaart.',
     'This list has no menu yet.',
@@ -2983,7 +3010,7 @@ export const strings = [
   ['Nog geen onderdelen.', 'No items yet.', 'Noch keine Posten.', 'Aún no hay elementos.'],
   ['Onderdeel verwijderen', 'Delete item', 'Posten löschen', 'Eliminar elemento'],
   [
-    'Voor wie is deze MEP-lijst?',
+    'Voor wie is deze mep-lijst?',
     'Who is this prep list for?',
     'Für wen ist diese MEP-Liste?',
     '¿Para quién es esta lista MEP?'
@@ -3012,7 +3039,7 @@ export const strings = [
   ],
   ['Lijst teruggezet', 'List restored', 'Liste zurückgeholt', 'Lista restaurada'],
   [
-    'MEP-lijst definitief verwijderen?',
+    'Mep-lijst definitief verwijderen?',
     'Delete prep list permanently?',
     'MEP-Liste endgültig löschen?',
     '¿Eliminar la lista MEP definitivamente?'
@@ -3023,7 +3050,7 @@ export const strings = [
     'Auch die abgehakten Tage werden gelöscht. Das kann nicht rückgängig gemacht werden.',
     'También se eliminan los días marcados. No se puede deshacer.'
   ],
-  ['MEP-lijst verwijderd', 'Prep list deleted', 'MEP-Liste gelöscht', 'Lista MEP eliminada'],
+  ['Mep-lijst verwijderd', 'Prep list deleted', 'MEP-Liste gelöscht', 'Lista MEP eliminada'],
   ['Lege lijst verwijderd', 'Empty list deleted', 'Leere Liste gelöscht', 'Lista vacía eliminada'],
   ['Naam van de kopie', 'Name of the copy', 'Name der Kopie', 'Nombre de la copia'],
   ['kopie', 'copy', 'Kopie', 'copia'],
@@ -3194,7 +3221,7 @@ export const strings = [
   ['Live met je team', 'Live with your team', 'Live mit deinem Team', 'En directo con tu equipo'],
   ['Live', 'Live', 'Live', 'En directo'],
   ['Verbinden…', 'Connecting…', 'Verbinden…', 'Conectando…'],
-  ['MEP-lijst', 'Prep list', 'MEP-Liste', 'Lista MEP'],
+  ['Mep-lijst', 'Prep list', 'MEP-Liste', 'Lista MEP'],
   ['Couverts invullen', 'Fill in covers', 'Gedecke eintragen', 'Introducir cubiertos'],
   ['nog geen couverts ingevuld', 'no covers filled in yet', 'noch keine Gedecke eingetragen', 'aún no hay cubiertos'],
   ['Garde', 'Garde manger', 'Garde-Manger', 'Cuarto frío'],
@@ -3211,10 +3238,10 @@ export const strings = [
     '¿Dejar de importar? Lo que revisaste aquí no se guardará.'
   ],
   ['Stoppen', 'Stop', 'Abbrechen', 'Parar'],
-  ['MEP-lijst importeren', 'Import prep list', 'MEP-Liste importieren', 'Importar lista MEP'],
+  ['Mep-lijst importeren', 'Import prep list', 'MEP-Liste importieren', 'Importar lista MEP'],
   ['Bezig met lezen…', 'Reading…', 'Wird gelesen…', 'Leyendo…'],
   [
-    'Heb je je MEP-lijst al in Excel, Word of op papier? Savour leest hem in en deelt hem in: kaarten, kopjes en onderdelen. Daarna kijk je alles na voordat het wordt opgeslagen.',
+    'Heb je je mep-lijst al in Excel, Word of op papier? Savour leest hem in en deelt hem in: kaarten, kopjes en onderdelen. Daarna kijk je alles na voordat het wordt opgeslagen.',
     'Already have your prep list in Excel, Word or on paper? Savour reads it and sorts it into menus, headings and items. Then you check everything before it is saved.',
     'Hast du deine MEP-Liste schon in Excel, Word oder auf Papier? Savour liest sie ein und teilt sie auf: Karten, Überschriften und Posten. Danach prüfst du alles, bevor es gespeichert wird.',
     '¿Ya tienes tu lista MEP en Excel, Word o en papel? Savour la lee y la organiza en cartas, títulos y elementos. Después lo revisas todo antes de guardarlo.'
@@ -3247,7 +3274,7 @@ export const strings = [
     'Ein Foto lesen lassen geht in der Demo nicht. Probier eine Excel-Datei oder füge deine Liste ein.',
     'Leer una foto no es posible en la demo. Prueba un archivo de Excel o pega tu lista.'
   ],
-  ['Een foto van je MEP-lijst', 'A photo of your prep list', 'Ein Foto deiner MEP-Liste', 'Una foto de tu lista MEP'],
+  ['Een foto van je mep-lijst', 'A photo of your prep list', 'Ein Foto deiner MEP-Liste', 'Una foto de tu lista MEP'],
   [
     'De AI schrijft je lijst over. Dit duurt even.',
     'The AI is transcribing your list. This takes a moment.',
@@ -3261,7 +3288,7 @@ export const strings = [
     'No se pudo leer este archivo.'
   ],
   [
-    'Er stond niets in dat op een MEP-lijst lijkt.',
+    'Er stond niets in dat op een mep-lijst lijkt.',
     'There was nothing in it that looks like a prep list.',
     'Darin stand nichts, was nach einer MEP-Liste aussieht.',
     'No había nada que se pareciera a una lista MEP.'
@@ -3273,7 +3300,7 @@ export const strings = [
     'Este archivo de Excel está vacío.'
   ],
   [
-    'Welk blad is de MEP-lijst?',
+    'Welk blad is de mep-lijst?',
     'Which sheet is the prep list?',
     'Welches Blatt ist die MEP-Liste?',
     '¿Qué hoja es la lista MEP?'
@@ -3296,7 +3323,7 @@ export const strings = [
     'Prüf, was Savour gelesen hat. Pro Zeile wählst du, ob es eine Karte, Überschrift oder ein Posten ist. Der Originaltext steht klein darunter; gelbe Zeilen solltest du prüfen. Gespeichert wird erst, wenn du auf Speichern drückst.',
     'Revisa lo que leyó Savour. En cada línea eliges si es una carta, un título o un elemento. El texto original aparece en pequeño debajo; las líneas amarillas hay que revisarlas. No se guarda nada hasta que pulses Guardar.'
   ],
-  ['Opslaan als MEP-lijst', 'Save as prep list', 'Als MEP-Liste speichern', 'Guardar como lista MEP'],
+  ['Opslaan als mep-lijst', 'Save as prep list', 'Als MEP-Liste speichern', 'Guardar como lista MEP'],
   ['Soort regel', 'Line type', 'Art der Zeile', 'Tipo de línea'],
   ['Stond er', 'Original', 'Stand da', 'Ponía'],
   [
@@ -3331,7 +3358,7 @@ export const strings = [
     'Die Liste wurde nicht ganz gespeichert. Prüf sie unter Bearbeiten.',
     'La lista no se guardó del todo. Revísala en Editar.'
   ],
-  ['MEP-lijst opgeslagen', 'Prep list saved', 'MEP-Liste gespeichert', 'Lista MEP guardada'],
+  ['Mep-lijst opgeslagen', 'Prep list saved', 'MEP-Liste gespeichert', 'Lista MEP guardada'],
   [
     'Per post, met couverts en afvinken.',
     'Per station, with covers and ticking off.',
@@ -10280,7 +10307,7 @@ export const strings = [
     '¿Funciona Savour sin internet?'
   ],
   [
-    'Ja, en dat is gratis. Recepten die je eenmaal hebt geopend, lees je ook in de koelcel of op locatie. Zet Savour op je beginscherm, dan opent het als een app. Wat je zonder verbinding afvinkt op een MEP-lijst, gaat mee zodra je weer online bent.',
+    'Ja, en dat is gratis. Recepten die je eenmaal hebt geopend, lees je ook in de koelcel of op locatie. Zet Savour op je beginscherm, dan opent het als een app. Wat je zonder verbinding afvinkt op een mep-lijst, gaat mee zodra je weer online bent.',
     'Yes, and it is free. Recipes you have opened once can also be read in the cold room or on location. Add Savour to your home screen and it opens like an app. What you tick off on a prep list without a connection is sent as soon as you are back online.',
     'Ja, und das ist kostenlos. Rezepte, die du einmal geöffnet hast, liest du auch im Kühlraum oder vor Ort. Leg Savour auf deinen Startbildschirm, dann öffnet es sich wie eine App. Was du ohne Verbindung auf einer MEP-Liste abhakst, geht mit, sobald du wieder online bist.',
     'Sí, y es gratis. Las recetas que has abierto una vez se leen también en la cámara frigorífica o en un evento. Pon Savour en tu pantalla de inicio y se abre como una app. Lo que marcas sin conexión en una lista MEP se envía en cuanto vuelves a estar en línea.'
@@ -10572,7 +10599,7 @@ export const patterns = [
     '$1 Datei(en) übersprungen: Diese Art Datei$2 kann Savour nicht lesen. Rezepte liest Savour aus PDF, Word, Text, Fotos, Webseiten und Exporten von Rezept-Apps.',
     '$1 archivo(s) omitido(s): Savour no puede leer este tipo de archivo$2. Las recetas se leen desde PDF, Word, texto, fotos, páginas web y exportaciones de apps de recetas.'
   ],
-  // ---- MEP-lijsten (2026-11-17) ----
+  // ---- mep-lijsten (2026-11-17) ----
   ['^Opgeslagen (\\d{1,2}:\\d{2})$', 'Saved $1', 'Gespeichert $1', 'Guardado $1'],
   ['^(\\d+) kaarten · (\\d+) onderdelen$', '$1 menus · $2 items', '$1 Karten · $2 Posten', '$1 cartas · $2 elementos'],
   ['^1 kaart · (\\d+) onderdelen$', '1 menu · $1 items', '1 Karte · $1 Posten', '1 carta · $1 elementos'],
@@ -10637,12 +10664,12 @@ export const patterns = [
     '$1 líneas aún no se han revisado'
   ],
   [
-    '^MEP-lijst opgeslagen: (\\d+) onderdelen$',
+    '^mep-lijst opgeslagen: (\\d+) onderdelen$',
     'Prep list saved: $1 items',
     'MEP-Liste gespeichert: $1 Posten',
     'Lista MEP guardada: $1 elementos'
   ],
-  // ---- MEP-lijsten (2026-11-17) ----
+  // ---- mep-lijsten (2026-11-17) ----
   ['^(\\d+) kaarten$', '$1 menus', '$1 Karten', '$1 cartas'],
   ['^(\\d+) kopjes$', '$1 headings', '$1 Überschriften', '$1 títulos'],
   ['^(\\d+) onderdelen$', '$1 items', '$1 Posten', '$1 elementos'],
