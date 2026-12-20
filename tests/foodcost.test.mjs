@@ -265,8 +265,12 @@ check(
 {
   const rows = priceRows();
   const of = (key, unit) => rows.find(r => r.key === key && r.unit === unit)?.v;
-  check('richtprijs: 100 g coquilles', Math.abs(of('coquilles', 'g') * 100 - 6) < 0.01, of('coquilles', 'g'));
-  check('richtprijs: 1 coquille van 25 g', Math.abs(of('coquille', 'stuk') - 1.5) < 0.01, of('coquille', 'stuk'));
+  check('richtprijs: 100 g coquilles', Math.abs(of('coquilles', 'g') * 100 - 6.25) < 0.01, of('coquilles', 'g'));
+  check(
+    'richtprijs: 1 coquille van 18 g (maat 20/30)',
+    Math.abs(of('coquille', 'stuk') - 1.125) < 0.01,
+    of('coquille', 'stuk')
+  );
   check('richtprijs: een hele dorade is geen filet', of('dorade', 'stuk') < of('dorade', 'g') * 500);
   check(
     'richtprijs: olie per liter en per gram',
@@ -281,7 +285,7 @@ check(
   const line = run(
     `fcLineCost({}, '3 coquilles', { keyOf: () => 'coquilles', recipeFor: () => null, costProductFor: () => null, indicationsFor: k => IND.filter(r => r.key === k).map(r => ({ unit: r.unit, per_unit: r.v, kitchens: 0 })) }, new Set())`
   );
-  check('richtprijs: 3 coquilles uitgerekend', line.status === 'indicatie' && Math.abs(line.cost - 4.5) < 0.01, line);
+  check('richtprijs: 3 coquilles uitgerekend', line.status === 'indicatie' && Math.abs(line.cost - 3.375) < 0.01, line);
 }
 
 console.log(fails ? `${fails} fout(en)` : 'Foodcost: alles goed');

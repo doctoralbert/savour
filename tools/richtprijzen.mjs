@@ -7,7 +7,7 @@
 //   st     de prijs is per stuk (met w: het gewicht, dan werkt de regel ook in gram)
 //   w123   een stuk weegt gemiddeld 123 gram
 //   s1.20  een stuk kost 1,20 (bijvoorbeeld een hele vis, als de kiloprijs voor de filet geldt)
-// Gewichten van vis en schaaldieren volgen uit de handelsmaat (coquille 10/30 per Engels pond, dorade 400/600 gram),
+// Gewichten van vis en schaaldieren volgen uit de handelsmaat (coquille 20/30 per Engels pond = 18 gram, dorade 400/600 gram),
 // die van groente en fruit uit USDA FoodData Central (dezelfde als FC_WEIGHT_HINTS in foodcost.js).
 import fs from 'node:fs';
 import vm from 'node:vm';
@@ -78,7 +78,7 @@ roze garnalen, roze garnaal = 18.5
 surimi = 6.3
 
 # Schelpdieren en inktvis
-coquille, coquilles, coquille st. jacques, st. jakobsschelp, st. jakobsschelpen, sint-jakobsschelp, sint-jakobsschelpen, sint jakobsschelp, sint jakobsschelpen, coquille st jacques = 60 w25
+coquille, coquilles, coquille st. jacques, st. jakobsschelp, st. jakobsschelpen, sint-jakobsschelp, sint-jakobsschelpen, sint jakobsschelp, sint jakobsschelpen, coquille st jacques = 62.5 w18
 oester, oesters = 1.05 st
 mossel, mosselen = 6.5
 bouchotmosselen, bouchot mosselen = 8
