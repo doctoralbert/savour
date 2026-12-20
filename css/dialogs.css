@@ -494,3 +494,8 @@ html body #authModal:not(#_) .eyebrow {
     --dlg-pad: 18px;
   }
 }
+
+/* Het pijltje naar boven hoort bij de pagina, niet over een open venster heen. */
+body:has(.modal.open) > .sv-scroll-top {
+  display: none;
+}

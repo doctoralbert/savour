@@ -291,6 +291,24 @@ function loadMammoth() {
   return mammothLoading;
 }
 
+// Een PDF openen met pdf.js (pas geladen als het nodig is). Ook voor pakbonnen (js/features/delivery-import.js).
+async function openPdf(file) {
+  const pdfjs = await import('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.5.136/pdf.min.mjs');
+  // Zonder worker weigert pdf.js elk bestand.
+  pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.5.136/pdf.worker.min.mjs';
+  return pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
+}
+// Een gescande pagina als afbeelding, scherp genoeg voor de AI.
+async function pdfPageImage(pdf, number) {
+  const page = await pdf.getPage(number);
+  const viewport = page.getViewport({ scale: 1600 / page.getViewport({ scale: 1 }).width });
+  const canvas = document.createElement('canvas');
+  canvas.width = viewport.width;
+  canvas.height = viewport.height;
+  await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+  return canvas.toDataURL('image/jpeg', 0.82);
+}
+
 async function extractImportText(file) {
   if (!file) return '';
   const name = (file.name || '').toLowerCase();
@@ -315,11 +333,7 @@ async function extractImportText(file) {
     throw new Error('Pages-bestanden kunnen niet worden gelezen. Exporteer het in Pages als Word (.docx) of PDF.');
   if (name.endsWith('.pdf')) {
     try {
-      const pdfjs = await import('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.5.136/pdf.min.mjs');
-      // Zonder worker weigert pdf.js elk bestand.
-      pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.5.136/pdf.worker.min.mjs';
-      const ab = await file.arrayBuffer();
-      const pdf = await pdfjs.getDocument({ data: ab }).promise;
+      const pdf = await openPdf(file);
       const pages = [];
       for (let i = 1; i <= pdf.numPages; i++) pages.push((await (await pdf.getPage(i)).getTextContent()).items);
       return pdfJoinContinuedTables(pdfJoinOverflowPages(pages).map(pdfItemsToStrips))
@@ -1934,9 +1948,7 @@ async function shrinkSourceImage(dataUrl, maxSize = SOURCE_MAX_SIZE, quality = S
 
 // Een gescande PDF bevat geen tekst maar afbeeldingen: elke pagina (max. 10) gaat als afbeelding naar de AI.
 async function importScannedPdf(file) {
-  const pdfjs = await import('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.5.136/pdf.min.mjs');
-  pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.5.136/pdf.worker.min.mjs';
-  const pdf = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
+  const pdf = await openPdf(file);
   if (!(await allowAiParts(file, Math.min(pdf.numPages, 10), { scanned: true })))
     throw Object.assign(new Error(t('Gescande PDF overgeslagen: die kan alleen de AI lezen.')), {
       code: 'ai_skipped'
@@ -1944,13 +1956,7 @@ async function importScannedPdf(file) {
   const drafts = [];
   for (let i = 1; i <= Math.min(pdf.numPages, 10); i++) {
     $('importStatus').textContent = `${file.name}: pagina ${i} van ${Math.min(pdf.numPages, 10)} wordt gelezen…`;
-    const page = await pdf.getPage(i);
-    const viewport = page.getViewport({ scale: 1600 / page.getViewport({ scale: 1 }).width });
-    const canvas = document.createElement('canvas');
-    canvas.width = viewport.width;
-    canvas.height = viewport.height;
-    await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
-    const image = canvas.toDataURL('image/jpeg', 0.82);
+    const image = await pdfPageImage(pdf, i);
     const aiRecipes = await callAiImportWithRetry({
       image,
       filename: `${file.name} (pagina ${i})`,
