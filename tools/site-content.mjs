@@ -216,7 +216,7 @@ export const FEATURES = [
       slug: 'recepten-organiseren',
       menu: 'Recepten organiseren',
       short: 'Mappen, categorieën en zoeken op ingrediënt. Je beurre blanc in drie seconden.',
-      title: 'Recepten organiseren: receptensoftware voor de horeca | Savour',
+      title: 'Recepten organiseren: de digitale oplossing voor de horeca | Savour',
       desc: 'Savour is de app om recepten te organiseren voor koks en restaurants: één receptenboek met eigen mappen en categorieën, zoeken op ingrediënt en favorieten. Op telefoon, tablet en computer.',
       h1: 'Recepten organiseren in één app, zoals jouw keuken werkt',
       lead: 'Savour is de app om recepten te organiseren voor koks en keukenteams: één receptenboek voor alles wat je ooit hebt gemaakt, ingedeeld op jouw manier.',
