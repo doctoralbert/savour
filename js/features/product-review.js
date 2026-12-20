@@ -55,6 +55,9 @@ async function autoLinkQuietly(scope = 'own') {
 
 // In hoeveel recepten elk ingrediënt voorkomt (id → aantal).
 function productUsage(scope) {
+  return productPassOnce(`usage:${scope}`, () => computeProductUsage(scope));
+}
+function computeProductUsage(scope) {
   const counts = new Map();
   const byTitle = recipesByTitle({ id: null });
   const indexes = new Map();

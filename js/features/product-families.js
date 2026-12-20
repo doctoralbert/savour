@@ -582,7 +582,21 @@ function productFamilyFor(name, allergens) {
 // Het product waar een naam bij hoort volgens deze regels: { key, name, allergens, kind } of null. De key is de
 // naam zonder spaties, in enkelvoud. kind: 'junk', 'generic', 'head', 'produce', 'fish', 'known' of 'base' (de naam
 // zonder vormen: "Boerenkool"). Met noHead telt het hoofdproduct niet mee (een variant met een eigen allergeen).
+// Dezelfde naam geeft altijd dezelfde familie: één keer uitrekenen. Bij duizenden recepten komt elk ingrediënt
+// honderden keren langs. Het resultaat niet aanpassen: het wordt gedeeld.
+const productFamilyMemo = new Map();
 function productFamily(name, noHead = false) {
+  const id = (noHead ? '1' : '0') + name;
+  let fam = productFamilyMemo.get(id);
+  if (fam === undefined) {
+    if (productFamilyMemo.size > 50000) productFamilyMemo.clear();
+    fam = computeProductFamily(name, noHead);
+    productFamilyMemo.set(id, fam);
+  }
+  return fam;
+}
+
+function computeProductFamily(name, noHead) {
   const key = productKey(name);
   if (!key) return null;
   const nothing = kind => ({ key: '', name: '', allergens: [], kind });
