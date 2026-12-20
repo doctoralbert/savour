@@ -34,9 +34,15 @@ function menusDishesOf(menuId) {
 function menusListHtml() {
   const edit = costCanEdit();
   const menus = costData.menus.filter(m => !m.archived);
-  const head = `<div class="section-head photo-band"><div><h2>${esc(t('Menu’s'))}</h2><p class="muted">${esc(t('Je gangenmenu’s en je kaart, per gerecht uitgewerkt. Daaruit maak je je mep-lijsten en je foodcost.'))}</p></div>${edit && menus.length ? `<button type="button" class="btn gold" onclick="menusNewMenu()">${icon('plus')}<span>${esc(t('Menu maken'))}</span></button>` : ''}</div>`;
+  const head = `<div class="section-head photo-band"><div><h2 class="has-help">${esc(t('Menu’s'))}<button type="button" class="help-btn" onclick="openHelp('menus')" aria-label="${esc(t('Uitleg'))}" title="${esc(t('Uitleg'))}">i</button></h2><p class="muted">${esc(t('Je gangenmenu’s en je kaart, per gerecht uitgewerkt. Daaruit maak je je mep-lijsten en je foodcost.'))}</p></div>${edit && menus.length ? `<button type="button" class="btn gold" onclick="menusNewMenu()">${icon('plus')}<span>${esc(t('Menu maken'))}</span></button>` : ''}</div>`;
   if (menus.length) return head + menusTilesHtml(menus, 'menusOpen');
-  return `${head}<div class="mn-none"><p>${esc(t('Nog geen menu’s.'))}</p>${edit ? `<button type="button" class="btn gold" onclick="menusNewMenu()">${icon('plus')}<span>${esc(t('Menu maken'))}</span></button>` : ''}</div>`;
+  // Leeg: in drie stappen wat een menu je oplevert, zodat een nieuwe klant weet waarom hij er een maakt.
+  const how = [
+    ['utensils', 'Maak een gangenmenu of een à la carte kaart.'],
+    ['book', 'Zet je gerechten erop, met je eigen recepten als componenten.'],
+    ['list', 'Savour maakt er mep-lijsten per partie van en rekent de kostprijs en de allergenen uit.']
+  ];
+  return `${head}<div class="mn-none"><p class="mn-none-title">${esc(t('Nog geen menu’s.'))}</p><ol class="mn-how">${how.map(([ic, s]) => `<li><span class="mn-how-ic" aria-hidden="true">${icon(ic, { size: 18 })}</span><span>${esc(t(s))}</span></li>`).join('')}</ol>${edit ? `<button type="button" class="btn gold" onclick="menusNewMenu()">${icon('plus')}<span>${esc(t('Menu maken'))}</span></button>` : ''}</div>`;
 }
 
 // Elk menu als een klein menukaartje met de eerste gerechten (ook gebruikt door Foodcost → Menu's).

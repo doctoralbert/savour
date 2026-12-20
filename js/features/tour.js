@@ -330,6 +330,8 @@ const HELP_TOURS = {
   folders: 'folders',
   shared: 'shared',
   mep: 'mep',
+  foodcost: 'foodcost',
+  menus: 'menus',
   settings: 'settings'
 };
 
