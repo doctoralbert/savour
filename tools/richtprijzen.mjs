@@ -56,6 +56,21 @@ tonijn uit blik, tonijn in blik = 11.5
 ansjovis, ansjovisfilet, ansjovisfilets = 80
 visgraten = 1.5
 viskuit, forelleneitjes, foreleitjes = 100
+griet = 34.5
+grietfilet = 85
+heek, heekfilet = 8.2
+koolvis, koolvisfilet = 19
+koolvishaas = 25.5
+tongschar = 22 w400
+tongscharfilet = 58
+pangasius, pangasiusfilet = 4.2
+zalmforel = 11 w700
+zalmforelfilet = 21
+pieterman, pietermanfilet = 20
+lenghaas = 29.5
+verse ansjovis = 10
+paling, verse paling = 38
+kaviaar = 1000
 
 # Schaaldieren
 kreeft = 29 w550
@@ -76,6 +91,7 @@ black tiger garnaal, black tiger garnalen = 18.5 w25
 witpootgarnaal, vannamei garnaal, vannamei garnalen = 15 w25
 roze garnalen, roze garnaal = 18.5
 surimi = 6.3
+langoest, langoesten = 96 w1500
 
 # Schelpdieren en inktvis
 coquille, coquilles, coquille st. jacques, st. jakobsschelp, st. jakobsschelpen, sint-jakobsschelp, sint-jakobsschelpen, sint jakobsschelp, sint jakobsschelpen, coquille st jacques = 50 w18
@@ -90,6 +106,10 @@ octopus, pulpo = 16
 inktvis, inktvissen, pijlinktvis, pijlinktvissen, calamaris, calamares = 12.5
 inktvisringen = 12.5
 inktvisinkt, inktvis inkt = 32
+wulk, wulken = 25
+alikruik, alikruiken = 17.5
+sepia = 4.3
+zeekat, zeekatten = 8
 
 # Rund
 ossenhaas, runderhaas = 48
@@ -153,6 +173,7 @@ speenvarken = 11
 iberico nek, varkensnek iberico = 17.5
 iberico wang, iberico varkenswang = 25
 secreto, iberico secreto = 36
+varkenslever = 4.8
 
 # Lam
 lamsrack = 45
@@ -193,6 +214,7 @@ kwartel, kwartels = 18 w190
 kwartelfilet = 27
 ganzenborst, gansfilet, ganzenfilet = 11
 ganzenlever = 67
+gans, hele gans = 11.75 st
 
 # Wild
 hert, hertenbiefstuk = 27
@@ -306,6 +328,9 @@ bleekselderij, bleekselderie = 6 s2.05
 venkel, venkelknol = 2.9
 artisjokbodem, artisjokbodems = 7.5
 mini artisjok, kleine artisjok = 0.85 st
+artisjok, artisjokken = 5 st
+snijbiet = 10
+zuring = 39
 
 # Vruchtgroente
 tomaat, tomaten = 2.1 w123
@@ -329,6 +354,7 @@ jalapeno, jalapeño = 9.7
 okra = 5.5
 mais, maïs, maiskorrels = 2.9
 maiskolf = 1.5 st
+kousenband = 23
 
 # Bonen, erwten en asperges
 sperziebonen, sperzieboon, haricots verts, haricot verts = 7
@@ -359,6 +385,9 @@ enoki = 18
 beukenzwam, beukenzwammen, shimeji = 17.5
 king oyster, koningsoesterzwam, eryngii = 15
 morille, morilles, gedroogde morilles = 49
+verse morilles = 125
+zomertruffel, zomertruffels = 295
+wintertruffel, wintertruffels, zwarte truffel, zwarte truffels, zwarte wintertruffel = 1400
 
 # Verse kruiden
 peterselie, bladpeterselie, platte peterselie = 17
@@ -406,6 +435,11 @@ meloen, galiameloen = 4.3 st
 kiwi, kiwi's = 0.9 st
 kaki, kaki's = 1 st
 duindoornbes, duindoornbessen = 15.5
+vijg, vijgen, verse vijgen = 1.45 st
+gedroogde vijgen = 30
+passievrucht, passievruchten = 12.3
+papaja, papaja's = 10 s3.75
+yuzu, verse yuzu = 75
 
 # Zuivel en ei
 boter, roomboter, ongezouten boter, ongezouten roomboter = 6.4
