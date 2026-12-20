@@ -1,5 +1,32 @@
 // Brontabel voor de vertalingen: [Nederlands, Engels, Duits, Spaans].
 export const strings = [
+  // ---- Foodcost: eerst resultaat (2026-12-20) ----
+  ['Je kostprijs, nu al', 'Your cost price, right now', 'Dein Wareneinsatz, schon jetzt', 'Tu coste, ya ahora'],
+  [
+    'Je hebt nog geen eigen inkoopprijzen. Tot die tijd rekent Savour met richtprijzen: afgeronde horecaprijzen zonder btw, te herkennen aan ≈. Kies een recept en zie meteen wat het kost.',
+    'You have no purchase prices of your own yet. Until then Savour uses guide prices: rounded trade prices excluding VAT, marked with ≈. Pick a recipe and see right away what it costs.',
+    'Du hast noch keine eigenen Einkaufspreise. Bis dahin rechnet Savour mit Richtpreisen: gerundete Gastronomiepreise ohne MwSt., erkennbar an ≈. Wähle ein Rezept und sieh sofort, was es kostet.',
+    'Aún no tienes precios de compra propios. Mientras tanto Savour calcula con precios orientativos: precios de hostelería redondeados sin IVA, marcados con ≈. Elige una receta y mira enseguida lo que cuesta.'
+  ],
+  [
+    'recept heeft al een deel van de prijs (≥). Wat nog open staat, vul je in onder Prijzen.',
+    'recipe already has part of its price (≥). Fill in what is still open under Prices.',
+    'Rezept hat schon einen Teil des Preises (≥). Was noch offen ist, trägst du unter Preise ein.',
+    'receta ya tiene parte del precio (≥). Lo que falta lo rellenas en Precios.'
+  ],
+  [
+    'recepten hebben al een deel van de prijs (≥). Wat nog open staat, vul je in onder Prijzen.',
+    'recipes already have part of their price (≥). Fill in what is still open under Prices.',
+    'Rezepte haben schon einen Teil des Preises (≥). Was noch offen ist, trägst du unter Preise ein.',
+    'recetas ya tienen parte del precio (≥). Lo que falta lo rellenas en Precios.'
+  ],
+  ['voor het hele recept', 'for the whole recipe', 'für das ganze Rezept', 'para toda la receta'],
+  [
+    'recepten rekent Savour nu al helemaal uit. Met je eigen prijzen klopt het precies voor jouw keuken.',
+    'recipes Savour can already cost in full. With your own prices it matches your kitchen exactly.',
+    'Rezepte rechnet Savour schon vollständig aus. Mit deinen eigenen Preisen stimmt es genau für deine Küche.',
+    'recetas ya las calcula Savour por completo. Con tus propios precios cuadra exactamente con tu cocina.'
+  ],
   // ---- Foodcost: vijf tabbladen (2026-12-20) ----
   ['Prijzen', 'Prices', 'Preise', 'Precios'],
   ['Naar prijzen', 'Go to prices', 'Zu den Preisen', 'Ir a precios'],

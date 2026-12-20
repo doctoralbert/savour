@@ -1534,6 +1534,51 @@ body.savour-light .kp-live {
 }
 
 /* ---- Overzicht: drie stappen, voortgang en Nog te doen ---- */
+.kp-first-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--sv-space-3);
+}
+.kp-first-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--sv-space-4);
+  border: 1px solid var(--sv-line);
+  border-radius: var(--sv-radius);
+  background: var(--sv-surface);
+  color: var(--sv-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.kp-first-card:hover,
+.kp-first-card:focus-visible {
+  border-color: var(--sv-gold);
+}
+.kp-first-card b {
+  font-weight: 600;
+}
+.kp-first-sum {
+  color: var(--sv-gold);
+  font-family: var(--sv-font-display);
+  font-size: 26px;
+  line-height: 1.15;
+}
+.kp-first-card small {
+  color: var(--sv-text-2);
+}
+.kp-first-n {
+  margin: 0;
+}
+@media (max-width: 600px) {
+  .kp-first-card {
+    padding: var(--sv-space-3);
+  }
+  .kp-first-sum {
+    font-size: 21px;
+  }
+}
 .kp-steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

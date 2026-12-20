@@ -1040,7 +1040,39 @@ function costOverviewHtml() {
   const progress = all.length
     ? `<div class="kp-progress"><div class="kp-progress-top"><b><span class="kp-n">${complete}</span> <span>${esc(t('van'))}</span> <span class="kp-n">${all.length}</span></b> <span>${esc(t('recepten compleet doorgerekend'))}</span></div><div class="kp-bar" role="img" aria-label="${pct}%"><i style="width:${pct}%"></i></div></div>`
     : '';
-  return `<section class="kp-section">${now >= 0 ? `<div class="kp-section-head"><h3>${esc(t('In drie stappen je kostprijs'))}</h3></div>` : `<div class="kp-section-head"><h3>${esc(t('Overzicht'))}</h3></div>`}${stepsHtml}${progress}</section>${priced ? costTodoHtml(todo) : ''}`;
+  return `${priced ? '' : costFirstResultHtml(all)}<section class="kp-section">${now >= 0 ? `<div class="kp-section-head"><h3>${esc(t('In drie stappen je kostprijs'))}</h3></div>` : `<div class="kp-section-head"><h3>${esc(t('Overzicht'))}</h3></div>`}${stepsHtml}${progress}</section>${priced ? costTodoHtml(todo) : ''}`;
+}
+
+// Eerst resultaat (2026-12-20): zonder eigen inkoopprijzen rekent Savour al met richtprijzen. Een nieuwe klant
+// ziet zo meteen wat een recept kost, voordat hij pakbonnen of prijslijsten inlaadt. Alleen recepten waar
+// richtprijzen echt iets uitrekenen; een recept met open regels staat er als ondergrens (≥).
+function costFirstResultHtml(all) {
+  if (costData.settings.use_indications === false || !costData.indications.size) return '';
+  const rows = all
+    .map(r => ({ r, c: costOfRecipe(r) }))
+    .filter(x => x.c.indicated > 0 && (x.c.perPortion ?? x.c.total) >= 0.01);
+  if (!rows.length) return '';
+  const done = rows.filter(x => x.c.complete).length;
+  const pick = rows
+    // Compleet eerst, dan wat per portie rekent (zegt een kok meer dan een hele pan), dan het minst open.
+    .sort(
+      (a, b) =>
+        b.c.complete - a.c.complete ||
+        (b.c.perPortion != null) - (a.c.perPortion != null) ||
+        a.c.open - b.c.open ||
+        b.c.lines.length - a.c.lines.length
+    )
+    .slice(0, 4);
+  const card = x => {
+    const per = x.c.perPortion != null;
+    const sign = x.c.complete ? '≈ ' : '≥ ';
+    return `<button type="button" class="kp-first-card" onclick="openRecipeCostDialog('${escJs(x.r.id)}')"><b translate="no">${esc(x.r.title)}</b><span class="kp-first-sum">${sign}${fcMoney(per ? x.c.perPortion : x.c.total)}</span><small>${esc(t(per ? 'per portie' : 'voor het hele recept'))}${x.c.complete ? '' : ` · <span class="kp-n">${x.c.open}</span> ${esc(t('open'))}`}</small></button>`;
+  };
+  return `<section class="kp-section kp-first"><div class="kp-section-head"><h3>${esc(t('Je kostprijs, nu al'))}</h3></div><p class="muted">${esc(t('Je hebt nog geen eigen inkoopprijzen. Tot die tijd rekent Savour met richtprijzen: afgeronde horecaprijzen zonder btw, te herkennen aan ≈. Kies een recept en zie meteen wat het kost.'))}</p><div class="kp-first-list">${pick.map(card).join('')}</div><p class="muted kp-first-n">${
+    done
+      ? `<span class="kp-n">${done}</span> <span>${esc(t('van'))}</span> <span class="kp-n">${all.length}</span> <span>${esc(t('recepten rekent Savour nu al helemaal uit. Met je eigen prijzen klopt het precies voor jouw keuken.'))}</span>`
+      : `<span class="kp-n">${rows.length}</span> <span>${esc(t(rows.length === 1 ? 'recept heeft al een deel van de prijs (≥). Wat nog open staat, vul je in onder Prijzen.' : 'recepten hebben al een deel van de prijs (≥). Wat nog open staat, vul je in onder Prijzen.'))}</span>`
+  }</p></section>`;
 }
 
 function costTodoHtml(todo) {
