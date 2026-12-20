@@ -280,6 +280,19 @@ check(
   'onbekend gewicht blijft open',
   hinted('1 kist asperges', { id: 'x', name: 'Asperges', units: {} }).status === 'eenheid'
 );
+// Een woord in de regel gaat voor het gewicht per stuk, als de kok dat woord kent.
+const celery = { id: 'x', name: 'Bleekselderij k1', units: { stuk: 500, steel: 40 } };
+const garlic = { id: 'x', name: 'Knoflook gepeld', units: { stuk: 5, bol: 50 } };
+const spring = { id: 'x', name: 'Bosui', units: { stuk: 15, bos: 100 } };
+for (const [l, cp, g] of [
+  ['5 st stengels bleekselderij', celery, 200],
+  ['3 stuks bleekselderij', celery, 1500],
+  ['3 stuks knoflook bol', garlic, 150],
+  ['2x bol knoflook', garlic, 100],
+  ['15 stuks knoflook', garlic, 75],
+  ['3 stuks bosui lang', spring, 45]
+])
+  check('woord in de regel: ' + l, near(hinted(l, cp).cost, g / 100), hinted(l, cp));
 check('geen gok bij uienpoeder', run(`fcWeightHint('Uienpoeder', 'stuk')`) === null);
 
 // ---- Menu engineering (Kasavana en Smith) ----

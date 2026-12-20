@@ -182,7 +182,7 @@ function fcLineCost(r, line, world, seen) {
   // supabase/2026-11-24-foodcost-indicatie.sql). Altijd zichtbaar als "indicatie", nooit als eigen prijs.
   const indicated = () => {
     for (const ind of world.indicationsFor?.(key, cp) || []) {
-      const conv = fcConvertWithHint(amount, ind.unit, cp || null, line);
+      const conv = fcConvertWithHint(fcNamedPiece(amount, line, cp, ind.unit), ind.unit, cp || null, line);
       if (conv.need) continue;
       return {
         ...base,
@@ -198,7 +198,7 @@ function fcLineCost(r, line, world, seen) {
   if (!chosen) return indicated() || { ...base, status: 'geen-prijs', steps: { amount, product: cp } };
   const unitPrice = fcUnitPrice(chosen.price, chosen.supplier);
   if (!unitPrice) return indicated() || { ...base, status: 'geen-prijs', steps: { amount, product: cp } };
-  const conv = fcConvertWithHint(amount, unitPrice.unit, cp, line);
+  const conv = fcConvertWithHint(fcNamedPiece(amount, line, cp, unitPrice.unit), unitPrice.unit, cp, line);
   const steps = { amount, product: cp, price: chosen.price, supplier: chosen.supplier || null, unitPrice };
   if (conv.need) return { ...base, status: 'eenheid', steps: { ...steps, need: conv.need } };
   const yieldPct = cp.yield_pct > 0 && cp.yield_pct <= 100 ? Number(cp.yield_pct) : null;
@@ -409,10 +409,31 @@ const FC_WEIGHT_WORDS = [
     'blad',
     /^(?:blad(?:en|jes?)?|blaadjes?|vel(?:len|letjes?)?|leaf|leaves|sheets?|blatt|blätter|hojas?|láminas?|feuilles?)$/
   ],
-  ['stengel', /^(?:stengel(?:s|tjes?)?|stalks?|stangen?|tallos?|branches?|tiges?)$/],
+  ['stengel', /^(?:stengel(?:s|tjes?)?|steel(?:tjes?)?|stelen|stalks?|stangen?|tallos?|branches?|tiges?)$/],
   ['tak', /^(?:tak(?:ken|jes?)?|sprigs?|zweige?|ramitas?|ramas?|brins?)$/],
   ['snuf', /^(?:snuf(?:jes?)?|pinch(?:es)?|prisen?|pizcas?|pincées?)$/]
 ];
+// "5 st stengels bleekselderij", "3 stuks knoflook bol": Savour leest een aantal stuks, maar de kok bedoelt stengels en
+// bollen. Staat dat woord in de regel en vulde de kok er een gewicht voor in, dan geldt dat en niet het gewicht per stuk. Bij een prijs per stuk verandert er niets.
+function fcNamedPiece(amount, line, cp, to) {
+  if (amount?.kind !== 'stuk' || to === 'stuk' || !cp?.units) return amount;
+  const words = ingredientNameOf(line)
+    .toLocaleLowerCase('nl-NL')
+    .replace(/,.*$/, '')
+    .split(/[^\p{L}]+/u)
+    .filter(Boolean);
+  if (words.length < 2) return amount;
+  const unit = Object.keys(cp.units).find(
+    k =>
+      k !== 'stuk' &&
+      cp.units[k] > 0 &&
+      words.some(
+        w =>
+          w === k || fcSameWeightWord(w, k) || (w.startsWith(k) && /^(?:[a-z]?en|n|s|t?jes?)$/.test(w.slice(k.length))) // bol: bollen
+      )
+  );
+  return unit ? { ...amount, kind: 'woord', word: unit } : amount;
+}
 function fcSameWeightWord(a, b) {
   return FC_WEIGHT_WORDS.some(([, re]) => re.test(fcWord(a)) && re.test(fcWord(b)));
 }
