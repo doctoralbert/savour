@@ -64,7 +64,7 @@
   "date": "2026-12-20"
  },
  "https://savour.page/blog": {
-  "hash": "50de905258fcd971",
+  "hash": "b440ad78c7cd9ecf",
   "date": "2026-12-20"
  },
  "https://savour.page/blog/receptenmap-laten-overzetten": {
@@ -212,8 +212,8 @@
   "date": "2026-11-22"
  },
  "https://savour.page/en/blog": {
-  "hash": "ddd28a2abd50c9c0",
-  "date": "2026-12-16"
+  "hash": "56efc01224ce3e07",
+  "date": "2026-12-20"
  },
  "https://savour.page/en/blog/have-your-recipe-folder-moved-over": {
   "hash": "b33b75cd3eaaf9e6",
@@ -360,8 +360,8 @@
   "date": "2026-12-05"
  },
  "https://savour.page/de/blog": {
-  "hash": "de76a44dfc62dc4b",
-  "date": "2026-12-16"
+  "hash": "67cae6d9289adeb9",
+  "date": "2026-12-20"
  },
  "https://savour.page/de/blog/rezeptordner-uebertragen-lassen": {
   "hash": "cc5cb548c3fcdfe7",
@@ -508,8 +508,8 @@
   "date": "2026-12-05"
  },
  "https://savour.page/es/blog": {
-  "hash": "fd1988954ee49f4a",
-  "date": "2026-12-16"
+  "hash": "2a1be98857a8da59",
+  "date": "2026-12-20"
  },
  "https://savour.page/es/blog/traspasar-tu-recetario": {
   "hash": "ececb27a5631dd38",
@@ -656,8 +656,8 @@
   "date": "2026-12-05"
  },
  "https://savour.page/fr/blog": {
-  "hash": "f1baee3bb9669c9b",
-  "date": "2026-12-16"
+  "hash": "c48804f7b7fadc2c",
+  "date": "2026-12-20"
  },
  "https://savour.page/fr/blog/transferer-son-classeur-de-recettes": {
   "hash": "7f0098fcc0ea8565",
@@ -1120,44 +1120,44 @@
   "date": "2026-11-22"
  },
  "https://savour.page/blog/pagina-2": {
-  "hash": "a3227de17389a85a",
+  "hash": "a27a75e564157dee",
   "date": "2026-12-20"
  },
  "https://savour.page/blog/pagina-3": {
-  "hash": "97954c984ddeeec7",
+  "hash": "305b1f0ac7d53fb1",
   "date": "2026-12-20"
  },
  "https://savour.page/en/blog/page-2": {
-  "hash": "7444c74573f5cc0f",
-  "date": "2026-12-16"
+  "hash": "2db43f9c7f6461be",
+  "date": "2026-12-20"
  },
  "https://savour.page/en/blog/page-3": {
-  "hash": "249ae3ab4f2fa8de",
-  "date": "2026-12-16"
+  "hash": "081708993c17da54",
+  "date": "2026-12-20"
  },
  "https://savour.page/de/blog/seite-2": {
-  "hash": "3d828c347be6b0eb",
-  "date": "2026-12-16"
+  "hash": "d6328f737e1a2747",
+  "date": "2026-12-20"
  },
  "https://savour.page/de/blog/seite-3": {
-  "hash": "957ecf47ab8b1cdb",
-  "date": "2026-12-16"
+  "hash": "5b7c1293d21165b2",
+  "date": "2026-12-20"
  },
  "https://savour.page/es/blog/pagina-2": {
-  "hash": "67c8483352eec18e",
-  "date": "2026-12-16"
+  "hash": "2a303d196f2223d8",
+  "date": "2026-12-20"
  },
  "https://savour.page/es/blog/pagina-3": {
-  "hash": "f9a7ed949faf2081",
-  "date": "2026-12-16"
+  "hash": "84e012bdd5441bdc",
+  "date": "2026-12-20"
  },
  "https://savour.page/fr/blog/page-2": {
-  "hash": "9a4cb8a17a386215",
-  "date": "2026-12-16"
+  "hash": "329e7673789f6d00",
+  "date": "2026-12-20"
  },
  "https://savour.page/fr/blog/page-3": {
-  "hash": "a2c8e79e3ceb14a0",
-  "date": "2026-12-16"
+  "hash": "609e7a02a5d9e93c",
+  "date": "2026-12-20"
  },
  "https://savour.page/release-notes-pagina-2": {
   "hash": "870ec6020f7637ea",
@@ -1240,7 +1240,7 @@
   "date": "2026-11-22"
  },
  "https://savour.page/blog/pagina-4": {
-  "hash": "88b191410830ef7b",
+  "hash": "780fae4016caa1f3",
   "date": "2026-12-20"
  },
  "https://savour.page/blog/kosten-en-marges-restaurant": {
@@ -1248,32 +1248,32 @@
   "date": "2026-12-06"
  },
  "https://savour.page/en/blog/page-4": {
-  "hash": "3b8b83f7ecd15294",
-  "date": "2026-12-16"
+  "hash": "9514226b522a290f",
+  "date": "2026-12-20"
  },
  "https://savour.page/en/blog/restaurant-costs-and-margins": {
   "hash": "dca229b1e34bee21",
   "date": "2026-12-06"
  },
  "https://savour.page/de/blog/seite-4": {
-  "hash": "e9845f7ff568e448",
-  "date": "2026-12-16"
+  "hash": "e22bdcb498248286",
+  "date": "2026-12-20"
  },
  "https://savour.page/de/blog/kosten-und-margen-restaurant": {
   "hash": "bea9ec2cbae9ed63",
   "date": "2026-12-06"
  },
  "https://savour.page/es/blog/pagina-4": {
-  "hash": "f3c7590de26897e9",
-  "date": "2026-12-16"
+  "hash": "b80614372b52b239",
+  "date": "2026-12-20"
  },
  "https://savour.page/es/blog/costes-y-margenes-restaurante": {
   "hash": "3bd6108df9e44ffa",
   "date": "2026-12-06"
  },
  "https://savour.page/fr/blog/page-4": {
-  "hash": "e613918acbc7fdf6",
-  "date": "2026-12-16"
+  "hash": "ead71e37a5edf355",
+  "date": "2026-12-20"
  },
  "https://savour.page/fr/blog/couts-et-marges-restaurant": {
   "hash": "2c3b8d416497bbd1",
@@ -1468,7 +1468,7 @@
   "date": "2026-12-20"
  },
  "https://savour.page/blog/pagina-5": {
-  "hash": "f94482ece4883137",
+  "hash": "dfc84eae9fc26fb9",
   "date": "2026-12-20"
  },
  "https://savour.page/blog/savour-voor-cateraars": {
@@ -1488,8 +1488,8 @@
   "date": "2026-12-08"
  },
  "https://savour.page/en/blog/page-5": {
-  "hash": "3861e36f33c8a992",
-  "date": "2026-12-16"
+  "hash": "d975b2f7af312538",
+  "date": "2026-12-20"
  },
  "https://savour.page/en/blog/savour-for-caterers": {
   "hash": "712bc9c4352737a8",
@@ -1508,8 +1508,8 @@
   "date": "2026-12-08"
  },
  "https://savour.page/de/blog/seite-5": {
-  "hash": "f47cdc2996a82094",
-  "date": "2026-12-16"
+  "hash": "1c126e5ac1a450fb",
+  "date": "2026-12-20"
  },
  "https://savour.page/de/blog/savour-fuer-caterer": {
   "hash": "fc0f259cb6a790fd",
@@ -1528,8 +1528,8 @@
   "date": "2026-12-08"
  },
  "https://savour.page/es/blog/pagina-5": {
-  "hash": "bb2807542bfd9350",
-  "date": "2026-12-16"
+  "hash": "be4beb054a6b6b80",
+  "date": "2026-12-20"
  },
  "https://savour.page/es/blog/savour-para-catering": {
   "hash": "55fd543d578860cd",
@@ -1548,8 +1548,8 @@
   "date": "2026-12-05"
  },
  "https://savour.page/fr/blog/page-5": {
-  "hash": "62731e27144aa6e0",
-  "date": "2026-12-16"
+  "hash": "b0398dcf9c86d893",
+  "date": "2026-12-20"
  },
  "https://savour.page/fr/blog/savour-pour-traiteurs": {
   "hash": "0e719ef6bbdbabe9",
@@ -1802,5 +1802,25 @@
  "https://savour.page/fr/blog/savour-pour-glaciers": {
   "hash": "63e7c432b03b15df",
   "date": "2026-12-16"
+ },
+ "https://savour.page/blog/hoeveel-weegt-een-ei-zonder-schaal": {
+  "hash": "68d189efed6b81c2",
+  "date": "2026-12-20"
+ },
+ "https://savour.page/en/blog/how-much-does-an-egg-weigh-without-shell": {
+  "hash": "fceafc83c134c4e9",
+  "date": "2026-12-20"
+ },
+ "https://savour.page/de/blog/wie-viel-wiegt-ein-ei-ohne-schale": {
+  "hash": "c9bceb9564c7884f",
+  "date": "2026-12-20"
+ },
+ "https://savour.page/es/blog/cuanto-pesa-un-huevo-sin-cascara": {
+  "hash": "850ee28928126cf7",
+  "date": "2026-12-20"
+ },
+ "https://savour.page/fr/blog/combien-pese-un-oeuf-sans-coquille": {
+  "hash": "e85bdbecf5bf961d",
+  "date": "2026-12-20"
  }
 }
