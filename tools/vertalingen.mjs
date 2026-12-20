@@ -372,6 +372,34 @@ export const strings = [
     'Precio en la carta, con IVA'
   ],
   ['bijv. 24,50', 'e.g. 24.50', 'z. B. 24,50', 'p. ej. 24,50'],
+  [
+    'Je gangenmenu’s en je kaart, per gerecht uitgewerkt. Daaruit maak je je MEP-lijsten en je foodcost.',
+    'Your set menus and your à la carte menu, worked out dish by dish. They give you your prep lists and your food cost.',
+    'Deine Gängemenüs und deine Karte, Gericht für Gericht ausgearbeitet. Daraus machst du deine MEP-Listen und deinen Wareneinsatz.',
+    'Tus menús por pases y tu carta, plato a plato. De ahí salen tus listas de mise en place y tu food cost.'
+  ],
+  ['nog geen gerechten', 'no dishes yet', 'noch keine Gerichte', 'aún sin platos'],
+  ['Menu aanpassen', 'Edit menu', 'Menü anpassen', 'Editar menú'],
+  [
+    'Prijs per aantal gangen',
+    'Price per number of courses',
+    'Preis je Anzahl Gänge',
+    'Precio según el número de pases'
+  ],
+  [
+    'Zet minstens drie gerechten in dit menu. Dan vul je hier per aantal gangen een prijs in.',
+    'Add at least three dishes to this menu. Then you can enter a price here for each number of courses.',
+    'Füge diesem Menü mindestens drei Gerichte hinzu. Dann gibst du hier je Anzahl Gänge einen Preis ein.',
+    'Añade al menos tres platos a este menú. Después indicas aquí un precio según el número de pases.'
+  ],
+  [
+    'Vink per aantal gangen aan welke gerechten erbij horen en vul de prijs in. Savour rekent de kostprijs uit.',
+    'For each number of courses, tick the dishes that belong to it and enter the price. Savour works out the cost.',
+    'Hake je Anzahl Gänge die Gerichte an, die dazugehören, und gib den Preis ein. Savour berechnet die Kosten.',
+    'Marca qué platos entran en cada número de pases e indica el precio. Savour calcula el coste.'
+  ],
+  ['Gekozen', 'Selected', 'Gewählt', 'Elegidos'],
+  ['Prijs met btw', 'Price incl. VAT', 'Preis inkl. MwSt.', 'Precio con IVA'],
   ['Voeg je eerste gerecht toe.', 'Add your first dish.', 'Füge dein erstes Gericht hinzu.', 'Añade tu primer plato.'],
   ['Nieuw gerecht', 'New dish', 'Neues Gericht', 'Nuevo plato'],
   [

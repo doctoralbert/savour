@@ -981,7 +981,18 @@ function fillDemoFoodcost(d) {
     }))
   );
   d.settings = { ...d.settings, share_prices: false, use_indications: true };
-  d.menus = [{ id: 'demo-m-0', name: 'Kaart (voorbeeld)', kind: 'kaart', price: null, period: '', archived: false }];
+  d.menus = [
+    { id: 'demo-m-0', name: 'Kaart (voorbeeld)', kind: 'kaart', price: null, period: '', archived: false },
+    {
+      id: 'demo-m-1',
+      name: 'Menu (voorbeeld)',
+      kind: 'arrangement',
+      price: null,
+      period: '',
+      archived: false,
+      course_prices: { 3: { price: fcWithoutVat(49.5, 9) } }
+    }
+  ];
   d.menuItems = DEMO_DISHES.map(([, , , sold], i) => ({
     id: 'demo-mi-' + i,
     menu_id: 'demo-m-0',
@@ -990,5 +1001,15 @@ function fillDemoFoodcost(d) {
     section: i === 1 ? t('Nagerechten') : t('Hoofdgerechten'),
     position: i
   }));
+  d.menuItems.push(
+    ...[2, 0, 1].map((n, i) => ({
+      id: 'demo-mj-' + i,
+      menu_id: 'demo-m-1',
+      dish_id: 'demo-d-' + n,
+      sold: null,
+      section: '',
+      position: i
+    }))
+  );
   d.ready = true;
 }

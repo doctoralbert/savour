@@ -196,6 +196,7 @@ function costRefresh() {
   if (open?.querySelector('.kp-recipe') && open.dataset.recipe) openRecipeCostDialog(open.dataset.recipe);
   if (open?.querySelector('.kp-dish') && open.dataset.dish) openDishEditor(open.dataset.dish);
   if (active === 'foodcost') renderFoodcost();
+  if (active === 'menus') renderMenus();
   if (active === 'mep') renderMepCost();
 }
 
@@ -1823,15 +1824,13 @@ function costMenusHtml() {
   const edit = costCanEdit();
   const menus = costData.menus.filter(m => !m.archived);
   return `<section class="kp-section"><div class="kp-section-head"><h3>${esc(t('Menu’s en kaarten'))}</h3>${edit ? `<div class="kp-head-actions"><button type="button" class="btn btn-sm" onclick="newCostMenu()">${esc(t('Menu maken'))}</button></div>` : ''}</div><p class="muted">${esc(t('Een à la carte kaart: losse gerechten met hun verkoopprijs, en met je verkoopcijfers de menu engineering. Een gangenmenu: een vaste prijs voor alle gangen samen.'))}</p>${
-    menus.length
-      ? `<ul class="kp-menus">${menus
-          .map(m => {
-            const n = costData.menuItems.filter(i => String(i.menu_id) === String(m.id)).length;
-            return `<li><button type="button" onclick="costMenuOpen='${escJs(m.id)}';renderFoodcost()"><b translate="no">${esc(m.name)}</b><small><span>${esc(t(m.kind === 'arrangement' ? 'Gangenmenu' : 'À la carte'))}</span> · <span class="kp-n">${n}</span> <span>${esc(t(n === 1 ? 'gerecht' : 'gerechten'))}</span>${m.period ? ` · <span translate="no">${esc(m.period)}</span>` : ''}</small></button></li>`;
-          })
-          .join('')}</ul>`
-      : `<p class="muted">${esc(t('Nog geen menu’s.'))}</p>`
+    menus.length ? menusTilesHtml(menus, 'openCostMenu') : `<p class="muted">${esc(t('Nog geen menu’s.'))}</p>`
   }</section>`;
+}
+
+function openCostMenu(id) {
+  costMenuOpen = String(id);
+  renderFoodcost();
 }
 
 async function newCostMenu() {
@@ -1883,7 +1882,7 @@ function costMenuHtml(menuId) {
           `<div class="kp-trow"><span class="kp-name"><button type="button" class="btn-quiet" onclick="openDishEditor('${escJs(x.d.id)}')" translate="no">${esc(x.d.name)}</button></span><span data-label="${esc(fcT('Kostprijs'))}">${(x.c.complete ? '' : '≥ ') + fcMoney(x.per)}</span><span class="kp-allergens">${allergenChips(allergenCodes(x.r), 'is-small')}</span>${edit ? `<button type="button" class="btn-quiet" onclick="removeCostMenuItem('${escJs(x.i.id)}')" aria-label="${esc(t('Verwijderen'))}">×</button>` : '<span></span>'}</div>`
       )
       .join('');
-    return `${back}<section class="kp-section">${head}<div class="kp-figures"><div class="kp-fig"><span>${t('Kostprijs gangenmenu')}</span><b>${allIn ? '' : `<em>${t('minstens')}</em>`}${fcMoney(total)}</b></div><div class="kp-fig${pct != null && pct > target ? ' is-over' : ''}"><span>${t('Foodcost %')}</span><b>${pct != null ? (allIn ? '' : '≥ ') + fcPct(pct) : '–'}</b><small><span>${esc(t('doel'))}</span> <span class="kp-n">${fcPct(target)}</span></small></div><div class="kp-fig"><span>${t('Prijs zonder btw')}</span><b>${price ? fcMoney(price) : '–'}</b>${edit ? `<small><button type="button" class="btn-quiet" onclick="setCostMenuPrice('${escJs(m.id)}')">${esc(t(price ? 'Aanpassen' : 'Invullen'))}</button></small>` : ''}</div></div><div class="kp-table kp-menu">${rows || `<p class="muted kp-none">${esc(t('Voeg de gangen toe.'))}</p>`}</div></section>`;
+    return `${back}<section class="kp-section">${head}<div class="kp-figures"><div class="kp-fig"><span>${t('Kostprijs gangenmenu')}</span><b>${allIn ? '' : `<em>${t('minstens')}</em>`}${fcMoney(total)}</b></div>${price ? `<div class="kp-fig${pct > target ? ' is-over' : ''}"><span>${t('Foodcost %')}</span><b>${(allIn ? '' : '≥ ') + fcPct(pct)}</b><small><span>${esc(t('doel'))}</span> <span class="kp-n">${fcPct(target)}</span></small></div>` : ''}${price || items.length < 3 ? `<div class="kp-fig"><span>${t('Prijs zonder btw')}</span><b>${price ? fcMoney(price) : '–'}</b>${edit ? `<small><button type="button" class="btn-quiet" onclick="setCostMenuPrice('${escJs(m.id)}')">${esc(t(price ? 'Aanpassen' : 'Invullen'))}</button></small>` : ''}</div>` : ''}</div><div class="kp-table kp-menu">${rows || `<p class="muted kp-none">${esc(t('Voeg de gangen toe.'))}</p>`}</div>${items.length < 3 ? '' : menusGangsHtml(m)}</section>`;
   }
   // Kaart: per gerecht marge en verkocht; menu engineering zodra er verkoopcijfers zijn.
   const me = fcMenuEngineering(
@@ -1985,7 +1984,7 @@ async function editCostMenu(id) {
   const choice = await askChoice(m.name, [
     { value: 'name', label: t('Naam aanpassen') },
     { value: 'kind', label: t('Gangenmenu of à la carte') },
-    { value: 'period', label: t('Periode van de verkoopcijfers') },
+    ...(m.kind === 'arrangement' ? [] : [{ value: 'period', label: t('Periode van de verkoopcijfers') }]),
     { value: 'archive', label: t('Menu archiveren') }
   ]);
   if (choice == null) return;
@@ -2007,8 +2006,8 @@ async function editCostMenu(id) {
   const saved = await costWrite('cost_menus', changes, { id: demoMode ? null : id });
   if (!saved) return;
   Object.assign(m, changes);
-  if (changes.archived) costMenuOpen = null;
-  renderFoodcost();
+  if (changes.archived) costMenuOpen = menusOpenId = null;
+  costRefresh();
 }
 
 // ---- MEP-lijst: kosten van vandaag ----

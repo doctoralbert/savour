@@ -178,6 +178,17 @@ export const stringsFr = {
   'Onder welke kop staat dit gerecht?': 'Sous quelle rubrique placer ce plat ?',
   'Prijs op de kaart, met btw': 'Prix sur la carte, TTC',
   'bijv. 24,50': 'p. ex. 24,50',
+  'Je gangenmenu’s en je kaart, per gerecht uitgewerkt. Daaruit maak je je MEP-lijsten en je foodcost.':
+    'Vos menus à plusieurs services et votre carte, plat par plat. Vous en tirez vos listes de mise en place et votre food cost.',
+  'nog geen gerechten': 'pas encore de plats',
+  'Menu aanpassen': 'Modifier le menu',
+  'Prijs per aantal gangen': 'Prix selon le nombre de services',
+  'Zet minstens drie gerechten in dit menu. Dan vul je hier per aantal gangen een prijs in.':
+    'Ajoutez au moins trois plats à ce menu. Vous pourrez ensuite indiquer ici un prix selon le nombre de services.',
+  'Vink per aantal gangen aan welke gerechten erbij horen en vul de prijs in. Savour rekent de kostprijs uit.':
+    'Pour chaque nombre de services, cochez les plats inclus et indiquez le prix. Savour calcule le coût.',
+  Gekozen: 'Choisis',
+  'Prijs met btw': 'Prix TTC',
   'Nog niet compleet: een onderdeel mist een prijs.': 'Pas encore complet : un élément n’a pas de prix.',
   'Verkoopprijs zonder btw': 'Prix de vente HT',
   'Verkoopprijs met btw': 'Prix de vente TTC',
