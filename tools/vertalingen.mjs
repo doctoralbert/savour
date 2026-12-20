@@ -41,6 +41,8 @@ export const strings = [
   ],
   ['Naam van het onderdeel', 'Name of the component', 'Name des Bestandteils', 'Nombre del componente'],
   ['Opbrengst invullen', 'Enter yield', 'Ertrag eintragen', 'Indicar rendimiento'],
+  ['gangbaar gewicht', 'usual weight', 'übliches Gewicht', 'peso habitual'],
+  ['Gangbaar gewicht', 'Usual weight', 'Übliches Gewicht', 'Peso habitual'],
   ['Gangbaar gewicht overnemen', 'Use the usual weight', 'Übliches Gewicht übernehmen', 'Usar el peso habitual'],
   [
     'Dit is een ingrediënt, geen recept',

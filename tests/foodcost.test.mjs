@@ -99,13 +99,14 @@ check('sjalot per stuk', x.status === 'ok' && near(x.cost, 0.16), x.cost);
 x = line('2 knoflook');
 check('knoflook stuk zonder gewicht', x.status === 'eenheid' && x.steps.need === 'stuk', x.status);
 x = line('2 tenen knoflook');
-check('teen zonder gewicht', x.status === 'eenheid' && x.steps.need === 'tenen');
+check('teen met gangbaar gewicht', x.status === 'ok' && near(x.cost, 0.036) && x.steps.weightHint?.need === 'tenen', x);
 // Volume met dichtheid: 1 dl room × 1,0 = 100 g × € 4,20 = € 420 (prijs per gram)
 x = line('1 dl room');
 check('room via dichtheid', x.status === 'ok' && near(x.cost, 420), x.cost);
-// Volume zonder dichtheid: niet compleet
+// Volume zonder eigen dichtheid: gangbaar gewicht (suiker)
 x = line('2 el suiker');
-check('suiker el zonder dichtheid', x.status === 'eenheid' && x.steps.need === 'density');
+check('suiker el met gangbaar gewicht', x.status === 'ok' && near(x.cost, 0.03825), x);
+
 // Eieren per stuk
 x = line('3 ei');
 check('ei per stuk', x.status === 'ok' && near(x.cost, 1.05));
@@ -246,6 +247,39 @@ const sum = run(
 check('som van de ingrediënten', sum.grams === 1500 && sum.missing.length === 1 && sum.asWater === 1, sum);
 check('gangbaar gewicht ei', run(`fcWeightHint('Eieren', 'stuk')`)?.value === 50);
 check('gangbaar gewicht teen', run(`fcWeightHint('Knoflook', 'teentjes')`)?.value === 3);
+check('gangbaar gewicht gelatine', run(`fcWeightHint('Gelatine', 'blaadjes')`)?.value === 2);
+check('gangbaar gewicht filodeeg', run(`fcWeightHint('Filodeeg', 'vellen')`)?.value === 19);
+check('geen gewicht voor passievrucht', run(`fcWeightHint('Passievrucht', 'stuk')`) === null);
+// Zonder eigen gewicht rekent Savour met het gangbare gewicht, altijd zichtbaar (weightHint); een eigen gewicht wint.
+const hinted = (l, cp) =>
+  run(
+    `fcLineCost({}, ${JSON.stringify(l)}, { keyOf: x => x, recipeFor: () => null, costProductFor: () => (${JSON.stringify(cp || null)}), priceFor: cp => ({ price: { price: 10, pack_qty: 1000, pack_unit: 'g' } }), indicationsFor: () => [{ unit: 'g', per_unit: 0.01 }] }, new Set())`
+  );
+for (const [l, g] of [
+  ['3 teentjes knoflook', 9],
+  ['2 blaadjes gelatine', 4],
+  ['2 vanillestokjes, uitgeschraapt', 7],
+  ['2 stengels bleekselderij', 80],
+  ['5 takjes dille', 1],
+  ['1 snufje zout', 0.4],
+  ['1 pinch of salt', 0.4],
+  ['1 theelepel zout', 6.15]
+]) {
+  const a = hinted(l);
+  check(
+    'gangbaar gewicht bij indicatie: ' + l,
+    a.status === 'indicatie' && near(a.cost, g / 100) && a.steps.weightHint,
+    a
+  );
+  const b = hinted(l, { id: 'x', name: 'Kist 5 kg', units: {} });
+  check('gangbaar gewicht bij eigen prijs: ' + l, b.status === 'ok' && near(b.cost, g / 100) && b.steps.weightHint, b);
+}
+const ownWeight = hinted('3 teentjes knoflook', { id: 'x', name: 'Knoflook', units: { teen: 5 } });
+check('eigen gewicht wint van gangbaar', near(ownWeight.cost, 0.15) && !ownWeight.steps.weightHint, ownWeight);
+check(
+  'onbekend gewicht blijft open',
+  hinted('1 kist asperges', { id: 'x', name: 'Asperges', units: {} }).status === 'eenheid'
+);
 check('geen gok bij uienpoeder', run(`fcWeightHint('Uienpoeder', 'stuk')`) === null);
 
 // ---- Menu engineering (Kasavana en Smith) ----

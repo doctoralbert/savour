@@ -162,7 +162,12 @@ function costLinesHtml(r, c, scaled = 1, removable = false) {
           : done && x.status !== 'overgeslagen'
             ? `<b>${fcMoney(x.cost * scaled)}</b>`
             : `<span class="${done ? 'kp-chip-quiet' : 'kp-chip'}">${esc(t(costStatusText(x)))}</span>`;
-      const extra = x.status === 'vast' ? `<small>${esc(t('vast bedrag'))}</small>` : '';
+      const extra =
+        x.status === 'vast'
+          ? `<small>${esc(t('vast bedrag'))}</small>`
+          : x.steps?.weightHint
+            ? `<small>${esc(t('gangbaar gewicht'))}</small>`
+            : '';
       const field = removable ? costAmountInput(r.id, i, x.line) : '';
       const name = removable ? fcLineParts(x.line).name : x.line;
       return `<li>${field}<button type="button" onclick="openCostLine('${rid}', ${i})"><span class="kp-line-name" translate="no">${esc(name)}</span>${extra}${amount}</button>${removable ? `<button type="button" class="btn-quiet kp-line-x" onclick="removeDishPart('${rid}', ${i})" aria-label="${esc(t('Verwijderen'))}">×</button>` : ''}</li>`;
@@ -247,6 +252,11 @@ function openCostLine(recipeId, index) {
         'In het recept',
         `<span translate="no">${esc(s.amount.text)}</span>${s.amount.range ? ` <small>${esc(t('(hoogste waarde)'))}</small>` : ''}`
       );
+    if (s.weightHint)
+      row(
+        'Gangbaar gewicht',
+        `<span class="kp-n">${esc(costWeightText(s.weightHint, s.weightHint.need))}</span>${s.weightHint.usda ? ' <small>(USDA)</small>' : ''}`
+      );
     if (s.used != null && s.unitPrice) row('Omgerekend', fcQty(s.used, s.unitPrice.unit));
     if (s.indication) {
       const u = s.indication.unit;
@@ -302,10 +312,10 @@ function openCostLine(recipeId, index) {
     actions.push(
       `<button type="button" class="btn gold" onclick="askCostYield('${escJs(s.recipe.id)}')">${esc(t('Opbrengst invullen'))}</button>`
     );
-  const weight = edit && x.status === 'eenheid' && product ? fcWeightHint(product.name, s.need) : null;
+  const weight = edit && product && s.weightHint?.need !== 'snufje' ? s.weightHint : null;
   if (weight)
     actions.push(
-      `<button type="button" class="btn gold" onclick="useCostWeight('${escJs(product.id)}', '${escJs(s.need)}')">${esc(t('Gangbaar gewicht overnemen'))}: <span class="kp-n">${esc(costWeightText(weight, s.need))}</span></button>`
+      `<button type="button" class="btn" onclick="useCostWeight('${escJs(product.id)}', '${escJs(weight.need)}', ${Number(weight.value)})">${esc(t('Gangbaar gewicht overnemen'))}: <span class="kp-n">${esc(costWeightText(weight, weight.need))}</span></button>`
     );
   if (edit && s.recipe && x.status === 'eenheid' && s.need === 'opbrengst')
     actions.push(
@@ -492,13 +502,11 @@ function costWeightText(hint, need) {
     ? `1 l ≈ ${fcNum(hint.value)} kg`
     : `1 ${need === 'stuk' ? t('stuk') : need} ≈ ${fcNum(hint.value)} g`;
 }
-async function useCostWeight(productId, need) {
+async function useCostWeight(productId, need, value) {
   if (!costCanEdit()) return costProNotice();
   const cp = costData.products.find(p => p.id === String(productId));
-  const hint = cp && fcWeightHint(cp.name, need);
-  if (!hint) return;
-  const next =
-    need === 'density' ? { ...cp, density: hint.value } : { ...cp, units: { ...cp.units, [need]: hint.value } };
+  if (!cp || !(value > 0)) return;
+  const next = need === 'density' ? { ...cp, density: value } : { ...cp, units: { ...cp.units, [need]: value } };
   if (!(await saveCostProduct(next))) return;
   toast(t('Gewicht overgenomen. Aanpassen kan bij het product.'));
   if (!costOpenFrom) closeCostDialog();
@@ -619,7 +627,7 @@ function costWeightChips(name, needs) {
         `<button type="button" class="kp-suggestion" onclick="fillCostWeight(this, '${escJs(need)}', '${escJs(fcNum(hint.value))}')">${esc(costWeightText(hint, need))}</button>`
     );
   return chips.length
-    ? `<span class="kp-suggestions"><small>${esc(t('Gangbaar'))} (USDA):</small>${chips.join('')}</span>`
+    ? `<span class="kp-suggestions"><small>${esc(t('Gangbaar'))}:</small>${chips.join('')}</span>`
     : '';
 }
 function fillCostWeight(button, need, value) {
@@ -1056,9 +1064,8 @@ function costTodoHtml(todo) {
     const b = (label, run) => `<button type="button" class="btn btn-sm" onclick="${run}">${esc(t(label))}</button>`;
     if (kind === 'price' || kind === 'weight') {
       const m = x.m;
-      const hint = kind === 'weight' && m.product ? fcWeightHint(m.product.name, m.need) : null;
       const open = `openCostProductEditor({ id: '${escJs(m.product?.id || '')}', key: '${escJs(m.key)}', line: '${escJs(m.line)}', recipeId: '${escJs(m.recipeId)}' })`;
-      return `${b(kind === 'price' ? 'Prijs invullen' : 'Gewicht invullen', open)}${hint ? `<span class="kp-suggestions"><small>${esc(t('Gangbaar'))} (USDA):</small><button type="button" class="kp-suggestion" onclick="useCostWeight('${escJs(m.product.id)}', '${escJs(m.need)}')">${esc(costWeightText(hint, m.need))} · ${esc(t('overnemen'))}</button></span>` : ''}${kind === 'price' && !m.product ? costSuggestionsHtml(m.key) : ''}`;
+      return `${b(kind === 'price' ? 'Prijs invullen' : 'Gewicht invullen', open)}${kind === 'price' && !m.product ? costSuggestionsHtml(m.key) : ''}`;
     }
     if (kind === 'yield') {
       if (x.density) return b('Gewicht per liter invullen', `askCostDensity('${escJs(x.recipe.id)}')`);
