@@ -198,6 +198,37 @@ export const stringsFr = {
     'Vous n’avez pas encore de prix pour cela. Savour calcule donc avec un prix moyen professionnel. Indiquez votre propre prix d’achat pour un coût exact.',
   'Voor ingrediënten waar je zelf nog geen prijs voor hebt, rekent Savour met een richtprijs: een afgeronde horecaprijs zonder btw. Delen minstens 5 keukens hun prijs anoniem, dan gebruikt Savour de mediaan daarvan. Niemand ziet ooit jouw prijzen of wie wat betaalt.':
     'Pour les ingrédients dont vous n’avez pas encore le prix, Savour calcule avec un prix indicatif : un prix professionnel arrondi hors TVA. Si au moins 5 cuisines partagent leur prix de façon anonyme, Savour utilise leur médiane. Personne ne voit jamais vos prix ni qui paie quoi.',
+  'In menu zetten': 'Mettre dans un menu',
+  'In welk menu?': 'Dans quel menu ?',
+  'Nieuw menu': 'Nouveau menu',
+  'Bij welk gerecht hoort dit?': 'À quel plat cela appartient-il ?',
+  'Staat nu in het menu:': 'Maintenant dans le menu :',
+  'Menu openen': 'Ouvrir le menu',
+  'Verder met dit recept': 'Continuer avec cette recette',
+  'MEP-lijsten aanvullen': 'Compléter les listes MEP',
+  'Iets veranderd aan het menu? Maak de lijsten opnieuw: Savour vult aan en haalt nooit iets weg.':
+    'Le menu a changé ? Refais les listes : Savour complète et ne retire jamais rien.',
+  'Kies per gerecht welke partie wat maakt. Elke partie krijgt een eigen MEP-lijst.':
+    'Choisis par plat quelle partie fait quoi. Chaque partie a sa propre liste MEP.',
+  'component heeft nog geen partie en staat op geen enkele lijst.':
+    'composant n’a pas encore de partie et ne figure sur aucune liste.',
+  'componenten hebben nog geen partie en staan op geen enkele lijst.':
+    'composants n’ont pas encore de partie et ne figurent sur aucune liste.',
+  'Onder Recepten staan ook je mappen: orden recepten per partie, menu of seizoen. Een recept kan in meer mappen staan.':
+    'Sous Recettes se trouvent aussi tes dossiers : classe les recettes par partie, menu ou saison. Une recette peut être dans plusieurs dossiers.',
+  'Zet je gerechten in een menu of kaart. Daar zie je ook de kostprijs, de MEP en de allergenen.':
+    'Mets tes plats dans un menu ou une carte. Tu y vois aussi le coût, la MEP et les allergènes.',
+  'Per post een lijst met alles wat vandaag klaar moet staan. Iedereen vinkt af op de eigen telefoon.':
+    'Une liste par poste avec tout ce qui doit être prêt aujourd’hui. Chacun coche sur son propre téléphone.',
+  'Reken uit wat een gerecht kost en wat je eraan overhoudt.': 'Calcule ce que coûte un plat et ce qu’il te rapporte.',
+  'Hier staan je gangenmenu’s en je à la carte kaart, per gerecht uitgewerkt met je eigen recepten.':
+    'Ici se trouvent tes menus en plusieurs services et ta carte, détaillés par plat avec tes propres recettes.',
+  'Kies een gangenmenu of een à la carte kaart en voeg je gerechten toe.':
+    'Choisis un menu en plusieurs services ou une carte et ajoute tes plats.',
+  'Open een menu': 'Ouvre un menu',
+  'In een menu zie je bovenin vier tabbladen: de kaart, de kostprijs, de MEP en de allergenen. Alles over één menu op één plek.':
+    'Dans un menu, tu vois en haut quatre onglets : la carte, le coût, la MEP et les allergènes. Tout sur un menu au même endroit.',
+  MEP: 'MEP',
   'Nog niet compleet: een onderdeel mist een prijs.': 'Pas encore complet : un élément n’a pas de prix.',
   'Verkoopprijs zonder btw': 'Prix de vente HT',
   'Verkoopprijs met btw': 'Prix de vente TTC',

@@ -86,8 +86,8 @@ function restoreHistoryView(state) {
 // daar weer uitkomen: het tabblad en het open menu of gerecht in Foodcost, het open menu in Menu's, de open
 // MEP-lijst, het tabblad in Instellingen en Allergenen. Bij een recept: wat er open stond op het scherm ervoor.
 function viewSubState(id) {
-  if (id === 'foodcost') return { t: costTab, m: costMenuOpen, o: [...costDishGroups], ...(costOpenFrom || {}) };
-  if (id === 'menus') return { m: menusOpenId, g: menusDishOpen };
+  if (id === 'foodcost') return { t: costTab, o: [...costDishGroups], ...(costOpenFrom || {}) };
+  if (id === 'menus') return { m: menusOpenId, g: menusDishOpen, t: menusTab };
   if (id === 'mep') return { l: mepOpenId, k: mepCardId };
   if (id === 'settings') return { t: settingsTab };
   if (id === 'products') return { t: productTab || '' };
@@ -100,13 +100,13 @@ function setViewSubState(id, x) {
   if (!x) return;
   if (id === 'foodcost') {
     if (x.t !== undefined) costTab = x.t;
-    costMenuOpen = x.m ?? null;
     costDishGroups = new Set(x.o || []);
     // Een open gerecht (d) of de kostprijs van een recept (k) opent renderFoodcost zodra de prijzen er zijn.
     costReopen = x.d ? { d: x.d } : x.k ? { k: x.k } : null;
   } else if (id === 'menus') {
     menusOpenId = x.m ?? null;
     menusDishOpen = x.g ?? null;
+    menusTab = x.t || 'card';
   } else if (id === 'mep') {
     mepOpenId = x.l ?? null;
     mepCardId = x.k ?? null;

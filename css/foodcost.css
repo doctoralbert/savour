@@ -1346,6 +1346,16 @@ body.savour-light .kp-live {
   gap: var(--sv-space-2);
   margin-bottom: var(--sv-space-3);
 }
+/* Een open menu: Kaart, Kostprijs, MEP en Allergenen. */
+.mn-tabs {
+  margin-bottom: var(--sv-space-5);
+}
+.mn-name {
+  margin: 0 0 var(--sv-space-4);
+  font: 400 clamp(24px, 4vw, 32px) / 1.2 var(--sv-font-display);
+  color: var(--sv-text);
+  overflow-wrap: anywhere;
+}
 .mn-card {
   max-width: 820px;
   margin: 0 auto;

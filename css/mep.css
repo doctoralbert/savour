@@ -84,7 +84,6 @@
   width: 18px;
   height: 18px;
   color: var(--sv-text-3);
-  transform: rotate(-90deg);
 }
 .mep-list-row.is-archived .mep-list-name {
   color: var(--sv-text-2);

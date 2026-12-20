@@ -622,7 +622,8 @@ function setAdminLink(show) {
   if (adminLinkVisible === show) return;
   adminLinkVisible = show;
   renderLanguageSwitches();
-  // De beheerder ziet foodcost als testversie (foodcostTestOn): het open scherm opnieuw tekenen.
+  // De beheerder ziet foodcost als testversie (foodcostTestOn): het menu en het open scherm opnieuw tekenen.
+  if (currentUser) renderAppNav();
   if (document.querySelector('#appShell .view.active')?.id === 'foodcost') renderFoodcost();
 }
 

@@ -78,7 +78,7 @@ function openRecipe(id, context = 'library') {
     recipeReturnShared = null;
     recipeReturnFolder = null;
   } else if (context === 'foodcost' || context === 'menus') {
-    // Vanuit Foodcost (een gerecht of de kostprijs van een recept) of Tools → Menu's: terug daarheen.
+    // Vanuit Foodcost (een gerecht of de kostprijs van een recept) of Menu's: terug daarheen.
     recipeReturnView = context;
     recipeReturnShared = null;
     recipeReturnFolder = null;
@@ -115,7 +115,12 @@ function openRecipe(id, context = 'library') {
           : own
             ? { label: 'Verwijderen uit bibliotheek', fn: `deleteRecipe('${rid}')` }
             : null;
+  // In menu zetten (js/features/menus.js): een knop op de computer, op de telefoon in het ⋯-menu (css .rp-to-menu).
+  const toMenu =
+    ingredients.length && !r.example && !r.guest && !r.concept && foodcostTestOn() && costVisible() && !isWerkvloer();
   const menuItems = [
+    toMenu &&
+      `<button type="button" class="rp-to-menu-item" onclick="recipeToMenu('${rid}')">${icon('utensils')}${esc(t('In menu zetten'))}</button>`,
     ingredients.length && `<button type="button" onclick="openRecipeScale()">${icon('plus')}Meer omrekenen</button>`,
     own &&
       ingredients.length &&
@@ -173,6 +178,7 @@ function openRecipe(id, context = 'library') {
                 ? `<button type="button" class="btn" onclick="requestRecipeCopy('${escJs(r.linkSlug)}')" aria-label="${esc(t('Toestemming vragen om over te nemen'))}" title="${esc(t('Toestemming vragen om over te nemen'))}">${icon('plus')}<span class="rp-label">${esc(t('Toestemming vragen om over te nemen'))}</span></button>`
                 : ''
         }
+        ${toMenu ? `<button type="button" class="btn rp-to-menu" onclick="recipeToMenu('${rid}')" aria-label="${esc(t('In menu zetten'))}" title="${esc(t('In menu zetten'))}">${icon('utensils')}<span class="rp-label">${esc(t('In menu zetten'))}</span></button>` : ''}
         <button type="button" class="btn" onclick="printCurrentRecipe()" aria-label="Printen" title="Printen">${icon('print')}<span class="rp-label">Printen</span></button>
         ${own && !r.concept ? `<button type="button" class="btn" onclick="shareRecipe('${rid}')" aria-label="Delen" title="Delen">${icon('share')}<span class="rp-label">Delen</span></button>` : !own && isWerkvloer() ? `<button type="button" class="btn" onclick="shareTeamRecipeLink('${rid}')" aria-label="Delen" title="Delen">${icon('share')}<span class="rp-label">Delen</span></button>` : ''}
         ${own ? `<button type="button" class="btn rp-icon-btn${isFav ? ' is-on' : ''}" id="rpFavorite" onclick="toggleRecipePageFavorite('${rid}')" aria-pressed="${isFav}" aria-label="Favoriet" title="Favoriet">${icon('star', { filled: isFav })}</button>` : ''}

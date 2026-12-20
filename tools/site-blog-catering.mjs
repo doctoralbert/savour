@@ -37,7 +37,7 @@ export const CATERING_POST = {
         { ...pass, alt: 'Een kok vinkt een prep-lijst af bij de borden', caption: 'Wat klaarstaat, vink je af; de rest van het team ziet het meteen.' },
         {
           steps: [
-            ['Open Tools → MEP-lijsten', 'Maak een nieuwe lijst of kopieer die van het vorige event.'],
+            ['Open MEP', 'Maak een nieuwe lijst of kopieer die van het vorige event.'],
             ['Kaarten en onderdelen', 'Per kaart de kopjes en wat er klaar moet staan, met de hoeveelheid per couvert.'],
             ['Couverts invullen', 'Savour rekent per onderdeel de hoeveelheid voor vandaag uit.'],
             ['Afvinken of printen', 'Live op de telefoon, of op één A4 voor de pass.']
@@ -89,7 +89,7 @@ export const CATERING_POST = {
         { ...pass, alt: 'A cook ticks off a prep list next to the plates', caption: 'What is ready, you tick off; the rest of the team sees it straight away.' },
         {
           steps: [
-            ['Open Tools → Prep lists', 'Create a new list or copy the one from the last event.'],
+            ['Open Prep', 'Create a new list or copy the one from the last event.'],
             ['Menus and items', 'Per menu the headings and what has to be ready, with the quantity per cover.'],
             ['Enter the covers', 'Savour works out today’s quantity for every item.'],
             ['Tick off or print', 'Live on the phone, or on one A4 for the pass.']
@@ -144,7 +144,7 @@ export const CATERING_POST_DE = {
         { ...pass, alt: 'Ein Koch hakt eine MEP-Liste neben den Tellern ab', caption: 'Was bereitsteht, hakst du ab; das Team sieht es sofort.' },
         {
           steps: [
-            ['Öffne Werkzeuge → MEP-Listen', 'Leg eine neue Liste an oder kopiere die vom letzten Event.'],
+            ['Öffne MEP', 'Leg eine neue Liste an oder kopiere die vom letzten Event.'],
             ['Karten und Posten', 'Pro Karte die Überschriften und was bereitstehen muss, mit der Menge pro Gedeck.'],
             ['Gedecke eintragen', 'Savour rechnet pro Posten die Menge für heute aus.'],
             ['Abhaken oder drucken', 'Live auf dem Handy oder auf einer A4-Seite für den Pass.']
@@ -199,7 +199,7 @@ export const CATERING_POST_ES = {
         { ...pass, alt: 'Un cocinero marca una lista MEP junto a los platos', caption: 'Lo que está listo, lo marcas; el resto del equipo lo ve al instante.' },
         {
           steps: [
-            ['Abre Herramientas → Listas MEP', 'Crea una lista nueva o copia la del evento anterior.'],
+            ['Abre MEP', 'Crea una lista nueva o copia la del evento anterior.'],
             ['Cartas y elementos', 'Por carta los encabezados y lo que debe estar listo, con la cantidad por cubierto.'],
             ['Indica los cubiertos', 'Savour calcula la cantidad de hoy de cada elemento.'],
             ['Marcar o imprimir', 'En directo en el móvil, o en un A4 para el pase.']
@@ -254,7 +254,7 @@ export const CATERING_POST_FR = {
         { ...pass, alt: 'Un cuisinier coche une liste MEP à côté des assiettes', caption: 'Ce qui est prêt, tu le coches ; le reste de l’équipe le voit aussitôt.' },
         {
           steps: [
-            ['Ouvre Outils → Listes MEP', 'Crée une nouvelle liste ou copie celle du dernier événement.'],
+            ['Ouvre MEP', 'Crée une nouvelle liste ou copie celle du dernier événement.'],
             ['Cartes et éléments', 'Par carte, les intitulés et ce qui doit être prêt, avec la quantité par couvert.'],
             ['Indique les couverts', 'Savour calcule la quantité du jour pour chaque élément.'],
             ['Cocher ou imprimer', 'En direct sur le téléphone, ou sur un A4 pour le passe.']

@@ -390,7 +390,7 @@ export const DE = {
         ],
         [
           'Vergleich: Kalkulation, Allergene und Lager',
-          'Hier sind Meez und Galley am stärksten: Kosten, die den Rechnungen folgen, Allergene, Nährwerte, Lager und Einkauf. Paprika kann das nicht, abgesehen von einem Vorratsschrank für zu Hause. Allergene pro Rezept hat Savour seit November 2026; den Wareneinsatz eines Gerichts rechnest du in der App schon mit Schnell rechnen aus (Werkzeuge → Wareneinsatz); Kalkulation mit Preislisten von Lieferanten testen wir noch. Dreht sich in deiner Küche vor allem alles um Margen über Dutzende Standorte, sind Meez oder Galley heute die bessere Wahl.'
+          'Hier sind Meez und Galley am stärksten: Kosten, die den Rechnungen folgen, Allergene, Nährwerte, Lager und Einkauf. Paprika kann das nicht, abgesehen von einem Vorratsschrank für zu Hause. Allergene pro Rezept hat Savour seit November 2026; den Wareneinsatz eines Gerichts rechnest du in der App schon mit Schnell rechnen aus (Wareneinsatz); Kalkulation mit Preislisten von Lieferanten testen wir noch. Dreht sich in deiner Küche vor allem alles um Margen über Dutzende Standorte, sind Meez oder Galley heute die bessere Wahl.'
         ],
         [
           'Vergleich: Zusammenarbeit im Team',
@@ -604,7 +604,7 @@ export const DE = {
         ],
         [
           'Was Savour (noch) nicht macht',
-          'Savour konzentriert sich auf die Rezepturen selbst: importieren, ordnen, hochrechnen, teilen und drucken. Den Wareneinsatz eines einzelnen Gerichts rechnest du in der App mit „Schnell rechnen“ (Werkzeuge → Wareneinsatz). Eine Kalkulation mit Preislisten deiner Lieferanten, die sich bei jeder Preisänderung selbst aktualisiert, testen wir noch.'
+          'Savour konzentriert sich auf die Rezepturen selbst: importieren, ordnen, hochrechnen, teilen und drucken. Den Wareneinsatz eines einzelnen Gerichts rechnest du in der App mit „Schnell rechnen“ (Wareneinsatz). Eine Kalkulation mit Preislisten deiner Lieferanten, die sich bei jeder Preisänderung selbst aktualisiert, testen wir noch.'
         ]
       ],
       outro:

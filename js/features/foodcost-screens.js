@@ -3,14 +3,13 @@
 // 1. Recept → blok "Kostprijs" onder de allergenen: prijs per portie, foodcost %, marge, verkoopprijs en doel, en
 //    per regel het bedrag. Klik op een bedrag: waar het vandaan komt (openCostLine).
 // 2. Venster per kostproduct: prijs per verpakking, leverancier, opbrengst, gewicht per stuk, historie.
-// 3. Tools → Foodcost: gerechten, ingrediënten, leveranciers, menu's (met menu engineering) en instellingen.
+// 3. Foodcost: gerechten, ingrediënten, leveranciers, menu's (met menu engineering) en instellingen.
 //
 // Betrouwbaar: een regel zonder prijs, opbrengst of omrekening is "nog niet compleet" en het totaal heet dan
 // "minstens". Savour vult nooit zelf een prijs of hoeveelheid in; het recept verandert nooit door de calculator.
 
 let costTab = null; // null: kies bij openen (Overzicht)
 let costFilter = 'all';
-let costMenuOpen = null;
 let costDishGroups = new Set(); // menu's die op het tabblad Gerechten openstaan
 // Open venster voor vernieuwen en Terug (viewSubState in navigation.js): { d: gerecht-id } of { k: recept-id }.
 // Blijft staan als er een venster overheen komt (bijv. een regel van het gerecht) en verdwijnt bij sluiten.
@@ -188,7 +187,7 @@ function costProNotice() {
   toast(t('Prijzen invullen kan met Savour Pro.'));
 }
 
-// Alles wat kosten toont opnieuw tekenen (recept, Tools → Foodcost, MEP).
+// Alles wat kosten toont opnieuw tekenen (recept, Foodcost, MEP).
 function costRefresh() {
   const active = document.querySelector('#appShell .view.active')?.id;
   // Het venster Kostprijs van een recept staat open: opnieuw tekenen met de nieuwe getallen.
@@ -815,7 +814,7 @@ async function askCostSupplier(s = null) {
   return saveCostSupplier({ id: s?.id || null, name: name.trim(), discount_pct: pct, note: s?.note || '' });
 }
 
-// ---- 3. Tools → Foodcost ----
+// ---- 3. Foodcost ----
 function renderFoodcost() {
   const host = $('foodcostBody');
   if (!host) return;
@@ -935,7 +934,6 @@ function setCostTab(tab) {
   costTab = tab;
   costShowAll = false;
   costSearch = '';
-  costMenuOpen = null;
   renderFoodcost();
 }
 
@@ -1460,7 +1458,7 @@ async function saveDishParts(d, components) {
     openDishEditor(d.id);
   }
 }
-// Hoeveelheid per bord, in te vullen in de lijst zelf (Foodcost → gerecht en Tools → Menu's): typen, Enter of Tab en
+// Hoeveelheid per bord, in te vullen in de lijst zelf (Foodcost → gerecht en Menu's): typen, Enter of Tab en
 // door naar het volgende onderdeel. Opslaan gaat één voor één (costAmountQueue), zodat snel invullen niets verliest.
 let costAmountQueue = Promise.resolve();
 function costAmountInput(dishId, i, line) {
@@ -1820,7 +1818,6 @@ async function setCostSetting(field, value) {
 
 // ---- Menu's en menu engineering ----
 function costMenusHtml() {
-  if (costMenuOpen) return costMenuHtml(costMenuOpen);
   const edit = costCanEdit();
   const menus = costData.menus.filter(m => !m.archived);
   return `<section class="kp-section"><div class="kp-section-head"><h3>${esc(t('Menu’s en kaarten'))}</h3>${edit ? `<div class="kp-head-actions"><button type="button" class="btn btn-sm" onclick="newCostMenu()">${esc(t('Menu maken'))}</button></div>` : ''}</div><p class="muted">${esc(t('Een à la carte kaart: losse gerechten met hun verkoopprijs, en met je verkoopcijfers de menu engineering. Een gangenmenu: een vaste prijs voor alle gangen samen.'))}</p>${
@@ -1828,16 +1825,17 @@ function costMenusHtml() {
   }</section>`;
 }
 
+// Een menu staat op één plek: het scherm Menu's, met het tabblad Kostprijs (js/features/menus.js).
 function openCostMenu(id) {
-  costMenuOpen = String(id);
-  renderFoodcost();
+  menusOpenId = String(id);
+  menusDishOpen = null;
+  menusTab = 'cost';
+  go('menus');
 }
 
 async function newCostMenu() {
   const saved = await menusCreate();
-  if (!saved) return;
-  costMenuOpen = String(saved.id);
-  renderFoodcost();
+  if (saved) openCostMenu(saved.id);
 }
 
 function costMenuItems(menuId) {
@@ -1853,23 +1851,11 @@ function costMenuItems(menuId) {
     .filter(Boolean);
 }
 
-function costMenuHtml(menuId) {
-  const m = costData.menus.find(x => String(x.id) === String(menuId));
-  if (!m) {
-    costMenuOpen = null;
-    return costMenusHtml();
-  }
+// Tabblad Kostprijs van een menu: per gerecht de kosten, en bij een kaart de menu engineering.
+function costMenuHtml(m) {
   const edit = costCanEdit();
-  const items = costMenuItems(menuId);
-  const back = `<button type="button" class="btn-quiet kp-back" onclick="costMenuOpen=null;renderFoodcost()">← ${esc(t('Menu’s'))}</button>`;
-  const head = `<div class="kp-section-head"><h3 translate="no">${esc(m.name)}</h3>${edit ? `<div class="kp-head-actions"><button type="button" class="btn btn-sm" onclick="addCostMenuItem('${escJs(m.id)}')">${esc(t('Gerecht toevoegen'))}</button><button type="button" class="btn-quiet" onclick="editCostMenu('${escJs(m.id)}')">${esc(t('Aanpassen'))}</button></div>` : ''}</div>`;
-  const allergenCodes = r => {
-    try {
-      return productsVisible(productScopeOf(r)) ? recipeAllergenInfo(r).allergens : [];
-    } catch (e) {
-      return [];
-    }
-  };
+  const items = costMenuItems(m.id);
+  const head = `<div class="kp-section-head"><h3>${esc(t('Kostprijs'))}</h3></div>`;
   const allIn = items.every(x => x.c.complete);
   if (m.kind === 'arrangement') {
     const total = items.reduce((s, x) => s + (x.per ?? 0), 0);
@@ -1879,10 +1865,10 @@ function costMenuHtml(menuId) {
     const rows = items
       .map(
         x =>
-          `<div class="kp-trow"><span class="kp-name"><button type="button" class="btn-quiet" onclick="openDishEditor('${escJs(x.d.id)}')" translate="no">${esc(x.d.name)}</button></span><span data-label="${esc(fcT('Kostprijs'))}">${(x.c.complete ? '' : '≥ ') + fcMoney(x.per)}</span><span class="kp-allergens">${allergenChips(allergenCodes(x.r), 'is-small')}</span>${edit ? `<button type="button" class="btn-quiet" onclick="removeCostMenuItem('${escJs(x.i.id)}')" aria-label="${esc(t('Verwijderen'))}">×</button>` : '<span></span>'}</div>`
+          `<div class="kp-trow"><span class="kp-name"><button type="button" class="btn-quiet" onclick="openDishEditor('${escJs(x.d.id)}')" translate="no">${esc(x.d.name)}</button></span><span data-label="${esc(fcT('Kostprijs'))}">${(x.c.complete ? '' : '≥ ') + fcMoney(x.per)}</span>${edit ? `<button type="button" class="btn-quiet" onclick="removeCostMenuItem('${escJs(x.i.id)}')" aria-label="${esc(t('Verwijderen'))}">×</button>` : '<span></span>'}</div>`
       )
       .join('');
-    return `${back}<section class="kp-section">${head}<div class="kp-figures"><div class="kp-fig"><span>${t('Kostprijs gangenmenu')}</span><b>${allIn ? '' : `<em>${t('minstens')}</em>`}${fcMoney(total)}</b></div>${price ? `<div class="kp-fig${pct > target ? ' is-over' : ''}"><span>${t('Foodcost %')}</span><b>${(allIn ? '' : '≥ ') + fcPct(pct)}</b><small><span>${esc(t('doel'))}</span> <span class="kp-n">${fcPct(target)}</span></small></div>` : ''}${price || items.length < 3 ? `<div class="kp-fig"><span>${t('Prijs zonder btw')}</span><b>${price ? fcMoney(price) : '–'}</b>${edit ? `<small><button type="button" class="btn-quiet" onclick="setCostMenuPrice('${escJs(m.id)}')">${esc(t(price ? 'Aanpassen' : 'Invullen'))}</button></small>` : ''}</div>` : ''}</div><div class="kp-table kp-menu">${rows || `<p class="muted kp-none">${esc(t('Voeg de gangen toe.'))}</p>`}</div>${items.length < 3 ? '' : menusGangsHtml(m)}</section>`;
+    return `<section class="kp-section">${head}<div class="kp-figures"><div class="kp-fig"><span>${t('Kostprijs gangenmenu')}</span><b>${allIn ? '' : `<em>${t('minstens')}</em>`}${fcMoney(total)}</b></div>${price ? `<div class="kp-fig${pct > target ? ' is-over' : ''}"><span>${t('Foodcost %')}</span><b>${(allIn ? '' : '≥ ') + fcPct(pct)}</b><small><span>${esc(t('doel'))}</span> <span class="kp-n">${fcPct(target)}</span></small></div>` : ''}${price || items.length < 3 ? `<div class="kp-fig"><span>${t('Prijs zonder btw')}</span><b>${price ? fcMoney(price) : '–'}</b>${edit ? `<small><button type="button" class="btn-quiet" onclick="setCostMenuPrice('${escJs(m.id)}')">${esc(t(price ? 'Aanpassen' : 'Invullen'))}</button></small>` : ''}</div>` : ''}</div><div class="kp-table kp-menu">${rows || `<p class="muted kp-none">${esc(t('Voeg de gangen toe.'))}</p>`}</div>${items.length < 3 ? '' : menusGangsHtml(m)}</section>`;
   }
   // Kaart: per gerecht marge en verkocht; menu engineering zodra er verkoopcijfers zijn.
   const me = fcMenuEngineering(
@@ -1895,7 +1881,7 @@ function costMenuHtml(menuId) {
     .map(x => {
       const cls = me.classes[String(x.i.id)];
       const pct = x.per != null && x.sell ? fcFoodcostPct(x.per, x.sell) : null;
-      return `<div class="kp-trow"><span class="kp-name"><button type="button" class="btn-quiet" onclick="openDishEditor('${escJs(x.d.id)}')" translate="no">${esc(x.d.name)}</button><span class="kp-allergens">${allergenChips(allergenCodes(x.r), 'is-small')}</span></span><span data-label="${esc(fcT('Kostprijs'))}">${(x.c.complete ? '' : '≥ ') + fcMoney(x.per)}</span><span data-label="${esc(fcT('Verkoopprijs'))}">${x.sell ? fcMoney(x.sell) : `<span class="kp-chip">${esc(t('prijs?'))}</span>`}</span><span data-label="Foodcost">${pct != null ? (x.c.complete ? '' : '≥ ') + fcPct(pct) : '–'}</span><span data-label="${esc(fcT('Marge'))}">${x.margin != null ? fcMoney(x.margin) : '–'}</span><span data-label="${esc(fcT('Verkocht'))}"><input class="kp-sold" inputmode="numeric" value="${x.i.sold ?? ''}" placeholder="0" onchange="setCostSold('${escJs(x.i.id)}', this.value)" ${edit ? '' : 'readonly'} aria-label="${esc(t('Verkocht'))}"></span><span>${cls ? `<span class="kp-class kp-${cls}">${label[cls]}</span>` : ''}</span>${edit ? `<button type="button" class="btn-quiet" onclick="removeCostMenuItem('${escJs(x.i.id)}')" aria-label="${esc(t('Verwijderen'))}">×</button>` : '<span></span>'}</div>`;
+      return `<div class="kp-trow"><span class="kp-name"><button type="button" class="btn-quiet" onclick="openDishEditor('${escJs(x.d.id)}')" translate="no">${esc(x.d.name)}</button></span><span data-label="${esc(fcT('Kostprijs'))}">${(x.c.complete ? '' : '≥ ') + fcMoney(x.per)}</span><span data-label="${esc(fcT('Verkoopprijs'))}">${x.sell ? fcMoney(x.sell) : `<span class="kp-chip">${esc(t('prijs?'))}</span>`}</span><span data-label="Foodcost">${pct != null ? (x.c.complete ? '' : '≥ ') + fcPct(pct) : '–'}</span><span data-label="${esc(fcT('Marge'))}">${x.margin != null ? fcMoney(x.margin) : '–'}</span><span data-label="${esc(fcT('Verkocht'))}"><input class="kp-sold" inputmode="numeric" value="${x.i.sold ?? ''}" placeholder="0" onchange="setCostSold('${escJs(x.i.id)}', this.value)" ${edit ? '' : 'readonly'} aria-label="${esc(t('Verkocht'))}"></span><span>${cls ? `<span class="kp-class kp-${cls}">${label[cls]}</span>` : ''}</span>${edit ? `<button type="button" class="btn-quiet" onclick="removeCostMenuItem('${escJs(x.i.id)}')" aria-label="${esc(t('Verwijderen'))}">×</button>` : '<span></span>'}</div>`;
     })
     .join('');
   const notReady = items.filter(x => x.margin == null).length;
@@ -1928,32 +1914,13 @@ function costMenuHtml(menuId) {
     me.avgMargin != null
       ? `<div class="kp-me"><p><span>${esc(t('Menu engineering volgens Kasavana en Smith: populair is minstens 70% van een gelijk aandeel'))}</span> (<span class="kp-n">${fcPct(me.popularShare * 100)}</span> <span>${esc(t('van de verkoop'))}</span>); <span>${esc(t('winstgevend is een marge van minstens het gewogen gemiddelde'))}</span> (<span class="kp-n">${fcMoney(me.avgMargin)}</span>).</p>${notReady ? `<p class="kp-note"><span class="kp-n">${notReady}</span> ${esc(t(notReady === 1 ? 'gerecht telt nog niet mee: kostprijs niet compleet of geen verkoopprijs.' : 'gerechten tellen nog niet mee: kostprijs niet compleet of geen verkoopprijs.'))}</p>` : ''}</div>`
       : `<p class="kp-note">${esc(t('Vul per gerecht in hoe vaak het verkocht is (bijvoorbeeld uit je kassa over een maand). Dan deelt Savour je kaart in: Stars, Plowhorses, Puzzles en Dogs.'))}</p>`;
-  return `${back}<section class="kp-section">${head}${summary}<div class="kp-table kp-menu kp-card"><div class="kp-thead"><span>${t('Gerecht')}</span><span>${t('Kostprijs')}</span><span>${t('Verkoopprijs')}</span><span>Foodcost</span><span>${t('Marge')}</span><span>${t('Verkocht')}</span><span></span><span></span></div>${rows || `<p class="muted kp-none">${esc(t('Voeg gerechten toe.'))}</p>`}</div>${items.length ? matrix + meText : ''}</section>`;
+  return `<section class="kp-section">${head}${summary}<div class="kp-table kp-menu kp-card"><div class="kp-thead"><span>${t('Gerecht')}</span><span>${t('Kostprijs')}</span><span>${t('Verkoopprijs')}</span><span>Foodcost</span><span>${t('Marge')}</span><span>${t('Verkocht')}</span><span></span><span></span></div>${rows || `<p class="muted kp-none">${esc(t('Voeg gerechten toe.'))}</p>`}</div>${items.length ? matrix + meText : ''}</section>`;
 }
 
-async function addCostMenuItem(menuId) {
-  if (!costCanEdit()) return costProNotice();
-  const inMenu = new Set(
-    costData.menuItems.filter(i => String(i.menu_id) === String(menuId)).map(i => String(i.dish_id))
-  );
-  const choices = costData.dishes
-    .filter(d => !d.archived && !inMenu.has(d.id))
-    .map(d => ({ value: d.id, label: d.name }));
-  if (!choices.length) {
-    toast(t('Maak eerst een gerecht: een bord uit je recepten en ingrediënten.'));
-    costTab = 'dishes';
-    costMenuOpen = null;
-    renderFoodcost();
-    return;
-  }
-  const id = await askChoice(t('Welk gerecht?'), choices);
-  if (id == null) return;
-  if (await menusPutDish(menuId, id)) renderFoodcost();
-}
 async function removeCostMenuItem(id) {
   if (!(await costDelete('cost_menu_items', id))) return;
   costData.menuItems = costData.menuItems.filter(i => String(i.id) !== String(id));
-  renderFoodcost();
+  costRefresh();
 }
 async function setCostSold(id, value) {
   if (!costCanEdit()) return costProNotice();
@@ -1964,7 +1931,7 @@ async function setCostSold(id, value) {
   const saved = await costWrite('cost_menu_items', { sold: n }, { id: demoMode ? null : id });
   if (!saved) return;
   item.sold = n;
-  renderFoodcost();
+  costRefresh();
 }
 async function setCostMenuPrice(id) {
   const m = costData.menus.find(x => String(x.id) === String(id));
@@ -1976,7 +1943,7 @@ async function setCostMenuPrice(id) {
   const saved = await costWrite('cost_menus', { price: n }, { id: demoMode ? null : id });
   if (!saved) return;
   m.price = n;
-  renderFoodcost();
+  costRefresh();
 }
 async function editCostMenu(id) {
   const m = costData.menus.find(x => String(x.id) === String(id));
@@ -2006,7 +1973,7 @@ async function editCostMenu(id) {
   const saved = await costWrite('cost_menus', changes, { id: demoMode ? null : id });
   if (!saved) return;
   Object.assign(m, changes);
-  if (changes.archived) costMenuOpen = menusOpenId = null;
+  if (changes.archived) menusOpenId = null;
   costRefresh();
 }
 

@@ -41,19 +41,29 @@ const TOURS = {
         text: 'Tik op een recept om het te openen: kookmodus, omrekenen, printen en delen. Met het sterretje zet je het bij je favorieten.'
       },
       {
-        el: ['#appNav > .app-nav-item:nth-child(2) > .app-nav-btn', '#mobileMenuBtn'],
+        el: ['#appNav > [data-nav-group="recipes"] > .app-nav-btn', '#mobileMenuBtn'],
         title: 'Mappen',
-        text: 'Orden recepten in mappen per partie, menu of seizoen. Een recept kan in meer mappen staan.'
+        text: 'Onder Recepten staan ook je mappen: orden recepten per partie, menu of seizoen. Een recept kan in meer mappen staan.'
       },
       {
-        el: ['#appNav > .app-nav-item:nth-child(3) > .app-nav-btn', '#mobileMenuBtn'],
+        el: ['#appNav > [data-nav-group="menus"] > .app-nav-btn', '.mobile-bottom-nav button[onclick*="menus"]'],
+        title: 'Menu’s',
+        text: 'Zet je gerechten in een menu of kaart. Daar zie je ook de kostprijs, de MEP en de allergenen.'
+      },
+      {
+        el: ['#appNav > [data-nav-group="mep"] > .app-nav-btn', '.mobile-bottom-nav button[onclick*="mep"]'],
+        title: 'MEP',
+        text: 'Per post een lijst met alles wat vandaag klaar moet staan. Iedereen vinkt af op de eigen telefoon.'
+      },
+      {
+        el: ['#appNav > [data-nav-group="foodcost"] > .app-nav-btn'],
+        title: 'Foodcost',
+        text: 'Reken uit wat een gerecht kost en wat je eraan overhoudt.'
+      },
+      {
+        el: ['#appNav > [data-nav-group="teams"] > .app-nav-btn', '#mobileMenuBtn'],
         title: 'Keukenteams',
         text: 'Deel een receptenboek met je brigade. Iedereen kookt van dezelfde versie, op de eigen telefoon.'
-      },
-      {
-        el: ['#appNav > .app-nav-item:nth-child(4) > .app-nav-btn', '#mobileMenuBtn'],
-        title: 'Tools',
-        text: 'MEP-lijsten per post, allergenen per recept en de foodcost van je gerechten.'
       },
       {
         el: ['#appNavMine', '#appShell .topbar .profile'],
@@ -177,6 +187,25 @@ const TOURS = {
         el: '#shared .kt-tool[onclick*="instellingen"]',
         title: 'Instellingen',
         text: 'Naam, foto en categorieën van het team.'
+      }
+    ]
+  },
+  menus: {
+    view: 'menus',
+    steps: [
+      {
+        title: 'Menu’s',
+        text: 'Hier staan je gangenmenu’s en je à la carte kaart, per gerecht uitgewerkt met je eigen recepten.'
+      },
+      {
+        el: '#menusBody .btn.gold',
+        title: 'Menu maken',
+        text: 'Kies een gangenmenu of een à la carte kaart en voeg je gerechten toe.'
+      },
+      {
+        el: '#menusBody .mn-tiles',
+        title: 'Open een menu',
+        text: 'In een menu zie je bovenin vier tabbladen: de kaart, de kostprijs, de MEP en de allergenen. Alles over één menu op één plek.'
       }
     ]
   },

@@ -626,6 +626,23 @@
     transform: none;
     transition-delay: 0s;
   }
+  /* Recepten: links de recepten, rechts de mappen. */
+  .app-nav-drop.is-wide {
+    max-width: min(640px, calc(100vw - 40px));
+  }
+  .app-drop-cols {
+    display: grid;
+    grid-template-columns: minmax(230px, 1fr) minmax(230px, 1fr);
+  }
+  .app-drop-cols > div + div {
+    margin-left: 6px;
+    padding-left: 6px;
+    border-left: 1px solid var(--sv-line);
+  }
+  .app-drop-cols ul {
+    max-height: calc(100vh - 180px);
+    overflow-y: auto;
+  }
   .app-nav-drop ul {
     list-style: none;
     margin: 0;
