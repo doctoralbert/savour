@@ -6,6 +6,7 @@
 let menusOpenId = null;
 let menusTab = 'card'; // tabblad van het open menu: card, cost, mep of allergens
 let menusDishOpen = null; // het gerecht dat op de menukaart openstaat om te bewerken
+let menusShowArchive = false; // archief onder de menu's open of dicht
 
 function renderMenus() {
   const host = $('menusBody');
@@ -35,14 +36,19 @@ function menusListHtml() {
   const edit = costCanEdit();
   const menus = costData.menus.filter(m => !m.archived);
   const head = `<div class="section-head photo-band"><div><h2 class="has-help">${esc(t('Menu’s'))}<button type="button" class="help-btn" onclick="openHelp('menus')" aria-label="${esc(t('Uitleg'))}" title="${esc(t('Uitleg'))}">i</button></h2><p class="muted">${esc(t('Je gangenmenu’s en je kaart, per gerecht uitgewerkt. Daaruit maak je je mep-lijsten en je foodcost.'))}</p></div>${edit && menus.length ? `<button type="button" class="btn gold" onclick="menusNewMenu()">${icon('plus')}<span>${esc(t('Menu maken'))}</span></button>` : ''}</div>`;
-  if (menus.length) return head + menusTilesHtml(menus, 'menusOpen');
+  // Archief: gearchiveerde menu's blijven bewaard en zijn hier terug te zetten (Menu aanpassen → Terugzetten).
+  const old = costData.menus.filter(m => m.archived);
+  const archive = old.length
+    ? `<details class="mn-archive"${menusShowArchive ? ' open' : ''} ontoggle="menusShowArchive=this.open"><summary>${icon('archive', { size: 16 })}<span>${esc(t('Archief'))}</span> <span class="kp-n">${old.length}</span></summary>${menusTilesHtml(old, 'menusOpen')}</details>`
+    : '';
+  if (menus.length) return head + menusTilesHtml(menus, 'menusOpen') + archive;
   // Leeg: in drie stappen wat een menu je oplevert, zodat een nieuwe klant weet waarom hij er een maakt.
   const how = [
     ['utensils', 'Maak een gangenmenu of een à la carte kaart.'],
     ['book', 'Zet je gerechten erop, met je eigen recepten als componenten.'],
     ['list', 'Savour maakt er mep-lijsten per partie van en rekent de kostprijs en de allergenen uit.']
   ];
-  return `${head}<div class="mn-none"><p class="mn-none-title">${esc(t('Nog geen menu’s.'))}</p><ol class="mn-how">${how.map(([ic, s]) => `<li><span class="mn-how-ic" aria-hidden="true">${icon(ic, { size: 18 })}</span><span>${esc(t(s))}</span></li>`).join('')}</ol>${edit ? `<button type="button" class="btn gold" onclick="menusNewMenu()">${icon('plus')}<span>${esc(t('Menu maken'))}</span></button>` : ''}</div>`;
+  return `${head}<div class="mn-none"><p class="mn-none-title">${esc(t('Nog geen menu’s.'))}</p><ol class="mn-how">${how.map(([ic, s]) => `<li><span class="mn-how-ic" aria-hidden="true">${icon(ic, { size: 18 })}</span><span>${esc(t(s))}</span></li>`).join('')}</ol>${edit ? `<button type="button" class="btn gold" onclick="menusNewMenu()">${icon('plus')}<span>${esc(t('Menu maken'))}</span></button>` : ''}</div>${archive}`;
 }
 
 // Elk menu als een klein menukaartje met de eerste gerechten (ook gebruikt door Foodcost → Menu's).
@@ -92,7 +98,7 @@ function menusMenuHtml(menuId) {
   const actions = `<div class="kp-head-actions">${edit ? `<button type="button" class="btn gold" onclick="menusAddDish('${mid}')">${esc(t('Gerecht toevoegen'))}</button>` : ''}${edit ? `<button type="button" class="btn" onclick="editCostMenu('${mid}')">${esc(t('Menu aanpassen'))}</button>` : ''}</div>`;
   const isCard = m.kind !== 'arrangement';
   const count = `<span class="kp-n">${dishes.length}</span> <span>${esc(t(isCard ? (dishes.length === 1 ? 'gerecht' : 'gerechten') : dishes.length === 1 ? 'gang' : 'gangen'))}</span>`;
-  const top = `${back}<div class="section-head photo-band mn-band"><div><div class="eyebrow">${esc(t(isCard ? 'À la carte' : 'Gangenmenu'))}</div><h2 translate="no">${esc(m.name)}</h2><p class="muted">${menusSumHtml(m, dishes, count)}</p></div>${actions}</div><div class="kp-tabs mn-tabs" role="tablist">${tabs.map(([id, label]) => `<button type="button" role="tab" aria-selected="${menusTab === id}" class="${menusTab === id ? 'is-on' : ''}" onclick="menusSetTab('${id}')">${esc(t(label))}</button>`).join('')}</div>`;
+  const top = `${back}<div class="section-head photo-band mn-band"><div><div class="eyebrow">${esc(t(isCard ? 'À la carte' : 'Gangenmenu'))}${m.archived ? ` · ${esc(t('In het archief'))}` : ''}</div><h2 translate="no">${esc(m.name)}</h2><p class="muted">${menusSumHtml(m, dishes, count)}</p></div>${actions}</div><div class="kp-tabs mn-tabs" role="tablist">${tabs.map(([id, label]) => `<button type="button" role="tab" aria-selected="${menusTab === id}" class="${menusTab === id ? 'is-on' : ''}" onclick="menusSetTab('${id}')">${esc(t(label))}</button>`).join('')}</div>`;
   if (menusTab !== 'card') {
     if (menusTab === 'cost') return `${top}<div class="mn-panel">${costMenuHtml(m)}</div>`;
     return `${top}<div class="mn-panel">${menusTab === 'mep' ? menusMepHtml(m) : menusAllergensHtml(m)}</div>`;
@@ -174,6 +180,97 @@ function menusOpenMep(listId, cardId) {
 }
 
 // ---- Tabblad Allergenen: het hele menu in één tabel ----
+// Per gerecht wat Savour weet (recipeAllergenInfo op het gerecht als recept); empty: nog geen componenten.
+function menusAllergenRows(m) {
+  return menusDishesOf(m.id).map(({ i, d }) => ({
+    d,
+    section: i.section || '',
+    info: recipeAllergenInfo(costDishAsRecipe(d)),
+    empty: !d.components.length
+  }));
+}
+
+// Een onbekende componentnaam koppelen aan een ingrediënt uit je lijst (linkIngredientToProduct in products.js);
+// de naam wordt een alias, dus het geldt daarna overal in Savour.
+async function menusLinkIngredient(dishId, key, name) {
+  const d = costDish(dishId);
+  if (!d) return;
+  if (await linkIngredientToProduct(productScopeOf(costDishAsRecipe(d)), key, name)) renderMenus();
+}
+
+// Allergenenoverzicht op één A4 liggend voor de bediening: alle 14 wettelijke allergenen als kolom (extra's alleen
+// als ze voorkomen), een vinkje waar het in zit. Nog niet compleet? Dan eerst vragen, en een vraagteken op papier,
+// nooit een leeg vakje dat op "zit er niet in" lijkt.
+async function menusPrintAllergens(menuId) {
+  const m = costData.menus.find(x => String(x.id) === String(menuId));
+  if (!m) return;
+  await ensureCentralList();
+  let rows = menusAllergenRows(m);
+  if (!rows.length) return toast(t('Voeg je eerste gerecht toe.'));
+  // Bij een kaart per kop bij elkaar, in de volgorde van de kaart (een kop komt zo maar één keer op het vel).
+  if (m.kind !== 'arrangement') {
+    const order = [...new Set(rows.map(x => x.section))];
+    rows = rows
+      .map((x, n) => ({ x, n }))
+      .sort((a, b) => order.indexOf(a.x.section) - order.indexOf(b.x.section) || a.n - b.n)
+      .map(y => y.x);
+  }
+  const open = rows.filter(x => x.empty || x.info.unknown.length);
+  if (
+    open.length &&
+    !(await askConfirm(
+      `${t('Nog niet compleet')}\n\n${t('Bij een paar gerechten weet Savour nog niet alles wat erin zit. Die krijgen een vraagteken op de print. Vul ze eerst aan, of print toch.')}\n\n${open.map(x => x.d.name).join(', ')}`,
+      { confirmLabel: t('Toch printen'), icon: 'alert' }
+    ))
+  )
+    return;
+  const brand = await fetchPrintBrand(null);
+  const codes = ALLERGENS.filter(([c, , extra]) => !extra || rows.some(x => x.info.allergens.includes(c)));
+  const full = label => translateText(label) || label;
+  const locale = { nl: 'nl-NL', en: 'en-GB', de: 'de-DE', es: 'es-ES', fr: 'fr-FR' }[currentLanguage] || 'nl-NL';
+  const date = new Date().toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });
+  let lastSection = null;
+  const body = rows
+    .map(({ d, section, info, empty }) => {
+      const unsure = empty || info.unknown.length;
+      const head =
+        m.kind !== 'arrangement' && section && section !== lastSection
+          ? `<tr class="al-sec"><th colspan="${codes.length + 1}" translate="no">${esc(section)}</th></tr>`
+          : '';
+      lastSection = section;
+      return `${head}<tr><th scope="row" translate="no">${esc(d.name)}</th>${codes
+        .map(([c]) => `<td>${info.allergens.includes(c) ? '✓' : unsure ? '?' : ''}</td>`)
+        .join('')}</tr>`;
+    })
+    .join('');
+  const sheet = `<div class="al-sheet">${brand?.logo ? `<img class="al-logo" src="${esc(brand.logo)}" alt="">` : ''}<p class="al-name" translate="no">${esc(brand?.name || '')}</p><h1>${esc(t('Allergenenoverzicht'))}</h1><p class="al-menu" translate="no">${esc(m.name)}</p><p class="al-date">${esc(t('Bijgewerkt op'))}: ${esc(date)}</p><table><thead><tr><th>${esc(t('Gerecht'))}</th>${codes.map(([, label]) => `<th><span>${esc(full(t(label)))}</span></th>`).join('')}</tr></thead><tbody>${body}</tbody></table><p class="al-foot">${esc(t('Gemaakt met Savour op basis van de ingrediënten van elk gerecht. Controleer bij twijfel het recept en de verpakking.'))}${open.length ? ` ${esc(t('? = nog niet zeker, vraag het na in de keuken.'))}` : ''}</p></div>`;
+  document.getElementById('allergenPrint')?.remove();
+  const el = document.createElement('div');
+  el.id = 'allergenPrint';
+  el.className = 'al-print';
+  el.innerHTML = sheet;
+  document.body.appendChild(el);
+  await Promise.all(
+    [...el.querySelectorAll('img')].map(img => (img.complete ? null : new Promise(r => (img.onload = img.onerror = r))))
+  );
+  const page = document.createElement('style');
+  page.id = 'allergenPrintPage';
+  page.textContent = '@page { size: A4 landscape; margin: 0; }';
+  document.head.appendChild(page);
+  document.body.classList.add('al-printing');
+  const pageTitle = document.title;
+  document.title = `${t('Allergenen')} ${m.name}`;
+  const cleanup = () => {
+    el.remove();
+    page.remove();
+    document.body.classList.remove('al-printing');
+    document.title = pageTitle;
+    window.removeEventListener('afterprint', cleanup);
+  };
+  window.addEventListener('afterprint', cleanup);
+  setTimeout(() => window.print(), 80);
+}
+
 // Zelfde regels als bij een recept (recipeAllergenInfo): wat Savour niet zeker weet krijgt een vraagteken, nooit een
 // leeg vakje dat op "zit er niet in" lijkt.
 function menusAllergensHtml(m) {
@@ -183,10 +280,7 @@ function menusAllergensHtml(m) {
     ensureCentralList().then(() => {
       if (document.querySelector('#appShell .view.active')?.id === 'menus' && menusTab === 'allergens') renderMenus();
     });
-  const rows = dishes.map(({ d }) => {
-    const r = costDishAsRecipe(d);
-    return { d, info: recipeAllergenInfo(r), empty: !d.components.length };
-  });
+  const rows = menusAllergenRows(m);
   const codes = ALLERGENS.filter(([c, , extra]) => !extra || rows.some(x => x.info.allergens.includes(c)));
   const full = label => translateText(label) || label;
   const head = codes
@@ -195,13 +289,22 @@ function menusAllergensHtml(m) {
         `<th scope="col" class="ac-col"><span class="ac-head" translate="no">${esc(full(t(label)))}</span></th>`
     )
     .join('');
+  const edit = costCanEdit();
   const body = rows
     .map(({ d, info, empty }) => {
       const unsure = empty || info.unknown.length;
-      const why = empty
-        ? t('nog geen componenten')
-        : [...new Set(info.unknown.map(u => ingredientNameOf(u.line)))].join(', ');
-      return `<tr><th scope="row"><b translate="no">${esc(d.name)}</b>${unsure ? `<small>${empty ? esc(why) : `${esc(t('nog onbekend'))}: <span translate="no">${esc(why)}</span>`}</small>` : ''}</th>${codes
+      // Elke onbekende naam is een knop: "knol gestoofd" koppelen aan Knolselderij, dan weet Savour de allergenen.
+      const seenKeys = new Set();
+      const names = info.unknown
+        .filter(u => !seenKeys.has(u.key) && seenKeys.add(u.key))
+        .map(u => {
+          const name = ingredientNameOf(u.line);
+          return edit
+            ? `<button type="button" class="mn-al-link" onclick="menusLinkIngredient('${escJs(d.id)}','${escJs(u.key)}','${escJs(name)}')" title="${esc(t('Kies wat dit is'))}" translate="no">${esc(name)}</button>`
+            : `<span translate="no">${esc(name)}</span>`;
+        })
+        .join(', ');
+      return `<tr><th scope="row"><b translate="no">${esc(d.name)}</b>${unsure ? `<small>${empty ? esc(t('nog geen componenten')) : `${esc(t('nog onbekend'))}: ${names}`}</small>` : ''}</th>${codes
         .map(
           ([c]) =>
             `<td>${info.allergens.includes(c) ? `<span class="ac-dot" aria-label="${esc(t('bevat'))}"></span>` : unsure ? `<span class="ac-maybe" aria-label="${esc(t('nog niet zeker'))}">?</span>` : ''}</td>`
@@ -210,7 +313,11 @@ function menusAllergensHtml(m) {
     })
     .join('');
   const open = rows.some(x => x.empty || x.info.unknown.length);
-  return `<section class="kp-section"><div class="kp-section-head"><h3>${esc(t('Allergenen'))}</h3></div><div class="ac-wrap"><table class="ac-table mn-allergens"><thead><tr><th></th>${head}</tr></thead><tbody>${body}</tbody></table></div><p class="ac-note">${open ? `${icon('alert', { size: 14 })}<span>${esc(t('Nog niet compleet. Bij een vraagteken weet Savour nog niet wat erin zit.'))}</span>` : esc(t('Compleet: alle ingrediënten zijn nagekeken.'))}</p></section>`;
+  const how =
+    open && edit
+      ? `<p class="muted mn-al-how">${esc(t('Schrijf je componenten zoals op de mep-lijst, bijvoorbeeld “knol gestoofd”. Klik op een onbekende naam en kies wat het is (Knolselderij): Savour onthoudt het voor al je recepten en gerechten.'))}</p>`
+      : '';
+  return `<section class="kp-section"><div class="kp-section-head"><h3>${esc(t('Allergenen'))}</h3><div class="kp-head-actions"><button type="button" class="btn btn-sm" onclick="menusPrintAllergens('${escJs(m.id)}')">${icon('print')}<span>${esc(t('Printen voor de bediening'))}</span></button></div></div>${how}<div class="ac-wrap"><table class="ac-table mn-allergens"><thead><tr><th></th>${head}</tr></thead><tbody>${body}</tbody></table></div><p class="ac-note">${open ? `${icon('alert', { size: 14 })}<span>${esc(t('Nog niet compleet. Bij een vraagteken weet Savour nog niet wat erin zit.'))}</span>` : esc(t('Compleet: alle ingrediënten zijn nagekeken.'))}</p></section>`;
 }
 
 async function menusRenameMenu(id) {

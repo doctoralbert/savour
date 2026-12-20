@@ -286,6 +286,7 @@ function showAdminTab(tab) {
   if (tab === 'keukenteams') loadAdminTeams();
   if (tab === 'import') {
     if (!adminIngredients) loadAdminIngredients();
+    loadAdminSharedPrices();
     loadAdminAi();
     loadAdminImports();
     loadAdminReader();
@@ -4955,6 +4956,105 @@ async function sendNewsletter(test) {
     $('newsStatus').textContent = error.message;
   }
   ['newsTestBtn', 'newsSendBtn'].forEach(id => ($(id).disabled = false));
+}
+
+// ---- Gedeelde prijzen nakijken (api/admin.js → shared_prices, supabase/2026-12-20-gedeelde-prijzen-controle.sql) ----
+// Een prijs die een keuken anoniem deelt, telt pas mee in de Savour-indicatie als hij hier is goedgekeurd. Per keuken
+// alleen een code, nooit wie. Ver van de richtprijs (meer dan 2× of minder dan de helft) staat in rood.
+let adminSharedPrices = null; // null = nog niet geladen, false = tabel bestaat nog niet
+let adminSharedFilter = 'open';
+
+async function loadAdminSharedPrices() {
+  const body = $('adminSharedBody');
+  if (!body) return;
+  try {
+    const { rows } = await adminApi('shared_prices');
+    adminSharedPrices = Array.isArray(rows) ? rows : false;
+  } catch (e) {
+    if (e.expired) return;
+    adminSharedPrices = false;
+  }
+  renderAdminSharedPrices();
+}
+
+// Prijs per kilo, liter of stuk (de database rekent per gram en milliliter).
+function adminSharedMoney(v, unit) {
+  if (v == null) return '–';
+  const n = Number(v) * (unit === 'g' || unit === 'ml' ? 1000 : 1);
+  return `€ ${n.toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+}
+function adminSharedUnit(unit) {
+  return { g: 'kg', ml: 'liter', stuk: 'stuk' }[unit] || unit;
+}
+// Hoe ver van de richtprijs: 1 = gelijk. null zonder richtprijs.
+function adminSharedRatio(x) {
+  return x.base > 0 ? Number(x.per_unit) / Number(x.base) : null;
+}
+
+function renderAdminSharedPrices() {
+  const body = $('adminSharedBody');
+  if (!body) return;
+  const all = adminSharedPrices || [];
+  const open = all.filter(x => x.status === 'nieuw' || x.status === 'veranderd');
+  if ($('adminSharedCount')) $('adminSharedCount').textContent = adminSharedPrices ? `${open.length} na te kijken` : '';
+  const tabs = $('adminSharedTabs');
+  if (tabs)
+    tabs.innerHTML = [
+      ['open', 'Na te kijken', open.length],
+      ['goed', 'Goedgekeurd', all.filter(x => x.status === 'goed').length],
+      ['afgekeurd', 'Afgekeurd', all.filter(x => x.status === 'afgekeurd').length]
+    ]
+      .map(
+        ([id, label, n]) =>
+          `<button type="button" class="${id === adminSharedFilter ? 'on' : ''}" onclick="adminSharedFilter='${id}';renderAdminSharedPrices()">${label}${n ? ` <span class="admin-tab-count">${n}</span>` : ''}</button>`
+      )
+      .join('');
+  const near = open.filter(x => {
+    const r = adminSharedRatio(x);
+    return r != null && r >= 0.67 && r <= 1.5;
+  });
+  window.adminSharedNear = near.map(x => x.ref);
+  const bulk = $('adminSharedBulk');
+  if (bulk)
+    bulk.innerHTML =
+      adminSharedFilter === 'open' && near.length
+        ? `<p><b>${near.length}</b> ${near.length === 1 ? 'prijs ligt' : 'prijzen liggen'} dicht bij de richtprijs (tussen −33% en +50%).</p><button class="admin-refresh" onclick="adminCheckSharedPrices(window.adminSharedNear, 'goed')">Die allemaal goedkeuren</button>`
+        : '';
+  if (adminSharedPrices === false) {
+    body.innerHTML =
+      '<tr><td colspan="6">Nog niet beschikbaar: draai eerst supabase/2026-12-20-gedeelde-prijzen-controle.sql.</td></tr>';
+    return;
+  }
+  if (!adminSharedPrices) {
+    body.innerHTML = '<tr><td colspan="6">Laden…</td></tr>';
+    return;
+  }
+  const shown = adminSharedFilter === 'open' ? open : all.filter(x => x.status === adminSharedFilter);
+  if (!shown.length) {
+    body.innerHTML = `<tr><td colspan="6">${adminSharedFilter === 'open' ? 'Niets na te kijken. Zodra een keuken zijn prijzen deelt, staan ze hier.' : 'Nog niets.'}</td></tr>`;
+    return;
+  }
+  const label = { nieuw: 'Nieuw', veranderd: 'Veranderd', goed: 'Goedgekeurd', afgekeurd: 'Afgekeurd' };
+  body.innerHTML = shown
+    .slice(0, 300)
+    .map(x => {
+      const r = adminSharedRatio(x);
+      const far = r != null && (r > 2 || r < 0.5);
+      const diff = r == null ? 'geen richtprijs' : `${r >= 1 ? '+' : '−'}${Math.round(Math.abs(r - 1) * 100)}%`;
+      const ref = escJs(x.ref);
+      return `<tr><td><b translate="no">${adminEscape(capitalizeFirst(x.key))}</b><br><small>keuken ${adminEscape(x.kitchen)} · ${adminEscape(String(x.newest || ''))}${x.status === 'veranderd' ? ` · was ${adminSharedMoney(x.approved, x.unit)}` : ''}</small></td><td>${adminSharedMoney(x.per_unit, x.unit)} <small>per ${adminSharedUnit(x.unit)}</small></td><td>${adminSharedMoney(x.base, x.unit)}</td><td${far ? ' style="color:#c0392b;font-weight:700"' : ''}>${diff}</td><td>${label[x.status] || adminEscape(x.status)}</td><td><div class="admin-actions">${x.status !== 'goed' ? `<button class="admin-ghost is-primary" onclick="adminCheckSharedPrices(['${ref}'], 'goed')">Goed</button>` : ''}${x.status !== 'afgekeurd' ? `<button class="admin-ghost" onclick="adminCheckSharedPrices(['${ref}'], 'afgekeurd')">Afkeuren</button>` : ''}</div></td></tr>`;
+    })
+    .join('');
+}
+
+async function adminCheckSharedPrices(refs, status) {
+  try {
+    await adminApi('shared_price_check', { refs, status });
+  } catch (e) {
+    if (!e.expired) toast('Opslaan lukte niet: ' + e.message);
+    return;
+  }
+  await loadAdminSharedPrices();
 }
 
 // ---- Ingrediëntenlijst: nieuwe namen uit recepten goedkeuren (api/admin.js → ingredient_candidates) ----

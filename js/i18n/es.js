@@ -2,6 +2,19 @@
 window.SAVOUR_I18N = window.SAVOUR_I18N || {};
 window.SAVOUR_I18N.es = {
   strings: {
+    "In het archief": "Archivado",
+    "nog leeg": "aún vacía",
+    "Mijn lijst": "Mi lista",
+    "Printen voor de bediening": "Imprimir para la sala",
+    "Bij een paar gerechten weet Savour nog niet alles wat erin zit. Die krijgen een vraagteken op de print. Vul ze eerst aan, of print toch.": "En algunos platos Savour aún no sabe todo lo que llevan. Salen con un signo de interrogación en la impresión. Complétalos primero o imprime de todos modos.",
+    "Toch printen": "Imprimir de todos modos",
+    "Allergenenoverzicht": "Resumen de alérgenos",
+    "Bijgewerkt op": "Actualizado el",
+    "Gemaakt met Savour op basis van de ingrediënten van elk gerecht. Controleer bij twijfel het recept en de verpakking.": "Hecho con Savour a partir de los ingredientes de cada plato. En caso de duda, revisa la receta y el envase.",
+    "? = nog niet zeker, vraag het na in de keuken.": "? = aún no es seguro, pregunta en cocina.",
+    "Kies wat dit is": "Elige qué es",
+    "Schrijf je componenten zoals op de mep-lijst, bijvoorbeeld “knol gestoofd”. Klik op een onbekende naam en kies wat het is (Knolselderij): Savour onthoudt het voor al je recepten en gerechten.": "Escribe tus componentes como en la lista de mise en place, por ejemplo “apionabo guisado”. Haz clic en un nombre desconocido y elige qué es (Apionabo): Savour lo recuerda para todas tus recetas y platos.",
+    "Savour kijkt elke gedeelde prijs eerst na en gebruikt hem alleen samen met die van minstens 4 andere keukens, als mediaan. Je naam, leveranciers en losse prijzen worden nooit getoond. Zet je dit uit, dan telt je volgende berekening niet meer mee.": "Savour revisa primero cada precio compartido y solo lo usa junto con los de al menos otras 4 cocinas, como mediana. Tu nombre, tus proveedores y los precios sueltos nunca se muestran. Si lo desactivas, tu próximo cálculo ya no cuenta.",
     "Zo werkt foodcost": "Así funciona el escandallo",
     "Wat je hier doet": "Qué haces aquí",
     "Je ziet wat een recept of gerecht kost, wat je ervoor moet vragen en wat je eraan overhoudt. Alle bedragen zijn zonder btw. Jouw prijzen ziet alleen jij, ook in een keukenteam.": "Ves lo que cuesta una receta o un plato, cuánto cobrar y cuánto te queda. Todos los importes son sin IVA. Solo tú ves tus precios, también en un equipo de cocina.",

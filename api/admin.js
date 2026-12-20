@@ -2838,6 +2838,17 @@ export default async function handler(req, res) {
     if (action === 'ingredient_candidates') return res.status(200).json(await ingredientCandidates());
     if (action === 'ingredient_decide') return res.status(200).json(await decideIngredients(req.body?.items));
     if (action === 'ingredient_undo') return res.status(200).json(await undoIngredient(req.body?.id));
+    // Gedeelde inkoopprijzen nakijken voordat ze meetellen in de Savour-indicatie
+    // (supabase/2026-12-20-gedeelde-prijzen-controle.sql). Nooit wie: alleen een anonieme keukencode.
+    if (action === 'shared_prices')
+      return res.status(200).json({ rows: await rpc('savour_cost_shared_list', {}).catch(() => null) });
+    if (action === 'shared_price_check')
+      return res.status(200).json({
+        ok: await rpc('savour_cost_shared_check', {
+          _refs: (Array.isArray(req.body?.refs) ? req.body.refs : [req.body?.ref]).map(String).slice(0, 500),
+          _status: req.body?.status === 'afgekeurd' ? 'afgekeurd' : 'goed'
+        })
+      });
     if (action === 'activity') return res.status(200).json(await activity());
     if (action === 'kitchen_teams') return res.status(200).json(await kitchenTeams());
     if (action === 'delete_team' && req.body?.map_id)

@@ -2,6 +2,19 @@
 window.SAVOUR_I18N = window.SAVOUR_I18N || {};
 window.SAVOUR_I18N.fr = {
   strings: {
+    "In het archief": "Archivé",
+    "nog leeg": "encore vide",
+    "Mijn lijst": "Ma liste",
+    "Printen voor de bediening": "Imprimer pour la salle",
+    "Bij een paar gerechten weet Savour nog niet alles wat erin zit. Die krijgen een vraagteken op de print. Vul ze eerst aan, of print toch.": "Pour quelques plats, Savour ne sait pas encore tout ce qu’ils contiennent. Ils auront un point d’interrogation à l’impression. Complète-les d’abord, ou imprime quand même.",
+    "Toch printen": "Imprimer quand même",
+    "Allergenenoverzicht": "Synthèse des allergènes",
+    "Bijgewerkt op": "Mis à jour le",
+    "Gemaakt met Savour op basis van de ingrediënten van elk gerecht. Controleer bij twijfel het recept en de verpakking.": "Réalisé avec Savour à partir des ingrédients de chaque plat. En cas de doute, vérifie la recette et l’emballage.",
+    "? = nog niet zeker, vraag het na in de keuken.": "? = pas encore sûr, demande en cuisine.",
+    "Kies wat dit is": "Choisis ce que c’est",
+    "Schrijf je componenten zoals op de mep-lijst, bijvoorbeeld “knol gestoofd”. Klik op een onbekende naam en kies wat het is (Knolselderij): Savour onthoudt het voor al je recepten en gerechten.": "Écris tes éléments comme sur la liste de mise en place, par exemple « céleri braisé ». Clique sur un nom inconnu et choisis ce que c’est (Céleri-rave) : Savour s’en souvient pour toutes tes recettes et tous tes plats.",
+    "Savour kijkt elke gedeelde prijs eerst na en gebruikt hem alleen samen met die van minstens 4 andere keukens, als mediaan. Je naam, leveranciers en losse prijzen worden nooit getoond. Zet je dit uit, dan telt je volgende berekening niet meer mee.": "Savour vérifie d’abord chaque prix partagé et ne l’utilise qu’avec ceux d’au moins 4 autres cuisines, en médiane. Ton nom, tes fournisseurs et les prix individuels ne sont jamais affichés. Si tu désactives ceci, ton prochain calcul ne compte plus.",
     "Zo werkt foodcost": "Comment fonctionne le coût matière",
     "Wat je hier doet": "Ce que tu fais ici",
     "Je ziet wat een recept of gerecht kost, wat je ervoor moet vragen en wat je eraan overhoudt. Alle bedragen zijn zonder btw. Jouw prijzen ziet alleen jij, ook in een keukenteam.": "Tu vois ce que coûte une recette ou un plat, combien le vendre et ce qu’il te rapporte. Tous les montants sont hors TVA. Toi seul vois tes prix, même dans une équipe de cuisine.",
