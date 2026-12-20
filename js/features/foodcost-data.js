@@ -108,7 +108,7 @@ async function loadFoodcost(uid) {
         .order('created_at', { ascending: false })
         .limit(20),
       costSelectAll(() => q('cost_dishes').order('name').order('id')),
-      supabaseClient.rpc('savour_cost_indications')
+      costSelectAll(() => supabaseClient.rpc('savour_cost_indications').order('key').order('unit'))
     ]);
   if (products.error) {
     // Tabel bestaat nog niet: de SQL is nog niet uitgevoerd. Niets tonen dat niet kan werken.
@@ -142,7 +142,8 @@ function costProductFromRow(row) {
   };
 }
 
-// Rijen uit savour_cost_indications() (of de demo) per sleutel.
+// Rijen uit savour_cost_indications() (of de demo) per sleutel. kitchens 0: een richtprijs van Savour
+// (tools/richtprijzen.mjs), anders de mediaan van zoveel keukens.
 function costSetIndications(d, rows) {
   d.indications = new Map();
   rows.forEach(row => {
@@ -859,14 +860,14 @@ const DEMO_DISHES = [
 // Prijzen voor de losse ingrediënten van de demogerechten (per kg, opbrengst na schoonmaken).
 const DEMO_DISH_PRODUCTS = { cod: [22, 95], duck: [19, 100] };
 
-// Savour-indicaties in de demo: zelfbedachte medianen, zodat je ziet hoe het werkt bij ingrediënten zonder eigen
-// prijs. [recept, regelnummer, eenheid, prijs per eenheid, aantal keukens]. De sleutel komt uit de regel (elke taal).
+// Savour-indicaties in de demo: richtprijzen (tools/richtprijzen.mjs), zodat je ziet hoe het werkt bij ingrediënten zonder eigen
+// prijs. [recept, regelnummer, eenheid, prijs per eenheid]. De sleutel komt uit de regel (elke taal).
 const DEMO_INDICATIONS = [
-  ['gazpacho', 6, 'ml', 0.0089, 14],
-  ['brioche', 0, 'g', 0.0011, 23],
-  ['brioche', 3, 'g', 0.0062, 8],
-  ['bloemkool', 0, 'stuk', 1.85, 11],
-  ['gravlax', 0, 'g', 0.0245, 9]
+  ['gazpacho', 6, 'ml', 0.0072],
+  ['brioche', 0, 'g', 0.0015],
+  ['brioche', 3, 'g', 0.0064],
+  ['bloemkool', 0, 'stuk', 2.5],
+  ['gravlax', 0, 'g', 0.018]
 ];
 
 function fillDemoFoodcost(d) {
@@ -972,11 +973,11 @@ function fillDemoFoodcost(d) {
   d.indicationsReady = true;
   costSetIndications(
     d,
-    DEMO_INDICATIONS.map(([k, i, unit, per_unit, kitchens]) => ({
+    DEMO_INDICATIONS.map(([k, i, unit, per_unit]) => ({
       key: ingredientKey(line(k, i)),
       unit,
       per_unit,
-      kitchens,
+      kitchens: 0,
       newest: new Date().toISOString().slice(0, 10)
     }))
   );

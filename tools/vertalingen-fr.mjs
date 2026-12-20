@@ -189,6 +189,15 @@ export const stringsFr = {
     'Pour chaque nombre de services, cochez les plats inclus et indiquez le prix. Savour calcule le coût.',
   Gekozen: 'Choisis',
   'Prijs met btw': 'Prix TTC',
+  'regel rust op een Savour-indicatie: een gemiddelde horecaprijs, niet je eigen inkoopprijs.':
+    'ligne repose sur une estimation Savour : un prix moyen professionnel, pas votre propre prix d’achat.',
+  'regels rusten op een Savour-indicatie: een gemiddelde horecaprijs, niet je eigen inkoopprijs.':
+    'lignes reposent sur une estimation Savour : un prix moyen professionnel, pas votre propre prix d’achat.',
+  'richtprijs van Savour': 'prix indicatif de Savour',
+  'Je hebt hier zelf nog geen prijs voor. Savour rekent daarom met een gemiddelde horecaprijs. Vul je eigen inkoopprijs in voor een exacte kostprijs.':
+    'Vous n’avez pas encore de prix pour cela. Savour calcule donc avec un prix moyen professionnel. Indiquez votre propre prix d’achat pour un coût exact.',
+  'Voor ingrediënten waar je zelf nog geen prijs voor hebt, rekent Savour met een richtprijs: een afgeronde horecaprijs zonder btw. Delen minstens 5 keukens hun prijs anoniem, dan gebruikt Savour de mediaan daarvan. Niemand ziet ooit jouw prijzen of wie wat betaalt.':
+    'Pour les ingrédients dont vous n’avez pas encore le prix, Savour calcule avec un prix indicatif : un prix professionnel arrondi hors TVA. Si au moins 5 cuisines partagent leur prix de façon anonyme, Savour utilise leur médiane. Personne ne voit jamais vos prix ni qui paie quoi.',
   'Nog niet compleet: een onderdeel mist een prijs.': 'Pas encore complet : un élément n’a pas de prix.',
   'Verkoopprijs zonder btw': 'Prix de vente HT',
   'Verkoopprijs met btw': 'Prix de vente TTC',

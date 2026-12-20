@@ -151,7 +151,7 @@ function costLinesHtml(r, c, scaled = 1, removable = false) {
     ? `<p class="rp-allergens-open">${icon('alert', { size: 14 })}<span><span>${esc(t('Nog niet compleet'))}</span>: <b>${open}</b> <span>${esc(t(open === 1 ? 'regel' : 'regels'))}</span>. <span>${esc(t('Het totaal is daarom een ondergrens; Savour telt nooit een ontbrekende prijs als € 0.'))}</span></span></p>`
     : '';
   const indNote = c.indicated
-    ? `<p class="kp-ind-note">${icon('info', { size: 14 })}<span><span class="kp-n">${c.indicated}</span> <span>${esc(t(c.indicated === 1 ? 'regel rust op een Savour-indicatie: de mediaanprijs van keukens die hun prijzen anoniem delen, geen eigen inkoopprijs.' : 'regels rusten op een Savour-indicatie: de mediaanprijs van keukens die hun prijzen anoniem delen, geen eigen inkoopprijs.'))}</span></span></p>`
+    ? `<p class="kp-ind-note">${icon('info', { size: 14 })}<span><span class="kp-n">${c.indicated}</span> <span>${esc(t(c.indicated === 1 ? 'regel rust op een Savour-indicatie: een gemiddelde horecaprijs, niet je eigen inkoopprijs.' : 'regels rusten op een Savour-indicatie: een gemiddelde horecaprijs, niet je eigen inkoopprijs.'))}</span></span></p>`
     : '';
   return `${openNote}${indNote}<ul class="kp-lines">${c.lines
     .map(x => {
@@ -254,7 +254,7 @@ function openCostLine(recipeId, index) {
       const per = u === 'stuk' ? s.indication.per_unit : s.indication.per_unit * 1000;
       row(
         'Savour-indicatie',
-        `<span class="kp-n">${fcMoney(per)}</span> <span>${esc(t(u === 'g' ? 'per kg' : u === 'ml' ? 'per liter' : 'per stuk'))}</span> · <span>${esc(t('mediaan van'))}</span> <span class="kp-n">${s.indication.kitchens}</span> <span>${esc(t('keukens'))}</span>${s.indication.newest ? ` · <small>${esc(costDate(s.indication.newest))}</small>` : ''}`
+        `<span class="kp-n">${fcMoney(per)}</span> <span>${esc(t(u === 'g' ? 'per kg' : u === 'ml' ? 'per liter' : 'per stuk'))}</span> · ${s.indication.kitchens > 0 ? `<span>${esc(t('mediaan van'))}</span> <span class="kp-n">${s.indication.kitchens}</span> <span>${esc(t('keukens'))}</span>` : `<span>${esc(t('richtprijs van Savour'))}</span>`}${s.indication.newest ? ` · <small>${esc(costDate(s.indication.newest))}</small>` : ''}`
       );
       if (s.used != null) row('Omgerekend', fcQty(s.used, u));
     }
@@ -269,7 +269,7 @@ function openCostLine(recipeId, index) {
   if (s.water) row('Kraanwater', esc(t('kost niets')));
   if (s.seasoning) row('Zout en peper', esc(t('vast bedrag uit je instellingen')));
   const total = FC_DONE.has(x.status)
-    ? `<div class="kp-trace-total"><span>${esc(t(x.status === 'overgeslagen' ? 'Telt bewust niet mee' : x.status === 'indicatie' ? 'Indicatie voor deze regel' : 'Kosten van deze regel'))}</span><b>${x.status === 'overgeslagen' ? '' : (x.status === 'indicatie' ? '≈ ' : '') + fcMoney(x.cost)}</b></div>${x.status === 'indicatie' ? `<p class="kp-why">${esc(t('Je hebt hier zelf nog geen prijs voor. Savour gebruikt de mediaan van keukens die hun prijzen anoniem delen. Vul je eigen inkoopprijs in voor een exacte kostprijs.'))}</p>` : ''}`
+    ? `<div class="kp-trace-total"><span>${esc(t(x.status === 'overgeslagen' ? 'Telt bewust niet mee' : x.status === 'indicatie' ? 'Indicatie voor deze regel' : 'Kosten van deze regel'))}</span><b>${x.status === 'overgeslagen' ? '' : (x.status === 'indicatie' ? '≈ ' : '') + fcMoney(x.cost)}</b></div>${x.status === 'indicatie' ? `<p class="kp-why">${esc(t('Je hebt hier zelf nog geen prijs voor. Savour rekent daarom met een gemiddelde horecaprijs. Vul je eigen inkoopprijs in voor een exacte kostprijs.'))}</p>` : ''}`
     : `<div class="kp-trace-total is-open"><span>${esc(t('Nog niet compleet'))}</span><b>${esc(t(costStatusText(x)))}</b></div>`;
   const why = {
     'geen-product': 'Savour weet nog niet wat je hiervoor betaalt. Vul de prijs in zoals op je factuur.',
@@ -1801,7 +1801,7 @@ function costIndicationSettingsHtml() {
   const s = costData.settings;
   const edit = costCanEdit();
   const n = costData.indications.size;
-  return `<section class="kp-section kp-settings"><h3>${esc(t('Savour-indicatie'))}</h3><p class="muted">${esc(t('Voor ingrediënten waar je zelf nog geen prijs voor hebt: de mediaanprijs van keukens die hun prijzen anoniem delen. Alleen als minstens 5 keukens meedoen, alleen prijzen van de laatste 90 dagen. Niemand ziet ooit jouw prijzen of wie wat betaalt.'))}</p><label class="kp-check"><input type="checkbox" ${s.use_indications === false ? '' : 'checked'} onchange="setCostToggle('use_indications', this.checked)" ${edit ? '' : 'disabled'}><span><b>${esc(t('Indicaties gebruiken als ik zelf geen prijs heb'))}</b><small>${esc(t('Altijd zichtbaar als indicatie (≈). Je eigen prijs gaat altijd voor.'))} <span class="kp-n">${n}</span> <span>${esc(t('ingrediënten met een indicatie.'))}</span></small></span></label><label class="kp-check"><input type="checkbox" ${s.share_prices ? 'checked' : ''} onchange="setCostToggle('share_prices', this.checked)" ${edit ? '' : 'disabled'}><span><b>${esc(t('Mijn prijzen anoniem delen voor de Savour-indicatie'))}</b><small>${esc(t('Savour gebruikt je prijzen alleen samen met die van minstens 4 andere keukens, als mediaan. Je naam, leveranciers en losse prijzen worden nooit getoond. Zet je dit uit, dan telt je volgende berekening niet meer mee.'))}</small></span></label></section>`;
+  return `<section class="kp-section kp-settings"><h3>${esc(t('Savour-indicatie'))}</h3><p class="muted">${esc(t('Voor ingrediënten waar je zelf nog geen prijs voor hebt, rekent Savour met een richtprijs: een afgeronde horecaprijs zonder btw. Delen minstens 5 keukens hun prijs anoniem, dan gebruikt Savour de mediaan daarvan. Niemand ziet ooit jouw prijzen of wie wat betaalt.'))}</p><label class="kp-check"><input type="checkbox" ${s.use_indications === false ? '' : 'checked'} onchange="setCostToggle('use_indications', this.checked)" ${edit ? '' : 'disabled'}><span><b>${esc(t('Indicaties gebruiken als ik zelf geen prijs heb'))}</b><small>${esc(t('Altijd zichtbaar als indicatie (≈). Je eigen prijs gaat altijd voor.'))} <span class="kp-n">${n}</span> <span>${esc(t('ingrediënten met een indicatie.'))}</span></small></span></label><label class="kp-check"><input type="checkbox" ${s.share_prices ? 'checked' : ''} onchange="setCostToggle('share_prices', this.checked)" ${edit ? '' : 'disabled'}><span><b>${esc(t('Mijn prijzen anoniem delen voor de Savour-indicatie'))}</b><small>${esc(t('Savour gebruikt je prijzen alleen samen met die van minstens 4 andere keukens, als mediaan. Je naam, leveranciers en losse prijzen worden nooit getoond. Zet je dit uit, dan telt je volgende berekening niet meer mee.'))}</small></span></label></section>`;
 }
 async function setCostToggle(field, on) {
   if (!costCanEdit()) return costProNotice();
