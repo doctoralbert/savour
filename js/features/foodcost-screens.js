@@ -860,33 +860,32 @@ function renderFoodcost() {
   }
   // Altijd beginnen bij het overzicht: de drie stappen en wat er nog openstaat. "Binnenkort" hoort bij savour.page.
   if (costTab === null || costTab === 'soon') costTab = 'overview';
+  // Vijf tabbladen, elk met één taak (2026-12-20). Oude tabbladen van een bewaarde stand of een oude link:
+  // Leveranciers staat onder Prijzen, menu's hebben hun eigen scherm (Menu's) en staan hier gebundeld bij Gerechten.
+  if (costTab === 'suppliers') costTab = 'ingredients';
+  if (costTab === 'menus') costTab = 'dishes';
   const tabs = [
     ['overview', 'Overzicht'],
     ['dishes', 'Gerechten'],
-    ['menus', 'Menu’s'],
     ['recipes', 'Recepten'],
-    ['ingredients', 'Ingrediënten'],
-    ['suppliers', 'Leveranciers'],
-    ['quick', 'Snel rekenen'],
-    ['settings', 'Instellingen']
+    ['ingredients', 'Prijzen'],
+    // Op de telefoon een tandwiel, zodat alle tabbladen in één rij passen.
+    ['settings', 'Instellingen', 'settings']
   ];
   const body =
     costTab === 'overview'
       ? costOverviewHtml()
       : costTab === 'ingredients'
-        ? costIngredientsHtml()
-        : costTab === 'suppliers'
-          ? costSuppliersHtml()
-          : costTab === 'menus'
-            ? costMenusHtml()
-            : costTab === 'settings'
-              ? costSettingsHtml()
-              : costTab === 'recipes'
-                ? costRecipesHtml()
-                : costTab === 'quick'
-                  ? costQuickHtml()
-                  : costDishesHtml();
-  host.innerHTML = `${costTabsHtml(tabs)}${body}${costLiveViewSwitchHtml(true)}`;
+        ? costIngredientsHtml() + costSuppliersHtml()
+        : costTab === 'settings'
+          ? costSettingsHtml()
+          : costTab === 'recipes'
+            ? costRecipesHtml()
+            : costTab === 'quick'
+              ? costQuickHtml()
+              : costDishesHtml();
+  // Snel rekenen hoort bij Gerechten: dat tabblad blijft oplichten.
+  host.innerHTML = `${costTabsHtml(tabs, costTab === 'quick' ? 'dishes' : costTab)}${body}${costLiveViewSwitchHtml(true)}`;
   if (costTab === 'quick') startCostQuick();
   // Na vernieuwen of Terug vanuit een recept: het gerecht of de kostprijs die open stond weer openen.
   const reopen = costReopen;
@@ -897,7 +896,7 @@ function renderFoodcost() {
 }
 
 function costTabsHtml(tabs, on = costTab) {
-  return `<div class="kp-tabs" role="tablist">${tabs.map(([id, label]) => `<button type="button" role="tab" aria-selected="${on === id}" class="${on === id ? 'is-on' : ''}" onclick="setCostTab('${id}')">${esc(t(label))}</button>`).join('')}</div>`;
+  return `<div class="kp-tabs" role="tablist">${tabs.map(([id, label, ic]) => `<button type="button" role="tab" aria-selected="${on === id}" class="${on === id ? 'is-on' : ''}${ic ? ' kp-tab-ic' : ''}" onclick="setCostTab('${id}')"${ic ? ` title="${esc(t(label))}"` : ''}>${ic ? `<span class="kp-tab-icon" aria-hidden="true">${icon(ic)}</span><span class="kp-tab-label">${esc(t(label))}</span>` : esc(t(label))}</button>`).join('')}</div>`;
 }
 
 // De versie van savour.page: twee tabbladen, geen database nodig (Snel rekenen bewaart alleen in de browser).
@@ -1196,7 +1195,7 @@ function costRecipesHtml() {
   const search = `<input class="sv-dialog-input kp-search" id="kpSearch" type="search" autocomplete="off" placeholder="${esc(fcT('Zoek een recept'))}" value="${esc(costSearch)}" oninput="setCostSearch(this.value)">`;
   const intro = started.length
     ? ''
-    : `<div class="kp-empty"><p>${esc(t('Nog geen prijzen. Begin bij Ingrediënten: daar staan de ingrediënten die het vaakst in je recepten voorkomen. Of open een recept en kies in het menu ⋯ Kostprijs.'))}</p><button type="button" class="btn gold" onclick="setCostTab('ingredients')">${esc(t('Naar ingrediënten'))}</button></div>`;
+    : `<div class="kp-empty"><p>${esc(t('Nog geen prijzen. Begin bij Prijzen: daar staan de ingrediënten die het vaakst in je recepten voorkomen. Of open een recept en kies in het menu ⋯ Kostprijs.'))}</p><button type="button" class="btn gold" onclick="setCostTab('ingredients')">${esc(t('Naar prijzen'))}</button></div>`;
   return `${intro}<div class="kp-filters">${filters.map(([id, label, n]) => `<button type="button" class="kp-filter${costFilter === id ? ' is-on' : ''}" onclick="costFilter='${id}';costShowAll=false;renderFoodcost()">${esc(t(label))} <small>${n}</small></button>`).join('')}${search}</div><div class="kp-table kp-recipes"><div class="kp-thead"><span>${t('Recept')}</span><span>${t('Per portie')}</span><span>${t('Totaal')}</span><span>${t('Opbrengst')}</span><span></span></div>${list
     .map(
       x =>
@@ -1210,7 +1209,7 @@ function costRecipesHtml() {
 // ---- Snel rekenen: het handmatige formulier van de website (js/foodcost-calc.js), zonder iets op te slaan in je
 // account. Handig om snel een gerecht door te rekenen dat nog niet in Savour staat. ----
 function costQuickHtml() {
-  return `<section class="kp-section"><p class="muted">${esc(t('Reken snel een gerecht door zonder recept in Savour: vul de ingrediënten met hun inkoopprijs in. Dit blijft alleen in deze browser staan. Voor je eigen recepten, prijslijsten en menu’s gebruik je de andere tabbladen.'))}</p><div class="kp-quick"><div class="fc-calc" translate="no"></div></div></section>`;
+  return `<section class="kp-section"><p><button type="button" class="btn-quiet kp-back" onclick="setCostTab('dishes')">← ${esc(t('Gerechten'))}</button></p><p class="muted">${esc(t('Reken snel een gerecht door zonder recept in Savour: vul de ingrediënten met hun inkoopprijs in. Dit blijft alleen in deze browser staan. Voor je eigen recepten, prijslijsten en menu’s gebruik je de andere tabbladen.'))}</p><div class="kp-quick"><div class="fc-calc" translate="no"></div></div></section>`;
 }
 function startCostQuick() {
   if (window.savourFoodcostCalc) return window.savourFoodcostCalc();
@@ -1244,7 +1243,7 @@ function setCostSearch(value) {
 function costDishesHtml() {
   const edit = costCanEdit();
   const dishes = costData.dishes.filter(d => !d.archived).map(d => ({ d, ...costOfDish(d) }));
-  const head = `<div class="kp-section-head"><h3>${esc(t('Gerechten'))} <small>${dishes.length}</small></h3>${edit ? `<div class="kp-head-actions"><button type="button" class="btn btn-sm gold" onclick="newCostDish()">${esc(t('Gerecht maken'))}</button></div>` : ''}</div><p class="muted">${esc(t('Een gerecht is een bord zoals het op de kaart staat: porties van je recepten en losse ingrediënten, met een verkoopprijs. Bijvoorbeeld 160 g kabeljauw, 1 portie beurre blanc en 1 portie bloemkoolcrème.'))}</p>`;
+  const head = `<div class="kp-section-head"><h3>${esc(t('Gerechten'))} <small>${dishes.length}</small></h3>${edit ? `<div class="kp-head-actions"><button type="button" class="btn btn-sm gold" onclick="newCostDish()">${esc(t('Gerecht maken'))}</button><button type="button" class="btn btn-sm" onclick="setCostTab('quick')">${esc(t('Snel rekenen'))}</button></div>` : ''}</div><p class="muted">${esc(t('Een gerecht is een bord zoals het op de kaart staat: porties van je recepten en losse ingrediënten, met een verkoopprijs. Bijvoorbeeld 160 g kabeljauw, 1 portie beurre blanc en 1 portie bloemkoolcrème.'))}</p>`;
   if (!dishes.length) return `<section class="kp-section">${head}</section>`;
   const row = x =>
     `<button type="button" class="kp-trow${x.over ? ' is-over' : ''}" onclick="openDishEditor('${escJs(x.d.id)}')"><span class="kp-name" translate="no">${esc(x.d.name)}</span><span data-label="${esc(fcT('Kostprijs'))}">${x.d.components.length ? (x.c.complete ? (x.c.indicated ? '≈ ' : '') : '≥ ') + fcMoney(x.c.total) : '–'}${x.c.complete || !x.d.components.length ? '' : ` <span class="kp-chip">${x.c.open} ${esc(t('open'))}</span>`}</span><span data-label="${esc(fcT('Verkoopprijs'))}">${x.sell ? fcMoney(x.sell) : '–'}</span><span data-label="${esc(fcT('Foodcost %'))}">${x.pct != null ? `${(x.c.complete ? '' : '≥ ') + fcPct(x.pct)}${x.over || x.c.complete ? ` <small class="kp-verdict${x.over ? ' is-high' : ''}">${esc(t(x.over ? 'Boven je doel' : 'Binnen je doel'))}</small>` : ''}` : '–'}</span><span data-label="${esc(fcT('Marge'))}">${x.margin != null ? fcMoney(x.margin) : '–'}</span></button>`;
@@ -1274,7 +1273,7 @@ function costDishesHtml() {
         g.m.kind === 'arrangement'
           ? `<span class="kp-group-sum"><small>${esc(t('Kostprijs'))}</small> <b>${(g.list.every(x => x.c.complete) ? '' : '≥ ') + fcMoney(g.list.reduce((sum, x) => sum + x.c.total, 0))}</b></span>`
           : '';
-      return `<div class="kp-group${open ? ' is-open' : ''}"><button type="button" class="kp-group-head" aria-expanded="${open}" onclick="toggleCostDishGroup('${escJs(g.id)}')"><svg class="kp-group-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span class="kp-group-name"><b translate="no">${esc(g.m.name)}</b><small><span>${esc(t(g.m.kind === 'arrangement' ? 'Gangenmenu' : 'À la carte'))}</span> · <span class="kp-n">${n}</span> <span>${esc(t(n === 1 ? 'gerecht' : 'gerechten'))}</span></small></span>${total}</button>${open ? `${table(g.list)}${edit ? `<div class="kp-group-foot"><button type="button" class="btn btn-sm" onclick="newCostDish('${escJs(g.id)}')">${esc(t('Gerecht toevoegen'))}</button></div>` : ''}` : ''}</div>`;
+      return `<div class="kp-group${open ? ' is-open' : ''}"><button type="button" class="kp-group-head" aria-expanded="${open}" onclick="toggleCostDishGroup('${escJs(g.id)}')"><svg class="kp-group-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span class="kp-group-name"><b translate="no">${esc(g.m.name)}</b><small><span>${esc(t(g.m.kind === 'arrangement' ? 'Gangenmenu' : 'À la carte'))}</span> · <span class="kp-n">${n}</span> <span>${esc(t(n === 1 ? 'gerecht' : 'gerechten'))}</span></small></span>${total}</button>${open ? `${table(g.list)}<div class="kp-group-foot">${edit ? `<button type="button" class="btn btn-sm" onclick="newCostDish('${escJs(g.id)}')">${esc(t('Gerecht toevoegen'))}</button>` : ''}<button type="button" class="btn-quiet" onclick="openCostMenu('${escJs(g.id)}')">${esc(t('Menu openen'))}</button></div>` : ''}</div>`;
     })
     .join(
       ''
@@ -1824,26 +1823,13 @@ async function setCostSetting(field, value) {
   if (await saveCostSettings({ [field]: n })) toast(t('Opgeslagen'));
 }
 
-// ---- Menu's en menu engineering ----
-function costMenusHtml() {
-  const edit = costCanEdit();
-  const menus = costData.menus.filter(m => !m.archived);
-  return `<section class="kp-section"><div class="kp-section-head"><h3>${esc(t('Menu’s en kaarten'))}</h3>${edit ? `<div class="kp-head-actions"><button type="button" class="btn btn-sm" onclick="newCostMenu()">${esc(t('Menu maken'))}</button></div>` : ''}</div><p class="muted">${esc(t('Een à la carte kaart: losse gerechten met hun verkoopprijs, en met je verkoopcijfers de menu engineering. Een gangenmenu: een vaste prijs voor alle gangen samen.'))}</p>${
-    menus.length ? menusTilesHtml(menus, 'openCostMenu') : `<p class="muted">${esc(t('Nog geen menu’s.'))}</p>`
-  }</section>`;
-}
-
+// ---- Menu's ----
 // Een menu staat op één plek: het scherm Menu's, met het tabblad Kostprijs (js/features/menus.js).
 function openCostMenu(id) {
   menusOpenId = String(id);
   menusDishOpen = null;
   menusTab = 'cost';
   go('menus');
-}
-
-async function newCostMenu() {
-  const saved = await menusCreate();
-  if (saved) openCostMenu(saved.id);
 }
 
 function costMenuItems(menuId) {

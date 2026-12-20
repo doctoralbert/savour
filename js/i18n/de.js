@@ -2,6 +2,10 @@
 window.SAVOUR_I18N = window.SAVOUR_I18N || {};
 window.SAVOUR_I18N.de = {
   strings: {
+    "Prijzen": "Preise",
+    "Naar prijzen": "Zu den Preisen",
+    "Nog geen prijzen. Begin bij Prijzen: daar staan de ingrediënten die het vaakst in je recepten voorkomen. Of open een recept en kies in het menu ⋯ Kostprijs.": "Noch keine Preise. Fang bei Preise an: Dort stehen die Zutaten, die am häufigsten in deinen Rezepten vorkommen. Oder öffne ein Rezept und wähle im Menü ⋯ Wareneinsatz.",
+    "Vijf tabbladen, elk met één taak. Je inkoopprijzen en leveranciers staan onder Prijzen, je menu’s bij Gerechten.": "Fünf Reiter, jeder mit einer Aufgabe. Deine Einkaufspreise und Lieferanten stehen unter Preise, deine Menüs bei Gerichte.",
     "De database is nog niet bijgewerkt. Probeer het later nog eens.": "Die Datenbank ist noch nicht aktualisiert. Versuche es später noch einmal.",
     "Werk je menu uit: de gerechten en per gerecht de componenten. Daaruit maak je je mep-lijsten per partie, en in Foodcost zie je meteen wat het kost.": "Arbeite dein Menü aus: die Gerichte und pro Gericht die Komponenten. Daraus machst du deine MEP-Listen pro Posten, und unter Wareneinsatz siehst du sofort, was es kostet.",
     "Mep-lijsten maken": "MEP-Listen erstellen",
