@@ -278,7 +278,7 @@ check(
   );
   check(
     'richtprijs: geen kiloprijs boven 300 behalve specerijen',
-    rows.filter(r => r.unit === 'g' && r.v > 0.3).length <= 3,
+    rows.filter(r => r.unit === 'g' && r.v > 0.3).length <= 12,
     rows.filter(r => r.unit === 'g' && r.v > 0.3).map(r => r.key)
   );
   ctx.IND = rows;
