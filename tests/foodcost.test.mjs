@@ -210,6 +210,43 @@ check('btw erbij', near(run('fcWithVat(10, 9)'), 10.9));
 check('btw eraf', near(run('fcWithoutVat(10.9, 9)'), 10));
 check('geen verkoopprijs', run('fcFoodcostPct(6, 0)') === null);
 
+// ---- Hoeveelheid per bord, zout en peper, opbrengst voorstellen, gangbare gewichten ----
+[
+  ['160 g patrijs', '180', '180 g patrijs'],
+  ['patrijs', '160 g', '160 g patrijs'],
+  ['1 portie Beurre blanc', '2 porties', '2 porties Beurre blanc'],
+  ['3 coquilles, gebakken', '', 'coquilles, gebakken'],
+  ['coquilles, gebakken', '3', '3 coquilles, gebakken'],
+  ['2-3 takjes tijm', '40 ml', '40 ml tijm'],
+  ['patrijs', 'veel', null]
+].forEach(([line, v, want]) => {
+  const got = run(`fcSetLineAmount(${JSON.stringify(line)}, ${JSON.stringify(v)})`);
+  check('hoeveelheid ' + line + ' → ' + v, got === want, got);
+});
+check('hoeveelheid apart', run(`fcLineParts('1 portie Beurre blanc')`).amount === '1 portie');
+['Peper en zout', 'Zout naar smaak.', 'snufje zeezout', 'salt and pepper to taste', 'Zwarte peper'].forEach(x =>
+  check('zout en peper: ' + x, run(`fcIsSeasoning(${JSON.stringify(x)})`) === true)
+);
+['zout en citroen', 'gerookt zout', 'cayennepeper', 'naar smaak', 'knoflook'].forEach(x =>
+  check('geen zout en peper: ' + x, run(`fcIsSeasoning(${JSON.stringify(x)})`) === false)
+);
+const seasoned = n =>
+  run(
+    `fcRecipeCost({ id: 'z', ingredients: ['zout naar smaak'] }, { ...world, seasoning: ${n} })`.replace('world', 'W2')
+  );
+ctx.W2 = { keyOf: x => x, recipeFor: () => null, costProductFor: () => null, priceFor: () => null };
+check('zout zonder instelling blijft open', seasoned('null').complete === false);
+check('zout met vast bedrag', seasoned('0.02').complete === true && near(seasoned('0.02').total, 0.02));
+const water = run(`fcRecipeCost({ id: 'w', ingredients: ['1 liter koud water', '1 liter kokoswater'] }, W2)`);
+check('kraanwater kost niets', water.lines[0].status === 'vast' && water.lines[1].status === 'geen-product', water);
+const sum = run(
+  `fcIngredientSum({ ingredients: ['Deel:', '1 kg suiker', '500 ml water', '2 stuks citroen', 'zout naar smaak'] }, () => null)`
+);
+check('som van de ingrediënten', sum.grams === 1500 && sum.missing.length === 1 && sum.asWater === 1, sum);
+check('gangbaar gewicht ei', run(`fcWeightHint('Eieren', 'stuk')`)?.value === 50);
+check('gangbaar gewicht teen', run(`fcWeightHint('Knoflook', 'teentjes')`)?.value === 3);
+check('geen gok bij uienpoeder', run(`fcWeightHint('Uienpoeder', 'stuk')`) === null);
+
 // ---- Menu engineering (Kasavana en Smith) ----
 const me = run(`fcMenuEngineering([
   { id: 'a', sold: 100, margin: 15 },

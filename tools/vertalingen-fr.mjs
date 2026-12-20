@@ -46,6 +46,91 @@ export const stringsFr = {
   'Hier zie je meteen de kostprijs, de verkoopprijs met en zonder btw, je foodcost en je marge. Met het slotje kies je zelf een prijs.':
     'Ici tu vois tout de suite le coût de revient, le prix de vente HT et TTC, ton food cost et ta marge. Avec le cadenas, tu choisis ton propre prix.',
   'Live berekening': 'Calcul en direct',
+  Overzicht: 'Aperçu',
+  'bijv. 160 g': 'p. ex. 160 g',
+  'Hoeveelheid per bord': 'Quantité par assiette',
+  'Begin met een getal, bijvoorbeeld 160 g, 40 ml of 1 portie.':
+    'Commence par un chiffre, par exemple 160 g, 40 ml ou 1 portion.',
+  'Naam van het onderdeel': 'Nom de l’élément',
+  'Opbrengst invullen': 'Saisir le rendement',
+  'Gangbaar gewicht overnemen': 'Reprendre le poids courant',
+  'Dit is een ingrediënt, geen recept': 'C’est un ingrédient, pas une recette',
+  'Koppel aan een recept': 'Lier à une recette',
+  'Dit ingrediënt staat ook in andere recepten. Waar geldt dit voor?':
+    'Cet ingrédient figure aussi dans d’autres recettes. À quoi cela s’applique-t-il ?',
+  'Alle recepten met dit ingrediënt': 'Toutes les recettes avec cet ingrédient',
+  'Alleen dit recept': 'Seulement cette recette',
+  'Alle ingrediënten samen:': 'Tous les ingrédients ensemble :',
+  'Niet meegeteld, want daar is geen gewicht van bekend:': 'Non compté, car le poids est inconnu :',
+  'Kook je het in, zeef je het of lekt het uit? Vul dan in wat er echt overblijft. De opbrengst komt ook in je recept te staan.':
+    'Tu le fais réduire, tu le passes ou il s’égoutte ? Saisis ce qui reste vraiment. Le rendement s’ajoute aussi à ta recette.',
+  'Hoeveel levert dit recept op? Bijvoorbeeld 2 liter, 1500 gram of 10 porties.':
+    'Combien donne cette recette ? Par exemple 2 litres, 1500 grammes ou 10 portions.',
+  'Begin met een getal, bijvoorbeeld 2 liter of 1500 gram.':
+    'Commence par un chiffre, par exemple 2 litres ou 1500 grammes.',
+  'Gewicht overgenomen. Aanpassen kan bij het product.': 'Poids repris. Tu peux le modifier dans le produit.',
+  overnemen: 'reprendre',
+  'Zet je inkoopprijzen erin': 'Ajoute tes prix d’achat',
+  'Laad de prijslijst van je leverancier in (Excel, csv of plakken), of vul losse prijzen in van je factuur.':
+    'Charge la liste de prix de ton fournisseur (Excel, csv ou copier-coller), ou saisis des prix de ta facture.',
+  'product met prijs': 'produit avec prix',
+  'producten met prijs': 'produits avec prix',
+  'Losse prijs invullen': 'Saisir un prix',
+  'Koppel je ingrediënten': 'Lie tes ingrédients',
+  'Savour zoekt bij elk ingrediënt uit je recepten het product uit je prijslijst. Jij keurt het goed.':
+    'Savour cherche pour chaque ingrédient de tes recettes le produit de ta liste de prix. Tu valides.',
+  'ingrediënt nog zonder prijs': 'ingrédient encore sans prix',
+  'ingrediënten nog zonder prijs': 'ingrédients encore sans prix',
+  'Ingrediënten koppelen': 'Lier les ingrédients',
+  'Maak je eerste gerecht': 'Crée ton premier plat',
+  'Zet je recepten en ingrediënten bij elkaar zoals op het bord. Je ziet meteen de kostprijs en wat je moet vragen.':
+    'Assemble tes recettes et ingrédients comme dans l’assiette. Tu vois tout de suite le coût et le prix à demander.',
+  'recepten compleet doorgerekend': 'recettes entièrement calculées',
+  'In drie stappen je kostprijs': 'Ton coût en trois étapes',
+  'Alles wat een kostprijs nog onvolledig maakt. Het vaakst gebruikt staat bovenaan: daar levert invullen het meeste op.':
+    'Tout ce qui rend un coût encore incomplet. Le plus utilisé en premier : c’est là que saisir aide le plus.',
+  'Niets meer te doen.': 'Plus rien à faire.',
+  'Savour weet nog niet wat je hiervoor betaalt.': 'Savour ne sait pas encore ce que tu paies pour cela.',
+  'Deze basisrecepten zitten in andere recepten, maar Savour weet niet hoeveel ze opleveren.':
+    'Ces recettes de base sont utilisées dans d’autres recettes, mais Savour ne sait pas combien elles donnent.',
+  'Het recept rekent in stuks, lepels of liters en je prijs in kilo’s (of andersom).':
+    'La recette compte en pièces, cuillères ou litres et ton prix est au kilo (ou l’inverse).',
+  'In het recept staat geen hoeveelheid bij deze regel.': 'Dans la recette, cette ligne n’a pas de quantité.',
+  Gewicht: 'Poids',
+  Hoeveelheid: 'Quantité',
+  'Zout en peper': 'Sel et poivre',
+  'regel zonder hoeveelheid. Geef alle regels met alleen zout en peper in één keer een klein vast bedrag.':
+    'ligne sans quantité. Donne en une fois un petit montant fixe à toutes les lignes avec seulement sel et poivre.',
+  'regels zonder hoeveelheid. Geef alle regels met alleen zout en peper in één keer een klein vast bedrag.':
+    'lignes sans quantité. Donne en une fois un petit montant fixe à toutes les lignes avec seulement sel et poivre.',
+  'Bedrag kiezen': 'Choisir le montant',
+  'Gewicht invullen': 'Saisir le poids',
+  Kiezen: 'Choisir',
+  'Deze regel heeft in een aantal recepten geen hoeveelheid. Je recepten veranderen niet, alleen de kostprijs.':
+    'Cette ligne n’a pas de quantité dans certaines recettes. Tes recettes ne changent pas, seulement le coût.',
+  'Eén voor één bekijken': 'Voir une par une',
+  'Overal een vast bedrag': 'Un montant fixe partout',
+  'Overal niet meetellen': 'Ne compter nulle part',
+  'Vast bedrag per recept (zonder btw), bijvoorbeeld 0,05.': 'Montant fixe par recette (HT), par exemple 0,05.',
+  'Vast bedrag per regel met alleen zout en peper, bijvoorbeeld 0,02. Geldt voor al je recepten; leeg laten: niet gebruiken.':
+    'Montant fixe par ligne avec seulement sel et poivre, par exemple 0,02. Valable pour toutes tes recettes ; vide : ne pas utiliser.',
+  'Vul een bedrag in, bijvoorbeeld 0,02.': 'Saisis un montant, par exemple 0,02.',
+  'Zout en peper zonder hoeveelheid': 'Sel et poivre sans quantité',
+  'niet gebruiken': 'ne pas utiliser',
+  'Vast bedrag per regel met alleen zout en peper, bijvoorbeeld 0,02. Leeg: die regels blijven open tot je kiest.':
+    'Montant fixe par ligne avec seulement sel et poivre, par exemple 0,02. Vide : ces lignes restent ouvertes jusqu’à ton choix.',
+  Kraanwater: 'Eau du robinet',
+  'kost niets': 'ne coûte rien',
+  'vast bedrag uit je instellingen': 'montant fixe de tes réglages',
+  'Nog niet compleet: een onderdeel mist een prijs of hoeveelheid.':
+    'Pas encore complet : un élément n’a pas de prix ou de quantité.',
+  'Onder Snel rekenen vul je de ingrediënten en hun inkoopprijs in en zie je meteen wat een portie kost.':
+    'Sous Calcul rapide, tu saisis les ingrédients et leur prix d’achat et tu vois tout de suite le coût d’une portion.',
+  'Drie stappen': 'Trois étapes',
+  'Inkoopprijzen erin, ingrediënten koppelen en je eerste gerecht maken. De stap die aan de beurt is, licht op.':
+    'Ajouter les prix d’achat, lier les ingrédients et créer ton premier plat. L’étape en cours est mise en évidence.',
+  'Hier staat alles wat nog ontbreekt voor een complete kostprijs, met een knop om het meteen in te vullen.':
+    'Voici tout ce qui manque encore pour un coût complet, avec un bouton pour le saisir tout de suite.',
   'Nog niet compleet: een onderdeel mist een prijs.': 'Pas encore complet : un élément n’a pas de prix.',
   'Verkoopprijs zonder btw': 'Prix de vente HT',
   'Verkoopprijs met btw': 'Prix de vente TTC',

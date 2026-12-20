@@ -268,7 +268,17 @@ const TOURS = {
       {
         el: '#foodcostBody .kp-tabs',
         title: 'Tabbladen',
-        text: 'Begin met Snel rekenen: vul de ingrediënten en hun inkoopprijs in en je ziet meteen wat een portie kost.'
+        text: 'Onder Snel rekenen vul je de ingrediënten en hun inkoopprijs in en zie je meteen wat een portie kost.'
+      },
+      {
+        el: '#foodcostBody .kp-steps',
+        title: 'Drie stappen',
+        text: 'Inkoopprijzen erin, ingrediënten koppelen en je eerste gerecht maken. De stap die aan de beurt is, licht op.'
+      },
+      {
+        el: '#foodcostBody .kp-todos',
+        title: 'Nog te doen',
+        text: 'Hier staat alles wat nog ontbreekt voor een complete kostprijs, met een knop om het meteen in te vullen.'
       },
       {
         el: '#foodcostBody .fc-mode',

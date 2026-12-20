@@ -68,13 +68,14 @@ function menusMenuHtml(menuId) {
         ? `<ul class="mn-parts">${d.components
             .map((c, n) => {
               const r = c.recipe_id ? findRecipe(c.recipe_id) : null;
+              const text = esc(edit ? fcLineParts(c.line).name : c.line);
               const name = r
-                ? `<button type="button" class="btn-quiet mn-recipe" onclick="openRecipe('${escJs(String(r.id))}', 'menus')" translate="no">${esc(c.line)}</button>`
-                : `<span translate="no">${esc(c.line)}</span>`;
+                ? `<button type="button" class="btn-quiet mn-recipe" onclick="openRecipe('${escJs(String(r.id))}', 'menus')" translate="no">${text}</button>`
+                : `<span class="mn-name" translate="no">${text}</span>`;
               const post = c.post
                 ? `<span translate="no">${esc(c.post)}</span>`
                 : `<span class="mn-post-none">${esc(t('partie?'))}</span>`;
-              return `<li>${name}${edit ? `<button type="button" class="mn-post${c.post ? '' : ' is-empty'}" onclick="menusSetPost('${did}', ${n})" title="${esc(t('Partie kiezen'))}">${post}</button><button type="button" class="btn-quiet mn-x" onclick="menusRemovePart('${did}', ${n})" aria-label="${esc(t('Verwijderen'))}">×</button>` : c.post ? `<span class="mn-post">${post}</span>` : ''}</li>`;
+              return `<li>${edit ? costAmountInput(d.id, n, c.line) : ''}${name}${edit ? `<button type="button" class="mn-post${c.post ? '' : ' is-empty'}" onclick="menusSetPost('${did}', ${n})" title="${esc(t('Partie kiezen'))}">${post}</button><button type="button" class="btn-quiet mn-x" onclick="menusRemovePart('${did}', ${n})" aria-label="${esc(t('Verwijderen'))}">×</button>` : c.post ? `<span class="mn-post">${post}</span>` : ''}</li>`;
             })
             .join('')}</ul>`
         : `<p class="muted mn-empty">${esc(t('Nog geen componenten. Voeg een recept toe (bijvoorbeeld 1 portie beurre blanc) of een ingrediënt (bijvoorbeeld 160 g kabeljauwfilet).'))}</p>`;

@@ -347,6 +347,7 @@ function costWorld(r) {
     priceFor: costCurrentPrice,
     indicationsFor: (key, cp) => costIndicationsFor(key, cp, scope),
     settingsFor: rr => costRecipeSettings(rr.id),
+    seasoning: costData.settings.seasoning_cost ?? null,
     // Een basisrecept dat in veel recepten zit, wordt één keer uitgerekend.
     subCost: (target, seen) => costMemo(target, () => fcRecipeCost(target, world, new Set(seen)))
   };

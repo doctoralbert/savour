@@ -30,6 +30,246 @@ export const strings = [
     'Gib jeder Komponente einen Posten (den Posten, der sie macht). Mit MEP-Listen erstellen kommt alles in eine MEP-Liste pro Posten; eine Liste mit demselben Namen ergänzt Savour.',
     'Asigna a cada componente una partida (la que lo prepara). Con Crear listas de MEP todo va a una lista de MEP por partida; Savour completa una lista con el mismo nombre.'
   ],
+  ['Overzicht', 'Overview', 'Übersicht', 'Resumen'],
+  ['bijv. 160 g', 'e.g. 160 g', 'z. B. 160 g', 'p. ej. 160 g'],
+  ['Hoeveelheid per bord', 'Quantity per plate', 'Menge pro Teller', 'Cantidad por plato'],
+  [
+    'Begin met een getal, bijvoorbeeld 160 g, 40 ml of 1 portie.',
+    'Start with a number, for example 160 g, 40 ml or 1 portion.',
+    'Beginne mit einer Zahl, zum Beispiel 160 g, 40 ml oder 1 Portion.',
+    'Empieza con un número, por ejemplo 160 g, 40 ml o 1 ración.'
+  ],
+  ['Naam van het onderdeel', 'Name of the component', 'Name des Bestandteils', 'Nombre del componente'],
+  ['Opbrengst invullen', 'Enter yield', 'Ertrag eintragen', 'Indicar rendimiento'],
+  ['Gangbaar gewicht overnemen', 'Use the usual weight', 'Übliches Gewicht übernehmen', 'Usar el peso habitual'],
+  [
+    'Dit is een ingrediënt, geen recept',
+    'This is an ingredient, not a recipe',
+    'Das ist eine Zutat, kein Rezept',
+    'Es un ingrediente, no una receta'
+  ],
+  ['Koppel aan een recept', 'Link to a recipe', 'Mit einem Rezept verknüpfen', 'Vincular a una receta'],
+  [
+    'Dit ingrediënt staat ook in andere recepten. Waar geldt dit voor?',
+    'This ingredient is also in other recipes. What does this apply to?',
+    'Diese Zutat steht auch in anderen Rezepten. Wofür gilt das?',
+    'Este ingrediente también está en otras recetas. ¿A cuáles se aplica?'
+  ],
+  [
+    'Alle recepten met dit ingrediënt',
+    'All recipes with this ingredient',
+    'Alle Rezepte mit dieser Zutat',
+    'Todas las recetas con este ingrediente'
+  ],
+  ['Alleen dit recept', 'Only this recipe', 'Nur dieses Rezept', 'Solo esta receta'],
+  ['Alle ingrediënten samen:', 'All ingredients together:', 'Alle Zutaten zusammen:', 'Todos los ingredientes juntos:'],
+  [
+    'Niet meegeteld, want daar is geen gewicht van bekend:',
+    'Not counted, because the weight is unknown:',
+    'Nicht mitgezählt, weil kein Gewicht bekannt ist:',
+    'No contado, porque no se conoce el peso:'
+  ],
+  [
+    'Kook je het in, zeef je het of lekt het uit? Vul dan in wat er echt overblijft. De opbrengst komt ook in je recept te staan.',
+    'Do you reduce, strain or drain it? Then enter what is really left. The yield is also saved in your recipe.',
+    'Kochst du es ein, passierst du es oder tropft es ab? Dann trage ein, was wirklich übrig bleibt. Der Ertrag steht danach auch in deinem Rezept.',
+    '¿Lo reduces, lo cuelas o lo escurres? Indica lo que queda de verdad. El rendimiento también se guarda en tu receta.'
+  ],
+  [
+    'Hoeveel levert dit recept op? Bijvoorbeeld 2 liter, 1500 gram of 10 porties.',
+    'How much does this recipe make? For example 2 liters, 1500 grams or 10 portions.',
+    'Wie viel ergibt dieses Rezept? Zum Beispiel 2 Liter, 1500 Gramm oder 10 Portionen.',
+    '¿Cuánto rinde esta receta? Por ejemplo 2 litros, 1500 gramos o 10 raciones.'
+  ],
+  [
+    'Begin met een getal, bijvoorbeeld 2 liter of 1500 gram.',
+    'Start with a number, for example 2 liters or 1500 grams.',
+    'Beginne mit einer Zahl, zum Beispiel 2 Liter oder 1500 Gramm.',
+    'Empieza con un número, por ejemplo 2 litros o 1500 gramos.'
+  ],
+  [
+    'Gewicht overgenomen. Aanpassen kan bij het product.',
+    'Weight added. You can change it in the product.',
+    'Gewicht übernommen. Ändern kannst du es beim Produkt.',
+    'Peso añadido. Puedes cambiarlo en el producto.'
+  ],
+  ['overnemen', 'use', 'übernehmen', 'usar'],
+  [
+    'Zet je inkoopprijzen erin',
+    'Add your purchase prices',
+    'Trage deine Einkaufspreise ein',
+    'Añade tus precios de compra'
+  ],
+  [
+    'Laad de prijslijst van je leverancier in (Excel, csv of plakken), of vul losse prijzen in van je factuur.',
+    'Load your supplier’s price list (Excel, csv or paste), or enter single prices from your invoice.',
+    'Lade die Preisliste deines Lieferanten (Excel, csv oder einfügen) oder trage einzelne Preise von deiner Rechnung ein.',
+    'Carga la lista de precios de tu proveedor (Excel, csv o pegar) o indica precios sueltos de tu factura.'
+  ],
+  ['product met prijs', 'product with a price', 'Produkt mit Preis', 'producto con precio'],
+  ['producten met prijs', 'products with a price', 'Produkte mit Preis', 'productos con precio'],
+  ['Losse prijs invullen', 'Enter a single price', 'Einzelnen Preis eintragen', 'Indicar un precio suelto'],
+  ['Koppel je ingrediënten', 'Link your ingredients', 'Verknüpfe deine Zutaten', 'Vincula tus ingredientes'],
+  [
+    'Savour zoekt bij elk ingrediënt uit je recepten het product uit je prijslijst. Jij keurt het goed.',
+    'For every ingredient in your recipes, Savour finds the product in your price list. You approve it.',
+    'Savour sucht zu jeder Zutat aus deinen Rezepten das Produkt aus deiner Preisliste. Du gibst es frei.',
+    'Savour busca para cada ingrediente de tus recetas el producto de tu lista de precios. Tú lo apruebas.'
+  ],
+  [
+    'ingrediënt nog zonder prijs',
+    'ingredient still without a price',
+    'Zutat noch ohne Preis',
+    'ingrediente aún sin precio'
+  ],
+  [
+    'ingrediënten nog zonder prijs',
+    'ingredients still without a price',
+    'Zutaten noch ohne Preis',
+    'ingredientes aún sin precio'
+  ],
+  ['Ingrediënten koppelen', 'Link ingredients', 'Zutaten verknüpfen', 'Vincular ingredientes'],
+  ['Maak je eerste gerecht', 'Make your first dish', 'Erstelle dein erstes Gericht', 'Crea tu primer plato'],
+  [
+    'Zet je recepten en ingrediënten bij elkaar zoals op het bord. Je ziet meteen de kostprijs en wat je moet vragen.',
+    'Put your recipes and ingredients together as on the plate. You see the cost right away, and what to charge.',
+    'Stelle deine Rezepte und Zutaten zusammen wie auf dem Teller. Du siehst sofort die Kosten und was du verlangen musst.',
+    'Reúne tus recetas e ingredientes como en el plato. Ves al momento el coste y cuánto debes cobrar.'
+  ],
+  [
+    'recepten compleet doorgerekend',
+    'recipes fully costed',
+    'Rezepte vollständig berechnet',
+    'recetas calculadas por completo'
+  ],
+  [
+    'In drie stappen je kostprijs',
+    'Your food cost in three steps',
+    'In drei Schritten zu deinen Kosten',
+    'Tu coste en tres pasos'
+  ],
+  [
+    'Alles wat een kostprijs nog onvolledig maakt. Het vaakst gebruikt staat bovenaan: daar levert invullen het meeste op.',
+    'Everything that still makes a cost incomplete. Most used first: filling those in helps the most.',
+    'Alles, was Kosten noch unvollständig macht. Das am häufigsten Verwendete steht oben: Dort bringt Eintragen am meisten.',
+    'Todo lo que aún deja un coste incompleto. Lo más usado va primero: rellenarlo es lo que más ayuda.'
+  ],
+  ['Niets meer te doen.', 'Nothing left to do.', 'Nichts mehr zu tun.', 'No queda nada pendiente.'],
+  [
+    'Savour weet nog niet wat je hiervoor betaalt.',
+    'Savour doesn’t know yet what you pay for this.',
+    'Savour weiß noch nicht, was du dafür bezahlst.',
+    'Savour aún no sabe cuánto pagas por esto.'
+  ],
+  [
+    'Deze basisrecepten zitten in andere recepten, maar Savour weet niet hoeveel ze opleveren.',
+    'These base recipes are used in other recipes, but Savour doesn’t know how much they make.',
+    'Diese Grundrezepte stecken in anderen Rezepten, aber Savour weiß nicht, wie viel sie ergeben.',
+    'Estas recetas base se usan en otras recetas, pero Savour no sabe cuánto rinden.'
+  ],
+  [
+    'Het recept rekent in stuks, lepels of liters en je prijs in kilo’s (of andersom).',
+    'The recipe uses pieces, spoons or liters and your price is per kilo (or the other way around).',
+    'Das Rezept rechnet in Stück, Löffeln oder Litern und dein Preis in Kilo (oder umgekehrt).',
+    'La receta usa unidades, cucharadas o litros y tu precio va por kilo (o al revés).'
+  ],
+  [
+    'In het recept staat geen hoeveelheid bij deze regel.',
+    'The recipe has no quantity on this line.',
+    'Im Rezept steht bei dieser Zeile keine Menge.',
+    'En la receta esta línea no tiene cantidad.'
+  ],
+  ['Gewicht', 'Weight', 'Gewicht', 'Peso'],
+  ['Hoeveelheid', 'Quantity', 'Menge', 'Cantidad'],
+  ['Zout en peper', 'Salt and pepper', 'Salz und Pfeffer', 'Sal y pimienta'],
+  [
+    'regel zonder hoeveelheid. Geef alle regels met alleen zout en peper in één keer een klein vast bedrag.',
+    'line without a quantity. Give all lines with only salt and pepper a small fixed amount in one go.',
+    'Zeile ohne Menge. Gib allen Zeilen nur mit Salz und Pfeffer auf einmal einen kleinen festen Betrag.',
+    'línea sin cantidad. Da de una vez un pequeño importe fijo a todas las líneas con solo sal y pimienta.'
+  ],
+  [
+    'regels zonder hoeveelheid. Geef alle regels met alleen zout en peper in één keer een klein vast bedrag.',
+    'lines without a quantity. Give all lines with only salt and pepper a small fixed amount in one go.',
+    'Zeilen ohne Menge. Gib allen Zeilen nur mit Salz und Pfeffer auf einmal einen kleinen festen Betrag.',
+    'líneas sin cantidad. Da de una vez un pequeño importe fijo a todas las líneas con solo sal y pimienta.'
+  ],
+  ['Bedrag kiezen', 'Choose amount', 'Betrag wählen', 'Elegir importe'],
+  ['Gewicht invullen', 'Enter weight', 'Gewicht eintragen', 'Indicar peso'],
+  ['Kiezen', 'Choose', 'Wählen', 'Elegir'],
+  [
+    'Deze regel heeft in een aantal recepten geen hoeveelheid. Je recepten veranderen niet, alleen de kostprijs.',
+    'This line has no quantity in some recipes. Your recipes don’t change, only the cost.',
+    'Diese Zeile hat in einigen Rezepten keine Menge. Deine Rezepte ändern sich nicht, nur die Kosten.',
+    'Esta línea no tiene cantidad en algunas recetas. Tus recetas no cambian, solo el coste.'
+  ],
+  ['Eén voor één bekijken', 'Check one by one', 'Einzeln ansehen', 'Revisar una por una'],
+  ['Overal een vast bedrag', 'A fixed amount everywhere', 'Überall ein fester Betrag', 'Un importe fijo en todas'],
+  ['Overal niet meetellen', 'Don’t count anywhere', 'Überall nicht mitzählen', 'No contar en ninguna'],
+  [
+    'Vast bedrag per recept (zonder btw), bijvoorbeeld 0,05.',
+    'Fixed amount per recipe (excl. VAT), for example 0.05.',
+    'Fester Betrag pro Rezept (ohne MwSt.), zum Beispiel 0,05.',
+    'Importe fijo por receta (sin IVA), por ejemplo 0,05.'
+  ],
+  [
+    'Vast bedrag per regel met alleen zout en peper, bijvoorbeeld 0,02. Geldt voor al je recepten; leeg laten: niet gebruiken.',
+    'Fixed amount per line with only salt and pepper, for example 0.02. Applies to all your recipes; leave empty: don’t use.',
+    'Fester Betrag pro Zeile nur mit Salz und Pfeffer, zum Beispiel 0,02. Gilt für alle deine Rezepte; leer lassen: nicht verwenden.',
+    'Importe fijo por línea con solo sal y pimienta, por ejemplo 0,02. Vale para todas tus recetas; vacío: no usar.'
+  ],
+  [
+    'Vul een bedrag in, bijvoorbeeld 0,02.',
+    'Enter an amount, for example 0.02.',
+    'Trage einen Betrag ein, zum Beispiel 0,02.',
+    'Indica un importe, por ejemplo 0,02.'
+  ],
+  [
+    'Zout en peper zonder hoeveelheid',
+    'Salt and pepper without a quantity',
+    'Salz und Pfeffer ohne Menge',
+    'Sal y pimienta sin cantidad'
+  ],
+  ['niet gebruiken', 'don’t use', 'nicht verwenden', 'no usar'],
+  [
+    'Vast bedrag per regel met alleen zout en peper, bijvoorbeeld 0,02. Leeg: die regels blijven open tot je kiest.',
+    'Fixed amount per line with only salt and pepper, for example 0.02. Empty: those lines stay open until you choose.',
+    'Fester Betrag pro Zeile nur mit Salz und Pfeffer, zum Beispiel 0,02. Leer: Diese Zeilen bleiben offen, bis du wählst.',
+    'Importe fijo por línea con solo sal y pimienta, por ejemplo 0,02. Vacío: esas líneas quedan abiertas hasta que elijas.'
+  ],
+  ['Kraanwater', 'Tap water', 'Leitungswasser', 'Agua del grifo'],
+  ['kost niets', 'costs nothing', 'kostet nichts', 'no cuesta nada'],
+  [
+    'vast bedrag uit je instellingen',
+    'fixed amount from your settings',
+    'fester Betrag aus deinen Einstellungen',
+    'importe fijo de tus ajustes'
+  ],
+  [
+    'Nog niet compleet: een onderdeel mist een prijs of hoeveelheid.',
+    'Not complete yet: a component has no price or quantity.',
+    'Noch nicht vollständig: einem Bestandteil fehlt ein Preis oder eine Menge.',
+    'Aún incompleto: a un componente le falta el precio o la cantidad.'
+  ],
+  [
+    'Onder Snel rekenen vul je de ingrediënten en hun inkoopprijs in en zie je meteen wat een portie kost.',
+    'Under Quick calculation you enter the ingredients and their purchase price and see right away what a portion costs.',
+    'Unter Schnell rechnen trägst du die Zutaten und ihren Einkaufspreis ein und siehst sofort, was eine Portion kostet.',
+    'En Cálculo rápido indicas los ingredientes y su precio de compra y ves al momento cuánto cuesta una ración.'
+  ],
+  ['Drie stappen', 'Three steps', 'Drei Schritte', 'Tres pasos'],
+  [
+    'Inkoopprijzen erin, ingrediënten koppelen en je eerste gerecht maken. De stap die aan de beurt is, licht op.',
+    'Add purchase prices, link ingredients and make your first dish. The next step is highlighted.',
+    'Einkaufspreise eintragen, Zutaten verknüpfen und dein erstes Gericht erstellen. Der nächste Schritt ist hervorgehoben.',
+    'Añade precios de compra, vincula ingredientes y crea tu primer plato. El paso que toca está resaltado.'
+  ],
+  [
+    'Hier staat alles wat nog ontbreekt voor een complete kostprijs, met een knop om het meteen in te vullen.',
+    'Here you find everything still missing for a complete cost, with a button to fill it in right away.',
+    'Hier steht alles, was für vollständige Kosten noch fehlt, mit einem Knopf, um es sofort einzutragen.',
+    'Aquí está todo lo que falta para un coste completo, con un botón para rellenarlo al momento.'
+  ],
   ['Voeg je eerste gerecht toe.', 'Add your first dish.', 'Füge dein erstes Gericht hinzu.', 'Añade tu primer plato.'],
   ['Nieuw gerecht', 'New dish', 'Neues Gericht', 'Nuevo plato'],
   [
