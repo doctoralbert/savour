@@ -16,7 +16,8 @@ function dialogElement() {
     'beforeend',
     `<div class="modal sv-dialog" id="svDialog" role="dialog" aria-modal="true" aria-labelledby="svDialogTitle">
       <form class="sv-dialog-box" novalidate>
-        <button type="button" class="sv-dialog-close" data-close aria-label="Sluiten" title="Sluiten">×</button>
+        <button type="button" class="sv-dialog-close" data-close aria-label="Sluiten" title="Sluiten">${icon('close', { size: 16 })}</button>
+        <div class="sv-dialog-badge" aria-hidden="true"></div>
         <h2 id="svDialogTitle" class="sv-dialog-title"></h2>
         <p class="sv-dialog-text"></p>
         <input class="sv-dialog-input" type="text" autocomplete="off" aria-labelledby="svDialogTitle">
@@ -59,7 +60,7 @@ function closeDialog(value) {
   el?._returnFocus?.focus?.();
 }
 
-function openDialog({ message, confirmLabel, danger, withInput, value, choices }) {
+function openDialog({ message, confirmLabel, danger, withInput, value, choices, icon: badge }) {
   // Een eventueel nog open venster eerst als 'annuleren' afsluiten.
   if (dialogResolve) closeDialog(null);
   const el = dialogElement();
@@ -71,6 +72,15 @@ function openDialog({ message, confirmLabel, danger, withInput, value, choices }
   const input = el.querySelector('.sv-dialog-input');
   input.hidden = !withInput;
   input.value = withInput ? String(value ?? '') : '';
+  // Het ronde teken boven de titel zegt wat voor vraag het is.
+  const removes = /verwijder|delete|löschen|elimin|supprim/i.test(`${title} ${confirmLabel || ''}`);
+  const notice = /^(begrepen|ok)$/i.test(confirmLabel || '');
+  const sign = badge || (danger ? (removes ? 'trash' : 'alert') : withInput ? 'edit' : notice ? 'info' : 'question');
+  el.querySelector('.sv-dialog-badge').innerHTML = icon(sign, { size: 24 });
+  el.classList.toggle('is-danger', !!danger);
+  el.classList.toggle('is-choice', !!choices);
+  el.classList.toggle('is-long', title.trim().length > 60);
+  el.classList.toggle('is-read', text.textContent.length > 170 || text.textContent.includes('\n'));
   const ok = el.querySelector('[data-ok]');
   ok.textContent = confirmLabel || '';
   ok.hidden = !!choices;
@@ -84,7 +94,13 @@ function openDialog({ message, confirmLabel, danger, withInput, value, choices }
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'sv-dialog-choice' + (c.primary ? ' is-primary' : '');
-    b.textContent = c.label;
+    const label = document.createElement('span');
+    label.textContent = c.label;
+    b.appendChild(label);
+    if (c.icon) {
+      b.classList.add('has-icon');
+      b.insertAdjacentHTML('afterbegin', `<span class="sv-dialog-choice-ic" aria-hidden="true">${icon(c.icon)}</span>`);
+    }
     if (c.hint) b.insertAdjacentHTML('beforeend', `<small>${esc(c.hint)}</small>`);
     b.addEventListener('click', () => closeDialog({ choice: c.value }));
     box.appendChild(b);
@@ -104,17 +120,17 @@ function openDialog({ message, confirmLabel, danger, withInput, value, choices }
 }
 
 // Vraagt om bevestiging. Geeft true (bevestigd) of false (geannuleerd).
-async function askConfirm(message, { confirmLabel, danger } = {}) {
+async function askConfirm(message, { confirmLabel, danger, icon: sign } = {}) {
   const destructive = /verwijder|verlaten|definitief/i.test(message);
   const label = confirmLabel || (/verlaten/i.test(message) ? 'Verlaten' : destructive ? 'Verwijderen' : 'Doorgaan');
-  const result = await openDialog({ message, confirmLabel: label, danger: danger ?? destructive });
+  const result = await openDialog({ message, confirmLabel: label, danger: danger ?? destructive, icon: sign });
   return result === true;
 }
 
-// Laat de gebruiker kiezen uit een paar opties. choices: [{ value, label, hint?, primary? }].
+// Laat de gebruiker kiezen uit een paar opties. choices: [{ value, label, hint?, primary?, icon? }] (icon: naam uit icons.js).
 // Geeft de gekozen value, of null bij annuleren.
-async function askChoice(message, choices) {
-  const result = await openDialog({ message, choices });
+async function askChoice(message, choices, { icon: sign } = {}) {
+  const result = await openDialog({ message, choices, icon: sign });
   return result && typeof result === 'object' ? result.choice : null;
 }
 

@@ -519,7 +519,7 @@ function openRecipeScale() {
   closeRecipeScale();
   document.body.insertAdjacentHTML(
     'beforeend',
-    `<div class="modal sv-dialog open" id="scaleDialog" role="dialog" aria-modal="true" aria-labelledby="scaleDialogTitle"><form class="sv-dialog-box rp-scale-box" novalidate><h2 id="scaleDialogTitle" class="sv-dialog-title">Omrekenen</h2><label class="rp-scale-field"><span>Factor</span><input name="factor" inputmode="decimal" autocomplete="off" placeholder="2,5"></label>${
+    `<div class="modal sv-dialog open" id="scaleDialog" role="dialog" aria-modal="true" aria-labelledby="scaleDialogTitle"><form class="sv-dialog-box rp-scale-box" novalidate>${modalCloseHtml()}<h2 id="scaleDialogTitle" class="sv-dialog-title">Omrekenen</h2><label class="rp-scale-field"><span>Factor</span><input name="factor" inputmode="decimal" autocomplete="off" placeholder="2,5"></label>${
       base
         ? `<label class="rp-scale-field"><span>Opbrengst</span><input name="yield" inputmode="decimal" autocomplete="off" placeholder="${esc(formatNumber(base.value))}"><small translate="no">${esc(base.unit)}</small></label>`
         : ''
@@ -545,7 +545,7 @@ function openRecipeScale() {
       return toast('Dit kon niet worden omgerekend. Controleer wat je hebt ingevuld.');
     chooseRecipeFactor(factor);
   });
-  el.querySelector('[data-cancel]').addEventListener('click', closeRecipeScale);
+  el.querySelectorAll('[data-cancel], [data-x]').forEach(b => b.addEventListener('click', closeRecipeScale));
   el.addEventListener('mousedown', e => {
     if (e.target === el) closeRecipeScale();
   });
