@@ -324,6 +324,7 @@ ONDERWERP = {
     'allergenen-regels-horeca': ('allergen', ['Regels', 'Rules', 'Vorschriften', 'Normativa', 'Réglementation']),
     'gratis-foodcost-calculator': ('calc', ['Verkoopprijs', 'Menu pricing', 'Verkaufspreis', 'Precio de venta', 'Prix de vente']),
     'recepten-omrekenen-omrekentabel': ('scale', ['Omrekentabel', 'Conversion chart', 'Umrechnungstabelle', 'Tabla de conversión', 'Tableau de conversion']),
+    'hoeveel-weegt-een-ei-zonder-schaal': ('scale', ['Gewichten', 'Weights', 'Gewichte', 'Pesos', 'Poids']),
     'savour-voor-ijsmakers': ('ice', ['IJsmakers', 'Ice cream makers', 'Eismacher', 'Heladeros', 'Glaciers']),
     'alternatief-voor-paprika': ('transfer', ['Overstappen', 'Switching', 'Umstieg', 'Cambiar de app', 'Changer d’app']),
     'rondleiding-door-savour': ('route', ['Rondleiding', 'Tour', 'Rundgang', 'Recorrido', 'Visite']),
@@ -387,9 +388,12 @@ COVER_PHOTOS = json.load(open(COVER_PHOTOS_FILE, encoding='utf-8')) if os.path.e
 
 
 # Waar het onderwerp van links naar rechts zit (0 tot 1), alleen voor foto's waar het midden van de foto leeg is.
-FOCUS_X = {'assets/keuken/page-app.jpg': 0.94}
+FOCUS_X = {'assets/keuken/page-app.jpg': 0.94, 'assets/keuken/page-opschalen.jpg': 0.92}
 # Origineel zonder keurmerk, als dat anders half in de uitsnede valt (het logo staat al op de kaart).
-ORIGINEEL = {'assets/keuken/page-app.jpg': 'beelden-origineel/keuken/page-app.jpg'}
+ORIGINEEL = {
+    'assets/keuken/page-app.jpg': 'beelden-origineel/keuken/page-app.jpg',
+    'assets/keuken/page-opschalen.jpg': 'beelden-origineel/keuken/page-opschalen.jpg',
+}
 
 
 def round_photo(path, pos, r):
@@ -471,8 +475,10 @@ def rect_photo(path, pos, w, h):
 
 
 def card_headline(title, label):
-    """Korte kop voor de kaart: het deel voor de dubbele punt, anders de hele titel."""
+    """Korte kop voor de kaart: het deel voor de dubbele punt of tot en met het vraagteken, anders de hele titel."""
     head = title.split(':')[0].strip() if ':' in title else title
+    if '?' in head:
+        head = head.split('?')[0] + '?'
     return head if len(head) <= 48 else label
 
 

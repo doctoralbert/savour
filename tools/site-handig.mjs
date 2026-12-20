@@ -5,13 +5,14 @@ import { TOOLS } from './site-gereedschap.mjs';
 // "Lees ook" onder een artikel: wat bij het onderwerp past (post-id's, de eerste drie die live zijn). Een nieuw artikel? Geef het hier een regel en zet
 // het bij twee of drie andere artikelen (een ingepland artikel mag ook: het verschijnt pas als het live is). Staat een artikel er niet in, dan komen de volgende drie uit het archief.
 export const READ_NEXT = {
+  gewichten: ['omrekenen', 'scaling', 'patisserie', 'rezepturblatt'],
   rondleiding: ['import', 'mep', 'allergenen', 'werkvloer'],
   werkvloer: ['onboarding', 'sharing', 'rezepturblatt', 'team'],
   verkoopprijs: ['foodcost-berekenen', 'kosten', 'rezepturblatt'],
   allergenregels: ['allergenen', 'rezepturblatt', 'catering'],
   rezepturblatt: ['standard', 'allergenregels', 'verkoopprijs', 'scaling'],
   catering: ['mep', 'allergenregels', 'bar'],
-  patisserie: ['omrekenen', 'ijs', 'bar', 'scaling', 'rezepturblatt', 'allergenregels', 'verkoopprijs'],
+  patisserie: ['omrekenen', 'gewichten', 'ijs', 'bar', 'scaling', 'rezepturblatt', 'allergenregels', 'verkoopprijs'],
   ijs: ['omrekenen', 'patisserie', 'werkvloer', 'scaling'],
   bar: ['verkoopprijs', 'mep', 'catering', 'allergenregels'],
   mep: ['catering', 'bar', 'werkvloer', 'patisserie'],
@@ -40,8 +41,8 @@ export const READ_NEXT = {
   sharing: ['werkvloer', 'sharedfolders', 'team'],
   roadmap: ['community', 'rondleiding', 'foodcost'],
   onboarding: ['werkvloer', 'rezepturblatt', 'standard'],
-  omrekenen: ['scaling', 'rezepturblatt', 'ijs', 'verkoopprijs', 'patisserie'],
-  scaling: ['omrekenen', 'rezepturblatt', 'bar', 'patisserie'],
+  omrekenen: ['scaling', 'gewichten', 'rezepturblatt', 'ijs', 'verkoopprijs', 'patisserie'],
+  scaling: ['omrekenen', 'gewichten', 'rezepturblatt', 'bar', 'patisserie'],
   import: ['overzetten', 'paprika', 'notes', 'rezepturblatt'],
   trust: ['ai-horeca', 'notes', 'import'],
   notes: ['import', 'trust', 'patisserie'],

@@ -84,6 +84,7 @@ import { TOUR_POST, TOUR_POST_DE, TOUR_POST_ES, TOUR_POST_FR } from './site-blog
 import { PAPRIKA_PAGE } from './site-paprika.mjs';
 import { PAPRIKA_POST, PAPRIKA_POST_DE, PAPRIKA_POST_ES, PAPRIKA_POST_FR } from './site-blog-paprika.mjs';
 import { IJS_POST, IJS_POST_DE, IJS_POST_ES, IJS_POST_FR } from './site-blog-ijs.mjs';
+import { WEIGHT_POST, WEIGHT_POST_DE, WEIGHT_POST_ES, WEIGHT_POST_FR } from './site-blog-gewichten.mjs';
 import { TOOLS, TOOLS_TITLE, POST_TOOL } from './site-gereedschap.mjs';
 import { REZEPTUR_PAGE } from './site-rezeptur.mjs';
 import { PAGE_RICH } from './site-page-rich.mjs';
@@ -144,6 +145,7 @@ for (const [P, ...rest] of [
     SCALE_POST_DE,
     PAPRIKA_POST_DE,
     IJS_POST_DE,
+    WEIGHT_POST_DE,
     TOUR_POST_DE
   ],
   [
@@ -157,6 +159,7 @@ for (const [P, ...rest] of [
     SCALE_POST_ES,
     PAPRIKA_POST_ES,
     IJS_POST_ES,
+    WEIGHT_POST_ES,
     TOUR_POST_ES
   ],
   [
@@ -170,6 +173,7 @@ for (const [P, ...rest] of [
     SCALE_POST_FR,
     PAPRIKA_POST_FR,
     IJS_POST_FR,
+    WEIGHT_POST_FR,
     TOUR_POST_FR
   ]
 ])
@@ -183,6 +187,7 @@ KLADJE_REAL.fr = KLADJE_FR;
 
 // Nieuwste blogartikelen eerst.
 POSTS.unshift(
+  WEIGHT_POST,
   IJS_POST,
   SCALE_POST,
   TOUR_POST,
