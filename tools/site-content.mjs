@@ -93,7 +93,7 @@ export const UI = {
     soon: 'Binnenkort',
     readArticle: 'Lees het artikel',
     blogLead:
-      'Praktische artikelen voor de professionele keuken: recepten digitaliseren, mappen indelen, MEP-lijsten, allergenen, je keukenteam en receptbeheer.'
+      'Praktische artikelen voor de professionele keuken: recepten digitaliseren, mappen indelen, mep-lijsten, allergenen, je keukenteam en receptbeheer.'
   },
   en: {
     home: '/en',
@@ -739,7 +739,7 @@ export const STORY = {
         [
           'Je hele receptenboek in een paar minuten importeren. Recepten ordenen in mappen, bijvoorbeeld al je ijsrecepten, en die hele map met één druk op de knop printen. Recepten en mappen delen met collega’s, die er zelf weer recepten aan kunnen toevoegen.',
           'En opschalen: haal je vijftig brownies uit één recept en heb je er duizend nodig, dan rekent Savour het om. Op de computer, de tablet en de telefoon in de keuken.',
-          'Inmiddels vult Savour ook de allergenen per recept zelf in, ook via basisrecepten. Elke post heeft een MEP-lijst die de brigade live afvinkt en die je op één A4 print. En in de community stellen koks elkaar vragen. Savour is er voor koks, patissiers en banketbakkers, ijsmakers, keukenbrigades, cateraars, en bartenders en barista’s.'
+          'Inmiddels vult Savour ook de allergenen per recept zelf in, ook via basisrecepten. Elke post heeft een mep-lijst die de brigade live afvinkt en die je op één A4 print. En in de community stellen koks elkaar vragen. Savour is er voor koks, patissiers en banketbakkers, ijsmakers, keukenbrigades, cateraars, en bartenders en barista’s.'
         ]
       ],
       [
@@ -891,7 +891,7 @@ export const HOME = {
         'Het kan, maar Savour is gebouwd voor de professionele keuken: grote receptenboeken, teams en de service.'
       ],
       [
-        'Wat zijn MEP-lijsten in Savour?',
+        'Wat zijn mep-lijsten in Savour?',
         'Per post een lijst van wat er klaar moet staan: kaarten, kopjes en onderdelen, met couverts per kaart. De brigade vinkt live af, ook zonder internet, en je print de lijst op één A4. Maken en beheren gaat met Savour Pro; afvinken kan iedereen in het keukenteam.'
       ],
       [
@@ -920,7 +920,7 @@ export const HOME = {
       ],
       [
         'Leert Savour van mijn recepten?',
-        'Alleen als "Help de Savour-lezer verbeteren" aan staat (Instellingen). Wat je verbetert aan een import, aan allergenen of aan een MEP-lijst helpt ons Savour beter te maken. We kijken alles na en er verandert nooit iets vanzelf. Je kunt het altijd uitzetten.'
+        'Alleen als "Help de Savour-lezer verbeteren" aan staat (Instellingen). Wat je verbetert aan een import, aan allergenen of aan een mep-lijst helpt ons Savour beter te maken. We kijken alles na en er verandert nooit iets vanzelf. Je kunt het altijd uitzetten.'
       ]
     ]
   },

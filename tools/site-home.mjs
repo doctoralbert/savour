@@ -28,7 +28,7 @@ export const HOME_NEXT = {
         per: 'per maand',
         note: 'of €29,99 per jaar: 24% voordeliger',
         featured: true,
-        points: ['Onbeperkt recepten', 'AI leest foto’s en kladjes', 'De 14 allergenen per recept', 'Je eigen keukenteams', 'MEP-lijsten per post', 'Printen met je logo']
+        points: ['Onbeperkt recepten', 'AI leest foto’s en kladjes', 'De 14 allergenen per recept', 'Je eigen keukenteams', 'Mep-lijsten per post', 'Printen met je logo']
       },
       {
         name: 'Savour Zakelijk',
@@ -54,7 +54,7 @@ export const HOME_NEXT = {
       ['Zijn mijn recepten van mij?', 'Ja. Je recepten zijn afgeschermd per account en alleen zichtbaar voor jou en wie je uitnodigt. Een back-up download je wanneer je wilt.'],
       ['Wat gebeurt er als ik stop met Pro?', 'Alles blijft staan. Je kunt alleen geen nieuwe recepten toevoegen boven de 100, en een keukenteam van jou staat op slot tot je weer Pro hebt.'],
       ['Werkt Savour op de telefoon in de keuken?', 'Ja, op elke telefoon, tablet en computer, ook offline. In de kookmodus zie je het recept groot en blijft je scherm aan.'],
-      ["Werkt Savour ook voor patisserie, catering of de bar?", "Ja. Er zijn eigen pagina’s voor [patissiers en banketbakkers](/voor-patissiers-en-banketbakkers), [ijsmakers](/voor-ijsmakers), [cateraars](/voor-cateraars) en [bartenders en barista’s](/voor-bartenders): omrekenen op stuks of gasten, MEP-lijsten per event en allergenen per gebak of drank."]
+      ["Werkt Savour ook voor patisserie, catering of de bar?", "Ja. Er zijn eigen pagina’s voor [patissiers en banketbakkers](/voor-patissiers-en-banketbakkers), [ijsmakers](/voor-ijsmakers), [cateraars](/voor-cateraars) en [bartenders en barista’s](/voor-bartenders): omrekenen op stuks of gasten, mep-lijsten per event en allergenen per gebak of drank."]
     ]
   },
   en: {

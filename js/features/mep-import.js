@@ -1,5 +1,5 @@
-// MEP-lijst importeren (2026-11-17): Excel (.xlsx of .csv), Word, tekst, geplakte tekst of een foto.
-// De MEP-lezer (js/features/mep-reader.js) deelt in: kaart, kopje of onderdeel. Een foto schrijft de AI eerst
+// mep-lijst importeren (2026-11-17): Excel (.xlsx of .csv), Word, tekst, geplakte tekst of een foto.
+// De mep-lezer (js/features/mep-reader.js) deelt in: kaart, kopje of onderdeel. Een foto schrijft de AI eerst
 // letterlijk over (Savour Pro; telt als AI-import), daarna deelt dezelfde lezer in. Niets wordt opgeslagen voordat
 // de kok het controlescherm heeft nagekeken. Het bestand zelf wordt bewaard zoals bij recepten importeren
 // (registerImportUpload), zodat er nooit iets kwijt raakt.
@@ -10,7 +10,7 @@ const MEP_IMPORT_ACCEPT = '.xlsx,.csv,.docx,.txt,.md,image/jpeg,image/png,image/
 
 function openMepImport() {
   if (!currentUser && !demoMode) return;
-  // Een MEP-lijst maken (ook door importeren) is Savour Pro.
+  // Een mep-lijst maken (ook door importeren) is Savour Pro.
   if (!mepCanCreate()) return mepAskForPro();
   mepImport = { name: '', rows: [], teamId: null, uploadId: null, resultIds: [], file: null, step: 'kies' };
   mepOpenId = null;
@@ -41,14 +41,14 @@ function renderMepImport() {
   const host = $('mepBody');
   if (!host || !mepImport) return;
   const heading = $('mepTitle');
-  if (heading) heading.textContent = t('MEP-lijst importeren');
-  const back = `<div class="mep-head"><button type="button" class="btn small mep-back" onclick="closeMepImport()">${icon('back')}${esc(t('Alle MEP-lijsten'))}</button></div>`;
+  if (heading) heading.textContent = t('Mep-lijst importeren');
+  const back = `<div class="mep-head"><button type="button" class="btn small mep-back" onclick="closeMepImport()">${icon('back')}${esc(t('Alle mep-lijsten'))}</button></div>`;
   if (mepImport.step === 'bezig') {
     host.innerHTML = `${back}<div class="mep-empty"><p><b>${esc(t('Bezig met lezen…'))}</b></p><p>${esc(mepImport.busyText || '')}</p></div>`;
     return;
   }
   if (mepImport.step === 'kies') {
-    host.innerHTML = `${back}<div class="mep-import"><p class="mep-intro">${esc(t('Heb je je MEP-lijst al in Excel, Word of op papier? Savour leest hem in en deelt hem in: kaarten, kopjes en onderdelen. Daarna kijk je alles na voordat het wordt opgeslagen.'))}</p><div class="mep-import-choices"><label class="mep-import-file btn gold">${icon('download')}${esc(t('Bestand kiezen'))}<input type="file" accept="${MEP_IMPORT_ACCEPT}" onchange="readMepImportFile(this.files[0]);this.value=''"></label><span class="muted">${esc(t('Excel (.xlsx, .csv), Word (.docx), tekst of een foto. Een foto leest de AI: alleen met Savour Pro.'))}</span></div><label class="mep-import-paste"><span>${esc(t('Of plak je lijst hier'))}</span><textarea id="mepImportText" rows="10" placeholder="${esc([t('Bijvoorbeeld:'), 'MEP Garde', '', `${t('Voor')} · Gravlax`, 'gravlax 60 g', 'mayonaise 15 g'].join('\n'))}"></textarea></label><div class="mep-actions"><button type="button" class="btn" onclick="readMepImportText()">${esc(t('Lezen'))}</button></div></div>`;
+    host.innerHTML = `${back}<div class="mep-import"><p class="mep-intro">${esc(t('Heb je je mep-lijst al in Excel, Word of op papier? Savour leest hem in en deelt hem in: kaarten, kopjes en onderdelen. Daarna kijk je alles na voordat het wordt opgeslagen.'))}</p><div class="mep-import-choices"><label class="mep-import-file btn gold">${icon('download')}${esc(t('Bestand kiezen'))}<input type="file" accept="${MEP_IMPORT_ACCEPT}" onchange="readMepImportFile(this.files[0]);this.value=''"></label><span class="muted">${esc(t('Excel (.xlsx, .csv), Word (.docx), tekst of een foto. Een foto leest de AI: alleen met Savour Pro.'))}</span></div><label class="mep-import-paste"><span>${esc(t('Of plak je lijst hier'))}</span><textarea id="mepImportText" rows="10" placeholder="${esc([t('Bijvoorbeeld:'), 'MEP Garde', '', `${t('Voor')} · Gravlax`, 'gravlax 60 g', 'mayonaise 15 g'].join('\n'))}"></textarea></label><div class="mep-actions"><button type="button" class="btn" onclick="readMepImportText()">${esc(t('Lezen'))}</button></div></div>`;
     return;
   }
   renderMepImportReview();
@@ -65,7 +65,7 @@ async function readMepImportFile(file) {
   const isImage = /^image\//.test(file.type) || /\.(jpe?g|png|webp)$/.test(name);
   if (isImage && demoMode)
     return toast(t('Een foto laten lezen kan niet in de demo. Probeer een Excel-bestand of plak je lijst.'));
-  if (isImage && !isPro()) return askForPro(t('Een foto van je MEP-lijst'));
+  if (isImage && !isPro()) return askForPro(t('Een foto van je mep-lijst'));
   mepImport.file = file;
   mepImport.step = 'bezig';
   mepImport.busyText = isImage ? t('De AI schrijft je lijst over. Dit duurt even.') : file.name;
@@ -116,7 +116,7 @@ function mepUseImportResult(result, fileName) {
   if (!rows.some(r => r.type === 'item' || r.type === 'section')) {
     mepImport.step = 'kies';
     renderMepImport();
-    return toast(t('Er stond niets in dat op een MEP-lijst lijkt.'));
+    return toast(t('Er stond niets in dat op een mep-lijst lijkt.'));
   }
   // Alleen kopjes, geen onderdelen: meteen zeggen, in plaats van een lege lijst te laten nakijken.
   if (!rows.some(r => r.type === 'item')) {
@@ -131,9 +131,9 @@ function mepUseImportResult(result, fileName) {
   const base = String(fileName || '')
     .replace(/\.[a-z0-9]+$/i, '')
     .trim();
-  mepImport.name = (result.name || base || mepTr('Nieuwe MEP-lijst')).slice(0, 120);
+  mepImport.name = (result.name || base || mepTr('Nieuwe mep-lijst')).slice(0, 120);
   mepImport.rows = rows;
-  // Zoals de MEP-lezer het las: na opslaan vergeleken met wat de kok ervan maakte (mepLearn).
+  // Zoals de mep-lezer het las: na opslaan vergeleken met wat de kok ervan maakte (mepLearn).
   mepImport.readRows = mepCompactRows(rows);
   mepImport.kind = /\.xlsx$/i.test(fileName)
     ? 'excel'
@@ -155,7 +155,7 @@ async function mepReadXlsx(file) {
   let sheet = sheets[0];
   if (sheets.length > 1) {
     const pick = await askChoice(
-      t('Welk blad is de MEP-lijst?'),
+      t('Welk blad is de mep-lijst?'),
       sheets.map((s, i) => ({ value: String(i), label: s.name, primary: i === 0 }))
     );
     if (pick == null) throw new Error(t('Importeren gestopt.'));
@@ -167,7 +167,7 @@ async function mepReadXlsx(file) {
 }
 
 // Foto: rechtop zetten en de AI letterlijk laten overschrijven (zelfde weg als recepten van een foto). Alleen de
-// overschrijving wordt gebruikt; de indeling maakt de MEP-lezer, en de kok kijkt alles na.
+// overschrijving wordt gebruikt; de indeling maakt de mep-lezer, en de kok kijkt alles na.
 async function mepPhotoText(file) {
   const dataUrl = await compressPhoto(file);
   const edge = await callAiOrient(dataUrl).catch(() => 'top');
@@ -214,7 +214,7 @@ function renderMepImportReview() {
     : '';
   const summary = `<p class="mep-import-sum"><b>${n.cards === 1 ? t('1 kaart') : `${n.cards} ${t('kaarten')}`}</b> · <span>${n.sections === 1 ? t('1 kopje') : `${n.sections} ${t('kopjes')}`}</span> · <span>${n.items === 1 ? t('1 onderdeel') : `${n.items} ${t('onderdelen')}`}</span>${n.doubts ? ` · <span class="mep-doubt-count">${n.doubts} ${esc(t('om na te kijken'))}</span>` : ''}</p>`;
   const rows = mepImport.rows.map((r, i) => mepImportRow(r, i)).join('');
-  host.innerHTML = `<div class="mep-head"><button type="button" class="btn small mep-back" onclick="closeMepImport()">${icon('back')}${esc(t('Alle MEP-lijsten'))}</button></div><div class="mep-import-review"><p class="mep-intro">${esc(t('Kijk na wat Savour las. Per regel kies je of het een kaart, kopje of onderdeel is. De oorspronkelijke tekst staat er klein onder; gele regels zijn om na te kijken. Er wordt pas iets opgeslagen als je op Opslaan drukt.'))}</p><div class="mep-import-top"><label class="mep-import-field"><span>${esc(t('Naam van de lijst'))}</span><input value="${esc(mepImport.name)}" maxlength="120" oninput="mepImport.name=this.value"></label>${where}</div>${summary}<div class="mep-import-rows">${rows}</div><div class="mep-actions mep-import-save"><button type="button" class="btn gold" onclick="saveMepImport()">${esc(t('Opslaan als MEP-lijst'))}</button><button type="button" class="btn" onclick="closeMepImport()">${esc(t('Annuleren'))}</button></div></div>`;
+  host.innerHTML = `<div class="mep-head"><button type="button" class="btn small mep-back" onclick="closeMepImport()">${icon('back')}${esc(t('Alle mep-lijsten'))}</button></div><div class="mep-import-review"><p class="mep-intro">${esc(t('Kijk na wat Savour las. Per regel kies je of het een kaart, kopje of onderdeel is. De oorspronkelijke tekst staat er klein onder; gele regels zijn om na te kijken. Er wordt pas iets opgeslagen als je op Opslaan drukt.'))}</p><div class="mep-import-top"><label class="mep-import-field"><span>${esc(t('Naam van de lijst'))}</span><input value="${esc(mepImport.name)}" maxlength="120" oninput="mepImport.name=this.value"></label>${where}</div>${summary}<div class="mep-import-rows">${rows}</div><div class="mep-actions mep-import-save"><button type="button" class="btn gold" onclick="saveMepImport()">${esc(t('Opslaan als mep-lijst'))}</button><button type="button" class="btn" onclick="closeMepImport()">${esc(t('Annuleren'))}</button></div></div>`;
 }
 
 function mepImportRow(r, i) {
@@ -344,14 +344,14 @@ async function saveMepImport() {
   mepLearn(mepImport);
   if (mepImport.uploadId) setImportUploadStatus(mepImport.uploadId, { status: 'opgeslagen' });
   mepImport = null;
-  toast(`${t('MEP-lijst opgeslagen')}: ${items.length} ${t('onderdelen')}`);
+  toast(`${t('Mep-lijst opgeslagen')}: ${items.length} ${t('onderdelen')}`);
   mepMode = 'overzicht';
   mepCardId = null;
   openMepList(list.id);
 }
 
 // ---- Savour leert (supabase/2026-11-18-savour-leert.sql) ----
-// Wat de kok in het controlescherm veranderde, is een les voor de MEP-lezer: soort regel, tekst, hoeveelheid,
+// Wat de kok in het controlescherm veranderde, is een les voor de mep-lezer: soort regel, tekst, hoeveelheid,
 // eenheid en opmerking, zoals gelezen en zoals opgeslagen. Alleen als er iets anders is, en alleen met
 // "Help de Savour-lezer verbeteren". Elke avond kijkt Claude ernaar (dagelijkse controle) en stelt regels voor de
 // lezer voor; de lezer zelf verandert nooit vanzelf.
@@ -378,5 +378,5 @@ function mepLearn(imp) {
       lang: currentLanguage || 'nl',
       data: { kind: imp.kind || '', as_read: imp.readRows, as_saved: saved }
     })
-    .then(({ error }) => error && console.warn('MEP-lezer leren:', error.message));
+    .then(({ error }) => error && console.warn('Mep-lezer leren:', error.message));
 }

@@ -365,7 +365,7 @@ function costDialog(html, cls = '') {
   return el;
 }
 // Basisrecept openen vanuit een kostprijsvenster. Terug gaat naar waar het venster openstond: Foodcost (met het
-// gerecht of de kostprijs weer open), een MEP-lijst, of het recept waar je was (openLinkedRecipe).
+// gerecht of de kostprijs weer open), een mep-lijst, of het recept waar je was (openLinkedRecipe).
 function openRecipeFromCost(id) {
   const from = document.querySelector('#appShell .view.active')?.id;
   if (from === 'detail') openLinkedRecipe(id);
@@ -1977,7 +1977,7 @@ async function editCostMenu(id) {
   costRefresh();
 }
 
-// ---- MEP-lijst: kosten van vandaag ----
+// ---- mep-lijst: kosten van vandaag ----
 // Per kaart: de onderdelen met een recept en een portie per couvert, maal de couverts van vandaag.
 // Onderdelen zonder recept of portie tellen niet mee (dat staat erbij); een onvolledig recept maakt het "minstens".
 function mepCostSummary(listId, day) {
@@ -2026,7 +2026,7 @@ function mepCostSummary(listId, day) {
 function renderMepCost() {
   const host = $('mepCost');
   if (!host) return;
-  // Kosten bij MEP-lijsten horen bij de test (foodcostTestOn): op savour.page niet tonen.
+  // Kosten bij mep-lijsten horen bij de test (foodcostTestOn): op savour.page niet tonen.
   if (!foodcostTestOn()) {
     host.innerHTML = '';
     return;
@@ -2139,7 +2139,7 @@ function costReadDelimited(text) {
   });
 }
 
-// Eerste blad van een .xlsx als rijen met cellen (zelfde aanpak als de MEP-import, zonder opmaak).
+// Eerste blad van een .xlsx als rijen met cellen (zelfde aanpak als de mep-import, zonder opmaak).
 async function costReadXlsx(file) {
   const zip = await JSZip.loadAsync(await file.arrayBuffer());
   const xml = async path => {

@@ -132,12 +132,12 @@ const HELP_TOPICS = {
     ]
   },
   mep: {
-    eyebrow: 'MEP-lijsten',
-    title: 'Zo werken MEP-lijsten',
+    eyebrow: 'Mep-lijsten',
+    title: 'Zo werken mep-lijsten',
     sections: [
       [
         'Per post een lijst',
-        'Een MEP-lijst is de lijst van je post: kaarten (à la carte, banqueting), kopjes per gang of gerecht en daaronder wat er klaar moet staan. Je leest hem van boven naar beneden, in de volgorde van het menu.'
+        'Een mep-lijst is de lijst van je post: kaarten (à la carte, banqueting), kopjes per gang of gerecht en daaronder wat er klaar moet staan. Je leest hem van boven naar beneden, in de volgorde van het menu.'
       ],
       [
         'Lijst en kookmodus',
@@ -149,7 +149,7 @@ const HELP_TOPICS = {
       ],
       [
         'Samen in een keukenteam',
-        'Een MEP-lijst in een keukenteam ziet iedereen van het team. Wat een collega afvinkt, zie je meteen, met naam en tijd. Afvinken mag iedereen, ook zonder Savour Pro. Zonder internet blijft wat je aantikt staan en gaat het mee zodra je weer verbinding hebt.'
+        'Een mep-lijst in een keukenteam ziet iedereen van het team. Wat een collega afvinkt, zie je meteen, met naam en tijd. Afvinken mag iedereen, ook zonder Savour Pro. Zonder internet blijft wat je aantikt staan en gaat het mee zodra je weer verbinding hebt.'
       ],
       [
         'Importeren',
@@ -161,7 +161,7 @@ const HELP_TOPICS = {
       ],
       [
         'Savour Pro',
-        'MEP-lijsten maken en beheren kan met Savour Pro. Afvinken kan iedereen in het keukenteam, ook met een gratis account. Stop je met Pro, dan blijven je lijsten bewaard.'
+        'Mep-lijsten maken en beheren kan met Savour Pro. Afvinken kan iedereen in het keukenteam, ook met een gratis account. Stop je met Pro, dan blijven je lijsten bewaard.'
       ]
     ]
   },

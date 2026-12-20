@@ -300,7 +300,7 @@ export const PAGE_RICH = {
         ['Misschien', 'Een eigen app voor iPhone en Android, als chefs dat willen.']
       ],
       showcase: [
-        shot('mep-lijst', "Een MEP-lijst in Savour op de telefoon", "Laatst gelanceerd: MEP-lijsten", "Sinds november 2026 maak je per post een MEP-lijst die je brigade live afvinkt en die de hoeveelheden uitrekent op je couverts. [Bekijk de functie](@feature:mep)."),
+        shot('mep-lijst', "Een mep-lijst in Savour op de telefoon", "Laatst gelanceerd: mep-lijsten", "Sinds november 2026 maak je per post een mep-lijst die je brigade live afvinkt en die de hoeveelheden uitrekent op je couverts. [Bekijk de functie](@feature:mep)."),
         {
           ...shot(
             'allergenen',

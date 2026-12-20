@@ -46,19 +46,9 @@ const TOURS = {
         text: 'Onder Recepten staan ook je mappen: orden recepten per partie, menu of seizoen. Een recept kan in meer mappen staan.'
       },
       {
-        el: ['#appNav > [data-nav-group="menus"] > .app-nav-btn', '.mobile-bottom-nav button[onclick*="menus"]'],
-        title: 'Menu’s',
-        text: 'Zet je gerechten in een menu of kaart. Daar zie je ook de kostprijs, de MEP en de allergenen.'
-      },
-      {
-        el: ['#appNav > [data-nav-group="mep"] > .app-nav-btn', '.mobile-bottom-nav button[onclick*="mep"]'],
-        title: 'MEP',
-        text: 'Per post een lijst met alles wat vandaag klaar moet staan. Iedereen vinkt af op de eigen telefoon.'
-      },
-      {
-        el: ['#appNav > [data-nav-group="foodcost"] > .app-nav-btn'],
-        title: 'Foodcost',
-        text: 'Reken uit wat een gerecht kost en wat je eraan overhoudt.'
+        el: ['#appNav > [data-nav-group="menus"] > .app-nav-btn', '#mobileMenuBtn'],
+        title: 'Van recept naar menu',
+        text: 'Onder deze knop staan je menu’s, de foodcost van je gerechten en de mep-lijsten per post.'
       },
       {
         el: ['#appNav > [data-nav-group="teams"] > .app-nav-btn', '#mobileMenuBtn'],
@@ -170,8 +160,8 @@ const TOURS = {
       },
       {
         el: '#ktMep',
-        title: 'MEP-lijsten van het team',
-        text: 'Elke post zijn eigen MEP-lijst. Wat iemand afvinkt, zien de anderen meteen.'
+        title: 'Mep-lijsten van het team',
+        text: 'Elke post zijn eigen mep-lijst. Wat iemand afvinkt, zien de anderen meteen.'
       },
       {
         el: '#shared .kt-tool[onclick*="startWerkvloerPreview"]',
@@ -205,7 +195,7 @@ const TOURS = {
       {
         el: '#menusBody .mn-tiles',
         title: 'Open een menu',
-        text: 'In een menu zie je bovenin vier tabbladen: de kaart, de kostprijs, de MEP en de allergenen. Alles over één menu op één plek.'
+        text: 'In een menu zie je bovenin vier tabbladen: de kaart, de kostprijs, de mep en de allergenen. Alles over één menu op één plek.'
       }
     ]
   },
@@ -213,18 +203,18 @@ const TOURS = {
     view: 'mep',
     steps: [
       {
-        title: 'MEP-lijsten',
+        title: 'Mep-lijsten',
         text: 'Per post een lijst met alles wat vandaag klaar moet staan: per kaart, met kopjes en onderdelen. Iedereen vinkt af op de eigen telefoon.'
       },
       {
         el: '#mepHeadActions .btn.gold',
-        title: 'Nieuwe MEP-lijst',
+        title: 'Nieuwe mep-lijst',
         text: 'Begin een lijst voor een post, zelf of voor je keukenteam.'
       },
       {
         el: '#mepHeadActions .btn:not(.gold)',
         title: 'Importeren',
-        text: 'Heb je al een MEP-lijst in Excel, Word of op papier? Savour leest hem in en jij keurt alles goed voordat hij wordt opgeslagen.'
+        text: 'Heb je al een mep-lijst in Excel, Word of op papier? Savour leest hem in en jij keurt alles goed voordat hij wordt opgeslagen.'
       },
       {
         el: '#mepBody .mep-lists',

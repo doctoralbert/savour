@@ -1,7 +1,7 @@
-// Menu's (2026-12-18): een menu uitwerken, het middelpunt van kaart, kostprijs, MEP en allergenen (tabbladen). Menu → gerechten → componenten (recepten en
+// Menu's (2026-12-18): een menu uitwerken, het middelpunt van kaart, kostprijs, mep en allergenen (tabbladen). Menu → gerechten → componenten (recepten en
 // losse ingrediënten met de hoeveelheid per bord). Dezelfde gegevens als Foodcost → Gerechten
 // (cost_menus, cost_menu_items, cost_dishes); Foodcost → Menu's opent een menu hier, op het tabblad Kostprijs.
-// "MEP-lijsten maken" vraagt per component de partie (bijv. Garde, Saucier) en zet de componenten in één MEP-lijst per
+// "Mep-lijsten maken" vraagt per component de partie (bijv. Garde, Saucier) en zet de componenten in één mep-lijst per
 // partie (js/features/mep.js). Savour voegt alleen toe, nooit iets weg.
 let menusOpenId = null;
 let menusTab = 'card'; // tabblad van het open menu: card, cost, mep of allergens
@@ -34,7 +34,7 @@ function menusDishesOf(menuId) {
 function menusListHtml() {
   const edit = costCanEdit();
   const menus = costData.menus.filter(m => !m.archived);
-  const head = `<header class="mn-top"><div><h2>${esc(t('Menu’s'))}</h2><p>${esc(t('Je gangenmenu’s en je kaart, per gerecht uitgewerkt. Daaruit maak je je MEP-lijsten en je foodcost.'))}</p></div>${edit && menus.length ? `<button type="button" class="btn gold" onclick="menusNewMenu()">${icon('plus')}<span>${esc(t('Menu maken'))}</span></button>` : ''}</header>`;
+  const head = `<div class="section-head photo-band"><div><h2>${esc(t('Menu’s'))}</h2><p class="muted">${esc(t('Je gangenmenu’s en je kaart, per gerecht uitgewerkt. Daaruit maak je je mep-lijsten en je foodcost.'))}</p></div>${edit && menus.length ? `<button type="button" class="btn gold" onclick="menusNewMenu()">${icon('plus')}<span>${esc(t('Menu maken'))}</span></button>` : ''}</div>`;
   if (menus.length) return head + menusTilesHtml(menus, 'menusOpen');
   return `${head}<div class="mn-none"><p>${esc(t('Nog geen menu’s.'))}</p>${edit ? `<button type="button" class="btn gold" onclick="menusNewMenu()">${icon('plus')}<span>${esc(t('Menu maken'))}</span></button>` : ''}</div>`;
 }
@@ -80,21 +80,20 @@ function menusMenuHtml(menuId) {
   const tabs = [
     ['card', 'Kaart'],
     ['cost', 'Kostprijs'],
-    ['mep', 'MEP'],
+    ['mep', 'Mep'],
     ['allergens', 'Allergenen']
   ];
-  const actions = `<div class="kp-head-actions">${edit ? `<button type="button" class="btn btn-sm gold" onclick="menusAddDish('${mid}')">${esc(t('Gerecht toevoegen'))}</button>` : ''}${edit ? `<button type="button" class="btn btn-sm" onclick="editCostMenu('${mid}')">${esc(t('Menu aanpassen'))}</button>` : ''}</div>`;
-  const top = `<div class="mn-bar">${back}${actions}</div><div class="kp-tabs mn-tabs" role="tablist">${tabs.map(([id, label]) => `<button type="button" role="tab" aria-selected="${menusTab === id}" class="${menusTab === id ? 'is-on' : ''}" onclick="menusSetTab('${id}')">${esc(t(label))}</button>`).join('')}</div>`;
+  const actions = `<div class="kp-head-actions">${edit ? `<button type="button" class="btn gold" onclick="menusAddDish('${mid}')">${esc(t('Gerecht toevoegen'))}</button>` : ''}${edit ? `<button type="button" class="btn" onclick="editCostMenu('${mid}')">${esc(t('Menu aanpassen'))}</button>` : ''}</div>`;
   const isCard = m.kind !== 'arrangement';
+  const count = `<span class="kp-n">${dishes.length}</span> <span>${esc(t(isCard ? (dishes.length === 1 ? 'gerecht' : 'gerechten') : dishes.length === 1 ? 'gang' : 'gangen'))}</span>`;
+  const top = `${back}<div class="section-head photo-band mn-band"><div><div class="eyebrow">${esc(t(isCard ? 'À la carte' : 'Gangenmenu'))}</div><h2 translate="no">${esc(m.name)}</h2><p class="muted">${menusSumHtml(m, dishes, count)}</p></div>${actions}</div><div class="kp-tabs mn-tabs" role="tablist">${tabs.map(([id, label]) => `<button type="button" role="tab" aria-selected="${menusTab === id}" class="${menusTab === id ? 'is-on' : ''}" onclick="menusSetTab('${id}')">${esc(t(label))}</button>`).join('')}</div>`;
   if (menusTab !== 'card') {
-    const name = `<h2 class="mn-name" translate="no">${esc(m.name)}</h2>`;
-    if (menusTab === 'cost') return `${top}${name}<div class="mn-cost">${costMenuHtml(m)}</div>`;
-    return top + name + (menusTab === 'mep' ? menusMepHtml(m) : menusAllergensHtml(m));
+    if (menusTab === 'cost') return `${top}<div class="mn-panel">${costMenuHtml(m)}</div>`;
+    return `${top}<div class="mn-panel">${menusTab === 'mep' ? menusMepHtml(m) : menusAllergensHtml(m)}</div>`;
   }
   const body = isCard
     ? menusCardHtml(m.id)
     : `<div class="mn-courses">${dishes.map((x, n) => menusCourseHtml(x, n + 1, n === 0, n === dishes.length - 1)).join('')}</div>`;
-  const count = `<span class="kp-n">${dishes.length}</span> <span>${esc(t(m.kind === 'arrangement' ? (dishes.length === 1 ? 'gang' : 'gangen') : dishes.length === 1 ? 'gerecht' : 'gerechten'))}</span>`;
   const note = !dishes.length
     ? 'Voeg je eerste gerecht toe.'
     : edit && !menusDishOpen
@@ -103,12 +102,20 @@ function menusMenuHtml(menuId) {
   return `${top}<section class="mn-card${isCard ? ' is-carte' : ''}"><header class="mn-card-head"><h2 translate="no">${edit ? `<button type="button" onclick="menusRenameMenu('${mid}')" title="${esc(t('Naam aanpassen'))}">${esc(m.name)}${icon('edit', { size: 18 })}</button>` : esc(m.name)}</h2><p><span>${esc(t(m.kind === 'arrangement' ? 'Gangenmenu' : 'À la carte'))}</span> · ${count}${m.period ? ` · <span translate="no">${esc(m.period)}</span>` : ''}</p></header>${body}${isCard ? '' : `<p class="mn-gang-line" data-gang-line>${menusGangLine(m)}</p>`}${note ? `<p class="mn-card-note">${esc(t(note))}</p>` : ''}</section>`;
 }
 
+// Onder de naam: hoeveel gerechten, en bij een gangenmenu de kostprijs per persoon.
+function menusSumHtml(m, dishes, count) {
+  if (m.kind !== 'arrangement' || !dishes.length) return count;
+  const costs = dishes.map(x => costOfDish(x.d).c);
+  const total = costs.reduce((s, c) => s + (c.total || 0), 0);
+  return `${count} · <span>${esc(t('Kostprijs'))}</span> <span class="kp-n">${(costs.every(c => c.complete) ? '' : '≥ ') + fcMoney(total)}</span>`;
+}
+
 function menusSetTab(tab) {
   menusTab = tab;
   renderMenus();
 }
 
-// ---- Tabblad MEP: welke lijsten er al uit dit menu zijn gemaakt ----
+// ---- Tabblad Mep: welke lijsten er al uit dit menu zijn gemaakt ----
 // Herkend zoals menusBuildMep ze maakt: bij een gangenmenu een kaart met de naam van het menu, bij een à la carte
 // kaart een kaart per gerecht met de naam van het menu als kopje.
 function menusMepCards(m) {
@@ -150,8 +157,8 @@ function menusMepHtml(m) {
     ? t('Voeg eerst componenten toe aan een gerecht.')
     : found.length
       ? t('Iets veranderd aan het menu? Maak de lijsten opnieuw: Savour vult aan en haalt nooit iets weg.')
-      : t('Kies per gerecht welke partie wat maakt. Elke partie krijgt een eigen MEP-lijst.');
-  return `<section class="kp-section"><div class="kp-section-head"><h3>${esc(t('MEP-lijsten'))}</h3>${parts.length && mepCanCreate() ? `<div class="kp-head-actions"><button type="button" class="btn btn-sm${found.length ? '' : ' gold'}" onclick="menusMakeMep('${escJs(m.id)}')">${esc(t(found.length ? 'MEP-lijsten aanvullen' : 'MEP-lijsten maken'))}</button></div>` : ''}</div>${rows ? `<ul class="mep-lists">${rows}</ul>` : ''}<p class="muted">${esc(note)}</p>${found.length && open ? `<p class="kp-note"><span class="kp-n">${open}</span> <span>${esc(t(open === 1 ? 'component heeft nog geen partie en staat op geen enkele lijst.' : 'componenten hebben nog geen partie en staan op geen enkele lijst.'))}</span></p>` : ''}</section>`;
+      : t('Kies per gerecht welke partie wat maakt. Elke partie krijgt een eigen mep-lijst.');
+  return `<section class="kp-section"><div class="kp-section-head"><h3>${esc(t('Mep-lijsten'))}</h3>${parts.length && mepCanCreate() ? `<div class="kp-head-actions"><button type="button" class="btn btn-sm${found.length ? '' : ' gold'}" onclick="menusMakeMep('${escJs(m.id)}')">${esc(t(found.length ? 'Mep-lijsten aanvullen' : 'Mep-lijsten maken'))}</button></div>` : ''}</div>${rows ? `<ul class="mep-lists">${rows}</ul>` : ''}<p class="muted">${esc(note)}</p>${found.length && open ? `<p class="kp-note"><span class="kp-n">${open}</span> <span>${esc(t(open === 1 ? 'component heeft nog geen partie en staat op geen enkele lijst.' : 'componenten hebben nog geen partie en staan op geen enkele lijst.'))}</span></p>` : ''}</section>`;
 }
 
 function menusOpenMep(listId, cardId) {
@@ -502,7 +509,7 @@ function menusCourseHtml({ i, d }, number, first, last, carte = false) {
   return `<article class="mn-course${open ? ' is-open' : ''}" data-dish="${esc(d.id)}">${head}${open ? menusDishHtml(i, d, first, last, carte) : ''}</article>`;
 }
 
-// Het opengeklapte gerecht: per component de hoeveelheid en de naam. De partie kiest de kok pas bij MEP-lijsten maken.
+// Het opengeklapte gerecht: per component de hoeveelheid en de naam. De partie kiest de kok pas bij mep-lijsten maken.
 function menusDishHtml(i, d, first, last, carte) {
   const edit = costCanEdit();
   const did = escJs(d.id);
@@ -768,7 +775,7 @@ function menusLastPost(recipeId) {
   return '';
 }
 
-// Bekende partieën: uit je gerechten en de namen van je eigen MEP-lijsten.
+// Bekende partieën: uit je gerechten en de namen van je eigen mep-lijsten.
 function menusKnownPosts() {
   const seen = new Map();
   const add = name => {
@@ -780,11 +787,11 @@ function menusKnownPosts() {
   return [...seen.values()].sort((a, b) => a.localeCompare(b));
 }
 
-// MEP-lijsten maken: per partie een eigen MEP-lijst (bestaande lijst met dezelfde naam wordt aangevuld).
+// mep-lijsten maken: per partie een eigen mep-lijst (bestaande lijst met dezelfde naam wordt aangevuld).
 // Kaart (à la carte): in de lijst een kaart per gerecht, zodat je per gerecht de couverts invult.
 // Arrangement: één kaart met de naam van het menu (iedereen eet alles) en een kopje per gerecht.
 // De partieën vult de kok hier in, niet op de menukaart: per gerecht in één keer, of per component apart.
-// Wat leeg blijft, komt niet op een MEP-lijst. Savour onthoudt de keuze bij het component.
+// Wat leeg blijft, komt niet op een mep-lijst. Savour onthoudt de keuze bij het component.
 async function menusMakeMep(menuId) {
   if (!mepCanCreate()) return mepAskForPro();
   const m = costData.menus.find(x => String(x.id) === String(menuId));
@@ -810,11 +817,11 @@ async function menusMakeMep(menuId) {
     })
     .join('');
   costDialog(
-    `<h2 class="sv-dialog-title">${esc(t('MEP-lijsten maken'))}</h2><p class="kp-why">${esc(t('Welke partie maakt wat? Elke partie krijgt een eigen MEP-lijst; een lijst met dezelfde naam vult Savour aan. Wat leeg blijft, komt niet op een lijst.'))}</p><form class="mn-mep" novalidate onsubmit="event.preventDefault();menusMepSubmit(this, '${escJs(m.id)}')"><datalist id="mnPosts">${menusKnownPosts()
+    `<h2 class="sv-dialog-title">${esc(t('Mep-lijsten maken'))}</h2><p class="kp-why">${esc(t('Welke partie maakt wat? Elke partie krijgt een eigen mep-lijst; een lijst met dezelfde naam vult Savour aan. Wat leeg blijft, komt niet op een lijst.'))}</p><form class="mn-mep" novalidate onsubmit="event.preventDefault();menusMepSubmit(this, '${escJs(m.id)}')"><datalist id="mnPosts">${menusKnownPosts()
       .map(p => `<option value="${esc(p)}"></option>`)
       .join(
         ''
-      )}</datalist>${groups}<div class="kp-actions mn-mep-actions"><button type="submit" class="btn gold">${esc(t('MEP-lijsten maken'))}</button></div></form>`,
+      )}</datalist>${groups}<div class="kp-actions mn-mep-actions"><button type="submit" class="btn gold">${esc(t('Mep-lijsten maken'))}</button></div></form>`,
     'kp-import'
   );
 }
@@ -929,7 +936,7 @@ async function menusBuildMep(m) {
   renderMenus();
   if (!done.length) return;
   const pick = await askChoice(
-    `${t('MEP-lijsten klaar')}: ${done.map(l => l.name).join(', ')}. ${added} ${t(added === 1 ? 'onderdeel toegevoegd; wat er al stond, bleef staan.' : 'onderdelen toegevoegd; wat er al stond, bleef staan.')}`,
+    `${t('Mep-lijsten klaar')}: ${done.map(l => l.name).join(', ')}. ${added} ${t(added === 1 ? 'onderdeel toegevoegd; wat er al stond, bleef staan.' : 'onderdelen toegevoegd; wat er al stond, bleef staan.')}`,
     [
       ...done.map((l, i) => ({ value: l.id, label: `${t('Openen')}: ${l.name}`, primary: i === 0 })),
       { value: '', label: t('Niet nu') }

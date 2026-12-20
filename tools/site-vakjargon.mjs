@@ -1,14 +1,14 @@
 // Vakjargon per voor-wiepagina (2026-12-05): één extra blok onderaan elke pagina, in vijf talen, met de woorden die
 // de doelgroep zelf gebruikt (banqueting, chef de partie, entremets, pre-batch, ...). tools/build-seo.mjs voegt het
 // toe aan de secties. Alleen wat Savour echt doet: recepten met onderdelen en basisrecepten, omrekenen op
-// porties/stuks/opbrengst, MEP-lijsten per post met couverts, rollen in een keukenteam, kookmodus en printen.
+// porties/stuks/opbrengst, mep-lijsten per post met couverts, rollen in een keukenteam, kookmodus en printen.
 // De ijsmakerspagina (tools/site-ijs.mjs) heeft het jargon al in de tekst.
 
 export const AUDIENCE_JARGON = {
   chefs: {
     nl: [
       'In de taal van jouw keuken',
-      'Fond brun, jus de veau, beurre blanc, een sauce vierge: koppel je basisrecepten aan je gerechten, dan tellen ook hun allergenen mee. Elk gerecht is een receptuur of fiche technique met een opbrengst in porties of couverts. Je chef de partie op de saucier-post of het garde-manger zet zijn mise-en-place op een MEP-lijst, en tijdens de rush leest iedereen het recept groot in de kookmodus, gewoon aan de pass.'
+      'Fond brun, jus de veau, beurre blanc, een sauce vierge: koppel je basisrecepten aan je gerechten, dan tellen ook hun allergenen mee. Elk gerecht is een receptuur of fiche technique met een opbrengst in porties of couverts. Je chef de partie op de saucier-post of het garde-manger zet zijn mise-en-place op een mep-lijst, en tijdens de rush leest iedereen het recept groot in de kookmodus, gewoon aan de pass.'
     ],
     en: [
       'In the language of your kitchen',
@@ -30,7 +30,7 @@ export const AUDIENCE_JARGON = {
   brigade: {
     nl: [
       'Van chef tot commis',
-      'Executive chef, sous-chef, chef de partie, commis en stagiair: in een keukenteam kies je per persoon wat die mag, van bewerken tot alleen bekijken. Elke post (garde-manger, entremetier, saucier, patisserie) heeft zijn eigen MEP-lijst die live wordt afgevinkt tot de pass klaar is voor de eerste bon. Bij de briefing of de overdracht tussen lunch- en dinerservice staat alles er al: niemand hoeft het uit zijn hoofd te weten.'
+      'Executive chef, sous-chef, chef de partie, commis en stagiair: in een keukenteam kies je per persoon wat die mag, van bewerken tot alleen bekijken. Elke post (garde-manger, entremetier, saucier, patisserie) heeft zijn eigen mep-lijst die live wordt afgevinkt tot de pass klaar is voor de eerste bon. Bij de briefing of de overdracht tussen lunch- en dinerservice staat alles er al: niemand hoeft het uit zijn hoofd te weten.'
     ],
     en: [
       'From chef to commis',
@@ -52,7 +52,7 @@ export const AUDIENCE_JARGON = {
   patisserie: {
     nl: [
       'Van entremets tot viennoiserie',
-      'Een entremet bouw je op uit onderdelen: biscuit, insert, crémeux, mousse en glaçage miroir, elk met een eigen basisrecept. Zo ook je petits fours, je ganache voor bonbons, je pâte à choux, sablé breton en de tourage van je croissantdeeg. Reken om op het aantal stuks of taarten, en zet in de MEP-lijst wat er vandaag moet: afwegen, lamineren, rijzen, afbakken en afwerken.'
+      'Een entremet bouw je op uit onderdelen: biscuit, insert, crémeux, mousse en glaçage miroir, elk met een eigen basisrecept. Zo ook je petits fours, je ganache voor bonbons, je pâte à choux, sablé breton en de tourage van je croissantdeeg. Reken om op het aantal stuks of taarten, en zet in de mep-lijst wat er vandaag moet: afwegen, lamineren, rijzen, afbakken en afwerken.'
     ],
     en: [
       'From entremets to viennoiserie',
@@ -74,7 +74,7 @@ export const AUDIENCE_JARGON = {
   catering: {
     nl: [
       'Van banqueting tot walking dinner',
-      'Banqueting, walking dinner, buffet, staand diner, bruiloft of bedrijfsfeest: elk event heeft zijn eigen aantallen. Zet per event de couverts per kaart, van amuses en fingerfood tot hoofdgang en dessert, en zet de productie in de centrale keuken en het regenereren en uitserveren op locatie in je MEP-lijst. Gastronorms vullen, chafing dishes klaarzetten, de koelwagen laden: je team vinkt af. Wijzigen de aantallen van de offerte, dan pas je de couverts aan en de lijst rekent mee.'
+      'Banqueting, walking dinner, buffet, staand diner, bruiloft of bedrijfsfeest: elk event heeft zijn eigen aantallen. Zet per event de couverts per kaart, van amuses en fingerfood tot hoofdgang en dessert, en zet de productie in de centrale keuken en het regenereren en uitserveren op locatie in je mep-lijst. Gastronorms vullen, chafing dishes klaarzetten, de koelwagen laden: je team vinkt af. Wijzigen de aantallen van de offerte, dan pas je de couverts aan en de lijst rekent mee.'
     ],
     en: [
       'From banqueting to walking dinner',
@@ -96,7 +96,7 @@ export const AUDIENCE_JARGON = {
   bar: {
     nl: [
       'Achter de bar',
-      'Build, stir, shake of throw; cordials, oleo saccharum, shrubs, fat washes en clarified punch: je specs staan in Savour zoals je ze maakt. Reken je pre-batch om voor de service, met de dilution erbij als die in je spec staat, en zet citrus persen, garnish snijden, ijs en de back bar aanvullen in je MEP-lijst voor de opening. Voor de barista: dosering, ratio en extractietijd van je espresso of cold brew bewaar je gewoon bij het recept.'
+      'Build, stir, shake of throw; cordials, oleo saccharum, shrubs, fat washes en clarified punch: je specs staan in Savour zoals je ze maakt. Reken je pre-batch om voor de service, met de dilution erbij als die in je spec staat, en zet citrus persen, garnish snijden, ijs en de back bar aanvullen in je mep-lijst voor de opening. Voor de barista: dosering, ratio en extractietijd van je espresso of cold brew bewaar je gewoon bij het recept.'
     ],
     en: [
       'Behind the bar',

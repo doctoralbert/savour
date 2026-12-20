@@ -160,7 +160,7 @@ function teamFolderLabel(m) {
   return `${t('Keukenteam')} · ${m.name}`;
 }
 
-// MEP-lijsten: de eigenaar kan ze per keukenteam uitzetten (teaminstellingen).
+// mep-lijsten: de eigenaar kan ze per keukenteam uitzetten (teaminstellingen).
 function teamMepOn(m) {
   return m?.settings?.mep !== false;
 }
@@ -905,7 +905,7 @@ function renderShared(id) {
     ? `<details class="shared-folder-archive"><summary>Archief (${archived.length})</summary><div class="shared-folder-list">${archived.map(f => sharedFolderCard(m, f)).join('')}</div></details>`
     : '';
 
-  // Rechts in dezelfde rij: de MEP-lijsten van het team als kaartjes in dezelfde stijl (js/features/mep.js,
+  // Rechts in dezelfde rij: de mep-lijsten van het team als kaartjes in dezelfde stijl (js/features/mep.js,
   // renderTeamMep), zodat koks ze makkelijk vinden.
   const mepCol = teamMepOn(m) ? teamMepHtml(m) : '';
   const folderCol =
@@ -1033,12 +1033,12 @@ function teamSettingsHtml(m, photoInput) {
   );
 }
 
-// Instellingen voor het hele team (supabase/2026-12-05-werkvloer.sql): MEP-lijsten aan of uit, en de omrekenknoppen
+// Instellingen voor het hele team (supabase/2026-12-05-werkvloer.sql): mep-lijsten aan of uit, en de omrekenknoppen
 // bij de recepten van dit team.
 function teamSettingsExtraHtml(m) {
   const mid = escJs(m.id);
   return (
-    `<div class="team-setting"><div><b>${esc(t('MEP-lijsten'))}</b><span class="muted">${esc(t('Uit: het team ziet geen MEP-lijsten. Er wordt niets verwijderd.'))}</span><label class="print-option"><input type="checkbox" ${teamMepOn(m) ? 'checked' : ''} onchange="setTeamSetting('${mid}', 'mep', this.checked)"><span>${esc(t('MEP-lijsten gebruiken in dit keukenteam'))}</span></label></div></div>` +
+    `<div class="team-setting"><div><b>${esc(t('Mep-lijsten'))}</b><span class="muted">${esc(t('Uit: het team ziet geen mep-lijsten. Er wordt niets verwijderd.'))}</span><label class="print-option"><input type="checkbox" ${teamMepOn(m) ? 'checked' : ''} onchange="setTeamSetting('${mid}', 'mep', this.checked)"><span>${esc(t('Mep-lijsten gebruiken in dit keukenteam'))}</span></label></div></div>` +
     teamCategoriesHtml(m) +
     `<div class="team-setting team-setting-wide"><div><b>${esc(t('Omrekenknoppen'))}</b><span class="muted">${esc(t('De snelknoppen bij elk recept van dit team. Een factor (2×) of een hoeveelheid (4 kg) voor recepten met een opbrengst in gram of liter.'))}</span>${batchEditorHtml(m.id)}</div></div>`
   );

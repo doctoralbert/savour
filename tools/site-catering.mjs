@@ -1,8 +1,8 @@
 // Voor-wiepagina "Cateraars en eventbedrijven" (2026-11-20), in vijf talen. tools/build-seo.mjs zet hem na
-// Keukenbrigades. Alles klopt met de app: omrekenen (js/features/scale.js), MEP-lijsten met couverts per kaart, live
+// Keukenbrigades. Alles klopt met de app: omrekenen (js/features/scale.js), mep-lijsten met couverts per kaart, live
 // afvinken, offline en printen op één A4 (js/features/mep.js), allergenen via basisrecepten (js/features/products.js),
 // keukenteams, abonnementen Savour Zakelijk 5/10/25 plekken (prijzen in js/features/pro.js; groter: op aanvraag) en de
-// import service (tools/site-service.mjs). Schermen: gazpacho naar 120 personen (catering-batch) en de MEP-schermen.
+// import service (tools/site-service.mjs). Schermen: gazpacho naar 120 personen (catering-batch) en de mep-schermen.
 
 const shot = (name, alt, title, text) => ({ shot: `/assets/app/${name}-{lang}.jpg`, alt, title, text });
 
@@ -10,9 +10,9 @@ export const CATERING_AUDIENCE = {
   nl: {
     slug: 'voor-cateraars',
     menu: 'Cateraars en events',
-    short: 'Opschalen naar honderden gasten, MEP-lijsten per event en allergenen per gerecht.',
+    short: 'Opschalen naar honderden gasten, mep-lijsten per event en allergenen per gerecht.',
     title: 'Receptenapp voor cateraars en eventbedrijven | Savour',
-    desc: 'Savour voor cateraars en eventbedrijven: van banqueting tot walking dinner je recepten opschalen naar honderden gasten zonder rekenfouten, MEP-lijsten met couverts per kaart, live afvinken met je team, allergenen per gerecht en één receptenboek voor alle koks.',
+    desc: 'Savour voor cateraars en eventbedrijven: van banqueting tot walking dinner je recepten opschalen naar honderden gasten zonder rekenfouten, mep-lijsten met couverts per kaart, live afvinken met je team, allergenen per gerecht en één receptenboek voor alle koks.',
     h1: 'Voor cateraars en eventbedrijven',
     lead: 'Vandaag 40 couverts à la carte, morgen een bruiloft van 250. Savour rekent je recepten om, zet je mise-en-place op een lijst en laat je hele team uit dezelfde recepten werken.',
     sections: [
@@ -21,8 +21,8 @@ export const CATERING_AUDIENCE = {
         'Vul in voor hoeveel gasten je kookt en Savour rekent elk ingrediënt om: van 6 personen naar 120 of naar 300. Gram wordt kilo zodra dat beter leest, en het originele recept blijft altijd staan. Geen rekenmachine en geen omrekentabel meer in de keuken.'
       ],
       [
-        'Een MEP-lijst per event',
-        'Zet per event of per post in een MEP-lijst wat er klaar moet staan, met per kaart het aantal couverts: het walking dinner van 250 naast de lunch van 40. Savour rekent per onderdeel uit hoeveel je nodig hebt. Je team vinkt live af, ook als de wifi wegvalt op locatie, en je print de lijst op één A4 voor de pass.'
+        'Een mep-lijst per event',
+        'Zet per event of per post in een mep-lijst wat er klaar moet staan, met per kaart het aantal couverts: het walking dinner van 250 naast de lunch van 40. Savour rekent per onderdeel uit hoeveel je nodig hebt. Je team vinkt live af, ook als de wifi wegvalt op locatie, en je print de lijst op één A4 voor de pass.'
       ],
       [
         'Allergenen per gerecht',
@@ -200,7 +200,7 @@ export const CATERING_RICH = {
       ),
       shot(
         'mep-bureau',
-        'Een MEP-lijst in Savour met à la carte en banqueting naast elkaar',
+        'Een mep-lijst in Savour met à la carte en banqueting naast elkaar',
         'Elke kaart zijn eigen couverts',
         'Het event en de vaste kaart naast elkaar, elk met hun eigen aantal gasten. Afvinken, printen en de kookmodus staan bovenin.'
       )
@@ -208,7 +208,7 @@ export const CATERING_RICH = {
     faq: [
       [
         'Werkt het op locatie zonder internet?',
-        'Afvinken op een MEP-lijst wel: Savour onthoudt het en stuurt het zodra er weer verbinding is. Recepten die je eerder opende, lees je ook offline.'
+        'Afvinken op een mep-lijst wel: Savour onthoudt het en stuurt het zodra er weer verbinding is. Recepten die je eerder opende, lees je ook offline.'
       ],
       [
         'Moeten oproepkrachten betalen?',

@@ -415,7 +415,7 @@ const blogSlug = { nl: 'blog', en: 'en/blog' };
   }
   FEATURE_RICH.allergens = ALLERGEN_FEATURE_RICH;
 }
-// MEP-lijsten (tools/site-mep-functie.mjs), live sinds 2026-11-17: direct na "Allergenen per recept".
+// mep-lijsten (tools/site-mep-functie.mjs), live sinds 2026-11-17: direct na "Allergenen per recept".
 {
   const M = MEP_FEATURE;
   FEATURES.splice(FEATURES.findIndex(f => f.id === 'allergens') + 1, 0, { id: 'mep', nl: M.nl, en: M.en });
@@ -430,7 +430,7 @@ const blogSlug = { nl: 'blog', en: 'en/blog' };
   }
   FEATURE_RICH.mep = MEP_FEATURE_RICH;
 }
-// Werkvloer-accounts (tools/site-werkvloer-functie.mjs), 2026-12-08: direct na "MEP-lijsten".
+// Werkvloer-accounts (tools/site-werkvloer-functie.mjs), 2026-12-08: direct na "Mep-lijsten".
 {
   const W = WERKVLOER_FEATURE;
   FEATURES.splice(FEATURES.findIndex(f => f.id === 'mep') + 1, 0, { id: 'werkvloer', nl: W.nl, en: W.en });
@@ -2555,7 +2555,7 @@ function releaseList(list, lang, gu) {
   const file = new URL('vercel.json', ROOT);
   const config = JSON.parse(fs.readFileSync(file, 'utf8'));
   const sources = new Set(moves.map(m => m.source));
-  // Een hoofdstuk dat nu een eigen pagina is (bijv. MEP-lijsten), mag niet meer doorsturen.
+  // Een hoofdstuk dat nu een eigen pagina is (bijv. Mep-lijsten), mag niet meer doorsturen.
   const own = new Set(GUIDE_CHAPTERS.flatMap(ch => Object.keys(GUIDE_HOME).map(l => href(ch.pages[0][l].slug))));
   config.redirects = [...config.redirects.filter(r => !sources.has(r.source) && !own.has(r.source)), ...moves];
   fs.writeFileSync(file, JSON.stringify(config, null, 2) + '\n', 'utf8');

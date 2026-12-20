@@ -88,7 +88,7 @@ export const TOUR_POST = {
             ['Klik op wat oplicht', 'Op de telefoon tik je, op de computer kun je ook de pijltjestoetsen gebruiken.'],
             [
               'Spring naar wat jij wilt weten',
-              'Via de hoofdstukken ga je meteen naar bijvoorbeeld MEP-lijsten of allergenen.'
+              'Via de hoofdstukken ga je meteen naar bijvoorbeeld mep-lijsten of allergenen.'
             ],
             ['Stuur hem door', 'Kopieer het adres uit de adresbalk. Wie de link opent, ziet ook de naam van je zaak.']
           ]
@@ -108,7 +108,7 @@ export const TOUR_POST = {
           '**Terugvinden:** zoeken op naam of ingrediënt, en mappen per post.',
           '**In de keuken:** omrekenen met één klik en grote tekst in de kookmodus.',
           '**Samenwerken:** één receptenboek voor het team, met voor iedereen een eigen rol.',
-          '**MEP-lijsten:** couverts invullen, hoeveelheden laten uitrekenen en afvinken.',
+          '**Mep-lijsten:** couverts invullen, hoeveelheden laten uitrekenen en afvinken.',
           '**Allergenen en foodcost:** zien in welk ingrediënt een allergeen zit, en snel een kostprijs berekenen.',
           '**Printen en delen:** op A4 of A5, of als link voor iemand zonder account.'
         ]

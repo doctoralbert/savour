@@ -84,7 +84,7 @@ function restoreHistoryView(state) {
 
 // Wat er binnen een scherm open staat, zodat vernieuwen, de terugknop van de browser en Terug vanuit een recept
 // daar weer uitkomen: het tabblad en het open menu of gerecht in Foodcost, het open menu in Menu's, de open
-// MEP-lijst, het tabblad in Instellingen en Allergenen. Bij een recept: wat er open stond op het scherm ervoor.
+// mep-lijst, het tabblad in Instellingen en Allergenen. Bij een recept: wat er open stond op het scherm ervoor.
 function viewSubState(id) {
   if (id === 'foodcost') return { t: costTab, o: [...costDishGroups], ...(costOpenFrom || {}) };
   if (id === 'menus') return { m: menusOpenId, g: menusDishOpen, t: menusTab };
@@ -126,7 +126,7 @@ function rememberViewState() {
 }
 
 // Na vernieuwen: de browser bewaart history.state, dus het scherm van vóór het vernieuwen weer openen
-// (Foodcost met hetzelfde tabblad, een menu, een MEP-lijst, een recept met zijn Terug). Anders Alle recepten.
+// (Foodcost met hetzelfde tabblad, een menu, een mep-lijst, een recept met zijn Terug). Anders Alle recepten.
 function restoreReloadedView() {
   const s = history.state;
   const recept = new URLSearchParams(location.search).get('recept');

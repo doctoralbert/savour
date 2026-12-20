@@ -1,4 +1,4 @@
-// Blog: MEP-lijsten in Savour (2026-11-19), in vijf talen. Klopt met js/features/mep.js, mep-import.js en
+// Blog: mep-lijsten in Savour (2026-11-19), in vijf talen. Klopt met js/features/mep.js, mep-import.js en
 // supabase/2026-11-17-mep-alleen-pro.sql: per post kaarten → kopjes → onderdelen met een hoeveelheid per couvert,
 // couverts per kaart per dag, elke dag begint de lijst leeg, afvinken live met naam en tijd (ook offline), kookmodus,
 // printen op één A4 staand of liggend zonder datum en couverts, onderdelen koppelen aan een recept, kopie maken,
@@ -20,20 +20,20 @@ export const MEP_POST = {
   rich: true,
   nl: {
     slug: 'blog/mep-lijsten-in-savour',
-    title: 'MEP-lijsten in Savour: afvinken, rekenen en printen',
-    desc: 'Je MEP-lijst digitaal: per post wat er klaar moet staan, couverts invullen en Savour rekent de hoeveelheden uit, live afvinken met je brigade en printen op één A4. Zo werkt het.',
-    h1: 'MEP-lijsten in Savour: zo werkt het',
+    title: 'Mep-lijsten in Savour: afvinken, rekenen en printen',
+    desc: 'Je mep-lijst digitaal: per post wat er klaar moet staan, couverts invullen en Savour rekent de hoeveelheden uit, live afvinken met je brigade en printen op één A4. Zo werkt het.',
+    h1: 'Mep-lijsten in Savour: zo werkt het',
     lead: 'Elke keuken heeft ze: de lijst aan de muur met alles wat voor de service klaar moet staan. Vaak een Excel-bestand dat iemand elke ochtend uitprint, met pen bijgeschreven couverts. In Savour is die lijst nu digitaal, en hij rekent zelf.',
     brief: [
-      'Per post één MEP-lijst: kaarten, gerechten of kopjes, en daaronder de onderdelen met hun hoeveelheid per couvert.',
+      'Per post één mep-lijst: kaarten, gerechten of kopjes, en daaronder de onderdelen met hun hoeveelheid per couvert.',
       'Vul de couverts in en Savour rekent uit hoeveel je nodig hebt: 40 × 60 g gravlax is 2,4 kg.',
       'Je brigade vinkt live af, ook zonder wifi, en je print de hele lijst op één A4.'
     ],
     sections: [
       [
         'Opgebouwd zoals je keuken werkt',
-        'Een MEP-lijst hoort bij een post: de garde, de patisserie, de warme kant. Daarin staan je kaarten, bijvoorbeeld à la carte en banqueting. Per kaart zet je kopjes, zoals een gang of een gerecht, en daaronder de onderdelen: wat er klaar moet staan, met de hoeveelheid per couvert. Een onderdeel koppel je eventueel aan een recept uit Savour; dan heb je het recept met één tik open.',
-        { shot: shots('nl').desk, alt: 'Een MEP-lijst in Savour met à la carte en banqueting naast elkaar', caption: 'À la carte en banqueting naast elkaar, elk met hun eigen couverts.', wide: true }
+        'Een mep-lijst hoort bij een post: de garde, de patisserie, de warme kant. Daarin staan je kaarten, bijvoorbeeld à la carte en banqueting. Per kaart zet je kopjes, zoals een gang of een gerecht, en daaronder de onderdelen: wat er klaar moet staan, met de hoeveelheid per couvert. Een onderdeel koppel je eventueel aan een recept uit Savour; dan heb je het recept met één tik open.',
+        { shot: shots('nl').desk, alt: 'Een mep-lijst in Savour met à la carte en banqueting naast elkaar', caption: 'À la carte en banqueting naast elkaar, elk met hun eigen couverts.', wide: true }
       ],
       [
         'Couverts invullen, Savour rekent',
@@ -43,7 +43,7 @@ export const MEP_POST = {
       [
         'Afvinken met je hele brigade',
         'Wat klaar is, vink je af. In een keukenteam zie je binnen een paar seconden wat je collega’s afvinkten, met hun naam en de tijd erbij. Valt de wifi weg in de koelcel, dan onthoudt Savour het en stuurt het mee zodra er weer verbinding is. Met "Alleen wat nog moet" zie je alleen wat nog openstaat. Elke dag begint de lijst weer leeg; tussendoor opnieuw beginnen kan met ⋯ Lijst leegmaken.',
-        { shot: shots('nl').phone, alt: 'Een MEP-lijst in Savour op de telefoon met afgevinkte onderdelen', caption: 'Op de telefoon: grote hokjes, de hoeveelheid van vandaag in goud en wie wat afvinkte.' }
+        { shot: shots('nl').phone, alt: 'Een mep-lijst in Savour op de telefoon met afgevinkte onderdelen', caption: 'Op de telefoon: grote hokjes, de hoeveelheid van vandaag in goud en wie wat afvinkte.' }
       ],
       [
         'Groot in de keuken',
@@ -52,14 +52,14 @@ export const MEP_POST = {
       [
         'Printen op één A4',
         'Werk je liever met papier aan de pas? Kies Printen en daarna staand of liggend. Savour zet de hele lijst op één A4, met hokjes om af te vinken, net als je Excel-lijst. Datum en couverts staan er bewust niet op: zo hang je hetzelfde blad elke dag op. Met Savour Pro staat het logo van je restaurant erboven.',
-        { shot: shots('nl').a4, alt: 'Een MEP-lijst uit Savour, geprint op één A4', caption: 'Zo komt de lijst uit de printer: één A4, met hokjes en zonder datum.' }
+        { shot: shots('nl').a4, alt: 'Een mep-lijst uit Savour, geprint op één A4', caption: 'Zo komt de lijst uit de printer: één A4, met hokjes en zonder datum.' }
       ],
       [
         'Je eigen lijst overzetten',
         'Je hoeft niets over te typen. Kies Importeren en geef je Excel-bestand, Word-document of tekst. Savour deelt de lijst in kaarten, kopjes en onderdelen. Een foto van je lijst aan de muur leest de AI, met Savour Pro. Daarna kijk je alles na voordat het wordt opgeslagen; wat Savour niet zeker weet, staat geel gemarkeerd.',
         {
           steps: [
-            ['Open MEP', 'Of het blok MEP-lijsten op het scherm van je keukenteam.'],
+            ['Open Mep-lijsten', 'Of het blok mep-lijsten op het scherm van je keukenteam.'],
             ['Kies Importeren', 'Excel (.xlsx of .csv), Word, tekst of een foto.'],
             ['Kijk het na', 'Verschuif wat anders moet en controleer de gele regels.'],
             ['Opslaan', 'Je lijst staat klaar, voor jou of voor je hele team.']
@@ -72,10 +72,10 @@ export const MEP_POST = {
       ],
       [
         'Wat kost het?',
-        'MEP-lijsten maken en beheren hoort bij [Savour Pro](/savour-pro). Afvinken kan iedereen in het keukenteam, ook met een gratis account. Nieuwe accounts krijgen 7 dagen Pro gratis. Eerst kijken? [Open de demo](/?demo=1) en kies MEP, of lees meer op [MEP-lijsten](/mep-lijsten).'
+        'Mep-lijsten maken en beheren hoort bij [Savour Pro](/savour-pro). Afvinken kan iedereen in het keukenteam, ook met een gratis account. Nieuwe accounts krijgen 7 dagen Pro gratis. Eerst kijken? [Open de demo](/?demo=1) en kies Mep-lijsten, of lees meer op [Mep-lijsten](/mep-lijsten).'
       ]
     ],
-    outro: 'Deze uitleg beschrijft de MEP-lijst zoals hij nu live staat. Verandert er iets, dan passen we het hier aan.'
+    outro: 'Deze uitleg beschrijft de mep-lijst zoals hij nu live staat. Verandert er iets, dan passen we het hier aan.'
   },
   en: {
     slug: KEY,
@@ -118,7 +118,7 @@ export const MEP_POST = {
         'There is nothing to retype. Choose Import and give Savour your Excel file, Word document or text. Savour sorts the list into menus, headings and items. A photo of the list on your wall is read by the AI, with Savour Pro. Then you check everything before it is saved; whatever Savour is not sure about is marked in yellow.',
         {
           steps: [
-            ['Open Prep', 'Or the Prep lists block on your kitchen team screen.'],
+            ['Open Prep lists', 'Or the Prep lists block on your kitchen team screen.'],
             ['Choose Import', 'Excel (.xlsx or .csv), Word, text or a photo.'],
             ['Check it', 'Move what needs to change and check the yellow lines.'],
             ['Save', 'Your list is ready, for you or for your whole team.']
@@ -131,7 +131,7 @@ export const MEP_POST = {
       ],
       [
         'What does it cost?',
-        'Creating and managing prep lists is part of [Savour Pro](/en/pro). Anyone in the kitchen team can tick off, even with a free account. New accounts get 7 days of Pro for free. Want to look first? [Open the demo](/en?demo=1) and choose Prep, or read more on [Prep lists](/en/prep-lists).'
+        'Creating and managing prep lists is part of [Savour Pro](/en/pro). Anyone in the kitchen team can tick off, even with a free account. New accounts get 7 days of Pro for free. Want to look first? [Open the demo](/en?demo=1) and choose Prep lists, or read more on [Prep lists](/en/prep-lists).'
       ]
     ],
     outro: 'This explains the prep list as it is live today. If anything changes, we will update it here.'
@@ -180,7 +180,7 @@ export const MEP_POST_DE = {
         'Du musst nichts abtippen. Wähle Importieren und gib Savour deine Excel-Datei, dein Word-Dokument oder Text. Savour teilt die Liste in Karten, Überschriften und Posten. Ein Foto deiner Liste an der Wand liest die KI, mit Savour Pro. Danach prüfst du alles, bevor es gespeichert wird; was Savour nicht sicher weiß, ist gelb markiert.',
         {
           steps: [
-            ['Öffne MEP', 'Oder den Block MEP-Listen auf dem Bildschirm deines Küchenteams.'],
+            ['Öffne MEP-Listen', 'Oder den Block MEP-Listen auf dem Bildschirm deines Küchenteams.'],
             ['Wähle Importieren', 'Excel (.xlsx oder .csv), Word, Text oder ein Foto.'],
             ['Prüfen', 'Verschieb, was anders sein muss, und prüf die gelben Zeilen.'],
             ['Speichern', 'Deine Liste ist bereit, für dich oder dein ganzes Team.']
@@ -193,7 +193,7 @@ export const MEP_POST_DE = {
       ],
       [
         'Was kostet es?',
-        'MEP-Listen erstellen und verwalten gehört zu [Savour Pro](/de/preise). Abhaken kann jeder im Küchenteam, auch mit einem kostenlosen Konto. Neue Konten bekommen 7 Tage Pro gratis. Erst schauen? [Öffne die Demo](/de?demo=1) und wähle MEP, oder lies mehr unter [MEP-Listen](/de/mep-listen).'
+        'MEP-Listen erstellen und verwalten gehört zu [Savour Pro](/de/preise). Abhaken kann jeder im Küchenteam, auch mit einem kostenlosen Konto. Neue Konten bekommen 7 Tage Pro gratis. Erst schauen? [Öffne die Demo](/de?demo=1) und wähle MEP-Listen, oder lies mehr unter [MEP-Listen](/de/mep-listen).'
       ]
     ],
     outro: 'Diese Erklärung beschreibt die MEP-Liste, wie sie jetzt live ist. Ändert sich etwas, passen wir es hier an.'
@@ -242,7 +242,7 @@ export const MEP_POST_ES = {
         'No hay que copiar nada a mano. Elige Importar y dale a Savour tu Excel, tu documento Word o un texto. Savour ordena la lista en cartas, encabezados y elementos. Una foto de la lista de la pared la lee la IA, con Savour Pro. Después revisas todo antes de guardar; lo que Savour no tiene claro aparece en amarillo.',
         {
           steps: [
-            ['Abre MEP', 'O el bloque Listas MEP en la pantalla de tu equipo de cocina.'],
+            ['Abre Listas MEP', 'O el bloque Listas MEP en la pantalla de tu equipo de cocina.'],
             ['Elige Importar', 'Excel (.xlsx o .csv), Word, texto o una foto.'],
             ['Revísalo', 'Mueve lo que deba cambiar y revisa las líneas amarillas.'],
             ['Guardar', 'Tu lista está lista, para ti o para todo tu equipo.']
@@ -255,7 +255,7 @@ export const MEP_POST_ES = {
       ],
       [
         '¿Cuánto cuesta?',
-        'Crear y gestionar listas MEP forma parte de [Savour Pro](/es/precios). Marcar lo puede hacer cualquiera del equipo de cocina, también con una cuenta gratuita. Las cuentas nuevas tienen 7 días de Pro gratis. ¿Quieres verlo primero? [Abre la demo](/es?demo=1) y elige MEP, o lee más en [Listas MEP](/es/listas-mep).'
+        'Crear y gestionar listas MEP forma parte de [Savour Pro](/es/precios). Marcar lo puede hacer cualquiera del equipo de cocina, también con una cuenta gratuita. Las cuentas nuevas tienen 7 días de Pro gratis. ¿Quieres verlo primero? [Abre la demo](/es?demo=1) y elige Listas MEP, o lee más en [Listas MEP](/es/listas-mep).'
       ]
     ],
     outro: 'Esta explicación describe la lista MEP tal como está ahora. Si cambia algo, lo actualizamos aquí.'
@@ -304,7 +304,7 @@ export const MEP_POST_FR = {
         'Rien à retaper. Choisis Importer et donne à Savour ton fichier Excel, ton document Word ou du texte. Savour range la liste en cartes, intitulés et éléments. Une photo de la liste au mur est lue par l’IA, avec Savour Pro. Ensuite, tu vérifies tout avant l’enregistrement ; ce dont Savour n’est pas sûr est surligné en jaune.',
         {
           steps: [
-            ['Ouvre MEP', 'Ou le bloc Listes MEP sur l’écran de ton équipe de cuisine.'],
+            ['Ouvre Listes MEP', 'Ou le bloc Listes MEP sur l’écran de ton équipe de cuisine.'],
             ['Choisis Importer', 'Excel (.xlsx ou .csv), Word, texte ou une photo.'],
             ['Vérifie', 'Déplace ce qui doit changer et contrôle les lignes jaunes.'],
             ['Enregistre', 'Ta liste est prête, pour toi ou pour toute ton équipe.']
@@ -317,7 +317,7 @@ export const MEP_POST_FR = {
       ],
       [
         'Combien ça coûte ?',
-        'Créer et gérer des listes MEP fait partie de [Savour Pro](/fr/tarifs). Tout le monde dans l’équipe de cuisine peut cocher, même avec un compte gratuit. Les nouveaux comptes ont 7 jours de Pro offerts. Tu veux d’abord regarder ? [Ouvre la démo](/fr?demo=1) et choisis MEP, ou lis la suite sur [Listes MEP](/fr/listes-mep).'
+        'Créer et gérer des listes MEP fait partie de [Savour Pro](/fr/tarifs). Tout le monde dans l’équipe de cuisine peut cocher, même avec un compte gratuit. Les nouveaux comptes ont 7 jours de Pro offerts. Tu veux d’abord regarder ? [Ouvre la démo](/fr?demo=1) et choisis Listes MEP, ou lis la suite sur [Listes MEP](/fr/listes-mep).'
       ]
     ],
     outro: 'Cette explication décrit la liste MEP telle qu’elle est en ligne aujourd’hui. Si quelque chose change, nous la mettrons à jour ici.'

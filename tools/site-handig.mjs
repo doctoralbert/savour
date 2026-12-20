@@ -100,7 +100,7 @@ export const HOME_HANDY = {
 // Extra regel onder een functiepagina (PAGE_MORE, op functie-id) of onder een artikel (POST_MORE, op post-id):
 // [adres, naam, korte uitleg].
 const MEP_GUIDE = {
-  nl: ['handleiding-mep-lijsten', 'Handleiding MEP-lijsten', 'Stap voor stap: een lijst maken, afvinken en printen.'],
+  nl: ['handleiding-mep-lijsten', 'Handleiding mep-lijsten', 'Stap voor stap: een lijst maken, afvinken en printen.'],
   en: ['en/guide-prep-lists', 'Prep list guide', 'Step by step: make a list, tick it off and print it.'],
   de: ['de/handbuch-mep-listen', 'Handbuch MEP-Listen', 'Schritt für Schritt: Liste erstellen, abhaken und drucken.'],
   es: ['es/manual-listas-mep', 'Manual de listas MEP', 'Paso a paso: crear una lista, marcarla e imprimirla.'],

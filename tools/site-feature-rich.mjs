@@ -49,8 +49,8 @@ export const FEATURE_RICH = {
           'Nee. Elk bestand dat je importeert en elk resultaat van de AI wordt bewaard. Sluit je Savour voordat je hebt opgeslagen, of valt de verbinding weg, dan biedt Savour het de volgende keer opnieuw aan.'
         ],
         [
-          'Kan ik ook mijn MEP-lijsten importeren?',
-          'Ja. Met Savour Pro lees je een MEP-lijst in uit Excel, Word, tekst of een foto; je keurt alles goed voordat het wordt opgeslagen. [Over MEP-lijsten](@feature:mep).'
+          'Kan ik ook mijn mep-lijsten importeren?',
+          'Ja. Met Savour Pro lees je een mep-lijst in uit Excel, Word, tekst of een foto; je keurt alles goed voordat het wordt opgeslagen. [Over mep-lijsten](@feature:mep).'
         ],
         [
           'Leert Savour van wat ik verbeter?',
@@ -304,7 +304,7 @@ export const FEATURE_RICH = {
         ],
         [
           'Helpt Savour ook bij de mise-en-place?',
-          'Ja. Onder MEP maak je met Savour Pro per post een lijst met kaarten en onderdelen. Iedereen in het keukenteam vinkt live af, ook met een gratis account. [Over MEP-lijsten](@feature:mep).'
+          'Ja. Onder Mep-lijsten maak je met Savour Pro per post een lijst met kaarten en onderdelen. Iedereen in het keukenteam vinkt live af, ook met een gratis account. [Over mep-lijsten](@feature:mep).'
         ]
       ]
     },
@@ -341,7 +341,7 @@ export const FEATURE_RICH = {
         ],
         [
           'Does Savour help with mise en place too?',
-          'Yes. Under Prep you create a list per section with cards and items, with Savour Pro. Everyone in the kitchen team ticks off live, also with a free account. [About prep lists](@feature:mep).'
+          'Yes. Under Prep lists you create a list per section with cards and items, with Savour Pro. Everyone in the kitchen team ticks off live, also with a free account. [About prep lists](@feature:mep).'
         ]
       ]
     },
@@ -381,7 +381,7 @@ export const FEATURE_RICH = {
         ],
         [
           'Hilft Savour auch bei der Mise en place?',
-          'Ja. Unter MEP legst du mit Savour Pro pro Posten eine Liste mit Karten und Positionen an. Alle im Küchenteam haken live ab, auch mit einem kostenlosen Konto. [Zu den MEP-Listen](@feature:mep).'
+          'Ja. Unter MEP-Listen legst du mit Savour Pro pro Posten eine Liste mit Karten und Positionen an. Alle im Küchenteam haken live ab, auch mit einem kostenlosen Konto. [Zu den MEP-Listen](@feature:mep).'
         ]
       ]
     },
@@ -421,7 +421,7 @@ export const FEATURE_RICH = {
         ],
         [
           '¿Ayuda Savour también con la mise en place?',
-          'Sí. En MEP creas con Savour Pro una lista por partida con tarjetas y elementos. Todo el equipo de cocina marca en directo, también con una cuenta gratuita. [Sobre las listas MEP](@feature:mep).'
+          'Sí. En Listas MEP creas con Savour Pro una lista por partida con tarjetas y elementos. Todo el equipo de cocina marca en directo, también con una cuenta gratuita. [Sobre las listas MEP](@feature:mep).'
         ]
       ]
     },
@@ -461,7 +461,7 @@ export const FEATURE_RICH = {
         ],
         [
           'Savour aide-t-il aussi pour la mise en place ?',
-          'Oui. Dans MEP, tu crées avec Savour Pro une liste par poste avec cartes et éléments. Toute l’équipe de cuisine coche en direct, même avec un compte gratuit. [Les listes MEP](@feature:mep).'
+          'Oui. Dans Listes MEP, tu crées avec Savour Pro une liste par poste avec cartes et éléments. Toute l’équipe de cuisine coche en direct, même avec un compte gratuit. [Les listes MEP](@feature:mep).'
         ]
       ]
     }
@@ -502,8 +502,8 @@ export const FEATURE_RICH = {
           'Je haalt diegene uit het team. De recepten in het keukenteam blijven van de keuken.'
         ],
         [
-          'Kan de brigade samen een MEP-lijst afvinken?',
-          'Ja. De MEP-lijsten staan ook op het keukenteam-scherm. Iedereen vinkt live af, ook met een gratis account, en ziet wie wat heeft afgevinkt. [Over MEP-lijsten](@feature:mep).'
+          'Kan de brigade samen een mep-lijst afvinken?',
+          'Ja. De mep-lijsten staan ook op het keukenteam-scherm. Iedereen vinkt live af, ook met een gratis account, en ziet wie wat heeft afgevinkt. [Over mep-lijsten](@feature:mep).'
         ],
         [
           'Kan een medewerker alleen de recepten zien die ik kies?',
@@ -511,7 +511,7 @@ export const FEATURE_RICH = {
         ],
         [
           'Werkt het ook zonder wifi?',
-          'Recepten die je eenmaal hebt geopend, lees je ook zonder internet. Wat je offline afvinkt op een MEP-lijst, bewaart Savour en verstuurt het zodra je weer verbinding hebt.'
+          'Recepten die je eenmaal hebt geopend, lees je ook zonder internet. Wat je offline afvinkt op een mep-lijst, bewaart Savour en verstuurt het zodra je weer verbinding hebt.'
         ]
       ]
     },
@@ -952,8 +952,8 @@ export const FEATURE_RICH = {
           'Ja. Heb je een recept omgerekend, dan print je precies die hoeveelheden.'
         ],
         [
-          'Kan ik ook een MEP-lijst printen?',
-          'Ja. Elke MEP-lijst print je op één A4, staand of liggend, om aan de muur van je post te hangen. [Over MEP-lijsten](@feature:mep).'
+          'Kan ik ook een mep-lijst printen?',
+          'Ja. Elke mep-lijst print je op één A4, staand of liggend, om aan de muur van je post te hangen. [Over mep-lijsten](@feature:mep).'
         ]
       ]
     },
@@ -1371,7 +1371,7 @@ export const FEATURE_RICH = {
         ],
         [
           'Helpt Savour ook bij de mise-en-place?',
-          'Ja. Onder MEP maak je met Savour Pro per post een lijst met kaarten en onderdelen. Iedereen in het keukenteam vinkt live af, ook met een gratis account. [Over MEP-lijsten](@feature:mep).'
+          'Ja. Onder Mep-lijsten maak je met Savour Pro per post een lijst met kaarten en onderdelen. Iedereen in het keukenteam vinkt live af, ook met een gratis account. [Over mep-lijsten](@feature:mep).'
         ],
         [
           'Leert Savour van wat ik verbeter?',
@@ -1411,7 +1411,7 @@ export const FEATURE_RICH = {
         ['Do my recipes stay if I stop?', 'Yes. Your recipes are always yours; if you stop Pro, everything stays.'],
         [
           'Does Savour help with mise en place too?',
-          'Yes. Under Prep you create a list per section with cards and items, with Savour Pro. Everyone in the kitchen team ticks off live, also with a free account. [About prep lists](@feature:mep).'
+          'Yes. Under Prep lists you create a list per section with cards and items, with Savour Pro. Everyone in the kitchen team ticks off live, also with a free account. [About prep lists](@feature:mep).'
         ],
         [
           'Does Savour learn from what I correct?',
@@ -1454,7 +1454,7 @@ export const FEATURE_RICH = {
         ],
         [
           'Hilft Savour auch bei der Mise en place?',
-          'Ja. Unter MEP legst du mit Savour Pro pro Posten eine Liste mit Karten und Positionen an. Alle im Küchenteam haken live ab, auch mit einem kostenlosen Konto. [Zu den MEP-Listen](@feature:mep).'
+          'Ja. Unter MEP-Listen legst du mit Savour Pro pro Posten eine Liste mit Karten und Positionen an. Alle im Küchenteam haken live ab, auch mit einem kostenlosen Konto. [Zu den MEP-Listen](@feature:mep).'
         ],
         [
           'Lernt Savour aus dem, was ich verbessere?',
@@ -1494,7 +1494,7 @@ export const FEATURE_RICH = {
         ['¿Se quedan mis recetas si lo dejo?', 'Sí. Tus recetas siempre son tuyas; si dejas Pro, todo se queda.'],
         [
           '¿Ayuda Savour también con la mise en place?',
-          'Sí. En MEP creas con Savour Pro una lista por partida con tarjetas y elementos. Todo el equipo de cocina marca en directo, también con una cuenta gratuita. [Sobre las listas MEP](@feature:mep).'
+          'Sí. En Listas MEP creas con Savour Pro una lista por partida con tarjetas y elementos. Todo el equipo de cocina marca en directo, también con una cuenta gratuita. [Sobre las listas MEP](@feature:mep).'
         ],
         [
           '¿Aprende Savour de lo que corrijo?',
@@ -1537,7 +1537,7 @@ export const FEATURE_RICH = {
         ],
         [
           'Savour aide-t-il aussi pour la mise en place ?',
-          'Oui. Dans MEP, tu crées avec Savour Pro une liste par poste avec cartes et éléments. Toute l’équipe de cuisine coche en direct, même avec un compte gratuit. [Les listes MEP](@feature:mep).'
+          'Oui. Dans Listes MEP, tu crées avec Savour Pro une liste par poste avec cartes et éléments. Toute l’équipe de cuisine coche en direct, même avec un compte gratuit. [Les listes MEP](@feature:mep).'
         ],
         [
           'Savour apprend-il de ce que je corrige ?',
@@ -1582,12 +1582,12 @@ export const FEATURE_RICH = {
           'Ja. Als kok bekijkt, print en rekent iemand om, maar verandert niets aan de recepturen.'
         ],
         [
-          'Kan de brigade samen een MEP-lijst afvinken?',
-          'Ja. De MEP-lijsten staan ook op het keukenteam-scherm. Iedereen vinkt live af, ook met een gratis account, en ziet wie wat heeft afgevinkt. [Over MEP-lijsten](@feature:mep).'
+          'Kan de brigade samen een mep-lijst afvinken?',
+          'Ja. De mep-lijsten staan ook op het keukenteam-scherm. Iedereen vinkt live af, ook met een gratis account, en ziet wie wat heeft afgevinkt. [Over mep-lijsten](@feature:mep).'
         ],
         [
           'Werkt het ook zonder wifi?',
-          'Recepten die je eenmaal hebt geopend, lees je ook zonder internet. Wat je offline afvinkt op een MEP-lijst, bewaart Savour en verstuurt het zodra je weer verbinding hebt.'
+          'Recepten die je eenmaal hebt geopend, lees je ook zonder internet. Wat je offline afvinkt op een mep-lijst, bewaart Savour en verstuurt het zodra je weer verbinding hebt.'
         ]
       ]
     },

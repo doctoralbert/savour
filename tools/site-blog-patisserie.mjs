@@ -54,7 +54,7 @@ export const PATISSERIE_POST = {
       ],
       [
         'Printen voor de bakkerij',
-        'Print een los recept of een hele map in één keer, omgerekend als je wilt, met of zonder allergenen. Met Savour Pro staat het logo van je zaak erop. En wat er vandaag klaar moet staan, zet je in een [MEP-lijst](/blog/mep-lijsten-in-savour) die je team afvinkt.'
+        'Print een los recept of een hele map in één keer, omgerekend als je wilt, met of zonder allergenen. Met Savour Pro staat het logo van je zaak erop. En wat er vandaag klaar moet staan, zet je in een [Mep-lijst](/blog/mep-lijsten-in-savour) die je team afvinkt.'
       ],
       [
         'Wat Savour (nog) niet doet',

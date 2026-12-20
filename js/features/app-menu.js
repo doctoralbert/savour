@@ -88,7 +88,7 @@ function appMenuData() {
         item('inviteColleague()', t('Collega uitnodigen'), '', false, 'gift'),
         ...(showInstall ? [item('installApp()', t('App installeren'), '', false, 'download')] : []),
         item("go('settings')", t('Instellingen'), '', active === 'settings', 'settings'),
-        // Community: forum met andere koks (js/features/community.js). Licht of donker staat bovenin de balk.
+        // Community: forum met andere koks (js/features/community.js). Licht of donker staat onderaan dit lijstje.
         { ...item("go('community')", t('Community'), '', active === 'community', 'chat'), badge: communityUnread },
         // Hulp en contact stond alleen in de voettekst; in de keuken zoek je het in het menu.
         item("openPublicInfo('contact')", t('Hulp en contact'), '', false, 'info'),
@@ -98,25 +98,52 @@ function appMenuData() {
   ];
 }
 
-// Het dagelijkse werk staat als eigen knop in de balk (2026-12-20, eerder onder "Tools"): Menu's (js/features/menus.js,
-// voorlopig alleen waar de volledige foodcost aan staat), MEP (js/features/mep.js) en Foodcost
-// (js/features/foodcost-screens.js). floor: werkvloer, dan alleen de MEP-lijsten.
+// Menu's (2026-12-20): alles rond het menu onder één knop, zodat de balk rustig blijft: de menu's zelf
+// (js/features/menus.js, voorlopig alleen waar de volledige foodcost aan staat), foodcost en mep-lijsten.
+// floor: werkvloer, dan is het één knop naar de mep-lijsten.
 function appMenuWork(active, item, floor = false) {
-  const knop = (id, title, ico) => ({
-    id,
-    title,
-    direct: `appMenuGo('${id}')`,
-    on: active === id,
-    items: [item(`appMenuGo('${id}')`, title, '', active === id, ico)]
-  });
+  if (floor)
+    return [
+      {
+        id: 'menus',
+        title: t('Mep-lijsten'),
+        direct: "appMenuGo('mep')",
+        on: active === 'mep',
+        items: [item("appMenuGo('mep')", t('Mep-lijsten'), '', active === 'mep', 'list')]
+      }
+    ];
+  const full = foodcostTestOn();
   return [
-    ...(floor || !foodcostTestOn() ? [] : [knop('menus', t('Menu’s'), 'utensils')]),
-    knop('mep', t('MEP'), 'list'),
-    ...(floor ? [] : [knop('foodcost', t('Foodcost'), 'chart')])
+    {
+      id: 'menus',
+      title: full ? t('Menu’s') : t('Foodcost en mep'),
+      on: ['menus', 'foodcost', 'mep'].includes(active),
+      items: [
+        ...(full
+          ? [
+              item(
+                "appMenuGo('menus')",
+                t('Alle menu’s'),
+                t('Gangenmenu’s en je kaart.'),
+                active === 'menus',
+                'utensils'
+              )
+            ]
+          : []),
+        item(
+          "appMenuGo('foodcost')",
+          t('Foodcost'),
+          t('Kostprijs en marge per gerecht.'),
+          active === 'foodcost',
+          'chart'
+        ),
+        item("appMenuGo('mep')", t('Mep-lijsten'), t('Wat er vandaag klaar moet staan.'), active === 'mep', 'list')
+      ]
+    }
   ];
 }
 
-// Nog een keer op de knop van het scherm waar je al bent: terug naar het overzicht (alle menu's, alle MEP-lijsten).
+// Nog een keer op de knop van het scherm waar je al bent: terug naar het overzicht (alle menu's, alle mep-lijsten).
 function appMenuGo(id) {
   if (document.querySelector('#appShell .view.active')?.id === id) {
     if (id === 'menus') menusOpenId = menusDishOpen = null;
@@ -296,7 +323,7 @@ function appNavDropHtml(g) {
           )
           .join(
             ''
-          )}</div><button type="button" class="app-nav-logout" onclick="appNavPick(this);${appMenuLogout().action}">${esc(appMenuLogout().label)}</button></div>`
+          )}</div><button type="button" class="app-nav-theme" onclick="toggleTheme()" aria-label="${esc(t('Licht of donker'))}" title="${esc(t('Licht of donker'))}">${icon('moon', { size: 16 })}<span>${esc(t('Licht of donker'))}</span></button><button type="button" class="app-nav-logout" onclick="appNavPick(this);${appMenuLogout().action}">${esc(appMenuLogout().label)}</button></div>`
       : '';
   return `<div class="app-nav-drop${g.id === 'mine' ? ' is-right' : g.side ? ' is-wide' : ''}" role="menu" aria-label="${esc(g.title)}">${body}${foot}</div>`;
 }
@@ -310,7 +337,7 @@ function appNavItemHtml(g, label) {
 
 // ---- Telefoon: de balk onderin ----
 // Wat je in de keuken het meest gebruikt: Recepten, Menu's (of Mappen zolang Menu's nog niet voor iedereen is),
-// toevoegen, MEP en Meer (het hele menu). De werkvloer voegt niets toe en ziet de knoppen van de zaak.
+// toevoegen, Keukenteams en Meer (het hele menu). De werkvloer voegt niets toe en ziet de knoppen van de zaak.
 function renderBottomNav() {
   const nav = document.querySelector('.mobile-bottom-nav');
   if (!nav) return;
@@ -323,14 +350,16 @@ function renderBottomNav() {
   const items = [
     btn("go('recipes')", 'book', t('Recepten'), recipesOn),
     !floor && foodcostTestOn()
-      ? btn("appMenuGo('menus')", 'utensils', t('Menu’s'), active === 'menus')
+      ? btn("appMenuGo('menus')", 'utensils', t('Menu’s'), ['menus', 'foodcost', 'mep'].includes(active))
       : btn(floor ? "go('folders')" : 'openFolderChooser()', 'folder', t('Mappen'), inFolders),
     floor
       ? btn(`openShared('${escJs(floor.id)}')`, 'users', t('Keukenteams'), active === 'shared')
       : btn("go('import')", 'plus', t('Toevoegen'), ['import', 'editor'].includes(active), 'is-add'),
-    ...(floor && !teamMepOn(floor) ? [] : [btn("appMenuGo('mep')", 'list', t('MEP'), active === 'mep')]),
+    floor
+      ? teamMepOn(floor) && btn("appMenuGo('mep')", 'list', t('Mep-lijsten'), active === 'mep')
+      : btn('openSharedChooser()', 'users', t('Keukenteams'), ['shared', 'sharedFolderDetail'].includes(active)),
     btn('toggleMobileMenu()', 'menu', t('Meer'))
-  ];
+  ].filter(Boolean);
   nav.innerHTML = items.join('');
   nav.style.setProperty('grid-template-columns', `repeat(${items.length}, 1fr)`, 'important');
 }

@@ -3,16 +3,16 @@
 export const stringsFr = {
   'De database is nog niet bijgewerkt. Probeer het later nog eens.':
     'La base de données n’est pas encore à jour. Réessaie plus tard.',
-  'Werk je menu uit: de gerechten en per gerecht de componenten. Daaruit maak je je MEP-lijsten per partie, en in Foodcost zie je meteen wat het kost.':
+  'Werk je menu uit: de gerechten en per gerecht de componenten. Daaruit maak je je mep-lijsten per partie, en in Foodcost zie je meteen wat het kost.':
     'Élabore ton menu : les plats et, pour chaque plat, les composants. Tu en tires tes listes de mise en place par partie, et Food cost te montre ce que ça coûte.',
-  'MEP-lijsten maken': 'Créer les listes de MEP',
+  'Mep-lijsten maken': 'Créer les listes de MEP',
   'Foodcost bekijken': 'Voir le food cost',
   'partie?': 'partie ?',
   'Partie kiezen': 'Choisir la partie',
   'Nog geen componenten. Voeg een recept toe (bijvoorbeeld 1 portie beurre blanc) of een ingrediënt (bijvoorbeeld 160 g kabeljauwfilet).':
     'Pas encore de composants. Ajoute une recette (par exemple 1 portion de beurre blanc) ou un ingrédient (par exemple 160 g de filet de cabillaud).',
   'Uit dit menu halen': 'Retirer de ce menu',
-  'Geef elk component een partie (de post die het maakt). Met MEP-lijsten maken komt alles in één MEP-lijst per partie; een lijst met dezelfde naam vult Savour aan.':
+  'Geef elk component een partie (de post die het maakt). Met mep-lijsten maken komt alles in één mep-lijst per partie; een lijst met dezelfde naam vult Savour aan.':
     'Donne à chaque composant une partie (le poste qui le prépare). Avec Créer les listes de MEP, tout va dans une liste par partie ; Savour complète une liste du même nom.',
   'Voeg je eerste gerecht toe.': 'Ajoute ton premier plat.',
   'Nieuw gerecht': 'Nouveau plat',
@@ -26,13 +26,13 @@ export const stringsFr = {
   'Naam van de partie, bijvoorbeeld Garde, Saucier of Patisserie':
     'Nom de la partie, par exemple Garde-manger, Saucier ou Pâtisserie',
   'Welke partie maakt dit?': 'Quelle partie prépare ceci ?',
-  'MEP-lijsten klaar': 'Listes de MEP prêtes',
+  'Mep-lijsten klaar': 'Listes de MEP prêtes',
   Openen: 'Ouvrir',
   'Niet nu': 'Pas maintenant',
   'In welk menu staat dit gerecht?': 'Dans quel menu est ce plat ?',
   'Nog in geen menu': 'Dans aucun menu pour l’instant',
-  'Gerechten en componenten, en daaruit je MEP-lijsten.': 'Plats et composants, et tes listes de MEP qui en découlent.',
-  'Je menu met gerechten en componenten, en daaruit je MEP-lijsten.':
+  'Gerechten en componenten, en daaruit je mep-lijsten.': 'Plats et composants, et tes listes de MEP qui en découlent.',
+  'Je menu met gerechten en componenten, en daaruit je mep-lijsten.':
     'Ton menu avec plats et composants, et tes listes de MEP qui en découlent.',
   'component heeft nog geen partie. Voor welke partie is het?':
     'composant n’a pas encore de partie. Pour quelle partie est-il ?',
@@ -145,7 +145,7 @@ export const stringsFr = {
   'Hele gerecht': 'Plat entier',
   'Voeg eerst componenten toe aan een gerecht.': 'Ajoute d’abord des éléments à un plat.',
   'Vul minstens één partie in.': 'Saisis au moins une partie.',
-  'Welke partie maakt wat? Elke partie krijgt een eigen MEP-lijst; een lijst met dezelfde naam vult Savour aan. Wat leeg blijft, komt niet op een lijst.':
+  'Welke partie maakt wat? Elke partie krijgt een eigen mep-lijst; een lijst met dezelfde naam vult Savour aan. Wat leeg blijft, komt niet op een lijst.':
     'Quelle partie fait quoi ? Chaque partie a sa propre liste de MEP ; Savour complète une liste du même nom. Ce qui reste vide ne va sur aucune liste.',
   'Losse gerechten': 'Plats hors menu',
   'Los gerecht maken': 'Créer un plat hors menu',
@@ -178,7 +178,7 @@ export const stringsFr = {
   'Onder welke kop staat dit gerecht?': 'Sous quelle rubrique placer ce plat ?',
   'Prijs op de kaart, met btw': 'Prix sur la carte, TTC',
   'bijv. 24,50': 'p. ex. 24,50',
-  'Je gangenmenu’s en je kaart, per gerecht uitgewerkt. Daaruit maak je je MEP-lijsten en je foodcost.':
+  'Je gangenmenu’s en je kaart, per gerecht uitgewerkt. Daaruit maak je je mep-lijsten en je foodcost.':
     'Vos menus à plusieurs services et votre carte, plat par plat. Vous en tirez vos listes de mise en place et votre food cost.',
   'nog geen gerechten': 'pas encore de plats',
   'Menu aanpassen': 'Modifier le menu',
@@ -205,10 +205,10 @@ export const stringsFr = {
   'Staat nu in het menu:': 'Maintenant dans le menu :',
   'Menu openen': 'Ouvrir le menu',
   'Verder met dit recept': 'Continuer avec cette recette',
-  'MEP-lijsten aanvullen': 'Compléter les listes MEP',
+  'Mep-lijsten aanvullen': 'Compléter les listes MEP',
   'Iets veranderd aan het menu? Maak de lijsten opnieuw: Savour vult aan en haalt nooit iets weg.':
     'Le menu a changé ? Refais les listes : Savour complète et ne retire jamais rien.',
-  'Kies per gerecht welke partie wat maakt. Elke partie krijgt een eigen MEP-lijst.':
+  'Kies per gerecht welke partie wat maakt. Elke partie krijgt een eigen mep-lijst.':
     'Choisis par plat quelle partie fait quoi. Chaque partie a sa propre liste MEP.',
   'component heeft nog geen partie en staat op geen enkele lijst.':
     'composant n’a pas encore de partie et ne figure sur aucune liste.',
@@ -216,7 +216,7 @@ export const stringsFr = {
     'composants n’ont pas encore de partie et ne figurent sur aucune liste.',
   'Onder Recepten staan ook je mappen: orden recepten per partie, menu of seizoen. Een recept kan in meer mappen staan.':
     'Sous Recettes se trouvent aussi tes dossiers : classe les recettes par partie, menu ou saison. Une recette peut être dans plusieurs dossiers.',
-  'Zet je gerechten in een menu of kaart. Daar zie je ook de kostprijs, de MEP en de allergenen.':
+  'Zet je gerechten in een menu of kaart. Daar zie je ook de kostprijs, de mep en de allergenen.':
     'Mets tes plats dans un menu ou une carte. Tu y vois aussi le coût, la MEP et les allergènes.',
   'Per post een lijst met alles wat vandaag klaar moet staan. Iedereen vinkt af op de eigen telefoon.':
     'Une liste par poste avec tout ce qui doit être prêt aujourd’hui. Chacun coche sur son propre téléphone.',
@@ -226,9 +226,17 @@ export const stringsFr = {
   'Kies een gangenmenu of een à la carte kaart en voeg je gerechten toe.':
     'Choisis un menu en plusieurs services ou une carte et ajoute tes plats.',
   'Open een menu': 'Ouvre un menu',
-  'In een menu zie je bovenin vier tabbladen: de kaart, de kostprijs, de MEP en de allergenen. Alles over één menu op één plek.':
+  'In een menu zie je bovenin vier tabbladen: de kaart, de kostprijs, de mep en de allergenen. Alles over één menu op één plek.':
     'Dans un menu, tu vois en haut quatre onglets : la carte, le coût, la MEP et les allergènes. Tout sur un menu au même endroit.',
-  MEP: 'MEP',
+  Mep: 'MEP',
+  'Foodcost en mep': 'Coûts et MEP',
+  'Alle menu’s': 'Tous les menus',
+  'Gangenmenu’s en je kaart.': 'Menus en plusieurs services et ta carte.',
+  'Kostprijs en marge per gerecht.': 'Coût et marge par plat.',
+  'Wat er vandaag klaar moet staan.': 'Ce qui doit être prêt aujourd’hui.',
+  'Van recept naar menu': 'De la recette au menu',
+  'Onder deze knop staan je menu’s, de foodcost van je gerechten en de mep-lijsten per post.':
+    'Sous ce bouton : tes menus, le coût de tes plats et les listes MEP par poste.',
   'Nog niet compleet: een onderdeel mist een prijs.': 'Pas encore complet : un élément n’a pas de prix.',
   'Verkoopprijs zonder btw': 'Prix de vente HT',
   'Verkoopprijs met btw': 'Prix de vente TTC',
@@ -272,7 +280,7 @@ export const stringsFr = {
     'Range les recettes dans des dossiers par poste, menu ou saison. Une recette peut être dans plusieurs dossiers.',
   'Deel een receptenboek met je brigade. Iedereen kookt van dezelfde versie, op de eigen telefoon.':
     'Partage un livre de recettes avec ta brigade. Tout le monde cuisine avec la même version, sur son propre téléphone.',
-  'MEP-lijsten per post, allergenen per recept en de foodcost van je gerechten.':
+  'Mep-lijsten per post, allergenen per recept en de foodcost van je gerechten.':
     'Listes MEP par poste, allergènes par recette et coût matière de tes plats.',
   'Je account, Savour Pro, instellingen, taal en licht of donker. Uitleg nodig? Op elk scherm staat naast de titel een i-knopje, met daarin ook deze rondleiding.':
     'Ton compte, Savour Pro, les réglages, la langue et clair ou sombre. Besoin d’aide ? Chaque écran a un bouton i à côté du titre, avec aussi cette visite.',
@@ -318,8 +326,8 @@ export const stringsFr = {
   'Mappen in het team': 'Dossiers de l’équipe',
   'Orden de teamrecepten in mappen, bijvoorbeeld per partie of per menukaart.':
     'Range les recettes de l’équipe dans des dossiers, par exemple par poste ou par carte.',
-  'MEP-lijsten van het team': 'Listes MEP de l’équipe',
-  'Elke post zijn eigen MEP-lijst. Wat iemand afvinkt, zien de anderen meteen.':
+  'Mep-lijsten van het team': 'Listes MEP de l’équipe',
+  'Elke post zijn eigen mep-lijst. Wat iemand afvinkt, zien de anderen meteen.':
     'Chaque poste a sa liste MEP. Ce que quelqu’un coche, les autres le voient aussitôt.',
   'Als medewerker bekijken': 'Voir comme un employé',
   'Zie het team zoals een medewerker het ziet, zonder iets aan te passen.':
@@ -331,7 +339,7 @@ export const stringsFr = {
     'Par poste, une liste de tout ce qui doit être prêt aujourd’hui : par carte, avec titres et éléments. Chacun coche sur son téléphone.',
   'Begin een lijst voor een post, zelf of voor je keukenteam.':
     'Commence une liste pour un poste, pour toi ou ton équipe.',
-  'Heb je al een MEP-lijst in Excel, Word of op papier? Savour leest hem in en jij keurt alles goed voordat hij wordt opgeslagen.':
+  'Heb je al een mep-lijst in Excel, Word of op papier? Savour leest hem in en jij keurt alles goed voordat hij wordt opgeslagen.':
     'Tu as déjà une liste MEP sur Excel, Word ou papier ? Savour la lit et tu valides tout avant l’enregistrement.',
   'Je lijsten': 'Tes listes',
   'Open een lijst om af te vinken, te bewerken of te printen. Lijsten van je keukenteam staan eronder.':
@@ -370,7 +378,7 @@ export const stringsFr = {
   'Vul je bij de rondleiding de naam van je zaak in, dan bewaren we die naam en de taal van de rondleiding, zodat we weten welke zaken Savour bekijken. We vragen daarbij geen e-mailadres of andere gegevens. Wil je dat we de naam weghalen, mail dan naar contact@savour.page.':
     'Si tu saisis le nom de ton établissement pendant la visite, nous gardons ce nom et la langue de la visite, pour savoir quels établissements découvrent Savour. Nous ne demandons ni adresse e-mail ni autre donnée. Si tu veux que nous supprimions le nom, écris à contact@savour.page.',
   'Laatst bijgewerkt: 14 december 2026.': 'Dernière mise à jour : 14 décembre 2026.',
-  '＋ Nieuwe MEP-lijst': '＋ Nouvelle liste MEP',
+  '＋ Nieuwe mep-lijst': '＋ Nouvelle liste MEP',
   '＋ Medewerker aanmaken': '＋ Créer un employé',
   'Log in': 'Connexion',
   'Je betaling voor Savour Pro is niet gelukt': 'Ton paiement pour Savour Pro n’a pas abouti',
@@ -492,7 +500,7 @@ export const stringsFr = {
   'In de demo kun je geen accounts aanmaken.': 'Dans la démo, tu ne peux pas créer de comptes.',
   'Instelling bewaard': 'Réglage enregistré',
   'Je account en instellingen.': 'Ton compte et tes réglages.',
-  'MEP-lijsten gebruiken in dit keukenteam': 'Utiliser les listes MEP dans cette équipe de cuisine',
+  'Mep-lijsten gebruiken in dit keukenteam': 'Utiliser les listes MEP dans cette équipe de cuisine',
   'Medewerker aanmaken': 'Créer un employé',
   'Naam van de medewerker (mag leeg)': 'Nom de l’employé (facultatif)',
   'Omrekenknoppen bewaard': 'Boutons de conversion enregistrés',
@@ -501,7 +509,7 @@ export const stringsFr = {
   Standaard: 'Par défaut',
   'Toegevoegd. Deze persoon had al een account en kan gewoon inloggen.':
     'Ajouté. Cette personne avait déjà un compte et peut simplement se connecter.',
-  'Uit: het team ziet geen MEP-lijsten. Er wordt niets verwijderd.':
+  'Uit: het team ziet geen mep-lijsten. Er wordt niets verwijderd.':
     'Désactivé : l’équipe ne voit pas les listes MEP. Rien n’est supprimé.',
   Volgende: 'Suivant',
   'Vul een factor in (2×) of een hoeveelheid in g, kg, ml of l (4 kg).':
@@ -949,8 +957,8 @@ export const stringsFr = {
   'Je hebt alle recepten weggehaald. Er wordt niets opgeslagen.':
     'Tu as retiré toutes les recettes. Rien ne sera enregistré.',
   'In de proefweek leest de AI tot 15 imports.': "Pendant la semaine d'essai, l'IA lit jusqu'à 15 imports.",
-  'MEP-lijsten maken en beheren': 'Créer et gérer des listes MEP',
-  'Afvinken op een MEP-lijst in een keukenteam': "Cocher sur une liste MEP d'une équipe de cuisine",
+  'Mep-lijsten maken en beheren': 'Créer et gérer des listes MEP',
+  'Afvinken op een mep-lijst in een keukenteam': "Cocher sur une liste MEP d'une équipe de cuisine",
   proefperiode: "période d'essai",
   'Eerst leest de Savour-lezer alles, gratis. Alleen waar die twijfelt, leest de AI automatisch na: alleen dat telt mee.':
     "D'abord le lecteur Savour lit tout, gratuitement. Là seulement où il hésite, l'IA relit automatiquement : seul cela compte.",
@@ -1006,8 +1014,8 @@ export const stringsFr = {
   'Vul bij portie een getal in, bijvoorbeeld 40 of 0,5. Of laat het leeg.':
     'Indique un nombre pour la portion, par exemple 40 ou 0,5. Ou laisse vide.',
   'Wat al klaar is, staat afgevinkt.': 'Ce qui est déjà prêt est coché.',
-  'MEP-lijsten maken is Savour Pro': 'Créer des listes MEP, c’est Savour Pro',
-  'Met Savour Pro maak en beheer je MEP-lijsten voor jezelf en je keukenteam. Afvinken en printen blijft voor iedereen gratis.':
+  'Mep-lijsten maken is Savour Pro': 'Créer des listes MEP, c’est Savour Pro',
+  'Met Savour Pro maak en beheer je mep-lijsten voor jezelf en je keukenteam. Afvinken en printen blijft voor iedereen gratis.':
     'Avec Savour Pro, tu crées et gères des listes MEP pour toi et ton équipe de cuisine. Cocher et imprimer restent gratuits pour tous.',
   'Per post een lijst met alles wat klaar moet staan. Vink af wat er staat; je collega’s zien het live. Vul de couverts in en Savour rekent uit hoeveel je nodig hebt.':
     'Une liste par poste avec tout ce qui doit être prêt. Coche ce qui est là ; tes collègues le voient en direct. Indique les couverts et Savour calcule ce qu’il te faut.',
@@ -1034,9 +1042,9 @@ export const stringsFr = {
   'Voorraad overnemen van vandaag': 'Reprendre le stock d’aujourd’hui',
   'Wat staat er nog van gisteren?': 'Que reste-t-il d’hier ?',
   'Wat staat er nog van vandaag?': 'Que reste-t-il d’aujourd’hui ?',
-  'Zo werken MEP-lijsten': 'Comment fonctionnent les listes MEP',
+  'Zo werken mep-lijsten': 'Comment fonctionnent les listes MEP',
   'Per post een lijst': 'Une liste par poste',
-  'Een MEP-lijst is de lijst van je post: kaarten (à la carte, banqueting), kopjes per gang of gerecht en daaronder wat er klaar moet staan. Je leest hem van boven naar beneden, in de volgorde van het menu.':
+  'Een mep-lijst is de lijst van je post: kaarten (à la carte, banqueting), kopjes per gang of gerecht en daaronder wat er klaar moet staan. Je leest hem van boven naar beneden, in de volgorde van het menu.':
     'Une liste MEP est la liste de ton poste : cartes (à la carte, banquet), un titre par service ou plat et en dessous ce qui doit être prêt. Elle se lit de haut en bas, dans l’ordre du menu.',
   'Lijst en kookmodus': 'Liste et mode cuisine',
   'Lijst toont alles in de stijl van Savour, met een hokje bij elk onderdeel. Afvinken zet het voor vandaag op klaar, voor je hele team. De kookmodus laat alleen de lijst zien, groot, en houdt je scherm aan.':
@@ -1045,15 +1053,15 @@ export const stringsFr = {
   'Vul per kaart de couverts in; Savour rekent per onderdeel uit hoeveel je nodig hebt (40 couverts × 60 g = 2,4 kg). Tik een regel aan voor nodig, bezig of klaar, of zet hem op voorraad. Een dag begint leeg; voorraad van de vorige dag neem je met één knop over.':
     'Indique les couverts par carte ; Savour calcule combien il te faut de chaque élément (40 couverts × 60 g = 2,4 kg). Touche une ligne pour à faire, en cours ou prêt, ou mets-la en stock. Chaque jour commence vide ; le stock de la veille se reprend en un bouton.',
   'Samen in een keukenteam': 'Ensemble dans une équipe de cuisine',
-  'Een MEP-lijst in een keukenteam ziet iedereen van het team. Wat een collega afvinkt, zie je meteen, met naam en tijd. Afvinken mag iedereen, ook zonder Savour Pro. Zonder internet blijft wat je aantikt staan en gaat het mee zodra je weer verbinding hebt.':
+  'Een mep-lijst in een keukenteam ziet iedereen van het team. Wat een collega afvinkt, zie je meteen, met naam en tijd. Afvinken mag iedereen, ook zonder Savour Pro. Zonder internet blijft wat je aantikt staan en gaat het mee zodra je weer verbinding hebt.':
     'Toute l’équipe voit une liste MEP d’une équipe de cuisine. Ce qu’un collègue coche apparaît aussitôt, avec nom et heure. Tout le monde peut cocher, même sans Savour Pro. Sans internet, ce que tu touches reste et part dès que tu as de nouveau une connexion.',
   'Heb je je lijst al in Excel, Word of op papier? Kies Importeren. Savour deelt hem in en jij kijkt alles na voordat het wordt opgeslagen. Een foto leest de AI, met Savour Pro.':
     'Tu as déjà ta liste dans Excel, Word ou sur papier ? Choisis Importer. Savour la classe et tu vérifies tout avant l’enregistrement. Une photo est lue par l’IA, avec Savour Pro.',
   'Print de lijst op één A4, staand of liggend, met hokjes om af te vinken, net als je Excel-lijst. Datum en couverts staan er niet op, zodat je hem elke dag kunt gebruiken. Met Savour Pro staat het logo van je restaurant erop.':
     'Imprime la liste sur un A4, en portrait ou en paysage, avec des cases à cocher, comme ta liste Excel. La date et les couverts n’y figurent pas, pour l’utiliser chaque jour. Avec Savour Pro, le logo de ton restaurant y figure.',
-  'MEP-lijsten maken en beheren kan met Savour Pro. Afvinken kan iedereen in het keukenteam, ook met een gratis account. Stop je met Pro, dan blijven je lijsten bewaard.':
+  'Mep-lijsten maken en beheren kan met Savour Pro. Afvinken kan iedereen in het keukenteam, ook met een gratis account. Stop je met Pro, dan blijven je lijsten bewaard.':
     'Créer et gérer des listes MEP se fait avec Savour Pro. Tout le monde dans l’équipe de cuisine peut cocher, même avec un compte gratuit. Si tu arrêtes Pro, tes listes sont conservées.',
-  'MEP-lijsten worden nog ingericht. Probeer het straks opnieuw.':
+  'Mep-lijsten worden nog ingericht. Probeer het straks opnieuw.':
     'Les listes MEP sont encore en préparation. Réessaie dans un instant.',
   'Dit mag je in deze lijst niet aanpassen. Vraag de eigenaar van het keukenteam of kijk bij Savour Pro.':
     'Tu ne peux pas modifier cette liste. Demande au propriétaire de l’équipe de cuisine ou regarde Savour Pro.',
@@ -1061,19 +1069,19 @@ export const stringsFr = {
     'Pas de connexion. Réessaie dès que tu es de nouveau en ligne.',
   'Demo: niets wordt opgeslagen': 'Démo : rien n’est enregistré',
   Opgeslagen: 'Enregistré',
-  'Meer MEP-lijsten is Savour Pro': 'Plus de listes MEP, c’est Savour Pro',
-  'Met een gratis account probeer je één MEP-lijst. Met Savour Pro maak en beheer je zoveel lijsten als je wilt; afvinken blijft voor iedereen gratis.':
+  'Meer mep-lijsten is Savour Pro': 'Plus de listes MEP, c’est Savour Pro',
+  'Met een gratis account probeer je één mep-lijst. Met Savour Pro maak en beheer je zoveel lijsten als je wilt; afvinken blijft voor iedereen gratis.':
     'Avec un compte gratuit, tu essaies une liste MEP. Avec Savour Pro, tu crées et gères autant de listes que tu veux ; cocher reste gratuit pour tous.',
   'Probeer het opnieuw': 'Réessayer',
   '1 kaart': '1 carte',
   '1 onderdeel': '1 élément',
-  'MEP-lijsten': 'Listes MEP',
+  'Mep-lijsten': 'Listes MEP',
   'Mijn lijsten': 'Mes listes',
   'Per post een lijst met alles wat klaar moet staan. Vul de couverts in, en Savour rekent uit hoeveel je nodig hebt. Je collega’s zien live wat klaar is.':
     'Une liste par poste avec tout ce qui doit être prêt. Indique les couverts et Savour calcule ce qu’il te faut. Tes collègues voient en direct ce qui est prêt.',
-  'Nieuwe MEP-lijst': 'Nouvelle liste MEP',
+  'Nieuwe mep-lijst': 'Nouvelle liste MEP',
   Importeren: 'Importer',
-  'Nog geen MEP-lijsten': 'Pas encore de listes MEP',
+  'Nog geen mep-lijsten': 'Pas encore de listes MEP',
   'Begin met de lijst van je eigen post: kopjes per gerecht, en daaronder wat er klaar moet staan.':
     'Commence par la liste de ton poste : un titre par plat, et en dessous ce qui doit être prêt.',
   Gearchiveerd: 'Archivé',
@@ -1083,13 +1091,13 @@ export const stringsFr = {
     'Tu consultes cette liste. Le propriétaire ou un sous-chef de l’équipe de cuisine la modifie.',
   'Je bent sous-chef of eigenaar in dit keukenteam. Lijsten aanpassen kan met Savour Pro.':
     'Tu es sous-chef ou propriétaire dans cette équipe de cuisine. Modifier des listes, c’est avec Savour Pro.',
-  'Met een gratis account beheer je één MEP-lijst. Deze lijst blijft bewaard; aanpassen kan weer met Savour Pro.':
+  'Met een gratis account beheer je één mep-lijst. Deze lijst blijft bewaard; aanpassen kan weer met Savour Pro.':
     'Avec un compte gratuit, tu gères une liste MEP. Cette liste est conservée ; tu pourras la modifier à nouveau avec Savour Pro.',
   'Kopie maken': 'Faire une copie',
   'Terugzetten uit archief': 'Restaurer depuis l’archive',
   Lijst: 'Liste',
   Vandaag: 'Aujourd’hui',
-  'Alle MEP-lijsten': 'Toutes les listes MEP',
+  'Alle mep-lijsten': 'Toutes les listes MEP',
   'Deze lijst heeft nog geen kaart.': 'Cette liste n’a pas encore de carte.',
   'Naam kaart': 'Nom de la carte',
   'Kaart naar links': 'Carte vers la gauche',
@@ -1108,7 +1116,7 @@ export const stringsFr = {
   Onderdeel: 'Élément',
   'Nog geen onderdelen.': 'Pas encore d’éléments.',
   'Onderdeel verwijderen': 'Supprimer l’élément',
-  'Voor wie is deze MEP-lijst?': 'Pour qui est cette liste MEP ?',
+  'Voor wie is deze mep-lijst?': 'Pour qui est cette liste MEP ?',
   'Alleen voor mij': 'Seulement pour moi',
   'Keukenteam: je collega’s vinken mee af': 'Équipe de cuisine : tes collègues cochent aussi',
   'Naam van de lijst, bijvoorbeeld je post (Garde, Entremetier)':
@@ -1118,10 +1126,10 @@ export const stringsFr = {
   'Naam van de lijst': 'Nom de la liste',
   'Lijst gearchiveerd. Je vindt hem onderaan het overzicht.': 'Liste archivée. Tu la trouves en bas de l’aperçu.',
   'Lijst teruggezet': 'Liste restaurée',
-  'MEP-lijst definitief verwijderen?': 'Supprimer définitivement la liste MEP ?',
+  'Mep-lijst definitief verwijderen?': 'Supprimer définitivement la liste MEP ?',
   'Ook de afgevinkte dagen gaan weg. Dit kan niet ongedaan worden gemaakt.':
     'Les jours cochés sont aussi supprimés. C’est irréversible.',
-  'MEP-lijst verwijderd': 'Liste MEP supprimée',
+  'Mep-lijst verwijderd': 'Liste MEP supprimée',
   'Lege lijst verwijderd': 'Liste vide supprimée',
   'Naam van de kopie': 'Nom de la copie',
   kopie: 'copie',
@@ -1196,7 +1204,7 @@ export const stringsFr = {
   'Live met je team': 'En direct avec ton équipe',
   Live: 'En direct',
   'Verbinden…': 'Connexion…',
-  'MEP-lijst': 'Liste MEP',
+  'Mep-lijst': 'Liste MEP',
   'Couverts invullen': 'Indiquer les couverts',
   'nog geen couverts ingevuld': 'pas encore de couverts',
   Garde: 'Garde-manger',
@@ -1209,9 +1217,9 @@ export const stringsFr = {
   'Stoppen met importeren? Wat je hier nakeek, wordt niet opgeslagen.':
     'Arrêter l’import ? Ce que tu as vérifié ici ne sera pas enregistré.',
   Stoppen: 'Arrêter',
-  'MEP-lijst importeren': 'Importer une liste MEP',
+  'Mep-lijst importeren': 'Importer une liste MEP',
   'Bezig met lezen…': 'Lecture…',
-  'Heb je je MEP-lijst al in Excel, Word of op papier? Savour leest hem in en deelt hem in: kaarten, kopjes en onderdelen. Daarna kijk je alles na voordat het wordt opgeslagen.':
+  'Heb je je mep-lijst al in Excel, Word of op papier? Savour leest hem in en deelt hem in: kaarten, kopjes en onderdelen. Daarna kijk je alles na voordat het wordt opgeslagen.':
     'Tu as déjà ta liste MEP dans Excel, Word ou sur papier ? Savour la lit et la classe en cartes, titres et éléments. Ensuite tu vérifies tout avant l’enregistrement.',
   'Bestand kiezen': 'Choisir un fichier',
   'Excel (.xlsx, .csv), Word (.docx), tekst of een foto. Een foto leest de AI: alleen met Savour Pro.':
@@ -1225,12 +1233,12 @@ export const stringsFr = {
     'Enregistre le fichier dans Word en .docx et réessaie.',
   'Een foto laten lezen kan niet in de demo. Probeer een Excel-bestand of plak je lijst.':
     'Lire une photo n’est pas possible dans la démo. Essaie un fichier Excel ou colle ta liste.',
-  'Een foto van je MEP-lijst': 'Une photo de ta liste MEP',
+  'Een foto van je mep-lijst': 'Une photo de ta liste MEP',
   'De AI schrijft je lijst over. Dit duurt even.': 'L’IA recopie ta liste. Cela prend un instant.',
   'Dit bestand kon niet worden gelezen.': 'Ce fichier n’a pas pu être lu.',
-  'Er stond niets in dat op een MEP-lijst lijkt.': 'Il n’y avait rien qui ressemble à une liste MEP.',
+  'Er stond niets in dat op een mep-lijst lijkt.': 'Il n’y avait rien qui ressemble à une liste MEP.',
   'Dit Excel-bestand is leeg.': 'Ce fichier Excel est vide.',
-  'Welk blad is de MEP-lijst?': 'Quelle feuille est la liste MEP ?',
+  'Welk blad is de mep-lijst?': 'Quelle feuille est la liste MEP ?',
   'Importeren gestopt.': 'Import arrêté.',
   'Op deze foto kon geen lijst worden gelezen.': 'Aucune liste n’a pu être lue sur cette photo.',
   'Voor wie': 'Pour qui',
@@ -1240,7 +1248,7 @@ export const stringsFr = {
   'om na te kijken': 'à vérifier',
   'Kijk na wat Savour las. Per regel kies je of het een kaart, kopje of onderdeel is. De oorspronkelijke tekst staat er klein onder; gele regels zijn om na te kijken. Er wordt pas iets opgeslagen als je op Opslaan drukt.':
     'Vérifie ce que Savour a lu. Pour chaque ligne, choisis s’il s’agit d’une carte, d’un titre ou d’un élément. Le texte d’origine figure en petit en dessous ; les lignes jaunes sont à vérifier. Rien n’est enregistré avant que tu appuies sur Enregistrer.',
-  'Opslaan als MEP-lijst': 'Enregistrer comme liste MEP',
+  'Opslaan als mep-lijst': 'Enregistrer comme liste MEP',
   'Soort regel': 'Type de ligne',
   'Stond er': 'Texte d’origine',
   'Toegevoegd door Savour: de regels hiervoor hadden nog geen kaart.':
@@ -1253,7 +1261,7 @@ export const stringsFr = {
   'Toch opslaan': 'Enregistrer quand même',
   'De lijst is niet helemaal opgeslagen. Kijk hem na bij Bewerken.':
     'La liste n’a pas été entièrement enregistrée. Vérifie-la dans Modifier.',
-  'MEP-lijst opgeslagen': 'Liste MEP enregistrée',
+  'Mep-lijst opgeslagen': 'Liste MEP enregistrée',
   'Per post, met couverts en afvinken.': 'Par poste, avec couverts et cases à cocher.',
   Nodig: 'À faire',
   Bezig: 'En cours',
@@ -3603,7 +3611,7 @@ export const stringsFr = {
     'Voir les allergènes dans une équipe dont le propriétaire a Pro',
   'Je recepten openen zonder internet': 'Ouvrir tes recettes sans internet',
   'Werkt Savour zonder internet?': 'Savour fonctionne-t-il sans internet ?',
-  'Ja, en dat is gratis. Recepten die je eenmaal hebt geopend, lees je ook in de koelcel of op locatie. Zet Savour op je beginscherm, dan opent het als een app. Wat je zonder verbinding afvinkt op een MEP-lijst, gaat mee zodra je weer online bent.':
+  'Ja, en dat is gratis. Recepten die je eenmaal hebt geopend, lees je ook in de koelcel of op locatie. Zet Savour op je beginscherm, dan opent het als een app. Wat je zonder verbinding afvinkt op een mep-lijst, gaat mee zodra je weer online bent.':
     'Oui, et c’est gratuit. Les recettes que tu as ouvertes une fois se lisent aussi en chambre froide ou sur place. Ajoute Savour à ton écran d’accueil et il s’ouvre comme une appli. Ce que tu coches sans connexion sur une liste MEP part dès que tu es de nouveau en ligne.',
   'Voor wie is Savour?': 'À qui s’adresse Savour ?',
   'Voor de professionele keuken, met dezelfde prijzen voor iedereen:':
@@ -3731,7 +3739,7 @@ export const patternsFr = {
   '^(\\d+) onderdelen op voorraad gezet$': '$1 éléments mis en stock',
   '^([\\d.,]+(?: \\S+)?) p\\.p\\.$': '$1 p. p.',
   '^(\\d+) regels zijn nog niet nagekeken$': '$1 lignes n’ont pas encore été vérifiées',
-  '^MEP-lijst opgeslagen: (\\d+) onderdelen$': 'Liste MEP enregistrée : $1 éléments',
+  '^mep-lijst opgeslagen: (\\d+) onderdelen$': 'Liste MEP enregistrée : $1 éléments',
 
   '^(\\d+) kaarten$': '$1 cartes',
   '^(\\d+) kopjes$': '$1 titres',

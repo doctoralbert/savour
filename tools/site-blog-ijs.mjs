@@ -1,7 +1,7 @@
 // Blog voor ijsmakers (2026-12-14), in vijf talen. Live op 16 december 2026. Aanvulling op de voor-wiepagina
 // (tools/site-ijs.mjs): dit artikel is de praktische kant, met een rekenvoorbeeld en wat je bij een ijsrecept noteert.
 // Algemeen vakjargon; geen details van een bestaande klant (afspraak van de eigenaar). Klopt met js/features/scale.js
-// (factor, gewicht als knop, "Ik heb"), gekoppelde basisrecepten, allergenen (Pro), MEP-lijsten (maken met Pro) en
+// (factor, gewicht als knop, "Ik heb"), gekoppelde basisrecepten, allergenen (Pro), mep-lijsten (maken met Pro) en
 // werkvloer-accounts. Savour rekent geen PAC, POD of balans uit: dat staat er eerlijk bij.
 // Rekenvoorbeeld: 1.200 + 400 + 300 + 90 + 10 = 2.000 g; × 2,5 = 3.000 + 1.000 + 750 + 225 + 25 = 5.000 g.
 
@@ -75,7 +75,7 @@ export const IJS_POST = {
       ],
       [
         'Van pasteur tot vitrine in één lijst',
-        'IJs maken loopt over meer dagen: vandaag pasteuriseren, morgen draaien, daarna harden en de vitrine vullen. Zet het in een MEP-lijst en je team vinkt af op de telefoon. De volgende ploeg ziet meteen welke mix nog rijpt en wat er op moet. Een lijst maken gaat met Savour Pro, afvinken kan iedereen in het team.'
+        'IJs maken loopt over meer dagen: vandaag pasteuriseren, morgen draaien, daarna harden en de vitrine vullen. Zet het in een mep-lijst en je team vinkt af op de telefoon. De volgende ploeg ziet meteen welke mix nog rijpt en wat er op moet. Een lijst maken gaat met Savour Pro, afvinken kan iedereen in het team.'
       ],
       [
         'Iedereen draait dezelfde mix',
