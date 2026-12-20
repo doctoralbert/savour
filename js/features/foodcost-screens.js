@@ -11,6 +11,7 @@
 let costTab = null; // null: kies bij openen (Overzicht)
 let costFilter = 'all';
 let costMenuOpen = null;
+let costDishGroups = new Set(); // menu's die op het tabblad Gerechten openstaan
 // Open venster voor vernieuwen en Terug (viewSubState in navigation.js): { d: gerecht-id } of { k: recept-id }.
 // Blijft staan als er een venster overheen komt (bijv. een regel van het gerecht) en verdwijnt bij sluiten.
 let costOpenFrom = null;
@@ -1238,15 +1239,48 @@ function costDishesHtml() {
   const dishes = costData.dishes.filter(d => !d.archived).map(d => ({ d, ...costOfDish(d) }));
   const head = `<div class="kp-section-head"><h3>${esc(t('Gerechten'))} <small>${dishes.length}</small></h3>${edit ? `<div class="kp-head-actions"><button type="button" class="btn btn-sm gold" onclick="newCostDish()">${esc(t('Gerecht maken'))}</button></div>` : ''}</div><p class="muted">${esc(t('Een gerecht is een bord zoals het op de kaart staat: porties van je recepten en losse ingrediënten, met een verkoopprijs. Bijvoorbeeld 160 g kabeljauw, 1 portie beurre blanc en 1 portie bloemkoolcrème.'))}</p>`;
   if (!dishes.length) return `<section class="kp-section">${head}</section>`;
-  return `<section class="kp-section">${head}<div class="kp-table kp-dishes"><div class="kp-thead"><span>${t('Gerecht')}</span><span>${t('Kostprijs')}</span><span>${t('Verkoopprijs')}</span><span>${t('Foodcost %')}</span><span>${t('Marge')}</span></div>${dishes
-    .map(
-      x =>
-        `<button type="button" class="kp-trow${x.over ? ' is-over' : ''}" onclick="openDishEditor('${escJs(x.d.id)}')"><span class="kp-name" translate="no">${esc(x.d.name)}</span><span data-label="${esc(fcT('Kostprijs'))}">${(x.c.complete ? (x.c.indicated ? '≈ ' : '') : '≥ ') + fcMoney(x.c.total)}${x.c.complete ? '' : ` <span class="kp-chip">${x.c.open} ${esc(t('open'))}</span>`}</span><span data-label="${esc(fcT('Verkoopprijs'))}">${x.sell ? fcMoney(x.sell) : '–'}</span><span data-label="${esc(fcT('Foodcost %'))}">${x.pct != null ? `${(x.c.complete ? '' : '≥ ') + fcPct(x.pct)}${x.over || x.c.complete ? ` <small class="kp-verdict${x.over ? ' is-high' : ''}">${esc(t(x.over ? 'Boven je doel' : 'Binnen je doel'))}</small>` : ''}` : '–'}</span><span data-label="${esc(fcT('Marge'))}">${x.margin != null ? fcMoney(x.margin) : '–'}</span></button>`
-    )
-    .join('')}</div></section>`;
+  const row = x =>
+    `<button type="button" class="kp-trow${x.over ? ' is-over' : ''}" onclick="openDishEditor('${escJs(x.d.id)}')"><span class="kp-name" translate="no">${esc(x.d.name)}</span><span data-label="${esc(fcT('Kostprijs'))}">${x.d.components.length ? (x.c.complete ? (x.c.indicated ? '≈ ' : '') : '≥ ') + fcMoney(x.c.total) : '–'}${x.c.complete || !x.d.components.length ? '' : ` <span class="kp-chip">${x.c.open} ${esc(t('open'))}</span>`}</span><span data-label="${esc(fcT('Verkoopprijs'))}">${x.sell ? fcMoney(x.sell) : '–'}</span><span data-label="${esc(fcT('Foodcost %'))}">${x.pct != null ? `${(x.c.complete ? '' : '≥ ') + fcPct(x.pct)}${x.over || x.c.complete ? ` <small class="kp-verdict${x.over ? ' is-high' : ''}">${esc(t(x.over ? 'Boven je doel' : 'Binnen je doel'))}</small>` : ''}` : '–'}</span><span data-label="${esc(fcT('Marge'))}">${x.margin != null ? fcMoney(x.margin) : '–'}</span></button>`;
+  const table = list =>
+    `<div class="kp-table kp-dishes"><div class="kp-thead"><span>${t('Gerecht')}</span><span>${t('Kostprijs')}</span><span>${t('Verkoopprijs')}</span><span>${t('Foodcost %')}</span><span>${t('Marge')}</span></div>${list.map(row).join('')}</div>`;
+  // Per menu gebundeld en uitklapbaar (2026-12-20), in de volgorde van het menu. Losse gerechten staan
+  // apart, in een eigen blok eronder.
+  const groups = costData.menus
+    .filter(m => !m.archived)
+    .map(m => ({
+      id: String(m.id),
+      m,
+      list: menusDishesOf(m.id)
+        .map(x => dishes.find(y => y.d === x.d))
+        .filter(Boolean)
+    }))
+    .filter(g => g.list.length);
+  if (!groups.length) return `<section class="kp-section">${head}${table(dishes)}</section>`;
+  const inMenu = new Set(groups.flatMap(g => g.list));
+  const loose = dishes.filter(x => !inMenu.has(x));
+  return `<section class="kp-section">${head}<div class="kp-groups">${groups
+    .map(g => {
+      const open = costDishGroups.has(g.id);
+      const n = g.list.length;
+      // Arrangement: iedereen eet alle gangen, dus de kostprijs van het hele menu zegt iets. Bij een kaart niet.
+      const total =
+        g.m.kind === 'arrangement'
+          ? `<span class="kp-group-sum"><small>${esc(t('Kostprijs'))}</small> <b>${(g.list.every(x => x.c.complete) ? '' : '≥ ') + fcMoney(g.list.reduce((sum, x) => sum + x.c.total, 0))}</b></span>`
+          : '';
+      return `<div class="kp-group${open ? ' is-open' : ''}"><button type="button" class="kp-group-head" aria-expanded="${open}" onclick="toggleCostDishGroup('${escJs(g.id)}')"><svg class="kp-group-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span class="kp-group-name"><b translate="no">${esc(g.m.name)}</b><small><span>${esc(t(g.m.kind === 'arrangement' ? 'Arrangement' : 'Kaart'))}</span> · <span class="kp-n">${n}</span> <span>${esc(t(n === 1 ? 'gerecht' : 'gerechten'))}</span></small></span>${total}</button>${open ? `${table(g.list)}${edit ? `<div class="kp-group-foot"><button type="button" class="btn btn-sm" onclick="newCostDish('${escJs(g.id)}')">${esc(t('Gerecht toevoegen'))}</button></div>` : ''}` : ''}</div>`;
+    })
+    .join(
+      ''
+    )}</div></section><section class="kp-section kp-loose"><div class="kp-section-head"><h3>${esc(t('Losse gerechten'))} <small>${loose.length}</small></h3>${edit ? `<div class="kp-head-actions"><button type="button" class="btn btn-sm" onclick="newCostDish('')">${esc(t('Los gerecht maken'))}</button></div>` : ''}</div><p class="muted">${esc(t('Gerechten die in geen menu staan, bijvoorbeeld een dagschotel of een idee dat je wilt doorrekenen.'))}</p>${loose.length ? table(loose) : ''}</section>`;
 }
 
-async function newCostDish() {
+function toggleCostDishGroup(id) {
+  if (!costDishGroups.delete(id)) costDishGroups.add(id);
+  renderFoodcost();
+}
+
+// Zonder menuId vraagt Savour in welk menu het gerecht komt; '' is een los gerecht.
+async function newCostDish(menuId) {
   if (!costCanEdit()) return costProNotice();
   if (costData.dishesMissing)
     return toast(
@@ -1261,13 +1295,13 @@ async function newCostDish() {
   if (!d) return;
   // Meteen in een menu (2026-12-18): de kok werkt meestal vanuit een menu.
   const menus = costData.menus.filter(m => !m.archived);
-  if (menus.length) {
-    const menuId = await askChoice(t('In welk menu staat dit gerecht?'), [
+  if (menuId === undefined && menus.length) {
+    menuId = await askChoice(t('In welk menu staat dit gerecht?'), [
       ...menus.map((m, i) => ({ value: String(m.id), label: m.name, primary: i === menus.length - 1 })),
       { value: '', label: t('Nog in geen menu') }
     ]);
-    if (menuId) await menusPutDish(menuId, d.id);
   }
+  if (menuId && (await menusPutDish(menuId, d.id))) costDishGroups.add(String(menuId));
   if (document.querySelector('#appShell .view.active')?.id === 'foodcost') renderFoodcost();
   openDishEditor(d.id);
 }

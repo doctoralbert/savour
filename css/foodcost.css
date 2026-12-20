@@ -1075,94 +1075,237 @@ body.savour-light .kp-live {
   font-size: var(--sv-fs-sm);
 }
 
-/* ---- Tools → Menu's (js/features/menus.js): gerechten als kaarten met hun componenten en partie ---- */
-.mn-dishes {
+/* ---- Tools → Menu's (js/features/menus.js): het menu als menukaart, een gerecht klapt open om in te vullen ---- */
+#menus.is-menu-open .section-head {
+  display: none;
+}
+.mn-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sv-space-2);
+  margin-bottom: var(--sv-space-3);
+}
+.mn-card {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: clamp(28px, 6vw, 64px) clamp(14px, 5vw, 56px);
+  border: 1px solid var(--sv-line);
+  border-radius: var(--sv-radius);
+  background: var(--sv-surface);
+  text-align: center;
+}
+.mn-card-head {
+  margin-bottom: clamp(20px, 4vw, 36px);
+}
+.mn-card-head h2 {
+  margin: 0;
+  color: var(--sv-gold);
+  font-family: var(--sv-font-display);
+  font-size: clamp(28px, 5vw, 42px);
+  font-weight: 500;
+  line-height: 1.15;
+}
+.mn-card-head p {
+  margin: 10px 0 0;
+  color: var(--sv-text-2);
+  font-size: var(--sv-fs-sm);
+}
+.mn-card-head::after {
+  content: '';
+  display: block;
+  width: 56px;
+  height: 1px;
+  margin: clamp(18px, 3vw, 28px) auto 0;
+  background: var(--sv-gold);
+}
+.mn-course-head {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: var(--sv-space-3);
-  margin-top: var(--sv-space-3);
+  justify-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: clamp(16px, 2.6vw, 24px) 12px;
+  border: 0;
+  border-radius: var(--sv-radius);
+  background: transparent;
+  color: var(--sv-text);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+.mn-course-head:hover b,
+.mn-course-head:focus-visible b {
+  color: var(--sv-gold);
+}
+.mn-course-n {
+  color: var(--sv-gold);
+  font-size: var(--sv-fs-xs);
+}
+.mn-course-head b {
+  font-family: var(--sv-font-display);
+  font-size: clamp(20px, 3vw, 26px);
+  font-weight: 500;
+  line-height: 1.25;
+}
+.mn-course-line {
+  max-width: 56ch;
+  color: var(--sv-text-2);
+  line-height: 1.6;
+}
+.mn-course-line i {
+  margin: 0 8px;
+  color: var(--sv-gold);
+  font-style: normal;
+}
+.mn-course-state {
+  color: var(--sv-text-3);
+  font-size: var(--sv-fs-xs);
+}
+.mn-course.is-open {
+  margin: var(--sv-space-3) 0;
+  border: 1px solid var(--sv-line-strong);
+  border-radius: var(--sv-radius);
+  background: var(--sv-bg);
 }
 .mn-dish {
   display: grid;
-  align-content: start;
-  gap: var(--sv-space-2);
-  padding: var(--sv-space-3) var(--sv-space-4);
-  border: 1px solid var(--sv-line);
-  border-radius: 14px;
-  background: var(--sv-surface);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sv-space-3);
+  padding: 0 clamp(12px, 3vw, 24px) var(--sv-space-4);
+  text-align: left;
 }
-.mn-dish-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--sv-space-2);
+.mn-parts-head,
+.mn-parts li {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr) 32px;
+  align-items: center;
+  gap: 12px;
 }
-.mn-dish-head h3 {
-  margin: 0;
-  font-family: var(--sv-font-display);
-  font-size: var(--sv-fs-lg);
-  font-weight: 600;
+.mn-parts-head {
+  color: var(--sv-text-3);
+  font-size: var(--sv-fs-xs);
 }
 .mn-parts {
   display: grid;
-  gap: 4px;
   margin: 0;
   padding: 0;
+  border-top: 1px solid var(--sv-line);
   list-style: none;
 }
 .mn-parts li {
-  display: flex;
-  align-items: center;
-  gap: var(--sv-space-2);
   padding: 6px 0;
   border-bottom: 1px solid var(--sv-line);
-  font-size: var(--sv-fs-sm);
 }
-.mn-parts li > :first-child {
-  flex: 1 1 auto;
+.mn-parts .kp-amount {
+  width: 100%;
+}
+.mn-name {
   min-width: 0;
-  text-align: left;
+  overflow-wrap: break-word;
+  line-height: 1.4;
 }
 .mn-recipe {
-  color: var(--sv-text);
-  text-decoration: underline;
-  text-decoration-color: var(--sv-line-strong);
-  text-underline-offset: 3px;
-}
-.mn-post {
-  flex: none;
-  padding: 2px 10px;
-  border: 1px solid var(--sv-gold);
-  border-radius: 999px;
+  margin-left: 8px;
+  padding: 0;
+  border: 0;
   background: transparent;
   color: var(--sv-gold);
+  font: inherit;
   font-size: var(--sv-fs-xs);
+  text-decoration: underline;
+  text-underline-offset: 3px;
   cursor: pointer;
 }
-.mn-post.is-empty {
-  border-style: dashed;
-  border-color: var(--sv-line-strong);
-  color: var(--sv-text-3);
-}
 .mn-x {
-  flex: none;
   font-size: 18px;
   line-height: 1;
   color: var(--sv-text-3);
 }
-.mn-dish-actions {
+.mn-dish-actions,
+.mn-dish-more {
   display: flex;
   flex-wrap: wrap;
   gap: var(--sv-space-2);
+}
+.mn-dish-more button:disabled {
+  opacity: 0.35;
+  cursor: default;
 }
 .mn-empty {
   margin: 0;
   font-size: var(--sv-fs-sm);
 }
+.mn-card-note {
+  margin: var(--sv-space-4) 0 0;
+  color: var(--sv-text-3);
+  font-size: var(--sv-fs-sm);
+}
 @media (max-width: 560px) {
-  .mn-dishes {
-    grid-template-columns: minmax(0, 1fr);
+  .mn-parts-head {
+    display: none;
   }
+  .mn-parts li {
+    gap: 10px;
+    grid-template-columns: 96px minmax(0, 1fr) 32px;
+  }
+}
+
+/* MEP-lijsten maken: per gerecht of per component de partie */
+.mn-mep {
+  display: grid;
+  gap: var(--sv-space-4);
+}
+.mn-mep-dish {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.mn-mep-head,
+.mn-mep li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px;
+  align-items: center;
+  gap: 12px;
+}
+.mn-mep-head {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--sv-line-strong);
+}
+.mn-mep-head b {
+  font-family: var(--sv-font-display);
+  font-size: var(--sv-fs-lg);
+  font-weight: 500;
+}
+.mn-mep-head small {
+  color: var(--sv-text-2);
+}
+.mn-mep ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mn-mep li {
+  padding: 5px 0;
+  border-bottom: 1px solid var(--sv-line);
+  font-size: var(--sv-fs-sm);
+}
+.mn-mep .sv-dialog-input {
+  width: 100%;
+  margin: 0;
+}
+@media (max-width: 560px) {
+  .mn-mep li,
+  .mn-mep-head {
+    grid-template-columns: minmax(0, 1fr) 130px;
+  }
+}
+.mn-mep-actions {
+  position: sticky;
+  bottom: 0;
+  padding: 12px 0;
+  background: var(--sv-surface);
 }
 
 /* ---- Overzicht: drie stappen, voortgang en Nog te doen ---- */
@@ -1310,15 +1453,6 @@ body.savour-light .kp-live {
   align-items: center;
   min-width: 0;
 }
-.mn-parts li > .kp-amount {
-  flex: 0 0 96px;
-}
-.mn-parts li > .mn-name,
-.mn-parts li > .mn-recipe {
-  flex: 1 1 auto;
-  min-width: 0;
-  text-align: left;
-}
 @media (max-width: 820px) {
   .kp-steps {
     grid-template-columns: 1fr;
@@ -1361,15 +1495,74 @@ body.savour-light .kp-live {
     color: var(--sv-danger);
   }
 }
-.mn-dish {
-  grid-template-columns: minmax(0, 1fr);
+
+/* Foodcost → Gerechten: per menu gebundeld en uitklapbaar */
+.kp-groups {
+  display: grid;
+  gap: var(--sv-space-2);
+}
+.kp-group {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--sv-line);
+  border-radius: var(--sv-radius);
+  background: var(--sv-surface);
+}
+.kp-group-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 60px;
+  padding: 10px 16px;
+  border: 0;
+  background: transparent;
+  color: var(--sv-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.kp-group-head:hover,
+.kp-group .kp-trow:hover {
+  background: var(--sv-surface-2);
+}
+.kp-group-arrow {
+  flex: none;
+  color: var(--sv-gold);
+  transition: transform 0.15s;
+}
+.kp-group.is-open .kp-group-arrow {
+  transform: rotate(90deg);
+}
+.kp-group-name {
+  display: grid;
+  flex: 1;
+  gap: 2px;
   min-width: 0;
 }
-.mn-parts {
-  grid-template-columns: minmax(0, 1fr);
+.kp-group-name b {
+  font-family: var(--sv-font-display);
+  font-size: var(--sv-fs-lg);
+  font-weight: 500;
 }
-.mn-parts li > .mn-name,
-.mn-parts li > .mn-recipe {
-  overflow-wrap: anywhere;
-  white-space: normal;
+.kp-group-head small {
+  color: var(--sv-text-3);
+  font-size: var(--sv-fs-xs);
+}
+.kp-group-sum {
+  flex: none;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.kp-group .kp-table {
+  padding: 0 8px;
+}
+.kp-group .kp-trow:last-child {
+  border-bottom: 0;
+}
+.kp-group-foot {
+  padding: 10px 16px 14px;
+}
+.kp-loose {
+  margin-top: var(--sv-space-6);
 }

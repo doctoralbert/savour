@@ -1,9 +1,10 @@
 // Tools → Menu's (2026-12-18): een menu uitwerken zonder prijzen. Menu → gerechten → componenten (recepten en
 // losse ingrediënten met de hoeveelheid per bord). Dezelfde gegevens als Foodcost → Menu's en Gerechten
 // (cost_menus, cost_menu_items, cost_dishes): daar staan dezelfde menu's met de cijfers erbij.
-// Per component een partie (bijv. Garde, Saucier); "MEP-lijsten maken" zet de componenten in één MEP-lijst per
+// "MEP-lijsten maken" vraagt per component de partie (bijv. Garde, Saucier) en zet de componenten in één MEP-lijst per
 // partie (js/features/mep.js). Savour voegt alleen toe, nooit iets weg.
 let menusOpenId = null;
+let menusDishOpen = null; // het gerecht dat op de menukaart openstaat om te bewerken
 
 function renderMenus() {
   const host = $('menusBody');
@@ -18,6 +19,8 @@ function renderMenus() {
     return;
   }
   host.innerHTML = menusOpenId ? menusMenuHtml(menusOpenId) : menusListHtml();
+  // Een open menu is zelf de pagina: de grote kop "Menu's" valt dan weg.
+  $('menus')?.classList.toggle('is-menu-open', !!menusOpenId);
   rememberViewState();
 }
 
@@ -46,6 +49,7 @@ function menusListHtml() {
 
 function menusOpen(id) {
   menusOpenId = id ? String(id) : null;
+  menusDishOpen = null;
   renderMenus();
   window.scrollTo({ top: 0 });
 }
@@ -61,31 +65,93 @@ function menusMenuHtml(menuId) {
   const dishes = menusDishesOf(m.id);
   const back = `<button type="button" class="btn-quiet kp-back" onclick="menusOpen(null)">← ${esc(t('Menu’s'))}</button>`;
   const actions = `<div class="kp-head-actions">${edit ? `<button type="button" class="btn btn-sm gold" onclick="menusAddDish('${mid}')">${esc(t('Gerecht toevoegen'))}</button>` : ''}${dishes.length && edit ? `<button type="button" class="btn btn-sm" onclick="menusMakeMep('${mid}')">${esc(t('MEP-lijsten maken'))}</button>` : ''}<button type="button" class="btn btn-sm" onclick="menusToFoodcost('${mid}')">${esc(t('Foodcost bekijken'))}</button></div>`;
-  const cards = dishes
-    .map(({ i, d }) => {
-      const did = escJs(d.id);
-      const parts = d.components.length
-        ? `<ul class="mn-parts">${d.components
-            .map((c, n) => {
-              const r = c.recipe_id ? findRecipe(c.recipe_id) : null;
-              const text = esc(edit ? fcLineParts(c.line).name : c.line);
-              const name = r
-                ? `<button type="button" class="btn-quiet mn-recipe" onclick="openRecipe('${escJs(String(r.id))}', 'menus')" translate="no">${text}</button>`
-                : `<span class="mn-name" translate="no">${text}</span>`;
-              const post = c.post
-                ? `<span translate="no">${esc(c.post)}</span>`
-                : `<span class="mn-post-none">${esc(t('partie?'))}</span>`;
-              return `<li>${edit ? costAmountInput(d.id, n, c.line) : ''}${name}${edit ? `<button type="button" class="mn-post${c.post ? '' : ' is-empty'}" onclick="menusSetPost('${did}', ${n})" title="${esc(t('Partie kiezen'))}">${post}</button><button type="button" class="btn-quiet mn-x" onclick="menusRemovePart('${did}', ${n})" aria-label="${esc(t('Verwijderen'))}">×</button>` : c.post ? `<span class="mn-post">${post}</span>` : ''}</li>`;
-            })
-            .join('')}</ul>`
-        : `<p class="muted mn-empty">${esc(t('Nog geen componenten. Voeg een recept toe (bijvoorbeeld 1 portie beurre blanc) of een ingrediënt (bijvoorbeeld 160 g kabeljauwfilet).'))}</p>`;
-      return `<article class="mn-dish"><div class="mn-dish-head"><h3 translate="no">${esc(d.name)}</h3>${edit ? `<button type="button" class="btn-quiet mn-x" onclick="menusRemoveDish('${escJs(String(i.id))}')" aria-label="${esc(t('Uit dit menu halen'))}" title="${esc(t('Uit dit menu halen'))}">×</button>` : ''}</div>${parts}${edit ? `<div class="mn-dish-actions"><button type="button" class="btn btn-sm" onclick="menusAddRecipe('${did}')">${esc(t('Recept toevoegen'))}</button><button type="button" class="btn btn-sm" onclick="menusAddIngredient('${did}')">${esc(t('Ingrediënt toevoegen'))}</button></div>` : ''}</article>`;
-    })
+  const rows = dishes
+    .map((x, n) => menusCourseHtml(x, m.kind === 'arrangement' ? n + 1 : 0, n === 0, n === dishes.length - 1))
     .join('');
-  const note = dishes.length
-    ? `<p class="kp-note">${esc(t('Geef elk component een partie (de post die het maakt). Met MEP-lijsten maken komt alles in één MEP-lijst per partie; een lijst met dezelfde naam vult Savour aan.'))}</p>`
-    : `<p class="muted">${esc(t('Voeg je eerste gerecht toe.'))}</p>`;
-  return `${back}<section class="kp-section"><div class="kp-section-head"><h3 translate="no">${esc(m.name)} <small>${esc(t(m.kind === 'arrangement' ? 'Arrangement' : 'Kaart'))}</small></h3>${actions}</div>${note}<div class="mn-dishes">${cards}</div></section>`;
+  const count = `<span class="kp-n">${dishes.length}</span> <span>${esc(t(m.kind === 'arrangement' ? (dishes.length === 1 ? 'gang' : 'gangen') : dishes.length === 1 ? 'gerecht' : 'gerechten'))}</span>`;
+  const note = !dishes.length
+    ? 'Voeg je eerste gerecht toe.'
+    : edit && !menusDishOpen
+      ? 'Klik op een gerecht om de componenten en hoeveelheden in te vullen.'
+      : '';
+  return `<div class="mn-bar">${back}${actions}</div><section class="mn-card"><header class="mn-card-head"><h2 translate="no">${esc(m.name)}</h2><p><span>${esc(t(m.kind === 'arrangement' ? 'Arrangement' : 'Kaart'))}</span> · ${count}${m.period ? ` · <span translate="no">${esc(m.period)}</span>` : ''}</p></header><div class="mn-courses">${rows}</div>${note ? `<p class="mn-card-note">${esc(t(note))}</p>` : ''}</section>`;
+}
+
+// Een gerecht op de menukaart: de naam met daaronder de componenten in één rustige regel (het stuk vóór de komma,
+// zonder hoeveelheid). Een klik klapt het open; er staat er altijd maar één open.
+function menusCourseHtml({ i, d }, number, first, last) {
+  const edit = costCanEdit();
+  const did = escJs(d.id);
+  const open = menusDishOpen === d.id;
+  const line = d.components
+    .map(c => fcLineParts(c.line).name.split(',')[0].trim())
+    .filter(Boolean)
+    .map(x => `<span translate="no">${esc(x)}</span>`)
+    .join('<i>·</i>');
+  const noAmount = d.components.filter(c => !fcLineParts(c.line).amount).length;
+  const state =
+    edit && noAmount
+      ? `<small class="mn-course-state"><span class="kp-n">${noAmount}</span> <span>${esc(t('zonder hoeveelheid'))}</span></small>`
+      : '';
+  const head = `<button type="button" class="mn-course-head" aria-expanded="${open}" onclick="menusToggleDish('${did}')">${number ? `<span class="mn-course-n"><span>${esc(t('Gang'))}</span> <span class="kp-n">${number}</span></span>` : ''}<b translate="no">${esc(d.name)}</b>${open ? '' : `<span class="mn-course-line">${line || esc(t('nog geen componenten'))}</span>${state}`}</button>`;
+  return `<article class="mn-course${open ? ' is-open' : ''}" data-dish="${esc(d.id)}">${head}${open ? menusDishHtml(i, d, first, last) : ''}</article>`;
+}
+
+// Het opengeklapte gerecht: per component de hoeveelheid en de naam. De partie kiest de kok pas bij MEP-lijsten maken.
+function menusDishHtml(i, d, first, last) {
+  const edit = costCanEdit();
+  const did = escJs(d.id);
+  const item = escJs(String(i.id));
+  const parts = d.components.length
+    ? `<div class="mn-parts-head"><span>${esc(t('Per bord'))}</span><span>${esc(t('Component'))}</span></div><ul class="mn-parts">${d.components
+        .map((c, n) => {
+          const r = c.recipe_id ? findRecipe(c.recipe_id) : null;
+          const { amount, name } = fcLineParts(c.line);
+          return `<li>${edit ? costAmountInput(d.id, n, c.line) : `<span class="mn-amount" translate="no">${esc(amount)}</span>`}<span class="mn-name"><span translate="no">${esc(name)}</span>${r ? `<button type="button" class="mn-recipe" onclick="openRecipe('${escJs(String(r.id))}', 'menus')">${esc(t('Recept'))}</button>` : ''}</span>${edit ? `<button type="button" class="btn-quiet mn-x" onclick="menusRemovePart('${did}', ${n})" aria-label="${esc(t('Verwijderen'))}">×</button>` : ''}</li>`;
+        })
+        .join('')}</ul>`
+    : `<p class="muted mn-empty">${esc(t('Nog geen componenten. Voeg een recept toe (bijvoorbeeld 1 portie beurre blanc) of een ingrediënt (bijvoorbeeld 160 g kabeljauwfilet).'))}</p>`;
+  const actions = edit
+    ? `<div class="mn-dish-actions"><button type="button" class="btn btn-sm" onclick="menusAddRecipe('${did}')">${esc(t('Recept toevoegen'))}</button><button type="button" class="btn btn-sm" onclick="menusAddIngredient('${did}')">${esc(t('Ingrediënt toevoegen'))}</button></div><div class="mn-dish-more"><button type="button" class="btn-quiet" onclick="menusMoveDish('${item}', -1)" ${first ? 'disabled' : ''}>↑ <span>${esc(t('Omhoog'))}</span></button><button type="button" class="btn-quiet" onclick="menusMoveDish('${item}', 1)" ${last ? 'disabled' : ''}>↓ <span>${esc(t('Omlaag'))}</span></button><button type="button" class="btn-quiet" onclick="menusRenameDish('${did}')">${esc(t('Naam aanpassen'))}</button><button type="button" class="btn-quiet kp-danger" onclick="menusRemoveDish('${item}')">${esc(t('Uit dit menu halen'))}</button></div>`
+    : '';
+  return `<div class="mn-dish">${parts}${actions}</div>`;
+}
+
+// Openklappen of dichtdoen; het aangeklikte gerecht blijft op dezelfde plek op het scherm staan.
+function menusToggleDish(id) {
+  const at = () =>
+    [...document.querySelectorAll('.mn-course')].find(x => x.dataset.dish === String(id))?.getBoundingClientRect().top;
+  const before = at();
+  menusDishOpen = menusDishOpen === String(id) ? null : String(id);
+  renderMenus();
+  const after = at();
+  if (before != null && after != null) window.scrollBy(0, after - before);
+}
+
+async function menusMoveDish(itemId, dir) {
+  if (!costCanEdit()) return costProNotice();
+  const it = costData.menuItems.find(i => String(i.id) === String(itemId));
+  if (!it) return;
+  const order = costData.menuItems
+    .filter(i => String(i.menu_id) === String(it.menu_id))
+    .sort((a, b) => (a.position ?? 0) - (b.position ?? 0));
+  const from = order.indexOf(it);
+  if (!order[from + dir]) return;
+  order.splice(from + dir, 0, order.splice(from, 1)[0]);
+  for (const [n, x] of order.entries()) {
+    if (x.position === n) continue;
+    if (!(await costWrite('cost_menu_items', { position: n }, { id: x.id }))) break;
+    x.position = n;
+  }
+  renderMenus();
+}
+
+async function menusRenameDish(dishId) {
+  if (!costCanEdit()) return costProNotice();
+  const d = costDish(dishId);
+  if (!d) return;
+  const name = await askText(t('Naam van het gerecht, zoals op de kaart'), d.name);
+  if (name && name.trim() && (await saveCostDish(d, { name: name.trim() }))) renderMenus();
 }
 
 async function menusNewMenu() {
@@ -139,7 +205,9 @@ async function menusAddDish(menuId) {
     if (!d) return;
     id = d.id;
   }
-  if (await menusPutDish(menuId, id)) renderMenus();
+  if (!(await menusPutDish(menuId, id))) return;
+  menusDishOpen = String(id);
+  renderMenus();
 }
 
 async function menusRemoveDish(itemId) {
@@ -229,42 +297,6 @@ function menusKnownPosts() {
   return [...seen.values()].sort((a, b) => a.localeCompare(b));
 }
 
-async function menusAskPost(question, current = '') {
-  if (!demoMode) await loadMep().catch(() => {});
-  const posts = menusKnownPosts();
-  let post = posts.length
-    ? await askChoice(question, [
-        ...posts.map(p => ({ value: p, label: p, primary: p === current })),
-        { value: '__new', label: t('Andere partie…') },
-        ...(current ? [{ value: '__none', label: t('Geen partie') }] : [])
-      ])
-    : '__new';
-  if (post == null) return null;
-  if (post === '__none') return '';
-  if (post === '__new') {
-    post = await askText(t('Naam van de partie, bijvoorbeeld Garde, Saucier of Patisserie'), '');
-    if (post === null || !post.trim()) return null;
-  }
-  return post.trim().slice(0, 120);
-}
-
-async function menusSetPost(dishId, n) {
-  if (!costCanEdit()) return costProNotice();
-  const d = costDish(dishId);
-  const c = d?.components[n];
-  if (!c) return;
-  const post = await menusAskPost(`${c.line}\n\n${t('Welke partie maakt dit?')}`, c.post || '');
-  if (post === null) return;
-  const next = d.components.map((x, i) => {
-    if (i !== n) return x;
-    const y = { ...x };
-    if (post) y.post = post;
-    else delete y.post;
-    return y;
-  });
-  await menusSaveParts(d, next);
-}
-
 function menusToFoodcost(menuId) {
   costTab = 'menus';
   costMenuOpen = String(menuId);
@@ -274,30 +306,90 @@ function menusToFoodcost(menuId) {
 // MEP-lijsten maken: per partie een eigen MEP-lijst (bestaande lijst met dezelfde naam wordt aangevuld).
 // Kaart (à la carte): in de lijst een kaart per gerecht, zodat je per gerecht de couverts invult.
 // Arrangement: één kaart met de naam van het menu (iedereen eet alles) en een kopje per gerecht.
+// De partieën vult de kok hier in, niet op de menukaart: per gerecht in één keer, of per component apart.
+// Wat leeg blijft, komt niet op een MEP-lijst. Savour onthoudt de keuze bij het component.
 async function menusMakeMep(menuId) {
   if (!mepCanCreate()) return mepAskForPro();
   const m = costData.menus.find(x => String(x.id) === String(menuId));
   if (!m) return;
+  await costAmountQueue;
   await loadMep();
-  const dishes = menusDishesOf(menuId).map(x => x.d);
-  const open = dishes.reduce((s, d) => s + d.components.filter(c => !c.post).length, 0);
-  if (open) {
-    const post = await menusAskPost(
-      `${open} ${t(open === 1 ? 'component heeft nog geen partie. Voor welke partie is het?' : 'componenten hebben nog geen partie. Voor welke partie zijn ze?')}`
-    );
-    if (!post) return;
-    for (const d of dishes) {
-      if (!d.components.some(c => !c.post)) continue;
-      if (!(await saveCostDish(d, { components: d.components.map(c => (c.post ? c : { ...c, post })) }))) return;
+  const dishes = menusDishesOf(menuId)
+    .map(x => x.d)
+    .filter(d => d.components.length);
+  if (!dishes.length) return toast(t('Voeg eerst componenten toe aan een gerecht.'));
+  const input = (attrs, value, label) =>
+    `<input class="sv-dialog-input" list="mnPosts" autocomplete="off" maxlength="120" ${attrs} value="${esc(value)}" placeholder="${esc(fcT('Partie'))}" aria-label="${esc(label)}" translate="no">`;
+  const groups = dishes
+    .map(d => {
+      const posts = d.components.map(c => c.post || (c.recipe_id && menusLastPost(c.recipe_id)) || '');
+      const same = posts[0] && posts.every(p => p === posts[0]) ? posts[0] : '';
+      return `<fieldset class="mn-mep-dish"><div class="mn-mep-head"><b translate="no">${esc(d.name)}</b><label><small>${esc(t('Hele gerecht'))}</small>${input(`data-was="${esc(same)}" oninput="menusFillPosts(this)"`, same, d.name)}</label></div><ul>${d.components
+        .map((c, n) => {
+          const { name } = fcLineParts(c.line);
+          return `<li><span translate="no">${esc(name)}</span>${input(`data-dish="${esc(d.id)}" data-n="${n}"`, posts[n], name)}</li>`;
+        })
+        .join('')}</ul></fieldset>`;
+    })
+    .join('');
+  costDialog(
+    `<h2 class="sv-dialog-title">${esc(t('MEP-lijsten maken'))}</h2><p class="kp-why">${esc(t('Welke partie maakt wat? Elke partie krijgt een eigen MEP-lijst; een lijst met dezelfde naam vult Savour aan. Wat leeg blijft, komt niet op een lijst.'))}</p><form class="mn-mep" novalidate onsubmit="event.preventDefault();menusMepSubmit(this, '${escJs(m.id)}')"><datalist id="mnPosts">${menusKnownPosts()
+      .map(p => `<option value="${esc(p)}"></option>`)
+      .join(
+        ''
+      )}</datalist>${groups}<div class="kp-actions mn-mep-actions"><button type="submit" class="btn gold">${esc(t('MEP-lijsten maken'))}</button></div></form>`,
+    'kp-import'
+  );
+}
+
+// "Hele gerecht": vult alle componenten die leeg zijn of nog de vorige keuze van dit veld hebben.
+function menusFillPosts(input) {
+  input
+    .closest('fieldset')
+    .querySelectorAll('[data-dish]')
+    .forEach(x => {
+      if (!x.value.trim() || x.value === input.dataset.was) x.value = input.value;
+    });
+  input.dataset.was = input.value;
+}
+
+async function menusMepSubmit(form, menuId) {
+  const m = costData.menus.find(x => String(x.id) === String(menuId));
+  const fields = [...form.querySelectorAll('[data-dish]')].map(x => ({
+    id: x.dataset.dish,
+    n: Number(x.dataset.n),
+    post: x.value.trim()
+  }));
+  if (!m || !fields.some(x => x.post)) return toast(t('Vul minstens één partie in.'));
+  const button = form.querySelector('button[type=submit]');
+  if (button.disabled) return;
+  button.disabled = true;
+  for (const { d } of menusDishesOf(menuId)) {
+    const components = d.components.map((c, n) => {
+      const { post, ...rest } = c;
+      const next = fields.find(x => x.id === d.id && x.n === n)?.post;
+      return next ? { ...rest, post: next } : rest;
+    });
+    if (components.every((c, n) => (c.post || '') === (d.components[n].post || ''))) continue;
+    if (!(await saveCostDish(d, { components }))) {
+      button.disabled = false;
+      return;
     }
   }
+  closeCostDialog();
+  await menusBuildMep(m);
+}
+
+async function menusBuildMep(m) {
   const byPost = new Map();
-  menusDishesOf(menuId).forEach(({ d }) =>
-    d.components.forEach(c => {
-      const key = c.post.toLowerCase();
-      if (!byPost.has(key)) byPost.set(key, { name: c.post, rows: [] });
-      byPost.get(key).rows.push({ d, c });
-    })
+  menusDishesOf(m.id).forEach(({ d }) =>
+    d.components
+      .filter(c => c.post)
+      .forEach(c => {
+        const key = c.post.toLowerCase();
+        if (!byPost.has(key)) byPost.set(key, { name: c.post, rows: [] });
+        byPost.get(key).rows.push({ d, c });
+      })
   );
   const done = [];
   let added = 0;
@@ -335,12 +427,11 @@ async function menusMakeMep(menuId) {
         if (!(await mepInsert('mep_sections', sec))) return;
       }
       const p = parseIngredientAmount(c.line) || {};
+      const parts = fcLineParts(c.line);
       const r = c.recipe_id ? findRecipe(c.recipe_id) : null;
-      const itemName = (r?.title || String(p.rest || c.line).trim() || c.line).slice(0, 200);
-      // "1 portie Beurre blanc": de eenheid is wat tussen de hoeveelheid en de receptnaam staat (portie, bak, ...).
-      let unit = p.unitText ? String(p.unitText) : '';
-      if (!unit && r && p.rest && p.rest.trim().toLowerCase().endsWith(r.title.toLowerCase()))
-        unit = p.rest.trim().slice(0, -r.title.length).trim();
+      const itemName = (r?.title || parts.name || c.line).slice(0, 200);
+      // "1 portie Beurre blanc": portie is de eenheid, ook al kent de rekenkern dat woord niet als maat.
+      const unit = p.unitText ? String(p.unitText) : parts.amount.slice(String(p.amount || '').length).trim();
       if (mepItemsOf(sec.id).some(x => x.name.trim().toLowerCase() === itemName.toLowerCase())) continue;
       const item = {
         id: mepNewId(),

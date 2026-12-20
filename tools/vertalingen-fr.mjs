@@ -131,6 +131,26 @@ export const stringsFr = {
     'Ajouter les prix d’achat, lier les ingrédients et créer ton premier plat. L’étape en cours est mise en évidence.',
   'Hier staat alles wat nog ontbreekt voor een complete kostprijs, met een knop om het meteen in te vullen.':
     'Voici tout ce qui manque encore pour un coût complet, avec un bouton pour le saisir tout de suite.',
+  gang: 'service',
+  gangen: 'services',
+  Gang: 'Service',
+  'Klik op een gerecht om de componenten en hoeveelheden in te vullen.':
+    'Clique sur un plat pour saisir ses éléments et quantités.',
+  'zonder hoeveelheid': 'sans quantité',
+  'zonder partie': 'sans partie',
+  'nog geen componenten': 'pas encore d’éléments',
+  'Per bord': 'Par assiette',
+  Component: 'Élément',
+  Partie: 'Partie',
+  'Hele gerecht': 'Plat entier',
+  'Voeg eerst componenten toe aan een gerecht.': 'Ajoute d’abord des éléments à un plat.',
+  'Vul minstens één partie in.': 'Saisis au moins une partie.',
+  'Welke partie maakt wat? Elke partie krijgt een eigen MEP-lijst; een lijst met dezelfde naam vult Savour aan. Wat leeg blijft, komt niet op een lijst.':
+    'Quelle partie fait quoi ? Chaque partie a sa propre liste de MEP ; Savour complète une liste du même nom. Ce qui reste vide ne va sur aucune liste.',
+  'Losse gerechten': 'Plats hors menu',
+  'Los gerecht maken': 'Créer un plat hors menu',
+  'Gerechten die in geen menu staan, bijvoorbeeld een dagschotel of een idee dat je wilt doorrekenen.':
+    'Des plats qui ne figurent dans aucun menu, par exemple un plat du jour ou une idée à chiffrer.',
   'Nog niet compleet: een onderdeel mist een prijs.': 'Pas encore complet : un élément n’a pas de prix.',
   'Verkoopprijs zonder btw': 'Prix de vente HT',
   'Verkoopprijs met btw': 'Prix de vente TTC',

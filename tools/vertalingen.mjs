@@ -270,6 +270,48 @@ export const strings = [
     'Hier steht alles, was für vollständige Kosten noch fehlt, mit einem Knopf, um es sofort einzutragen.',
     'Aquí está todo lo que falta para un coste completo, con un botón para rellenarlo al momento.'
   ],
+  ['gang', 'course', 'Gang', 'pase'],
+  ['gangen', 'courses', 'Gänge', 'pases'],
+  ['Gang', 'Course', 'Gang', 'Pase'],
+  [
+    'Klik op een gerecht om de componenten en hoeveelheden in te vullen.',
+    'Click a dish to fill in its components and quantities.',
+    'Klicke auf ein Gericht, um Komponenten und Mengen einzutragen.',
+    'Haz clic en un plato para rellenar componentes y cantidades.'
+  ],
+  ['zonder hoeveelheid', 'without quantity', 'ohne Menge', 'sin cantidad'],
+  ['zonder partie', 'without section', 'ohne Posten', 'sin partida'],
+  ['nog geen componenten', 'no components yet', 'noch keine Komponenten', 'aún sin componentes'],
+  ['Per bord', 'Per plate', 'Pro Teller', 'Por plato'],
+  ['Component', 'Component', 'Komponente', 'Componente'],
+  ['Partie', 'Section', 'Posten', 'Partida'],
+  ['Hele gerecht', 'Whole dish', 'Ganzes Gericht', 'Plato entero'],
+  [
+    'Voeg eerst componenten toe aan een gerecht.',
+    'First add components to a dish.',
+    'Füge zuerst Komponenten zu einem Gericht hinzu.',
+    'Primero añade componentes a un plato.'
+  ],
+  [
+    'Vul minstens één partie in.',
+    'Enter at least one section.',
+    'Trage mindestens einen Posten ein.',
+    'Indica al menos una partida.'
+  ],
+  [
+    'Welke partie maakt wat? Elke partie krijgt een eigen MEP-lijst; een lijst met dezelfde naam vult Savour aan. Wat leeg blijft, komt niet op een lijst.',
+    'Which section makes what? Each section gets its own prep list; Savour adds to a list with the same name. Anything left empty is not put on a list.',
+    'Welcher Posten macht was? Jeder Posten bekommt eine eigene MEP-Liste; eine Liste mit demselben Namen ergänzt Savour. Was leer bleibt, kommt auf keine Liste.',
+    '¿Qué partida hace qué? Cada partida recibe su propia lista de MEP; Savour completa una lista con el mismo nombre. Lo que queda vacío no va a ninguna lista.'
+  ],
+  ['Losse gerechten', 'Separate dishes', 'Einzelne Gerichte', 'Platos sueltos'],
+  ['Los gerecht maken', 'Create separate dish', 'Einzelnes Gericht erstellen', 'Crear plato suelto'],
+  [
+    'Gerechten die in geen menu staan, bijvoorbeeld een dagschotel of een idee dat je wilt doorrekenen.',
+    'Dishes that are not on a menu, such as a dish of the day or an idea you want to cost.',
+    'Gerichte, die in keinem Menü stehen, zum Beispiel ein Tagesgericht oder eine Idee, die du durchrechnen willst.',
+    'Platos que no están en ningún menú, por ejemplo un plato del día o una idea que quieres calcular.'
+  ],
   ['Voeg je eerste gerecht toe.', 'Add your first dish.', 'Füge dein erstes Gericht hinzu.', 'Añade tu primer plato.'],
   ['Nieuw gerecht', 'New dish', 'Neues Gericht', 'Nuevo plato'],
   [
