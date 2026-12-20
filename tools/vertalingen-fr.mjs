@@ -53,6 +53,8 @@ export const stringsFr = {
     'Commence par un chiffre, par exemple 160 g, 40 ml ou 1 portion.',
   'Naam van het onderdeel': 'Nom de l’élément',
   'Opbrengst invullen': 'Saisir le rendement',
+  'gangbaar gewicht': 'poids courant',
+  'Gangbaar gewicht': 'Poids courant',
   'Gangbaar gewicht overnemen': 'Reprendre le poids courant',
   'Dit is een ingrediënt, geen recept': 'C’est un ingrédient, pas une recette',
   'Koppel aan een recept': 'Lier à une recette',

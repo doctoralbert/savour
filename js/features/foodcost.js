@@ -108,7 +108,10 @@ function fcGramsPer(kind, word, cp) {
   if (kind === 'stuk') return cp?.units?.stuk > 0 ? Number(cp.units.stuk) : null;
   // "takje" en "takjes" zijn hetzelfde woord.
   const units = cp?.units || {};
-  const k = word in units ? word : Object.keys(units).find(x => x !== 'stuk' && fcSameWord(x, word));
+  const k =
+    word in units
+      ? word
+      : Object.keys(units).find(x => x !== 'stuk' && (fcSameWord(x, word) || fcSameWeightWord(x, word)));
   const g = k ? units[k] : null;
   return g > 0 ? Number(g) : null;
 }
@@ -179,13 +182,13 @@ function fcLineCost(r, line, world, seen) {
   // supabase/2026-11-24-foodcost-indicatie.sql). Altijd zichtbaar als "indicatie", nooit als eigen prijs.
   const indicated = () => {
     for (const ind of world.indicationsFor?.(key, cp) || []) {
-      const conv = fcConvert(amount, ind.unit, cp || null);
+      const conv = fcConvertWithHint(amount, ind.unit, cp || null, line);
       if (conv.need) continue;
       return {
         ...base,
         status: 'indicatie',
         cost: conv.value * Number(ind.per_unit),
-        steps: { amount, product: cp || null, indication: ind, used: conv.value }
+        steps: { amount, product: cp || null, indication: ind, used: conv.value, weightHint: conv.hint || null }
       };
     }
     return null;
@@ -195,7 +198,7 @@ function fcLineCost(r, line, world, seen) {
   if (!chosen) return indicated() || { ...base, status: 'geen-prijs', steps: { amount, product: cp } };
   const unitPrice = fcUnitPrice(chosen.price, chosen.supplier);
   if (!unitPrice) return indicated() || { ...base, status: 'geen-prijs', steps: { amount, product: cp } };
-  const conv = fcConvert(amount, unitPrice.unit, cp);
+  const conv = fcConvertWithHint(amount, unitPrice.unit, cp, line);
   const steps = { amount, product: cp, price: chosen.price, supplier: chosen.supplier || null, unitPrice };
   if (conv.need) return { ...base, status: 'eenheid', steps: { ...steps, need: conv.need } };
   const yieldPct = cp.yield_pct > 0 && cp.yield_pct <= 100 ? Number(cp.yield_pct) : null;
@@ -204,7 +207,7 @@ function fcLineCost(r, line, world, seen) {
     ...base,
     status: 'ok',
     cost: bought * unitPrice.perUnit,
-    steps: { ...steps, used: conv.value, bought, yieldPct }
+    steps: { ...steps, used: conv.value, bought, yieldPct, weightHint: conv.hint || null }
   };
 }
 
@@ -328,9 +331,12 @@ function fcMenuEngineering(items) {
   return { classes, popularShare, avgMargin };
 }
 
-// Gangbare gewichten, alleen als voorstel: de kok neemt ze met een klik over. Bron: USDA FoodData Central (SR Legacy),
-// eetbaar deel, middelgroot; 1 liter uit het gewicht van 1 cup (236,6 ml), afgerond. Gelezen 20-12-2026.
-// Alleen aanvullen met een bron erbij. [naam van het product, { stuk: g, density: kg per liter, teen: g }]
+// Gangbare gewichten. Savour rekent ermee zolang de kok zelf geen gewicht invulde, en zet dat altijd zichtbaar bij de
+// regel (steps.weightHint); een eigen gewicht wint. Bron: USDA FoodData Central (SR Legacy), eetbaar deel,
+// middelgroot; 1 liter uit het gewicht van 1 cup (236,6 ml), afgerond. Gelezen 20-12-2026. Gelatine (blaadje goud) en
+// vanille (110 tot 150 stokjes per 453,6 g) komen van fabrikanten en verkopers: usda: false.
+// Alleen aanvullen met een bron erbij. [naam van het product, { stuk: g, density: kg per liter, teen/blad/...: g }]
+// Niet erin: passievrucht. USDA geeft alleen het vruchtvlees (18 g), terwijl je de hele vrucht per kilo koopt.
 const FC_WEIGHT_HINTS = [
   [
     /^(?:(?:scharrel|kippen)?ei(?:eren)?|(?:hele |heel )ei(?:eren)?|eggs?|whole eggs?|eier?|huevos?|(?:œ|oe)ufs?)$/,
@@ -339,6 +345,35 @@ const FC_WEIGHT_HINTS = [
   [/^(?:eigeel|eidooiers?|dooiers?|egg yolks?|eigelbe?|yemas?(?: de huevo)?|jaunes? d['’](?:œ|oe)uf)$/, { stuk: 17 }],
   [/^(?:eiwit(?:ten)?|egg whites?|eiweiße?|claras?(?: de huevo)?|blancs? d['’](?:œ|oe)uf)$/, { stuk: 33 }],
   [/^(?:knoflook|garlic|knoblauch|ajo|ail)$/, { teen: 3 }],
+  [
+    /^(?:(?:teen(?:tje)?|teentjes|tenen) knoflook|knoflook ?(?:teen(?:tje)?|teentjes|tenen)|garlic cloves?|knoblauchzehen?|dientes? de ajo|gousses? d['’]ail)$/,
+    { stuk: 3 }
+  ],
+  [/^(?:(?:goud )?(?:gelatine|gelatina|gélatine)|gold gelatine|gelatine goud)$/, { blad: 2, usda: false }],
+  [
+    /^(?:(?:blaadjes? gelatine|gelatine ?blaadjes?)|gelatine (?:leaf|leaves|sheets?)|gelatineblatt|gelatineblätter|hojas? de gelatina|feuilles? de gélatine)$/,
+    { stuk: 2, usda: false }
+  ],
+  [
+    /^(?:vanille ?(?:stok(?:jes?|ken)?|peul(?:en|tjes?)?)|vanilla (?:pods?|beans?)|vanilleschoten?|vainas? de vainilla|gousses? de vanille)$/,
+    { stuk: 3.5, usda: false }
+  ],
+  [/^(?:bleekselderij|bleekselderie|celery|staudensellerie|apio|céleri(?: branche)?)$/, { stengel: 40 }],
+  [
+    /^(?:bosui(?:en|tjes?)?|lente-?ui(?:en|tjes?)?|spring onions?|scallions?|frühlingszwiebeln?|cebolletas?|oignons? nouveaux?|cébettes?)$/,
+    { stuk: 15, stengel: 15 }
+  ],
+  [/^(?:filodeeg|filo|filo pastry|phyllo(?: dough)?|filoteig|pasta filo|pâte filo)$/, { blad: 19 }],
+  [/^(?:(?:verse )?dille|(?:fresh )?dill|(?:frischer )?dill|eneldo(?: fresco)?|aneth(?: frais)?)$/, { tak: 0.2 }],
+  [
+    /^(?:(?:fijn |keuken|tafel)?zout|(?:fine |table )?salt|(?:feines )?salz|sal(?: fina)?|sel(?: fin)?)$/,
+    { snuf: 0.4, density: 1.23 }
+  ],
+  [/^(?:(?:kristal|fijne |witte )?suiker|(?:granulated |caster )?sugar|zucker|azúcar|sucre)$/, { density: 0.85 }],
+  [
+    /^(?:citroen(?:rasp|zeste)|lemon zest|zitronen(?:abrieb|schale)|ralladura de limón|zeste de citron)$/,
+    { density: 0.4 }
+  ],
   [/^(?:(?:gele |witte |rode )?ui(?:en)?|onions?|zwiebeln?|cebollas?|oignons?)$/, { stuk: 110 }],
   [/^(?:(?:winter)?(?:wortel|peen)(?:s|en)?|carrots?|karotten?|möhren?|zanahorias?|carottes?)$/, { stuk: 61 }],
   [/^(?:toma(?:at|ten)|tomato(?:es)?|tomaten?|tomates?)$/, { stuk: 123 }],
@@ -367,15 +402,48 @@ const FC_WEIGHT_HINTS = [
   [/^(?:honing|honey|honig|miel)$/, { density: 1.43 }],
   [/^(?:ahorn(?:siroop|stroop)|maple syrup|ahornsirup|(?:sirope|jarabe) de arce|sirop d['’]érable)$/, { density: 1.33 }]
 ];
-const FC_CLOVE_WORD = /^(?:teen(?:tje)?s?|teentjes|tenen|cloves?|zehen?|dientes?|gousses?)$/;
-// need: 'stuk', 'density' of het eigen woord uit het recept ("teen"). { value } of null.
+// Woorden uit het recept die hetzelfde gewicht hebben: "blaadjes", "vellen" en "sheets" zijn allemaal een blad.
+const FC_WEIGHT_WORDS = [
+  ['teen', /^(?:teen(?:tje)?s?|teentjes|tenen|cloves?|zehen?|dientes?|gousses?)$/],
+  [
+    'blad',
+    /^(?:blad(?:en|jes?)?|blaadjes?|vel(?:len|letjes?)?|leaf|leaves|sheets?|blatt|blätter|hojas?|láminas?|feuilles?)$/
+  ],
+  ['stengel', /^(?:stengel(?:s|tjes?)?|stalks?|stangen?|tallos?|branches?|tiges?)$/],
+  ['tak', /^(?:tak(?:ken|jes?)?|sprigs?|zweige?|ramitas?|ramas?|brins?)$/],
+  ['snuf', /^(?:snuf(?:jes?)?|pinch(?:es)?|prisen?|pizcas?|pincées?)$/]
+];
+function fcSameWeightWord(a, b) {
+  return FC_WEIGHT_WORDS.some(([, re]) => re.test(fcWord(a)) && re.test(fcWord(b)));
+}
+// need: 'stuk', 'density' of het eigen woord uit het recept ("teen"). { value, usda } of null.
 function fcWeightHint(name, need) {
   const k = String(name || '')
     .toLocaleLowerCase('nl-NL')
+    .replace(/,.*$/, '')
     .trim();
   const h = FC_WEIGHT_HINTS.find(([re]) => re.test(k))?.[1];
-  const value = h && (h[need] || (FC_CLOVE_WORD.test(fcWord(need)) ? h.teen : null));
-  return value ? { value } : null;
+  const word = FC_WEIGHT_WORDS.find(([, re]) => re.test(fcWord(need)))?.[0];
+  const value = h && (h[need] || h[word]);
+  return value ? { value, usda: h.usda !== false } : null;
+}
+
+// Omrekenen zoals fcConvert, en als er een gewicht ontbreekt met het gangbare gewicht: { value, hint } of { need }.
+// De naam uit het recept gaat voor: een product heet bij de leverancier vaak "Knoflook gepeld emmer".
+function fcConvertWithHint(amount, to, cp, line) {
+  const conv = fcConvert(amount, to, cp);
+  if (!conv.need) return conv;
+  const name = ingredientNameOf(line);
+  // "1 snufje zout" leest Savour als een stuk: dat is nooit een gewicht per stuk.
+  const pinch = conv.need === 'stuk' && FC_WEIGHT_WORDS.find(([w]) => w === 'snuf')[1].test(fcWord(name.split(' ')[0]));
+  const hint = pinch
+    ? fcWeightHint(name.split(' ').slice(1).join(' '), 'snuf')
+    : fcWeightHint(name, conv.need) || fcWeightHint(cp?.name, conv.need);
+  if (!hint) return conv;
+  const units = { ...cp?.units };
+  if (conv.need !== 'density') units[conv.need] = hint.value;
+  const next = fcConvert(amount, to, { ...cp, units, density: conv.need === 'density' ? hint.value : cp?.density });
+  return next.need ? conv : { ...next, hint: { ...hint, need: pinch ? 'snufje' : conv.need } };
 }
 
 // Voorstel voor de opbrengst van een basisrecept: alle ingrediënten met een gewicht bij elkaar, in gram. Alleen een

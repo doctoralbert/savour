@@ -17,6 +17,8 @@ window.SAVOUR_I18N.en = {
     "Begin met een getal, bijvoorbeeld 160 g, 40 ml of 1 portie.": "Start with a number, for example 160 g, 40 ml or 1 portion.",
     "Naam van het onderdeel": "Name of the component",
     "Opbrengst invullen": "Enter yield",
+    "gangbaar gewicht": "usual weight",
+    "Gangbaar gewicht": "Usual weight",
     "Gangbaar gewicht overnemen": "Use the usual weight",
     "Dit is een ingrediënt, geen recept": "This is an ingredient, not a recipe",
     "Koppel aan een recept": "Link to a recipe",
