@@ -277,7 +277,7 @@ export function schermenVoor(taal) {
       klaarzetten: `${team} startWerkvloerPreview('demo-shared'); await wacht(300); openRecipe('demo-mousse'); await wacht(400);`
     },
 
-    // ---- MEP-lijsten ----
+    // ---- mep-lijsten ----
     'mep-lijsten': { klaarzetten: mep },
     'mep-bewerken': { klaarzetten: mepLijst('bewerken'), scroll: { telefoon: '.mep-sec-name' } },
     'mep-lijst': { klaarzetten: mepLijst('overzicht') },

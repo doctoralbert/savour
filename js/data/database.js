@@ -315,7 +315,7 @@ async function startDatabaseSession(user) {
         .then(() => setTimeout(welcomeNewUser, 600));
       if (window.__proRoute) openPublicInfo('pro');
       else if (window.__infoRoute) openPublicInfo(window.__infoRoute);
-      // Vernieuwd: hetzelfde scherm als ervoor (Foodcost, een menu, een MEP-lijst, ...), anders Alle recepten.
+      // Vernieuwd: hetzelfde scherm als ervoor (Foodcost, een menu, een mep-lijst, ...), anders Alle recepten.
       else restoreReloadedView();
       // Vernieuwd of een link naar een recept (/?recept=<id>): dat recept weer openen.
       const params = new URLSearchParams(location.search);

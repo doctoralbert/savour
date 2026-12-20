@@ -283,7 +283,7 @@ export const pages = [
           'De andere tabbladen',
           '[Savour Pro](#abonnement-beheren), [Logo op prints](#printen-logo), [Weergave](#weergave-en-taal), [Categorieën](#categorieen) en [Opschonen](#opschonen).'
         ],
-        ["Help de Savour-lezer verbeteren", "Onder Account staat “Help de Savour-lezer verbeteren”. Staat het aan, dan helpt wat je verbetert aan een import, aan allergenen of aan een MEP-lijst ons om Savour beter te maken; we kijken alles na en er verandert nooit iets vanzelf. Zet het uit als je dat liever niet hebt."]
+        ["Help de Savour-lezer verbeteren", "Onder Account staat “Help de Savour-lezer verbeteren”. Staat het aan, dan helpt wat je verbetert aan een import, aan allergenen of aan een mep-lijst ons om Savour beter te maken; we kijken alles na en er verandert nooit iets vanzelf. Zet het uit als je dat liever niet hebt."]
       ]
     },
     en: {
