@@ -287,7 +287,7 @@ const TOURS = {
       {
         el: '#foodcostBody .kp-tabs',
         title: 'Tabbladen',
-        text: 'Onder Snel rekenen vul je de ingrediënten en hun inkoopprijs in en zie je meteen wat een portie kost.'
+        text: 'Vijf tabbladen, elk met één taak. Je inkoopprijzen en leveranciers staan onder Prijzen, je menu’s bij Gerechten.'
       },
       {
         el: '#foodcostBody .kp-steps',

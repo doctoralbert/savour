@@ -1738,6 +1738,39 @@ html
   background: var(--sv-gold);
   color: var(--sv-on-gold, #111);
 }
+/* Een tabblad met een teken (Instellingen in Foodcost): op de telefoon alleen het teken, zodat de rij past. */
+html body #appShell#appShell#appShell .kp-tabs .kp-tab-icon {
+  display: none;
+}
+@media (max-width: 600px) {
+  html body #appShell#appShell#appShell .kp-tabs {
+    gap: 2px;
+    padding: 4px;
+  }
+  html body #appShell#appShell#appShell .kp-tabs button {
+    padding: 0 8px;
+    font-size: 13.5px;
+  }
+  html body #appShell#appShell#appShell .kp-tabs .kp-tab-ic .kp-tab-icon {
+    display: inline-flex;
+  }
+  html body #appShell#appShell#appShell .kp-tabs .kp-tab-ic .kp-tab-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+  html body #appShell#appShell#appShell .kp-tabs .kp-tab-ic .kp-tab-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
+@media (max-width: 380px) {
+  html body #appShell#appShell#appShell .kp-tabs button {
+    padding: 0 6px;
+  }
+}
 /* Foodcost en Menu's: lucht tussen de blokken, en dezelfde kaarten als de rest. */
 #foodcostBody,
 #menusBody {

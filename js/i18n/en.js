@@ -2,6 +2,10 @@
 window.SAVOUR_I18N = window.SAVOUR_I18N || {};
 window.SAVOUR_I18N.en = {
   strings: {
+    "Prijzen": "Prices",
+    "Naar prijzen": "Go to prices",
+    "Nog geen prijzen. Begin bij Prijzen: daar staan de ingrediënten die het vaakst in je recepten voorkomen. Of open een recept en kies in het menu ⋯ Kostprijs.": "No prices yet. Start at Prices: that is where the ingredients used most in your recipes are listed. Or open a recipe and choose Cost price in the ⋯ menu.",
+    "Vijf tabbladen, elk met één taak. Je inkoopprijzen en leveranciers staan onder Prijzen, je menu’s bij Gerechten.": "Five tabs, each with one job. Your purchase prices and suppliers are under Prices, your menus under Dishes.",
     "De database is nog niet bijgewerkt. Probeer het later nog eens.": "The database has not been updated yet. Please try again later.",
     "Werk je menu uit: de gerechten en per gerecht de componenten. Daaruit maak je je mep-lijsten per partie, en in Foodcost zie je meteen wat het kost.": "Work out your menu: the dishes and the components of each dish. From there you make your prep lists per section, and Food cost shows what it costs.",
     "Mep-lijsten maken": "Make prep lists",

@@ -1,5 +1,20 @@
 // Brontabel voor de vertalingen: [Nederlands, Engels, Duits, Spaans].
 export const strings = [
+  // ---- Foodcost: vijf tabbladen (2026-12-20) ----
+  ['Prijzen', 'Prices', 'Preise', 'Precios'],
+  ['Naar prijzen', 'Go to prices', 'Zu den Preisen', 'Ir a precios'],
+  [
+    'Nog geen prijzen. Begin bij Prijzen: daar staan de ingrediënten die het vaakst in je recepten voorkomen. Of open een recept en kies in het menu ⋯ Kostprijs.',
+    'No prices yet. Start at Prices: that is where the ingredients used most in your recipes are listed. Or open a recipe and choose Cost price in the ⋯ menu.',
+    'Noch keine Preise. Fang bei Preise an: Dort stehen die Zutaten, die am häufigsten in deinen Rezepten vorkommen. Oder öffne ein Rezept und wähle im Menü ⋯ Wareneinsatz.',
+    'Aún no hay precios. Empieza en Precios: ahí están los ingredientes que más aparecen en tus recetas. O abre una receta y elige Coste en el menú ⋯.'
+  ],
+  [
+    'Vijf tabbladen, elk met één taak. Je inkoopprijzen en leveranciers staan onder Prijzen, je menu’s bij Gerechten.',
+    'Five tabs, each with one job. Your purchase prices and suppliers are under Prices, your menus under Dishes.',
+    'Fünf Reiter, jeder mit einer Aufgabe. Deine Einkaufspreise und Lieferanten stehen unter Preise, deine Menüs bei Gerichte.',
+    'Cinco pestañas, cada una con una tarea. Tus precios de compra y proveedores están en Precios, tus menús en Platos.'
+  ],
   // ---- Tools → Menu's (2026-12-18) ----
   [
     'De database is nog niet bijgewerkt. Probeer het later nog eens.',
