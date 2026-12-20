@@ -414,9 +414,9 @@ const FC_WEIGHT_WORDS = [
   ['snuf', /^(?:snuf(?:jes?)?|pinch(?:es)?|prisen?|pizcas?|pincées?)$/]
 ];
 // "5 st stengels bleekselderij", "3 stuks knoflook bol": Savour leest een aantal stuks, maar de kok bedoelt stengels en
-// bollen. Staat dat woord in de regel en vulde de kok er een gewicht voor in, dan geldt dat en niet het gewicht per stuk. Bij een prijs per stuk verandert er niets.
+// bollen. Staat dat woord in de regel en vulde de kok er een gewicht voor in, dan geldt dat en niet het gewicht per stuk. Bij een prijs per struik: 5 × 40 g van 500 g.
 function fcNamedPiece(amount, line, cp, to) {
-  if (amount?.kind !== 'stuk' || to === 'stuk' || !cp?.units) return amount;
+  if (amount?.kind !== 'stuk' || !cp?.units || (to === 'stuk' && !(cp.units.stuk > 0))) return amount;
   const words = ingredientNameOf(line)
     .toLocaleLowerCase('nl-NL')
     .replace(/,.*$/, '')
