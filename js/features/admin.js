@@ -5051,7 +5051,24 @@ async function loadAdminIngredients() {
       const best = Object.entries(score).sort((x, y) => y[1] - x[1])[0];
       return best?.[0] || data.accounts[a] || 'nl';
     });
+    // Namen uit recepten waar Savour geen richtprijs voor heeft (tools/richtprijzen.mjs): die kan de beheerder laten
+    // opzoeken. null = de tabel cost_base_prices bestaat nog niet.
+    let noPrice = null;
+    if (data.base_prices) {
+      const priced = new Set(data.base_prices);
+      const users = new Map();
+      for (const keys of accountKeys) for (const k of keys) users.set(k, (users.get(k) || 0) + 1);
+      const rejected = new Set((data.decided || []).filter(d => d.status !== 'approved').map(d => d.key));
+      noPrice = [];
+      for (const [key, n] of users) {
+        if (priced.has(key) || rejected.has(key) || /\bwater$/.test(key)) continue;
+        if (productFamily(key)?.kind === 'junk' || titles.has(await hash(key))) continue;
+        noPrice.push({ key, users: n });
+      }
+      noPrice.sort((a, b) => b.users - a.users || a.key.localeCompare(b.key, 'nl'));
+    }
     adminIngredients = {
+      noPrice,
       todo: [...unknown]
         .map(([key, set]) => {
           const langs = {};
@@ -5130,6 +5147,27 @@ function renderAdminIngredients() {
   body.innerHTML =
     rows + more ||
     `<tr><td colspan="4">Geen nieuwe ingrediënten in het ${adminEscape(ADMIN_INGREDIENT_LANGS[lang] || lang)}. Alles wat in recepten staat, kent Savour al.</td></tr>`;
+  const priceBody = $('adminNoPriceBody');
+  if (priceBody) {
+    const list = adminIngredients.noPrice;
+    const found = (list || []).filter(x => !q || x.key.includes(q));
+    if ($('adminNoPriceCount')) $('adminNoPriceCount').textContent = list ? `${list.length} zonder prijs` : '';
+    const rows = found
+      .slice(0, 100)
+      .map(x => `<tr><td><b translate="no">${adminEscape(capitalizeFirst(x.key))}</b></td><td>${x.users}</td></tr>`)
+      .join('');
+    const rest = found.length - 100;
+    if (!list)
+      priceBody.innerHTML =
+        '<tr><td colspan="2">De lijst met richtprijzen staat nog niet in de database (supabase/2026-12-20-richtprijzen.sql).</td></tr>';
+    else if (!rows) priceBody.innerHTML = '<tr><td colspan="2">Alles heeft een richtprijs.</td></tr>';
+    else
+      priceBody.innerHTML =
+        rows +
+        (rest > 0
+          ? `<tr><td colspan="2"><small>En nog ${rest}. Kopieer de lijst om alles te zien.</small></td></tr>`
+          : '');
+  }
   // Wat koks wegdrukten als "geen ingrediënt": met één klik voor iedereen, of negeren.
   const notBody = $('adminNotIngredientBody');
   if (notBody)
@@ -5156,6 +5194,18 @@ function renderAdminIngredients() {
           `<tr><td><b translate="no">${adminEscape(x.name)}</b>${x.name.toLowerCase() !== x.key ? `<small translate="no">${adminEscape(x.key)}</small>` : ''}</td><td>${adminEscape(ADMIN_INGREDIENT_LANGS[x.lang] || x.lang)}</td><td>${x.status === 'approved' ? '<span class="admin-badge gift">Goedgekeurd</span>' : x.status === 'junk' ? '<span class="admin-badge warn">Geen ingrediënt</span>' : '<span class="admin-badge">Afgewezen</span>'}</td><td>${x.head ? `<small>Hoort bij ${adminEscape(x.head)}</small>` : ''}${x.status === 'approved' ? `<small>${adminEscape(adminAllergenNames(x.allergens || []) || 'Geen allergenen')}</small>` : ''}</td><td><div class="admin-actions"><button class="admin-ghost" onclick="adminUndoIngredient(${Number(x.id)})">Terugdraaien</button></div></td></tr>`
       )
       .join('') || '<tr><td colspan="5">Nog niets besloten.</td></tr>';
+}
+
+// De namen zonder richtprijs als tekst, om te laten opzoeken (één per regel, met het aantal accounts).
+async function adminCopyNoPrice() {
+  const list = adminIngredients?.noPrice || [];
+  if (!list.length) return;
+  try {
+    await navigator.clipboard.writeText(list.map(x => `${x.key} (${x.users})`).join('\n'));
+    toast(`${list.length} namen gekopieerd`);
+  } catch {
+    toast('Kopiëren lukt niet in deze browser.');
+  }
 }
 
 // Venster bij goedkeuren: naam, taal, hoofdproduct en allergenen. De allergenen zijn een voorstel uit de naam.

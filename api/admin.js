@@ -1834,12 +1834,14 @@ async function selectAll(table, query) {
 }
 
 async function ingredientCandidates() {
-  const [recipes, profiles, decided, feedback] = await Promise.all([
+  const [recipes, profiles, decided, feedback, basePrices] = await Promise.all([
     selectAll('recipes', 'select=user_id,title,ingredients&order=id'),
     selectAll('profiles', 'select=id,country&order=id'),
     selectAll('ingredient_list', 'select=id,lang,key,name,head,allergens,status,user_count,reviewed_at&order=id'),
     // Wat koks als "geen ingrediënt" wegdrukten. Bestaat de tabel nog niet, dan niets.
-    selectAll('ingredient_feedback', 'select=key,user_id&kind=eq.not_ingredient&order=key').catch(() => [])
+    selectAll('ingredient_feedback', 'select=key,user_id&kind=eq.not_ingredient&order=key').catch(() => []),
+    // Namen met een Savour-richtprijs (tools/richtprijzen.mjs). Bestaat de tabel nog niet, dan null.
+    selectAll('cost_base_prices', 'select=key&order=key,unit').catch(() => null)
   ]);
   const ids = [...new Set(recipes.map(r => r.user_id).filter(Boolean))];
   for (let i = ids.length - 1; i > 0; i--) {
@@ -1890,6 +1892,7 @@ async function ingredientCandidates() {
   }
   return {
     titles,
+    base_prices: basePrices && [...new Set(basePrices.map(x => x.key))],
     not_ingredient: [...notIngredient].map(([key, users]) => [key, users.size]).sort((a, b) => b[1] - a[1]),
     // Taal per account volgens het land, als eerste gok; de browser kijkt ook naar de namen zelf.
     accounts: ids.map(id => LANG_OF_COUNTRY[country.get(id)] || ''),

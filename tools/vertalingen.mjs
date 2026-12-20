@@ -372,6 +372,59 @@ export const strings = [
     'Precio en la carta, con IVA'
   ],
   ['bijv. 24,50', 'e.g. 24.50', 'z. B. 24,50', 'p. ej. 24,50'],
+  [
+    'Je gangenmenu’s en je kaart, per gerecht uitgewerkt. Daaruit maak je je MEP-lijsten en je foodcost.',
+    'Your set menus and your à la carte menu, worked out dish by dish. They give you your prep lists and your food cost.',
+    'Deine Gängemenüs und deine Karte, Gericht für Gericht ausgearbeitet. Daraus machst du deine MEP-Listen und deinen Wareneinsatz.',
+    'Tus menús por pases y tu carta, plato a plato. De ahí salen tus listas de mise en place y tu food cost.'
+  ],
+  ['nog geen gerechten', 'no dishes yet', 'noch keine Gerichte', 'aún sin platos'],
+  ['Menu aanpassen', 'Edit menu', 'Menü anpassen', 'Editar menú'],
+  [
+    'Prijs per aantal gangen',
+    'Price per number of courses',
+    'Preis je Anzahl Gänge',
+    'Precio según el número de pases'
+  ],
+  [
+    'Zet minstens drie gerechten in dit menu. Dan vul je hier per aantal gangen een prijs in.',
+    'Add at least three dishes to this menu. Then you can enter a price here for each number of courses.',
+    'Füge diesem Menü mindestens drei Gerichte hinzu. Dann gibst du hier je Anzahl Gänge einen Preis ein.',
+    'Añade al menos tres platos a este menú. Después indicas aquí un precio según el número de pases.'
+  ],
+  [
+    'Vink per aantal gangen aan welke gerechten erbij horen en vul de prijs in. Savour rekent de kostprijs uit.',
+    'For each number of courses, tick the dishes that belong to it and enter the price. Savour works out the cost.',
+    'Hake je Anzahl Gänge die Gerichte an, die dazugehören, und gib den Preis ein. Savour berechnet die Kosten.',
+    'Marca qué platos entran en cada número de pases e indica el precio. Savour calcula el coste.'
+  ],
+  ['Gekozen', 'Selected', 'Gewählt', 'Elegidos'],
+  ['Prijs met btw', 'Price incl. VAT', 'Preis inkl. MwSt.', 'Precio con IVA'],
+  [
+    'regel rust op een Savour-indicatie: een gemiddelde horecaprijs, niet je eigen inkoopprijs.',
+    'line uses a Savour estimate: an average trade price, not your own purchase price.',
+    'Zeile beruht auf einem Savour-Richtwert: einem durchschnittlichen Gastropreis, nicht deinem eigenen Einkaufspreis.',
+    'línea se basa en una estimación de Savour: un precio medio de hostelería, no tu propio precio de compra.'
+  ],
+  [
+    'regels rusten op een Savour-indicatie: een gemiddelde horecaprijs, niet je eigen inkoopprijs.',
+    'lines use a Savour estimate: an average trade price, not your own purchase price.',
+    'Zeilen beruhen auf einem Savour-Richtwert: einem durchschnittlichen Gastropreis, nicht deinem eigenen Einkaufspreis.',
+    'líneas se basan en una estimación de Savour: un precio medio de hostelería, no tu propio precio de compra.'
+  ],
+  ['richtprijs van Savour', 'Savour guide price', 'Savour-Richtpreis', 'precio orientativo de Savour'],
+  [
+    'Je hebt hier zelf nog geen prijs voor. Savour rekent daarom met een gemiddelde horecaprijs. Vul je eigen inkoopprijs in voor een exacte kostprijs.',
+    'You don’t have a price for this yet, so Savour uses an average trade price. Enter your own purchase price for an exact cost.',
+    'Du hast hierfür noch keinen Preis. Savour rechnet deshalb mit einem durchschnittlichen Gastropreis. Gib deinen eigenen Einkaufspreis ein, um genaue Kosten zu erhalten.',
+    'Aún no tienes un precio para esto, así que Savour calcula con un precio medio de hostelería. Indica tu propio precio de compra para obtener un coste exacto.'
+  ],
+  [
+    'Voor ingrediënten waar je zelf nog geen prijs voor hebt, rekent Savour met een richtprijs: een afgeronde horecaprijs zonder btw. Delen minstens 5 keukens hun prijs anoniem, dan gebruikt Savour de mediaan daarvan. Niemand ziet ooit jouw prijzen of wie wat betaalt.',
+    'For ingredients you don’t have a price for yet, Savour uses a guide price: a rounded trade price excluding VAT. When at least 5 kitchens share their price anonymously, Savour uses their median instead. Nobody ever sees your prices or who pays what.',
+    'Für Zutaten, für die du noch keinen Preis hast, rechnet Savour mit einem Richtpreis: einem gerundeten Gastropreis ohne MwSt. Teilen mindestens 5 Küchen ihren Preis anonym, nimmt Savour deren Median. Niemand sieht jemals deine Preise oder wer was bezahlt.',
+    'Para los ingredientes sin precio propio, Savour calcula con un precio orientativo: un precio de hostelería redondeado sin IVA. Si al menos 5 cocinas comparten su precio de forma anónima, Savour usa su mediana. Nadie ve nunca tus precios ni quién paga qué.'
+  ],
   ['Voeg je eerste gerecht toe.', 'Add your first dish.', 'Füge dein erstes Gericht hinzu.', 'Añade tu primer plato.'],
   ['Nieuw gerecht', 'New dish', 'Neues Gericht', 'Nuevo plato'],
   [

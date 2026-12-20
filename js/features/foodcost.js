@@ -175,7 +175,7 @@ function fcLineCost(r, line, world, seen) {
   const cp = world.costProductFor(key, line);
   const water = ingredientNameOf(line).toLocaleLowerCase('nl-NL').replace(/,.*$/, '').trim();
   if (!cp && FC_TAP_WATER.test(water)) return { ...base, status: 'vast', steps: { amount, water: true } };
-  // Geen eigen prijs: dan eventueel de Savour-indicatie (mediaan van keukens die meedoen, zie
+  // Geen eigen prijs: dan eventueel de Savour-indicatie (richtprijs of mediaan van keukens die meedoen, zie
   // supabase/2026-11-24-foodcost-indicatie.sql). Altijd zichtbaar als "indicatie", nooit als eigen prijs.
   const indicated = () => {
     for (const ind of world.indicationsFor?.(key, cp) || []) {

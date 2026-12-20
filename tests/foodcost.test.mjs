@@ -2,6 +2,7 @@
 // Draaien: npm run test:foodcost
 import fs from 'node:fs';
 import vm from 'node:vm';
+import { priceRows } from '../tools/richtprijzen.mjs';
 
 const read = f => fs.readFileSync(new URL('../js/features/' + f, import.meta.url), 'utf8');
 const ctx = vm.createContext({ esc: s => String(s), t: s => s, currentLanguage: 'nl' });
@@ -259,6 +260,29 @@ check(
   me.classes.a === 'star' && me.classes.b === 'plowhorse' && me.classes.c === 'puzzle' && me.classes.d === 'dog',
   me.classes
 );
+
+// ---- Richtprijzen: zonder eigen prijs rekent Savour met de lijst uit tools/richtprijzen.mjs ----
+{
+  const rows = priceRows();
+  const of = (key, unit) => rows.find(r => r.key === key && r.unit === unit)?.v;
+  check('richtprijs: 100 g coquilles', Math.abs(of('coquilles', 'g') * 100 - 6) < 0.01, of('coquilles', 'g'));
+  check('richtprijs: 1 coquille van 25 g', Math.abs(of('coquille', 'stuk') - 1.5) < 0.01, of('coquille', 'stuk'));
+  check('richtprijs: een hele dorade is geen filet', of('dorade', 'stuk') < of('dorade', 'g') * 500);
+  check(
+    'richtprijs: olie per liter en per gram',
+    of('olijfolie', 'ml') > 0 && of('olijfolie', 'g') > of('olijfolie', 'ml')
+  );
+  check(
+    'richtprijs: geen kiloprijs boven 300 behalve specerijen',
+    rows.filter(r => r.unit === 'g' && r.v > 0.3).length <= 3,
+    rows.filter(r => r.unit === 'g' && r.v > 0.3).map(r => r.key)
+  );
+  ctx.IND = rows;
+  const line = run(
+    `fcLineCost({}, '3 coquilles', { keyOf: () => 'coquilles', recipeFor: () => null, costProductFor: () => null, indicationsFor: k => IND.filter(r => r.key === k).map(r => ({ unit: r.unit, per_unit: r.v, kitchens: 0 })) }, new Set())`
+  );
+  check('richtprijs: 3 coquilles uitgerekend', line.status === 'indicatie' && Math.abs(line.cost - 4.5) < 0.01, line);
+}
 
 console.log(fails ? `${fails} fout(en)` : 'Foodcost: alles goed');
 process.exit(fails ? 1 : 0);
