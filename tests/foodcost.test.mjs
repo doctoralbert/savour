@@ -143,6 +143,18 @@ c = run('W.cost(R3)');
 check('gram tegen liter met dichtheid', c.complete && near(c.total, 30.666666666666668 * (300 / 1.5 / 2000)), c.total);
 delete ctx.W.settings.fond;
 
+// "1 recept fond" is het hele recept, wat de opbrengst ook zegt; "recepten" in een naam telt niet mee
+ctx.R7 = { id: 'r7', yield: '10 porties', ingredients: ['1/2 recept fond'] };
+const keyBefore = run('W.world.recipeFor');
+run('W.world.recipeFor = (r, l) => (/fond/.test(l) ? W.recipes.fond : null)');
+c = run('W.cost(R7)');
+check('half recept', c.complete && near(c.total, 30.666666666666668 / 2), c.total);
+ctx.R7.ingredients = ['3 x een batch fond'];
+c = run('W.cost(R7)');
+check('drie batches', c.complete && near(c.total, 92), c.total);
+ctx.keyBefore = keyBefore;
+run('W.world.recipeFor = keyBefore');
+
 // Een basisrecept zonder prijs maakt het gerecht ook niet compleet; het bekende deel telt als ondergrens
 ctx.W.recipes.jus = { id: 'jus', yield: '1 liter', ingredients: ['500 g ossenhaas', '10 g truffel'] };
 ctx.R4 = { id: 'r4', yield: '2 porties', ingredients: ['100 ml jus', '2 ei'] };
