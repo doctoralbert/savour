@@ -1566,3 +1566,108 @@ body.savour-light .kp-live {
 .kp-loose {
   margin-top: var(--sv-space-6);
 }
+
+/* À la carte kaart: breder, links uitgelijnd, koppen met gerechten en de prijs rechts */
+.mn-card.is-carte {
+  max-width: 1120px;
+}
+.mn-carte {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 44px);
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: left;
+}
+.mn-carte > div {
+  display: grid;
+  align-content: start;
+  gap: clamp(28px, 4vw, 44px);
+}
+.mn-section {
+  margin: 0 0 6px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--sv-gold);
+  color: var(--sv-gold);
+  font-family: var(--sv-font-display);
+  font-size: clamp(22px, 2.6vw, 28px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+.mn-section button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.mn-section button:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+.mn-section.is-none {
+  border-color: var(--sv-line-strong);
+  color: var(--sv-text-3);
+}
+.mn-carte .mn-course-head {
+  justify-items: start;
+  gap: 4px;
+  padding: 12px 0;
+  text-align: left;
+}
+.mn-dish-line {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  width: 100%;
+}
+.mn-carte .mn-dish-line b {
+  font-family: inherit;
+  font-size: var(--sv-fs-lg);
+  font-weight: 600;
+}
+.mn-dish-line i {
+  flex: 1;
+  min-width: 16px;
+  border-bottom: 1px dotted var(--sv-line-strong);
+}
+.mn-price-tag {
+  flex: none;
+  font-size: var(--sv-fs-lg);
+  font-variant-numeric: tabular-nums;
+}
+.mn-carte .mn-course-line {
+  font-size: var(--sv-fs-sm);
+}
+.mn-carte .mn-course.is-open .mn-course-head {
+  padding: 14px clamp(12px, 3vw, 24px);
+}
+.mn-price {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--sv-fs-sm);
+}
+.mn-price input {
+  width: 120px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--sv-radius-sm);
+  background: var(--sv-surface-2);
+  color: var(--sv-text);
+  font: inherit;
+  font-size: 16px;
+  text-align: right;
+}
+@media (min-width: 900px) {
+  .mn-carte.is-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 72px;
+    max-width: none;
+  }
+}

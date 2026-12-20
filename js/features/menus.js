@@ -40,7 +40,7 @@ function menusListHtml() {
     ? `<ul class="kp-menus">${menus
         .map(m => {
           const n = menusDishesOf(m.id).length;
-          return `<li><button type="button" onclick="menusOpen('${escJs(m.id)}')"><b translate="no">${esc(m.name)}</b><small><span>${esc(t(m.kind === 'arrangement' ? 'Arrangement' : 'Kaart'))}</span> · <span class="kp-n">${n}</span> <span>${esc(t(n === 1 ? 'gerecht' : 'gerechten'))}</span>${m.period ? ` · <span translate="no">${esc(m.period)}</span>` : ''}</small></button></li>`;
+          return `<li><button type="button" onclick="menusOpen('${escJs(m.id)}')"><b translate="no">${esc(m.name)}</b><small><span>${esc(t(m.kind === 'arrangement' ? 'Gangenmenu' : 'À la carte'))}</span> · <span class="kp-n">${n}</span> <span>${esc(t(n === 1 ? 'gerecht' : 'gerechten'))}</span>${m.period ? ` · <span translate="no">${esc(m.period)}</span>` : ''}</small></button></li>`;
         })
         .join('')}</ul>`
     : `<p class="muted">${esc(t('Nog geen menu’s.'))}</p>`;
@@ -65,21 +65,172 @@ function menusMenuHtml(menuId) {
   const dishes = menusDishesOf(m.id);
   const back = `<button type="button" class="btn-quiet kp-back" onclick="menusOpen(null)">← ${esc(t('Menu’s'))}</button>`;
   const actions = `<div class="kp-head-actions">${edit ? `<button type="button" class="btn btn-sm gold" onclick="menusAddDish('${mid}')">${esc(t('Gerecht toevoegen'))}</button>` : ''}${dishes.length && edit ? `<button type="button" class="btn btn-sm" onclick="menusMakeMep('${mid}')">${esc(t('MEP-lijsten maken'))}</button>` : ''}<button type="button" class="btn btn-sm" onclick="menusToFoodcost('${mid}')">${esc(t('Foodcost bekijken'))}</button></div>`;
-  const rows = dishes
-    .map((x, n) => menusCourseHtml(x, m.kind === 'arrangement' ? n + 1 : 0, n === 0, n === dishes.length - 1))
-    .join('');
+  const isCard = m.kind !== 'arrangement';
+  const body = isCard
+    ? menusCardHtml(m.id)
+    : `<div class="mn-courses">${dishes.map((x, n) => menusCourseHtml(x, n + 1, n === 0, n === dishes.length - 1)).join('')}</div>`;
   const count = `<span class="kp-n">${dishes.length}</span> <span>${esc(t(m.kind === 'arrangement' ? (dishes.length === 1 ? 'gang' : 'gangen') : dishes.length === 1 ? 'gerecht' : 'gerechten'))}</span>`;
   const note = !dishes.length
     ? 'Voeg je eerste gerecht toe.'
     : edit && !menusDishOpen
       ? 'Klik op een gerecht om de componenten en hoeveelheden in te vullen.'
       : '';
-  return `<div class="mn-bar">${back}${actions}</div><section class="mn-card"><header class="mn-card-head"><h2 translate="no">${esc(m.name)}</h2><p><span>${esc(t(m.kind === 'arrangement' ? 'Arrangement' : 'Kaart'))}</span> · ${count}${m.period ? ` · <span translate="no">${esc(m.period)}</span>` : ''}</p></header><div class="mn-courses">${rows}</div>${note ? `<p class="mn-card-note">${esc(t(note))}</p>` : ''}</section>`;
+  return `<div class="mn-bar">${back}${actions}</div><section class="mn-card${isCard ? ' is-carte' : ''}"><header class="mn-card-head"><h2 translate="no">${esc(m.name)}</h2><p><span>${esc(t(m.kind === 'arrangement' ? 'Gangenmenu' : 'À la carte'))}</span> · ${count}${m.period ? ` · <span translate="no">${esc(m.period)}</span>` : ''}</p></header>${body}${note ? `<p class="mn-card-note">${esc(t(note))}</p>` : ''}</section>`;
+}
+
+// ---- À la carte kaart: gerechten onder koppen (cost_menu_items.section), met de prijs erachter ----
+const MENU_SECTIONS = ['Voorgerechten', 'Tussengerechten', 'Hoofdgerechten', 'Bijgerechten', 'Nagerechten'];
+
+// De koppen in de volgorde van de kaart, elk met zijn gerechten. Wat geen kop heeft, staat achteraan.
+function menusSectionsOf(menuId) {
+  const groups = new Map();
+  menusDishesOf(menuId).forEach(x => {
+    const name = String(x.i.section || '').trim();
+    if (!groups.has(name.toLowerCase())) groups.set(name.toLowerCase(), { name, rows: [] });
+    groups.get(name.toLowerCase()).rows.push(x);
+  });
+  const list = [...groups.values()];
+  return [...list.filter(g => g.name), ...list.filter(g => !g.name)];
+}
+
+// Twee kolommen op een breed scherm. De verdeling hangt alleen af van het aantal gerechten, zodat er niets
+// verspringt als je een gerecht openklapt.
+function menusCardHtml(menuId) {
+  const groups = menusSectionsOf(menuId);
+  const edit = costCanEdit();
+  const size = g => g.rows.length + 1;
+  const all = groups.reduce((s, g) => s + size(g), 0);
+  const columns = [[], []];
+  let used = 0;
+  groups.forEach((g, n) => {
+    columns[n > 0 && used + size(g) / 2 > all / 2 ? 1 : 0].push(g);
+    used += size(g);
+  });
+  const section = g => {
+    const title = g.name
+      ? `<h3 class="mn-section">${edit ? `<button type="button" onclick="menusEditSection('${escJs(String(menuId))}', '${escJs(g.name)}')" title="${esc(t('Kop aanpassen'))}" translate="no">${esc(g.name)}</button>` : `<span translate="no">${esc(g.name)}</span>`}</h3>`
+      : groups.length > 1
+        ? `<h3 class="mn-section is-none"><span>${esc(t('Nog zonder kop'))}</span></h3>`
+        : '';
+    return `<section>${title}${g.rows.map((x, n) => menusCourseHtml(x, 0, n === 0, n === g.rows.length - 1, true)).join('')}</section>`;
+  };
+  const filled = columns.filter(c => c.length);
+  return `<div class="mn-carte${filled.length > 1 ? ' is-two' : ''}">${filled.map(c => `<div>${c.map(section).join('')}</div>`).join('')}</div>`;
+}
+
+// De prijs zoals de gast hem ziet: met btw. Het is dezelfde verkoopprijs als in Foodcost (daar zonder btw).
+function menusPriceIn(d) {
+  const sell = Number(d.sell_price);
+  return sell > 0 ? Math.round(fcWithVat(sell, Number(costData.settings.vat_pct ?? 9)) * 100) / 100 : null;
+}
+function menusPriceText(d) {
+  const v = menusPriceIn(d);
+  return v == null ? '' : fcMoney(v).replace(/[^\d.,]/g, '');
+}
+
+async function menusSetPrice(dishId, value) {
+  if (!costCanEdit()) return costProNotice();
+  const d = costDish(dishId);
+  if (!d) return;
+  const n = String(value).trim() === '' ? null : fcInputNumber(value);
+  if (n !== null && !(n >= 0)) return toast(t('Vul een bedrag in, bijvoorbeeld 24,50.'));
+  const vat = Number(costData.settings.vat_pct ?? 9);
+  const sell_price = n ? Math.round(fcWithoutVat(n, vat) * 10000) / 10000 : null;
+  if (!(await saveCostDish(d, { sell_price }))) return;
+  // Alleen de prijs op de kaart bijwerken: opnieuw tekenen zou een klik op een knop ernaast laten wegvallen.
+  const tag = [...document.querySelectorAll('.mn-course')]
+    .find(x => x.dataset.dish === String(dishId))
+    ?.querySelector('.mn-price-tag');
+  if (tag) tag.textContent = menusPriceText(d);
+}
+
+async function menusSaveOrder(items) {
+  for (const [n, x] of items.entries()) {
+    if (x.position === n) continue;
+    if (!(await costWrite('cost_menu_items', { position: n }, { id: x.id }))) return false;
+    x.position = n;
+  }
+  return true;
+}
+
+// Vraagt de kop. Geeft de naam, '' voor geen kop, of null bij annuleren.
+async function menusAskSection(menuId, current = '') {
+  const used = menusSectionsOf(menuId)
+    .map(g => g.name)
+    .filter(Boolean);
+  const has = name => used.some(x => x.toLowerCase() === name.toLowerCase());
+  const names = [...used, ...MENU_SECTIONS.map(x => t(x)).filter(x => !has(x))];
+  const pick = await askChoice(t('Onder welke kop staat dit gerecht?'), [
+    ...names.map(x => ({ value: 'n:' + x, label: x, primary: x.toLowerCase() === current.toLowerCase() })),
+    { value: 'new', label: t('Andere kop…') },
+    { value: 'none', label: t('Zonder kop') }
+  ]);
+  if (pick == null) return null;
+  if (pick === 'none') return '';
+  if (pick !== 'new') return pick.slice(2);
+  const name = await askText(t('Naam van de kop, bijvoorbeeld Om te delen'), '');
+  return name === null ? null : name.trim().slice(0, 80);
+}
+
+// Een gerecht onder een kop zetten: achteraan in die kop. Een nieuwe vaste kop komt op zijn logische plek
+// (Voorgerechten vóór Hoofdgerechten), een eigen kop achteraan.
+async function menusPutInSection(item, name) {
+  if (String(item.section || '') !== name) {
+    if (!(await costWrite('cost_menu_items', { section: name }, { id: item.id }))) return false;
+    item.section = name;
+  }
+  const groups = menusSectionsOf(item.menu_id).map(g => ({ name: g.name, items: g.rows.map(x => x.i) }));
+  const at = groups.findIndex(g => g.items.includes(item));
+  const own = groups[at];
+  own.items = [...own.items.filter(x => x !== item), item];
+  const rank = x => MENU_SECTIONS.findIndex(s => t(s).toLowerCase() === x.toLowerCase());
+  if (own.items.length === 1 && rank(name) >= 0) {
+    groups.splice(at, 1);
+    const next = groups.findIndex(g => rank(g.name) > rank(name));
+    groups.splice(next < 0 ? at : next, 0, own);
+  }
+  return menusSaveOrder(groups.flatMap(g => g.items));
+}
+
+async function menusChangeSection(itemId) {
+  if (!costCanEdit()) return costProNotice();
+  const it = costData.menuItems.find(i => String(i.id) === String(itemId));
+  if (!it) return;
+  const name = await menusAskSection(it.menu_id, it.section || '');
+  if (name === null || name === String(it.section || '')) return;
+  await menusPutInSection(it, name);
+  renderMenus();
+}
+
+async function menusEditSection(menuId, name) {
+  if (!costCanEdit()) return costProNotice();
+  const groups = menusSectionsOf(menuId);
+  const at = groups.findIndex(g => g.name === name);
+  if (at < 0) return;
+  const pick = await askChoice(name, [
+    { value: 'name', label: t('Naam aanpassen'), primary: true },
+    ...(at > 0 ? [{ value: 'up', label: t('Omhoog') }] : []),
+    ...(groups[at + 1]?.name ? [{ value: 'down', label: t('Omlaag') }] : [])
+  ]);
+  if (pick == null) return;
+  if (pick === 'name') {
+    const v = await askText(t('Naam van de kop'), name);
+    const next = v?.trim().slice(0, 80);
+    if (!next || next === name) return;
+    for (const { i } of groups[at].rows) {
+      if (!(await costWrite('cost_menu_items', { section: next }, { id: i.id }))) break;
+      i.section = next;
+    }
+  } else {
+    groups.splice(at + (pick === 'up' ? -1 : 1), 0, groups.splice(at, 1)[0]);
+    await menusSaveOrder(groups.flatMap(g => g.rows.map(x => x.i)));
+  }
+  renderMenus();
 }
 
 // Een gerecht op de menukaart: de naam met daaronder de componenten in één rustige regel (het stuk vóór de komma,
 // zonder hoeveelheid). Een klik klapt het open; er staat er altijd maar één open.
-function menusCourseHtml({ i, d }, number, first, last) {
+function menusCourseHtml({ i, d }, number, first, last, carte = false) {
   const edit = costCanEdit();
   const did = escJs(d.id);
   const open = menusDishOpen === d.id;
@@ -93,12 +244,12 @@ function menusCourseHtml({ i, d }, number, first, last) {
     edit && noAmount
       ? `<small class="mn-course-state"><span class="kp-n">${noAmount}</span> <span>${esc(t('zonder hoeveelheid'))}</span></small>`
       : '';
-  const head = `<button type="button" class="mn-course-head" aria-expanded="${open}" onclick="menusToggleDish('${did}')">${number ? `<span class="mn-course-n"><span>${esc(t('Gang'))}</span> <span class="kp-n">${number}</span></span>` : ''}<b translate="no">${esc(d.name)}</b>${open ? '' : `<span class="mn-course-line">${line || esc(t('nog geen componenten'))}</span>${state}`}</button>`;
-  return `<article class="mn-course${open ? ' is-open' : ''}" data-dish="${esc(d.id)}">${head}${open ? menusDishHtml(i, d, first, last) : ''}</article>`;
+  const head = `<button type="button" class="mn-course-head" aria-expanded="${open}" onclick="menusToggleDish('${did}')">${number ? `<span class="mn-course-n"><span>${esc(t('Gang'))}</span> <span class="kp-n">${number}</span></span>` : ''}${carte ? `<span class="mn-dish-line"><b translate="no">${esc(d.name)}</b><i></i><span class="mn-price-tag">${esc(menusPriceText(d))}</span></span>` : `<b translate="no">${esc(d.name)}</b>`}${open ? '' : `<span class="mn-course-line">${line || esc(t('nog geen componenten'))}</span>${state}`}</button>`;
+  return `<article class="mn-course${open ? ' is-open' : ''}" data-dish="${esc(d.id)}">${head}${open ? menusDishHtml(i, d, first, last, carte) : ''}</article>`;
 }
 
 // Het opengeklapte gerecht: per component de hoeveelheid en de naam. De partie kiest de kok pas bij MEP-lijsten maken.
-function menusDishHtml(i, d, first, last) {
+function menusDishHtml(i, d, first, last, carte) {
   const edit = costCanEdit();
   const did = escJs(d.id);
   const item = escJs(String(i.id));
@@ -112,9 +263,13 @@ function menusDishHtml(i, d, first, last) {
         .join('')}</ul>`
     : `<p class="muted mn-empty">${esc(t('Nog geen componenten. Voeg een recept toe (bijvoorbeeld 1 portie beurre blanc) of een ingrediënt (bijvoorbeeld 160 g kabeljauwfilet).'))}</p>`;
   const actions = edit
-    ? `<div class="mn-dish-actions"><button type="button" class="btn btn-sm" onclick="menusAddRecipe('${did}')">${esc(t('Recept toevoegen'))}</button><button type="button" class="btn btn-sm" onclick="menusAddIngredient('${did}')">${esc(t('Ingrediënt toevoegen'))}</button></div><div class="mn-dish-more"><button type="button" class="btn-quiet" onclick="menusMoveDish('${item}', -1)" ${first ? 'disabled' : ''}>↑ <span>${esc(t('Omhoog'))}</span></button><button type="button" class="btn-quiet" onclick="menusMoveDish('${item}', 1)" ${last ? 'disabled' : ''}>↓ <span>${esc(t('Omlaag'))}</span></button><button type="button" class="btn-quiet" onclick="menusRenameDish('${did}')">${esc(t('Naam aanpassen'))}</button><button type="button" class="btn-quiet kp-danger" onclick="menusRemoveDish('${item}')">${esc(t('Uit dit menu halen'))}</button></div>`
+    ? `<div class="mn-dish-actions"><button type="button" class="btn btn-sm" onclick="menusAddRecipe('${did}')">${esc(t('Recept toevoegen'))}</button><button type="button" class="btn btn-sm" onclick="menusAddIngredient('${did}')">${esc(t('Ingrediënt toevoegen'))}</button></div><div class="mn-dish-more"><button type="button" class="btn-quiet" onclick="menusMoveDish('${item}', -1)" ${first ? 'disabled' : ''}>↑ <span>${esc(t('Omhoog'))}</span></button><button type="button" class="btn-quiet" onclick="menusMoveDish('${item}', 1)" ${last ? 'disabled' : ''}>↓ <span>${esc(t('Omlaag'))}</span></button>${carte ? `<button type="button" class="btn-quiet" onclick="menusChangeSection('${item}')">${esc(t('Andere kop'))}</button>` : ''}<button type="button" class="btn-quiet" onclick="menusRenameDish('${did}')">${esc(t('Naam aanpassen'))}</button><button type="button" class="btn-quiet kp-danger" onclick="menusRemoveDish('${item}')">${esc(t('Uit dit menu halen'))}</button></div>`
     : '';
-  return `<div class="mn-dish">${parts}${actions}</div>`;
+  const price =
+    carte && edit
+      ? `<label class="mn-price"><span>${esc(t('Prijs op de kaart, met btw'))}</span><input inputmode="decimal" value="${esc(menusPriceText(d))}" placeholder="${esc(fcT('bijv. 24,50'))}" onchange="menusSetPrice('${did}', this.value)"></label>`
+      : '';
+  return `<div class="mn-dish">${price}${parts}${actions}</div>`;
 }
 
 // Openklappen of dichtdoen; het aangeklikte gerecht blijft op dezelfde plek op het scherm staan.
@@ -132,17 +287,12 @@ async function menusMoveDish(itemId, dir) {
   if (!costCanEdit()) return costProNotice();
   const it = costData.menuItems.find(i => String(i.id) === String(itemId));
   if (!it) return;
-  const order = costData.menuItems
-    .filter(i => String(i.menu_id) === String(it.menu_id))
-    .sort((a, b) => (a.position ?? 0) - (b.position ?? 0));
+  const isCard = costData.menus.find(x => String(x.id) === String(it.menu_id))?.kind !== 'arrangement';
+  const order = (isCard ? menusSectionsOf(it.menu_id).flatMap(g => g.rows) : menusDishesOf(it.menu_id)).map(x => x.i);
   const from = order.indexOf(it);
   if (!order[from + dir]) return;
   order.splice(from + dir, 0, order.splice(from, 1)[0]);
-  for (const [n, x] of order.entries()) {
-    if (x.position === n) continue;
-    if (!(await costWrite('cost_menu_items', { position: n }, { id: x.id }))) break;
-    x.position = n;
-  }
+  await menusSaveOrder(order);
   renderMenus();
 }
 
@@ -155,20 +305,34 @@ async function menusRenameDish(dishId) {
 }
 
 async function menusNewMenu() {
-  if (!costCanEdit()) return costProNotice();
-  const name = await askText(t('Naam van het menu of de kaart'), '');
-  if (name === null || !name.trim()) return;
-  const kind = await askChoice(t('Wat voor menu?'), [
-    { value: 'kaart', label: t('Kaart'), hint: t('Losse gerechten, met menu engineering'), primary: true },
-    { value: 'arrangement', label: t('Arrangement'), hint: t('Vaste prijs voor alle gangen samen') }
+  const saved = await menusCreate();
+  if (saved) menusOpen(saved.id);
+}
+
+// Eerst de soort: een gangenmenu en een à la carte kaart zien er anders uit en rekenen anders.
+function menusAskKind(message) {
+  return askChoice(message, [
+    { value: 'arrangement', label: t('Gangenmenu'), hint: t('Iedereen eet dezelfde gangen, met één vaste prijs.') },
+    {
+      value: 'kaart',
+      label: t('À la carte kaart'),
+      hint: t('Losse gerechten onder koppen als Voorgerechten en Hoofdgerechten, elk met een eigen prijs.')
+    }
   ]);
-  if (kind == null) return;
+}
+
+// Nieuw menu (ook gebruikt door Foodcost → Menu's).
+async function menusCreate() {
+  if (!costCanEdit()) return costProNotice();
+  const kind = await menusAskKind(t('Wat wil je maken?'));
+  if (kind == null) return null;
+  const name = await askText(t(kind === 'kaart' ? 'Naam van de kaart' : 'Naam van het menu'), '');
+  if (name === null || !name.trim()) return null;
   const row = { name: name.trim(), kind };
   if (!demoMode) row.user_id = currentUser.id;
   const saved = await costWrite('cost_menus', row);
-  if (!saved) return;
-  costData.menus.push(saved);
-  menusOpen(saved.id);
+  if (saved) costData.menus.push(saved);
+  return saved;
 }
 
 // Een gerecht in een menu zetten (ook gebruikt door Foodcost → Gerecht maken).
@@ -180,6 +344,11 @@ async function menusPutDish(menuId, dishId) {
   const saved = await costWrite('cost_menu_items', row);
   if (!saved) return false;
   costData.menuItems.push(saved);
+  // Op een à la carte kaart meteen de kop vragen; annuleren mag, dan staat het gerecht onder 'Nog zonder kop'.
+  if (costData.menus.find(m => String(m.id) === String(menuId))?.kind !== 'arrangement') {
+    const name = await menusAskSection(menuId);
+    if (name) await menusPutInSection(saved, name);
+  }
   return true;
 }
 
