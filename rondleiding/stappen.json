@@ -646,7 +646,7 @@
           "nl": {
             "kop": "Eén receptenboek voor de hele keuken",
             "tekst": "Pas je een recept aan, dan ziet iedereen de nieuwe versie. Een team maken hoort bij Pro; meekijken is gratis.",
-            "beeld": "Een keukenteam met mappen, een MEP-lijst en gedeelde recepten."
+            "beeld": "Een keukenteam met mappen, een mep-lijst en gedeelde recepten."
           },
           "en": {
             "kop": "One recipe book for the whole kitchen",
@@ -766,7 +766,7 @@
     {
       "id": "mep",
       "nl": {
-        "titel": "MEP-lijsten"
+        "titel": "Mep-lijsten"
       },
       "en": {
         "titel": "Prep lists"
@@ -789,7 +789,7 @@
           "nl": {
             "kop": "Je mise en place per post",
             "tekst": "Een lijst maken hoort bij Pro. Afvinken kan iedereen in het team.",
-            "beeld": "Het overzicht van de MEP-lijsten: Garde en Patisserie."
+            "beeld": "Het overzicht van de mep-lijsten: Garde en Patisserie."
           },
           "en": {
             "kop": "Your mise en place per station",
@@ -820,7 +820,7 @@
           "nl": {
             "kop": "Het recept zit eraan vast",
             "tekst": "Wie de mousse moet maken, opent het recept vanaf de lijst.",
-            "beeld": "De MEP-lijst Patisserie bewerken: elk onderdeel heeft een portie en een gekoppeld recept."
+            "beeld": "De mep-lijst Patisserie bewerken: elk onderdeel heeft een portie en een gekoppeld recept."
           },
           "en": {
             "kop": "The recipe is attached",
@@ -851,7 +851,7 @@
           "nl": {
             "kop": "Vul de couverts in",
             "tekst": "Bij 40 couverts van 80 gram staat er: 3,2 kg mousse.",
-            "beeld": "De MEP-lijst met 40 couverts en per onderdeel de totale hoeveelheid."
+            "beeld": "De mep-lijst met 40 couverts en per onderdeel de totale hoeveelheid."
           },
           "en": {
             "kop": "Fill in the covers",
@@ -883,7 +883,7 @@
           "nl": {
             "kop": "Afvinken waar je staat",
             "tekst": "Je collega’s zien meteen wat klaar is, door wie en hoe laat.",
-            "beeld": "De MEP-lijst op een telefoon; de chocolademousse is afgevinkt door Chef Anna."
+            "beeld": "De mep-lijst op een telefoon; de chocolademousse is afgevinkt door Chef Anna."
           },
           "en": {
             "kop": "Tick off where you stand",
@@ -913,7 +913,7 @@
           "nl": {
             "kop": "Liever op papier?",
             "tekst": "Print dezelfde lijst.",
-            "beeld": "De MEP-lijst met de knop Printen."
+            "beeld": "De mep-lijst met de knop Printen."
           },
           "en": {
             "kop": "Prefer paper?",
@@ -944,7 +944,7 @@
           "nl": {
             "kop": "Eén A4 aan de muur",
             "tekst": "Met hokjes en zonder datum, dus elke dag te gebruiken.",
-            "beeld": "De geprinte MEP-lijst Patisserie op A4."
+            "beeld": "De geprinte mep-lijst Patisserie op A4."
           },
           "en": {
             "kop": "One A4 on the wall",
