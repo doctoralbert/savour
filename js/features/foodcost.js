@@ -25,6 +25,31 @@ const FC_PORTION_WORDS = new Set(
 const FC_WHOLE_RECIPE =
   /^\s*(?:\d+(?:[.,/]\d+)?|[½¼¾])\s*(?:x\s*)?(?:een\s+)?(?:recept|receptuur|batch|recipe|rezept|receta|recette)(?=\s)/i;
 
+// Zout en peper "naar smaak": alleen regels die uit niets anders bestaan ("Peper en zout", "snufje zeezout",
+// "salt and pepper"). "Zout en citroen" of "pekel" telt dus niet mee.
+const FC_SEASONING_MAIN =
+  /^(?:(?:zee|keuken|maldon)?zout|(?:zwarte|witte)?peper|salt|seasalt|pepper|salz|meersalz|pfeffer|sal|pimienta|sel|poivre)$/;
+const FC_SEASONING_WORDS = new Set(
+  'en of naar op smaak een snuf snufje beetje wat vers versgemalen gemalen fijn grof grove zwarte witte uit de molen and or to taste a pinch of fresh freshly ground black white sea und oder nach geschmack eine prise frisch gemahlen gemahlener schwarzer weißer aus der mühle y o al gusto una pizca recién molida negra blanca marina et ou selon goût au une pincée du moulin noir blanc mer fleur'.split(
+    ' '
+  )
+);
+function fcIsSeasoning(line) {
+  const words = String(line || '')
+    .toLocaleLowerCase('nl-NL')
+    .split(/[^\p{L}]+/u)
+    .filter(Boolean);
+  return (
+    words.some(w => FC_SEASONING_MAIN.test(w)) &&
+    words.every(w => FC_SEASONING_MAIN.test(w) || FC_SEASONING_WORDS.has(w))
+  );
+}
+
+// Kraanwater kost niets. Alleen als de regel echt alleen water is; "kokoswater" of "bruiswater" niet, en wie zelf een
+// product Water met een prijs heeft, rekent daarmee.
+const FC_TAP_WATER =
+  /^(?:(?:koud|warm|heet|lauw|kokend|kraan|cold|warm|hot|boiling|tap|kaltes|warmes|heißes|kochendes) ?)?(?:water|wasser|agua|eau)(?: (?:fría|caliente|froide|chaude))?$/;
+
 function fcWord(w) {
   return String(w || '')
     .toLocaleLowerCase('nl-NL')
@@ -141,8 +166,15 @@ function fcLineCost(r, line, world, seen) {
     const cost = sub.total * share;
     return { ...base, status: sub.complete ? 'basisrecept' : 'basisrecept-open', cost, steps };
   }
-  if (!amount) return { ...base, status: 'geen-hoeveelheid' };
+  if (!amount) {
+    // Zout en peper: het vaste bedrag uit Foodcost → Instellingen, als de kok dat koos.
+    if (world.seasoning != null && Number(world.seasoning) >= 0 && fcIsSeasoning(line))
+      return { ...base, status: 'vast', cost: Number(world.seasoning), steps: { seasoning: true } };
+    return { ...base, status: 'geen-hoeveelheid' };
+  }
   const cp = world.costProductFor(key, line);
+  const water = ingredientNameOf(line).toLocaleLowerCase('nl-NL').replace(/,.*$/, '').trim();
+  if (!cp && FC_TAP_WATER.test(water)) return { ...base, status: 'vast', steps: { amount, water: true } };
   // Geen eigen prijs: dan eventueel de Savour-indicatie (mediaan van keukens die meedoen, zie
   // supabase/2026-11-24-foodcost-indicatie.sql). Altijd zichtbaar als "indicatie", nooit als eigen prijs.
   const indicated = () => {
@@ -294,6 +326,108 @@ function fcMenuEngineering(items) {
     classes[x.id] = popular ? (profitable ? 'star' : 'plowhorse') : profitable ? 'puzzle' : 'dog';
   });
   return { classes, popularShare, avgMargin };
+}
+
+// Gangbare gewichten, alleen als voorstel: de kok neemt ze met een klik over. Bron: USDA FoodData Central (SR Legacy),
+// eetbaar deel, middelgroot; 1 liter uit het gewicht van 1 cup (236,6 ml), afgerond. Gelezen 20-12-2026.
+// Alleen aanvullen met een bron erbij. [naam van het product, { stuk: g, density: kg per liter, teen: g }]
+const FC_WEIGHT_HINTS = [
+  [
+    /^(?:(?:scharrel|kippen)?ei(?:eren)?|(?:hele |heel )ei(?:eren)?|eggs?|whole eggs?|eier?|huevos?|(?:œ|oe)ufs?)$/,
+    { stuk: 50 }
+  ],
+  [/^(?:eigeel|eidooiers?|dooiers?|egg yolks?|eigelbe?|yemas?(?: de huevo)?|jaunes? d['’](?:œ|oe)uf)$/, { stuk: 17 }],
+  [/^(?:eiwit(?:ten)?|egg whites?|eiweiße?|claras?(?: de huevo)?|blancs? d['’](?:œ|oe)uf)$/, { stuk: 33 }],
+  [/^(?:knoflook|garlic|knoblauch|ajo|ail)$/, { teen: 3 }],
+  [/^(?:(?:gele |witte |rode )?ui(?:en)?|onions?|zwiebeln?|cebollas?|oignons?)$/, { stuk: 110 }],
+  [/^(?:(?:winter)?(?:wortel|peen)(?:s|en)?|carrots?|karotten?|möhren?|zanahorias?|carottes?)$/, { stuk: 61 }],
+  [/^(?:toma(?:at|ten)|tomato(?:es)?|tomaten?|tomates?)$/, { stuk: 123 }],
+  [/^(?:sinaasappel(?:s|en)?|oranges?|orangen?|naranjas?)$/, { stuk: 131 }],
+  [/^(?:limoen(?:en)?|limes?|limetten?|limas?|citrons? verts?)$/, { stuk: 67 }],
+  [/^(?:citroen(?:en)?|lemons?|zitronen?|limón|limones|citrons?)$/, { stuk: 84 }],
+  [/^(?:appel(?:s|en)?|apples?|apfel|äpfel|manzanas?|pommes?)$/, { stuk: 182 }],
+  [/^(?:ban(?:aan|anen)|bananas?|bananen?|plátanos?|bananes?)$/, { stuk: 118 }],
+  [
+    /^(?:(?:rode )?paprika['’]?s?|red peppers?|bell peppers?|pimientos?(?: rojos?)?|poivrons?(?: rouges?)?)$/,
+    { stuk: 119 }
+  ],
+  [/^(?:komkommers?|cucumbers?|(?:salat)?gurken?|pepinos?|concombres?)$/, { stuk: 301 }],
+  [/^(?:avocado['’]?s?|aguacates?|avocats?)$/, { stuk: 201 }],
+  [/^(?:(?:extra vierge )?olijfolie|olive oil|olivenöl|aceite de oliva|huile d['’]olive)$/, { density: 0.91 }],
+  [/^(?:koolzaadolie|raapzaadolie|canola oil|rapeseed oil|rapsöl|aceite de colza|huile de colza)$/, { density: 0.92 }],
+  [/^(?:(?:volle )?melk|(?:whole )?milk|(?:voll)?milch|leche(?: entera)?|lait(?: entier)?)$/, { density: 1.03 }],
+  [/^(?:slagroom|(?:heavy|whipping) cream|(?:schlag)?sahne|nata(?: para montar)?|crème liquide)$/, { density: 1.01 }],
+  [/^(?:natuurazijn|azijn|vinegar|essig|vinagre|vinaigre|rode ?wijnazijn|red wine vinegar)$/, { density: 1.01 }],
+  [
+    /^(?:balsamico(?:azijn)?|balsamic vinegar|balsamicoessig|vinagre balsámico|vinaigre balsamique)$/,
+    { density: 1.08 }
+  ],
+  [/^(?:soja ?saus|soy sauce|sojasoße|salsa de soja|sauce soja)$/, { density: 1.08 }],
+  [/^(?:citroensap|lemon juice|zitronensaft|zumo de limón|jus de citron)$/, { density: 1.03 }],
+  [/^(?:honing|honey|honig|miel)$/, { density: 1.43 }],
+  [/^(?:ahorn(?:siroop|stroop)|maple syrup|ahornsirup|(?:sirope|jarabe) de arce|sirop d['’]érable)$/, { density: 1.33 }]
+];
+const FC_CLOVE_WORD = /^(?:teen(?:tje)?s?|teentjes|tenen|cloves?|zehen?|dientes?|gousses?)$/;
+// need: 'stuk', 'density' of het eigen woord uit het recept ("teen"). { value } of null.
+function fcWeightHint(name, need) {
+  const k = String(name || '')
+    .toLocaleLowerCase('nl-NL')
+    .trim();
+  const h = FC_WEIGHT_HINTS.find(([re]) => re.test(k))?.[1];
+  const value = h && (h[need] || (FC_CLOVE_WORD.test(fcWord(need)) ? h.teen : null));
+  return value ? { value } : null;
+}
+
+// Voorstel voor de opbrengst van een basisrecept: alle ingrediënten met een gewicht bij elkaar, in gram. Alleen een
+// voorstel voor de kok: bij inkoken, zeven of uitlekken blijft er minder over. { grams, missing: [regels] }.
+// Een liter zonder bekend gewicht telt als een kilo (asWater: hoeveel regels dat zijn).
+function fcIngredientSum(r, productFor) {
+  const out = { grams: 0, missing: [], asWater: 0 };
+  (r?.ingredients || []).forEach(line => {
+    if (recipePartName(line) || !String(line).trim()) return;
+    const a = fcLineAmount(line);
+    if (!a) {
+      if (!fcIsSeasoning(line)) out.missing.push(line);
+      return;
+    }
+    let per = fcGramsPer(a.kind, a.word, productFor?.(line) || null);
+    if (per === null && a.kind === 'ml') {
+      per = 1;
+      out.asWater++;
+    }
+    if (per === null) out.missing.push(line);
+    else out.grams += a.value * per;
+  });
+  out.grams = Math.round(out.grams);
+  return out;
+}
+
+// Hoeveelheid van een onderdeel op een bord aanpassen, de rest van de regel blijft gelijk:
+// ("160 g patrijs", "180 g") → "180 g patrijs". Een leeg veld haalt de hoeveelheid weg.
+const FC_PORTION_LEAD =
+  /^(porties?|portionen|portions?|raciones|ración|porciones|porción|personen|couverts?)\s+(?=\S)/i;
+function fcLineParts(line) {
+  const p = parseIngredientAmount(line);
+  if (!p) return { amount: '', name: String(line || '').trim() };
+  const name = p.rest.replace(/^[\s:;-]+/, '').trim();
+  // "1 portie beurre blanc": portie hoort bij de hoeveelheid.
+  const portion = p.unitText ? null : name.match(FC_PORTION_LEAD);
+  if (portion) return { amount: p.amount + ' ' + portion[1], name: name.slice(portion[0].length) };
+  return name
+    ? { amount: (p.amount + (p.unitText ? ' ' + p.unitText : '')).trim(), name }
+    : { amount: '', name: String(line).trim() };
+}
+// null als Savour de hoeveelheid niet kan lezen. Een kaal getal vanaf 10 is op een bord altijd gram ("160" → "160 g");
+// dat staat daarna zichtbaar in het veld.
+function fcSetLineAmount(line, text) {
+  const { name } = fcLineParts(line);
+  let v = String(text || '')
+    .trim()
+    .replace(/\s+/g, ' ');
+  if (!v) return name;
+  if (/^\d+(?:[.,]\d+)?$/.test(v) && parseAmount(v) >= 10) v += ' g';
+  const p = parseIngredientAmount(v + ' ' + name);
+  return p && p.value > 0 && /^[\d½¼¾⅓⅔]/.test(v) ? v + ' ' + name : null;
 }
 
 // Gangbare opbrengsten na schoonmaken, alleen als hint bij het invullen: de kok vult zelf het getal in.
