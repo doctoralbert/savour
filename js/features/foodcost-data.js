@@ -834,7 +834,7 @@ const DEMO_DISHES = [
       ['beurre', 'portion'],
       ['kruidenolie', '10 ml']
     ],
-    24.5,
+    26.5, // verkoopprijs met btw
     120
   ],
   [
@@ -852,7 +852,7 @@ const DEMO_DISHES = [
       ['duck', 180],
       ['eendenjus', '50 ml']
     ],
-    27,
+    29.5,
     25
   ]
 ];
@@ -964,7 +964,7 @@ function fillDemoFoodcost(d) {
       return { line: `${qty} ${r?.title || k}`, recipe_id: 'demo-' + k };
     }),
     choices: {},
-    sell_price: sell,
+    sell_price: fcWithoutVat(sell, 9),
     target_pct: null,
     note: '',
     archived: false
@@ -987,6 +987,7 @@ function fillDemoFoodcost(d) {
     menu_id: 'demo-m-0',
     dish_id: 'demo-d-' + i,
     sold,
+    section: i === 1 ? t('Nagerechten') : t('Hoofdgerechten'),
     position: i
   }));
   d.ready = true;

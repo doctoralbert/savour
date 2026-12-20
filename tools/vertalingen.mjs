@@ -312,6 +312,66 @@ export const strings = [
     'Gerichte, die in keinem Menü stehen, zum Beispiel ein Tagesgericht oder eine Idee, die du durchrechnen willst.',
     'Platos que no están en ningún menú, por ejemplo un plato del día o una idea que quieres calcular.'
   ],
+  ['Gangenmenu', 'Set menu', 'Gängemenü', 'Menú de pases'],
+  ['À la carte kaart', 'À la carte menu', 'À-la-carte-Karte', 'Carta'],
+  ['Wat wil je maken?', 'What do you want to make?', 'Was möchtest du erstellen?', '¿Qué quieres crear?'],
+  [
+    'Iedereen eet dezelfde gangen, met één vaste prijs.',
+    'Everyone eats the same courses, for one fixed price.',
+    'Alle essen dieselben Gänge zu einem festen Preis.',
+    'Todos comen los mismos pases, a un precio fijo.'
+  ],
+  [
+    'Losse gerechten onder koppen als Voorgerechten en Hoofdgerechten, elk met een eigen prijs.',
+    'Separate dishes under headings such as Starters and Main courses, each with its own price.',
+    'Einzelne Gerichte unter Überschriften wie Vorspeisen und Hauptgerichte, jedes mit eigenem Preis.',
+    'Platos sueltos bajo títulos como Entrantes y Platos principales, cada uno con su precio.'
+  ],
+  ['Naam van het menu', 'Name of the menu', 'Name des Menüs', 'Nombre del menú'],
+  ['Gangenmenu of à la carte', 'Set menu or à la carte', 'Gängemenü oder à la carte', 'Menú de pases o a la carta'],
+  [
+    'Een à la carte kaart: losse gerechten met hun verkoopprijs, en met je verkoopcijfers de menu engineering. Een gangenmenu: een vaste prijs voor alle gangen samen.',
+    'An à la carte menu: separate dishes with their selling price, and menu engineering with your sales figures. A set menu: one fixed price for all courses together.',
+    'Eine À-la-carte-Karte: einzelne Gerichte mit ihrem Verkaufspreis und mit deinen Verkaufszahlen das Menu Engineering. Ein Gängemenü: ein fester Preis für alle Gänge zusammen.',
+    'Una carta: platos sueltos con su precio de venta y, con tus cifras de ventas, la ingeniería de menú. Un menú de pases: un precio fijo para todos los pases juntos.'
+  ],
+  ['Kostprijs gangenmenu', 'Cost of set menu', 'Wareneinsatz Menü', 'Coste del menú'],
+  [
+    'Prijs van het gangenmenu per persoon, zonder btw',
+    'Price of the set menu per person, excluding VAT',
+    'Preis des Menüs pro Person, ohne MwSt.',
+    'Precio del menú por persona, sin IVA'
+  ],
+  ['Voorgerechten', 'Starters', 'Vorspeisen', 'Entrantes'],
+  ['Tussengerechten', 'Intermediate courses', 'Zwischengerichte', 'Platos intermedios'],
+  ['Hoofdgerechten', 'Main courses', 'Hauptgerichte', 'Platos principales'],
+  ['Bijgerechten', 'Side dishes', 'Beilagen', 'Guarniciones'],
+  ['Nagerechten', 'Desserts', 'Desserts', 'Postres'],
+  ['Nog zonder kop', 'No heading yet', 'Noch ohne Überschrift', 'Aún sin título'],
+  ['Zonder kop', 'No heading', 'Ohne Überschrift', 'Sin título'],
+  ['Andere kop', 'Change heading', 'Andere Überschrift', 'Cambiar título'],
+  ['Andere kop…', 'Other heading…', 'Andere Überschrift …', 'Otro título…'],
+  ['Kop aanpassen', 'Edit heading', 'Überschrift ändern', 'Editar título'],
+  ['Naam van de kop', 'Name of the heading', 'Name der Überschrift', 'Nombre del título'],
+  [
+    'Naam van de kop, bijvoorbeeld Om te delen',
+    'Name of the heading, for example To share',
+    'Name der Überschrift, zum Beispiel Zum Teilen',
+    'Nombre del título, por ejemplo Para compartir'
+  ],
+  [
+    'Onder welke kop staat dit gerecht?',
+    'Which heading does this dish go under?',
+    'Unter welcher Überschrift steht dieses Gericht?',
+    '¿Bajo qué título va este plato?'
+  ],
+  [
+    'Prijs op de kaart, met btw',
+    'Price on the menu, including VAT',
+    'Preis auf der Karte, inkl. MwSt.',
+    'Precio en la carta, con IVA'
+  ],
+  ['bijv. 24,50', 'e.g. 24.50', 'z. B. 24,50', 'p. ej. 24,50'],
   ['Voeg je eerste gerecht toe.', 'Add your first dish.', 'Füge dein erstes Gericht hinzu.', 'Añade tu primer plato.'],
   ['Nieuw gerecht', 'New dish', 'Neues Gericht', 'Nuevo plato'],
   [
