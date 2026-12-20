@@ -92,6 +92,7 @@ Vercel bouwt alleen `main` en de testtak `savour-3` (`vercel.json` → `git.depl
 - **Nooit een bestaande functie overschrijven** met een nieuwe laag (`window.x = function` of `const old = x`).
   Pas de functie aan waar hij staat. Elke functienaam bestaat precies één keer.
 - Escaping: `esc()` voor HTML-tekst en attributen, `escJs()` voor tekst in `onclick="fn('...')"`.
+- Pop-ups hebben één vormgeving (`css/dialogs.css`): kleine vragen gecentreerd met een rond teken en gouden lijntje, werkvensters links uitgelijnd, op de telefoon van onderen. Keuzes in `askChoice` krijgen waar het kan een `icon` uit `js/core/icons.js`.
 - Geen `confirm()`/`prompt()`: gebruik `askConfirm()` en `askText()` uit `js/core/dialog.js` (werken ook in ingebouwde browsers).
 - Foto's altijd via `compressPhoto()` voordat ze worden opgeslagen of naar de AI gaan.
 - Rechten in de interface (`canEditShared` e.d.) zijn alleen gemak; de echte beveiliging moet in Supabase RLS zitten.

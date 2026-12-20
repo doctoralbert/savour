@@ -341,8 +341,13 @@ async function newMepList(teamId = null) {
   if (teamId && !teams.some(m => m.id === teamId)) teamId = null;
   if (!teamId && teams.length) {
     const choice = await askChoice(t('Voor wie is deze mep-lijst?'), [
-      { value: 'own', label: t('Alleen voor mij'), primary: true },
-      ...teams.map(m => ({ value: m.id, label: m.name, hint: t('Keukenteam: je collega’s vinken mee af') }))
+      { value: 'own', label: t('Alleen voor mij'), icon: 'user', primary: true },
+      ...teams.map(m => ({
+        value: m.id,
+        icon: 'users',
+        label: m.name,
+        hint: t('Keukenteam: je collega’s vinken mee af')
+      }))
     ]);
     if (!choice) return;
     if (choice !== 'own') teamId = choice;
@@ -939,12 +944,14 @@ async function printMepList() {
   const choice = await askChoice(t('Hoe wil je printen?'), [
     {
       value: 'staand',
+      icon: 'portrait',
       label: t('A4 staand'),
       hint: t('Kaarten onder en naast elkaar, zoals een gewone lijst.'),
       primary: saved === 'staand'
     },
     {
       value: 'liggend',
+      icon: 'landscape',
       label: t('A4 liggend'),
       hint: t('Meer kolommen naast elkaar, handig bij meerdere kaarten.'),
       primary: saved === 'liggend'

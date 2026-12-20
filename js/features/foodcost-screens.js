@@ -1948,12 +1948,18 @@ async function setCostMenuPrice(id) {
 async function editCostMenu(id) {
   const m = costData.menus.find(x => String(x.id) === String(id));
   if (!m) return;
-  const choice = await askChoice(m.name, [
-    { value: 'name', label: t('Naam aanpassen') },
-    { value: 'kind', label: t('Gangenmenu of à la carte') },
-    ...(m.kind === 'arrangement' ? [] : [{ value: 'period', label: t('Periode van de verkoopcijfers') }]),
-    { value: 'archive', label: t('Menu archiveren') }
-  ]);
+  const choice = await askChoice(
+    m.name,
+    [
+      { value: 'name', label: t('Naam aanpassen'), icon: 'edit' },
+      { value: 'kind', label: t('Gangenmenu of à la carte'), icon: 'utensils' },
+      ...(m.kind === 'arrangement'
+        ? []
+        : [{ value: 'period', label: t('Periode van de verkoopcijfers'), icon: 'chart' }]),
+      { value: 'archive', label: t('Menu archiveren'), icon: 'archive' }
+    ],
+    { icon: 'book' }
+  );
   if (choice == null) return;
   let changes = null;
   if (choice === 'name') {
@@ -1968,7 +1974,14 @@ async function editCostMenu(id) {
       m.period || ''
     );
     if (v !== null) changes = { period: v.trim().slice(0, 80) };
-  } else if (await askConfirm(t('Dit menu archiveren? Er wordt niets verwijderd.'))) changes = { archived: true };
+  } else if (
+    await askConfirm(t('Dit menu archiveren? Er wordt niets verwijderd.'), {
+      confirmLabel: t('Menu archiveren'),
+      danger: false,
+      icon: 'archive'
+    })
+  )
+    changes = { archived: true };
   if (!changes) return;
   const saved = await costWrite('cost_menus', changes, { id: demoMode ? null : id });
   if (!saved) return;

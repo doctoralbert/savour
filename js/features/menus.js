@@ -423,7 +423,7 @@ async function menusAskSection(menuId, current = '') {
   const names = [...used, ...MENU_SECTIONS.map(x => t(x)).filter(x => !has(x))];
   const pick = await askChoice(t('Onder welke kop staat dit gerecht?'), [
     ...names.map(x => ({ value: 'n:' + x, label: x, primary: x.toLowerCase() === current.toLowerCase() })),
-    { value: 'new', label: t('Andere kop…') },
+    { value: 'new', label: t('Andere kop…'), icon: 'plus' },
     { value: 'none', label: t('Zonder kop') }
   ]);
   if (pick == null) return null;
@@ -469,9 +469,9 @@ async function menusEditSection(menuId, name) {
   const at = groups.findIndex(g => g.name === name);
   if (at < 0) return;
   const pick = await askChoice(name, [
-    { value: 'name', label: t('Naam aanpassen'), primary: true },
-    ...(at > 0 ? [{ value: 'up', label: t('Omhoog') }] : []),
-    ...(groups[at + 1]?.name ? [{ value: 'down', label: t('Omlaag') }] : [])
+    { value: 'name', label: t('Naam aanpassen'), icon: 'edit', primary: true },
+    ...(at > 0 ? [{ value: 'up', label: t('Omhoog'), icon: 'up' }] : []),
+    ...(groups[at + 1]?.name ? [{ value: 'down', label: t('Omlaag'), icon: 'down' }] : [])
   ]);
   if (pick == null) return;
   if (pick === 'name') {
@@ -573,9 +573,15 @@ async function menusNewMenu() {
 // Eerst de soort: een gangenmenu en een à la carte kaart zien er anders uit en rekenen anders.
 function menusAskKind(message) {
   return askChoice(message, [
-    { value: 'arrangement', label: t('Gangenmenu'), hint: t('Iedereen eet dezelfde gangen, met één vaste prijs.') },
+    {
+      value: 'arrangement',
+      icon: 'utensils',
+      label: t('Gangenmenu'),
+      hint: t('Iedereen eet dezelfde gangen, met één vaste prijs.')
+    },
     {
       value: 'kaart',
+      icon: 'book',
       label: t('À la carte kaart'),
       hint: t('Losse gerechten onder koppen als Voorgerechten en Hoofdgerechten, elk met een eigen prijs.')
     }
@@ -620,7 +626,7 @@ async function menusAddDish(menuId) {
   let id = 'new';
   if (free.length) {
     id = await askChoice(t('Welk gerecht?'), [
-      { value: 'new', label: t('Nieuw gerecht'), primary: true },
+      { value: 'new', label: t('Nieuw gerecht'), icon: 'plus', primary: true },
       ...free.map(d => ({ value: d.id, label: d.name }))
     ]);
     if (id == null) return;
@@ -699,7 +705,7 @@ async function recipeToMenu(recipeId) {
   if (menus.length) {
     menuId = await askChoice(t('In welk menu?'), [
       ...menus.map(m => ({ value: String(m.id), label: m.name })),
-      { value: 'new', label: t('Nieuw menu') }
+      { value: 'new', label: t('Nieuw menu'), icon: 'plus' }
     ]);
     if (menuId == null) return;
   }
@@ -712,7 +718,7 @@ async function recipeToMenu(recipeId) {
   let dishId = 'new';
   if (dishes.length) {
     dishId = await askChoice(`${r.title}\n\n${t('Bij welk gerecht hoort dit?')}`, [
-      { value: 'new', label: t('Nieuw gerecht'), primary: true },
+      { value: 'new', label: t('Nieuw gerecht'), icon: 'plus', primary: true },
       ...dishes.map(d => ({ value: String(d.id), label: d.name }))
     ]);
     if (dishId == null) return;
@@ -734,8 +740,8 @@ async function recipeToMenu(recipeId) {
   }
   const m = costData.menus.find(x => String(x.id) === String(menuId));
   const next = await askChoice(`${r.title}\n\n${t('Staat nu in het menu:')} ${m.name}`, [
-    { value: 'open', label: t('Menu openen'), primary: true },
-    { value: 'stay', label: t('Verder met dit recept') }
+    { value: 'open', label: t('Menu openen'), icon: 'utensils', primary: true },
+    { value: 'stay', label: t('Verder met dit recept'), icon: 'book' }
   ]);
   if (next !== 'open') return;
   menusOpenId = String(menuId);

@@ -53,7 +53,7 @@ function askPrintOptions(list) {
   document.getElementById('printOptions')?.remove();
   document.body.insertAdjacentHTML(
     'beforeend',
-    `<div class="modal sv-dialog open" id="printOptions" role="dialog" aria-modal="true" aria-labelledby="printOptionsTitle"><form class="sv-dialog-box print-options" novalidate><h2 id="printOptionsTitle" class="sv-dialog-title">${many ? `${list.length} recepten printen` : 'Recept printen'}</h2>${
+    `<div class="modal sv-dialog open" id="printOptions" role="dialog" aria-modal="true" aria-labelledby="printOptionsTitle"><form class="sv-dialog-box print-options" novalidate>${modalCloseHtml()}<h2 id="printOptionsTitle" class="sv-dialog-title">${many ? `${list.length} recepten printen` : 'Recept printen'}</h2>${
       hasPhotos
         ? `<label class="print-option"><input type="checkbox" name="photos"${o.photos ? ' checked' : ''}><span>Met foto's</span></label>`
         : ''
@@ -92,7 +92,7 @@ function askPrintOptions(list) {
       } catch (_) {}
       done(chosen);
     });
-    el.querySelector('[data-cancel]').addEventListener('click', () => done(null));
+    el.querySelectorAll('[data-cancel], [data-x]').forEach(b => b.addEventListener('click', () => done(null)));
     el.addEventListener('mousedown', e => {
       if (e.target === el) done(null);
     });
@@ -264,7 +264,7 @@ function pickRecipesToPrint(m, list) {
   document.getElementById('printPicker')?.remove();
   document.body.insertAdjacentHTML(
     'beforeend',
-    `<div class="modal sv-dialog open" id="printPicker" role="dialog" aria-modal="true" aria-labelledby="printPickerTitle"><form class="sv-dialog-box print-picker" novalidate><h2 id="printPickerTitle" class="sv-dialog-title">Welke recepten wil je printen?</h2><div class="print-pick-tools"><input type="search" placeholder="Zoek een recept" aria-label="Zoek een recept" data-pick-search><button type="button" class="btn small" data-pick-all>Alles</button><button type="button" class="btn small" data-pick-none>Niets</button></div><div class="print-pick-list">${html}</div><div class="sv-dialog-actions"><span class="print-pick-count" data-pick-count></span><button type="button" class="btn" data-cancel>Annuleren</button><button type="submit" class="btn gold">Verder</button></div></form></div>`
+    `<div class="modal sv-dialog open" id="printPicker" role="dialog" aria-modal="true" aria-labelledby="printPickerTitle"><form class="sv-dialog-box print-picker" novalidate>${modalCloseHtml()}<h2 id="printPickerTitle" class="sv-dialog-title">Welke recepten wil je printen?</h2><div class="print-pick-tools"><input type="search" placeholder="Zoek een recept" aria-label="Zoek een recept" data-pick-search><button type="button" class="btn small" data-pick-all>Alles</button><button type="button" class="btn small" data-pick-none>Niets</button></div><div class="print-pick-list">${html}</div><div class="sv-dialog-actions"><span class="print-pick-count" data-pick-count></span><button type="button" class="btn" data-cancel>Annuleren</button><button type="submit" class="btn gold">Verder</button></div></form></div>`
   );
   const el = document.getElementById('printPicker');
   const boxes = () => [...el.querySelectorAll('[data-pick]')];
@@ -322,7 +322,7 @@ function pickRecipesToPrint(m, list) {
       const order = [...new Set(groups.flatMap(g => g.ids))].filter(id => ids.has(id));
       done(order.map(id => byId.get(id)));
     });
-    el.querySelector('[data-cancel]').addEventListener('click', () => done(null));
+    el.querySelectorAll('[data-cancel], [data-x]').forEach(b => b.addEventListener('click', () => done(null)));
     el.addEventListener('mousedown', e => {
       if (e.target === el) done(null);
     });
