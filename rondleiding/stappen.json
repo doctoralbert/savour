@@ -2,7 +2,7 @@
   "uitleg": "Teksten en volgorde van de rondleiding. Kop en tekst mag je vrij aanpassen; dat is meteen goed. Verander je scherm, klik of toon (of de volgorde van schermen), draai dan: npm run rondleiding. Uitleg: tools/rondleiding/LEESMIJ.md",
   "nl": {
     "pad": "/rondleiding",
-    "duur": "3 tot 4 minuten",
+    "duur": "4 tot 5 minuten",
     "duurtekst": "Duurt ongeveer {duur}.",
     "stap": "Stap {n} van {totaal}",
     "klik": "Klik hier",
@@ -39,7 +39,7 @@
   },
   "en": {
     "pad": "/en/tour",
-    "duur": "3 to 4 minutes",
+    "duur": "4 to 5 minutes",
     "duurtekst": "Takes about {duur}.",
     "stap": "Step {n} of {totaal}",
     "klik": "Click here",
@@ -76,7 +76,7 @@
   },
   "de": {
     "pad": "/de/rundgang",
-    "duur": "3 bis 4 Minuten",
+    "duur": "4 bis 5 Minuten",
     "duurtekst": "Dauert etwa {duur}.",
     "stap": "Schritt {n} von {totaal}",
     "klik": "Hier klicken",
@@ -113,7 +113,7 @@
   },
   "es": {
     "pad": "/es/recorrido",
-    "duur": "de 3 a 4 minutos",
+    "duur": "de 4 a 5 minutos",
     "duurtekst": "Dura {duur}.",
     "stap": "Paso {n} de {totaal}",
     "klik": "Haz clic aquí",
@@ -150,7 +150,7 @@
   },
   "fr": {
     "pad": "/fr/visite",
-    "duur": "3 à 4 minutes",
+    "duur": "4 à 5 minutes",
     "duurtekst": "Dure environ {duur}.",
     "stap": "Étape {n} sur {totaal}",
     "klik": "Clique ici",
@@ -972,19 +972,19 @@
     {
       "id": "allergenen",
       "nl": {
-        "titel": "Allergenen en foodcost"
+        "titel": "Allergenen"
       },
       "en": {
-        "titel": "Allergens and food cost"
+        "titel": "Allergens"
       },
       "de": {
-        "titel": "Allergene und Wareneinsatz"
+        "titel": "Allergene"
       },
       "es": {
-        "titel": "Alérgenos y escandallo"
+        "titel": "Alérgenos"
       },
       "fr": {
-        "titel": "Allergènes et coût matière"
+        "titel": "Allergènes"
       },
       "stappen": [
         {
@@ -1047,36 +1047,179 @@
             "tekst": "Par ingrédient, pour les 14 allergènes. Si Savour n’est pas sûr, il affiche un point d’interrogation.",
             "beeld": "La carte des allergènes de la Mousse au chocolat : œufs, soja et lait."
           }
-        },
+        }
+      ]
+    },
+    {
+      "id": "menus",
+      "nl": {
+        "titel": "Menu’s en foodcost"
+      },
+      "en": {
+        "titel": "Menus and food cost"
+      },
+      "de": {
+        "titel": "Menüs und Wareneinsatz"
+      },
+      "es": {
+        "titel": "Menús y escandallo"
+      },
+      "fr": {
+        "titel": "Menus et coût matière"
+      },
+      "stappen": [
         {
-          "id": "foodcost",
-          "scherm": "foodcost",
-          "klik": ".fc-big",
-          "toon": ".fc-side",
+          "id": "menu-kaart",
+          "scherm": "menu-kaart",
+          "klik": "#menusBody .mn-tabs button[onclick=\"menusSetTab('allergens')\"]",
           "nl": {
-            "kop": "Wat kost dit bord?",
-            "tekst": "Vul je inkoopprijzen in en je ziet kostprijs, adviesprijs en marge. Rekenen met je eigen recepten komt binnenkort.",
-            "beeld": "Foodcost, Snel rekenen: ingrediënten met inkoopprijs en daarnaast het resultaat."
+            "kop": "Je kaart, per gerecht",
+            "tekst": "Elk gerecht met zijn componenten: je eigen recepten. Daaruit maakt Savour je mep-lijsten, je kostprijs en je allergenen.",
+            "beeld": "Menu’s: de à la carte kaart met hoofdgerechten en nagerechten."
           },
           "en": {
-            "kop": "What does this plate cost?",
-            "tekst": "Fill in your purchase prices and you see cost, suggested price and margin. Calculating with your own recipes is coming soon.",
-            "beeld": "Food cost, Quick calculation: ingredients with purchase price and the result next to it."
+            "kop": "Your menu, dish by dish",
+            "tekst": "Every dish with its components: your own recipes. From that Savour makes your prep lists, your cost and your allergens.",
+            "beeld": "Menus: the à la carte menu with mains and desserts."
           },
           "de": {
-            "kop": "Was kostet dieser Teller?",
-            "tekst": "Trag deine Einkaufspreise ein und du siehst Kosten, Richtpreis und Marge. Rechnen mit deinen eigenen Rezepten kommt bald.",
-            "beeld": "Wareneinsatz, Schnell rechnen: Zutaten mit Einkaufspreis und daneben das Ergebnis."
+            "kop": "Deine Karte, Gericht für Gericht",
+            "tekst": "Jedes Gericht mit seinen Komponenten: deinen eigenen Rezepten. Daraus macht Savour deine Mise-en-place-Listen, deinen Wareneinsatz und deine Allergene.",
+            "beeld": "Menüs: die À-la-carte-Karte mit Haupt- und Nachspeisen."
           },
           "es": {
-            "kop": "¿Cuánto cuesta este plato?",
-            "tekst": "Pon tus precios de compra y ves coste, precio recomendado y margen. Pronto podrás calcular con tus propias recetas.",
-            "beeld": "Escandallo, Cálculo rápido: ingredientes con precio de compra y al lado el resultado."
+            "kop": "Tu carta, plato a plato",
+            "tekst": "Cada plato con sus componentes: tus propias recetas. Con eso Savour hace tus listas de mise en place, tu coste y tus alérgenos.",
+            "beeld": "Menús: la carta con principales y postres."
           },
           "fr": {
-            "kop": "Combien coûte cette assiette ?",
-            "tekst": "Saisis tes prix d’achat et tu vois le coût, le prix conseillé et la marge. Le calcul avec tes propres recettes arrive bientôt.",
-            "beeld": "Coût matière, Calcul rapide : ingrédients avec prix d’achat et le résultat à côté."
+            "kop": "Ta carte, plat par plat",
+            "tekst": "Chaque plat avec ses éléments : tes propres recettes. Savour en tire tes listes de mise en place, ton coût et tes allergènes.",
+            "beeld": "Menus : la carte avec plats et desserts."
+          }
+        },
+        {
+          "id": "menu-allergenen",
+          "scherm": "menu-allergenen",
+          "klik": "#menusBody button[onclick^='menusPrintAllergens']",
+          "toon": "#menusBody .mn-allergens",
+          "nl": {
+            "kop": "Allergenen van de hele kaart",
+            "tekst": "Alle gerechten in één tabel, uit de ingrediënten van je recepten. Weet Savour iets niet zeker, dan staat er een vraagteken.",
+            "beeld": "Het tabblad Allergenen van de kaart: per gerecht welke allergenen erin zitten."
+          },
+          "en": {
+            "kop": "Allergens for the whole menu",
+            "tekst": "All dishes in one table, from the ingredients of your recipes. If Savour isn’t sure, it shows a question mark.",
+            "beeld": "The Allergens tab of the menu: which allergens are in each dish."
+          },
+          "de": {
+            "kop": "Allergene der ganzen Karte",
+            "tekst": "Alle Gerichte in einer Tabelle, aus den Zutaten deiner Rezepte. Ist sich Savour nicht sicher, steht dort ein Fragezeichen.",
+            "beeld": "Der Reiter Allergene der Karte: welche Allergene in jedem Gericht stecken."
+          },
+          "es": {
+            "kop": "Alérgenos de toda la carta",
+            "tekst": "Todos los platos en una tabla, a partir de los ingredientes de tus recetas. Si Savour no está seguro, pone un signo de interrogación.",
+            "beeld": "La pestaña Alérgenos de la carta: qué alérgenos lleva cada plato."
+          },
+          "fr": {
+            "kop": "Les allergènes de toute la carte",
+            "tekst": "Tous les plats dans un tableau, à partir des ingrédients de tes recettes. Si Savour n’est pas sûr, il affiche un point d’interrogation.",
+            "beeld": "L’onglet Allergènes de la carte : les allergènes de chaque plat."
+          }
+        },
+        {
+          "id": "menu-allergenen-print",
+          "scherm": "menu-allergenen-print",
+          "klik": "#allergenPrint h1",
+          "zoom": 1.6,
+          "nl": {
+            "kop": "Eén vel voor de bediening",
+            "tekst": "Met het logo van je zaak en de datum erop. Zo weet de zaal altijd wat er in elk gerecht zit.",
+            "beeld": "Het geprinte allergenenoverzicht van de kaart op A4 liggend."
+          },
+          "en": {
+            "kop": "One sheet for front of house",
+            "tekst": "With your logo and the date on it. Your servers always know what is in every dish.",
+            "beeld": "The printed allergen overview of the menu on landscape A4."
+          },
+          "de": {
+            "kop": "Ein Blatt für den Service",
+            "tekst": "Mit dem Logo deines Betriebs und dem Datum. So weiß der Service immer, was in jedem Gericht steckt.",
+            "beeld": "Die gedruckte Allergenübersicht der Karte auf A4 quer."
+          },
+          "es": {
+            "kop": "Una hoja para la sala",
+            "tekst": "Con el logo de tu local y la fecha. Así la sala siempre sabe qué lleva cada plato.",
+            "beeld": "El resumen de alérgenos de la carta impreso en A4 horizontal."
+          },
+          "fr": {
+            "kop": "Une feuille pour la salle",
+            "tekst": "Avec le logo de ton établissement et la date. La salle sait toujours ce que contient chaque plat.",
+            "beeld": "La synthèse des allergènes de la carte imprimée en A4 paysage."
+          }
+        },
+        {
+          "id": "foodcost-gerechten",
+          "scherm": "foodcost-gerechten",
+          "klik": "#foodcostBody .kp-trow",
+          "toon": "#foodcostBody .kp-dishes",
+          "nl": {
+            "kop": "Wat kost elk gerecht?",
+            "tekst": "Per menu de kostprijs, je verkoopprijs, je foodcost en je marge. Boven je doel zie je meteen.",
+            "beeld": "Foodcost, Gerechten: per gerecht kostprijs, verkoopprijs, foodcost en marge."
+          },
+          "en": {
+            "kop": "What does each dish cost?",
+            "tekst": "Per menu the cost, your selling price, your food cost and your margin. Above your target, you see it at once.",
+            "beeld": "Food cost, Dishes: cost, selling price, food cost and margin per dish."
+          },
+          "de": {
+            "kop": "Was kostet jedes Gericht?",
+            "tekst": "Pro Menü Wareneinsatz, Verkaufspreis, Wareneinsatz in Prozent und Marge. Liegt etwas über deinem Ziel, siehst du es sofort.",
+            "beeld": "Wareneinsatz, Gerichte: pro Gericht Kosten, Verkaufspreis, Prozent und Marge."
+          },
+          "es": {
+            "kop": "¿Cuánto cuesta cada plato?",
+            "tekst": "Por menú el coste, tu precio de venta, tu porcentaje y tu margen. Si pasa de tu objetivo, lo ves enseguida.",
+            "beeld": "Escandallo, Platos: coste, precio de venta, porcentaje y margen por plato."
+          },
+          "fr": {
+            "kop": "Combien coûte chaque plat ?",
+            "tekst": "Par menu le coût, ton prix de vente, ton ratio et ta marge. Au-dessus de ton objectif, tu le vois tout de suite.",
+            "beeld": "Coût matière, Plats : coût, prix de vente, ratio et marge par plat."
+          }
+        },
+        {
+          "id": "foodcost-gerecht",
+          "scherm": "foodcost-gerecht",
+          "klik": "#costDialog .fc-tile-main",
+          "toon": "#costDialog .kp-lines",
+          "nl": {
+            "kop": "Tot op de gram",
+            "tekst": "Per component zie je wat het kost en waar de prijs vandaan komt: je eigen inkoopprijs, of een richtprijs tot je die hebt.",
+            "beeld": "Een gerecht open: de componenten met hun prijs en de live berekening."
+          },
+          "en": {
+            "kop": "Down to the gram",
+            "tekst": "For each component you see what it costs and where the price comes from: your own purchase price, or a guide price until you have one.",
+            "beeld": "A dish opened: the components with their price and the live calculation."
+          },
+          "de": {
+            "kop": "Bis aufs Gramm",
+            "tekst": "Pro Komponente siehst du, was sie kostet und woher der Preis kommt: dein eigener Einkaufspreis oder ein Richtpreis, bis du einen hast.",
+            "beeld": "Ein geöffnetes Gericht: die Komponenten mit Preis und die Live-Berechnung."
+          },
+          "es": {
+            "kop": "Hasta el gramo",
+            "tekst": "Por componente ves lo que cuesta y de dónde sale el precio: tu propio precio de compra, o un precio orientativo hasta que lo tengas.",
+            "beeld": "Un plato abierto: los componentes con su precio y el cálculo en directo."
+          },
+          "fr": {
+            "kop": "Au gramme près",
+            "tekst": "Pour chaque élément, tu vois ce qu’il coûte et d’où vient le prix : ton propre prix d’achat, ou un prix indicatif en attendant.",
+            "beeld": "Un plat ouvert : les éléments avec leur prix et le calcul en direct."
           }
         }
       ]

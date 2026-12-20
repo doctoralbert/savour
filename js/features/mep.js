@@ -261,8 +261,17 @@ function mepListMeta(l) {
   return parts.join(' · ');
 }
 
-function mepListRow(l) {
-  return `<li><button type="button" class="mep-list-row${l.archived ? ' is-archived' : ''}" onclick="openMepList('${escJs(l.id)}')"><span class="mep-list-name" translate="no">${esc(l.name)}</span><span class="mep-list-meta">${esc(mepListMeta(l))}</span>${icon('chevron')}</button></li>`;
+// Overzicht: elke lijst als kaartje, net als de menu's (mn-tiles), met de namen van de eerste kaarten.
+function mepListTile(l, kicker) {
+  const cards = mepCardsOf(l.id);
+  const more = cards.length - 4;
+  const lines = cards.length
+    ? cards
+        .slice(0, more === 1 ? 5 : 4)
+        .map(c => `<span translate="no">${esc(c.name || t('Kaart'))}</span>`)
+        .join('') + (more > 1 ? `<span class="mn-tile-more">+ <span class="kp-n">${more}</span></span>` : '')
+    : `<span class="mn-tile-more">${esc(t('nog leeg'))}</span>`;
+  return `<li class="mn-tile mep-tile${l.archived ? ' is-archived' : ''}"><button type="button" class="mn-tile-open" onclick="openMepList('${escJs(l.id)}')"><small translate="no">${esc(kicker)}</small><b translate="no">${esc(l.name)}</b><span class="mn-tile-dishes">${lines}</span><small>${esc(mepListMeta(l))}</small></button></li>`;
 }
 
 function openMepList(id) {
@@ -1618,19 +1627,24 @@ function renderMepOverview() {
       team: true,
       lists: active.filter(l => l.team_id === id)
     });
-  const intro = `<p class="mep-intro">${esc(t('Per post een lijst met alles wat klaar moet staan. Vink af wat er staat; je collega’s zien het live. Vul de couverts in en Savour rekent uit hoeveel je nodig hebt.'))}</p>`;
+  // De uitleg staat in de fotoband, zoals bij Menu's.
+  const intro = $('mepIntro');
+  if (intro)
+    intro.textContent = t(
+      'Per post een lijst met alles wat klaar moet staan. Vink af wat er staat; je collega’s zien het live. Vul de couverts in en Savour rekent uit hoeveel je nodig hebt.'
+    );
   const body = groups.length
     ? groups
         .map(
           g =>
-            `<section class="mep-group"><h3>${g.team ? icon('users') : ''}<span${g.team ? ' translate="no"' : ''}>${esc(g.title)}</span></h3><ul class="mep-lists">${g.lists.map(mepListRow).join('')}</ul></section>`
+            `<section class="mep-group"><h3>${g.team ? icon('users') : ''}<span${g.team ? ' translate="no"' : ''}>${esc(g.title)}</span></h3><ul class="mn-tiles">${g.lists.map(l => mepListTile(l, g.team ? t('Keukenteam') : t('Mijn lijst'))).join('')}</ul></section>`
         )
         .join('')
     : `<div class="mep-empty"><p><b>${esc(t('Nog geen mep-lijsten'))}</b></p><p>${esc(t('Begin met de lijst van je eigen post: kopjes per gerecht, en daaronder wat er klaar moet staan.'))}</p></div>`;
   const arch = archived.length
-    ? `<section class="mep-group mep-archived"><button type="button" class="mep-archived-toggle" onclick="mepShowArchived=!mepShowArchived;renderMepOverview()" aria-expanded="${mepShowArchived}">${esc(t('Gearchiveerd'))} (${archived.length})</button>${mepShowArchived ? `<ul class="mep-lists">${archived.map(mepListRow).join('')}</ul>` : ''}</section>`
+    ? `<details class="mn-archive"${mepShowArchived ? ' open' : ''} ontoggle="mepShowArchived=this.open"><summary>${icon('archive', { size: 16 })}<span>${esc(t('Archief'))}</span> <span class="kp-n">${archived.length}</span></summary><ul class="mn-tiles">${archived.map(l => mepListTile(l, l.team_id ? findSharedMap(l.team_id)?.name || t('Keukenteam') : t('Mijn lijst'))).join('')}</ul></details>`
     : '';
-  host.innerHTML = intro + body + arch;
+  host.innerHTML = body + arch;
 }
 
 // Een lijst open: de vaste kop van het scherm verbergen; de lijst heeft een eigen fotoband met knoppen.

@@ -1101,6 +1101,45 @@ body.savour-light .kp-live {
   background: rgba(232, 202, 141, 0.12);
   color: var(--sv-gold);
 }
+.mn-al-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sv-gold);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.mn-al-how {
+  margin: 0 0 var(--sv-space-3);
+}
+.mn-archive {
+  margin-top: clamp(28px, 4vw, 44px);
+}
+.mn-archive > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  color: var(--sv-text-2);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.mn-archive > summary::-webkit-details-marker {
+  display: none;
+}
+.mn-archive > summary::after {
+  content: '›';
+  transition: transform 0.15s;
+}
+.mn-archive[open] > summary::after {
+  transform: rotate(90deg);
+}
+.mn-archive .mn-tile {
+  opacity: 0.75;
+}
 /* Elk menu als een klein menukaartje */
 .mn-tiles {
   display: grid;
@@ -2215,5 +2254,105 @@ body.savour-light .mn-tile {
     bottom: calc(-22px - env(safe-area-inset-bottom));
     margin: var(--sv-space-3) -20px calc(-22px - env(safe-area-inset-bottom));
     padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+  }
+}
+
+/* ---- Allergenenoverzicht printen (menusPrintAllergens): A4 liggend, zwart op wit ---- */
+.al-print {
+  position: fixed;
+  top: 0;
+  left: -10000px;
+  pointer-events: none;
+}
+.al-sheet {
+  box-sizing: border-box;
+  width: 297mm;
+  padding: 14mm 14mm 12mm;
+  background: #fff;
+  color: #17191a;
+  font-family: var(--sv-font-body, 'DM Sans', sans-serif);
+  font-size: 10pt;
+}
+.al-logo {
+  float: right;
+  max-width: 45mm;
+  max-height: 18mm;
+  object-fit: contain;
+}
+.al-sheet .al-name {
+  margin: 0 0 2mm;
+  font-weight: 700;
+  font-size: 12pt;
+}
+.al-sheet h1 {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 18pt;
+  font-weight: 600;
+}
+.al-sheet .al-menu {
+  margin: 1mm 0 0;
+  font-size: 11pt;
+}
+.al-sheet .al-date {
+  margin: 1mm 0 6mm;
+  color: #555;
+  font-size: 9pt;
+}
+.al-sheet table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.al-sheet th,
+.al-sheet td {
+  padding: 2.2mm 1.5mm;
+  border-bottom: 0.2mm solid #d9d6cf;
+  text-align: center;
+}
+.al-sheet thead th {
+  vertical-align: bottom;
+  font-size: 7.5pt;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.al-sheet thead th:first-child,
+.al-sheet tbody th {
+  text-align: left;
+}
+.al-sheet tbody th {
+  font-weight: 600;
+}
+.al-sheet td {
+  font-size: 11pt;
+  font-weight: 700;
+}
+.al-sheet tr.al-sec th {
+  padding-top: 5mm;
+  border-bottom: 0.4mm solid #b8954f;
+  font-family: 'Playfair Display', serif;
+  font-size: 11pt;
+}
+.al-sheet tbody tr {
+  break-inside: avoid;
+}
+.al-sheet .al-foot {
+  margin: 5mm 0 0;
+  color: #555;
+  font-size: 8pt;
+}
+@media print {
+  body.al-printing > *:not(#allergenPrint) {
+    display: none !important;
+  }
+  body.al-printing {
+    background: #fff !important;
+  }
+  .al-print {
+    position: static;
+    left: auto;
+  }
+  .al-sheet {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 }

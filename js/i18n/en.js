@@ -2,6 +2,19 @@
 window.SAVOUR_I18N = window.SAVOUR_I18N || {};
 window.SAVOUR_I18N.en = {
   strings: {
+    "In het archief": "Archived",
+    "nog leeg": "still empty",
+    "Mijn lijst": "My list",
+    "Printen voor de bediening": "Print for front of house",
+    "Bij een paar gerechten weet Savour nog niet alles wat erin zit. Die krijgen een vraagteken op de print. Vul ze eerst aan, of print toch.": "For a few dishes Savour does not yet know everything that is in them. They get a question mark on the print. Complete them first, or print anyway.",
+    "Toch printen": "Print anyway",
+    "Allergenenoverzicht": "Allergen overview",
+    "Bijgewerkt op": "Updated on",
+    "Gemaakt met Savour op basis van de ingrediënten van elk gerecht. Controleer bij twijfel het recept en de verpakking.": "Made with Savour from the ingredients of each dish. If in doubt, check the recipe and the packaging.",
+    "? = nog niet zeker, vraag het na in de keuken.": "? = not certain yet, ask the kitchen.",
+    "Kies wat dit is": "Choose what this is",
+    "Schrijf je componenten zoals op de mep-lijst, bijvoorbeeld “knol gestoofd”. Klik op een onbekende naam en kies wat het is (Knolselderij): Savour onthoudt het voor al je recepten en gerechten.": "Write your components as on the prep list, for example “braised celeriac”. Click an unknown name and choose what it is (Celeriac): Savour remembers it for all your recipes and dishes.",
+    "Savour kijkt elke gedeelde prijs eerst na en gebruikt hem alleen samen met die van minstens 4 andere keukens, als mediaan. Je naam, leveranciers en losse prijzen worden nooit getoond. Zet je dit uit, dan telt je volgende berekening niet meer mee.": "Savour checks every shared price first and only uses it together with those of at least 4 other kitchens, as a median. Your name, suppliers and individual prices are never shown. Turn this off and your next calculation no longer counts.",
     "Zo werkt foodcost": "How food cost works",
     "Wat je hier doet": "What you do here",
     "Je ziet wat een recept of gerecht kost, wat je ervoor moet vragen en wat je eraan overhoudt. Alle bedragen zijn zonder btw. Jouw prijzen ziet alleen jij, ook in een keukenteam.": "You see what a recipe or dish costs, what to charge for it and what you keep. All amounts exclude VAT. Only you see your prices, also in a kitchen team.",

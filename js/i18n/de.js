@@ -2,6 +2,19 @@
 window.SAVOUR_I18N = window.SAVOUR_I18N || {};
 window.SAVOUR_I18N.de = {
   strings: {
+    "In het archief": "Im Archiv",
+    "nog leeg": "noch leer",
+    "Mijn lijst": "Meine Liste",
+    "Printen voor de bediening": "Für den Service drucken",
+    "Bij een paar gerechten weet Savour nog niet alles wat erin zit. Die krijgen een vraagteken op de print. Vul ze eerst aan, of print toch.": "Bei ein paar Gerichten weiß Savour noch nicht alles, was drin ist. Sie bekommen ein Fragezeichen auf dem Ausdruck. Ergänze sie zuerst oder drucke trotzdem.",
+    "Toch printen": "Trotzdem drucken",
+    "Allergenenoverzicht": "Allergenübersicht",
+    "Bijgewerkt op": "Aktualisiert am",
+    "Gemaakt met Savour op basis van de ingrediënten van elk gerecht. Controleer bij twijfel het recept en de verpakking.": "Erstellt mit Savour aus den Zutaten jedes Gerichts. Prüfe im Zweifel das Rezept und die Verpackung.",
+    "? = nog niet zeker, vraag het na in de keuken.": "? = noch nicht sicher, frag in der Küche nach.",
+    "Kies wat dit is": "Wähle, was das ist",
+    "Schrijf je componenten zoals op de mep-lijst, bijvoorbeeld “knol gestoofd”. Klik op een onbekende naam en kies wat het is (Knolselderij): Savour onthoudt het voor al je recepten en gerechten.": "Schreib deine Komponenten wie auf der Mise-en-place-Liste, zum Beispiel „Knolle geschmort“. Klicke auf einen unbekannten Namen und wähle, was es ist (Knollensellerie): Savour merkt es sich für alle deine Rezepte und Gerichte.",
+    "Savour kijkt elke gedeelde prijs eerst na en gebruikt hem alleen samen met die van minstens 4 andere keukens, als mediaan. Je naam, leveranciers en losse prijzen worden nooit getoond. Zet je dit uit, dan telt je volgende berekening niet meer mee.": "Savour prüft jeden geteilten Preis zuerst und nutzt ihn nur zusammen mit denen von mindestens 4 anderen Küchen, als Median. Dein Name, deine Lieferanten und einzelne Preise werden nie gezeigt. Schaltest du das aus, zählt deine nächste Berechnung nicht mehr mit.",
     "Zo werkt foodcost": "So funktioniert der Wareneinsatz",
     "Wat je hier doet": "Was du hier machst",
     "Je ziet wat een recept of gerecht kost, wat je ervoor moet vragen en wat je eraan overhoudt. Alle bedragen zijn zonder btw. Jouw prijzen ziet alleen jij, ook in een keukenteam.": "Du siehst, was ein Rezept oder Gericht kostet, was du dafür verlangen solltest und was dir bleibt. Alle Beträge ohne MwSt. Deine Preise siehst nur du, auch in einem Küchenteam.",
