@@ -3082,3 +3082,44 @@ html body :is(.search, .mobile-recipe-search, .products-search) > span:first-chi
     font-size: 13px;
   }
 }
+
+/* ==== Snelheid (2026-12-20) ============================================================================
+   Een achtergrond die vaststaat (background-attachment: fixed) tekent de browser bij elke scrollstap het hele
+   scherm opnieuw. Daarom staat de gloed van de app op één eigen laag achter de inhoud: zelfde beeld, geen hertekenen. */
+html:root,
+html body:not(#_):not(#_) {
+  background-attachment: scroll !important;
+}
+html body #appShell#appShell#appShell:not(#_) {
+  isolation: isolate;
+  background: transparent !important;
+}
+html body #appShell#appShell#appShell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(1100px 520px at 85% -10%, rgba(232, 202, 141, 0.1), transparent 62%),
+    radial-gradient(900px 600px at -10% 40%, rgba(232, 202, 141, 0.06), transparent 60%),
+    radial-gradient(900px 600px at 110% 95%, rgba(232, 202, 141, 0.05), transparent 60%),
+    radial-gradient(circle at 75% 0, #1a2521 0, #060a0b 38%, #030506 100%);
+}
+html body.savour-light #appShell#appShell#appShell::before {
+  background: radial-gradient(1100px 520px at 85% -10%, rgba(232, 202, 141, 0.3), transparent 62%),
+    radial-gradient(900px 600px at -10% 40%, rgba(232, 202, 141, 0.2), transparent 60%),
+    radial-gradient(900px 600px at 110% 95%, rgba(232, 202, 141, 0.22), transparent 60%), #fff;
+}
+@media print {
+  html body #appShell#appShell#appShell::before {
+    display: none;
+  }
+}
+/* Duizenden recepten in de lijst: rijen buiten beeld worden pas opgemaakt als je erheen scrolt. */
+.savour-v27-row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 38px;
+}
+html body #appShell#appShell#appShell:not(#_) :is(.main, .view) {
+  background: transparent !important;
+}

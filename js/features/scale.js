@@ -556,7 +556,18 @@ function openRecipeScale() {
 }
 
 // Alleen de naam van een ingrediënt: "1000 slagroom" wordt "slagroom".
+const ingredientNameMemo = new Map();
 function ingredientNameOf(line) {
+  const raw = String(line || '');
+  let name = ingredientNameMemo.get(raw);
+  if (name === undefined) {
+    if (ingredientNameMemo.size > 50000) ingredientNameMemo.clear();
+    name = computeIngredientName(raw);
+    ingredientNameMemo.set(raw, name);
+  }
+  return name;
+}
+function computeIngredientName(line) {
   // "250 gramos de mantequilla", "100 grammes d'huile", "50 grams of butter": het woordje hoort bij de eenheid.
   const name = parseIngredientAmount(line)
     ?.rest.replace(/^[\s,.:;-]+/, '')

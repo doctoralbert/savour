@@ -991,11 +991,12 @@ function costOverviewHtml() {
     {
       done: priced > 0,
       title: 'Zet je inkoopprijzen erin',
-      text: 'Laad de prijslijst van je leverancier in (Excel, csv of plakken), of vul losse prijzen in van je factuur.',
+      text: 'Laat Savour een pakbon of factuur lezen, laad de prijslijst van je leverancier in, of vul losse prijzen in.',
       count: priced
         ? `<span class="kp-n">${priced}</span> ${esc(t(priced === 1 ? 'product met prijs' : 'producten met prijs'))}`
         : '',
       actions: [
+        ['Pakbon of factuur lezen', 'openDeliveryImport()'],
         ['Prijslijst inladen', 'openCostImport()'],
         ['Losse prijs invullen', 'openCostProductEditor({})']
       ]
@@ -1744,7 +1745,7 @@ function costIngredientsHtml() {
     costData.products.length > 20
       ? `<input class="sv-dialog-input kp-search" id="kpSearch" type="search" autocomplete="off" placeholder="${esc(fcT('Zoek in je prijslijst'))}" value="${esc(costSearch)}" oninput="setCostSearch(this.value)">`
       : '';
-  const list = `<section class="kp-section"><div class="kp-section-head"><h3>${esc(t('Je prijzen'))} <small>${costData.products.length}</small></h3>${search}${edit ? `<div class="kp-head-actions"><button type="button" class="btn btn-sm" onclick="openCostImport()">${esc(t('Prijslijst inladen'))}</button><button type="button" class="btn btn-sm" onclick="openCostProductEditor({})">${esc(t('Product toevoegen'))}</button></div>` : ''}</div>${
+  const list = `<section class="kp-section"><div class="kp-section-head"><h3>${esc(t('Je prijzen'))} <small>${costData.products.length}</small></h3>${search}${edit ? `<div class="kp-head-actions"><button type="button" class="btn btn-sm gold" onclick="openDeliveryImport()">${esc(t('Pakbon of factuur lezen'))}</button><button type="button" class="btn btn-sm" onclick="openCostImport()">${esc(t('Prijslijst inladen'))}</button><button type="button" class="btn btn-sm" onclick="openCostProductEditor({})">${esc(t('Product toevoegen'))}</button></div>` : ''}</div>${
     products.length
       ? `<div class="kp-table kp-products"><div class="kp-thead"><span>${t('Product')}</span><span>${t('Inkoop')}</span><span>${t('Per eenheid')}</span><span>${t('Leverancier')}</span><span>${t('Opbrengst')}</span></div>${products
           .map(cp => {
@@ -2364,6 +2365,8 @@ async function saveCostImportRows(ci, chosen) {
       pack_qty: r.pack.qty,
       pack_unit: r.pack.unit,
       price: Math.round(r.price * 10000) / 10000,
+      // Een pakbon geldt vanaf zijn eigen datum: een oude bon verdringt nooit een nieuwere prijs.
+      valid_from: ci.date || undefined,
       source: 'lijst',
       import_id: importId,
       code: r.code

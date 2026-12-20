@@ -1,11 +1,12 @@
 import { getUserFromRequest } from './_lib/auth.js';
+import { DELIVERY_INSTRUCTION, DELIVERY_FORMAT, crossCheckDelivery } from './_lib/pakbon.js';
 import { rpc, hasServiceRole, insertReturning, select, update, remove } from './_lib/supabase-admin.js';
 
 // Elk AI-resultaat meteen bewaren (tabel ai_import_results), nog vóór de browser het krijgt. Sluit de kok het
 // venster of valt de verbinding weg, dan biedt Savour de recepten de volgende keer weer aan: wat ons geld
 // kost, gaat nooit meer verloren (supabase/2026-11-11-import-nooit-kwijt.sql). Lukt bewaren niet, dan krijgt
 // de kok het resultaat gewoon; we loggen het wel.
-async function keepAiResult({ userId, uploadId, filename, kind, model, recipes }) {
+async function keepAiResult({ userId, uploadId, filename, kind, model, recipes, delivery }) {
   try {
     const validUpload = /^[0-9a-f-]{36}$/i.test(String(uploadId || '')) ? uploadId : null;
     const [row] = await insertReturning('ai_import_results', [
@@ -16,7 +17,8 @@ async function keepAiResult({ userId, uploadId, filename, kind, model, recipes }
         kind,
         model: String(model || ''),
         recipes: Array.isArray(recipes) ? recipes : [],
-        recipe_count: Array.isArray(recipes) ? recipes.length : 0
+        recipe_count: Array.isArray(recipes) && !delivery ? recipes.length : 0,
+        ...(delivery ? { handled_at: new Date().toISOString() } : {})
       }
     ]);
     return row?.id || null;
@@ -85,14 +87,16 @@ async function claimResult({ userId, key, uploadId, filename, kind }) {
   }
 }
 
-async function finishResult(id, { model, recipes }) {
+// Een pakbon is geen recept: meteen afgehandeld, zodat Savour hem later niet als recept aanbiedt.
+async function finishResult(id, { model, recipes, delivery }) {
   try {
     const list = Array.isArray(recipes) ? recipes : [];
     await update('ai_import_results', `id=eq.${id}`, {
       status: 'klaar',
       model: String(model || ''),
       recipes: list,
-      recipe_count: list.length
+      recipe_count: delivery ? 0 : list.length,
+      ...(delivery ? { handled_at: new Date().toISOString() } : {})
     });
     return true;
   } catch (error) {
@@ -252,6 +256,8 @@ export default async function handler(req, res) {
     const sourceLanguage = { en: 'Engels', de: 'Duits', es: 'Spaans', fr: 'Frans' }[language] || 'Nederlands';
     const hasImage = typeof image === 'string' && image.startsWith('data:image/');
     const hasText = typeof text === 'string' && text.trim().length > 0;
+    // Pakbon of factuur voor de foodcost: andere opdracht, zelfde controle op Pro, limiet en bewaren.
+    const isDelivery = req.body?.mode === 'pakbon';
     if (!hasImage && !hasText) return res.status(400).json({ error: 'Geen receptbron ontvangen.' });
     if (hasImage && image.length > 12_000_000)
       return res.status(413).json({ error: 'De foto is te groot. Gebruik een kleinere foto.' });
@@ -417,7 +423,7 @@ ${categoryInstruction}
 ${await aiLessonsText()}
 De output wordt direct door Savour gebruikt voor controle vóór opslaan. Bronbestand: ${filename || 'receptbron'}.`;
 
-    const content = [{ type: 'input_text', text: instruction }];
+    const content = [{ type: 'input_text', text: isDelivery ? DELIVERY_INSTRUCTION : instruction }];
     if (hasText) content.push({ type: 'input_text', text: `\nBRONTEKST:\n${text}` });
     // Hoge resolutie: handschrift op een foto leest de AI dan veel beter.
     if (hasImage) content.push({ type: 'input_image', image_url: image, detail: 'high' });
@@ -425,48 +431,50 @@ De output wordt direct door Savour gebruikt voor controle vóór opslaan. Bronbe
     const payload = {
       input: [{ role: 'user', content }],
       text: {
-        format: {
-          type: 'json_schema',
-          name: 'recipe_import',
-          strict: true,
-          schema: {
-            type: 'object',
-            additionalProperties: false,
-            properties: {
-              recipes: {
-                type: 'array',
-                items: {
-                  type: 'object',
-                  additionalProperties: false,
-                  properties: {
-                    // Eerst letterlijk overschrijven, dan pas indelen: de AI leest dan veel trouwer.
-                    transcription: { type: 'array', items: { type: 'string' } },
-                    title: { type: 'string' },
-                    yield: { type: 'string' },
-                    ingredients: { type: 'array', items: { type: 'string' } },
-                    steps: { type: 'array', items: { type: 'string' } },
-                    category: { type: 'string' },
-                    needs_review: { type: 'boolean' },
-                    unclear: { type: 'array', items: { type: 'string' } },
-                    incomplete: { type: 'boolean' }
-                  },
-                  required: [
-                    'transcription',
-                    'title',
-                    'yield',
-                    'ingredients',
-                    'steps',
-                    'category',
-                    'needs_review',
-                    'unclear',
-                    'incomplete'
-                  ]
-                }
+        format: isDelivery
+          ? DELIVERY_FORMAT
+          : {
+              type: 'json_schema',
+              name: 'recipe_import',
+              strict: true,
+              schema: {
+                type: 'object',
+                additionalProperties: false,
+                properties: {
+                  recipes: {
+                    type: 'array',
+                    items: {
+                      type: 'object',
+                      additionalProperties: false,
+                      properties: {
+                        // Eerst letterlijk overschrijven, dan pas indelen: de AI leest dan veel trouwer.
+                        transcription: { type: 'array', items: { type: 'string' } },
+                        title: { type: 'string' },
+                        yield: { type: 'string' },
+                        ingredients: { type: 'array', items: { type: 'string' } },
+                        steps: { type: 'array', items: { type: 'string' } },
+                        category: { type: 'string' },
+                        needs_review: { type: 'boolean' },
+                        unclear: { type: 'array', items: { type: 'string' } },
+                        incomplete: { type: 'boolean' }
+                      },
+                      required: [
+                        'transcription',
+                        'title',
+                        'yield',
+                        'ingredients',
+                        'steps',
+                        'category',
+                        'needs_review',
+                        'unclear',
+                        'incomplete'
+                      ]
+                    }
+                  }
+                },
+                required: ['recipes']
               }
-            },
-            required: ['recipes']
-          }
-        }
+            }
       }
     };
 
@@ -527,10 +535,12 @@ De output wordt direct door Savour gebruikt voor controle vóór opslaan. Bronbe
       await dropResult(resultId);
       return res.status(main.status || 500).json({ error: main.error });
     }
-    const parsed = main.parsed;
+    // Een bon gaat als één "recept" door dezelfde weg (bewaren, opnieuw ophalen); de browser weet dat het een bon is.
+    const parsed = isDelivery ? { recipes: [main.parsed] } : main.parsed;
     // Tekst wordt één keer gelezen; bij een foto vergelijkt de controlelezing de getallen.
     const check = hasImage ? second : null;
-    if (check?.parsed) crossCheckNumbers(parsed, check.parsed);
+    if (check?.parsed && isDelivery) crossCheckDelivery(main.parsed, check.parsed);
+    else if (check?.parsed) crossCheckNumbers(parsed, check.parsed);
     // Pas tellen als de AI echt iets heeft opgeleverd.
     // Al gereserveerd? Dan staat hij al op de teller; anders (oude manier) nu pas tellen.
     let used = reservation ?? allowance.used + 1;
@@ -544,7 +554,10 @@ De output wordt direct door Savour gebruikt voor controle vóór opslaan. Bronbe
     }
     reservation = null;
     // Bewaren vóór de browser het krijgt: valt de verbinding nu weg, dan is het resultaat er toch.
-    if (!resultId || !(await finishResult(resultId, { model: main.model, recipes: parsed?.recipes })))
+    if (
+      !resultId ||
+      !(await finishResult(resultId, { model: main.model, recipes: parsed?.recipes, delivery: isDelivery }))
+    )
       resultId =
         (await keepAiResult({
           userId: user.id,
@@ -552,7 +565,8 @@ De output wordt direct door Savour gebruikt voor controle vóór opslaan. Bronbe
           filename,
           kind: hasImage ? 'foto' : 'tekst',
           model: main.model,
-          recipes: parsed?.recipes
+          recipes: parsed?.recipes,
+          delivery: isDelivery
         })) || resultId;
     // Het gebruikte model gaat mee, zodat de chef (en wij) zien waarmee de foto is gelezen.
     return res.status(200).json({
