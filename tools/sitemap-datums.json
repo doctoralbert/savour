@@ -1,31 +1,31 @@
 {
  "https://savour.page/": {
-  "hash": "a6b689afcba24b5e",
-  "date": "2026-12-17"
+  "hash": "080967b18feaaa5c",
+  "date": "2026-12-20"
  },
  "https://savour.page/en": {
-  "hash": "f69d63dadd3d229a",
-  "date": "2026-12-17"
+  "hash": "9b9a2f85c6a12a11",
+  "date": "2026-12-20"
  },
  "https://savour.page/de": {
-  "hash": "b68a2864a087ffc3",
-  "date": "2026-12-17"
+  "hash": "80df07421087c3cb",
+  "date": "2026-12-20"
  },
  "https://savour.page/es": {
-  "hash": "b8fb44f438209157",
-  "date": "2026-12-17"
+  "hash": "7838e61dbd41febb",
+  "date": "2026-12-20"
  },
  "https://savour.page/fr": {
-  "hash": "e56097becbadd2df",
-  "date": "2026-12-17"
+  "hash": "8331b1261ab8f53e",
+  "date": "2026-12-20"
  },
  "https://savour.page/recepten-digitaliseren": {
   "hash": "ae90846550b43cac",
   "date": "2026-11-22"
  },
  "https://savour.page/recepten-organiseren": {
-  "hash": "92e039ca551ec61b",
-  "date": "2026-11-23"
+  "hash": "675a1923503aec57",
+  "date": "2026-12-20"
  },
  "https://savour.page/recepten-delen": {
   "hash": "d6a6b54374e0fe66",
@@ -52,8 +52,8 @@
   "date": "2026-11-22"
  },
  "https://savour.page/voor-koks": {
-  "hash": "aaed296287df672a",
-  "date": "2026-12-05"
+  "hash": "187af92b49e1374b",
+  "date": "2026-12-20"
  },
  "https://savour.page/voor-keukenbrigades": {
   "hash": "31423ee7d4cc5f96",
@@ -172,8 +172,8 @@
   "date": "2026-11-22"
  },
  "https://savour.page/en/organise-recipes": {
-  "hash": "0e4099292c196427",
-  "date": "2026-11-23"
+  "hash": "92e72651bd69aa46",
+  "date": "2026-12-20"
  },
  "https://savour.page/en/share-recipes": {
   "hash": "63b6cd71535a8d4f",
@@ -200,8 +200,8 @@
   "date": "2026-11-22"
  },
  "https://savour.page/en/for-chefs": {
-  "hash": "a8be418f79f2ae7b",
-  "date": "2026-12-05"
+  "hash": "3179a84c48dc9414",
+  "date": "2026-12-20"
  },
  "https://savour.page/en/for-kitchen-brigades": {
   "hash": "efacff9fb520cec2",
@@ -320,8 +320,8 @@
   "date": "2026-11-22"
  },
  "https://savour.page/de/rezepte-organisieren": {
-  "hash": "4d3dc4a7c88397fc",
-  "date": "2026-11-23"
+  "hash": "a9ac086d183fadb5",
+  "date": "2026-12-20"
  },
  "https://savour.page/de/rezepte-teilen": {
   "hash": "776a2f764bd14991",
@@ -348,8 +348,8 @@
   "date": "2026-11-22"
  },
  "https://savour.page/de/fuer-koeche": {
-  "hash": "68b6dad277cee566",
-  "date": "2026-12-05"
+  "hash": "7f49c1c45857de2c",
+  "date": "2026-12-20"
  },
  "https://savour.page/de/fuer-kuechenbrigaden": {
   "hash": "ca7f8fb07b4846e2",
@@ -396,8 +396,8 @@
   "date": "2026-12-06"
  },
  "https://savour.page/de/blog/rezeptverwaltung-gastronomie": {
-  "hash": "167921f91dad7a94",
-  "date": "2026-12-06"
+  "hash": "65ae10c7be909576",
+  "date": "2026-12-20"
  },
  "https://savour.page/de/blog/gemeinsames-rezeptbuch-kuechenteam": {
   "hash": "97644c84a2832295",
@@ -468,8 +468,8 @@
   "date": "2026-11-22"
  },
  "https://savour.page/es/organizar-recetas": {
-  "hash": "8ddcaaf9b066f052",
-  "date": "2026-11-23"
+  "hash": "ddd9b19902989744",
+  "date": "2026-12-20"
  },
  "https://savour.page/es/compartir-recetas": {
   "hash": "2c6f3dc3ac9d7f2f",
@@ -496,8 +496,8 @@
   "date": "2026-11-22"
  },
  "https://savour.page/es/para-cocineros": {
-  "hash": "a3a3dd5b82c75920",
-  "date": "2026-12-05"
+  "hash": "72bcaf1d96fa7373",
+  "date": "2026-12-20"
  },
  "https://savour.page/es/para-brigadas-de-cocina": {
   "hash": "5413b082b1074efb",
@@ -616,8 +616,8 @@
   "date": "2026-11-22"
  },
  "https://savour.page/fr/organiser-recettes": {
-  "hash": "7660600db54d9075",
-  "date": "2026-11-23"
+  "hash": "650f8c07fa1a719f",
+  "date": "2026-12-20"
  },
  "https://savour.page/fr/partager-recettes": {
   "hash": "221159472139650f",
@@ -644,8 +644,8 @@
   "date": "2026-11-22"
  },
  "https://savour.page/fr/pour-cuisiniers": {
-  "hash": "3a837f7e5cd2def5",
-  "date": "2026-12-05"
+  "hash": "533f2643fe412856",
+  "date": "2026-12-20"
  },
  "https://savour.page/fr/pour-brigades": {
   "hash": "f93b8f67c579034f",
@@ -760,24 +760,24 @@
   "date": "2026-12-14"
  },
  "https://savour.page/blog/savour-paprika-meez-galley-vergelijken": {
-  "hash": "6720dbdb7f042d8d",
-  "date": "2026-12-06"
+  "hash": "5eacf8dee629fa8a",
+  "date": "2026-12-20"
  },
  "https://savour.page/en/blog/savour-vs-paprika-meez-galley": {
-  "hash": "9cf39435319a7458",
-  "date": "2026-12-06"
+  "hash": "6396d59f8bdc9e21",
+  "date": "2026-12-20"
  },
  "https://savour.page/de/blog/savour-paprika-meez-galley-vergleich": {
-  "hash": "57854e17071aa021",
-  "date": "2026-12-06"
+  "hash": "8b04a8cf6b16f884",
+  "date": "2026-12-20"
  },
  "https://savour.page/es/blog/savour-paprika-meez-galley-comparativa": {
-  "hash": "a3df710cf7fa6423",
-  "date": "2026-12-06"
+  "hash": "7af9ceafed7ac523",
+  "date": "2026-12-20"
  },
  "https://savour.page/fr/blog/savour-paprika-meez-galley-comparatif": {
-  "hash": "837da8a06b7f6490",
-  "date": "2026-12-06"
+  "hash": "c5b578db05c85c9e",
+  "date": "2026-12-20"
  },
  "https://savour.page/handleiding": {
   "hash": "533ebe38a2afe42b",
@@ -812,8 +812,8 @@
   "date": "2026-12-08"
  },
  "https://savour.page/release-notes": {
-  "hash": "ee675a891734f327",
-  "date": "2026-11-22"
+  "hash": "7af25fc20df84133",
+  "date": "2026-12-20"
  },
  "https://savour.page/en/user-guide": {
   "hash": "a5fe25df9bf1ef4e",
@@ -848,8 +848,8 @@
   "date": "2026-12-08"
  },
  "https://savour.page/en/release-notes": {
-  "hash": "a08ff2a5871e7974",
-  "date": "2026-11-22"
+  "hash": "27932a959dff10b0",
+  "date": "2026-12-20"
  },
  "https://savour.page/handleiding-aan-de-slag": {
   "hash": "0fa70fc98d7a78e4",
@@ -1400,24 +1400,24 @@
   "date": "2026-11-20"
  },
  "https://savour.page/blog/mep-lijsten-in-savour": {
-  "hash": "66d6adf5643481e4",
-  "date": "2026-12-06"
+  "hash": "62f10c05021cc151",
+  "date": "2026-12-20"
  },
  "https://savour.page/en/blog/prep-lists-in-savour": {
-  "hash": "9c69abe5e6225c45",
-  "date": "2026-12-06"
+  "hash": "ad5985d1675c603d",
+  "date": "2026-12-20"
  },
  "https://savour.page/de/blog/mep-listen-in-savour": {
-  "hash": "51427655d9cc4cdd",
-  "date": "2026-12-06"
+  "hash": "4f6b24219bc0a63f",
+  "date": "2026-12-20"
  },
  "https://savour.page/es/blog/listas-mep-en-savour": {
-  "hash": "6b916daef419d3e1",
-  "date": "2026-12-06"
+  "hash": "b0b5aeeb25884221",
+  "date": "2026-12-20"
  },
  "https://savour.page/fr/blog/listes-mep-dans-savour": {
-  "hash": "d3e091fa5795f5fe",
-  "date": "2026-12-06"
+  "hash": "d4b8dab2e32ccad3",
+  "date": "2026-12-20"
  },
  "https://savour.page/voor-bartenders": {
   "hash": "aec6ec52a65d84c9",
@@ -1472,8 +1472,8 @@
   "date": "2026-12-16"
  },
  "https://savour.page/blog/savour-voor-cateraars": {
-  "hash": "f2fa3d36a4808445",
-  "date": "2026-12-08"
+  "hash": "b72e296385a7b07a",
+  "date": "2026-12-20"
  },
  "https://savour.page/blog/savour-voor-patissiers-en-banketbakkers": {
   "hash": "b6139acd67fdb81f",
@@ -1492,8 +1492,8 @@
   "date": "2026-12-16"
  },
  "https://savour.page/en/blog/savour-for-caterers": {
-  "hash": "4f5a5847000895e3",
-  "date": "2026-12-08"
+  "hash": "df2fca8ad1a67035",
+  "date": "2026-12-20"
  },
  "https://savour.page/en/blog/savour-for-pastry-chefs-and-bakers": {
   "hash": "2d37ca2f7a65b5e7",
@@ -1512,8 +1512,8 @@
   "date": "2026-12-16"
  },
  "https://savour.page/de/blog/savour-fuer-caterer": {
-  "hash": "8d237a37aa3bc484",
-  "date": "2026-12-08"
+  "hash": "5087452a9c4ddaac",
+  "date": "2026-12-20"
  },
  "https://savour.page/de/blog/savour-fuer-patissiers-und-konditoren": {
   "hash": "eec886fa780af5c4",
@@ -1532,8 +1532,8 @@
   "date": "2026-12-16"
  },
  "https://savour.page/es/blog/savour-para-catering": {
-  "hash": "66231d3a292676bb",
-  "date": "2026-12-08"
+  "hash": "171f3cfcb400ab58",
+  "date": "2026-12-20"
  },
  "https://savour.page/es/blog/savour-para-pasteleros-y-reposteros": {
   "hash": "aac4e0681130f5a5",
@@ -1552,8 +1552,8 @@
   "date": "2026-12-16"
  },
  "https://savour.page/fr/blog/savour-pour-traiteurs": {
-  "hash": "85d0bebd8bcac8d9",
-  "date": "2026-12-07"
+  "hash": "28d77d6f557b8609",
+  "date": "2026-12-20"
  },
  "https://savour.page/fr/blog/savour-pour-patissiers-et-boulangers": {
   "hash": "84e3746a1ee30605",
@@ -1644,44 +1644,44 @@
   "date": "2026-12-06"
  },
  "https://savour.page/blog/werkvloer-accounts": {
-  "hash": "2f8bb6e4e91df38a",
-  "date": "2026-12-13"
+  "hash": "4d4d597c95c2b04e",
+  "date": "2026-12-20"
  },
  "https://savour.page/en/blog/shop-floor-accounts": {
-  "hash": "c254943175701661",
-  "date": "2026-12-13"
+  "hash": "faece659418799de",
+  "date": "2026-12-20"
  },
  "https://savour.page/de/blog/mitarbeiterkonten": {
-  "hash": "c85ff740ee3476e0",
-  "date": "2026-12-13"
+  "hash": "190446c4ca592a57",
+  "date": "2026-12-20"
  },
  "https://savour.page/es/blog/cuentas-de-personal": {
-  "hash": "c5f8c808d9875ac4",
-  "date": "2026-12-13"
+  "hash": "0e278abd7b1eb5d0",
+  "date": "2026-12-20"
  },
  "https://savour.page/fr/blog/comptes-du-personnel": {
-  "hash": "ebc228e8aca66d01",
-  "date": "2026-12-13"
+  "hash": "65fdf70a775e3941",
+  "date": "2026-12-20"
  },
  "https://savour.page/werkvloer-accounts": {
-  "hash": "8255ac4465054342",
-  "date": "2026-12-08"
+  "hash": "6fec952e70304214",
+  "date": "2026-12-20"
  },
  "https://savour.page/en/shop-floor-accounts": {
-  "hash": "c0d8c8b04fe5ea7b",
-  "date": "2026-12-08"
+  "hash": "9e2531c1d0dfb3bd",
+  "date": "2026-12-20"
  },
  "https://savour.page/de/mitarbeiterkonten": {
-  "hash": "ba1d917fd622e458",
-  "date": "2026-12-08"
+  "hash": "f731dc7d529c089f",
+  "date": "2026-12-20"
  },
  "https://savour.page/es/cuentas-de-personal": {
-  "hash": "6ccc3d3f84da13a5",
-  "date": "2026-12-08"
+  "hash": "6d3e74d67fed0db8",
+  "date": "2026-12-20"
  },
  "https://savour.page/fr/comptes-du-personnel": {
-  "hash": "2472c01f81906441",
-  "date": "2026-12-08"
+  "hash": "8d75116ff0099afb",
+  "date": "2026-12-20"
  },
  "https://savour.page/blog/rondleiding-door-savour": {
   "hash": "f0921c01ad37905d",
