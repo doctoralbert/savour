@@ -78,7 +78,7 @@ roze garnalen, roze garnaal = 18.5
 surimi = 6.3
 
 # Schelpdieren en inktvis
-coquille, coquilles, coquille st. jacques, st. jakobsschelp, st. jakobsschelpen, sint-jakobsschelp, sint-jakobsschelpen, sint jakobsschelp, sint jakobsschelpen, coquille st jacques = 62.5 w18
+coquille, coquilles, coquille st. jacques, st. jakobsschelp, st. jakobsschelpen, sint-jakobsschelp, sint-jakobsschelpen, sint jakobsschelp, sint jakobsschelpen, coquille st jacques = 50 w18
 oester, oesters = 1.05 st
 mossel, mosselen = 6.5
 bouchotmosselen, bouchot mosselen = 8
