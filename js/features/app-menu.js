@@ -40,7 +40,6 @@ function appMenuData() {
         'import',
         'detail',
         'editor',
-        'products',
         'folders',
         'folderManage',
         'folderDetail'
@@ -49,7 +48,6 @@ function appMenuData() {
         item("go('recipes')", t('Alle recepten'), count(recipes.length), active === 'recipes', 'book'),
         item("go('favorites')", t('Favorieten'), count(favorites.length), active === 'favorites', 'star'),
         item("go('categories')", t('Categorieën'), '', active === 'categories', 'tag'),
-        item("go('products')", t('Allergenen'), t('De 14 allergenen bij elk recept.'), active === 'products', 'leaf'),
         item("go('import')", t('Recept toevoegen'), '', active === 'import', 'plus')
       ],
       // Mappen horen bij de recepten: in hetzelfde menu, als tweede rij.
@@ -117,7 +115,7 @@ function appMenuWork(active, item, floor = false) {
     {
       id: 'menus',
       title: full ? t('Menu’s') : t('Foodcost en mep'),
-      on: ['menus', 'foodcost', 'mep'].includes(active),
+      on: ['menus', 'foodcost', 'mep', 'products'].includes(active),
       items: [
         ...(full
           ? [
@@ -137,6 +135,8 @@ function appMenuWork(active, item, floor = false) {
           active === 'foodcost',
           'chart'
         ),
+        // Allergenen (2026-12-21): bij de menu's, want daar maak je ook de allergenenkaart voor de bediening.
+        item("go('products')", t('Allergenen'), t('De 14 allergenen bij elk recept.'), active === 'products', 'leaf'),
         item("appMenuGo('mep')", t('Mep-lijsten'), t('Wat er vandaag klaar moet staan.'), active === 'mep', 'list')
       ]
     }
@@ -346,11 +346,11 @@ function renderBottomNav() {
   const inFolders = ['folders', 'folderDetail', 'folderManage'].includes(active);
   const btn = (action, ico, label, on = false, cls = '') =>
     `<button type="button" class="${[cls, on ? 'is-active' : ''].join(' ').trim()}" onclick="${action}"${on ? ' aria-current="page"' : ''}>${icon(ico, { size: 22 })}<small>${esc(label)}</small></button>`;
-  const recipesOn = ['recipes', 'favorites', 'categories', 'detail', 'products'].includes(active);
+  const recipesOn = ['recipes', 'favorites', 'categories', 'detail'].includes(active);
   const items = [
     btn("go('recipes')", 'book', t('Recepten'), recipesOn),
     !floor && foodcostTestOn()
-      ? btn("appMenuGo('menus')", 'utensils', t('Menu’s'), ['menus', 'foodcost', 'mep'].includes(active))
+      ? btn("appMenuGo('menus')", 'utensils', t('Menu’s'), ['menus', 'foodcost', 'mep', 'products'].includes(active))
       : btn(floor ? "go('folders')" : 'openFolderChooser()', 'folder', t('Mappen'), inFolders),
     floor
       ? btn(`openShared('${escJs(floor.id)}')`, 'users', t('Keukenteams'), active === 'shared')
