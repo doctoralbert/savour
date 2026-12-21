@@ -87,6 +87,7 @@ async function loadFoodcost(uid) {
   if (demoMode) {
     next.lang = currentLanguage;
     fillDemoFoodcost(next);
+    await demoIndications(next);
     costData = next;
     return;
   }
@@ -163,8 +164,21 @@ function costIndicationsFor(key, cp, scope) {
   const allergen = costAllergenProduct(key, scope);
   if (allergen) keys.push(...[allergen.name, ...allergen.aliases].map(n => productKey(n)));
   for (const k of keys) if (costData.indications.has(k)) return costData.indications.get(k);
+  // Laatste kans: zonder een woord over rijpheid of snit ervoor of erachter ("rijpe trostomaten" → trostomaten,
+  // "zalmfilet met vel" → zalmfilet). Dat verandert niet welk product het is, alleen hoe het erbij ligt.
+  const bare = fcLooseIndicationKey(key);
+  if (bare && bare !== key && costData.indications.has(bare)) return costData.indications.get(bare);
   return [];
 }
+function fcLooseIndicationKey(key) {
+  return String(key || '')
+    .replace(FC_INDICATION_LOOSE_START, '')
+    .replace(FC_INDICATION_LOOSE_END, '')
+    .trim();
+}
+const FC_INDICATION_LOOSE_START =
+  /^(?:(?:rijpe?|oude?|grove?|grof|verse?|koude?|zachte?|harde?|hele?|kleine?|grote?)\s+)+/;
+const FC_INDICATION_LOOSE_END = /\s+(?:met|zonder) (?:vel|huid|graat|graten|bot)$/;
 
 // ---- Opzoeken ----
 
@@ -860,15 +874,30 @@ const DEMO_DISHES = [
 // Prijzen voor de losse ingrediënten van de demogerechten (per kg, opbrengst na schoonmaken).
 const DEMO_DISH_PRODUCTS = { cod: [22, 95], duck: [19, 100] };
 
-// Savour-indicaties in de demo: richtprijzen (tools/richtprijzen.mjs), zodat je ziet hoe het werkt bij ingrediënten zonder eigen
-// prijs. [recept, regelnummer, eenheid, prijs per eenheid]. De sleutel komt uit de regel (elke taal).
-const DEMO_INDICATIONS = [
-  ['gazpacho', 6, 'ml', 0.0072],
-  ['brioche', 0, 'g', 0.0015],
-  ['brioche', 3, 'g', 0.0064],
-  ['bloemkool', 0, 'stuk', 2.5],
-  ['gravlax', 0, 'g', 0.018]
-];
+// Savour-indicaties in de demo: de hele lijst met richtprijzen (js/data/richtprijzen.json, uit tools/richtprijzen.mjs),
+// net als bij een echt account. De lijst heeft Nederlandse namen; in een andere taal krijgt elke regel van een
+// demorecept de prijzen van dezelfde regel in het Nederlands.
+async function demoIndications(d) {
+  const list = await fetch('/js/data/richtprijzen.json')
+    .then(r => (r.ok ? r.json() : []))
+    .catch(() => []);
+  const newest = new Date().toISOString().slice(0, 10);
+  const rows = list.map(([key, unit, per_unit]) => ({ key, unit, per_unit, kitchens: 0, newest }));
+  if (currentLanguage !== 'nl' && typeof DEMO_RECIPES !== 'undefined') {
+    const byKey = new Map();
+    for (const r of rows) byKey.set(r.key, [...(byKey.get(r.key) || []), r]);
+    for (const x of DEMO_RECIPES) {
+      const own = x[currentLanguage]?.ingredients || [];
+      (x.nl?.ingredients || []).forEach((nl, i) => {
+        const k = own[i] && ingredientKey(own[i]);
+        const nk = ingredientKey(nl);
+        const found = byKey.get(nk) || byKey.get(fcLooseIndicationKey(nk));
+        if (k && found) rows.push(...found.map(r => ({ ...r, key: k })));
+      });
+    }
+  }
+  costSetIndications(d, rows);
+}
 
 function fillDemoFoodcost(d) {
   d.suppliers = [{ id: 'demo-s-0', name: 'Groothandel', discount_pct: 4, note: '' }];
@@ -971,17 +1000,7 @@ function fillDemoFoodcost(d) {
     archived: false
   }));
   d.indicationsReady = true;
-  costSetIndications(
-    d,
-    DEMO_INDICATIONS.map(([k, i, unit, per_unit]) => ({
-      key: ingredientKey(line(k, i)),
-      unit,
-      per_unit,
-      kitchens: 0,
-      newest: new Date().toISOString().slice(0, 10)
-    }))
-  );
-  d.settings = { ...d.settings, share_prices: false, use_indications: true };
+  d.settings = { ...d.settings, share_prices: false, use_indications: true, seasoning_cost: 0.02 };
   d.menus = [
     { id: 'demo-m-0', name: 'Kaart (voorbeeld)', kind: 'kaart', price: null, period: '', archived: false },
     {
