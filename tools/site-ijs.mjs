@@ -5,7 +5,7 @@
 // - omrekenen met de knoppen of een eigen factor (js/features/scale.js); basisrecepten koppelen;
 // - importeren uit Excel, Word, PDF of foto via de Savour-lezer; de kok kijkt alles na vóór het opslaan;
 // - keukenteam met Sous-chef, Kok of Werkvloer; medewerker met alleen een inlognaam (api/team-invite.js);
-// - MEP-lijsten maken met Pro, afvinken voor iedereen; allergenen met Pro.
+// - mep-lijsten maken met Pro, afvinken voor iedereen; allergenen met Pro.
 // Savour rekent geen PAC, POD of balans uit: dat staat eerlijk in de vragen.
 // Foto's: assets/keuken/ijs-hero.jpg, ijs-vitrine.jpg en ijs-mix.jpg (Gemini, prompts in docs/beelden-gemini.md).
 
@@ -18,7 +18,7 @@ export const IJS_AUDIENCE = {
     short:
       'Van basismix tot vitrine: al je smaken op één plek, makkelijk te vermenigvuldigen en je hele zaak met dezelfde recepten.',
     title: 'Receptenapp voor ijsmakers en ijssalons | Savour',
-    desc: 'Savour voor ijsmakers en ijssalons: basismixen, roomijs, gelato, sorbetto en semifreddo op één plek, recepten met dezelfde opbrengst die je met één tik vermenigvuldigt, allergenen per smaak en een MEP-lijst van pasteur tot vitrine.',
+    desc: 'Savour voor ijsmakers en ijssalons: basismixen, roomijs, gelato, sorbetto en semifreddo op één plek, recepten met dezelfde opbrengst die je met één tik vermenigvuldigt, allergenen per smaak en een mep-lijst van pasteur tot vitrine.',
     h1: 'Voor ijsmakers',
     lead: 'Een ijsmix is een balans van suikers, vet, eiwit en droge stof, met de juiste stabilisator en emulgator. Savour bewaart elk recept precies zoals je het schreef, van de basis tot de variegato, en rekent het om naar de batch die je vandaag draait.',
     sections: [
@@ -31,8 +31,8 @@ export const IJS_AUDIENCE = {
         'Zet al je recepten op dezelfde opbrengst, dan vermenigvuldig je ze in Savour met één tik: twee keer, drie keer of met een eigen factor voor wat er vandaag in de batchfreezer moet. Alle grammen rekenen mee, ook de dextrose, de invertsuiker en de stabilisator waar het om een paar gram gaat. Het originele recept blijft altijd staan.'
       ],
       [
-        'Van pasteur tot vitrine in je MEP-lijst',
-        'Pasteuriseren, laten rijpen, draaien, afvullen in bakken, harden in de schokvriezer en de vitrine aanvullen: zet het in een MEP-lijst en je team vinkt af, live op elke telefoon. Zo ziet de volgende ploeg meteen welke mix nog rijpt en welke smaken op moeten. MEP-lijsten maak je met Savour Pro; afvinken kan iedereen.'
+        'Van pasteur tot vitrine in je mep-lijst',
+        'Pasteuriseren, laten rijpen, draaien, afvullen in bakken, harden in de schokvriezer en de vitrine aanvullen: zet het in een mep-lijst en je team vinkt af, live op elke telefoon. Zo ziet de volgende ploeg meteen welke mix nog rijpt en welke smaken op moeten. Mep-lijsten maak je met Savour Pro; afvinken kan iedereen.'
       ],
       [
         'Je recepten importeren',

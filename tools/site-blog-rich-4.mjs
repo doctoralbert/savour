@@ -181,14 +181,14 @@ export const RICH_4 = {
   'en/blog/roadmap': {
     nl: {
       brief: [
-        "Net live: allergenen die Savour zelf invult, MEP-lijsten en de community.",
+        "Net live: allergenen die Savour zelf invult, mep-lijsten en de community.",
         "Bovenaan staat nu de foodcost calculator, daarna menu engineering en de geschiedenis van elk recept.",
         "We bouwen wat in de keuken tijd scheelt. Deel je idee in de community of mail contact@savour.page."
       ],
       extra: {
         0: [
-          { check: ["Recepten importeren uit Word, PDF, tekst, webpagina’s en foto’s","Allergenen per recept, door Savour ingevuld (Pro)","MEP-lijsten per post, live afvinken en printen","Keukenteams met drie rollen","Omrekenen en de kookmodus","Printen, met je eigen logo (Pro)","Offline je recepten openen","De community","De import service: wij laden je map in"], title: "Wat er al is" },
-          { see: ["MEP-lijsten in Savour", '@post:en/blog/prep-lists-in-savour', "Wat er kan met MEP-lijsten, van afvinken tot printen."] }
+          { check: ["Recepten importeren uit Word, PDF, tekst, webpagina’s en foto’s","Allergenen per recept, door Savour ingevuld (Pro)","Mep-lijsten per post, live afvinken en printen","Keukenteams met drie rollen","Omrekenen en de kookmodus","Printen, met je eigen logo (Pro)","Offline je recepten openen","De community","De import service: wij laden je map in"], title: "Wat er al is" },
+          { see: ["Mep-lijsten in Savour", '@post:en/blog/prep-lists-in-savour', "Wat er kan met mep-lijsten, van afvinken tot printen."] }
         ],
         1: [{ see: ["Binnenkort: de foodcost calculator", '@post:en/blog/food-cost-calculator', "Wat de foodcost calculator gaat doen."] }]
       }

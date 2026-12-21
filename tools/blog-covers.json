@@ -1,4 +1,8 @@
 {
+  "foodcost-zonder-prijzen-invullen": {
+    "photo": "assets/keuken/page-foodcost.jpg",
+    "pos": "center 45%"
+  },
   "hoeveel-weegt-een-ei-zonder-schaal": {
     "photo": "assets/keuken/page-opschalen.jpg",
     "pos": "center 55%"
@@ -61,10 +65,6 @@
   },
   "ai-in-de-horeca": {
     "photo": "assets/keuken/blog-ai-horeca.jpg",
-    "pos": "75% 55%"
-  },
-  "foodcost-calculator": {
-    "photo": "assets/keuken/blog-foodcost-calculator.jpg",
     "pos": "75% 55%"
   },
   "kosten-en-marges-restaurant": {
@@ -137,10 +137,6 @@
   },
   "recepten-delen-met-je-team": {
     "photo": "assets/keuken/blog-recepten-delen.jpg",
-    "pos": "75% 55%"
-  },
-  "roadmap": {
-    "photo": "assets/keuken/blog-roadmap.jpg",
     "pos": "75% 55%"
   },
   "nieuwe-kok-inwerken": {

@@ -174,7 +174,7 @@ function loadDemoCentralList() {
 function refreshDemoLanguage() {
   if (!demoMode) return;
   loadDemoData();
-  // De demo-MEP-lijsten opnieuw, in de nieuwe taal (js/features/mep.js, mepSeedDemo).
+  // De demo-mep-lijsten opnieuw, in de nieuwe taal (js/features/mep.js, mepSeedDemo).
   mepResetState();
   refreshSidebar();
   const active = document.querySelector('#appShell .view.active')?.id || 'recipes';

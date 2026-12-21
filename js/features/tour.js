@@ -41,19 +41,19 @@ const TOURS = {
         text: 'Tik op een recept om het te openen: kookmodus, omrekenen, printen en delen. Met het sterretje zet je het bij je favorieten.'
       },
       {
-        el: ['#appNav > .app-nav-item:nth-child(2) > .app-nav-btn', '#mobileMenuBtn'],
+        el: ['#appNav > [data-nav-group="recipes"] > .app-nav-btn', '#mobileMenuBtn'],
         title: 'Mappen',
-        text: 'Orden recepten in mappen per partie, menu of seizoen. Een recept kan in meer mappen staan.'
+        text: 'Onder Recepten staan ook je mappen: orden recepten per partie, menu of seizoen. Een recept kan in meer mappen staan.'
       },
       {
-        el: ['#appNav > .app-nav-item:nth-child(3) > .app-nav-btn', '#mobileMenuBtn'],
+        el: ['#appNav > [data-nav-group="menus"] > .app-nav-btn', '#mobileMenuBtn'],
+        title: 'Van recept naar menu',
+        text: 'Onder deze knop staan je menu’s, de foodcost van je gerechten en de mep-lijsten per post.'
+      },
+      {
+        el: ['#appNav > [data-nav-group="teams"] > .app-nav-btn', '#mobileMenuBtn'],
         title: 'Keukenteams',
         text: 'Deel een receptenboek met je brigade. Iedereen kookt van dezelfde versie, op de eigen telefoon.'
-      },
-      {
-        el: ['#appNav > .app-nav-item:nth-child(4) > .app-nav-btn', '#mobileMenuBtn'],
-        title: 'Tools',
-        text: 'MEP-lijsten per post, allergenen per recept en de foodcost van je gerechten.'
       },
       {
         el: ['#appNavMine', '#appShell .topbar .profile'],
@@ -160,8 +160,8 @@ const TOURS = {
       },
       {
         el: '#ktMep',
-        title: 'MEP-lijsten van het team',
-        text: 'Elke post zijn eigen MEP-lijst. Wat iemand afvinkt, zien de anderen meteen.'
+        title: 'Mep-lijsten van het team',
+        text: 'Elke post zijn eigen mep-lijst. Wat iemand afvinkt, zien de anderen meteen.'
       },
       {
         el: '#shared .kt-tool[onclick*="startWerkvloerPreview"]',
@@ -180,22 +180,41 @@ const TOURS = {
       }
     ]
   },
+  menus: {
+    view: 'menus',
+    steps: [
+      {
+        title: 'Menu’s',
+        text: 'Hier staan je gangenmenu’s en je à la carte kaart, per gerecht uitgewerkt met je eigen recepten.'
+      },
+      {
+        el: '#menusBody .btn.gold',
+        title: 'Menu maken',
+        text: 'Kies een gangenmenu of een à la carte kaart en voeg je gerechten toe.'
+      },
+      {
+        el: '#menusBody .mn-tiles',
+        title: 'Open een menu',
+        text: 'In een menu zie je bovenin vier tabbladen: de kaart, de kostprijs, de mep en de allergenen. Alles over één menu op één plek.'
+      }
+    ]
+  },
   mep: {
     view: 'mep',
     steps: [
       {
-        title: 'MEP-lijsten',
+        title: 'Mep-lijsten',
         text: 'Per post een lijst met alles wat vandaag klaar moet staan: per kaart, met kopjes en onderdelen. Iedereen vinkt af op de eigen telefoon.'
       },
       {
         el: '#mepHeadActions .btn.gold',
-        title: 'Nieuwe MEP-lijst',
+        title: 'Nieuwe mep-lijst',
         text: 'Begin een lijst voor een post, zelf of voor je keukenteam.'
       },
       {
         el: '#mepHeadActions .btn:not(.gold)',
         title: 'Importeren',
-        text: 'Heb je al een MEP-lijst in Excel, Word of op papier? Savour leest hem in en jij keurt alles goed voordat hij wordt opgeslagen.'
+        text: 'Heb je al een mep-lijst in Excel, Word of op papier? Savour leest hem in en jij keurt alles goed voordat hij wordt opgeslagen.'
       },
       {
         el: '#mepBody .mep-lists',
@@ -268,7 +287,27 @@ const TOURS = {
       {
         el: '#foodcostBody .kp-tabs',
         title: 'Tabbladen',
-        text: 'Begin met Snel rekenen: vul de ingrediënten en hun inkoopprijs in en je ziet meteen wat een portie kost.'
+        text: 'Vijf tabbladen, elk met één taak. Je inkoopprijzen en leveranciers staan onder Prijzen, je menu’s bij Gerechten.'
+      },
+      {
+        el: '#foodcostBody .kp-steps',
+        title: 'Drie stappen',
+        text: 'Inkoopprijzen erin, ingrediënten koppelen en je eerste gerecht maken. De stap die aan de beurt is, licht op.'
+      },
+      {
+        el: '#foodcostBody .kp-todos',
+        title: 'Nog te doen',
+        text: 'Hier staat alles wat nog ontbreekt voor een complete kostprijs, met een knop om het meteen in te vullen.'
+      },
+      {
+        el: '#foodcostBody .fc-mode',
+        title: 'Gerecht of basisrecept',
+        text: 'Een gerecht reken je per portie. Een basisrecept, zoals een saus of fond, reken je per kilo, liter of stuk, zodat je het in je gerechten kunt gebruiken.'
+      },
+      {
+        el: '#foodcostBody .fcx-panel',
+        title: 'Live berekening',
+        text: 'Hier zie je meteen de kostprijs, de verkoopprijs met en zonder btw, je foodcost en je marge. Met het slotje kies je zelf een prijs.'
       }
     ]
   },
@@ -291,6 +330,8 @@ const HELP_TOURS = {
   folders: 'folders',
   shared: 'shared',
   mep: 'mep',
+  foodcost: 'foodcost',
+  menus: 'menus',
   settings: 'settings'
 };
 

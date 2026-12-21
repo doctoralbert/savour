@@ -33,47 +33,54 @@ function appMenuData() {
     {
       id: 'recipes',
       title: t('Recepten'),
-      intro: t('Je hele receptenboek, je favorieten en de categorieën.'),
-      on: ['recipes', 'favorites', 'categories', 'import', 'detail', 'editor'].includes(active),
+      on: [
+        'recipes',
+        'favorites',
+        'categories',
+        'import',
+        'detail',
+        'editor',
+        'products',
+        'folders',
+        'folderManage',
+        'folderDetail'
+      ].includes(active),
       items: [
         item("go('recipes')", t('Alle recepten'), count(recipes.length), active === 'recipes', 'book'),
         item("go('favorites')", t('Favorieten'), count(favorites.length), active === 'favorites', 'star'),
         item("go('categories')", t('Categorieën'), '', active === 'categories', 'tag'),
+        item("go('products')", t('Allergenen'), t('De 14 allergenen bij elk recept.'), active === 'products', 'leaf'),
         item("go('import')", t('Recept toevoegen'), '', active === 'import', 'plus')
-      ]
+      ],
+      // Mappen horen bij de recepten: in hetzelfde menu, als tweede rij.
+      side: {
+        title: t('Mappen'),
+        items: [
+          ...chosen.map(f =>
+            item(`filterFolderCategory('${escJs(f.id)}')`, f.name, count(folderCount(f)), false, 'folder')
+          ),
+          // Mappen van je keukenteams, met de naam van het team erbij.
+          ...teamFolderEntries().map(({ m, f }) =>
+            item(`openSharedFolder('${escJs(m.id)}','${escJs(f.id)}')`, f.name, teamFolderLabel(m), false, 'users')
+          ),
+          item("go('folders')", t('Alle mappen'), '', active === 'folders', 'folder'),
+          item('newFolder()', t('Recepten map toevoegen'), '', false, 'folderPlus')
+        ]
+      }
     },
-    {
-      id: 'folders',
-      title: t('Recepten mappen'),
-      short: t('Mappen'),
-      intro: t('Jouw mappen, in jouw volgorde.'),
-      on: ['folders', 'folderManage', 'folderDetail'].includes(active),
-      items: [
-        ...chosen.map(f =>
-          item(`filterFolderCategory('${escJs(f.id)}')`, f.name, count(folderCount(f)), false, 'folder')
-        ),
-        // Mappen van je keukenteams, met de naam van het team erbij.
-        ...teamFolderEntries().map(({ m, f }) =>
-          item(`openSharedFolder('${escJs(m.id)}','${escJs(f.id)}')`, f.name, teamFolderLabel(m), false, 'users')
-        ),
-        item('newFolder()', t('Recepten map toevoegen'), '', false, 'folderPlus')
-      ]
-    },
+    ...appMenuWork(active, item),
     {
       id: 'teams',
       title: t('Keukenteams'),
-      intro: t('Eén receptenboek voor je hele brigade.'),
       on: ['shared', 'sharedManage', 'sharedFolderDetail', 'sharedMapManage'].includes(active),
       items: [
         ...teams.map(m => item(`openShared('${escJs(m.id)}')`, m.name, '', false, 'users')),
         item('newSharedMap()', t('Keukenteam maken'), '', false, 'userPlus')
       ]
     },
-    appMenuTools(active, item, true),
     {
       id: 'mine',
       title: t('Mijn Savour'),
-      intro: t('Je abonnement, collega’s en instellingen.'),
       on: ['pro', 'settings', 'community'].includes(active),
       items: [
         item('openProNav()', proLabel, '', false, 'sparkle'),
@@ -81,7 +88,7 @@ function appMenuData() {
         item('inviteColleague()', t('Collega uitnodigen'), '', false, 'gift'),
         ...(showInstall ? [item('installApp()', t('App installeren'), '', false, 'download')] : []),
         item("go('settings')", t('Instellingen'), '', active === 'settings', 'settings'),
-        // Community: forum met andere koks (js/features/community.js). Licht of donker staat bovenin de balk.
+        // Community: forum met andere koks (js/features/community.js). Licht of donker staat onderaan dit lijstje.
         { ...item("go('community')", t('Community'), '', active === 'community', 'chat'), badge: communityUnread },
         // Hulp en contact stond alleen in de voettekst; in de keuken zoek je het in het menu.
         item("openPublicInfo('contact')", t('Hulp en contact'), '', false, 'info'),
@@ -91,48 +98,62 @@ function appMenuData() {
   ];
 }
 
-// Tools voor in de keuken: MEP-lijsten (js/features/mep.js), Allergenen (js/features/products.js) en Foodcost
-// (js/features/foodcost-screens.js). mep: false als het keukenteam van een werkvloer-lid de MEP-lijsten uitzette.
-// floor: werkvloer, dan alleen de MEP-lijsten (Allergenen en Foodcost beheert de eigenaar).
-function appMenuTools(active, item, mep, floor = false) {
-  return {
-    id: 'tools',
-    title: t('Tools'),
-    intro: t('Hulpmiddelen voor in de keuken.'),
-    on: ['products', 'mep', 'foodcost'].includes(active),
-    items: [
-      ...(mep
-        ? [item("go('mep')", t('MEP-lijsten'), t('Per post, met couverts en afvinken.'), active === 'mep', 'list')]
-        : []),
-      ...(floor
-        ? []
-        : [
-            item(
-              "go('products')",
-              t('Allergenen'),
-              t('De 14 allergenen bij elk recept.'),
-              active === 'products',
-              'leaf'
-            )
-          ]),
-      ...(floor
-        ? []
-        : [
-            item(
-              "go('foodcost')",
-              t('Foodcost'),
-              foodcostTestOn()
-                ? t('Kostprijs per gerecht en per menu.')
-                : t('Snel de kostprijs van een gerecht uitrekenen.'),
-              active === 'foodcost',
-              'chart'
-            )
-          ])
-    ]
-  };
+// Menu's (2026-12-20): alles rond het menu onder één knop, zodat de balk rustig blijft: de menu's zelf
+// (js/features/menus.js, voorlopig alleen waar de volledige foodcost aan staat), foodcost en mep-lijsten.
+// floor: werkvloer, dan is het één knop naar de mep-lijsten.
+function appMenuWork(active, item, floor = false) {
+  if (floor)
+    return [
+      {
+        id: 'menus',
+        title: t('Mep-lijsten'),
+        direct: "appMenuGo('mep')",
+        on: active === 'mep',
+        items: [item("appMenuGo('mep')", t('Mep-lijsten'), '', active === 'mep', 'list')]
+      }
+    ];
+  const full = foodcostTestOn();
+  return [
+    {
+      id: 'menus',
+      title: full ? t('Menu’s') : t('Foodcost en mep'),
+      on: ['menus', 'foodcost', 'mep'].includes(active),
+      items: [
+        ...(full
+          ? [
+              item(
+                "appMenuGo('menus')",
+                t('Alle menu’s'),
+                t('Gangenmenu’s en je kaart.'),
+                active === 'menus',
+                'utensils'
+              )
+            ]
+          : []),
+        item(
+          "appMenuGo('foodcost')",
+          t('Foodcost'),
+          t('Kostprijs en marge per gerecht.'),
+          active === 'foodcost',
+          'chart'
+        ),
+        item("appMenuGo('mep')", t('Mep-lijsten'), t('Wat er vandaag klaar moet staan.'), active === 'mep', 'list')
+      ]
+    }
+  ];
 }
 
-// Werkvloer: hetzelfde menu als gewoon Savour (Recepten, Mappen, Keukenteams, Tools, Mijn Savour), maar Recepten en
+// Nog een keer op de knop van het scherm waar je al bent: terug naar het overzicht (alle menu's, alle mep-lijsten).
+function appMenuGo(id) {
+  if (document.querySelector('#appShell .view.active')?.id === id) {
+    if (id === 'menus') menusOpenId = menusDishOpen = null;
+    if (id === 'mep') mepOpenId = null;
+    if (id === 'foodcost') costTab = null;
+  }
+  go(id);
+}
+
+// Werkvloer: hetzelfde menu als gewoon Savour (Recepten met mappen, MEP, Keukenteams, Mijn Savour), maar Recepten en
 // Mappen openen de recepten en mappen van de zaak. Geen eigen recepten toevoegen, geen mappen of teams beheren en
 // geen Pro: dat hoort bij de eigenaar.
 function werkvloerMenuData(m, active, item, count, showInstall) {
@@ -142,39 +163,32 @@ function werkvloerMenuData(m, active, item, count, showInstall) {
     {
       id: 'recipes',
       title: t('Recepten'),
-      intro: `${m.name} ${t('recepten')}`,
-      on: ['recipes', 'favorites', 'categories', 'detail'].includes(active),
+      on: ['recipes', 'favorites', 'categories', 'detail', 'folders', 'sharedFolderDetail'].includes(active),
       items: [
         item("go('recipes')", t('Alle recepten'), count(werkvloerRecipes(m).length), active === 'recipes', 'book'),
         item("go('favorites')", t('Favorieten'), '', active === 'favorites', 'star'),
         item("go('categories')", t('Categorieën'), '', active === 'categories', 'tag')
-      ]
+      ],
+      side: {
+        title: t('Mappen'),
+        items: [
+          ...folders.map(f =>
+            item(`openSharedFolder('${mid}','${escJs(f.id)}')`, f.name, count(sharedFolderCount(m, f)), false, 'folder')
+          ),
+          item("go('folders')", t('Alle mappen'), '', active === 'folders', 'folder')
+        ]
+      }
     },
-    {
-      id: 'folders',
-      title: t('Recepten mappen'),
-      short: t('Mappen'),
-      intro: `${m.name} ${t('receptenmappen')}`,
-      on: ['folders', 'sharedFolderDetail'].includes(active),
-      items: [
-        ...folders.map(f =>
-          item(`openSharedFolder('${mid}','${escJs(f.id)}')`, f.name, count(sharedFolderCount(m, f)), false, 'folder')
-        ),
-        item("go('folders')", t('Alle mappen'), '', active === 'folders', 'folder')
-      ]
-    },
+    ...(teamMepOn(m) ? appMenuWork(active, item, true) : []),
     {
       id: 'teams',
       title: t('Keukenteams'),
-      intro: t('Eén receptenboek voor je hele brigade.'),
       on: active === 'shared',
       items: [item(`openShared('${mid}')`, m.name, '', active === 'shared', 'users')]
     },
-    ...(teamMepOn(m) ? [appMenuTools(active, item, true, true)] : []),
     {
       id: 'mine',
       title: t('Mijn Savour'),
-      intro: t('Je account en instellingen.'),
       on: ['settings', 'community'].includes(active),
       items: [
         ...(showInstall ? [item('installApp()', t('App installeren'), '', false, 'download')] : []),
@@ -253,17 +267,13 @@ function renderAppMenu() {
           `<li><button type="button" class="${x.active ? 'is-active' : ''}" onclick="${x.action}"><i class="app-mm-ico" aria-hidden="true">${x.icon ? icon(x.icon, { size: 18 }) : ''}</i><b>${esc(x.title)}</b></button></li>`
       )
       .join('')}</ul></div>`;
+  const lineHtml = x =>
+    `<li><button type="button" class="${x.active ? 'is-active' : ''}" onclick="${x.action}"><i class="app-mm-ico" aria-hidden="true">${x.icon ? icon(x.icon, { size: 18 }) : ''}</i><b>${esc(x.title)}${appMenuBadge(x.badge)}</b>${x.note ? `<span>${esc(x.note)}</span>` : ''}</button></li>`;
   const groups = appMenuData()
     .map(g =>
       g.direct
         ? directHtml(g)
-        : `<details class="app-mm-group"><summary>${esc(g.title)}${appMenuBadge(appMenuGroupBadge(g))}</summary><ul>${g.items
-            .filter(x => !x.desk)
-            .map(
-              x =>
-                `<li><button type="button" class="${x.active ? 'is-active' : ''}" onclick="${x.action}"><i class="app-mm-ico" aria-hidden="true">${x.icon ? icon(x.icon, { size: 18 }) : ''}</i><b>${esc(x.title)}${appMenuBadge(x.badge)}</b>${x.note ? `<span>${esc(x.note)}</span>` : ''}</button></li>`
-            )
-            .join('')}</ul></details>`
+        : `<details class="app-mm-group"><summary>${esc(g.title)}${appMenuBadge(appMenuGroupBadge(g))}</summary><ul>${g.items.map(lineHtml).join('')}</ul>${g.side ? `<p class="app-mm-side">${esc(g.side.title)}</p><ul>${g.side.items.map(lineHtml).join('')}</ul>` : ''}</details>`
     )
     .join('');
   const langs = `<div class="app-mm-lang" translate="no">${Object.keys(I18N_LANGUAGES)
@@ -294,12 +304,16 @@ function appNavDropHtml(g) {
     g.id === 'mine'
       ? `<button type="button" class="app-drop-me" onclick="appNavPick(this);go('settings')" title="${esc(t('Mijn account'))}"><span class="app-drop-avatar" aria-hidden="true">${appMenuAvatar(me)}</span><span><b>${esc(me.name)}</b><small>${esc(t('Mijn account'))} →</small></span></button>`
       : `<div class="app-drop-kicker">${esc(g.title)}</div>`;
-  const items = g.items
-    .map(
-      x =>
-        `<li><button type="button" role="menuitem" class="${x.active ? 'is-active' : ''}" onclick="appNavPick(this);${x.action}"><span class="app-drop-ico" aria-hidden="true">${x.icon ? icon(x.icon, { size: 17 }) : ''}</span><span class="app-drop-text"><b>${esc(x.title)}${appMenuBadge(x.badge)}</b>${x.note ? `<small>${esc(x.note)}</small>` : ''}</span><i class="app-drop-go" aria-hidden="true">→</i></button></li>`
-    )
-    .join('');
+  const itemsHtml = list =>
+    `<ul>${list
+      .map(
+        x =>
+          `<li><button type="button" role="menuitem" class="${x.active ? 'is-active' : ''}" onclick="appNavPick(this);${x.action}"><span class="app-drop-ico" aria-hidden="true">${x.icon ? icon(x.icon, { size: 17 }) : ''}</span><span class="app-drop-text"><b>${esc(x.title)}${appMenuBadge(x.badge)}</b>${x.note ? `<small>${esc(x.note)}</small>` : ''}</span><i class="app-drop-go" aria-hidden="true">→</i></button></li>`
+      )
+      .join('')}</ul>`;
+  const body = g.side
+    ? `<div class="app-drop-cols"><div>${head}${itemsHtml(g.items)}</div><div><div class="app-drop-kicker">${esc(g.side.title)}</div>${itemsHtml(g.side.items)}</div></div>`
+    : head + itemsHtml(g.items);
   const foot =
     g.id === 'mine'
       ? `<div class="app-drop-foot"><div class="app-nav-lang" translate="no">${Object.keys(I18N_LANGUAGES)
@@ -309,20 +323,50 @@ function appNavDropHtml(g) {
           )
           .join(
             ''
-          )}</div><button type="button" class="app-nav-logout" onclick="appNavPick(this);${appMenuLogout().action}">${esc(appMenuLogout().label)}</button></div>`
+          )}</div><button type="button" class="app-nav-theme" onclick="toggleTheme()" aria-label="${esc(t('Licht of donker'))}" title="${esc(t('Licht of donker'))}">${icon('moon', { size: 16 })}<span>${esc(t('Licht of donker'))}</span></button><button type="button" class="app-nav-logout" onclick="appNavPick(this);${appMenuLogout().action}">${esc(appMenuLogout().label)}</button></div>`
       : '';
-  return `<div class="app-nav-drop${g.id === 'mine' ? ' is-right' : ''}" role="menu" aria-label="${esc(g.title)}">${head}<ul>${items}</ul>${foot}</div>`;
+  return `<div class="app-nav-drop${g.id === 'mine' ? ' is-right' : g.side ? ' is-wide' : ''}" role="menu" aria-label="${esc(g.title)}">${body}${foot}</div>`;
 }
 
 function appNavItemHtml(g, label) {
   if (g.direct)
-    return `<div class="app-nav-item" data-nav-group="${g.id}"><button type="button" class="app-nav-btn${g.on ? ' is-on' : ''}" onclick="closeAppNav();${g.direct}">${label}</button></div>`;
+    return `<div class="app-nav-item" data-nav-group="${g.id}"><button type="button" class="app-nav-btn${g.on ? ' is-on' : ''}" onclick="closeAppNav();${g.direct}"${g.on ? ' aria-current="page"' : ''}>${label}</button></div>`;
   const open = appNavOpen === g.id;
-  return `<div class="app-nav-item${open ? ' is-open' : ''}" data-nav-group="${g.id}" onmouseleave="appNavLeave(this)"><button type="button" class="app-nav-btn${g.on ? ' is-on' : ''}" aria-haspopup="true" aria-expanded="${open}" onclick="toggleAppNav('${g.id}')">${label}<i aria-hidden="true"></i></button>${appNavDropHtml(g)}</div>`;
+  return `<div class="app-nav-item${open ? ' is-open' : ''}" data-nav-group="${g.id}" onmouseenter="appNavEnter(this)" onmouseleave="appNavLeave(this)"><button type="button" class="app-nav-btn${g.on ? ' is-on' : ''}" aria-haspopup="true" aria-expanded="${open}" onclick="toggleAppNav('${g.id}')">${label}<i aria-hidden="true"></i></button>${appNavDropHtml(g)}</div>`;
+}
+
+// ---- Telefoon: de balk onderin ----
+// Wat je in de keuken het meest gebruikt: Recepten, Menu's (of Mappen zolang Menu's nog niet voor iedereen is),
+// toevoegen, Keukenteams en Meer (het hele menu). De werkvloer voegt niets toe en ziet de knoppen van de zaak.
+function renderBottomNav() {
+  const nav = document.querySelector('.mobile-bottom-nav');
+  if (!nav) return;
+  const active = document.querySelector('#appShell .view.active')?.id || '';
+  const floor = werkvloerTeam();
+  const inFolders = ['folders', 'folderDetail', 'folderManage'].includes(active);
+  const btn = (action, ico, label, on = false, cls = '') =>
+    `<button type="button" class="${[cls, on ? 'is-active' : ''].join(' ').trim()}" onclick="${action}"${on ? ' aria-current="page"' : ''}>${icon(ico, { size: 22 })}<small>${esc(label)}</small></button>`;
+  const recipesOn = ['recipes', 'favorites', 'categories', 'detail', 'products'].includes(active);
+  const items = [
+    btn("go('recipes')", 'book', t('Recepten'), recipesOn),
+    !floor && foodcostTestOn()
+      ? btn("appMenuGo('menus')", 'utensils', t('Menu’s'), ['menus', 'foodcost', 'mep'].includes(active))
+      : btn(floor ? "go('folders')" : 'openFolderChooser()', 'folder', t('Mappen'), inFolders),
+    floor
+      ? btn(`openShared('${escJs(floor.id)}')`, 'users', t('Keukenteams'), active === 'shared')
+      : btn("go('import')", 'plus', t('Toevoegen'), ['import', 'editor'].includes(active), 'is-add'),
+    floor
+      ? teamMepOn(floor) && btn("appMenuGo('mep')", 'list', t('Mep-lijsten'), active === 'mep')
+      : btn('openSharedChooser()', 'users', t('Keukenteams'), ['shared', 'sharedFolderDetail'].includes(active)),
+    btn('toggleMobileMenu()', 'menu', t('Meer'))
+  ].filter(Boolean);
+  nav.innerHTML = items.join('');
+  nav.style.setProperty('grid-template-columns', `repeat(${items.length}, 1fr)`, 'important');
 }
 
 // De knoppen in de bovenbalk, en rechts Mijn Savour met je initiaal.
 function renderAppNav() {
+  renderBottomNav();
   const host = $('appNav');
   if (!host) return;
   const groups = appMenuData();
@@ -373,6 +417,14 @@ function closeAppNav() {
 function appNavPick(el) {
   el.closest('.app-nav-item')?.classList.add('is-picked');
   closeAppNav();
+}
+
+// Muis op een ander kopje: het lijstje dat nog openstond (aangeklikt of met de toetsenbordfocus) gaat dicht,
+// zodat er nooit twee tegelijk openstaan.
+function appNavEnter(item) {
+  if (appNavOpen && appNavOpen !== item.dataset.navGroup) closeAppNav();
+  const focused = document.activeElement?.closest?.('.app-nav-item');
+  if (focused && focused !== item) document.activeElement.blur();
 }
 
 function appNavLeave(item) {

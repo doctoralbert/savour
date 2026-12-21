@@ -62,6 +62,10 @@ let recipeReturnScroll = 0;
 
 let recipeReturnShared = null;
 
+// Wat er open stond op het scherm waar het recept vandaan kwam (tabblad Foodcost, open menu of gerecht, mep-lijst):
+// Terug komt daar weer uit (viewSubState in js/features/navigation.js).
+let recipeReturnSub = null;
+
 let recipeReturnFolder = null;
 
 let folderTargetRecipe = null;

@@ -1,8 +1,8 @@
 // Voor-wiepagina "Cateraars en eventbedrijven" (2026-11-20), in vijf talen. tools/build-seo.mjs zet hem na
-// Keukenbrigades. Alles klopt met de app: omrekenen (js/features/scale.js), MEP-lijsten met couverts per kaart, live
+// Keukenbrigades. Alles klopt met de app: omrekenen (js/features/scale.js), mep-lijsten met couverts per kaart, live
 // afvinken, offline en printen op één A4 (js/features/mep.js), allergenen via basisrecepten (js/features/products.js),
 // keukenteams, abonnementen Savour Zakelijk 5/10/25 plekken (prijzen in js/features/pro.js; groter: op aanvraag) en de
-// import service (tools/site-service.mjs). Schermen: gazpacho naar 120 personen (catering-batch) en de MEP-schermen.
+// import service (tools/site-service.mjs). Schermen: gazpacho naar 120 personen (catering-batch) en de mep-schermen.
 
 const shot = (name, alt, title, text) => ({ shot: `/assets/app/${name}-{lang}.jpg`, alt, title, text });
 
@@ -10,9 +10,9 @@ export const CATERING_AUDIENCE = {
   nl: {
     slug: 'voor-cateraars',
     menu: 'Cateraars en events',
-    short: 'Opschalen naar honderden gasten, MEP-lijsten per event en allergenen per gerecht.',
+    short: 'Opschalen naar honderden gasten, mep-lijsten per event en allergenen per gerecht.',
     title: 'Receptenapp voor cateraars en eventbedrijven | Savour',
-    desc: 'Savour voor cateraars en eventbedrijven: van banqueting tot walking dinner je recepten opschalen naar honderden gasten zonder rekenfouten, MEP-lijsten met couverts per kaart, live afvinken met je team, allergenen per gerecht en één receptenboek voor alle koks.',
+    desc: 'Savour voor cateraars en eventbedrijven: van banqueting tot walking dinner je recepten opschalen naar honderden gasten zonder rekenfouten, mep-lijsten met couverts per kaart, live afvinken met je team, allergenen per gerecht en één receptenboek voor alle koks.',
     h1: 'Voor cateraars en eventbedrijven',
     lead: 'Vandaag 40 couverts à la carte, morgen een bruiloft van 250. Savour rekent je recepten om, zet je mise-en-place op een lijst en laat je hele team uit dezelfde recepten werken.',
     sections: [
@@ -21,8 +21,8 @@ export const CATERING_AUDIENCE = {
         'Vul in voor hoeveel gasten je kookt en Savour rekent elk ingrediënt om: van 6 personen naar 120 of naar 300. Gram wordt kilo zodra dat beter leest, en het originele recept blijft altijd staan. Geen rekenmachine en geen omrekentabel meer in de keuken.'
       ],
       [
-        'Een MEP-lijst per event',
-        'Zet per event of per post in een MEP-lijst wat er klaar moet staan, met per kaart het aantal couverts: het walking dinner van 250 naast de lunch van 40. Savour rekent per onderdeel uit hoeveel je nodig hebt. Je team vinkt live af, ook als de wifi wegvalt op locatie, en je print de lijst op één A4 voor de pass.'
+        'Een mep-lijst per event',
+        'Zet per event of per post in een mep-lijst wat er klaar moet staan, met per kaart het aantal couverts: het walking dinner van 250 naast de lunch van 40. Savour rekent per onderdeel uit hoeveel je nodig hebt. Je team vinkt live af, ook als de wifi wegvalt op locatie, en je print de lijst op één A4 voor de pass.'
       ],
       [
         'Allergenen per gerecht',
@@ -200,7 +200,7 @@ export const CATERING_RICH = {
       ),
       shot(
         'mep-bureau',
-        'Een MEP-lijst in Savour met à la carte en banqueting naast elkaar',
+        'Een mep-lijst in Savour met à la carte en banqueting naast elkaar',
         'Elke kaart zijn eigen couverts',
         'Het event en de vaste kaart naast elkaar, elk met hun eigen aantal gasten. Afvinken, printen en de kookmodus staan bovenin.'
       )
@@ -208,13 +208,13 @@ export const CATERING_RICH = {
     faq: [
       [
         'Werkt het op locatie zonder internet?',
-        'Afvinken op een MEP-lijst wel: Savour onthoudt het en stuurt het zodra er weer verbinding is. Recepten die je eerder opende, lees je ook offline.'
+        'Afvinken op een mep-lijst wel: Savour onthoudt het en stuurt het zodra er weer verbinding is. Recepten die je eerder opende, lees je ook offline.'
       ],
       [
         'Moeten oproepkrachten betalen?',
         'Nee. Meekijken, printen en omrekenen in een keukenteam is gratis. Wie recepten toevoegt of bewerkt, heeft Savour Pro nodig, of je neemt Savour Zakelijk.'
       ],
-      ['Kan Savour ook kostprijzen berekenen?', 'Nog niet. Een foodcost calculator staat op [Binnenkort](/binnenkort).']
+      ['Kan Savour ook kostprijzen berekenen?', 'Ja, met Savour Pro: Savour rekent de kostprijs van je recepten, gerechten en menu’s uit, meteen met richtprijzen. Zie [Foodcost](/foodcost).']
     ]
   },
   en: {
@@ -246,7 +246,7 @@ export const CATERING_RICH = {
         'Do freelancers have to pay?',
         'No. Viewing, printing and scaling in a kitchen team is free. Whoever adds or edits recipes needs Savour Pro, or you take Savour Business.'
       ],
-      ['Can Savour calculate costs?', 'Not yet. A food cost calculator is on [Coming soon](/en/roadmap).']
+      ['Can Savour calculate costs?', 'Yes, with Savour Pro: Savour works out the cost of your recipes, dishes and menus, straight away with guide prices. See [Food cost](/en/food-cost).']
     ]
   },
   de: {
@@ -278,7 +278,7 @@ export const CATERING_RICH = {
         'Müssen Aushilfen bezahlen?',
         'Nein. Ansehen, Drucken und Umrechnen in einem Küchenteam ist kostenlos. Wer Rezepte hinzufügt oder bearbeitet, braucht Savour Pro, oder du nimmst Savour Business.'
       ],
-      ['Kann Savour Kosten berechnen?', 'Noch nicht. Ein Foodcost-Rechner steht unter [Demnächst](/de/demnaechst).']
+      ['Kann Savour Kosten berechnen?', 'Ja, mit Savour Pro: Savour berechnet die Kosten deiner Rezepte, Gerichte und Menüs, sofort mit Richtpreisen. Siehe [Wareneinsatz](/de/wareneinsatz).']
     ]
   },
   es: {
@@ -310,7 +310,7 @@ export const CATERING_RICH = {
         '¿Tienen que pagar los extras?',
         'No. Ver, imprimir y convertir en un equipo de cocina es gratis. Quien añade o edita recetas necesita Savour Pro, o eliges Savour Empresa.'
       ],
-      ['¿Savour calcula costes?', 'Todavía no. Una calculadora de food cost está en [Próximamente](/es/proximamente).']
+      ['¿Savour calcula costes?', 'Sí, con Savour Pro: Savour calcula el coste de tus recetas, platos y cartas, al momento con precios orientativos. Mira [Escandallo](/es/escandallo).']
     ]
   },
   fr: {
@@ -344,7 +344,7 @@ export const CATERING_RICH = {
       ],
       [
         'Savour calcule-t-il les coûts ?',
-        'Pas encore. Un calculateur de food cost figure sur la [Bientôt](/fr/bientot).'
+        'Oui, avec Savour Pro : Savour calcule le coût de tes recettes, plats et cartes, tout de suite avec des prix indicatifs. Voir [Food cost](/fr/food-cost).'
       ]
     ]
   }

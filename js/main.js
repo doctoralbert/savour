@@ -254,9 +254,9 @@ document.addEventListener('visibilitychange', () => {
 // echt wilt sluiten of verversen (js/features/import.js, importNeedsWarning). Een eigen tekst tonen kan niet.
 // Op de telefoon schuift de balk bovenin weg bij naar beneden scrollen (js/features/navigation.js).
 window.addEventListener('scroll', onTopbarScroll, { passive: true });
-// MEP-lijst in Overzicht: bij een ander schermformaat opnieuw passend maken op één A4 (js/features/mep.js).
+// mep-lijst in Overzicht: bij een ander schermformaat opnieuw passend maken op één A4 (js/features/mep.js).
 window.addEventListener('resize', () => $('mepSheet') && fitMepSheet());
-// Weer internet: wat offline in een MEP-lijst is afgevinkt, alsnog versturen (js/features/mep.js).
+// Weer internet: wat offline in een mep-lijst is afgevinkt, alsnog versturen (js/features/mep.js).
 window.addEventListener('online', () => mepFlushQueue());
 window.addEventListener('offline', () => mepShowLive());
 

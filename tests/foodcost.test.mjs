@@ -2,6 +2,7 @@
 // Draaien: npm run test:foodcost
 import fs from 'node:fs';
 import vm from 'node:vm';
+import { priceRows } from '../tools/richtprijzen.mjs';
 
 const read = f => fs.readFileSync(new URL('../js/features/' + f, import.meta.url), 'utf8');
 const ctx = vm.createContext({ esc: s => String(s), t: s => s, currentLanguage: 'nl' });
@@ -98,13 +99,14 @@ check('sjalot per stuk', x.status === 'ok' && near(x.cost, 0.16), x.cost);
 x = line('2 knoflook');
 check('knoflook stuk zonder gewicht', x.status === 'eenheid' && x.steps.need === 'stuk', x.status);
 x = line('2 tenen knoflook');
-check('teen zonder gewicht', x.status === 'eenheid' && x.steps.need === 'tenen');
+check('teen met gangbaar gewicht', x.status === 'ok' && near(x.cost, 0.036) && x.steps.weightHint?.need === 'tenen', x);
 // Volume met dichtheid: 1 dl room × 1,0 = 100 g × € 4,20 = € 420 (prijs per gram)
 x = line('1 dl room');
 check('room via dichtheid', x.status === 'ok' && near(x.cost, 420), x.cost);
-// Volume zonder dichtheid: niet compleet
+// Volume zonder eigen dichtheid: gangbaar gewicht (suiker)
 x = line('2 el suiker');
-check('suiker el zonder dichtheid', x.status === 'eenheid' && x.steps.need === 'density');
+check('suiker el met gangbaar gewicht', x.status === 'ok' && near(x.cost, 0.03825), x);
+
 // Eieren per stuk
 x = line('3 ei');
 check('ei per stuk', x.status === 'ok' && near(x.cost, 1.05));
@@ -142,6 +144,18 @@ ctx.W.settings.fond = { density: 1.5 };
 c = run('W.cost(R3)');
 check('gram tegen liter met dichtheid', c.complete && near(c.total, 30.666666666666668 * (300 / 1.5 / 2000)), c.total);
 delete ctx.W.settings.fond;
+
+// "1 recept fond" is het hele recept, wat de opbrengst ook zegt; "recepten" in een naam telt niet mee
+ctx.R7 = { id: 'r7', yield: '10 porties', ingredients: ['1/2 recept fond'] };
+const keyBefore = run('W.world.recipeFor');
+run('W.world.recipeFor = (r, l) => (/fond/.test(l) ? W.recipes.fond : null)');
+c = run('W.cost(R7)');
+check('half recept', c.complete && near(c.total, 30.666666666666668 / 2), c.total);
+ctx.R7.ingredients = ['3 x een batch fond'];
+c = run('W.cost(R7)');
+check('drie batches', c.complete && near(c.total, 92), c.total);
+ctx.keyBefore = keyBefore;
+run('W.world.recipeFor = keyBefore');
 
 // Een basisrecept zonder prijs maakt het gerecht ook niet compleet; het bekende deel telt als ondergrens
 ctx.W.recipes.jus = { id: 'jus', yield: '1 liter', ingredients: ['500 g ossenhaas', '10 g truffel'] };
@@ -198,6 +212,99 @@ check('btw erbij', near(run('fcWithVat(10, 9)'), 10.9));
 check('btw eraf', near(run('fcWithoutVat(10.9, 9)'), 10));
 check('geen verkoopprijs', run('fcFoodcostPct(6, 0)') === null);
 
+// ---- Hoeveelheid per bord, zout en peper, opbrengst voorstellen, gangbare gewichten ----
+[
+  ['160 g patrijs', '180', '180 g patrijs'],
+  ['patrijs', '160 g', '160 g patrijs'],
+  ['1 portie Beurre blanc', '2 porties', '2 porties Beurre blanc'],
+  ['3 coquilles, gebakken', '', 'coquilles, gebakken'],
+  ['coquilles, gebakken', '3', '3 coquilles, gebakken'],
+  ['2-3 takjes tijm', '40 ml', '40 ml tijm'],
+  ['patrijs', 'veel', null]
+].forEach(([line, v, want]) => {
+  const got = run(`fcSetLineAmount(${JSON.stringify(line)}, ${JSON.stringify(v)})`);
+  check('hoeveelheid ' + line + ' → ' + v, got === want, got);
+});
+check('hoeveelheid apart', run(`fcLineParts('1 portie Beurre blanc')`).amount === '1 portie');
+['Peper en zout', 'Zout naar smaak.', 'snufje zeezout', 'salt and pepper to taste', 'Zwarte peper'].forEach(x =>
+  check('zout en peper: ' + x, run(`fcIsSeasoning(${JSON.stringify(x)})`) === true)
+);
+['zout en citroen', 'gerookt zout', 'cayennepeper', 'naar smaak', 'knoflook'].forEach(x =>
+  check('geen zout en peper: ' + x, run(`fcIsSeasoning(${JSON.stringify(x)})`) === false)
+);
+const seasoned = n =>
+  run(
+    `fcRecipeCost({ id: 'z', ingredients: ['zout naar smaak'] }, { ...world, seasoning: ${n} })`.replace('world', 'W2')
+  );
+ctx.W2 = { keyOf: x => x, recipeFor: () => null, costProductFor: () => null, priceFor: () => null };
+check('zout zonder instelling blijft open', seasoned('null').complete === false);
+check('zout met vast bedrag', seasoned('0.02').complete === true && near(seasoned('0.02').total, 0.02));
+const water = run(`fcRecipeCost({ id: 'w', ingredients: ['1 liter koud water', '1 liter kokoswater'] }, W2)`);
+check('kraanwater kost niets', water.lines[0].status === 'vast' && water.lines[1].status === 'geen-product', water);
+const waterPct = run(`fcRecipeCost({ id: 'w2', ingredients: ['125 g water (12,5%)'] }, W2)`);
+check('water met percentage kost niets', waterPct.lines[0].status === 'vast', waterPct);
+const sum = run(
+  `fcIngredientSum({ ingredients: ['Deel:', '1 kg suiker', '500 ml water', '2 stuks citroen', 'zout naar smaak'] }, () => null)`
+);
+check('som van de ingrediënten', sum.grams === 1500 && sum.missing.length === 1 && sum.asWater === 1, sum);
+check('gangbaar gewicht ei', run(`fcWeightHint('Eieren', 'stuk')`)?.value === 50);
+check('gangbaar gewicht teen', run(`fcWeightHint('Knoflook', 'teentjes')`)?.value === 3);
+check('gangbaar gewicht gelatine', run(`fcWeightHint('Gelatine', 'blaadjes')`)?.value === 2);
+check('gangbaar gewicht filodeeg', run(`fcWeightHint('Filodeeg', 'vellen')`)?.value === 19);
+check('geen gewicht voor passievrucht', run(`fcWeightHint('Passievrucht', 'stuk')`) === null);
+check('gangbaar gewicht venkelknol', run(`fcWeightHint('Venkelknol', 'stuk')`)?.value === 234);
+check('gangbaar gewicht laurierblad', run(`fcWeightHint('Laurier', 'blaadjes')`)?.value === 0.17);
+check('peperkorrels geteld', run(`FC_PEPPERCORNS.test('peperkorrels')`) === true);
+check('gemalen peper is geen korrel', run(`FC_PEPPERCORNS.test('peper')`) === false);
+// Zonder eigen gewicht rekent Savour met het gangbare gewicht, altijd zichtbaar (weightHint); een eigen gewicht wint.
+const hinted = (l, cp) =>
+  run(
+    `fcLineCost({}, ${JSON.stringify(l)}, { keyOf: x => x, recipeFor: () => null, costProductFor: () => (${JSON.stringify(cp || null)}), priceFor: cp => ({ price: { price: 10, pack_qty: 1000, pack_unit: 'g' } }), indicationsFor: () => [{ unit: 'g', per_unit: 0.01 }] }, new Set())`
+  );
+for (const [l, g] of [
+  ['3 teentjes knoflook', 9],
+  ['2 blaadjes gelatine', 4],
+  ['2 vanillestokjes, uitgeschraapt', 7],
+  ['2 stengels bleekselderij', 80],
+  ['5 takjes dille', 1],
+  ['1 snufje zout', 0.4],
+  ['1 pinch of salt', 0.4],
+  ['1 theelepel zout', 6.15]
+]) {
+  const a = hinted(l);
+  check(
+    'gangbaar gewicht bij indicatie: ' + l,
+    a.status === 'indicatie' && near(a.cost, g / 100) && a.steps.weightHint,
+    a
+  );
+  const b = hinted(l, { id: 'x', name: 'Kist 5 kg', units: {} });
+  check('gangbaar gewicht bij eigen prijs: ' + l, b.status === 'ok' && near(b.cost, g / 100) && b.steps.weightHint, b);
+}
+const ownWeight = hinted('3 teentjes knoflook', { id: 'x', name: 'Knoflook', units: { teen: 5 } });
+check('eigen gewicht wint van gangbaar', near(ownWeight.cost, 0.15) && !ownWeight.steps.weightHint, ownWeight);
+check(
+  'onbekend gewicht blijft open',
+  hinted('1 kist asperges', { id: 'x', name: 'Asperges', units: {} }).status === 'eenheid'
+);
+// Een woord in de regel gaat voor het gewicht per stuk, als de kok dat woord kent.
+const celery = { id: 'x', name: 'Bleekselderij k1', units: { stuk: 500, steel: 40 } };
+const garlic = { id: 'x', name: 'Knoflook gepeld', units: { stuk: 5, bol: 50 } };
+const spring = { id: 'x', name: 'Bosui', units: { stuk: 15, bos: 100 } };
+for (const [l, cp, g] of [
+  ['5 st stengels bleekselderij', celery, 200],
+  ['3 stuks bleekselderij', celery, 1500],
+  ['3 stuks knoflook bol', garlic, 150],
+  ['2x bol knoflook', garlic, 100],
+  ['15 stuks knoflook', garlic, 75],
+  ['3 stuks bosui lang', spring, 45]
+])
+  check('woord in de regel: ' + l, near(hinted(l, cp).cost, g / 100), hinted(l, cp));
+const perBunch = run(
+  `fcLineCost({}, '5 st stengels bleekselderij', { keyOf: x => x, recipeFor: () => null, costProductFor: () => (${JSON.stringify(celery)}), priceFor: () => ({ price: { price: 2, pack_qty: 1, pack_unit: 'stuk' } }) }, new Set())`
+);
+check('stengels bij een prijs per struik', near(perBunch.cost, 0.8), perBunch);
+check('geen gok bij uienpoeder', run(`fcWeightHint('Uienpoeder', 'stuk')`) === null);
+
 // ---- Menu engineering (Kasavana en Smith) ----
 const me = run(`fcMenuEngineering([
   { id: 'a', sold: 100, margin: 15 },
@@ -210,6 +317,34 @@ check(
   me.classes.a === 'star' && me.classes.b === 'plowhorse' && me.classes.c === 'puzzle' && me.classes.d === 'dog',
   me.classes
 );
+
+// ---- Richtprijzen: zonder eigen prijs rekent Savour met de lijst uit tools/richtprijzen.mjs ----
+{
+  const rows = priceRows();
+  const of = (key, unit) => rows.find(r => r.key === key && r.unit === unit)?.v;
+  check('richtprijs: 100 g coquilles', Math.abs(of('coquilles', 'g') * 100 - 5) < 0.01, of('coquilles', 'g'));
+  check(
+    'richtprijs: 1 coquille van 18 g (maat 20/30)',
+    Math.abs(of('coquille', 'stuk') - 0.9) < 0.01,
+    of('coquille', 'stuk')
+  );
+  check('richtprijs: een hele dorade is geen filet', of('dorade', 'stuk') < of('dorade', 'g') * 500);
+  check(
+    'richtprijs: olie per liter en per gram',
+    of('olijfolie', 'ml') > 0 && of('olijfolie', 'g') > of('olijfolie', 'ml')
+  );
+  check(
+    'richtprijs: geen kiloprijs boven 300 behalve specerijen',
+    // Per product (prijs), niet per schrijfwijze: kaviaar, truffel, vanille en saffraan.
+    new Set(rows.filter(r => r.unit === 'g' && r.v > 0.3).map(r => r.v)).size <= 6,
+    rows.filter(r => r.unit === 'g' && r.v > 0.3).map(r => r.key)
+  );
+  ctx.IND = rows;
+  const line = run(
+    `fcLineCost({}, '3 coquilles', { keyOf: () => 'coquilles', recipeFor: () => null, costProductFor: () => null, indicationsFor: k => IND.filter(r => r.key === k).map(r => ({ unit: r.unit, per_unit: r.v, kitchens: 0 })) }, new Set())`
+  );
+  check('richtprijs: 3 coquilles uitgerekend', line.status === 'indicatie' && Math.abs(line.cost - 2.7) < 0.01, line);
+}
 
 console.log(fails ? `${fails} fout(en)` : 'Foodcost: alles goed');
 process.exit(fails ? 1 : 0);

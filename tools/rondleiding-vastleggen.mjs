@@ -28,13 +28,19 @@ const APPARATEN = {
 const papier = breed => {
   const zoom = breed < 700 ? (breed - 20) / 794 : 1;
   const links = Math.round((breed / zoom - 794) / 2);
+  // Liggend A4 (allergenenoverzicht van een menu, menusPrintAllergens).
+  const liggendZoom = Math.min(1, (breed - 20) / 1123);
+  const liggendLinks = Math.round((breed / liggendZoom - 1123) / 2);
   return `@media print {
     html, html body, html body[class] { background: #15191a !important; }
-    body > *:not(.print-bundle):not(.mep-print) { display: none !important; }
+    body > *:not(.print-bundle):not(.mep-print):not(.al-print) { display: none !important; }
     .print-bundle, .mep-print { position: fixed !important; inset: auto !important; left: ${links}px !important; top: 24px !important;
       zoom: ${zoom}; width: 794px !important; height: 1123px !important; margin: 0 !important; background: #fff !important;
       overflow: hidden; border-radius: 3px; pointer-events: auto !important; }
     .print-page-foot { position: absolute !important; }
+    .al-print { position: fixed !important; inset: auto !important; left: ${liggendLinks}px !important; top: 24px !important;
+      zoom: ${liggendZoom}; width: 1123px !important; height: 794px !important; margin: 0 !important; background: #fff !important;
+      overflow: hidden; border-radius: 3px; pointer-events: auto !important; }
   }`;
 };
 const slaap = ms => new Promise(r => setTimeout(r, ms));
@@ -187,8 +193,8 @@ try {
       source: `try {
       localStorage.setItem('savour_intern', '1');
       localStorage.setItem('savour_lang', '${TAAL}');
-      // Alleen laten zien wat er ook op savour.page staat (foodcostTestOn).
-      localStorage.setItem('savour_foodcost_live', '1');
+      // Volledige foodcost en Menu's, zoals op savour.page sinds 21-12-2026 (foodcostTestOn).
+      localStorage.removeItem('savour_foodcost_live');
     } catch (_) {}`
     });
 
@@ -220,7 +226,7 @@ try {
             { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
           // Geen bewegingen, meldingen en demo-regel in beeld; de rest is de app zoals hij is.
           const st = document.createElement('style');
-          st.textContent = '*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important} .sv-scroll-top,#demoBadge,.demo-mode-badge,.toast,#toast{display:none!important}';
+          st.textContent = '*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important} .sv-scroll-top,#demoBadge,.demo-mode-badge,.toast,#toast,#tourLayer{display:none!important}';
           ${scherm.print ? `st.textContent += ${JSON.stringify(papier(maat.width))};` : ''}
           document.head.append(st);
           document.getElementById('demoBadge')?.remove();

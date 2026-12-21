@@ -27,13 +27,13 @@
 
 /* Overzicht */
 .mep-group {
-  margin: 0 0 26px;
+  margin: 0 0 clamp(28px, 4vw, 44px);
 }
 .mep-group h3 {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 0 0 8px;
+  margin: 0 0 16px;
   font-family: var(--sv-font-display);
   font-size: var(--sv-fs-lg);
   font-weight: 600;
@@ -84,7 +84,6 @@
   width: 18px;
   height: 18px;
   color: var(--sv-text-3);
-  transform: rotate(-90deg);
 }
 .mep-list-row.is-archived .mep-list-name {
   color: var(--sv-text-2);

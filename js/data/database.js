@@ -315,11 +315,13 @@ async function startDatabaseSession(user) {
         .then(() => setTimeout(welcomeNewUser, 600));
       if (window.__proRoute) openPublicInfo('pro');
       else if (window.__infoRoute) openPublicInfo(window.__infoRoute);
-      else showApp('recipes');
+      // Vernieuwd: hetzelfde scherm als ervoor (Foodcost, een menu, een mep-lijst, ...), anders Alle recepten.
+      else restoreReloadedView();
       // Vernieuwd of een link naar een recept (/?recept=<id>): dat recept weer openen.
       const params = new URLSearchParams(location.search);
       const recept = params.get('recept');
-      if (recept && findRecipe(recept)) openRecipe(recept);
+      if (recept && findRecipe(recept) && !($('detail')?.classList.contains('active') && String(currentId) === recept))
+        openRecipe(recept);
       // Uit de herinneringsmail (api/_lib/mail.js, reminderMail): meteen de concepten, of meteen importeren.
       if (params.has('concepten') || params.has('toevoegen')) {
         history.replaceState(null, '', location.pathname);

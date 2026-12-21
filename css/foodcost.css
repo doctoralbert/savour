@@ -453,8 +453,7 @@ button.kp-trow:hover {
   font-size: 11px;
 }
 .kp-todo,
-.kp-suppliers,
-.kp-menus {
+.kp-suppliers {
   display: grid;
   margin: 0;
   padding: 0;
@@ -482,24 +481,6 @@ button.kp-trow:hover {
 .kp-todo li .btn,
 .kp-suppliers .kp-row-actions {
   margin-left: auto;
-}
-.kp-menus li button {
-  display: grid;
-  gap: 2px;
-  width: 100%;
-  padding: 12px 4px;
-  border: 0;
-  border-bottom: 1px solid var(--sv-line);
-  background: transparent;
-  color: var(--sv-text);
-  text-align: left;
-  cursor: pointer;
-}
-.kp-menus li button:hover {
-  background: var(--sv-surface);
-}
-.kp-menus small {
-  color: var(--sv-text-2);
 }
 .kp-back {
   justify-self: start;
@@ -530,6 +511,76 @@ button.kp-trow:hover {
 .kp-dog {
   border: 1px solid var(--sv-danger-line);
   color: var(--sv-danger);
+}
+/* Menu engineering als matrix: populair boven, winstgevend rechts. */
+.kp-menu-sum {
+  margin-bottom: var(--sv-space-3);
+}
+.kp-mx {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: 1fr auto;
+  gap: 6px 10px;
+  margin-top: var(--sv-space-4);
+}
+.kp-mx-y {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  justify-self: center;
+  align-self: center;
+  font-size: var(--sv-fs-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sv-text-3);
+}
+.kp-mx-x {
+  grid-column: 2;
+  justify-self: center;
+  font-size: var(--sv-fs-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sv-text-3);
+}
+.kp-mx-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.kp-mx-cell {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-height: 120px;
+  padding: 12px 14px;
+  border: 1px solid var(--sv-line);
+  border-radius: 12px;
+  background: var(--sv-surface);
+}
+.kp-mx-star {
+  border-color: rgba(232, 202, 141, 0.55);
+  background: linear-gradient(160deg, rgba(232, 202, 141, 0.14), transparent 70%), var(--sv-surface);
+}
+.kp-mx-cell .kp-class {
+  justify-self: start;
+}
+.kp-mx-cell small {
+  color: var(--sv-text-3);
+  font-size: var(--sv-fs-xs);
+  line-height: 1.4;
+}
+.kp-mx-cell ul {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--sv-fs-sm);
+}
+@media (max-width: 560px) {
+  .kp-mx-cell {
+    min-height: 0;
+    padding: 10px;
+  }
 }
 .kp-me {
   display: grid;
@@ -691,7 +742,52 @@ button.kp-trow:hover {
 
 /* ---- Gerecht: een bord uit recepten en ingrediënten ---- */
 .sv-dialog-box.kp-dialog.kp-dish {
-  width: min(680px, 100%);
+  width: min(1000px, 100%);
+}
+/* Gerecht: onderdelen links, live berekening rechts (stijl uit css/site.css, .fc-side). */
+.kp-dish-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: var(--sv-space-4);
+  align-items: start;
+}
+.kp-dish-main > .kp-sub:first-child {
+  margin-top: 0;
+}
+.kp-live {
+  top: 0;
+  color: var(--ink);
+  font-family: var(--sans);
+}
+.kp-live .fc-own input {
+  width: 100%;
+  height: 40px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 600 20px var(--serif);
+}
+.kp-live .fc-set input {
+  width: 100%;
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.kp-dish-more {
+  margin-top: var(--sv-space-3);
+}
+@media (max-width: 820px) {
+  .kp-dish-grid {
+    grid-template-columns: 1fr;
+  }
+  .kp-live {
+    position: static;
+  }
 }
 .kp-sub {
   margin: var(--sv-space-4) 0 0;
@@ -856,7 +952,8 @@ button.kp-trow:hover {
 
 /* ---- Snel rekenen: de gratis calculator van de website (css/site.css, .fc-calc) met dezelfde kleuren als daar.
    De website zet die kleuren op .site; in de app geven we ze hier mee, donker en licht. ---- */
-.kp-quick {
+.kp-quick,
+.kp-live {
   --paper: #0a0f10;
   --paper-2: #101819;
   --ink: #eee8dc;
@@ -874,7 +971,8 @@ button.kp-trow:hover {
   font-size: 17px;
   line-height: 1.7;
 }
-body.savour-light .kp-quick {
+body.savour-light .kp-quick,
+body.savour-light .kp-live {
   --paper: #f6f2ea;
   --paper-2: #efe8db;
   --ink: #1d201e;
@@ -956,4 +1054,1305 @@ body.savour-light .kp-quick {
   padding-top: var(--sv-space-3);
   border-top: 1px dashed var(--sv-line);
   font-size: var(--sv-fs-sm);
+}
+
+/* ---- Tools → Menu's (js/features/menus.js): het menu als menukaart, een gerecht klapt open om in te vullen ---- */
+.mn-none {
+  display: grid;
+  justify-items: center;
+  gap: var(--sv-space-3);
+  padding: clamp(40px, 8vw, 88px) 16px;
+  border-radius: 14px;
+  background: var(--sv-surface);
+  color: var(--sv-text-2);
+  text-align: center;
+}
+.mn-none p {
+  margin: 0;
+}
+.mn-none .mn-none-title {
+  color: var(--sv-text);
+  font-family: var(--sv-font-display);
+  font-size: 22px;
+}
+.mn-how {
+  display: grid;
+  gap: 10px;
+  max-width: 440px;
+  margin: 0 0 var(--sv-space-2);
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.mn-how li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  line-height: 1.45;
+}
+.mn-how-ic {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(232, 202, 141, 0.12);
+  color: var(--sv-gold);
+}
+.mn-al-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sv-gold);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.mn-al-how {
+  margin: 0 0 var(--sv-space-3);
+}
+.mn-archive {
+  margin-top: clamp(28px, 4vw, 44px);
+}
+.mn-archive > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  color: var(--sv-text-2);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.mn-archive > summary::-webkit-details-marker {
+  display: none;
+}
+.mn-archive > summary::after {
+  content: '›';
+  transition: transform 0.15s;
+}
+.mn-archive[open] > summary::after {
+  transform: rotate(90deg);
+}
+.mn-archive .mn-tile {
+  opacity: 0.75;
+}
+/* Elk menu als een klein menukaartje */
+.mn-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mn-tile {
+  position: relative;
+  border-radius: 14px;
+  background: linear-gradient(160deg, rgb(232 202 141 / 9%), transparent 46%), var(--sv-surface);
+  box-shadow: 0 14px 34px rgb(0 0 0 / 26%);
+  transition: transform 0.18s ease;
+}
+.mn-tile:hover {
+  transform: translateY(-3px);
+}
+.mn-tile-open {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  justify-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 330px;
+  padding: 32px 24px 22px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--sv-text);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+.mn-tile-open > small {
+  color: var(--sv-text-2);
+  font-size: var(--sv-fs-sm);
+}
+.mn-tile-open > small:first-child {
+  color: var(--sv-gold);
+}
+.mn-tile-open > b {
+  margin-top: 8px;
+  font-family: var(--sv-font-display);
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.mn-tile-open > b::after {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 1px;
+  margin: 16px auto 0;
+  background: var(--sv-gold);
+}
+.mn-tile-dishes {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  width: 100%;
+  padding: 18px 0 20px;
+  color: var(--sv-text-2);
+  line-height: 1.35;
+}
+.mn-tile-dishes > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mn-tile.is-carte .mn-tile-dishes {
+  text-align: left;
+}
+.mn-tile-dishes > .mn-tile-more {
+  color: var(--sv-text-3);
+  text-align: center;
+}
+.mn-tile-edit {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--sv-text-2);
+  cursor: pointer;
+}
+.mn-tile-edit:hover {
+  background: var(--sv-surface-2);
+  color: var(--sv-text);
+}
+@media (max-width: 600px) {
+  .mn-tile-open {
+    min-height: 0;
+    padding: 26px 20px 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mn-tile {
+    transition: none;
+  }
+}
+/* Gangenmenu: prijs per aantal gangen */
+.mn-card-head h2 button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.mn-card-head h2 button .sv-icon {
+  margin-left: 10px;
+  color: var(--sv-text-3);
+}
+.mn-card-head h2 button:hover .sv-icon {
+  color: var(--sv-gold);
+}
+.mn-gang-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 28px;
+  margin: var(--sv-space-4) 0 0;
+  color: var(--sv-text-2);
+}
+.mn-gang-line:empty {
+  display: none;
+}
+.mn-gang-line b {
+  margin-left: 4px;
+  color: var(--sv-text);
+  font-weight: 600;
+}
+.mn-gangs {
+  max-width: 820px;
+  margin: var(--sv-space-5) auto 0;
+}
+.kp-section .mn-gangs {
+  max-width: none;
+  margin-top: var(--sv-space-6);
+}
+.mn-gangs h3 {
+  margin: 0;
+  font-family: var(--sv-font-display);
+  font-size: 24px;
+  font-weight: 500;
+}
+.mn-gangs > p {
+  margin: 6px 0 var(--sv-space-3);
+  color: var(--sv-text-2);
+  font-size: var(--sv-fs-sm);
+}
+.mn-gangs-scroll {
+  overflow-x: auto;
+}
+.mn-gangs table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.mn-gangs th,
+.mn-gangs td {
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--sv-line);
+  text-align: center;
+}
+.mn-gangs tbody th,
+.mn-gangs tfoot th {
+  padding-right: 12px;
+  font-weight: 400;
+  line-height: 1.3;
+  text-align: left;
+}
+.mn-gangs thead b,
+.mn-gangs thead span {
+  display: block;
+}
+.mn-gangs thead b {
+  color: var(--sv-gold);
+  font-family: var(--sv-font-display);
+  font-size: 22px;
+  font-weight: 500;
+}
+.mn-gangs thead span {
+  color: var(--sv-text-2);
+  font-size: var(--sv-fs-xs);
+  font-weight: 400;
+}
+.mn-gangs tfoot th {
+  color: var(--sv-text-2);
+}
+.mn-gangs tfoot td {
+  min-width: 76px;
+  height: 40px;
+}
+.mn-gangs tfoot .is-over {
+  color: var(--sv-danger);
+}
+.mn-tick {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 36px;
+  cursor: pointer;
+}
+.mn-tick input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--sv-gold);
+}
+.mn-gang-price input {
+  width: 76px;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--sv-radius-sm);
+  background: var(--sv-surface-2);
+  color: var(--sv-text);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+}
+@media (max-width: 600px) {
+  .mn-gangs tbody th,
+  .mn-gangs tfoot th {
+    position: sticky;
+    left: 0;
+    min-width: 112px;
+    max-width: 130px;
+    background: var(--sv-bg);
+    font-size: var(--sv-fs-sm);
+  }
+}
+.mn-card {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: clamp(28px, 6vw, 64px) clamp(14px, 5vw, 56px);
+  border: 1px solid var(--sv-line);
+  border-radius: var(--sv-radius);
+  background: var(--sv-surface);
+  text-align: center;
+}
+.mn-card-head {
+  margin-bottom: clamp(20px, 4vw, 36px);
+}
+.mn-card-head h2 {
+  margin: 0;
+  color: var(--sv-gold);
+  font-family: var(--sv-font-display);
+  font-size: clamp(28px, 5vw, 42px);
+  font-weight: 500;
+  line-height: 1.15;
+}
+.mn-card-head p {
+  margin: 10px 0 0;
+  color: var(--sv-text-2);
+  font-size: var(--sv-fs-sm);
+}
+.mn-card-head::after {
+  content: '';
+  display: block;
+  width: 56px;
+  height: 1px;
+  margin: clamp(18px, 3vw, 28px) auto 0;
+  background: var(--sv-gold);
+}
+.mn-course-head {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: clamp(16px, 2.6vw, 24px) 12px;
+  border: 0;
+  border-radius: var(--sv-radius);
+  background: transparent;
+  color: var(--sv-text);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+.mn-course-head:hover b,
+.mn-course-head:focus-visible b {
+  color: var(--sv-gold);
+}
+.mn-course-n {
+  color: var(--sv-gold);
+  font-size: var(--sv-fs-xs);
+}
+.mn-course-head b {
+  font-family: var(--sv-font-display);
+  font-size: clamp(20px, 3vw, 26px);
+  font-weight: 500;
+  line-height: 1.25;
+}
+.mn-course-line {
+  max-width: 56ch;
+  color: var(--sv-text-2);
+  line-height: 1.6;
+}
+.mn-course-line i {
+  margin: 0 8px;
+  color: var(--sv-gold);
+  font-style: normal;
+}
+.mn-course-state {
+  color: var(--sv-text-3);
+  font-size: var(--sv-fs-xs);
+}
+.mn-course.is-open {
+  margin: var(--sv-space-3) 0;
+  border: 1px solid var(--sv-line-strong);
+  border-radius: var(--sv-radius);
+  background: var(--sv-bg);
+}
+.mn-dish {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sv-space-3);
+  padding: 0 clamp(12px, 3vw, 24px) var(--sv-space-4);
+  text-align: left;
+}
+.mn-parts-head,
+.mn-parts li {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr) 32px;
+  align-items: center;
+  gap: 12px;
+}
+.mn-parts-head {
+  color: var(--sv-text-3);
+  font-size: var(--sv-fs-xs);
+}
+.mn-parts {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--sv-line);
+  list-style: none;
+}
+.mn-parts li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--sv-line);
+}
+.mn-parts .kp-amount {
+  width: 100%;
+}
+.mn-name {
+  min-width: 0;
+  overflow-wrap: break-word;
+  line-height: 1.4;
+}
+.mn-recipe {
+  margin-left: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--sv-gold);
+  font: inherit;
+  font-size: var(--sv-fs-xs);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.mn-x {
+  font-size: 18px;
+  line-height: 1;
+  color: var(--sv-text-3);
+}
+.mn-dish-actions,
+.mn-dish-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sv-space-2);
+}
+.mn-dish-more button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.mn-empty {
+  margin: 0;
+  font-size: var(--sv-fs-sm);
+}
+.mn-card-note {
+  margin: var(--sv-space-4) 0 0;
+  color: var(--sv-text-3);
+  font-size: var(--sv-fs-sm);
+}
+@media (max-width: 560px) {
+  .mn-parts-head {
+    display: none;
+  }
+  .mn-parts li {
+    gap: 10px;
+    grid-template-columns: 96px minmax(0, 1fr) 32px;
+  }
+}
+
+/* MEP-lijsten maken: per gerecht of per component de partie */
+.mn-mep {
+  display: grid;
+  gap: var(--sv-space-4);
+}
+.mn-mep-dish {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.mn-mep-head,
+.mn-mep li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px;
+  align-items: center;
+  gap: 12px;
+}
+.mn-mep-head {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--sv-line-strong);
+}
+.mn-mep-head b {
+  font-family: var(--sv-font-display);
+  font-size: var(--sv-fs-lg);
+  font-weight: 500;
+}
+.mn-mep-head small {
+  color: var(--sv-text-2);
+}
+.mn-mep ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mn-mep li {
+  padding: 5px 0;
+  border-bottom: 1px solid var(--sv-line);
+  font-size: var(--sv-fs-sm);
+}
+.mn-mep .sv-dialog-input {
+  width: 100%;
+  margin: 0;
+}
+@media (max-width: 560px) {
+  .mn-mep li,
+  .mn-mep-head {
+    grid-template-columns: minmax(0, 1fr) 130px;
+  }
+}
+.mn-mep-actions {
+  position: sticky;
+  bottom: 0;
+  padding: 12px 0;
+  background: var(--sv-surface);
+}
+
+/* ---- Overzicht: drie stappen, voortgang en Nog te doen ---- */
+.kp-first-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--sv-space-3);
+}
+.kp-first-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--sv-space-4);
+  border: 1px solid var(--sv-line);
+  border-radius: var(--sv-radius);
+  background: var(--sv-surface);
+  color: var(--sv-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.kp-first-card:hover,
+.kp-first-card:focus-visible {
+  border-color: var(--sv-gold);
+}
+.kp-first-card b {
+  font-weight: 600;
+}
+.kp-first-sum {
+  color: var(--sv-gold);
+  font-family: var(--sv-font-display);
+  font-size: 26px;
+  line-height: 1.15;
+}
+.kp-first-card small {
+  color: var(--sv-text-2);
+}
+.kp-first-n {
+  margin: 0;
+}
+@media (max-width: 600px) {
+  .kp-first-card {
+    padding: var(--sv-space-3);
+  }
+  .kp-first-sum {
+    font-size: 21px;
+  }
+}
+.kp-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sv-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kp-steps li {
+  display: flex;
+  gap: 12px;
+  padding: var(--sv-space-4);
+  border: 1px solid var(--sv-line);
+  border-radius: var(--sv-radius);
+  background: var(--sv-surface);
+}
+.kp-steps li.is-now {
+  border-color: var(--sv-gold);
+}
+.kp-steps li > div {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.kp-steps h4,
+.kp-todo-group h4 {
+  margin: 0;
+  font-size: var(--sv-fs-md, 16px);
+  font-weight: 600;
+}
+.kp-steps p {
+  margin: 0;
+  color: var(--sv-text-2);
+  font-size: var(--sv-fs-sm);
+}
+.kp-steps small {
+  color: var(--sv-text-2);
+}
+.kp-step-n {
+  display: grid;
+  flex: 0 0 28px;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--sv-line-strong);
+  border-radius: 50%;
+  color: var(--sv-text-2);
+  font-size: var(--sv-fs-sm);
+  font-weight: 600;
+}
+.kp-steps .is-now .kp-step-n,
+.kp-steps .is-done .kp-step-n {
+  border-color: var(--sv-gold);
+  color: var(--sv-gold);
+}
+.kp-step-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+.kp-progress {
+  display: grid;
+  gap: 8px;
+  color: var(--sv-text-2);
+  font-size: var(--sv-fs-sm);
+}
+.kp-progress b {
+  color: var(--sv-text);
+  font-size: var(--sv-fs-lg);
+}
+.kp-bar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--sv-line);
+}
+.kp-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--sv-gold);
+}
+.kp-todos {
+  margin-top: var(--sv-space-5, 32px);
+}
+.kp-todo-group {
+  display: grid;
+  gap: 6px;
+  margin-top: var(--sv-space-2);
+}
+.kp-todo-group h4 small {
+  color: var(--sv-text-3);
+  font-weight: 400;
+}
+.kp-todo-group > p {
+  margin: 0;
+  font-size: var(--sv-fs-sm);
+}
+.kp-todo-group .kp-suggestions {
+  flex-basis: 100%;
+}
+.kp-verdict {
+  display: block;
+  color: var(--sv-text-2);
+  font-size: var(--sv-fs-xs);
+}
+.kp-verdict.is-high {
+  color: var(--sv-danger);
+}
+
+/* ---- Hoeveelheid per bord in de lijst ---- */
+.kp-amount {
+  flex: 0 0 96px;
+  width: 96px;
+  min-width: 0;
+  min-height: 40px;
+  align-self: center;
+  padding: 6px 10px;
+  border: 1px solid var(--sv-line-strong);
+  border-radius: var(--sv-radius-sm);
+  background: var(--sv-surface);
+  color: var(--sv-text);
+  font: inherit;
+  font-size: 16px;
+}
+.kp-amount::placeholder {
+  color: var(--sv-text-3);
+  font-size: var(--sv-fs-sm);
+}
+.kp-amount:focus {
+  border-color: var(--sv-gold);
+  outline: none;
+}
+.kp-lines li:has(.kp-amount) {
+  gap: 10px;
+}
+.kp-lines li:has(.kp-line-x) > button:not(.kp-line-x) {
+  flex: 1 1 auto;
+  align-items: center;
+  min-width: 0;
+}
+@media (max-width: 820px) {
+  .kp-steps {
+    grid-template-columns: 1fr;
+  }
+}
+.kp-lines .kp-amount {
+  margin: 4px 0;
+}
+.fc-tile-main b em {
+  display: block;
+  color: var(--sv-text-2);
+  font-family: var(--sv-font);
+  font-size: var(--sv-fs-sm);
+  font-style: normal;
+  font-weight: 400;
+}
+.kp-dish-bar {
+  display: none;
+}
+@media (max-width: 820px) {
+  .kp-dish-bar {
+    position: sticky;
+    z-index: 2;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: var(--sv-space-2) 0;
+    padding: 10px 12px;
+    border: 1px solid var(--sv-gold);
+    border-radius: var(--sv-radius-sm);
+    background: var(--sv-surface-2);
+    font-size: var(--sv-fs-sm);
+  }
+  .kp-dish-bar b {
+    color: var(--sv-gold);
+    font-variant-numeric: tabular-nums;
+  }
+  .kp-dish-bar b.is-high {
+    color: var(--sv-danger);
+  }
+}
+
+/* Foodcost → Gerechten: per menu gebundeld en uitklapbaar */
+.kp-groups {
+  display: grid;
+  gap: var(--sv-space-2);
+}
+.kp-group {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--sv-line);
+  border-radius: var(--sv-radius);
+  background: var(--sv-surface);
+}
+.kp-group-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 60px;
+  padding: 10px 16px;
+  border: 0;
+  background: transparent;
+  color: var(--sv-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.kp-group-head:hover,
+.kp-group .kp-trow:hover {
+  background: var(--sv-surface-2);
+}
+.kp-group-arrow {
+  flex: none;
+  color: var(--sv-gold);
+  transition: transform 0.15s;
+}
+.kp-group.is-open .kp-group-arrow {
+  transform: rotate(90deg);
+}
+.kp-group-name {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+.kp-group-name b {
+  font-family: var(--sv-font-display);
+  font-size: var(--sv-fs-lg);
+  font-weight: 500;
+}
+.kp-group-head small {
+  color: var(--sv-text-3);
+  font-size: var(--sv-fs-xs);
+}
+.kp-group-sum {
+  flex: none;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.kp-group .kp-table {
+  padding: 0 8px;
+}
+.kp-group .kp-trow:last-child {
+  border-bottom: 0;
+}
+.kp-group-foot {
+  padding: 10px 16px 14px;
+}
+.kp-loose {
+  margin-top: var(--sv-space-6);
+}
+
+/* À la carte kaart: breder, links uitgelijnd, koppen met gerechten en de prijs rechts */
+.mn-card.is-carte {
+  max-width: 1120px;
+}
+.mn-carte {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 44px);
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: left;
+}
+.mn-carte > div {
+  display: grid;
+  align-content: start;
+  gap: clamp(28px, 4vw, 44px);
+}
+.mn-section {
+  margin: 0 0 6px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--sv-gold);
+  color: var(--sv-gold);
+  font-family: var(--sv-font-display);
+  font-size: clamp(22px, 2.6vw, 28px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+.mn-section button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.mn-section button:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+.mn-section.is-none {
+  border-color: var(--sv-line-strong);
+  color: var(--sv-text-3);
+}
+.mn-carte .mn-course-head {
+  justify-items: start;
+  gap: 4px;
+  padding: 12px 0;
+  text-align: left;
+}
+.mn-dish-line {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  width: 100%;
+}
+.mn-carte .mn-dish-line b {
+  font-family: inherit;
+  font-size: var(--sv-fs-lg);
+  font-weight: 600;
+}
+.mn-dish-line i {
+  flex: 1;
+  min-width: 16px;
+  border-bottom: 1px dotted var(--sv-line-strong);
+}
+.mn-price-tag {
+  flex: none;
+  font-size: var(--sv-fs-lg);
+  font-variant-numeric: tabular-nums;
+}
+.mn-carte .mn-course-line {
+  font-size: var(--sv-fs-sm);
+}
+.mn-carte .mn-course.is-open .mn-course-head {
+  padding: 14px clamp(12px, 3vw, 24px);
+}
+.mn-price {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--sv-fs-sm);
+}
+.mn-price input {
+  width: 120px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--sv-radius-sm);
+  background: var(--sv-surface-2);
+  color: var(--sv-text);
+  font: inherit;
+  font-size: 16px;
+  text-align: right;
+}
+@media (min-width: 900px) {
+  .mn-carte.is-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 72px;
+    max-width: none;
+  }
+}
+body.savour-light .mn-tile {
+  box-shadow: 0 8px 24px rgb(60 45 20 / 10%);
+}
+
+/* ---- Pakbon of factuur lezen (js/features/delivery-import.js) ---- */
+.sv-dialog-box.kp-dialog.kp-delivery {
+  width: min(960px, 100%);
+}
+.kp-dl-ways {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sv-space-3);
+  margin-bottom: var(--sv-space-4);
+}
+.kp-dl-way {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 4px;
+  padding: 22px 16px;
+  border-radius: 14px;
+  background: rgba(232, 202, 141, 0.07);
+  color: var(--sv-text);
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.kp-dl-way:hover,
+.kp-dl-way:focus-within {
+  background: rgba(232, 202, 141, 0.15);
+}
+.kp-dl-way svg {
+  width: 28px;
+  height: 28px;
+  margin-bottom: 4px;
+  color: var(--sv-gold);
+}
+.kp-dl-way small {
+  color: var(--sv-text-3);
+  font-size: var(--sv-fs-xs);
+  line-height: 1.4;
+}
+.kp-dl-busy {
+  display: grid;
+  justify-items: center;
+  padding: 36px 12px;
+  text-align: center;
+}
+.kp-dl-spin {
+  width: 34px;
+  height: 34px;
+  margin-bottom: 14px;
+  border: 3px solid rgba(232, 202, 141, 0.25);
+  border-top-color: var(--sv-gold);
+  border-radius: 50%;
+  animation: kp-dl-spin 0.9s linear infinite;
+}
+@keyframes kp-dl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kp-dl-spin {
+    animation-duration: 3s;
+  }
+}
+.kp-dl-top {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.kp-dl-photo,
+.kp-dl-skipped {
+  margin: var(--sv-space-2) 0;
+  color: var(--sv-text-2);
+  font-size: var(--sv-fs-sm);
+}
+.kp-dl-photo summary,
+.kp-dl-skipped summary {
+  padding: 8px 0;
+  color: var(--sv-gold);
+  cursor: pointer;
+}
+.kp-dl-photo img {
+  display: block;
+  width: 100%;
+  margin-bottom: 8px;
+  border-radius: 10px;
+}
+.kp-dl-skipped ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kp-dl-skipped li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 0;
+}
+.kp-dl-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+.kp-dl-bar p {
+  margin: 0;
+  color: var(--sv-text-2);
+  font-size: var(--sv-fs-sm);
+}
+.kp-dl-rows {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.kp-dl-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.9fr) 104px 130px;
+  gap: 4px 14px;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--sv-text-2);
+  font-size: var(--sv-fs-sm);
+}
+.kp-dl-row.is-on {
+  background: rgba(232, 202, 141, 0.08);
+  color: var(--sv-text);
+}
+.kp-dl-row.has-doubt {
+  box-shadow: inset 3px 0 0 var(--sv-gold);
+}
+.kp-dl-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  cursor: pointer;
+}
+.kp-dl-name input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--sv-gold);
+}
+.kp-dl-name > span {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.kp-dl-name b {
+  font-weight: 600;
+}
+.kp-dl-row small {
+  color: var(--sv-text-3);
+  font-size: var(--sv-fs-xs);
+  line-height: 1.4;
+}
+.kp-dl-field {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.kp-dl-field > span {
+  color: var(--sv-text-3);
+  font-size: var(--sv-fs-xs);
+}
+.kp-dl-field .sv-dialog-input {
+  min-height: 38px;
+  margin: 0;
+  padding: 6px 10px;
+}
+.kp-dl-per {
+  display: grid;
+  justify-items: end;
+  text-align: right;
+}
+.kp-dl-per b {
+  font-weight: 600;
+}
+.kp-dl-info {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 2px;
+  padding-left: 28px;
+}
+.kp-delivery .kp-dl-doubt,
+.kp-delivery .kp-dl-change.is-up {
+  color: var(--sv-gold);
+}
+.kp-delivery .kp-dl-raw {
+  overflow-wrap: anywhere;
+}
+.kp-dl-save {
+  position: sticky;
+  bottom: -30px;
+  z-index: 2;
+  justify-content: flex-end;
+  margin: var(--sv-space-3) -30px -30px;
+  padding: 14px 30px;
+  background: var(--dlg-bg, var(--sv-surface));
+  box-shadow: 0 -14px 24px -18px rgba(0, 0, 0, 0.6);
+}
+.kp-delivery .kp-note {
+  margin: var(--sv-space-3) 0 0;
+}
+.kp-dialog textarea.sv-dialog-input:not(#_) {
+  padding: 10px 12px;
+  line-height: 1.5;
+}
+.savour-light .kp-dl-row {
+  background: rgba(60, 46, 20, 0.04);
+}
+.savour-light .kp-dl-row.is-on {
+  background: rgba(201, 160, 78, 0.14);
+}
+@media (max-width: 720px) {
+  .kp-dl-top {
+    grid-template-columns: 1fr;
+  }
+  .kp-dl-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .kp-dl-name {
+    grid-column: 1 / -1;
+  }
+  .kp-dl-per {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    padding-left: 28px;
+  }
+  .kp-dl-way {
+    padding: 18px 10px;
+  }
+  .kp-dl-save {
+    bottom: calc(-22px - env(safe-area-inset-bottom));
+    margin: var(--sv-space-3) -20px calc(-22px - env(safe-area-inset-bottom));
+    padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+  }
+}
+
+/* ---- Allergenenoverzicht printen (menusPrintAllergens): A4 liggend, zwart op wit ---- */
+.al-print {
+  position: fixed;
+  top: 0;
+  left: -10000px;
+  pointer-events: none;
+}
+.al-sheet {
+  box-sizing: border-box;
+  width: 297mm;
+  padding: 14mm 14mm 12mm;
+  background: #fff;
+  color: #17191a;
+  font-family: var(--sv-font-body, 'DM Sans', sans-serif);
+  font-size: 10pt;
+}
+.al-logo {
+  float: right;
+  max-width: 45mm;
+  max-height: 18mm;
+  object-fit: contain;
+}
+.al-sheet .al-name {
+  margin: 0 0 2mm;
+  font-weight: 700;
+  font-size: 12pt;
+}
+.al-sheet h1 {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 18pt;
+  font-weight: 600;
+}
+.al-sheet .al-menu {
+  margin: 1mm 0 0;
+  font-size: 11pt;
+}
+.al-sheet .al-date {
+  margin: 1mm 0 6mm;
+  color: #555;
+  font-size: 9pt;
+}
+.al-sheet table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.al-sheet th,
+.al-sheet td {
+  padding: 2.2mm 1.5mm;
+  border-bottom: 0.2mm solid #d9d6cf;
+  text-align: center;
+}
+.al-sheet thead th {
+  vertical-align: bottom;
+  font-size: 7.5pt;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.al-sheet thead th:first-child,
+.al-sheet tbody th {
+  text-align: left;
+}
+.al-sheet tbody th {
+  font-weight: 600;
+}
+.al-sheet td {
+  font-size: 11pt;
+  font-weight: 700;
+}
+.al-sheet tr.al-sec th {
+  padding-top: 5mm;
+  border-bottom: 0.4mm solid #b8954f;
+  font-family: 'Playfair Display', serif;
+  font-size: 11pt;
+}
+.al-sheet tbody tr {
+  break-inside: avoid;
+}
+.al-sheet .al-foot {
+  margin: 5mm 0 0;
+  color: #555;
+  font-size: 8pt;
+}
+@media print {
+  body.al-printing > *:not(#allergenPrint) {
+    display: none !important;
+  }
+  body.al-printing {
+    background: #fff !important;
+  }
+  .al-print {
+    position: static;
+    left: auto;
+  }
+  .al-sheet {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
 }

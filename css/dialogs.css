@@ -1,0 +1,501 @@
+/* Pop-ups (2026-12-20): één vormgeving voor elk venster in de app.
+   - kleine vragen (js/core/dialog.js, #svDialog): gecentreerd, met een rond teken, titel in Playfair en een gouden lijntje,
+     net als de kaartjes van Menu's;
+   - werkvensters (.sv-dialog-box en .modalbox): zelfde vlak, zelfde titel en zelfde kruisje, tekst links;
+   - op de telefoon schuift elk venster van onderen in beeld;
+   - de korte melding (.toast).
+   Nieuw venster? Gebruik .modal.sv-dialog > .sv-dialog-box en het klopt vanzelf. */
+:root {
+  --dlg-bg: #10181a;
+  --dlg-glow: rgba(232, 202, 141, 0.13);
+  --dlg-ring: rgba(232, 202, 141, 0.16);
+  --dlg-soft: rgba(255, 255, 255, 0.045);
+  --dlg-soft-2: rgba(232, 202, 141, 0.1);
+  --dlg-accent: #e8ca8d;
+  --dlg-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.95);
+  --dlg-danger: #a4473a;
+  --dlg-danger-soft: rgba(224, 164, 151, 0.14);
+}
+body.savour-light {
+  --dlg-bg: #fffdf9;
+  --dlg-glow: rgba(217, 180, 106, 0.2);
+  --dlg-ring: rgba(138, 106, 34, 0.12);
+  --dlg-soft: #f7f2e8;
+  --dlg-soft-2: #f2e8d3;
+  --dlg-accent: #a9822f;
+  --dlg-shadow: 0 40px 90px -34px rgba(70, 50, 15, 0.55);
+  --dlg-danger-soft: rgba(164, 71, 58, 0.1);
+}
+
+/* ---- Achtergrond: de pagina blijft zacht zichtbaar ---- */
+html body .modal:not(#_),
+.import-busy-modal {
+  /* Bewust geen backdrop-filter: het hele scherm vervagen maakt een gewone laptop traag. */
+  background: rgba(4, 7, 8, 0.8);
+  backdrop-filter: none;
+}
+html body.savour-light .modal:not(#_),
+body.savour-light .import-busy-modal {
+  background: rgba(52, 43, 28, 0.55);
+}
+html body .modal.open:not(#_) {
+  animation: dlg-fade 0.18s ease-out;
+}
+html body .modal.open:not(#_) > :is(.sv-dialog-box, .modalbox, .cropbox) {
+  animation: dlg-in 0.26s cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+@keyframes dlg-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes dlg-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.975);
+  }
+}
+@keyframes dlg-up {
+  from {
+    transform: translateY(60px);
+    opacity: 0;
+  }
+}
+
+/* ---- Het vlak ---- */
+html body .modal:not(#_):not(#_):not(#_):not(#authModal) > :is(.sv-dialog-box, .modalbox, .cropbox),
+html body .import-busy-box.import-busy-box {
+  border: 0 !important;
+  border-radius: 24px !important;
+  background: radial-gradient(120% 220px at 50% -40px, var(--dlg-glow), transparent 72%) no-repeat var(--dlg-bg) !important;
+  box-shadow:
+    0 0 0 1px var(--dlg-ring),
+    var(--dlg-shadow) !important;
+  color: var(--sv-text) !important;
+  scrollbar-width: thin;
+}
+.sv-dialog-box {
+  width: min(440px, 100%);
+  padding: 30px;
+}
+
+/* ---- Titels ---- */
+html body .modal:not(#authModal) .sv-dialog-title.sv-dialog-title,
+html body .modal:not(#authModal) > .modalbox h2,
+html body .modal:not(#authModal) > .cropbox h2 {
+  font-family: var(--sv-font-display);
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+.sv-dialog-text {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ---- Kruisje: overal hetzelfde rondje ---- */
+html
+  body
+  .modal:not(#_):not(#_):not(#_):not(#authModal)
+  :is(.sv-dialog-close, .sv-dialog-x, .share-close, .kt-close, .help-close) {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  min-height: 0;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 50%;
+  background: var(--dlg-soft);
+  color: var(--sv-text-2);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+html
+  body
+  .modal:not(#_):not(#_):not(#_):not(#authModal)
+  :is(.sv-dialog-close, .sv-dialog-x, .share-close, .kt-close, .help-close):is(:hover, :focus-visible) {
+  background: var(--dlg-soft-2);
+  color: var(--sv-text);
+}
+:is(.sv-dialog-close, .sv-dialog-x, .share-close) {
+  top: 16px;
+  right: 16px;
+}
+
+/* ---- Keuzes: een rij per keuze, met pijltje ---- */
+.sv-dialog-choices {
+  gap: 8px;
+  margin-top: 20px;
+}
+.sv-dialog-choice {
+  position: relative;
+  min-height: 54px;
+  padding: 13px 44px 13px 16px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--dlg-soft);
+  box-shadow: inset 0 0 0 1px transparent;
+  font-size: 15px;
+  line-height: 1.35;
+  transition:
+    background 0.16s,
+    box-shadow 0.16s;
+}
+.sv-dialog-choice::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  width: 7px;
+  height: 7px;
+  margin-top: -4px;
+  border: solid var(--dlg-accent);
+  border-width: 1.6px 1.6px 0 0;
+  transform: rotate(45deg);
+  opacity: 0.65;
+  transition:
+    transform 0.16s,
+    opacity 0.16s;
+}
+.sv-dialog-choice small {
+  margin-top: 3px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.sv-dialog-choice.is-primary {
+  background: var(--dlg-soft-2);
+  box-shadow: inset 0 0 0 1px var(--dlg-ring);
+}
+.sv-dialog-choice:hover,
+.sv-dialog-choice:focus-visible {
+  outline: none;
+  background: var(--dlg-soft-2);
+  box-shadow: inset 0 0 0 1.5px var(--dlg-accent);
+}
+.sv-dialog-choice:hover::after {
+  opacity: 1;
+  transform: translateX(3px) rotate(45deg);
+}
+.sv-dialog-choice.has-icon {
+  padding-left: 66px;
+  min-height: 60px;
+}
+.sv-dialog-choice-ic {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-top: -20px;
+  border-radius: 12px;
+  background: var(--dlg-soft-2);
+  color: var(--dlg-accent);
+}
+
+/* ---- Invulveld ---- */
+html body .modal:not(#_) .sv-dialog-input {
+  min-height: 50px;
+  border-radius: 12px !important;
+  font-size: 16px;
+}
+
+/* ---- Knoppen ---- */
+.sv-dialog-actions {
+  gap: 10px;
+  margin-top: 24px;
+}
+html body .modal:not(#_):not(#_):not(#_):not(#authModal) :is(.sv-dialog-actions, .actions) .btn {
+  min-height: 48px;
+  padding-inline: 20px;
+  border-radius: 12px !important;
+}
+
+/* ---- Kleine vraag (askConfirm, askText, askChoice): gecentreerd zoals een menukaart ---- */
+#svDialog .sv-dialog-box {
+  padding: 34px 30px 26px;
+  text-align: center;
+}
+.sv-dialog-badge {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: var(--dlg-soft-2);
+  box-shadow: inset 0 0 0 1px var(--dlg-ring);
+  color: var(--dlg-accent);
+}
+#svDialog .sv-dialog-title {
+  padding: 0 12px;
+  overflow-wrap: anywhere;
+}
+#svDialog .sv-dialog-title::after {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 1.5px;
+  margin: 15px auto 0;
+  background: var(--dlg-accent);
+}
+/* Een hele zin als titel: kleiner, anders wordt het een muur van letters. */
+html body #svDialog.is-long .sv-dialog-title.sv-dialog-title {
+  font-size: 20px;
+  line-height: 1.35;
+}
+#svDialog .sv-dialog-text {
+  margin-top: 14px;
+}
+/* Een opsomming of lange uitleg leest links uitgelijnd beter. */
+#svDialog.is-read .sv-dialog-text {
+  text-align: left;
+}
+#svDialog .sv-dialog-input {
+  text-align: center;
+}
+#svDialog .sv-dialog-choices {
+  margin-inline: -4px;
+  padding: 2px 4px;
+}
+#svDialog .sv-dialog-actions .btn {
+  flex: 1 1 0;
+  justify-content: center;
+}
+/* Bij keuzes is Annuleren alleen een rustige tekstknop. */
+html body #svDialog.is-choice:not(#_):not(#_):not(#_) .sv-dialog-actions .btn[data-cancel] {
+  background: transparent !important;
+  color: var(--sv-text-2) !important;
+}
+html body #svDialog.is-choice:not(#_):not(#_):not(#_) .sv-dialog-actions .btn[data-cancel]:hover {
+  color: var(--sv-text) !important;
+  background: var(--dlg-soft) !important;
+}
+#svDialog.is-choice .sv-dialog-actions {
+  margin-top: 12px;
+}
+#svDialog.is-danger {
+  --dlg-accent: var(--sv-danger);
+  --dlg-glow: var(--dlg-danger-soft);
+  --dlg-soft-2: var(--dlg-danger-soft);
+}
+
+/* ---- Korte melding onderin ---- */
+.toast {
+  right: auto;
+  bottom: 28px;
+  left: 50%;
+  z-index: 10060;
+  width: max-content;
+  max-width: min(460px, calc(100vw - 32px));
+  box-sizing: border-box;
+  padding: 14px 22px 14px 40px;
+  border: 0;
+  border-radius: 16px;
+  background: #141d1f;
+  box-shadow:
+    0 0 0 1px rgba(232, 202, 141, 0.28),
+    0 24px 50px -18px rgba(0, 0, 0, 0.7);
+  color: #f6f1e6;
+  font-family: var(--sv-font);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.45;
+  transform: translateX(-50%);
+  animation: dlg-toast 0.28s cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+.toast::before {
+  content: '';
+  position: absolute;
+  top: 21px;
+  left: 20px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e8ca8d;
+  box-shadow: 0 0 0 4px rgba(232, 202, 141, 0.18);
+}
+@keyframes dlg-toast {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 16px);
+  }
+}
+
+/* ---- Telefoon: van onderen, over de volle breedte ---- */
+@media (max-width: 760px) {
+  html body .modal:not(#_):not(#_):not(#_):not(#authModal) {
+    align-items: flex-end;
+    padding: 24px 0 0 !important;
+  }
+  html body .modal:not(#_):not(#_):not(#_):not(#authModal) > :is(.sv-dialog-box, .modalbox, .cropbox) {
+    width: 100% !important;
+    max-width: none !important;
+    max-height: 100% !important;
+    margin: 0 !important;
+    padding: 34px 20px calc(22px + env(safe-area-inset-bottom)) !important;
+    border-radius: 26px 26px 0 0 !important;
+    /* Het streepje bovenin hoort bij het vlak en scrolt niet weg. */
+    background:
+      linear-gradient(var(--sv-line-strong), var(--sv-line-strong)) 50% 10px / 40px 4px no-repeat,
+      radial-gradient(120% 220px at 50% -40px, var(--dlg-glow), transparent 72%) no-repeat,
+      var(--dlg-bg) !important;
+  }
+  html body .modal.open:not(#_):not(#authModal) > :is(.sv-dialog-box, .modalbox, .cropbox) {
+    animation: dlg-up 0.28s cubic-bezier(0.2, 0.8, 0.25, 1);
+  }
+  html body .modal:not(#authModal) .sv-dialog-title.sv-dialog-title,
+  html body .modal:not(#authModal) > .modalbox h2,
+  html body .modal:not(#authModal) > .cropbox h2 {
+    font-size: 23px;
+  }
+  .toast {
+    bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .modal.open:not(#_),
+  html body .modal.open:not(#_) > *,
+  .toast {
+    animation: none !important;
+  }
+}
+@media print {
+  .toast {
+    display: none !important;
+  }
+}
+
+/* ---- Voorrang op de algemene knopregels (css/app-style.css zet elke knop vlak en hoekig) ---- */
+html body .modal:not(#_):not(#_):not(#_) .sv-dialog-choice {
+  border-radius: 14px !important;
+}
+html
+  body
+  .modal:not(#_):not(#_):not(#_):not(#authModal)
+  :is(.sv-dialog-close, .sv-dialog-x, .share-close, .kt-close, .help-close) {
+  border-radius: 50% !important;
+}
+html body #svDialog:not(#_):not(#_):not(#_) .btn.sv-danger.sv-danger.sv-danger {
+  background: #a4473a !important;
+  color: #fff !important;
+}
+html body #svDialog:not(#_):not(#_):not(#_) .btn.sv-danger.sv-danger.sv-danger:hover {
+  background: #8e3a2f !important;
+}
+
+/* ---- Vensters met .modalbox: zelfde ruimte, smal als er maar één vraag in staat ---- */
+.modal:not(#authModal) > .modalbox {
+  position: relative;
+  scrollbar-color: var(--dlg-ring) transparent;
+}
+.sv-dialog-box {
+  scrollbar-color: var(--dlg-ring) transparent;
+}
+.modal:not(#authModal) > .modalbox > h2 {
+  padding-right: 48px;
+}
+.modal:not(#authModal) > .modalbox > h2 + .muted {
+  margin-top: 8px;
+}
+html body .modal:not(#_):not(#authModal) .eyebrow {
+  color: var(--dlg-accent);
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+@media (min-width: 761px) {
+  html body .modal:not(#_):not(#authModal) > :is(.modalbox, .cropbox) {
+    padding: 30px;
+  }
+  :is(#newFolderModal, #newSharedFolderModal) > .modalbox {
+    width: min(460px, 100%);
+  }
+}
+
+/* ---- Inhoud van werkvensters: lucht onder de titel, labels in gewone letters ---- */
+.modal:not(#svDialog) .sv-dialog-title:not(:has(+ .sv-dialog-text)) {
+  margin-bottom: 18px;
+}
+.modal .sv-dialog-box h3 {
+  margin-bottom: 10px;
+}
+.modal .sv-dialog-box :is(.product-field, .product-field > span, legend, .kp-fig > span, .kp-thead, .eyebrow),
+.modal .sv-dialog-box label > span {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+.modal .sv-dialog-box :is(.product-field, .product-field > span, .product-allergens legend) {
+  font-size: 13.5px;
+}
+.modal .sv-dialog-box .product-field .sv-dialog-input {
+  text-transform: none;
+}
+
+/* ---- Inloggen: houdt zijn eigen scherm, met dezelfde velden, labels en kruisje ---- */
+html body #authModal:not(#_):not(#_) .modalbox :is(input[type='text'], input[type='password'], input[type='email']) {
+  border-color: transparent !important;
+  border-radius: 12px !important;
+  background-color: var(--app-soft) !important;
+}
+html body #authModal .field label {
+  font-size: 13.5px !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+html body #authModal:not(#_):not(#_) .auth-close {
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: var(--dlg-soft) !important;
+}
+html body #authModal:not(#_):not(#_) .auth-forgot {
+  color: var(--dlg-accent) !important;
+}
+/* Kleine labels in een gerecht en in de lijst met cijfers. */
+.modal .sv-dialog-box .fc-kicker {
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+/* ---- Vaste balken in een lang venster (knoppen onderin, kop bovenin): tot aan de rand, zodat er niets onderdoor
+        zichtbaar is ---- */
+html body .modal .sv-dialog-box .mn-mep-actions {
+  --dlg-pad: 30px;
+  bottom: calc(var(--dlg-pad) * -1);
+  margin-bottom: calc(var(--dlg-pad) * -1);
+  padding-bottom: 22px;
+  background: var(--dlg-bg);
+}
+html body .modal:not(#_):not(#_) .modalbox > .picker-actions {
+  --dlg-pad: 30px;
+  top: calc(var(--dlg-pad) * -1);
+  margin-top: calc(var(--dlg-pad) * -1);
+  padding-top: 24px;
+  background: linear-gradient(transparent, var(--dlg-bg) 26px) !important;
+}
+html body #authModal:not(#_) .eyebrow {
+  color: var(--dlg-accent);
+}
+@media (max-width: 760px) {
+  html body .modal .sv-dialog-box .mn-mep-actions {
+    --dlg-pad: calc(22px + env(safe-area-inset-bottom));
+    padding-bottom: var(--dlg-pad);
+  }
+  html body .modal:not(#_):not(#_) .modalbox > .picker-actions {
+    --dlg-pad: 18px;
+  }
+}
+
+/* Het pijltje naar boven hoort bij de pagina, niet over een open venster heen. */
+body:has(.modal.open) > .sv-scroll-top {
+  display: none;
+}

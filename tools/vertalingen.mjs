@@ -1,5 +1,814 @@
 // Brontabel voor de vertalingen: [Nederlands, Engels, Duits, Spaans].
 export const strings = [
+  ['met {pct} btw (Savour haalt die eraf)', 'incl. {pct} VAT (Savour takes it off)', 'mit {pct} MwSt. (Savour zieht sie ab)', 'con {pct} de IVA (Savour lo descuenta)'],
+  // ---- Menu's: archief, allergenen printen, gedeelde prijzen (2026-12-20) ----
+  ["In het archief", "Archived", "Im Archiv", "Archivado"],
+  ["nog leeg", "still empty", "noch leer", "aún vacía"],
+  ["Mijn lijst", "My list", "Meine Liste", "Mi lista"],
+  ["Printen voor de bediening", "Print for front of house", "Für den Service drucken", "Imprimir para la sala"],
+  ["Bij een paar gerechten weet Savour nog niet alles wat erin zit. Die krijgen een vraagteken op de print. Vul ze eerst aan, of print toch.", "For a few dishes Savour does not yet know everything that is in them. They get a question mark on the print. Complete them first, or print anyway.", "Bei ein paar Gerichten weiß Savour noch nicht alles, was drin ist. Sie bekommen ein Fragezeichen auf dem Ausdruck. Ergänze sie zuerst oder drucke trotzdem.", "En algunos platos Savour aún no sabe todo lo que llevan. Salen con un signo de interrogación en la impresión. Complétalos primero o imprime de todos modos."],
+  ["Toch printen", "Print anyway", "Trotzdem drucken", "Imprimir de todos modos"],
+  ["Allergenenoverzicht", "Allergen overview", "Allergenübersicht", "Resumen de alérgenos"],
+  ["Bijgewerkt op", "Updated on", "Aktualisiert am", "Actualizado el"],
+  ["Gemaakt met Savour op basis van de ingrediënten van elk gerecht. Controleer bij twijfel het recept en de verpakking.", "Made with Savour from the ingredients of each dish. If in doubt, check the recipe and the packaging.", "Erstellt mit Savour aus den Zutaten jedes Gerichts. Prüfe im Zweifel das Rezept und die Verpackung.", "Hecho con Savour a partir de los ingredientes de cada plato. En caso de duda, revisa la receta y el envase."],
+  ["? = nog niet zeker, vraag het na in de keuken.", "? = not certain yet, ask the kitchen.", "? = noch nicht sicher, frag in der Küche nach.", "? = aún no es seguro, pregunta en cocina."],
+  ["Kies wat dit is", "Choose what this is", "Wähle, was das ist", "Elige qué es"],
+  ["Schrijf je componenten zoals op de mep-lijst, bijvoorbeeld “knol gestoofd”. Klik op een onbekende naam en kies wat het is (Knolselderij): Savour onthoudt het voor al je recepten en gerechten.", "Write your components as on the prep list, for example “braised celeriac”. Click an unknown name and choose what it is (Celeriac): Savour remembers it for all your recipes and dishes.", "Schreib deine Komponenten wie auf der Mise-en-place-Liste, zum Beispiel „Knolle geschmort“. Klicke auf einen unbekannten Namen und wähle, was es ist (Knollensellerie): Savour merkt es sich für alle deine Rezepte und Gerichte.", "Escribe tus componentes como en la lista de mise en place, por ejemplo “apionabo guisado”. Haz clic en un nombre desconocido y elige qué es (Apionabo): Savour lo recuerda para todas tus recetas y platos."],
+  ["Savour kijkt elke gedeelde prijs eerst na en gebruikt hem alleen samen met die van minstens 4 andere keukens, als mediaan. Je naam, leveranciers en losse prijzen worden nooit getoond. Zet je dit uit, dan telt je volgende berekening niet meer mee.", "Savour checks every shared price first and only uses it together with those of at least 4 other kitchens, as a median. Your name, suppliers and individual prices are never shown. Turn this off and your next calculation no longer counts.", "Savour prüft jeden geteilten Preis zuerst und nutzt ihn nur zusammen mit denen von mindestens 4 anderen Küchen, als Median. Dein Name, deine Lieferanten und einzelne Preise werden nie gezeigt. Schaltest du das aus, zählt deine nächste Berechnung nicht mehr mit.", "Savour revisa primero cada precio compartido y solo lo usa junto con los de al menos otras 4 cocinas, como mediana. Tu nombre, tus proveedores y los precios sueltos nunca se muestran. Si lo desactivas, tu próximo cálculo ya no cuenta."],
+  // ---- Uitleg foodcost en menu's (2026-12-20) ----
+  ["Zo werkt foodcost", "How food cost works", "So funktioniert der Wareneinsatz", "Así funciona el escandallo"],
+  ["Wat je hier doet", "What you do here", "Was du hier machst", "Qué haces aquí"],
+  ["Je ziet wat een recept of gerecht kost, wat je ervoor moet vragen en wat je eraan overhoudt. Alle bedragen zijn zonder btw. Jouw prijzen ziet alleen jij, ook in een keukenteam.", "You see what a recipe or dish costs, what to charge for it and what you keep. All amounts exclude VAT. Only you see your prices, also in a kitchen team.", "Du siehst, was ein Rezept oder Gericht kostet, was du dafür verlangen solltest und was dir bleibt. Alle Beträge ohne MwSt. Deine Preise siehst nur du, auch in einem Küchenteam.", "Ves lo que cuesta una receta o un plato, cuánto cobrar y cuánto te queda. Todos los importes son sin IVA. Solo tú ves tus precios, también en un equipo de cocina."],
+  ["Hier begin je: drie stappen naar je eerste kostprijs en een lijst met wat nog ontbreekt, elk met een knop om het meteen in te vullen.", "Start here: three steps to your first cost price and a list of what is still missing, each with a button to fill it in right away.", "Hier fängst du an: drei Schritte zu deinem ersten Wareneinsatz und eine Liste mit allem, was noch fehlt, jeweils mit einem Knopf zum sofortigen Ausfüllen.", "Empieza aquí: tres pasos hacia tu primer coste y una lista de lo que aún falta, cada cosa con un botón para rellenarla enseguida."],
+  ["Zet je inkoopprijzen erin: laat Savour een pakbon of factuur lezen, laad een prijslijst van je leverancier in of vul losse prijzen in. Een oude bon verdringt nooit een nieuwere prijs.", "Add your purchase prices: let Savour read a delivery note or invoice, load a price list from your supplier or enter single prices. An old note never replaces a newer price.", "Trage deine Einkaufspreise ein: Lass Savour einen Lieferschein oder eine Rechnung lesen, lade eine Preisliste deines Lieferanten hoch oder gib einzelne Preise ein. Ein alter Beleg verdrängt nie einen neueren Preis.", "Añade tus precios de compra: deja que Savour lea un albarán o una factura, carga una lista de precios de tu proveedor o introduce precios sueltos. Un albarán antiguo nunca sustituye un precio más reciente."],
+  ["Richtprijzen", "Guide prices", "Richtpreise", "Precios orientativos"],
+  ["Heb je voor een ingrediënt nog geen eigen prijs, dan rekent Savour met een richtprijs: een afgeronde horecaprijs, te herkennen aan ≈. Met je eigen prijs klopt het precies voor jouw keuken.", "If an ingredient has no price of your own yet, Savour uses a guide price: a rounded trade price, marked with ≈. With your own price it matches your kitchen exactly.", "Hast du für eine Zutat noch keinen eigenen Preis, rechnet Savour mit einem Richtpreis: einem gerundeten Gastronomiepreis, erkennbar an ≈. Mit deinem eigenen Preis stimmt es genau für deine Küche.", "Si un ingrediente aún no tiene precio propio, Savour calcula con un precio orientativo: un precio de hostelería redondeado, marcado con ≈. Con tu propio precio cuadra exactamente con tu cocina."],
+  ["Recepten en gerechten", "Recipes and dishes", "Rezepte und Gerichte", "Recetas y platos"],
+  ["Bij Recepten zie je de kostprijs van elk recept. Bij Gerechten zet je recepten en ingrediënten bij elkaar zoals ze op het bord komen, per menu gebundeld. Snel rekenen is voor een losse berekening.", "Recipes shows the cost of every recipe. In Dishes you combine recipes and ingredients as they go on the plate, grouped per menu. Quick calculation is for a one-off sum.", "Unter Rezepte siehst du den Wareneinsatz jedes Rezepts. Unter Gerichte stellst du Rezepte und Zutaten so zusammen, wie sie auf den Teller kommen, nach Menü gebündelt. Schnell rechnen ist für eine einzelne Berechnung.", "En Recetas ves el coste de cada receta. En Platos juntas recetas e ingredientes tal como van al plato, agrupados por menú. Cálculo rápido es para un cálculo suelto."],
+  ["Nooit € 0", "Never € 0", "Nie € 0", "Nunca 0 €"],
+  ["Ontbreekt er een prijs, dan telt Savour die nooit als € 0. Het totaal staat dan als ondergrens (≥), met erbij wat nog open staat.", "If a price is missing, Savour never counts it as € 0. The total then shows as a minimum (≥), along with what is still open.", "Fehlt ein Preis, zählt Savour ihn nie als € 0. Die Summe steht dann als Untergrenze (≥) da, zusammen mit dem, was noch offen ist.", "Si falta un precio, Savour nunca lo cuenta como 0 €. El total aparece entonces como mínimo (≥), junto con lo que aún falta."],
+  ["Zo werken menu’s", "How menus work", "So funktionieren Menüs", "Así funcionan los menús"],
+  ["Gangenmenu of kaart", "Set menu or à la carte", "Menü oder Karte", "Menú degustación o carta"],
+  ["Een gangenmenu heeft een prijs per aantal gangen. Een à la carte kaart heeft koppen, zoals voorgerechten en hoofdgerechten, en een prijs per gerecht.", "A set menu has a price per number of courses. An à la carte menu has headings, such as starters and mains, and a price per dish.", "Ein Menü hat einen Preis pro Anzahl Gänge. Eine À-la-carte-Karte hat Überschriften, etwa Vorspeisen und Hauptgerichte, und einen Preis pro Gericht.", "Un menú por pasos tiene un precio por número de pasos. Una carta tiene secciones, como entrantes y principales, y un precio por plato."],
+  ["Gerechten en componenten", "Dishes and components", "Gerichte und Komponenten", "Platos y componentes"],
+  ["Elk gerecht bestaat uit componenten: je eigen recepten of losse ingrediënten. Klik op een gerecht om het open te klappen en in te vullen.", "Every dish is made of components: your own recipes or single ingredients. Click a dish to expand it and fill it in.", "Jedes Gericht besteht aus Komponenten: deinen eigenen Rezepten oder einzelnen Zutaten. Klicke auf ein Gericht, um es aufzuklappen und auszufüllen.", "Cada plato se compone de componentes: tus propias recetas o ingredientes sueltos. Haz clic en un plato para desplegarlo y rellenarlo."],
+  ["Vier tabbladen", "Four tabs", "Vier Reiter", "Cuatro pestañas"],
+  ["In een open menu zie je de kaart, de kostprijs, de mep en de allergenen. Alles over één menu op één plek.", "In an open menu you see the menu card, the cost, the mise en place and the allergens. Everything about one menu in one place.", "In einem geöffneten Menü siehst du die Karte, den Wareneinsatz, die Mise en place und die Allergene. Alles zu einem Menü an einem Ort.", "En un menú abierto ves la carta, el coste, la mise en place y los alérgenos. Todo sobre un menú en un solo lugar."],
+  ["Met Mep-lijsten maken kies je per component de partie. Savour zet alles in één mep-lijst per partie en haalt nooit iets weg uit een bestaande lijst.", "With Make prep lists you choose the section for each component. Savour puts everything in one prep list per section and never removes anything from an existing list.", "Mit Mise-en-place-Listen erstellen wählst du für jede Komponente den Posten. Savour legt pro Posten eine Liste an und entfernt nie etwas aus einer bestehenden Liste.", "Con Crear listas de mise en place eliges la partida de cada componente. Savour lo pone todo en una lista por partida y nunca quita nada de una lista existente."],
+  ["Maak een gangenmenu of een à la carte kaart.", "Create a set menu or an à la carte menu.", "Erstelle ein Menü oder eine À-la-carte-Karte.", "Crea un menú por pasos o una carta."],
+  ["Zet je gerechten erop, met je eigen recepten als componenten.", "Add your dishes, with your own recipes as components.", "Füge deine Gerichte hinzu, mit deinen eigenen Rezepten als Komponenten.", "Añade tus platos, con tus propias recetas como componentes."],
+  ["Savour maakt er mep-lijsten per partie van en rekent de kostprijs en de allergenen uit.", "Savour turns it into prep lists per section and works out the cost and the allergens.", "Savour macht daraus Mise-en-place-Listen pro Posten und berechnet Wareneinsatz und Allergene.", "Savour crea listas de mise en place por partida y calcula el coste y los alérgenos."],
+  // ---- Foodcost: eerst resultaat (2026-12-20) ----
+  ['Je kostprijs, nu al', 'Your cost price, right now', 'Dein Wareneinsatz, schon jetzt', 'Tu coste, ya ahora'],
+  [
+    'Je hebt nog geen eigen inkoopprijzen. Tot die tijd rekent Savour met richtprijzen: afgeronde horecaprijzen zonder btw, te herkennen aan ≈. Kies een recept en zie meteen wat het kost.',
+    'You have no purchase prices of your own yet. Until then Savour uses guide prices: rounded trade prices excluding VAT, marked with ≈. Pick a recipe and see right away what it costs.',
+    'Du hast noch keine eigenen Einkaufspreise. Bis dahin rechnet Savour mit Richtpreisen: gerundete Gastronomiepreise ohne MwSt., erkennbar an ≈. Wähle ein Rezept und sieh sofort, was es kostet.',
+    'Aún no tienes precios de compra propios. Mientras tanto Savour calcula con precios orientativos: precios de hostelería redondeados sin IVA, marcados con ≈. Elige una receta y mira enseguida lo que cuesta.'
+  ],
+  [
+    'recept heeft al een deel van de prijs (≥). Wat nog open staat, vul je in onder Prijzen.',
+    'recipe already has part of its price (≥). Fill in what is still open under Prices.',
+    'Rezept hat schon einen Teil des Preises (≥). Was noch offen ist, trägst du unter Preise ein.',
+    'receta ya tiene parte del precio (≥). Lo que falta lo rellenas en Precios.'
+  ],
+  [
+    'recepten hebben al een deel van de prijs (≥). Wat nog open staat, vul je in onder Prijzen.',
+    'recipes already have part of their price (≥). Fill in what is still open under Prices.',
+    'Rezepte haben schon einen Teil des Preises (≥). Was noch offen ist, trägst du unter Preise ein.',
+    'recetas ya tienen parte del precio (≥). Lo que falta lo rellenas en Precios.'
+  ],
+  ['voor het hele recept', 'for the whole recipe', 'für das ganze Rezept', 'para toda la receta'],
+  [
+    'recepten rekent Savour nu al helemaal uit. Met je eigen prijzen klopt het precies voor jouw keuken.',
+    'recipes Savour can already cost in full. With your own prices it matches your kitchen exactly.',
+    'Rezepte rechnet Savour schon vollständig aus. Mit deinen eigenen Preisen stimmt es genau für deine Küche.',
+    'recetas ya las calcula Savour por completo. Con tus propios precios cuadra exactamente con tu cocina.'
+  ],
+  // ---- Foodcost: vijf tabbladen (2026-12-20) ----
+  ['Prijzen', 'Prices', 'Preise', 'Precios'],
+  ['Naar prijzen', 'Go to prices', 'Zu den Preisen', 'Ir a precios'],
+  [
+    'Nog geen prijzen. Begin bij Prijzen: daar staan de ingrediënten die het vaakst in je recepten voorkomen. Of open een recept en kies in het menu ⋯ Kostprijs.',
+    'No prices yet. Start at Prices: that is where the ingredients used most in your recipes are listed. Or open a recipe and choose Cost price in the ⋯ menu.',
+    'Noch keine Preise. Fang bei Preise an: Dort stehen die Zutaten, die am häufigsten in deinen Rezepten vorkommen. Oder öffne ein Rezept und wähle im Menü ⋯ Wareneinsatz.',
+    'Aún no hay precios. Empieza en Precios: ahí están los ingredientes que más aparecen en tus recetas. O abre una receta y elige Coste en el menú ⋯.'
+  ],
+  [
+    'Vijf tabbladen, elk met één taak. Je inkoopprijzen en leveranciers staan onder Prijzen, je menu’s bij Gerechten.',
+    'Five tabs, each with one job. Your purchase prices and suppliers are under Prices, your menus under Dishes.',
+    'Fünf Reiter, jeder mit einer Aufgabe. Deine Einkaufspreise und Lieferanten stehen unter Preise, deine Menüs bei Gerichte.',
+    'Cinco pestañas, cada una con una tarea. Tus precios de compra y proveedores están en Precios, tus menús en Platos.'
+  ],
+  // ---- Tools → Menu's (2026-12-18) ----
+  [
+    'De database is nog niet bijgewerkt. Probeer het later nog eens.',
+    'The database has not been updated yet. Please try again later.',
+    'Die Datenbank ist noch nicht aktualisiert. Versuche es später noch einmal.',
+    'La base de datos aún no está actualizada. Inténtalo más tarde.'
+  ],
+  [
+    'Werk je menu uit: de gerechten en per gerecht de componenten. Daaruit maak je je mep-lijsten per partie, en in Foodcost zie je meteen wat het kost.',
+    'Work out your menu: the dishes and the components of each dish. From there you make your prep lists per section, and Food cost shows what it costs.',
+    'Arbeite dein Menü aus: die Gerichte und pro Gericht die Komponenten. Daraus machst du deine MEP-Listen pro Posten, und unter Wareneinsatz siehst du sofort, was es kostet.',
+    'Desarrolla tu menú: los platos y los componentes de cada plato. A partir de ahí haces tus listas de MEP por partida, y en Food cost ves enseguida lo que cuesta.'
+  ],
+  ['Mep-lijsten maken', 'Make prep lists', 'MEP-Listen erstellen', 'Crear listas de MEP'],
+  ['Foodcost bekijken', 'View food cost', 'Wareneinsatz ansehen', 'Ver food cost'],
+  ['partie?', 'section?', 'Posten?', '¿partida?'],
+  ['Partie kiezen', 'Choose section', 'Posten wählen', 'Elegir partida'],
+  [
+    'Nog geen componenten. Voeg een recept toe (bijvoorbeeld 1 portie beurre blanc) of een ingrediënt (bijvoorbeeld 160 g kabeljauwfilet).',
+    'No components yet. Add a recipe (for example 1 portion beurre blanc) or an ingredient (for example 160 g cod fillet).',
+    'Noch keine Komponenten. Füge ein Rezept hinzu (zum Beispiel 1 Portion Beurre blanc) oder eine Zutat (zum Beispiel 160 g Kabeljaufilet).',
+    'Aún no hay componentes. Añade una receta (por ejemplo 1 ración de beurre blanc) o un ingrediente (por ejemplo 160 g de filete de bacalao).'
+  ],
+  ['Uit dit menu halen', 'Remove from this menu', 'Aus diesem Menü nehmen', 'Quitar de este menú'],
+  [
+    'Geef elk component een partie (de post die het maakt). Met mep-lijsten maken komt alles in één mep-lijst per partie; een lijst met dezelfde naam vult Savour aan.',
+    'Give each component a section (the station that makes it). Make prep lists puts everything in one prep list per section; Savour adds to a list with the same name.',
+    'Gib jeder Komponente einen Posten (den Posten, der sie macht). Mit MEP-Listen erstellen kommt alles in eine MEP-Liste pro Posten; eine Liste mit demselben Namen ergänzt Savour.',
+    'Asigna a cada componente una partida (la que lo prepara). Con Crear listas de MEP todo va a una lista de MEP por partida; Savour completa una lista con el mismo nombre.'
+  ],
+  ['Overzicht', 'Overview', 'Übersicht', 'Resumen'],
+  ['bijv. 160 g', 'e.g. 160 g', 'z. B. 160 g', 'p. ej. 160 g'],
+  ['Hoeveelheid per bord', 'Quantity per plate', 'Menge pro Teller', 'Cantidad por plato'],
+  [
+    'Begin met een getal, bijvoorbeeld 160 g, 40 ml of 1 portie.',
+    'Start with a number, for example 160 g, 40 ml or 1 portion.',
+    'Beginne mit einer Zahl, zum Beispiel 160 g, 40 ml oder 1 Portion.',
+    'Empieza con un número, por ejemplo 160 g, 40 ml o 1 ración.'
+  ],
+  ['Naam van het onderdeel', 'Name of the component', 'Name des Bestandteils', 'Nombre del componente'],
+  ['Opbrengst invullen', 'Enter yield', 'Ertrag eintragen', 'Indicar rendimiento'],
+  ['gangbaar gewicht', 'usual weight', 'übliches Gewicht', 'peso habitual'],
+  ['Gangbaar gewicht', 'Usual weight', 'Übliches Gewicht', 'Peso habitual'],
+  ['Gangbaar gewicht overnemen', 'Use the usual weight', 'Übliches Gewicht übernehmen', 'Usar el peso habitual'],
+  [
+    'Dit is een ingrediënt, geen recept',
+    'This is an ingredient, not a recipe',
+    'Das ist eine Zutat, kein Rezept',
+    'Es un ingrediente, no una receta'
+  ],
+  ['Koppel aan een recept', 'Link to a recipe', 'Mit einem Rezept verknüpfen', 'Vincular a una receta'],
+  [
+    'Dit ingrediënt staat ook in andere recepten. Waar geldt dit voor?',
+    'This ingredient is also in other recipes. What does this apply to?',
+    'Diese Zutat steht auch in anderen Rezepten. Wofür gilt das?',
+    'Este ingrediente también está en otras recetas. ¿A cuáles se aplica?'
+  ],
+  [
+    'Alle recepten met dit ingrediënt',
+    'All recipes with this ingredient',
+    'Alle Rezepte mit dieser Zutat',
+    'Todas las recetas con este ingrediente'
+  ],
+  ['Alleen dit recept', 'Only this recipe', 'Nur dieses Rezept', 'Solo esta receta'],
+  ['Alle ingrediënten samen:', 'All ingredients together:', 'Alle Zutaten zusammen:', 'Todos los ingredientes juntos:'],
+  [
+    'Niet meegeteld, want daar is geen gewicht van bekend:',
+    'Not counted, because the weight is unknown:',
+    'Nicht mitgezählt, weil kein Gewicht bekannt ist:',
+    'No contado, porque no se conoce el peso:'
+  ],
+  [
+    'Kook je het in, zeef je het of lekt het uit? Vul dan in wat er echt overblijft. De opbrengst komt ook in je recept te staan.',
+    'Do you reduce, strain or drain it? Then enter what is really left. The yield is also saved in your recipe.',
+    'Kochst du es ein, passierst du es oder tropft es ab? Dann trage ein, was wirklich übrig bleibt. Der Ertrag steht danach auch in deinem Rezept.',
+    '¿Lo reduces, lo cuelas o lo escurres? Indica lo que queda de verdad. El rendimiento también se guarda en tu receta.'
+  ],
+  [
+    'Hoeveel levert dit recept op? Bijvoorbeeld 2 liter, 1500 gram of 10 porties.',
+    'How much does this recipe make? For example 2 liters, 1500 grams or 10 portions.',
+    'Wie viel ergibt dieses Rezept? Zum Beispiel 2 Liter, 1500 Gramm oder 10 Portionen.',
+    '¿Cuánto rinde esta receta? Por ejemplo 2 litros, 1500 gramos o 10 raciones.'
+  ],
+  [
+    'Begin met een getal, bijvoorbeeld 2 liter of 1500 gram.',
+    'Start with a number, for example 2 liters or 1500 grams.',
+    'Beginne mit einer Zahl, zum Beispiel 2 Liter oder 1500 Gramm.',
+    'Empieza con un número, por ejemplo 2 litros o 1500 gramos.'
+  ],
+  [
+    'Gewicht overgenomen. Aanpassen kan bij het product.',
+    'Weight added. You can change it in the product.',
+    'Gewicht übernommen. Ändern kannst du es beim Produkt.',
+    'Peso añadido. Puedes cambiarlo en el producto.'
+  ],
+  ['overnemen', 'use', 'übernehmen', 'usar'],
+  [
+    'Zet je inkoopprijzen erin',
+    'Add your purchase prices',
+    'Trage deine Einkaufspreise ein',
+    'Añade tus precios de compra'
+  ],
+  [
+    'Laad de prijslijst van je leverancier in (Excel, csv of plakken), of vul losse prijzen in van je factuur.',
+    'Load your supplier’s price list (Excel, csv or paste), or enter single prices from your invoice.',
+    'Lade die Preisliste deines Lieferanten (Excel, csv oder einfügen) oder trage einzelne Preise von deiner Rechnung ein.',
+    'Carga la lista de precios de tu proveedor (Excel, csv o pegar) o indica precios sueltos de tu factura.'
+  ],
+  ['product met prijs', 'product with a price', 'Produkt mit Preis', 'producto con precio'],
+  ['producten met prijs', 'products with a price', 'Produkte mit Preis', 'productos con precio'],
+  ['Losse prijs invullen', 'Enter a single price', 'Einzelnen Preis eintragen', 'Indicar un precio suelto'],
+  ['Koppel je ingrediënten', 'Link your ingredients', 'Verknüpfe deine Zutaten', 'Vincula tus ingredientes'],
+  [
+    'Savour zoekt bij elk ingrediënt uit je recepten het product uit je prijslijst. Jij keurt het goed.',
+    'For every ingredient in your recipes, Savour finds the product in your price list. You approve it.',
+    'Savour sucht zu jeder Zutat aus deinen Rezepten das Produkt aus deiner Preisliste. Du gibst es frei.',
+    'Savour busca para cada ingrediente de tus recetas el producto de tu lista de precios. Tú lo apruebas.'
+  ],
+  [
+    'ingrediënt nog zonder prijs',
+    'ingredient still without a price',
+    'Zutat noch ohne Preis',
+    'ingrediente aún sin precio'
+  ],
+  [
+    'ingrediënten nog zonder prijs',
+    'ingredients still without a price',
+    'Zutaten noch ohne Preis',
+    'ingredientes aún sin precio'
+  ],
+  ['Ingrediënten koppelen', 'Link ingredients', 'Zutaten verknüpfen', 'Vincular ingredientes'],
+  ['Maak je eerste gerecht', 'Make your first dish', 'Erstelle dein erstes Gericht', 'Crea tu primer plato'],
+  [
+    'Zet je recepten en ingrediënten bij elkaar zoals op het bord. Je ziet meteen de kostprijs en wat je moet vragen.',
+    'Put your recipes and ingredients together as on the plate. You see the cost right away, and what to charge.',
+    'Stelle deine Rezepte und Zutaten zusammen wie auf dem Teller. Du siehst sofort die Kosten und was du verlangen musst.',
+    'Reúne tus recetas e ingredientes como en el plato. Ves al momento el coste y cuánto debes cobrar.'
+  ],
+  [
+    'recepten compleet doorgerekend',
+    'recipes fully costed',
+    'Rezepte vollständig berechnet',
+    'recetas calculadas por completo'
+  ],
+  [
+    'In drie stappen je kostprijs',
+    'Your food cost in three steps',
+    'In drei Schritten zu deinen Kosten',
+    'Tu coste en tres pasos'
+  ],
+  [
+    'Alles wat een kostprijs nog onvolledig maakt. Het vaakst gebruikt staat bovenaan: daar levert invullen het meeste op.',
+    'Everything that still makes a cost incomplete. Most used first: filling those in helps the most.',
+    'Alles, was Kosten noch unvollständig macht. Das am häufigsten Verwendete steht oben: Dort bringt Eintragen am meisten.',
+    'Todo lo que aún deja un coste incompleto. Lo más usado va primero: rellenarlo es lo que más ayuda.'
+  ],
+  ['Niets meer te doen.', 'Nothing left to do.', 'Nichts mehr zu tun.', 'No queda nada pendiente.'],
+  [
+    'Savour weet nog niet wat je hiervoor betaalt.',
+    'Savour doesn’t know yet what you pay for this.',
+    'Savour weiß noch nicht, was du dafür bezahlst.',
+    'Savour aún no sabe cuánto pagas por esto.'
+  ],
+  [
+    'Deze basisrecepten zitten in andere recepten, maar Savour weet niet hoeveel ze opleveren.',
+    'These base recipes are used in other recipes, but Savour doesn’t know how much they make.',
+    'Diese Grundrezepte stecken in anderen Rezepten, aber Savour weiß nicht, wie viel sie ergeben.',
+    'Estas recetas base se usan en otras recetas, pero Savour no sabe cuánto rinden.'
+  ],
+  [
+    'Het recept rekent in stuks, lepels of liters en je prijs in kilo’s (of andersom).',
+    'The recipe uses pieces, spoons or liters and your price is per kilo (or the other way around).',
+    'Das Rezept rechnet in Stück, Löffeln oder Litern und dein Preis in Kilo (oder umgekehrt).',
+    'La receta usa unidades, cucharadas o litros y tu precio va por kilo (o al revés).'
+  ],
+  [
+    'In het recept staat geen hoeveelheid bij deze regel.',
+    'The recipe has no quantity on this line.',
+    'Im Rezept steht bei dieser Zeile keine Menge.',
+    'En la receta esta línea no tiene cantidad.'
+  ],
+  ['Gewicht', 'Weight', 'Gewicht', 'Peso'],
+  ['Hoeveelheid', 'Quantity', 'Menge', 'Cantidad'],
+  ['Zout en peper', 'Salt and pepper', 'Salz und Pfeffer', 'Sal y pimienta'],
+  [
+    'regel zonder hoeveelheid. Geef alle regels met alleen zout en peper in één keer een klein vast bedrag.',
+    'line without a quantity. Give all lines with only salt and pepper a small fixed amount in one go.',
+    'Zeile ohne Menge. Gib allen Zeilen nur mit Salz und Pfeffer auf einmal einen kleinen festen Betrag.',
+    'línea sin cantidad. Da de una vez un pequeño importe fijo a todas las líneas con solo sal y pimienta.'
+  ],
+  [
+    'regels zonder hoeveelheid. Geef alle regels met alleen zout en peper in één keer een klein vast bedrag.',
+    'lines without a quantity. Give all lines with only salt and pepper a small fixed amount in one go.',
+    'Zeilen ohne Menge. Gib allen Zeilen nur mit Salz und Pfeffer auf einmal einen kleinen festen Betrag.',
+    'líneas sin cantidad. Da de una vez un pequeño importe fijo a todas las líneas con solo sal y pimienta.'
+  ],
+  ['Bedrag kiezen', 'Choose amount', 'Betrag wählen', 'Elegir importe'],
+  ['Gewicht invullen', 'Enter weight', 'Gewicht eintragen', 'Indicar peso'],
+  ['Kiezen', 'Choose', 'Wählen', 'Elegir'],
+  [
+    'Deze regel heeft in een aantal recepten geen hoeveelheid. Je recepten veranderen niet, alleen de kostprijs.',
+    'This line has no quantity in some recipes. Your recipes don’t change, only the cost.',
+    'Diese Zeile hat in einigen Rezepten keine Menge. Deine Rezepte ändern sich nicht, nur die Kosten.',
+    'Esta línea no tiene cantidad en algunas recetas. Tus recetas no cambian, solo el coste.'
+  ],
+  ['Eén voor één bekijken', 'Check one by one', 'Einzeln ansehen', 'Revisar una por una'],
+  ['Overal een vast bedrag', 'A fixed amount everywhere', 'Überall ein fester Betrag', 'Un importe fijo en todas'],
+  ['Overal niet meetellen', 'Don’t count anywhere', 'Überall nicht mitzählen', 'No contar en ninguna'],
+  [
+    'Vast bedrag per recept (zonder btw), bijvoorbeeld 0,05.',
+    'Fixed amount per recipe (excl. VAT), for example 0.05.',
+    'Fester Betrag pro Rezept (ohne MwSt.), zum Beispiel 0,05.',
+    'Importe fijo por receta (sin IVA), por ejemplo 0,05.'
+  ],
+  [
+    'Vast bedrag per regel met alleen zout en peper, bijvoorbeeld 0,02. Geldt voor al je recepten; leeg laten: niet gebruiken.',
+    'Fixed amount per line with only salt and pepper, for example 0.02. Applies to all your recipes; leave empty: don’t use.',
+    'Fester Betrag pro Zeile nur mit Salz und Pfeffer, zum Beispiel 0,02. Gilt für alle deine Rezepte; leer lassen: nicht verwenden.',
+    'Importe fijo por línea con solo sal y pimienta, por ejemplo 0,02. Vale para todas tus recetas; vacío: no usar.'
+  ],
+  [
+    'Vul een bedrag in, bijvoorbeeld 0,02.',
+    'Enter an amount, for example 0.02.',
+    'Trage einen Betrag ein, zum Beispiel 0,02.',
+    'Indica un importe, por ejemplo 0,02.'
+  ],
+  [
+    'Zout en peper zonder hoeveelheid',
+    'Salt and pepper without a quantity',
+    'Salz und Pfeffer ohne Menge',
+    'Sal y pimienta sin cantidad'
+  ],
+  ['niet gebruiken', 'don’t use', 'nicht verwenden', 'no usar'],
+  [
+    'Vast bedrag per regel met alleen zout en peper, bijvoorbeeld 0,02. Leeg: die regels blijven open tot je kiest.',
+    'Fixed amount per line with only salt and pepper, for example 0.02. Empty: those lines stay open until you choose.',
+    'Fester Betrag pro Zeile nur mit Salz und Pfeffer, zum Beispiel 0,02. Leer: Diese Zeilen bleiben offen, bis du wählst.',
+    'Importe fijo por línea con solo sal y pimienta, por ejemplo 0,02. Vacío: esas líneas quedan abiertas hasta que elijas.'
+  ],
+  ['Kraanwater', 'Tap water', 'Leitungswasser', 'Agua del grifo'],
+  ['kost niets', 'costs nothing', 'kostet nichts', 'no cuesta nada'],
+  [
+    'vast bedrag uit je instellingen',
+    'fixed amount from your settings',
+    'fester Betrag aus deinen Einstellungen',
+    'importe fijo de tus ajustes'
+  ],
+  [
+    'Nog niet compleet: een onderdeel mist een prijs of hoeveelheid.',
+    'Not complete yet: a component has no price or quantity.',
+    'Noch nicht vollständig: einem Bestandteil fehlt ein Preis oder eine Menge.',
+    'Aún incompleto: a un componente le falta el precio o la cantidad.'
+  ],
+  [
+    'Onder Snel rekenen vul je de ingrediënten en hun inkoopprijs in en zie je meteen wat een portie kost.',
+    'Under Quick calculation you enter the ingredients and their purchase price and see right away what a portion costs.',
+    'Unter Schnell rechnen trägst du die Zutaten und ihren Einkaufspreis ein und siehst sofort, was eine Portion kostet.',
+    'En Cálculo rápido indicas los ingredientes y su precio de compra y ves al momento cuánto cuesta una ración.'
+  ],
+  ['Drie stappen', 'Three steps', 'Drei Schritte', 'Tres pasos'],
+  [
+    'Inkoopprijzen erin, ingrediënten koppelen en je eerste gerecht maken. De stap die aan de beurt is, licht op.',
+    'Add purchase prices, link ingredients and make your first dish. The next step is highlighted.',
+    'Einkaufspreise eintragen, Zutaten verknüpfen und dein erstes Gericht erstellen. Der nächste Schritt ist hervorgehoben.',
+    'Añade precios de compra, vincula ingredientes y crea tu primer plato. El paso que toca está resaltado.'
+  ],
+  [
+    'Hier staat alles wat nog ontbreekt voor een complete kostprijs, met een knop om het meteen in te vullen.',
+    'Here you find everything still missing for a complete cost, with a button to fill it in right away.',
+    'Hier steht alles, was für vollständige Kosten noch fehlt, mit einem Knopf, um es sofort einzutragen.',
+    'Aquí está todo lo que falta para un coste completo, con un botón para rellenarlo al momento.'
+  ],
+  ['gang', 'course', 'Gang', 'pase'],
+  ['gangen', 'courses', 'Gänge', 'pases'],
+  ['Gang', 'Course', 'Gang', 'Pase'],
+  [
+    'Klik op een gerecht om de componenten en hoeveelheden in te vullen.',
+    'Click a dish to fill in its components and quantities.',
+    'Klicke auf ein Gericht, um Komponenten und Mengen einzutragen.',
+    'Haz clic en un plato para rellenar componentes y cantidades.'
+  ],
+  ['zonder hoeveelheid', 'without quantity', 'ohne Menge', 'sin cantidad'],
+  ['zonder partie', 'without section', 'ohne Posten', 'sin partida'],
+  ['nog geen componenten', 'no components yet', 'noch keine Komponenten', 'aún sin componentes'],
+  ['Per bord', 'Per plate', 'Pro Teller', 'Por plato'],
+  ['Component', 'Component', 'Komponente', 'Componente'],
+  ['Partie', 'Section', 'Posten', 'Partida'],
+  ['Hele gerecht', 'Whole dish', 'Ganzes Gericht', 'Plato entero'],
+  [
+    'Voeg eerst componenten toe aan een gerecht.',
+    'First add components to a dish.',
+    'Füge zuerst Komponenten zu einem Gericht hinzu.',
+    'Primero añade componentes a un plato.'
+  ],
+  [
+    'Vul minstens één partie in.',
+    'Enter at least one section.',
+    'Trage mindestens einen Posten ein.',
+    'Indica al menos una partida.'
+  ],
+  [
+    'Welke partie maakt wat? Elke partie krijgt een eigen mep-lijst; een lijst met dezelfde naam vult Savour aan. Wat leeg blijft, komt niet op een lijst.',
+    'Which section makes what? Each section gets its own prep list; Savour adds to a list with the same name. Anything left empty is not put on a list.',
+    'Welcher Posten macht was? Jeder Posten bekommt eine eigene MEP-Liste; eine Liste mit demselben Namen ergänzt Savour. Was leer bleibt, kommt auf keine Liste.',
+    '¿Qué partida hace qué? Cada partida recibe su propia lista de MEP; Savour completa una lista con el mismo nombre. Lo que queda vacío no va a ninguna lista.'
+  ],
+  ['Losse gerechten', 'Separate dishes', 'Einzelne Gerichte', 'Platos sueltos'],
+  ['Los gerecht maken', 'Create separate dish', 'Einzelnes Gericht erstellen', 'Crear plato suelto'],
+  [
+    'Gerechten die in geen menu staan, bijvoorbeeld een dagschotel of een idee dat je wilt doorrekenen.',
+    'Dishes that are not on a menu, such as a dish of the day or an idea you want to cost.',
+    'Gerichte, die in keinem Menü stehen, zum Beispiel ein Tagesgericht oder eine Idee, die du durchrechnen willst.',
+    'Platos que no están en ningún menú, por ejemplo un plato del día o una idea que quieres calcular.'
+  ],
+  ['Gangenmenu', 'Set menu', 'Gängemenü', 'Menú de pases'],
+  ['À la carte kaart', 'À la carte menu', 'À-la-carte-Karte', 'Carta'],
+  ['Wat wil je maken?', 'What do you want to make?', 'Was möchtest du erstellen?', '¿Qué quieres crear?'],
+  [
+    'Iedereen eet dezelfde gangen, met één vaste prijs.',
+    'Everyone eats the same courses, for one fixed price.',
+    'Alle essen dieselben Gänge zu einem festen Preis.',
+    'Todos comen los mismos pases, a un precio fijo.'
+  ],
+  [
+    'Losse gerechten onder koppen als Voorgerechten en Hoofdgerechten, elk met een eigen prijs.',
+    'Separate dishes under headings such as Starters and Main courses, each with its own price.',
+    'Einzelne Gerichte unter Überschriften wie Vorspeisen und Hauptgerichte, jedes mit eigenem Preis.',
+    'Platos sueltos bajo títulos como Entrantes y Platos principales, cada uno con su precio.'
+  ],
+  ['Naam van het menu', 'Name of the menu', 'Name des Menüs', 'Nombre del menú'],
+  ['Gangenmenu of à la carte', 'Set menu or à la carte', 'Gängemenü oder à la carte', 'Menú de pases o a la carta'],
+  [
+    'Een à la carte kaart: losse gerechten met hun verkoopprijs, en met je verkoopcijfers de menu engineering. Een gangenmenu: een vaste prijs voor alle gangen samen.',
+    'An à la carte menu: separate dishes with their selling price, and menu engineering with your sales figures. A set menu: one fixed price for all courses together.',
+    'Eine À-la-carte-Karte: einzelne Gerichte mit ihrem Verkaufspreis und mit deinen Verkaufszahlen das Menu Engineering. Ein Gängemenü: ein fester Preis für alle Gänge zusammen.',
+    'Una carta: platos sueltos con su precio de venta y, con tus cifras de ventas, la ingeniería de menú. Un menú de pases: un precio fijo para todos los pases juntos.'
+  ],
+  ['Kostprijs gangenmenu', 'Cost of set menu', 'Wareneinsatz Menü', 'Coste del menú'],
+  [
+    'Prijs van het gangenmenu per persoon, zonder btw',
+    'Price of the set menu per person, excluding VAT',
+    'Preis des Menüs pro Person, ohne MwSt.',
+    'Precio del menú por persona, sin IVA'
+  ],
+  ['Voorgerechten', 'Starters', 'Vorspeisen', 'Entrantes'],
+  ['Tussengerechten', 'Intermediate courses', 'Zwischengerichte', 'Platos intermedios'],
+  ['Hoofdgerechten', 'Main courses', 'Hauptgerichte', 'Platos principales'],
+  ['Bijgerechten', 'Side dishes', 'Beilagen', 'Guarniciones'],
+  ['Nagerechten', 'Desserts', 'Desserts', 'Postres'],
+  ['Nog zonder kop', 'No heading yet', 'Noch ohne Überschrift', 'Aún sin título'],
+  ['Zonder kop', 'No heading', 'Ohne Überschrift', 'Sin título'],
+  ['Andere kop', 'Change heading', 'Andere Überschrift', 'Cambiar título'],
+  ['Andere kop…', 'Other heading…', 'Andere Überschrift …', 'Otro título…'],
+  ['Kop aanpassen', 'Edit heading', 'Überschrift ändern', 'Editar título'],
+  ['Naam van de kop', 'Name of the heading', 'Name der Überschrift', 'Nombre del título'],
+  [
+    'Naam van de kop, bijvoorbeeld Om te delen',
+    'Name of the heading, for example To share',
+    'Name der Überschrift, zum Beispiel Zum Teilen',
+    'Nombre del título, por ejemplo Para compartir'
+  ],
+  [
+    'Onder welke kop staat dit gerecht?',
+    'Which heading does this dish go under?',
+    'Unter welcher Überschrift steht dieses Gericht?',
+    '¿Bajo qué título va este plato?'
+  ],
+  [
+    'Prijs op de kaart, met btw',
+    'Price on the menu, including VAT',
+    'Preis auf der Karte, inkl. MwSt.',
+    'Precio en la carta, con IVA'
+  ],
+  ['bijv. 24,50', 'e.g. 24.50', 'z. B. 24,50', 'p. ej. 24,50'],
+  [
+    'Je gangenmenu’s en je kaart, per gerecht uitgewerkt. Daaruit maak je je mep-lijsten en je foodcost.',
+    'Your set menus and your à la carte menu, worked out dish by dish. They give you your prep lists and your food cost.',
+    'Deine Gängemenüs und deine Karte, Gericht für Gericht ausgearbeitet. Daraus machst du deine MEP-Listen und deinen Wareneinsatz.',
+    'Tus menús por pases y tu carta, plato a plato. De ahí salen tus listas de mise en place y tu food cost.'
+  ],
+  ['nog geen gerechten', 'no dishes yet', 'noch keine Gerichte', 'aún sin platos'],
+  ['Menu aanpassen', 'Edit menu', 'Menü anpassen', 'Editar menú'],
+  [
+    'Prijs per aantal gangen',
+    'Price per number of courses',
+    'Preis je Anzahl Gänge',
+    'Precio según el número de pases'
+  ],
+  [
+    'Zet minstens drie gerechten in dit menu. Dan vul je hier per aantal gangen een prijs in.',
+    'Add at least three dishes to this menu. Then you can enter a price here for each number of courses.',
+    'Füge diesem Menü mindestens drei Gerichte hinzu. Dann gibst du hier je Anzahl Gänge einen Preis ein.',
+    'Añade al menos tres platos a este menú. Después indicas aquí un precio según el número de pases.'
+  ],
+  [
+    'Vink per aantal gangen aan welke gerechten erbij horen en vul de prijs in. Savour rekent de kostprijs uit.',
+    'For each number of courses, tick the dishes that belong to it and enter the price. Savour works out the cost.',
+    'Hake je Anzahl Gänge die Gerichte an, die dazugehören, und gib den Preis ein. Savour berechnet die Kosten.',
+    'Marca qué platos entran en cada número de pases e indica el precio. Savour calcula el coste.'
+  ],
+  ['Gekozen', 'Selected', 'Gewählt', 'Elegidos'],
+  ['Prijs met btw', 'Price incl. VAT', 'Preis inkl. MwSt.', 'Precio con IVA'],
+  [
+    'regel rust op een Savour-indicatie: een gemiddelde horecaprijs, niet je eigen inkoopprijs.',
+    'line uses a Savour estimate: an average trade price, not your own purchase price.',
+    'Zeile beruht auf einem Savour-Richtwert: einem durchschnittlichen Gastropreis, nicht deinem eigenen Einkaufspreis.',
+    'línea se basa en una estimación de Savour: un precio medio de hostelería, no tu propio precio de compra.'
+  ],
+  [
+    'regels rusten op een Savour-indicatie: een gemiddelde horecaprijs, niet je eigen inkoopprijs.',
+    'lines use a Savour estimate: an average trade price, not your own purchase price.',
+    'Zeilen beruhen auf einem Savour-Richtwert: einem durchschnittlichen Gastropreis, nicht deinem eigenen Einkaufspreis.',
+    'líneas se basan en una estimación de Savour: un precio medio de hostelería, no tu propio precio de compra.'
+  ],
+  ['richtprijs van Savour', 'Savour guide price', 'Savour-Richtpreis', 'precio orientativo de Savour'],
+  [
+    'Je hebt hier zelf nog geen prijs voor. Savour rekent daarom met een gemiddelde horecaprijs. Vul je eigen inkoopprijs in voor een exacte kostprijs.',
+    'You don’t have a price for this yet, so Savour uses an average trade price. Enter your own purchase price for an exact cost.',
+    'Du hast hierfür noch keinen Preis. Savour rechnet deshalb mit einem durchschnittlichen Gastropreis. Gib deinen eigenen Einkaufspreis ein, um genaue Kosten zu erhalten.',
+    'Aún no tienes un precio para esto, así que Savour calcula con un precio medio de hostelería. Indica tu propio precio de compra para obtener un coste exacto.'
+  ],
+  [
+    'Voor ingrediënten waar je zelf nog geen prijs voor hebt, rekent Savour met een richtprijs: een afgeronde horecaprijs zonder btw. Delen minstens 5 keukens hun prijs anoniem, dan gebruikt Savour de mediaan daarvan. Niemand ziet ooit jouw prijzen of wie wat betaalt.',
+    'For ingredients you don’t have a price for yet, Savour uses a guide price: a rounded trade price excluding VAT. When at least 5 kitchens share their price anonymously, Savour uses their median instead. Nobody ever sees your prices or who pays what.',
+    'Für Zutaten, für die du noch keinen Preis hast, rechnet Savour mit einem Richtpreis: einem gerundeten Gastropreis ohne MwSt. Teilen mindestens 5 Küchen ihren Preis anonym, nimmt Savour deren Median. Niemand sieht jemals deine Preise oder wer was bezahlt.',
+    'Para los ingredientes sin precio propio, Savour calcula con un precio orientativo: un precio de hostelería redondeado sin IVA. Si al menos 5 cocinas comparten su precio de forma anónima, Savour usa su mediana. Nadie ve nunca tus precios ni quién paga qué.'
+  ],
+  ['In menu zetten', 'Add to menu', 'In Menü setzen', 'Añadir a un menú'],
+  ['In welk menu?', 'Which menu?', 'In welches Menü?', '¿En qué menú?'],
+  ['Nieuw menu', 'New menu', 'Neues Menü', 'Menú nuevo'],
+  [
+    'Bij welk gerecht hoort dit?',
+    'Which dish does this belong to?',
+    'Zu welchem Gericht gehört das?',
+    '¿A qué plato pertenece?'
+  ],
+  ['Staat nu in het menu:', 'Now on the menu:', 'Steht jetzt im Menü:', 'Ya está en el menú:'],
+  ['Menu openen', 'Open menu', 'Menü öffnen', 'Abrir el menú'],
+  ['Verder met dit recept', 'Continue with this recipe', 'Weiter mit diesem Rezept', 'Seguir con esta receta'],
+  ['Mep-lijsten aanvullen', 'Add to prep lists', 'MEP-Listen ergänzen', 'Completar listas MEP'],
+  [
+    'Iets veranderd aan het menu? Maak de lijsten opnieuw: Savour vult aan en haalt nooit iets weg.',
+    'Changed the menu? Make the lists again: Savour adds and never removes anything.',
+    'Etwas am Menü geändert? Erstelle die Listen erneut: Savour ergänzt und entfernt nie etwas.',
+    '¿Has cambiado el menú? Crea las listas de nuevo: Savour completa y nunca quita nada.'
+  ],
+  [
+    'Kies per gerecht welke partie wat maakt. Elke partie krijgt een eigen mep-lijst.',
+    'Choose per dish which section makes what. Each section gets its own prep list.',
+    'Wähle pro Gericht, welcher Posten was macht. Jeder Posten bekommt eine eigene MEP-Liste.',
+    'Elige por plato qué partida hace qué. Cada partida tiene su propia lista MEP.'
+  ],
+  [
+    'component heeft nog geen partie en staat op geen enkele lijst.',
+    'component has no section yet and is not on any list.',
+    'Komponente hat noch keinen Posten und steht auf keiner Liste.',
+    'componente aún no tiene partida y no está en ninguna lista.'
+  ],
+  [
+    'componenten hebben nog geen partie en staan op geen enkele lijst.',
+    'components have no section yet and are not on any list.',
+    'Komponenten haben noch keinen Posten und stehen auf keiner Liste.',
+    'componentes aún no tienen partida y no están en ninguna lista.'
+  ],
+  [
+    'Onder Recepten staan ook je mappen: orden recepten per partie, menu of seizoen. Een recept kan in meer mappen staan.',
+    'Your folders are under Recipes too: organise recipes by section, menu or season. A recipe can be in several folders.',
+    'Unter Rezepte findest du auch deine Ordner: Ordne Rezepte nach Posten, Menü oder Saison. Ein Rezept kann in mehreren Ordnern liegen.',
+    'En Recetas también están tus carpetas: ordena las recetas por partida, menú o temporada. Una receta puede estar en varias carpetas.'
+  ],
+  [
+    'Zet je gerechten in een menu of kaart. Daar zie je ook de kostprijs, de mep en de allergenen.',
+    'Put your dishes on a menu. There you also see the cost, the prep and the allergens.',
+    'Setze deine Gerichte in ein Menü oder eine Karte. Dort siehst du auch Kosten, MEP und Allergene.',
+    'Pon tus platos en un menú o una carta. Allí ves también el coste, la MEP y los alérgenos.'
+  ],
+  [
+    'Per post een lijst met alles wat vandaag klaar moet staan. Iedereen vinkt af op de eigen telefoon.',
+    'A list per section with everything that has to be ready today. Everyone ticks off on their own phone.',
+    'Pro Posten eine Liste mit allem, was heute bereitstehen muss. Jeder hakt auf dem eigenen Handy ab.',
+    'Una lista por partida con todo lo que debe estar listo hoy. Cada uno marca en su propio móvil.'
+  ],
+  [
+    'Reken uit wat een gerecht kost en wat je eraan overhoudt.',
+    'Work out what a dish costs and what you have left.',
+    'Rechne aus, was ein Gericht kostet und was dir bleibt.',
+    'Calcula cuánto cuesta un plato y cuánto te queda.'
+  ],
+  [
+    'Hier staan je gangenmenu’s en je à la carte kaart, per gerecht uitgewerkt met je eigen recepten.',
+    'Here are your set menus and your à la carte menu, worked out per dish with your own recipes.',
+    'Hier stehen deine Gangmenüs und deine À-la-carte-Karte, pro Gericht ausgearbeitet mit deinen eigenen Rezepten.',
+    'Aquí están tus menús de varios platos y tu carta, desarrollados por plato con tus propias recetas.'
+  ],
+  [
+    'Kies een gangenmenu of een à la carte kaart en voeg je gerechten toe.',
+    'Choose a set menu or an à la carte menu and add your dishes.',
+    'Wähle ein Gangmenü oder eine À-la-carte-Karte und füge deine Gerichte hinzu.',
+    'Elige un menú de varios platos o una carta y añade tus platos.'
+  ],
+  ['Open een menu', 'Open a menu', 'Öffne ein Menü', 'Abre un menú'],
+  [
+    'In een menu zie je bovenin vier tabbladen: de kaart, de kostprijs, de mep en de allergenen. Alles over één menu op één plek.',
+    'In a menu you see four tabs at the top: the menu, the cost, the prep and the allergens. Everything about one menu in one place.',
+    'In einem Menü siehst du oben vier Reiter: die Karte, die Kosten, die MEP und die Allergene. Alles über ein Menü an einem Ort.',
+    'En un menú ves arriba cuatro pestañas: la carta, el coste, la MEP y los alérgenos. Todo sobre un menú en un solo lugar.'
+  ],
+  ['Mep', 'Prep', 'MEP', 'MEP'],
+  ['Foodcost en mep', 'Food cost & prep', 'Wareneinsatz & MEP', 'Escandallo y MEP'],
+  ['Alle menu’s', 'All menus', 'Alle Menüs', 'Todos los menús'],
+  [
+    'Gangenmenu’s en je kaart.',
+    'Set menus and your à la carte.',
+    'Gangmenüs und deine Karte.',
+    'Menús de varios platos y tu carta.'
+  ],
+  [
+    'Kostprijs en marge per gerecht.',
+    'Cost and margin per dish.',
+    'Kosten und Marge pro Gericht.',
+    'Coste y margen por plato.'
+  ],
+  [
+    'Wat er vandaag klaar moet staan.',
+    'What has to be ready today.',
+    'Was heute bereitstehen muss.',
+    'Lo que debe estar listo hoy.'
+  ],
+  ['Van recept naar menu', 'From recipe to menu', 'Vom Rezept zum Menü', 'De la receta al menú'],
+  [
+    'Onder deze knop staan je menu’s, de foodcost van je gerechten en de mep-lijsten per post.',
+    'Under this button you find your menus, the food cost of your dishes and the prep lists per section.',
+    'Unter diesem Knopf findest du deine Menüs, den Wareneinsatz deiner Gerichte und die MEP-Listen pro Posten.',
+    'En este botón están tus menús, el escandallo de tus platos y las listas MEP por partida.'
+  ],
+  ['Pakbon of factuur lezen', 'Read delivery note or invoice', 'Lieferschein oder Rechnung lesen', 'Leer albarán o factura'],
+  ['Savour haalt de prijzen van je leverancier van de bon en rekent elke regel na. Jij kijkt ze na; er wordt pas iets opgeslagen als jij dat zegt.', 'Savour takes your supplier’s prices from the note and checks the sum on every line. You review them; nothing is saved until you say so.', 'Savour übernimmt die Preise deines Lieferanten vom Beleg und rechnet jede Zeile nach. Du prüfst sie; gespeichert wird erst, wenn du es sagst.', 'Savour toma los precios de tu proveedor del albarán y comprueba cada línea. Tú los revisas; no se guarda nada hasta que lo digas.'],
+  ['De AI leest de bon. Meer pagina’s? Voeg ze daarna toe.', 'The AI reads the note. More pages? Add them afterwards.', 'Die KI liest den Beleg. Mehr Seiten? Füge sie danach hinzu.', 'La IA lee el albarán. ¿Más páginas? Añádelas después.'],
+  ['PDF, Excel, csv of foto’s van één bon.', 'PDF, Excel, csv or photos of one note.', 'PDF, Excel, CSV oder Fotos eines Belegs.', 'PDF, Excel, csv o fotos de un solo albarán.'],
+  ['Of plak de regels uit een e-mail', 'Or paste the lines from an email', 'Oder füge die Zeilen aus einer E-Mail ein', 'O pega las líneas de un correo'],
+  ['Bijvoorbeeld: Roomboter 10 x 250 g 2 18,90 37,80', 'For example: Butter 10 x 250 g 2 18.90 37.80', 'Zum Beispiel: Butter 10 x 250 g 2 18,90 37,80', 'Por ejemplo: Mantequilla 10 x 250 g 2 18,90 37,80'],
+  ['PDF, Excel en tekst leest Savour zelf. Een foto of scan telt als AI-import.', 'Savour reads PDF, Excel and text itself. A photo or scan counts as an AI import.', 'PDF, Excel und Text liest Savour selbst. Ein Foto oder Scan zählt als KI-Import.', 'Savour lee PDF, Excel y texto por sí mismo. Una foto o un escaneo cuenta como importación con IA.'],
+  ['Kies één bestand tegelijk. Alleen foto’s van dezelfde bon kun je samen kiezen.', 'Choose one file at a time. Only photos of the same note can be chosen together.', 'Wähle eine Datei auf einmal. Nur Fotos desselben Belegs kannst du zusammen wählen.', 'Elige un archivo cada vez. Solo puedes elegir juntas las fotos del mismo albarán.'],
+  ['Kies foto’s of een bestand, niet allebei tegelijk.', 'Choose photos or a file, not both at once.', 'Wähle Fotos oder eine Datei, nicht beides zugleich.', 'Elige fotos o un archivo, no ambos a la vez.'],
+  ['Kies hooguit 10 foto’s van één bon.', 'Choose at most 10 photos of one note.', 'Wähle höchstens 10 Fotos eines Belegs.', 'Elige como máximo 10 fotos de un albarán.'],
+  ['Dit soort bestand kan Savour hier niet lezen. Sla het op als PDF of .xlsx, of plak de tekst.', 'Savour cannot read this type of file here. Save it as PDF or .xlsx, or paste the text.', 'Diese Art Datei kann Savour hier nicht lesen. Speichere sie als PDF oder .xlsx, oder füge den Text ein.', 'Savour no puede leer este tipo de archivo aquí. Guárdalo como PDF o .xlsx, o pega el texto.'],
+  ['De AI schrijft de bon over. Dit duurt even.', 'The AI is copying the note. This takes a moment.', 'Die KI schreibt den Beleg ab. Das dauert einen Moment.', 'La IA está copiando el albarán. Tarda un momento.'],
+  ['Een foto laten lezen kan niet in de demo. Probeer een PDF of plak de tekst.', 'Reading a photo is not possible in the demo. Try a PDF or paste the text.', 'Ein Foto lesen geht in der Demo nicht. Probiere eine PDF oder füge den Text ein.', 'En la demo no se pueden leer fotos. Prueba con un PDF o pega el texto.'],
+  ['Een foto van je pakbon', 'A photo of your delivery note', 'Ein Foto deines Lieferscheins', 'Una foto de tu albarán'],
+  ['Dit is een gescande PDF. Die leest alleen de AI, met Savour Pro.', 'This is a scanned PDF. Only the AI can read it, with Savour Pro.', 'Das ist eine gescannte PDF. Die liest nur die KI, mit Savour Pro.', 'Este PDF está escaneado. Solo lo lee la IA, con Savour Pro.'],
+  ['Deze PDF is een scan', 'This PDF is a scan', 'Diese PDF ist ein Scan', 'Este PDF es un escaneo'],
+  ['Alleen de AI kan hem lezen. Aantal AI-imports dat dit kost:', 'Only the AI can read it. Number of AI imports this uses:', 'Nur die KI kann sie lesen. So viele KI-Importe kostet das:', 'Solo la IA puede leerlo. Importaciones con IA que gasta:'],
+  ['Lezen gestopt.', 'Reading stopped.', 'Lesen gestoppt.', 'Lectura detenida.'],
+  ['Deze bon kon niet worden gelezen.', 'This note could not be read.', 'Dieser Beleg konnte nicht gelesen werden.', 'No se pudo leer este albarán.'],
+  ['Op deze bon staan geen prijzen. Neem de factuur van deze levering, daar staan ze wel op.', 'There are no prices on this note. Use the invoice for this delivery; it does show them.', 'Auf diesem Beleg stehen keine Preise. Nimm die Rechnung dieser Lieferung, dort stehen sie.', 'Este albarán no tiene precios. Usa la factura de esta entrega, ahí sí aparecen.'],
+  ['Savour vond geen prijzen op deze bon.', 'Savour found no prices on this note.', 'Savour hat auf diesem Beleg keine Preise gefunden.', 'Savour no encontró precios en este albarán.'],
+  ['De Savour-lezer komt er niet uit', 'The Savour reader cannot work it out', 'Der Savour-Leser kommt damit nicht zurecht', 'El lector de Savour no lo consigue'],
+  ['Wil je de AI deze bon laten lezen? Dat telt als 1 AI-import.', 'Shall the AI read this note? It counts as 1 AI import.', 'Soll die KI diesen Beleg lesen? Das zählt als 1 KI-Import.', '¿Quieres que la IA lea este albarán? Cuenta como 1 importación con IA.'],
+  ['Nieuw:', 'New:', 'Neu:', 'Nuevo:'],
+  ['Andere leverancier toevoegen…', 'Add another supplier…', 'Anderen Lieferanten hinzufügen…', 'Añadir otro proveedor…'],
+  ['Veel twijfels? Laat de AI de bon lezen (1 AI-import)', 'Many doubts? Let the AI read the note (1 AI import)', 'Viele Zweifel? Lass die KI den Beleg lesen (1 KI-Import)', '¿Muchas dudas? Deja que la IA lea el albarán (1 importación con IA)'],
+  ['Bon ernaast bekijken', 'View the note alongside', 'Beleg daneben ansehen', 'Ver el albarán al lado'],
+  ['Foto van de bon', 'Photo of the note', 'Foto des Belegs', 'Foto del albarán'],
+  ['Niet overgenomen', 'Not included', 'Nicht übernommen', 'No incluido'],
+  ['Bij deze leverancier staat een vaste korting ingesteld. Savour haalt die ook van deze prijzen af:', 'This supplier has a fixed discount set. Savour also takes it off these prices:', 'Bei diesem Lieferanten ist ein fester Rabatt eingestellt. Savour zieht ihn auch von diesen Preisen ab:', 'Este proveedor tiene un descuento fijo. Savour también lo resta de estos precios:'],
+  ['Pagina toevoegen', 'Add page', 'Seite hinzufügen', 'Añadir página'],
+  ['Bon nakijken', 'Review note', 'Beleg prüfen', 'Revisar albarán'],
+  ['Aangevinkt wordt opgeslagen als nieuwe inkoopprijs; oude prijzen blijven bewaard. Waar Savour twijfelt, staat het vinkje uit.', 'Ticked lines are saved as a new purchase price; old prices are kept. Where Savour is in doubt, the tick is off.', 'Angehakte Zeilen werden als neuer Einkaufspreis gespeichert; alte Preise bleiben erhalten. Wo Savour zweifelt, ist der Haken aus.', 'Lo marcado se guarda como nuevo precio de compra; los precios antiguos se conservan. Donde Savour duda, la casilla está sin marcar.'],
+  ['Datum van de bon', 'Date of the note', 'Datum des Belegs', 'Fecha del albarán'],
+  ['Prijzen op deze bon', 'Prices on this note', 'Preise auf diesem Beleg', 'Precios de este albarán'],
+  ['Savour vond geen datum. Zonder datum geldt de prijs vanaf vandaag.', 'Savour found no date. Without a date the price applies from today.', 'Savour hat kein Datum gefunden. Ohne Datum gilt der Preis ab heute.', 'Savour no encontró fecha. Sin fecha, el precio vale desde hoy.'],
+  ['Alles zonder twijfel aanvinken', 'Tick everything without doubts', 'Alles ohne Zweifel anhaken', 'Marcar todo lo que no tiene dudas'],
+  ['zelfde prijs', 'same price', 'gleicher Preis', 'mismo precio'],
+  ['duurder', 'more expensive', 'teurer', 'más caro'],
+  ['goedkoper', 'cheaper', 'günstiger', 'más barato'],
+  ['Deze prijs heb je al opgeslagen.', 'You have already saved this price.', 'Diesen Preis hast du schon gespeichert.', 'Ya has guardado este precio.'],
+  ['Je hebt al een nieuwere prijs; deze komt alleen in de geschiedenis.', 'You already have a newer price; this one only goes into the history.', 'Du hast schon einen neueren Preis; dieser kommt nur in den Verlauf.', 'Ya tienes un precio más reciente; este solo va al historial.'],
+  ['Op de bon', 'On the note', 'Auf dem Beleg', 'En el albarán'],
+  ['regel gelezen', 'line read', 'Zeile gelesen', 'línea leída'],
+  ['regels gelezen', 'lines read', 'Zeilen gelesen', 'líneas leídas'],
+  ['Schrijf de inhoud als gewicht, liters of stuks, bijvoorbeeld 6 x 1 kg.', 'Write the contents as weight, litres or pieces, for example 6 x 1 kg.', 'Schreibe den Inhalt als Gewicht, Liter oder Stück, zum Beispiel 6 x 1 kg.', 'Escribe el contenido en peso, litros o unidades, por ejemplo 6 x 1 kg.'],
+  ['Vul een prijs in, bijvoorbeeld 12,50.', 'Enter a price, for example 12.50.', 'Gib einen Preis ein, zum Beispiel 12,50.', 'Introduce un precio, por ejemplo 12,50.'],
+  ['Pakbon', 'Delivery note', 'Lieferschein', 'Albarán'],
+  ['Aantal × prijs komt niet uit op het bedrag. Kijk de prijs na.', 'Quantity × price does not match the amount. Check the price.', 'Menge × Preis ergibt nicht den Betrag. Prüfe den Preis.', 'Cantidad × precio no coincide con el importe. Revisa el precio.'],
+  ['Hoeveel zit er in één verpakking? Vul dat in, bijvoorbeeld 5 kg.', 'How much is in one pack? Fill that in, for example 5 kg.', 'Wie viel ist in einer Packung? Trage es ein, zum Beispiel 5 kg.', '¿Cuánto hay en un envase? Indícalo, por ejemplo 5 kg.'],
+  ['Er staan twee maten in de naam. Kijk na wat er in de verpakking zit.', 'There are two sizes in the name. Check what is in the pack.', 'Im Namen stehen zwei Größen. Prüfe, was in der Packung ist.', 'Hay dos medidas en el nombre. Comprueba qué contiene el envase.'],
+  ['Is dit de prijs per verpakking, of het bedrag van de hele regel?', 'Is this the price per pack, or the amount for the whole line?', 'Ist das der Preis pro Packung oder der Betrag der ganzen Zeile?', '¿Es el precio por envase o el importe de toda la línea?'],
+  ['Er staat korting bij. Kijk na of de prijs met korting is.', 'There is a discount on this line. Check whether the price includes it.', 'Hier steht ein Rabatt. Prüfe, ob er im Preis enthalten ist.', 'Hay un descuento. Comprueba si el precio ya lo incluye.'],
+  ['De naam is niet goed te lezen.', 'The name is hard to read.', 'Der Name ist nicht gut lesbar.', 'El nombre no se lee bien.'],
+  ['Niet goed leesbaar op de foto. Kijk deze regel na.', 'Hard to read in the photo. Check this line.', 'Auf dem Foto nicht gut lesbar. Prüfe diese Zeile.', 'No se lee bien en la foto. Revisa esta línea.'],
+  ['Deze prijs is heel anders dan je vorige. Klopt hij?', 'This price is very different from your previous one. Is it right?', 'Dieser Preis weicht stark von deinem letzten ab. Stimmt er?', 'Este precio es muy distinto del anterior. ¿Es correcto?'],
+  ['prijs per kilo of liter, nagerekend op het bedrag', 'price per kilo or litre, checked against the amount', 'Preis pro Kilo oder Liter, am Betrag nachgerechnet', 'precio por kilo o litro, comprobado con el importe'],
+  ['uitgerekend: bedrag gedeeld door het aantal', 'calculated: amount divided by the quantity', 'berechnet: Betrag geteilt durch die Menge', 'calculado: importe dividido por la cantidad'],
+  ['korting van deze regel is eraf', 'this line’s discount has been taken off', 'Rabatt dieser Zeile ist abgezogen', 'descuento de esta línea ya restado'],
+  ['statiegeld of kosten', 'deposit or charges', 'Pfand oder Kosten', 'depósito o gastos'],
+  ['retour of creditregel', 'return or credit line', 'Retoure oder Gutschrift', 'devolución o abono'],
+  ['gratis', 'free', 'gratis', 'gratis'],
+  ['geen prijs op de bon', 'no price on the note', 'kein Preis auf dem Beleg', 'sin precio en el albarán'],
+  ['Laat Savour een pakbon of factuur lezen, laad de prijslijst van je leverancier in, of vul losse prijzen in.', 'Let Savour read a delivery note or invoice, load your supplier’s price list, or enter single prices.', 'Lass Savour einen Lieferschein oder eine Rechnung lesen, lade die Preisliste deines Lieferanten oder trage einzelne Preise ein.', 'Deja que Savour lea un albarán o una factura, carga la lista de precios de tu proveedor o introduce precios sueltos.'],
+  ['verpakking van je vorige bon', 'pack size from your previous note', 'Packung von deinem letzten Beleg', 'envase de tu albarán anterior'],
+  ['Voeg je eerste gerecht toe.', 'Add your first dish.', 'Füge dein erstes Gericht hinzu.', 'Añade tu primer plato.'],
+  ['Nieuw gerecht', 'New dish', 'Neues Gericht', 'Nuevo plato'],
+  [
+    'Dit gerecht uit dit menu halen? Het gerecht zelf blijft bestaan, ook in Foodcost.',
+    'Remove this dish from this menu? The dish itself stays, also in Food cost.',
+    'Dieses Gericht aus diesem Menü nehmen? Das Gericht selbst bleibt bestehen, auch im Wareneinsatz.',
+    '¿Quitar este plato de este menú? El plato sigue existiendo, también en Food cost.'
+  ],
+  ['Uit menu halen', 'Remove from menu', 'Aus Menü nehmen', 'Quitar del menú'],
+  [
+    'Hoeveel gaat er op één bord? Bijvoorbeeld 1 portie, 40 ml of 120 g. Het recept levert:',
+    'How much goes on one plate? For example 1 portion, 40 ml or 120 g. The recipe makes:',
+    'Wie viel kommt auf einen Teller? Zum Beispiel 1 Portion, 40 ml oder 120 g. Das Rezept ergibt:',
+    '¿Cuánto va en un plato? Por ejemplo 1 ración, 40 ml o 120 g. La receta rinde:'
+  ],
+  ['Andere partie…', 'Other section…', 'Anderer Posten…', 'Otra partida…'],
+  ['Geen partie', 'No section', 'Kein Posten', 'Sin partida'],
+  [
+    'Naam van de partie, bijvoorbeeld Garde, Saucier of Patisserie',
+    'Name of the section, for example Garde manger, Saucier or Pastry',
+    'Name des Postens, zum Beispiel Garde-manger, Saucier oder Patisserie',
+    'Nombre de la partida, por ejemplo Cuarto frío, Salsero o Pastelería'
+  ],
+  ['Welke partie maakt dit?', 'Which section makes this?', 'Welcher Posten macht das?', '¿Qué partida prepara esto?'],
+  ['Mep-lijsten klaar', 'Prep lists ready', 'MEP-Listen fertig', 'Listas de MEP listas'],
+  ['Openen', 'Open', 'Öffnen', 'Abrir'],
+  ['Niet nu', 'Not now', 'Nicht jetzt', 'Ahora no'],
+  [
+    'In welk menu staat dit gerecht?',
+    'Which menu is this dish on?',
+    'Auf welchem Menü steht dieses Gericht?',
+    '¿En qué menú está este plato?'
+  ],
+  ['Nog in geen menu', 'Not on a menu yet', 'Noch in keinem Menü', 'Aún en ningún menú'],
+  [
+    'Gerechten en componenten, en daaruit je mep-lijsten.',
+    'Dishes and components, and your prep lists from them.',
+    'Gerichte und Komponenten, und daraus deine MEP-Listen.',
+    'Platos y componentes, y de ahí tus listas de MEP.'
+  ],
+  [
+    'Je menu met gerechten en componenten, en daaruit je mep-lijsten.',
+    'Your menu with dishes and components, and your prep lists from it.',
+    'Dein Menü mit Gerichten und Komponenten, und daraus deine MEP-Listen.',
+    'Tu menú con platos y componentes, y de ahí tus listas de MEP.'
+  ],
+  [
+    'component heeft nog geen partie. Voor welke partie is het?',
+    'component has no section yet. Which section is it for?',
+    'Komponente hat noch keinen Posten. Für welchen Posten ist sie?',
+    'componente aún no tiene partida. ¿Para qué partida es?'
+  ],
+  [
+    'componenten hebben nog geen partie. Voor welke partie zijn ze?',
+    'components have no section yet. Which section are they for?',
+    'Komponenten haben noch keinen Posten. Für welchen Posten sind sie?',
+    'componentes aún no tienen partida. ¿Para qué partida son?'
+  ],
+  [
+    'onderdeel toegevoegd; wat er al stond, bleef staan.',
+    'item added; what was already there stayed.',
+    'Teil hinzugefügt; was schon da war, bleibt stehen.',
+    'elemento añadido; lo que ya estaba se ha quedado.'
+  ],
+  [
+    'onderdelen toegevoegd; wat er al stond, bleef staan.',
+    'items added; what was already there stayed.',
+    'Teile hinzugefügt; was schon da war, bleibt stehen.',
+    'elementos añadidos; lo que ya estaba se ha quedado.'
+  ],
+  // ---- Foodcost: gerecht met live berekening en menu engineering (2026-12-18) ----
+  ['Gerecht of basisrecept', 'Dish or base recipe', 'Gericht oder Grundrezept', 'Plato o receta base'],
+  [
+    'Een gerecht reken je per portie. Een basisrecept, zoals een saus of fond, reken je per kilo, liter of stuk, zodat je het in je gerechten kunt gebruiken.',
+    'You calculate a dish per portion. A base recipe, such as a sauce or stock, you calculate per kilo, litre or piece, so you can use it in your dishes.',
+    'Ein Gericht berechnest du pro Portion. Ein Grundrezept, etwa eine Sauce oder ein Fond, berechnest du pro Kilo, Liter oder Stück, damit du es in deinen Gerichten verwenden kannst.',
+    'Un plato se calcula por ración. Una receta base, como una salsa o un fondo, se calcula por kilo, litro o unidad, para poder usarla en tus platos.'
+  ],
+  [
+    'Hier zie je meteen de kostprijs, de verkoopprijs met en zonder btw, je foodcost en je marge. Met het slotje kies je zelf een prijs.',
+    'Here you instantly see the cost price, the selling price with and without VAT, your food cost and your margin. Use the lock to set your own price.',
+    'Hier siehst du sofort den Selbstkostenpreis, den Verkaufspreis mit und ohne MwSt., deinen Wareneinsatz und deine Marge. Mit dem Schloss legst du selbst einen Preis fest.',
+    'Aquí ves al instante el coste, el precio de venta con y sin IVA, tu food cost y tu margen. Con el candado eliges tu propio precio.'
+  ],
+  ['Live berekening', 'Live calculation', 'Live-Berechnung', 'Cálculo en directo'],
+  [
+    'Nog niet compleet: een onderdeel mist een prijs.',
+    'Not complete yet: a component has no price.',
+    'Noch nicht vollständig: einem Bestandteil fehlt ein Preis.',
+    'Aún incompleto: a un componente le falta el precio.'
+  ],
+  ['Verkoopprijs zonder btw', 'Selling price excl. VAT', 'Verkaufspreis ohne MwSt.', 'Precio de venta sin IVA'],
+  ['Verkoopprijs met btw', 'Selling price incl. VAT', 'Verkaufspreis inkl. MwSt.', 'Precio de venta con IVA'],
+  ['Weer uitrekenen', 'Calculate again', 'Wieder berechnen', 'Volver a calcular'],
+  ['Zelf een prijs kiezen', 'Choose your own price', 'Eigenen Preis wählen', 'Elegir tu propio precio'],
+  ['Eigen', 'Own', 'Eigener', 'Propio'],
+  ['Auto', 'Auto', 'Auto', 'Auto'],
+  [
+    'Je eigen kaartprijs. Tik op het slotje om weer uit te rekenen.',
+    'Your own menu price. Tap the lock to calculate again.',
+    'Dein eigener Kartenpreis. Tippe auf das Schloss, um wieder zu berechnen.',
+    'Tu propio precio de carta. Toca el candado para volver a calcular.'
+  ],
+  [
+    'Uitgerekend met je doel-foodcost. Tik op het slotje om zelf een prijs te kiezen.',
+    'Calculated with your target food cost. Tap the lock to choose your own price.',
+    'Berechnet mit deinem Ziel-Wareneinsatz. Tippe auf das Schloss, um selbst einen Preis zu wählen.',
+    'Calculado con tu food cost objetivo. Toca el candado para elegir tu propio precio.'
+  ],
+  ['Binnen je doel', 'Within your target', 'Innerhalb deines Ziels', 'Dentro de tu objetivo'],
+  ['Boven je doel', 'Above your target', 'Über deinem Ziel', 'Por encima de tu objetivo'],
+  [
+    'Afgeronde prijzen met btw',
+    'Rounded prices incl. VAT',
+    'Gerundete Preise inkl. MwSt.',
+    'Precios redondeados con IVA'
+  ],
+  [
+    'Voeg eerst onderdelen met een prijs toe.',
+    'First add components with a price.',
+    'Füge zuerst Bestandteile mit Preis hinzu.',
+    'Primero añade componentes con precio.'
+  ],
+  ['Foodcost van de verkoop', 'Food cost of sales', 'Wareneinsatz der Verkäufe', 'Food cost de las ventas'],
+  ['Gemiddelde foodcost', 'Average food cost', 'Durchschnittlicher Wareneinsatz', 'Food cost medio'],
+  ['Omzet zonder btw', 'Revenue excl. VAT', 'Umsatz ohne MwSt.', 'Facturación sin IVA'],
+  ['Marge van de verkoop', 'Margin on sales', 'Marge der Verkäufe', 'Margen de las ventas'],
+  ['Menu engineering', 'Menu engineering', 'Menu Engineering', 'Ingeniería de menús'],
+  ['Populariteit', 'Popularity', 'Beliebtheit', 'Popularidad'],
   // ---- Rondleidingen per scherm (2026-12-17) ----
   ['Vorige', 'Back', 'Zurück', 'Anterior'],
   ['Rondleiding bekijken', 'Take the tour', 'Rundgang ansehen', 'Ver el recorrido'],
@@ -61,7 +870,7 @@ export const strings = [
     'Comparte un recetario con tu brigada. Todos cocinan con la misma versión, en su propio móvil.'
   ],
   [
-    'MEP-lijsten per post, allergenen per recept en de foodcost van je gerechten.',
+    'Mep-lijsten per post, allergenen per recept en de foodcost van je gerechten.',
     'Prep lists per section, allergens per recipe and the food cost of your dishes.',
     'MEP-Listen pro Posten, Allergene pro Rezept und der Wareneinsatz deiner Gerichte.',
     'Listas MEP por partida, alérgenos por receta y el food cost de tus platos.'
@@ -193,9 +1002,9 @@ export const strings = [
     'Ordne die Teamrezepte in Ordnern, zum Beispiel pro Posten oder pro Karte.',
     'Ordena las recetas del equipo en carpetas, por ejemplo por partida o por carta.'
   ],
-  ['MEP-lijsten van het team', 'The team’s prep lists', 'MEP-Listen des Teams', 'Listas MEP del equipo'],
+  ['Mep-lijsten van het team', 'The team’s prep lists', 'MEP-Listen des Teams', 'Listas MEP del equipo'],
   [
-    'Elke post zijn eigen MEP-lijst. Wat iemand afvinkt, zien de anderen meteen.',
+    'Elke post zijn eigen mep-lijst. Wat iemand afvinkt, zien de anderen meteen.',
     'Each section its own prep list. What someone ticks off, the others see straight away.',
     'Jeder Posten seine eigene MEP-Liste. Was jemand abhakt, sehen die anderen sofort.',
     'Cada partida su propia lista MEP. Lo que alguien marca, los demás lo ven al instante.'
@@ -232,7 +1041,7 @@ export const strings = [
     'Empieza una lista para una partida, para ti o para tu equipo de cocina.'
   ],
   [
-    'Heb je al een MEP-lijst in Excel, Word of op papier? Savour leest hem in en jij keurt alles goed voordat hij wordt opgeslagen.',
+    'Heb je al een mep-lijst in Excel, Word of op papier? Savour leest hem in en jij keurt alles goed voordat hij wordt opgeslagen.',
     'Already have a prep list in Excel, Word or on paper? Savour reads it in and you approve everything before it is saved.',
     'Hast du schon eine MEP-Liste in Excel, Word oder auf Papier? Savour liest sie ein, und du bestätigst alles, bevor sie gespeichert wird.',
     '¿Ya tienes una lista MEP en Excel, Word o papel? Savour la lee y tú lo apruebas todo antes de guardarla.'
@@ -342,7 +1151,7 @@ export const strings = [
     'Última actualización: 14 de diciembre de 2026.'
   ],
   // ---- Gevonden bij de rondleiding in vijf talen (2026-12-13) ----
-  ['＋ Nieuwe MEP-lijst', '＋ New prep list', '＋ Neue MEP-Liste', '＋ Nueva lista MEP'],
+  ['＋ Nieuwe mep-lijst', '＋ New prep list', '＋ Neue MEP-Liste', '＋ Nueva lista MEP'],
   ['＋ Medewerker aanmaken', '＋ Create staff member', '＋ Mitarbeiter anlegen', '＋ Crear empleado'],
   ['Log in', 'Log in', 'Anmelden', 'Iniciar sesión'],
   // ---- Melding bij een mislukte betaling (2026-12-10) ----
@@ -712,7 +1521,7 @@ export const strings = [
     'Tu cuenta y tus ajustes.'
   ],
   [
-    'MEP-lijsten gebruiken in dit keukenteam',
+    'Mep-lijsten gebruiken in dit keukenteam',
     'Use MEP lists in this kitchen team',
     'MEP-Listen in diesem Küchenteam verwenden',
     'Usar listas MEP en este equipo de cocina'
@@ -740,7 +1549,7 @@ export const strings = [
     'Añadido. Esta persona ya tenía una cuenta y puede iniciar sesión sin más.'
   ],
   [
-    'Uit: het team ziet geen MEP-lijsten. Er wordt niets verwijderd.',
+    'Uit: het team ziet geen mep-lijsten. Er wordt niets verwijderd.',
     'Off: the team does not see MEP lists. Nothing is deleted.',
     'Aus: Das Team sieht keine MEP-Listen. Es wird nichts gelöscht.',
     'Desactivado: el equipo no ve listas MEP. No se elimina nada.'
@@ -1910,13 +2719,13 @@ export const strings = [
     'En la semana de prueba la IA lee hasta 15 importaciones.'
   ],
   [
-    'MEP-lijsten maken en beheren',
+    'Mep-lijsten maken en beheren',
     'Create and manage prep lists',
     'MEP-Listen erstellen und verwalten',
     'Crear y gestionar listas MEP'
   ],
   [
-    'Afvinken op een MEP-lijst in een keukenteam',
+    'Afvinken op een mep-lijst in een keukenteam',
     'Tick off on a prep list in a kitchen team',
     'Auf einer MEP-Liste im Küchenteam abhaken',
     'Marcar en una lista MEP de un equipo de cocina'
@@ -2047,7 +2856,7 @@ export const strings = [
   ],
   ['Omzetten', 'Convert', 'Umwandeln', 'Convertir'],
   ['1 naam omgezet', '1 name converted', '1 Name umgewandelt', '1 nombre convertido'],
-  // ---- MEP-lijsten (2026-11-17, js/features/mep.js, mep-import.js) ----
+  // ---- mep-lijsten (2026-11-17, js/features/mep.js, mep-import.js) ----
   ['Hoe wil je printen?', 'How do you want to print?', 'Wie möchtest du drucken?', '¿Cómo quieres imprimir?'],
   ['A4 staand', 'A4 portrait', 'A4 Hochformat', 'A4 vertical'],
   ['A4 liggend', 'A4 landscape', 'A4 Querformat', 'A4 horizontal'],
@@ -2063,7 +2872,7 @@ export const strings = [
     'Mehr Spalten nebeneinander, praktisch bei mehreren Karten.',
     'Más columnas una al lado de otra, práctico con varias cartas.'
   ],
-  // ---- MEP-lijsten (2026-11-17, js/features/mep.js, mep-import.js) ----
+  // ---- mep-lijsten (2026-11-17, js/features/mep.js, mep-import.js) ----
   ['Couverts en hoeveelheden', 'Covers and quantities', 'Gedecke und Mengen', 'Cubiertos y cantidades'],
   [
     'Vul naast de naam van elke kaart het aantal couverts in; Savour rekent per onderdeel uit hoeveel je nodig hebt (40 couverts × 60 g = 2,4 kg). Elke dag begint de lijst leeg. Met ⋯ Lijst leegmaken haal je de vinkjes ook tussendoor weg.',
@@ -2071,7 +2880,7 @@ export const strings = [
     'Trag neben dem Namen jeder Karte die Anzahl Gedecke ein; Savour rechnet pro Posten aus, wie viel du brauchst (40 Gedecke × 60 g = 2,4 kg). Jeden Tag beginnt die Liste leer. Mit ⋯ Liste leeren entfernst du die Häkchen auch zwischendurch.',
     'Introduce junto al nombre de cada carta el número de cubiertos; Savour calcula cuánto necesitas de cada elemento (40 cubiertos × 60 g = 2,4 kg). Cada día la lista empieza vacía. Con ⋯ Vaciar lista quitas las marcas también entre medias.'
   ],
-  // ---- MEP-lijsten (2026-11-17, js/features/mep.js, mep-import.js) ----
+  // ---- mep-lijsten (2026-11-17, js/features/mep.js, mep-import.js) ----
   ['Portie', 'Portion', 'Portion', 'Ración'],
   [
     'Vul bij portie een getal in, bijvoorbeeld 40 of 0,5. Of laat het leeg.',
@@ -2086,13 +2895,13 @@ export const strings = [
     'Lo que ya está listo aparece marcado.'
   ],
   [
-    'MEP-lijsten maken is Savour Pro',
+    'Mep-lijsten maken is Savour Pro',
     'Creating prep lists is Savour Pro',
     'MEP-Listen erstellen gehört zu Savour Pro',
     'Crear listas MEP es Savour Pro'
   ],
   [
-    'Met Savour Pro maak en beheer je MEP-lijsten voor jezelf en je keukenteam. Afvinken en printen blijft voor iedereen gratis.',
+    'Met Savour Pro maak en beheer je mep-lijsten voor jezelf en je keukenteam. Afvinken en printen blijft voor iedereen gratis.',
     'With Savour Pro you create and manage prep lists for yourself and your kitchen team. Ticking off and printing stay free for everyone.',
     'Mit Savour Pro erstellst und verwaltest du MEP-Listen für dich und dein Küchenteam. Abhaken und Drucken bleiben für alle kostenlos.',
     'Con Savour Pro creas y gestionas listas MEP para ti y tu equipo de cocina. Marcar e imprimir sigue siendo gratis para todos.'
@@ -2133,7 +2942,7 @@ export const strings = [
     'Die Liste eines Postens, für das ganze Team',
     'La lista de una partida, para todo el equipo'
   ],
-  // ---- MEP-lijsten (2026-11-17, js/features/mep.js, mep-import.js) ----
+  // ---- mep-lijsten (2026-11-17, js/features/mep.js, mep-import.js) ----
   [
     'Alle kopjes en onderdelen op deze kaart gaan mee. Dit kan niet ongedaan worden gemaakt.',
     'All headings and items on this menu are deleted too. This can’t be undone.',
@@ -2183,11 +2992,11 @@ export const strings = [
     '¿Qué queda de ayer?'
   ],
   ['Wat staat er nog van vandaag?', 'What is left from today?', 'Was ist von heute noch übrig?', '¿Qué queda de hoy?'],
-  // ---- MEP-lijsten (2026-11-17, js/features/mep.js, mep-import.js) ----
-  ['Zo werken MEP-lijsten', 'How prep lists work', 'So funktionieren MEP-Listen', 'Así funcionan las listas MEP'],
+  // ---- mep-lijsten (2026-11-17, js/features/mep.js, mep-import.js) ----
+  ['Zo werken mep-lijsten', 'How prep lists work', 'So funktionieren MEP-Listen', 'Así funcionan las listas MEP'],
   ['Per post een lijst', 'One list per station', 'Pro Posten eine Liste', 'Una lista por partida'],
   [
-    'Een MEP-lijst is de lijst van je post: kaarten (à la carte, banqueting), kopjes per gang of gerecht en daaronder wat er klaar moet staan. Je leest hem van boven naar beneden, in de volgorde van het menu.',
+    'Een mep-lijst is de lijst van je post: kaarten (à la carte, banqueting), kopjes per gang of gerecht en daaronder wat er klaar moet staan. Je leest hem van boven naar beneden, in de volgorde van het menu.',
     'A prep list is the list for your station: menus (à la carte, banqueting), a heading per course or dish and below it what needs to be ready. You read it from top to bottom, in the order of the menu.',
     'Eine MEP-Liste ist die Liste deines Postens: Karten (à la carte, Bankett), Überschriften pro Gang oder Gericht und darunter, was bereitstehen muss. Du liest sie von oben nach unten, in der Reihenfolge des Menüs.',
     'Una lista MEP es la lista de tu partida: cartas (a la carta, banquetes), un título por pase o plato y debajo lo que debe estar listo. Se lee de arriba abajo, en el orden del menú.'
@@ -2208,7 +3017,7 @@ export const strings = [
   ],
   ['Samen in een keukenteam', 'Together in a kitchen team', 'Gemeinsam im Küchenteam', 'Juntos en un equipo de cocina'],
   [
-    'Een MEP-lijst in een keukenteam ziet iedereen van het team. Wat een collega afvinkt, zie je meteen, met naam en tijd. Afvinken mag iedereen, ook zonder Savour Pro. Zonder internet blijft wat je aantikt staan en gaat het mee zodra je weer verbinding hebt.',
+    'Een mep-lijst in een keukenteam ziet iedereen van het team. Wat een collega afvinkt, zie je meteen, met naam en tijd. Afvinken mag iedereen, ook zonder Savour Pro. Zonder internet blijft wat je aantikt staan en gaat het mee zodra je weer verbinding hebt.',
     'Everyone in the team sees a prep list in a kitchen team. What a colleague ticks off appears straight away, with name and time. Anyone can tick off, even without Savour Pro. Without internet what you tap stays and is sent as soon as you’re connected again.',
     'Eine MEP-Liste im Küchenteam sieht das ganze Team. Was ein Kollege abhakt, siehst du sofort, mit Name und Uhrzeit. Abhaken darf jeder, auch ohne Savour Pro. Ohne Internet bleibt, was du antippst, stehen und wird gesendet, sobald du wieder Verbindung hast.',
     'Todo el equipo ve una lista MEP de un equipo de cocina. Lo que marca un compañero aparece al instante, con nombre y hora. Cualquiera puede marcar, también sin Savour Pro. Sin internet lo que tocas se queda y se envía en cuanto vuelvas a tener conexión.'
@@ -2226,14 +3035,14 @@ export const strings = [
     'Imprime la lista en un A4, vertical u horizontal, con casillas para marcar, igual que tu lista de Excel. La fecha y los cubiertos no aparecen, así puedes usarla cada día. Con Savour Pro lleva el logo de tu restaurante.'
   ],
   [
-    'MEP-lijsten maken en beheren kan met Savour Pro. Afvinken kan iedereen in het keukenteam, ook met een gratis account. Stop je met Pro, dan blijven je lijsten bewaard.',
+    'Mep-lijsten maken en beheren kan met Savour Pro. Afvinken kan iedereen in het keukenteam, ook met een gratis account. Stop je met Pro, dan blijven je lijsten bewaard.',
     'Creating and managing prep lists works with Savour Pro. Anyone in the kitchen team can tick off, even with a free account. If you stop Pro, your lists are kept.',
     'MEP-Listen erstellen und verwalten geht mit Savour Pro. Abhaken kann jeder im Küchenteam, auch mit einem kostenlosen Konto. Hörst du mit Pro auf, bleiben deine Listen erhalten.',
     'Crear y gestionar listas MEP se hace con Savour Pro. Cualquiera del equipo de cocina puede marcar, también con una cuenta gratuita. Si dejas Pro, tus listas se conservan.'
   ],
-  // ---- MEP-lijsten (2026-11-17, js/features/mep.js, mep-import.js) ----
+  // ---- mep-lijsten (2026-11-17, js/features/mep.js, mep-import.js) ----
   [
-    'MEP-lijsten worden nog ingericht. Probeer het straks opnieuw.',
+    'Mep-lijsten worden nog ingericht. Probeer het straks opnieuw.',
     'Prep lists are still being set up. Please try again shortly.',
     'MEP-Listen werden noch eingerichtet. Versuch es gleich noch einmal.',
     'Las listas MEP aún se están preparando. Inténtalo de nuevo en un momento.'
@@ -2258,13 +3067,13 @@ export const strings = [
   ],
   ['Opgeslagen', 'Saved', 'Gespeichert', 'Guardado'],
   [
-    'Meer MEP-lijsten is Savour Pro',
+    'Meer mep-lijsten is Savour Pro',
     'More prep lists is Savour Pro',
     'Mehr MEP-Listen gibt es mit Savour Pro',
     'Más listas MEP es Savour Pro'
   ],
   [
-    'Met een gratis account probeer je één MEP-lijst. Met Savour Pro maak en beheer je zoveel lijsten als je wilt; afvinken blijft voor iedereen gratis.',
+    'Met een gratis account probeer je één mep-lijst. Met Savour Pro maak en beheer je zoveel lijsten als je wilt; afvinken blijft voor iedereen gratis.',
     'With a free account you can try one prep list. With Savour Pro you create and manage as many lists as you like; ticking off stays free for everyone.',
     'Mit einem kostenlosen Konto probierst du eine MEP-Liste aus. Mit Savour Pro erstellst und verwaltest du so viele Listen, wie du willst; Abhaken bleibt für alle kostenlos.',
     'Con una cuenta gratuita pruebas una lista MEP. Con Savour Pro creas y gestionas todas las listas que quieras; marcar sigue siendo gratis para todos.'
@@ -2272,7 +3081,7 @@ export const strings = [
   ['Probeer het opnieuw', 'Try again', 'Noch einmal versuchen', 'Inténtalo de nuevo'],
   ['1 kaart', '1 menu', '1 Karte', '1 carta'],
   ['1 onderdeel', '1 item', '1 Posten', '1 elemento'],
-  ['MEP-lijsten', 'Prep lists', 'MEP-Listen', 'Listas MEP'],
+  ['Mep-lijsten', 'Prep lists', 'MEP-Listen', 'Listas MEP'],
   ['Mijn lijsten', 'My lists', 'Meine Listen', 'Mis listas'],
   [
     'Per post een lijst met alles wat klaar moet staan. Vul de couverts in, en Savour rekent uit hoeveel je nodig hebt. Je collega’s zien live wat klaar is.',
@@ -2280,9 +3089,9 @@ export const strings = [
     'Pro Posten eine Liste mit allem, was bereitstehen muss. Trag die Gedecke ein, und Savour rechnet aus, wie viel du brauchst. Deine Kollegen sehen live, was fertig ist.',
     'Una lista por partida con todo lo que debe estar listo. Introduce los cubiertos y Savour calcula cuánto necesitas. Tus compañeros ven en directo qué está listo.'
   ],
-  ['Nieuwe MEP-lijst', 'New prep list', 'Neue MEP-Liste', 'Nueva lista MEP'],
+  ['Nieuwe mep-lijst', 'New prep list', 'Neue MEP-Liste', 'Nueva lista MEP'],
   ['Importeren', 'Import', 'Importieren', 'Importar'],
-  ['Nog geen MEP-lijsten', 'No prep lists yet', 'Noch keine MEP-Listen', 'Aún no hay listas MEP'],
+  ['Nog geen mep-lijsten', 'No prep lists yet', 'Noch keine MEP-Listen', 'Aún no hay listas MEP'],
   [
     'Begin met de lijst van je eigen post: kopjes per gerecht, en daaronder wat er klaar moet staan.',
     'Start with the list for your own station: a heading per dish, and below it what needs to be ready.',
@@ -2309,7 +3118,7 @@ export const strings = [
     'Eres sous-chef o propietario en este equipo de cocina. Editar listas es con Savour Pro.'
   ],
   [
-    'Met een gratis account beheer je één MEP-lijst. Deze lijst blijft bewaard; aanpassen kan weer met Savour Pro.',
+    'Met een gratis account beheer je één mep-lijst. Deze lijst blijft bewaard; aanpassen kan weer met Savour Pro.',
     'With a free account you manage one prep list. This list is kept; you can edit it again with Savour Pro.',
     'Mit einem kostenlosen Konto verwaltest du eine MEP-Liste. Diese Liste bleibt gespeichert; bearbeiten geht wieder mit Savour Pro.',
     'Con una cuenta gratuita gestionas una lista MEP. Esta lista se conserva; puedes volver a editarla con Savour Pro.'
@@ -2318,7 +3127,7 @@ export const strings = [
   ['Terugzetten uit archief', 'Restore from archive', 'Aus dem Archiv zurückholen', 'Restaurar del archivo'],
   ['Lijst', 'List', 'Liste', 'Lista'],
   ['Vandaag', 'Today', 'Heute', 'Hoy'],
-  ['Alle MEP-lijsten', 'All prep lists', 'Alle MEP-Listen', 'Todas las listas MEP'],
+  ['Alle mep-lijsten', 'All prep lists', 'Alle MEP-Listen', 'Todas las listas MEP'],
   [
     'Deze lijst heeft nog geen kaart.',
     'This list has no menu yet.',
@@ -2348,7 +3157,7 @@ export const strings = [
   ['Nog geen onderdelen.', 'No items yet.', 'Noch keine Posten.', 'Aún no hay elementos.'],
   ['Onderdeel verwijderen', 'Delete item', 'Posten löschen', 'Eliminar elemento'],
   [
-    'Voor wie is deze MEP-lijst?',
+    'Voor wie is deze mep-lijst?',
     'Who is this prep list for?',
     'Für wen ist diese MEP-Liste?',
     '¿Para quién es esta lista MEP?'
@@ -2377,7 +3186,7 @@ export const strings = [
   ],
   ['Lijst teruggezet', 'List restored', 'Liste zurückgeholt', 'Lista restaurada'],
   [
-    'MEP-lijst definitief verwijderen?',
+    'Mep-lijst definitief verwijderen?',
     'Delete prep list permanently?',
     'MEP-Liste endgültig löschen?',
     '¿Eliminar la lista MEP definitivamente?'
@@ -2388,7 +3197,7 @@ export const strings = [
     'Auch die abgehakten Tage werden gelöscht. Das kann nicht rückgängig gemacht werden.',
     'También se eliminan los días marcados. No se puede deshacer.'
   ],
-  ['MEP-lijst verwijderd', 'Prep list deleted', 'MEP-Liste gelöscht', 'Lista MEP eliminada'],
+  ['Mep-lijst verwijderd', 'Prep list deleted', 'MEP-Liste gelöscht', 'Lista MEP eliminada'],
   ['Lege lijst verwijderd', 'Empty list deleted', 'Leere Liste gelöscht', 'Lista vacía eliminada'],
   ['Naam van de kopie', 'Name of the copy', 'Name der Kopie', 'Nombre de la copia'],
   ['kopie', 'copy', 'Kopie', 'copia'],
@@ -2559,7 +3368,7 @@ export const strings = [
   ['Live met je team', 'Live with your team', 'Live mit deinem Team', 'En directo con tu equipo'],
   ['Live', 'Live', 'Live', 'En directo'],
   ['Verbinden…', 'Connecting…', 'Verbinden…', 'Conectando…'],
-  ['MEP-lijst', 'Prep list', 'MEP-Liste', 'Lista MEP'],
+  ['Mep-lijst', 'Prep list', 'MEP-Liste', 'Lista MEP'],
   ['Couverts invullen', 'Fill in covers', 'Gedecke eintragen', 'Introducir cubiertos'],
   ['nog geen couverts ingevuld', 'no covers filled in yet', 'noch keine Gedecke eingetragen', 'aún no hay cubiertos'],
   ['Garde', 'Garde manger', 'Garde-Manger', 'Cuarto frío'],
@@ -2576,10 +3385,10 @@ export const strings = [
     '¿Dejar de importar? Lo que revisaste aquí no se guardará.'
   ],
   ['Stoppen', 'Stop', 'Abbrechen', 'Parar'],
-  ['MEP-lijst importeren', 'Import prep list', 'MEP-Liste importieren', 'Importar lista MEP'],
+  ['Mep-lijst importeren', 'Import prep list', 'MEP-Liste importieren', 'Importar lista MEP'],
   ['Bezig met lezen…', 'Reading…', 'Wird gelesen…', 'Leyendo…'],
   [
-    'Heb je je MEP-lijst al in Excel, Word of op papier? Savour leest hem in en deelt hem in: kaarten, kopjes en onderdelen. Daarna kijk je alles na voordat het wordt opgeslagen.',
+    'Heb je je mep-lijst al in Excel, Word of op papier? Savour leest hem in en deelt hem in: kaarten, kopjes en onderdelen. Daarna kijk je alles na voordat het wordt opgeslagen.',
     'Already have your prep list in Excel, Word or on paper? Savour reads it and sorts it into menus, headings and items. Then you check everything before it is saved.',
     'Hast du deine MEP-Liste schon in Excel, Word oder auf Papier? Savour liest sie ein und teilt sie auf: Karten, Überschriften und Posten. Danach prüfst du alles, bevor es gespeichert wird.',
     '¿Ya tienes tu lista MEP en Excel, Word o en papel? Savour la lee y la organiza en cartas, títulos y elementos. Después lo revisas todo antes de guardarlo.'
@@ -2612,7 +3421,7 @@ export const strings = [
     'Ein Foto lesen lassen geht in der Demo nicht. Probier eine Excel-Datei oder füge deine Liste ein.',
     'Leer una foto no es posible en la demo. Prueba un archivo de Excel o pega tu lista.'
   ],
-  ['Een foto van je MEP-lijst', 'A photo of your prep list', 'Ein Foto deiner MEP-Liste', 'Una foto de tu lista MEP'],
+  ['Een foto van je mep-lijst', 'A photo of your prep list', 'Ein Foto deiner MEP-Liste', 'Una foto de tu lista MEP'],
   [
     'De AI schrijft je lijst over. Dit duurt even.',
     'The AI is transcribing your list. This takes a moment.',
@@ -2626,7 +3435,7 @@ export const strings = [
     'No se pudo leer este archivo.'
   ],
   [
-    'Er stond niets in dat op een MEP-lijst lijkt.',
+    'Er stond niets in dat op een mep-lijst lijkt.',
     'There was nothing in it that looks like a prep list.',
     'Darin stand nichts, was nach einer MEP-Liste aussieht.',
     'No había nada que se pareciera a una lista MEP.'
@@ -2638,7 +3447,7 @@ export const strings = [
     'Este archivo de Excel está vacío.'
   ],
   [
-    'Welk blad is de MEP-lijst?',
+    'Welk blad is de mep-lijst?',
     'Which sheet is the prep list?',
     'Welches Blatt ist die MEP-Liste?',
     '¿Qué hoja es la lista MEP?'
@@ -2661,7 +3470,7 @@ export const strings = [
     'Prüf, was Savour gelesen hat. Pro Zeile wählst du, ob es eine Karte, Überschrift oder ein Posten ist. Der Originaltext steht klein darunter; gelbe Zeilen solltest du prüfen. Gespeichert wird erst, wenn du auf Speichern drückst.',
     'Revisa lo que leyó Savour. En cada línea eliges si es una carta, un título o un elemento. El texto original aparece en pequeño debajo; las líneas amarillas hay que revisarlas. No se guarda nada hasta que pulses Guardar.'
   ],
-  ['Opslaan als MEP-lijst', 'Save as prep list', 'Als MEP-Liste speichern', 'Guardar como lista MEP'],
+  ['Opslaan als mep-lijst', 'Save as prep list', 'Als MEP-Liste speichern', 'Guardar como lista MEP'],
   ['Soort regel', 'Line type', 'Art der Zeile', 'Tipo de línea'],
   ['Stond er', 'Original', 'Stand da', 'Ponía'],
   [
@@ -2696,7 +3505,7 @@ export const strings = [
     'Die Liste wurde nicht ganz gespeichert. Prüf sie unter Bearbeiten.',
     'La lista no se guardó del todo. Revísala en Editar.'
   ],
-  ['MEP-lijst opgeslagen', 'Prep list saved', 'MEP-Liste gespeichert', 'Lista MEP guardada'],
+  ['Mep-lijst opgeslagen', 'Prep list saved', 'MEP-Liste gespeichert', 'Lista MEP guardada'],
   [
     'Per post, met couverts en afvinken.',
     'Per station, with covers and ticking off.',
@@ -9645,7 +10454,7 @@ export const strings = [
     '¿Funciona Savour sin internet?'
   ],
   [
-    'Ja, en dat is gratis. Recepten die je eenmaal hebt geopend, lees je ook in de koelcel of op locatie. Zet Savour op je beginscherm, dan opent het als een app. Wat je zonder verbinding afvinkt op een MEP-lijst, gaat mee zodra je weer online bent.',
+    'Ja, en dat is gratis. Recepten die je eenmaal hebt geopend, lees je ook in de koelcel of op locatie. Zet Savour op je beginscherm, dan opent het als een app. Wat je zonder verbinding afvinkt op een mep-lijst, gaat mee zodra je weer online bent.',
     'Yes, and it is free. Recipes you have opened once can also be read in the cold room or on location. Add Savour to your home screen and it opens like an app. What you tick off on a prep list without a connection is sent as soon as you are back online.',
     'Ja, und das ist kostenlos. Rezepte, die du einmal geöffnet hast, liest du auch im Kühlraum oder vor Ort. Leg Savour auf deinen Startbildschirm, dann öffnet es sich wie eine App. Was du ohne Verbindung auf einer MEP-Liste abhakst, geht mit, sobald du wieder online bist.',
     'Sí, y es gratis. Las recetas que has abierto una vez se leen también en la cámara frigorífica o en un evento. Pon Savour en tu pantalla de inicio y se abre como una app. Lo que marcas sin conexión en una lista MEP se envía en cuanto vuelves a estar en línea.'
@@ -9937,7 +10746,7 @@ export const patterns = [
     '$1 Datei(en) übersprungen: Diese Art Datei$2 kann Savour nicht lesen. Rezepte liest Savour aus PDF, Word, Text, Fotos, Webseiten und Exporten von Rezept-Apps.',
     '$1 archivo(s) omitido(s): Savour no puede leer este tipo de archivo$2. Las recetas se leen desde PDF, Word, texto, fotos, páginas web y exportaciones de apps de recetas.'
   ],
-  // ---- MEP-lijsten (2026-11-17) ----
+  // ---- mep-lijsten (2026-11-17) ----
   ['^Opgeslagen (\\d{1,2}:\\d{2})$', 'Saved $1', 'Gespeichert $1', 'Guardado $1'],
   ['^(\\d+) kaarten · (\\d+) onderdelen$', '$1 menus · $2 items', '$1 Karten · $2 Posten', '$1 cartas · $2 elementos'],
   ['^1 kaart · (\\d+) onderdelen$', '1 menu · $1 items', '1 Karte · $1 Posten', '1 carta · $1 elementos'],
@@ -10002,12 +10811,12 @@ export const patterns = [
     '$1 líneas aún no se han revisado'
   ],
   [
-    '^MEP-lijst opgeslagen: (\\d+) onderdelen$',
+    '^mep-lijst opgeslagen: (\\d+) onderdelen$',
     'Prep list saved: $1 items',
     'MEP-Liste gespeichert: $1 Posten',
     'Lista MEP guardada: $1 elementos'
   ],
-  // ---- MEP-lijsten (2026-11-17) ----
+  // ---- mep-lijsten (2026-11-17) ----
   ['^(\\d+) kaarten$', '$1 menus', '$1 Karten', '$1 cartas'],
   ['^(\\d+) kopjes$', '$1 headings', '$1 Überschriften', '$1 títulos'],
   ['^(\\d+) onderdelen$', '$1 items', '$1 Posten', '$1 elementos'],

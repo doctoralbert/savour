@@ -51,6 +51,12 @@ import { FEATURE_RICH } from './site-feature-rich.mjs';
 import { ALLERGEN_FEATURE, ALLERGEN_FEATURE_RICH } from './site-allergenen-functie.mjs';
 import { MEP_FEATURE, MEP_FEATURE_RICH } from './site-mep-functie.mjs';
 import { WERKVLOER_FEATURE, WERKVLOER_FEATURE_RICH } from './site-werkvloer-functie.mjs';
+import {
+  FOODCOST_FEATURE,
+  FOODCOST_FEATURE_RICH,
+  MENUS_FEATURE,
+  MENUS_FEATURE_RICH
+} from './site-foodcost-functie.mjs';
 import { BAR_AUDIENCE, BAR_RICH } from './site-bar.mjs';
 import { PATISSERIE_AUDIENCE, PATISSERIE_RICH } from './site-patisserie.mjs';
 import { CATERING_AUDIENCE, CATERING_RICH } from './site-catering.mjs';
@@ -85,6 +91,12 @@ import { PAPRIKA_PAGE } from './site-paprika.mjs';
 import { PAPRIKA_POST, PAPRIKA_POST_DE, PAPRIKA_POST_ES, PAPRIKA_POST_FR } from './site-blog-paprika.mjs';
 import { IJS_POST, IJS_POST_DE, IJS_POST_ES, IJS_POST_FR } from './site-blog-ijs.mjs';
 import { WEIGHT_POST, WEIGHT_POST_DE, WEIGHT_POST_ES, WEIGHT_POST_FR } from './site-blog-gewichten.mjs';
+import {
+  FOODCOST_LIVE_POST,
+  FOODCOST_LIVE_POST_DE,
+  FOODCOST_LIVE_POST_ES,
+  FOODCOST_LIVE_POST_FR
+} from './site-blog-foodcost-live.mjs';
 import { TOOLS, TOOLS_TITLE, POST_TOOL } from './site-gereedschap.mjs';
 import { REZEPTUR_PAGE } from './site-rezeptur.mjs';
 import { PAGE_RICH } from './site-page-rich.mjs';
@@ -146,6 +158,7 @@ for (const [P, ...rest] of [
     PAPRIKA_POST_DE,
     IJS_POST_DE,
     WEIGHT_POST_DE,
+    FOODCOST_LIVE_POST_DE,
     TOUR_POST_DE
   ],
   [
@@ -160,6 +173,7 @@ for (const [P, ...rest] of [
     PAPRIKA_POST_ES,
     IJS_POST_ES,
     WEIGHT_POST_ES,
+    FOODCOST_LIVE_POST_ES,
     TOUR_POST_ES
   ],
   [
@@ -174,6 +188,7 @@ for (const [P, ...rest] of [
     PAPRIKA_POST_FR,
     IJS_POST_FR,
     WEIGHT_POST_FR,
+    FOODCOST_LIVE_POST_FR,
     TOUR_POST_FR
   ]
 ])
@@ -187,6 +202,7 @@ KLADJE_REAL.fr = KLADJE_FR;
 
 // Nieuwste blogartikelen eerst.
 POSTS.unshift(
+  FOODCOST_LIVE_POST,
   WEIGHT_POST,
   IJS_POST,
   SCALE_POST,
@@ -238,6 +254,15 @@ const SCHEDULED = new Set();
       SCHEDULED.add(POSTS[i].id);
       POSTS.splice(i, 1);
     }
+  // Weg sinds 2026-12-21: de roadmap en de aankondiging "Binnenkort: de foodcost calculator" (de foodcost is live). Ze
+  // tellen als niet gepubliceerd, dus geen links meer ernaartoe; de oude adressen sturen door (vercel.json).
+  for (const id of ['roadmap', 'foodcost']) {
+    const i = POSTS.findIndex(p => p.id === id);
+    if (i >= 0) {
+      SCHEDULED.add(id);
+      POSTS.splice(i, 1);
+    }
+  }
   // Nieuwste eerst, zoals in het blogoverzicht.
   POSTS.sort((a, b) => b.date.localeCompare(a.date));
 }
@@ -420,7 +445,7 @@ const blogSlug = { nl: 'blog', en: 'en/blog' };
   }
   FEATURE_RICH.allergens = ALLERGEN_FEATURE_RICH;
 }
-// MEP-lijsten (tools/site-mep-functie.mjs), live sinds 2026-11-17: direct na "Allergenen per recept".
+// mep-lijsten (tools/site-mep-functie.mjs), live sinds 2026-11-17: direct na "Allergenen per recept".
 {
   const M = MEP_FEATURE;
   FEATURES.splice(FEATURES.findIndex(f => f.id === 'allergens') + 1, 0, { id: 'mep', nl: M.nl, en: M.en });
@@ -435,7 +460,7 @@ const blogSlug = { nl: 'blog', en: 'en/blog' };
   }
   FEATURE_RICH.mep = MEP_FEATURE_RICH;
 }
-// Werkvloer-accounts (tools/site-werkvloer-functie.mjs), 2026-12-08: direct na "MEP-lijsten".
+// Werkvloer-accounts (tools/site-werkvloer-functie.mjs), 2026-12-08: direct na "Mep-lijsten".
 {
   const W = WERKVLOER_FEATURE;
   FEATURES.splice(FEATURES.findIndex(f => f.id === 'mep') + 1, 0, { id: 'werkvloer', nl: W.nl, en: W.en });
@@ -450,6 +475,28 @@ const blogSlug = { nl: 'blog', en: 'en/blog' };
   }
   FEATURE_RICH.werkvloer = WERKVLOER_FEATURE_RICH;
 }
+// Foodcost en Menu's (tools/site-foodcost-functie.mjs), live sinds 2026-12-21: direct na "Mep-lijsten".
+for (const [id, F, RICH] of [
+  ['menus', MENUS_FEATURE, MENUS_FEATURE_RICH],
+  ['foodcost', FOODCOST_FEATURE, FOODCOST_FEATURE_RICH]
+]) {
+  FEATURES.splice(FEATURES.findIndex(f => f.id === 'mep') + 1, 0, { id, nl: F.nl, en: F.en });
+  for (const [l, P] of [
+    ['de', DE],
+    ['es', ES],
+    ['fr', FR]
+  ]) {
+    const { menu, short, ...rest } = F[l];
+    EXTRA_LANGS[l].items[id] = [menu, short];
+    P.features[id] = rest;
+  }
+  FEATURE_RICH[id] = RICH;
+}
+// "Binnenkort in Savour" is weg sinds 2026-12-21 (de foodcost is live); de oude adressen sturen door (vercel.json).
+FEATURES.splice(
+  FEATURES.findIndex(f => f.soon),
+  1
+);
 // Voor bartenders (tools/site-bar.mjs), 2026-11-19: na "Keukenbrigades".
 {
   AUDIENCES.push({ id: 'bar', nl: BAR_AUDIENCE.nl, en: BAR_AUDIENCE.en });
@@ -514,6 +561,8 @@ for (const [id, extra] of Object.entries(VERDIEPING)) {
     id === 'app'
       ? APP_PAGE
       : FEATURES.find(f => f.id === id) || AUDIENCES.find(a => a.id === id) || POSTS.find(p => p.en.slug === id);
+  // Weg sinds 2026-12-21: "Binnenkort", de roadmap en de aankondiging van de foodcost calculator.
+  if (!item && ['roadmap', 'en/blog/roadmap', 'en/blog/food-cost-calculator'].includes(id)) continue;
   if (!item) throw new Error(`Verdieping: pagina ${id} niet gevonden`);
   for (const [lang, sections] of Object.entries({ ...extra, ...VERDIEPING_TALEN[id] }))
     item[lang].sections.push(...sections);
@@ -527,6 +576,11 @@ for (const [id, extra] of Object.entries(VERDIEPING)) {
 // Uitgebreide opmaak per blogartikel (tools/site-blog-rich.mjs): korte intro (brief), blokken bij secties en extra secties.
 // In de teksten staan links als code, zodat ze in elke taal naar het goede adres gaan: @post:<Engels adres>,
 // @feature:<id>, @service, @list en @demo; {lang} in een pad wordt de taal ("/assets/app/mappen-{lang}.jpg").
+// Artikelen die weg zijn (2026-12-21): een link ernaar gaat naar wat ervoor in de plaats kwam.
+const GONE_POSTS = {
+  'en/blog/roadmap': lang => href(POSTS.find(q => q.id === 'foodcost-live')[lang].slug),
+  'en/blog/food-cost-calculator': lang => href(FEATURES.find(f => f.id === 'foodcost')[lang].slug)
+};
 const richNeed = (v, what) => {
   if (!v) throw new Error(`Blog-opmaak: ${what} niet gevonden`);
   return v;
@@ -535,7 +589,9 @@ const richLink = (s, lang) =>
   s
     .replace(/\{lang\}/g, lang)
     .replace(/@post:([\w/-]+)/g, (_, slug) =>
-      href(
+      GONE_POSTS[slug]
+        ? GONE_POSTS[slug](lang)
+        : href(
         richNeed(
           POSTS.find(q => q.en.slug === slug),
           slug
@@ -562,6 +618,7 @@ const richMap = (x, lang) =>
         ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, richMap(v, lang)]))
         : x;
 for (const [slug, langs] of Object.entries(BLOG_RICH)) {
+  if (GONE_POSTS[slug]) continue;
   const p = richNeed(
     POSTS.find(q => q.en.slug === slug),
     `blog ${slug}`
@@ -598,6 +655,7 @@ for (const [slug, langs] of Object.entries(BLOG_NU)) {
   const dir = new URL('blog-beelden/', import.meta.url);
   for (const fn of fs.readdirSync(dir).filter(f => f.endsWith('.json'))) {
     const key = fn.slice(0, -5);
+    if (['foodcost-calculator', 'roadmap'].includes(key)) continue; // artikelen weg sinds 2026-12-21
     const imgs = JSON.parse(fs.readFileSync(new URL(fn, dir), 'utf8'));
     const p = richNeed(
       POSTS.find(q => q.nl.slug === `blog/${key}`),
@@ -1641,8 +1699,6 @@ function aboutChapters(s, lang) {
         ).join('')}</div><figcaption>${esc(s.notesCaption)}</figcaption></figure>`;
       if (i === 4)
         extra = `<figure class="site-notes app reveal"><div class="site-phone-frame"><img src="/assets/app/recept-${lang}.jpg" alt="${esc(SHOT_ALT[lang][1])}" loading="lazy"></div><figcaption>${esc(s.appCaption)}</figcaption></figure>`;
-      if (i === s.chapters.length - 1)
-        extra = `<p><a class="site-link" href="${href(FEATURES.find(f => f.soon)[lang].slug)}">${esc(s.roadmapLink)}</a></p>`;
       return `<h2 class="reveal">${esc(t)}</h2>${ps.map(p => `<p>${esc(p)}</p>`).join('')}${extra}`;
     })
     .join('');
@@ -2239,7 +2295,7 @@ for (const lang of LANGS) {
       ],
       body: c =>
         pageTop(c, t.h1, t.lead, blogPhoto(p, n), true) +
-        `<article class="site-article"><div class="site-wrap site-prose post-body"><p class="site-meta">${date} · ${BY_AUTHOR[lang]} ${BLOG_AUTHOR}${p.rich ? ` · ${readMinutes(t)} ${READ_TIME[lang]}` : ''}</p>${t.brief ? `<p class="post-intro">${t.brief.map(b => proseText(b)).join(' ')}</p>` : ''}${sectionsHtml(t.sections)}<p><em>${esc(t.outro)}</em></p>${p.rich ? moreReading(n, lang) : ''}</div></article>${postPages(p, lang)}`
+        `<article class="site-article"><div class="site-wrap site-prose post-body"><p class="site-meta">${date} · ${BY_AUTHOR[lang]} ${BLOG_AUTHOR}${p.rich ? ` · ${readMinutes(t)} ${READ_TIME[lang]}` : ''}</p>${t.brief ? `<p class="post-intro">${t.brief.map(b => proseText(b)).join(' ')}</p>` : ''}${sectionsHtml(t.sections)}<p><em>${proseText(t.outro)}</em></p>${p.rich ? moreReading(n, lang) : ''}</div></article>${postPages(p, lang)}`
     });
   }
   // Ingrediëntenlijst met allergenen (tools/site-blog-allergenen.mjs); js/site.js laadt en doorzoekt de lijst.
@@ -2560,7 +2616,7 @@ function releaseList(list, lang, gu) {
   const file = new URL('vercel.json', ROOT);
   const config = JSON.parse(fs.readFileSync(file, 'utf8'));
   const sources = new Set(moves.map(m => m.source));
-  // Een hoofdstuk dat nu een eigen pagina is (bijv. MEP-lijsten), mag niet meer doorsturen.
+  // Een hoofdstuk dat nu een eigen pagina is (bijv. Mep-lijsten), mag niet meer doorsturen.
   const own = new Set(GUIDE_CHAPTERS.flatMap(ch => Object.keys(GUIDE_HOME).map(l => href(ch.pages[0][l].slug))));
   config.redirects = [...config.redirects.filter(r => !sources.has(r.source) && !own.has(r.source)), ...moves];
   fs.writeFileSync(file, JSON.stringify(config, null, 2) + '\n', 'utf8');

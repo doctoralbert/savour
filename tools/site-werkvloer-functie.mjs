@@ -1,5 +1,5 @@
 // Functiepagina "Werkvloer-accounts" (2026-12-08), in vijf talen. tools/build-seo.mjs zet hem tussen de functies,
-// na "MEP-lijsten". Alles wat hier staat, klopt met js/features/shared-maps.js (werkvloerTeam, Bekijk als medewerker,
+// na "Mep-lijsten". Alles wat hier staat, klopt met js/features/shared-maps.js (werkvloerTeam, Bekijk als medewerker,
 // teaminstellingen), api/team-invite.js (medewerker aanmaken, inlognaam, alleen met een jaarabonnement Savour
 // Zakelijk) en supabase/2026-12-08-werkvloer-alleen-zakelijk-jaar.sql. Inrichten door ons = de import service.
 // WERKVLOER_FEATURE[lang]: de pagina; WERKVLOER_FEATURE_RICH[lang]: voordelen, schermen uit de demo en vragen.
@@ -20,11 +20,11 @@ export const WERKVLOER_FEATURE = {
     sections: [
       [
         'Wat een werkvloer-account is',
-        'Een werkvloer-account is een account voor een medewerker dat jij als eigenaar van een keukenteam zelf aanmaakt. Na het inloggen opent Savour meteen in de recepten van je zaak. Geen eigen bibliotheek, geen abonnement, geen instellingen om in te verdwalen. Het menu is hetzelfde als in gewoon Savour: Recepten, Receptenmappen, Keukenteams en Tools. Alles is van de zaak.'
+        'Een werkvloer-account is een account voor een medewerker dat jij als eigenaar van een keukenteam zelf aanmaakt. Na het inloggen opent Savour meteen in de recepten van je zaak. Geen eigen bibliotheek, geen abonnement, geen instellingen om in te verdwalen. Het menu is hetzelfde als in gewoon Savour: Recepten met de mappen, Mep-lijsten en Keukenteams. Alles is van de zaak.'
       ],
       [
         'Alleen de recepten die jij kiest',
-        'Een medewerker ziet alleen de recepten die jij in het keukenteam zet. Een seizoensrecept zet je erin als het seizoen begint en haal je eruit als het voorbij is. Met je eigen categorieën en mappen staat alles zoals jouw zaak werkt: per post, per vitrine, per menu. Gebruik je MEP-lijsten, dan zet je die aan voor het team.'
+        'Een medewerker ziet alleen de recepten die jij in het keukenteam zet. Een seizoensrecept zet je erin als het seizoen begint en haal je eruit als het voorbij is. Met je eigen categorieën en mappen staat alles zoals jouw zaak werkt: per post, per vitrine, per menu. Gebruik je mep-lijsten, dan zet je die aan voor het team.'
       ],
       [
         'Alleen lezen: bekijken, omrekenen en printen',
@@ -59,7 +59,7 @@ export const WERKVLOER_FEATURE = {
     sections: [
       [
         'What a shop floor account is',
-        'A shop floor account is an account for a staff member that you, as the owner of a kitchen team, create yourself. After logging in, Savour opens straight in the recipes of your business. No personal library, no subscription, no settings to get lost in. The menu is the same as in regular Savour: Recipes, Recipe folders, Kitchen teams and Tools. Everything belongs to the business.'
+        'A shop floor account is an account for a staff member that you, as the owner of a kitchen team, create yourself. After logging in, Savour opens straight in the recipes of your business. No personal library, no subscription, no settings to get lost in. The menu is the same as in regular Savour: Recipes with the folders, Prep lists and Kitchen teams. Everything belongs to the business.'
       ],
       [
         'Only the recipes you choose',
@@ -98,7 +98,7 @@ export const WERKVLOER_FEATURE = {
     sections: [
       [
         'Was ein Mitarbeiterkonto ist',
-        'Ein Mitarbeiterkonto ist ein Konto für einen Mitarbeiter, das du als Inhaber eines Küchenteams selbst anlegst. Nach der Anmeldung öffnet Savour direkt die Rezepte deines Betriebs. Keine eigene Bibliothek, kein Abo, keine Einstellungen, in denen man sich verliert. Das Menü ist dasselbe wie im normalen Savour: Rezepte, Rezeptordner, Küchenteams und Tools. Alles gehört dem Betrieb.'
+        'Ein Mitarbeiterkonto ist ein Konto für einen Mitarbeiter, das du als Inhaber eines Küchenteams selbst anlegst. Nach der Anmeldung öffnet Savour direkt die Rezepte deines Betriebs. Keine eigene Bibliothek, kein Abo, keine Einstellungen, in denen man sich verliert. Das Menü ist dasselbe wie im normalen Savour: Rezepte mit den Ordnern, MEP-Listen und Küchenteams. Alles gehört dem Betrieb.'
       ],
       [
         'Nur die Rezepte, die du auswählst',
@@ -137,7 +137,7 @@ export const WERKVLOER_FEATURE = {
     sections: [
       [
         'Qué es una cuenta de personal',
-        'Una cuenta de personal es una cuenta para un empleado que tú, como propietario de un equipo de cocina, creas tú mismo. Al entrar, Savour abre directamente las recetas de tu negocio. Sin biblioteca propia, sin suscripción, sin ajustes en los que perderse. El menú es el mismo que en Savour normal: Recetas, Carpetas de recetas, Equipos de cocina y Herramientas. Todo es del negocio.'
+        'Una cuenta de personal es una cuenta para un empleado que tú, como propietario de un equipo de cocina, creas tú mismo. Al entrar, Savour abre directamente las recetas de tu negocio. Sin biblioteca propia, sin suscripción, sin ajustes en los que perderse. El menú es el mismo que en Savour normal: Recetas con las carpetas, Listas MEP y Equipos de cocina. Todo es del negocio.'
       ],
       [
         'Solo las recetas que tú eliges',
@@ -176,7 +176,7 @@ export const WERKVLOER_FEATURE = {
     sections: [
       [
         'Ce qu’est un compte du personnel',
-        'Un compte du personnel est un compte pour un collaborateur que tu crées toi-même en tant que propriétaire d’une équipe de cuisine. À la connexion, Savour s’ouvre directement sur les recettes de ton établissement. Pas de bibliothèque personnelle, pas d’abonnement, pas de réglages où se perdre. Le menu est le même que dans Savour habituel : Recettes, Dossiers de recettes, Équipes de cuisine et Outils. Tout appartient à l’établissement.'
+        'Un compte du personnel est un compte pour un collaborateur que tu crées toi-même en tant que propriétaire d’une équipe de cuisine. À la connexion, Savour s’ouvre directement sur les recettes de ton établissement. Pas de bibliothèque personnelle, pas d’abonnement, pas de réglages où se perdre. Le menu est le même que dans Savour habituel : Recettes avec les dossiers, Listes MEP et Équipes de cuisine. Tout appartient à l’établissement.'
       ],
       [
         'Seulement les recettes que tu choisis',

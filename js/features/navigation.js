@@ -26,7 +26,8 @@ function syncAppAddress(id) {
     r: r ? currentId : null,
     c: r ? recipeOpenContext : null,
     s: currentShared ?? null,
-    f: currentFolder ?? null
+    f: currentFolder ?? null,
+    x: viewSubState(id)
   };
   let now = history.state;
   // Nog geen eigen stap (net geladen of na een inloglink) en je opent een recept: eerst de lijst als stap ervoor.
@@ -36,7 +37,8 @@ function syncAppAddress(id) {
       r: null,
       c: null,
       s: state.s,
-      f: state.f
+      f: state.f,
+      x: recipeReturnSub
     };
     try {
       history.replaceState(now, '', '/');
@@ -66,11 +68,81 @@ function restoreHistoryView(state) {
   try {
     currentShared = state.s ?? null;
     currentFolder = state.f ?? null;
-    if (state.sv === 'detail' && state.r && findRecipe(state.r)) openRecipe(state.r, state.c || 'library');
-    else go(state.sv === 'detail' ? 'recipes' : state.sv);
+    if (state.sv === 'detail' && state.r && findRecipe(state.r)) {
+      openRecipe(state.r, state.c || 'library');
+      // Bij een recept bewaart de stap wat er open stond op het scherm ervoor (voor Terug).
+      recipeReturnSub = state.x ?? null;
+    } else {
+      const id = state.sv === 'detail' ? 'recipes' : state.sv;
+      setViewSubState(id, state.x);
+      go(id);
+    }
   } finally {
     restoringHistory = false;
   }
+}
+
+// Wat er binnen een scherm open staat, zodat vernieuwen, de terugknop van de browser en Terug vanuit een recept
+// daar weer uitkomen: het tabblad en het open menu of gerecht in Foodcost, het open menu in Menu's, de open
+// mep-lijst, het tabblad in Instellingen en Allergenen. Bij een recept: wat er open stond op het scherm ervoor.
+function viewSubState(id) {
+  if (id === 'foodcost') return { t: costTab, o: [...costDishGroups], ...(costOpenFrom || {}) };
+  if (id === 'menus') return { m: menusOpenId, g: menusDishOpen, t: menusTab };
+  if (id === 'mep') return { l: mepOpenId, k: mepCardId };
+  if (id === 'settings') return { t: settingsTab };
+  if (id === 'products') return { t: productTab || '' };
+  if (id === 'detail') return recipeReturnSub;
+  return null;
+}
+
+// Zet de stand van viewSubState terug, vóór het scherm wordt getekend.
+function setViewSubState(id, x) {
+  if (!x) return;
+  if (id === 'foodcost') {
+    if (x.t !== undefined) costTab = x.t;
+    costDishGroups = new Set(x.o || []);
+    // Een open gerecht (d) of de kostprijs van een recept (k) opent renderFoodcost zodra de prijzen er zijn.
+    costReopen = x.d ? { d: x.d } : x.k ? { k: x.k } : null;
+  } else if (id === 'menus') {
+    menusOpenId = x.m ?? null;
+    menusDishOpen = x.g ?? null;
+    menusTab = x.t || 'card';
+  } else if (id === 'mep') {
+    mepOpenId = x.l ?? null;
+    mepCardId = x.k ?? null;
+  } else if (id === 'settings' && x.t) settingsTab = x.t;
+  else if (id === 'products' && x.t !== undefined) productTab = x.t;
+}
+
+// Binnen een scherm veranderd (ander tabblad, menu of gerecht geopend): de huidige stap in de geschiedenis
+// bijwerken, zonder een nieuwe stap te maken.
+function rememberViewState() {
+  const id = document.querySelector('#appShell .view.active')?.id;
+  const now = history.state;
+  if (!currentUser || !id || now?.sv !== id || location.pathname.startsWith('/admin')) return;
+  try {
+    history.replaceState({ ...now, x: viewSubState(id) }, '', location.href);
+  } catch (_) {}
+}
+
+// Na vernieuwen: de browser bewaart history.state, dus het scherm van vóór het vernieuwen weer openen
+// (Foodcost met hetzelfde tabblad, een menu, een mep-lijst, een recept met zijn Terug). Anders Alle recepten.
+function restoreReloadedView() {
+  const s = history.state;
+  const recept = new URLSearchParams(location.search).get('recept');
+  const ok =
+    s?.sv &&
+    location.pathname === '/' &&
+    !HISTORY_REPLACE_VIEWS.includes(s.sv) &&
+    (s.sv === 'detail' ? !!recept && String(s.r) === recept && !!findRecipe(recept) : !recept && !!$(s.sv));
+  restoringHistory = true;
+  try {
+    showApp('recipes');
+    if (ok && s.sv !== 'recipes') restoreHistoryView(s);
+  } finally {
+    restoringHistory = false;
+  }
+  return !!ok;
 }
 
 // Centrale navigatie: activeert een weergave in de app en tekent de inhoud ervan.
@@ -155,6 +227,7 @@ function go(id) {
   if (id === 'community') renderCommunity();
   if (id === 'mep') renderMep();
   if (id === 'foodcost') renderFoodcost();
+  if (id === 'menus') renderMenus();
   if (id === 'pro') renderProPage($('proBody'));
   if (id === 'import') renderImportPlanNotice();
   // De eerste keer op dit scherm: korte rondleiding (js/features/tour.js).
@@ -295,6 +368,8 @@ function backFromRecipe() {
 }
 function backToRecipeList() {
   const view = recipeReturnView || 'recipes';
+  // Foodcost, Menu's, MEP: hetzelfde tabblad, menu of gerecht als waar het recept vandaan kwam.
+  setViewSubState(view, recipeReturnSub);
   if (view === 'sharedFolderDetail') {
     currentShared = recipeReturnShared;
     currentFolder = recipeReturnFolder;

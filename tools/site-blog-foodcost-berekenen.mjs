@@ -1,7 +1,7 @@
 // Blog: foodcost berekenen, per gerecht en per maand (2026-11-12), in vijf talen. Alle bedragen zijn een zelfbedacht
 // rekenvoorbeeld (risotto, oktober), geen statistiek. Het enige sectorcijfer is 31,1% inkoop bij Nederlandse restaurants
 // in 2024 (CBS, zie de bronnen in tools/site-blog-kosten.mjs). Btw op eten in Nederland: 9%.
-// De Savour foodcost calculator is nog niet live: schrijf "komt eraan" en verwijs naar tools/site-blog-foodcost.mjs.
+// De foodcost in Savour is live sinds 21-12-2026 (Savour Pro): verwijs naar /foodcost (functiepagina, tools/site-foodcost-functie.mjs).
 // Afbeeldingen in het artikel: assets/blog/foodcost-berekenen/*-<taal>.png, gemaakt met tools/blog-afbeeldingen.py.
 
 const IMG = (name, lang) => `/assets/blog/foodcost-berekenen/${name}-${lang}.png`;
@@ -109,7 +109,7 @@ export const FOODCOST_CALC_POST = {
       ],
       [
         'Foodcost begint bij je recepten',
-        'Alle berekeningen hierboven staan of vallen met kloppende recepten die iedereen in de keuken op dezelfde manier volgt. Daar is Savour voor: één overzichtelijke receptenbibliotheek, gedeeld met je brigade, zodat elke kok hetzelfde gerecht maakt tegen dezelfde kostprijs.\n\nEn binnenkort rekent Savour het ook voor je uit: de [foodcost calculator](/blog/foodcost-calculator) berekent de kostprijs van een gerecht of je hele menu vanuit je eigen recepten, met de prijzen van je leverancier.'
+        'Alle berekeningen hierboven staan of vallen met kloppende recepten die iedereen in de keuken op dezelfde manier volgt. Daar is Savour voor: één overzichtelijke receptenbibliotheek, gedeeld met je brigade, zodat elke kok hetzelfde gerecht maakt tegen dezelfde kostprijs.\n\nEn Savour rekent het ook voor je uit: met Savour Pro zie je de kostprijs van een gerecht of je hele menu vanuit je eigen recepten, meteen met richtprijzen en daarna met de prijzen van je leverancier. Zie [Foodcost](/foodcost).'
       ]
     ],
     outro: 'De bedragen in dit artikel zijn een rekenvoorbeeld. Reken voor je eigen keuken altijd met je eigen prijzen.'
@@ -213,7 +213,7 @@ export const FOODCOST_CALC_POST = {
       ],
       [
         'Food cost starts with your recipes',
-        'Every calculation above stands or falls with correct recipes that everyone in the kitchen follows the same way. That is what Savour is for: one clear recipe library, shared with your brigade, so every cook makes the same dish at the same cost.\n\nAnd soon Savour will do the maths for you too: the [food cost calculator](/en/blog/food-cost-calculator) works out the cost of a dish or your whole menu from your own recipes, with your supplier’s prices.'
+        'Every calculation above stands or falls with correct recipes that everyone in the kitchen follows the same way. That is what Savour is for: one clear recipe library, shared with your brigade, so every cook makes the same dish at the same cost.\n\nAnd Savour does the maths for you too: with Savour Pro you see the cost of a dish or your whole menu from your own recipes, straight away with guide prices and then with your supplier’s prices. See [Food cost](/en/food-cost).'
       ]
     ],
     outro: 'The amounts in this article are a worked example. For your own kitchen, always calculate with your own prices.'
@@ -322,7 +322,7 @@ export const FOODCOST_CALC_POST_DE = {
       ],
       [
         'Wareneinsatz beginnt bei deinen Rezepten',
-        'Alle Rechnungen oben stehen und fallen mit stimmenden Rezepten, die alle in der Küche gleich befolgen. Dafür gibt es Savour: eine übersichtliche Rezeptbibliothek, geteilt mit deiner Brigade, damit jeder Koch dasselbe Gericht zu denselben Kosten macht.\n\nUnd bald rechnet Savour es auch für dich aus: Der [Wareneinsatz-Rechner](/de/blog/wareneinsatz-rechner) berechnet die Kosten eines Gerichts oder deiner ganzen Karte aus deinen eigenen Rezepten, mit den Preisen deines Lieferanten.'
+        'Alle Rechnungen oben stehen und fallen mit stimmenden Rezepten, die alle in der Küche gleich befolgen. Dafür gibt es Savour: eine übersichtliche Rezeptbibliothek, geteilt mit deiner Brigade, damit jeder Koch dasselbe Gericht zu denselben Kosten macht.\n\nUnd Savour rechnet es auch für dich aus: Mit Savour Pro siehst du die Kosten eines Gerichts oder deiner ganzen Karte aus deinen eigenen Rezepten, sofort mit Richtpreisen und danach mit den Preisen deines Lieferanten. Siehe [Wareneinsatz](/de/wareneinsatz).'
       ]
     ],
     outro: 'Die Beträge in diesem Artikel sind ein Rechenbeispiel. Rechne für deine eigene Küche immer mit deinen eigenen Preisen.'
@@ -429,7 +429,7 @@ export const FOODCOST_CALC_POST_ES = {
       ],
       [
         'El food cost empieza en tus recetas',
-        'Todos los cálculos de arriba dependen de recetas correctas que todos en la cocina siguen igual. Para eso está Savour: una biblioteca de recetas clara, compartida con tu brigada, para que cada cocinero haga el mismo plato con el mismo coste.\n\nY pronto Savour también hará las cuentas por ti: la [calculadora de food cost](/es/blog/calculadora-food-cost) calcula el coste de un plato o de toda tu carta a partir de tus propias recetas, con los precios de tu proveedor.'
+        'Todos los cálculos de arriba dependen de recetas correctas que todos en la cocina siguen igual. Para eso está Savour: una biblioteca de recetas clara, compartida con tu brigada, para que cada cocinero haga el mismo plato con el mismo coste.\n\nY Savour también hace las cuentas por ti: con Savour Pro ves el coste de un plato o de toda tu carta a partir de tus propias recetas, al momento con precios orientativos y luego con los precios de tu proveedor. Mira [Escandallo](/es/escandallo).'
       ]
     ],
     outro: 'Las cantidades de este artículo son un ejemplo de cálculo. Para tu propia cocina, calcula siempre con tus propios precios.'
@@ -536,7 +536,7 @@ export const FOODCOST_CALC_POST_FR = {
       ],
       [
         'Le food cost commence par tes recettes',
-        'Tous les calculs ci-dessus dépendent de recettes justes que toute la cuisine suit de la même façon. C’est à ça que sert Savour : une bibliothèque de recettes claire, partagée avec ta brigade, pour que chaque cuisinier fasse le même plat au même coût.\n\nEt bientôt, Savour fera aussi le calcul pour toi : le [calculateur de food cost](/fr/blog/calculateur-food-cost) calcule le coût d’un plat ou de toute ta carte à partir de tes propres recettes, avec les prix de ton fournisseur.'
+        'Tous les calculs ci-dessus dépendent de recettes justes que toute la cuisine suit de la même façon. C’est à ça que sert Savour : une bibliothèque de recettes claire, partagée avec ta brigade, pour que chaque cuisinier fasse le même plat au même coût.\n\nEt Savour fait aussi le calcul pour toi : avec Savour Pro, tu vois le coût d’un plat ou de toute ta carte à partir de tes propres recettes, tout de suite avec des prix indicatifs puis avec les prix de ton fournisseur. Voir [Food cost](/fr/food-cost).'
       ]
     ],
     outro: 'Les montants de cet article sont un exemple de calcul. Pour ta propre cuisine, calcule toujours avec tes propres prix.'

@@ -2,6 +2,58 @@
 // Alleen functionele uitleg; de teksten zijn Nederlands en worden vertaald via tools/vertalingen.mjs.
 
 const HELP_TOPICS = {
+  foodcost: {
+    eyebrow: 'Foodcost',
+    title: 'Zo werkt foodcost',
+    sections: [
+      [
+        'Wat je hier doet',
+        'Je ziet wat een recept of gerecht kost, wat je ervoor moet vragen en wat je eraan overhoudt. Alle bedragen zijn zonder btw. Jouw prijzen ziet alleen jij, ook in een keukenteam.'
+      ],
+      [
+        'Overzicht',
+        'Hier begin je: drie stappen naar je eerste kostprijs en een lijst met wat nog ontbreekt, elk met een knop om het meteen in te vullen.'
+      ],
+      [
+        'Prijzen',
+        'Zet je inkoopprijzen erin: laat Savour een pakbon of factuur lezen, laad een prijslijst van je leverancier in of vul losse prijzen in. Een oude bon verdringt nooit een nieuwere prijs.'
+      ],
+      [
+        'Richtprijzen',
+        'Heb je voor een ingrediënt nog geen eigen prijs, dan rekent Savour met een richtprijs: een afgeronde horecaprijs, te herkennen aan ≈. Met je eigen prijs klopt het precies voor jouw keuken.'
+      ],
+      [
+        'Recepten en gerechten',
+        'Bij Recepten zie je de kostprijs van elk recept. Bij Gerechten zet je recepten en ingrediënten bij elkaar zoals ze op het bord komen, per menu gebundeld. Snel rekenen is voor een losse berekening.'
+      ],
+      [
+        'Nooit € 0',
+        'Ontbreekt er een prijs, dan telt Savour die nooit als € 0. Het totaal staat dan als ondergrens (≥), met erbij wat nog open staat.'
+      ]
+    ]
+  },
+  menus: {
+    eyebrow: 'Menu’s',
+    title: 'Zo werken menu’s',
+    sections: [
+      [
+        'Gangenmenu of kaart',
+        'Een gangenmenu heeft een prijs per aantal gangen. Een à la carte kaart heeft koppen, zoals voorgerechten en hoofdgerechten, en een prijs per gerecht.'
+      ],
+      [
+        'Gerechten en componenten',
+        'Elk gerecht bestaat uit componenten: je eigen recepten of losse ingrediënten. Klik op een gerecht om het open te klappen en in te vullen.'
+      ],
+      [
+        'Vier tabbladen',
+        'In een open menu zie je de kaart, de kostprijs, de mep en de allergenen. Alles over één menu op één plek.'
+      ],
+      [
+        'Mep-lijsten maken',
+        'Met Mep-lijsten maken kies je per component de partie. Savour zet alles in één mep-lijst per partie en haalt nooit iets weg uit een bestaande lijst.'
+      ]
+    ]
+  },
   library: {
     eyebrow: 'Alle recepten',
     title: 'Zo werkt je receptenbibliotheek',
@@ -132,12 +184,12 @@ const HELP_TOPICS = {
     ]
   },
   mep: {
-    eyebrow: 'MEP-lijsten',
-    title: 'Zo werken MEP-lijsten',
+    eyebrow: 'Mep-lijsten',
+    title: 'Zo werken mep-lijsten',
     sections: [
       [
         'Per post een lijst',
-        'Een MEP-lijst is de lijst van je post: kaarten (à la carte, banqueting), kopjes per gang of gerecht en daaronder wat er klaar moet staan. Je leest hem van boven naar beneden, in de volgorde van het menu.'
+        'Een mep-lijst is de lijst van je post: kaarten (à la carte, banqueting), kopjes per gang of gerecht en daaronder wat er klaar moet staan. Je leest hem van boven naar beneden, in de volgorde van het menu.'
       ],
       [
         'Lijst en kookmodus',
@@ -149,7 +201,7 @@ const HELP_TOPICS = {
       ],
       [
         'Samen in een keukenteam',
-        'Een MEP-lijst in een keukenteam ziet iedereen van het team. Wat een collega afvinkt, zie je meteen, met naam en tijd. Afvinken mag iedereen, ook zonder Savour Pro. Zonder internet blijft wat je aantikt staan en gaat het mee zodra je weer verbinding hebt.'
+        'Een mep-lijst in een keukenteam ziet iedereen van het team. Wat een collega afvinkt, zie je meteen, met naam en tijd. Afvinken mag iedereen, ook zonder Savour Pro. Zonder internet blijft wat je aantikt staan en gaat het mee zodra je weer verbinding hebt.'
       ],
       [
         'Importeren',
@@ -161,7 +213,7 @@ const HELP_TOPICS = {
       ],
       [
         'Savour Pro',
-        'MEP-lijsten maken en beheren kan met Savour Pro. Afvinken kan iedereen in het keukenteam, ook met een gratis account. Stop je met Pro, dan blijven je lijsten bewaard.'
+        'Mep-lijsten maken en beheren kan met Savour Pro. Afvinken kan iedereen in het keukenteam, ook met een gratis account. Stop je met Pro, dan blijven je lijsten bewaard.'
       ]
     ]
   },

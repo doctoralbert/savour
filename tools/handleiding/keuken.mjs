@@ -4,7 +4,7 @@ export const group = {
   id: 'keuken',
   nl: {
     name: 'In de keuken',
-    intro: 'Omrekenen naar elke opbrengst, de kookmodus met grote letters, je recepten zonder internet, MEP-lijsten en allergenen.'
+    intro: 'Omrekenen naar elke opbrengst, de kookmodus met grote letters, je recepten zonder internet, mep-lijsten en allergenen.'
   },
   en: {
     name: 'In the kitchen',
@@ -346,19 +346,19 @@ export const pages = [
     related: ['kookmodus', 'offline', 'printen'],
     nl: {
       slug: "handleiding-mep-lijsten",
-      menu: "MEP-lijsten",
-      h1: "MEP-lijsten",
-      title: "MEP-lijsten: couverts, afvinken en printen | Handleiding Savour",
-      desc: "Zo werkt de MEP-lijst in Savour: per post een lijst met kaarten en gerechten, couverts per dag, afvinken met je team, kookmodus, importeren uit Excel en printen op één A4.",
+      menu: "Mep-lijsten",
+      h1: "Mep-lijsten",
+      title: "Mep-lijsten: couverts, afvinken en printen | Handleiding Savour",
+      desc: "Zo werkt de mep-lijst in Savour: per post een lijst met kaarten en gerechten, couverts per dag, afvinken met je team, kookmodus, importeren uit Excel en printen op één A4.",
       lead: "Wat er per post klaar moet staan, per dag afgevinkt, met je hele team.",
       sections: [
-        ["Per post een lijst", "Een MEP-lijst is de lijst van je post: kaarten (à la carte, banqueting), kopjes per gang of gerecht en daaronder wat er klaar moet staan. Je leest hem van boven naar beneden, in de volgorde van het menu."],
+        ["Per post een lijst", "Een mep-lijst is de lijst van je post: kaarten (à la carte, banqueting), kopjes per gang of gerecht en daaronder wat er klaar moet staan. Je leest hem van boven naar beneden, in de volgorde van het menu."],
         ["Lijst en kookmodus", "Lijst toont alles in de stijl van Savour, met een hokje bij elk onderdeel. Afvinken zet het voor vandaag op klaar, voor je hele team. De kookmodus laat alleen de lijst zien, groot, en houdt je scherm aan."],
         ["Couverts en hoeveelheden", "Vul naast de naam van elke kaart het aantal couverts in; Savour rekent per onderdeel uit hoeveel je nodig hebt (40 couverts × 60 g = 2,4 kg). Elke dag begint de lijst leeg. Met ⋯ Lijst leegmaken haal je de vinkjes ook tussendoor weg."],
-        ["Samen in een keukenteam", "Een MEP-lijst in een keukenteam ziet iedereen van het team. Wat een collega afvinkt, zie je meteen, met naam en tijd. Afvinken mag iedereen, ook zonder Savour Pro. Zonder internet blijft wat je aantikt staan en gaat het mee zodra je weer verbinding hebt."],
+        ["Samen in een keukenteam", "Een mep-lijst in een keukenteam ziet iedereen van het team. Wat een collega afvinkt, zie je meteen, met naam en tijd. Afvinken mag iedereen, ook zonder Savour Pro. Zonder internet blijft wat je aantikt staan en gaat het mee zodra je weer verbinding hebt."],
         ["Importeren", "Heb je je lijst al in Excel, Word of op papier? Kies Importeren. Savour deelt hem in en jij kijkt alles na voordat het wordt opgeslagen. Een foto leest de AI, met Savour Pro."],
         ["Printen", "Print de lijst op één A4, staand of liggend, met hokjes om af te vinken, net als je Excel-lijst. Datum en couverts staan er niet op, zodat je hem elke dag kunt gebruiken. Met Savour Pro staat het logo van je restaurant erop."],
-        ["Savour Pro", "MEP-lijsten maken en beheren kan met Savour Pro. Afvinken kan iedereen in het keukenteam, ook met een gratis account. Stop je met Pro, dan blijven je lijsten bewaard."]
+        ["Savour Pro", "Mep-lijsten maken en beheren kan met Savour Pro. Afvinken kan iedereen in het keukenteam, ook met een gratis account. Stop je met Pro, dan blijven je lijsten bewaard."]
       ]
     },
     en: {

@@ -41,7 +41,7 @@ export const BLOG = [
         ],
         [
           "Vergelijkingspunt: kostprijs, allergenen en voorraad",
-          "Hier zijn Meez en Galley het sterkst: kostprijs die meebeweegt met facturen, allergenen, voedingswaarden, voorraad en inkoop. Paprika doet dat niet, op een voorraadkast voor thuis na. Allergenen per recept heeft Savour sinds november 2026; de kostprijs van een gerecht reken je in de app al uit met Snel rekenen (Tools → Foodcost); kostprijs met prijslijsten van leveranciers testen we nog. Draait jouw keuken vooral om marges over tientallen vestigingen, dan is Meez of Galley op dit moment de betere keuze."
+          "Hier zijn Meez en Galley het sterkst: kostprijs die meebeweegt met facturen, allergenen, voedingswaarden, voorraad en inkoop. Paprika doet dat niet, op een voorraadkast voor thuis na. Allergenen per recept heeft Savour sinds november 2026; de kostprijs van een gerecht reken je in de app al uit met Snel rekenen (Foodcost); kostprijs met prijslijsten van leveranciers testen we nog. Draait jouw keuken vooral om marges over tientallen vestigingen, dan is Meez of Galley op dit moment de betere keuze."
         ],
         [
           "Vergelijkingspunt: samenwerken met je team",
@@ -91,7 +91,7 @@ export const BLOG = [
         ],
         [
           "Comparison: costing, allergens and inventory",
-          "This is where Meez and Galley are strongest: costs that follow your invoices, allergens, nutrition, inventory and purchasing. Paprika does not do this, apart from a pantry for home. Savour has had allergens per recipe since November 2026; you can already work out the cost of a dish in the app with Quick calculation (Tools → Food cost); costing with supplier price lists is still being tested. If your kitchen is mainly about margins across dozens of locations, Meez or Galley is the better choice today."
+          "This is where Meez and Galley are strongest: costs that follow your invoices, allergens, nutrition, inventory and purchasing. Paprika does not do this, apart from a pantry for home. Savour has had allergens per recipe since November 2026; you can already work out the cost of a dish in the app with Quick calculation (Food cost); costing with supplier price lists is still being tested. If your kitchen is mainly about margins across dozens of locations, Meez or Galley is the better choice today."
         ],
         [
           "Comparison: working with your team",
@@ -571,7 +571,7 @@ export const BLOG = [
     nl: {
       slug: "blog/recepten-zonder-wifi",
       title: "Recepten zonder wifi: offline werken in de keuken",
-      desc: "In de koelcel, de kelder of op een evenement valt de wifi vaak weg. Zo open je je recepten en vink je je MEP-lijst af, ook zonder internet of bereik.",
+      desc: "In de koelcel, de kelder of op een evenement valt de wifi vaak weg. Zo open je je recepten en vink je je mep-lijst af, ook zonder internet of bereik.",
       "h1": "Recepten zonder wifi: offline werken in de keuken",
       lead: "Keukens zijn slecht voor wifi: staal, koelcellen, kelders. En net als je een recept nodig hebt, laadt er niets.",
       sections: [
@@ -856,13 +856,13 @@ export const BLOG = [
     nl: {
       slug: 'blog/roadmap',
       title: 'Roadmap: waar we aan werken in Savour',
-      desc: "Net live: allergenen die Savour zelf invult, MEP-lijsten en de community. Daarna: foodcost calculator, menu engineering en receptgeschiedenis.",
+      desc: "Net live: allergenen die Savour zelf invult, mep-lijsten en de community. Daarna: foodcost calculator, menu engineering en receptgeschiedenis.",
       h1: 'Roadmap: waar we aan werken',
       lead: 'Savour wordt gebouwd door een chef, voor chefs. Dat betekent ook dat we bouwen wat in de keuken echt nodig is, niet wat leuk klinkt in een presentatie.',
       sections: [
         [
           "Net live in Savour",
-          "Allergenen per recept, die Savour zelf invult uit de Savour-lijst, ook via basisrecepten. MEP-lijsten per post, die je brigade live afvinkt en die je op één A4 print. Een community waar koks vragen stellen en ideeën delen. En eigen pagina’s voor patissiers en banketbakkers, cateraars, en bartenders en barista’s. Savour leert bovendien van wat koks verbeteren, alleen als \"Help de Savour-lezer verbeteren\" aan staat; er verandert niets vanzelf."
+          "Allergenen per recept, die Savour zelf invult uit de Savour-lijst, ook via basisrecepten. Mep-lijsten per post, die je brigade live afvinkt en die je op één A4 print. Een community waar koks vragen stellen en ideeën delen. En eigen pagina’s voor patissiers en banketbakkers, cateraars, en bartenders en barista’s. Savour leert bovendien van wat koks verbeteren, alleen als \"Help de Savour-lezer verbeteren\" aan staat; er verandert niets vanzelf."
         ],
         [
           "Foodcost calculator",

@@ -867,10 +867,24 @@
     background: color-mix(in srgb, var(--sv-gold) 14%, transparent);
     color: var(--sv-gold);
   }
-  /* Onderbalk heeft nu vier knoppen (Keuken staat in het menu). */
-  #appShell .mobile-bottom-nav,
-  .mobile-bottom-nav {
-    grid-template-columns: repeat(4, 1fr) !important;
+  /* Onderbalk (renderBottomNav in js/features/app-menu.js): toevoegen is de gouden knop in het midden. */
+  .mobile-bottom-nav button.is-add .sv-icon {
+    width: 30px;
+    height: 30px;
+    margin: -4px 0;
+    padding: 5px;
+    border-radius: 50%;
+    background: var(--sv-gold);
+    color: var(--sv-on-gold, #111);
+  }
+  .app-mm-group .app-mm-side {
+    margin: 4px 0 2px;
+    padding-left: 2px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sv-text-3);
   }
 }
 @media (max-width: 760px) {

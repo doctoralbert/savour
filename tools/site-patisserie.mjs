@@ -1,7 +1,7 @@
 // Voor-wiepagina "Patissiers en banketbakkers" (2026-11-20), in vijf talen. tools/build-seo.mjs zet hem na Koks.
 // Alles klopt met de app: omrekenen op stuks, op opbrengst en op "Ik heb … van een ingrediënt" (js/features/scale.js),
 // basisrecepten koppelen zodat allergenen meetellen en "kan per merk verschillen" bij chocolade
-// (js/features/products.js), printen per recept of map met logo (js/features/print.js, Pro), MEP-lijsten
+// (js/features/products.js), printen per recept of map met logo (js/features/print.js, Pro), mep-lijsten
 // (js/features/mep.js) en importeren. Geen bakkerspercentages en geen kostprijs: die bestaan (nog) niet.
 // Schermen: financiers uit de demo (patisserie-batch, patisserie-recept). Foto's: assets/keuken/patisserie-*.jpg.
 
@@ -39,7 +39,7 @@ export const PATISSERIE_AUDIENCE = {
       ],
       [
         'Je patisseriepost op orde',
-        'Zet in een MEP-lijst wat er vandaag klaar moet staan: deeg, crèmes, garnituren, glaçages. Je team vinkt live af, ook op de telefoon, en je print de lijst op één A4.'
+        'Zet in een mep-lijst wat er vandaag klaar moet staan: deeg, crèmes, garnituren, glaçages. Je team vinkt live af, ook op de telefoon, en je print de lijst op één A4.'
       ]
     ]
   },

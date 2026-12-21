@@ -29,10 +29,14 @@ function escJs(s) {
   );
 }
 
+let toastTimer = 0;
+// Korte melding onderin. Een langere tekst blijft langer staan; een nieuwe melding vervangt de vorige.
 function toast(t) {
-  $('toast').textContent = t;
-  $('toast').style.display = 'block';
-  setTimeout(() => ($('toast').style.display = 'none'), 1800);
+  const el = $('toast');
+  clearTimeout(toastTimer);
+  el.textContent = t;
+  el.style.display = 'block';
+  toastTimer = setTimeout(() => (el.style.display = 'none'), Math.min(6000, 1800 + String(t || '').length * 25));
 }
 
 function t(text) {

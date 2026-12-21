@@ -30,17 +30,16 @@ function emptyCostData() {
   };
 }
 
-// ---- Testschakelaar (opdracht december 2026) ----
-// Op savour.page staat van foodcost alleen "Snel rekenen" en het tabblad "Binnenkort in Savour". Prijslijsten,
-// koppelen, gerechten, menu's, de kostprijs in het recept en bij MEP-lijsten zijn alleen te zien op de testsite
-// (savour-3, lokaal, Vercel-voorbeelden) en voor de beheerder. Dit is de enige plek die dat bepaalt.
-// "Bekijk zoals op savour.page" (localStorage savour_foodcost_live) toont op de testsite de live-versie.
+// ---- Schakelaar volledige foodcost en Menu's ----
+// Sinds 21 december 2026 voor iedereen aan (ook op savour.page): prijslijsten, koppelen, gerechten, menu's, de
+// kostprijs in het recept en bij mep-lijsten. Dit is de enige plek die dat bepaalt. De beheerder kan met
+// "Bekijk zoals op savour.page" (localStorage savour_foodcost_live) nog de oude, eenvoudige weergave zien.
 const FOODCOST_LIVE_VIEW_KEY = 'savour_foodcost_live';
 function foodcostTestOn() {
   try {
     if (localStorage.getItem(FOODCOST_LIVE_VIEW_KEY) === '1') return false;
   } catch {}
-  return !/^(www\.)?savour\.page$/i.test(location.hostname) || adminLinkVisible === true;
+  return true;
 }
 
 // Mag deze gebruiker de calculator gebruiken (prijzen invullen)? Alles is Pro.
@@ -68,32 +67,48 @@ function ensureFoodcost() {
   return costLoading;
 }
 
+// Supabase geeft per verzoek hoogstens 1000 regels. Een prijslijst van een groothandel heeft er zo meer:
+// haal alles in delen op, anders verdwijnen producten en prijzen stil uit de berekening.
+async function costSelectAll(build) {
+  const size = 1000;
+  const data = [];
+  for (let from = 0; ; from += size) {
+    const res = await build().range(from, from + size - 1);
+    if (res.error) return res;
+    data.push(...(res.data || []));
+    if ((res.data || []).length < size) return { data, error: null };
+  }
+}
+
 async function loadFoodcost(uid) {
   const next = emptyCostData();
   next.user = uid;
   if (demoMode) {
     next.lang = currentLanguage;
     fillDemoFoodcost(next);
+    await demoIndications(next);
     costData = next;
     return;
   }
   const q = t => supabaseClient.from(t).select('*');
   const [products, prices, suppliers, recipesRes, menus, items, settings, imports, dishes, indications] =
     await Promise.all([
-      q('cost_products').order('name'),
-      q('cost_prices').order('valid_from', { ascending: false }).order('created_at', { ascending: false }),
+      costSelectAll(() => q('cost_products').order('name').order('id')),
+      costSelectAll(() =>
+        q('cost_prices').order('valid_from', { ascending: false }).order('created_at', { ascending: false }).order('id')
+      ),
       q('cost_suppliers').order('name'),
-      q('cost_recipes'),
+      costSelectAll(() => q('cost_recipes').order('recipe_id')),
       q('cost_menus').order('created_at'),
-      q('cost_menu_items').order('position'),
+      costSelectAll(() => q('cost_menu_items').order('position').order('id')),
       q('cost_settings').maybeSingle(),
       supabaseClient
         .from('cost_imports')
         .select('id,supplier_id,file_name,approved,created_at')
         .order('created_at', { ascending: false })
         .limit(20),
-      q('cost_dishes').order('name'),
-      supabaseClient.rpc('savour_cost_indications')
+      costSelectAll(() => q('cost_dishes').order('name').order('id')),
+      costSelectAll(() => supabaseClient.rpc('savour_cost_indications').order('key').order('unit'))
     ]);
   if (products.error) {
     // Tabel bestaat nog niet: de SQL is nog niet uitgevoerd. Niets tonen dat niet kan werken.
@@ -127,7 +142,8 @@ function costProductFromRow(row) {
   };
 }
 
-// Rijen uit savour_cost_indications() (of de demo) per sleutel.
+// Rijen uit savour_cost_indications() (of de demo) per sleutel. kitchens 0: een richtprijs van Savour
+// (tools/richtprijzen.mjs), anders de mediaan van zoveel keukens.
 function costSetIndications(d, rows) {
   d.indications = new Map();
   rows.forEach(row => {
@@ -147,8 +163,27 @@ function costIndicationsFor(key, cp, scope) {
   const allergen = costAllergenProduct(key, scope);
   if (allergen) keys.push(...[allergen.name, ...allergen.aliases].map(n => productKey(n)));
   for (const k of keys) if (costData.indications.has(k)) return costData.indications.get(k);
+  // Laatste kans: zonder een woord over rijpheid of snit ervoor of erachter ("rijpe trostomaten" → trostomaten,
+  // "zalmfilet met vel" → zalmfilet). Dat verandert niet welk product het is, alleen hoe het erbij ligt.
+  const bare = fcLooseIndicationKey(key);
+  if (bare && bare !== key && costData.indications.has(bare)) return costData.indications.get(bare);
+  // Een samenstelling los geschreven: "pistache pasta" → pistachepasta, "rode wijn azijn" → rode wijnazijn.
+  const words = bare.split(' ');
+  for (let i = 0; i < words.length - 1 && words.length <= 4; i++) {
+    const joined = [...words.slice(0, i), words[i] + words[i + 1], ...words.slice(i + 2)].join(' ');
+    if (costData.indications.has(joined)) return costData.indications.get(joined);
+  }
   return [];
 }
+function fcLooseIndicationKey(key) {
+  return String(key || '')
+    .replace(FC_INDICATION_LOOSE_START, '')
+    .replace(FC_INDICATION_LOOSE_END, '')
+    .trim();
+}
+const FC_INDICATION_LOOSE_START =
+  /^(?:(?:rijpe?|oude?|grove?|grof|verse?|koude?|zachte?|harde?|hele?|kleine?|grote?)\s+)+/;
+const FC_INDICATION_LOOSE_END = /\s+(?:(?:met|zonder) (?:vel|huid|graat|graten|bot)|verse?|gekoeld)$/;
 
 // ---- Opzoeken ----
 
@@ -332,6 +367,7 @@ function costWorld(r) {
     priceFor: costCurrentPrice,
     indicationsFor: (key, cp) => costIndicationsFor(key, cp, scope),
     settingsFor: rr => costRecipeSettings(rr.id),
+    seasoning: costData.settings.seasoning_cost ?? null,
     // Een basisrecept dat in veel recepten zit, wordt één keer uitgerekend.
     subCost: (target, seen) => costMemo(target, () => fcRecipeCost(target, world, new Set(seen)))
   };
@@ -732,7 +768,7 @@ const DEMO_COST_PRODUCTS = [
     price: 1.5
   },
   { lines: [['mousse', 4]], pack: [1000, 'ml'], price: 4.2, packText: 'pak 1 l', density: 1 },
-  // Kruidenolie en mayonaise staan op de demo-MEP-lijst: zo zie je de grondstoffen van een service.
+  // Kruidenolie en mayonaise staan op de demo-mep-lijst: zo zie je de grondstoffen van een service.
   { lines: [['kruidenolie', 0]], pack: [1000, 'g'], price: 9 },
   { lines: [['kruidenolie', 1]], pack: [1000, 'g'], price: 18 },
   {
@@ -762,7 +798,7 @@ const DEMO_COST_RECIPES = {
   beurre: { target_pct: 30, sell_price: 4.5 },
   mousse: { sell_price: 9.5 },
   bloemkool: { sell_price: 6.5 },
-  mayonaise: { density: 0.92 }, // 1 liter mayonaise weegt 0,92 kg: de MEP-lijst rekent in gram
+  mayonaise: { density: 0.92 }, // 1 liter mayonaise weegt 0,92 kg: de mep-lijst rekent in gram
   kruidenolie: {},
   eendenjus: {}
 };
@@ -818,7 +854,7 @@ const DEMO_DISHES = [
       ['beurre', 'portion'],
       ['kruidenolie', '10 ml']
     ],
-    24.5,
+    26.5, // verkoopprijs met btw
     120
   ],
   [
@@ -836,22 +872,37 @@ const DEMO_DISHES = [
       ['duck', 180],
       ['eendenjus', '50 ml']
     ],
-    27,
+    29.5,
     25
   ]
 ];
 // Prijzen voor de losse ingrediënten van de demogerechten (per kg, opbrengst na schoonmaken).
 const DEMO_DISH_PRODUCTS = { cod: [22, 95], duck: [19, 100] };
 
-// Savour-indicaties in de demo: zelfbedachte medianen, zodat je ziet hoe het werkt bij ingrediënten zonder eigen
-// prijs. [recept, regelnummer, eenheid, prijs per eenheid, aantal keukens]. De sleutel komt uit de regel (elke taal).
-const DEMO_INDICATIONS = [
-  ['gazpacho', 6, 'ml', 0.0089, 14],
-  ['brioche', 0, 'g', 0.0011, 23],
-  ['brioche', 3, 'g', 0.0062, 8],
-  ['bloemkool', 0, 'stuk', 1.85, 11],
-  ['gravlax', 0, 'g', 0.0245, 9]
-];
+// Savour-indicaties in de demo: de hele lijst met richtprijzen (js/data/richtprijzen.json, uit tools/richtprijzen.mjs),
+// net als bij een echt account. De lijst heeft Nederlandse namen; in een andere taal krijgt elke regel van een
+// demorecept de prijzen van dezelfde regel in het Nederlands.
+async function demoIndications(d) {
+  const list = await fetch('/js/data/richtprijzen.json')
+    .then(r => (r.ok ? r.json() : []))
+    .catch(() => []);
+  const newest = new Date().toISOString().slice(0, 10);
+  const rows = list.map(([key, unit, per_unit]) => ({ key, unit, per_unit, kitchens: 0, newest }));
+  if (currentLanguage !== 'nl' && typeof DEMO_RECIPES !== 'undefined') {
+    const byKey = new Map();
+    for (const r of rows) byKey.set(r.key, [...(byKey.get(r.key) || []), r]);
+    for (const x of DEMO_RECIPES) {
+      const own = x[currentLanguage]?.ingredients || [];
+      (x.nl?.ingredients || []).forEach((nl, i) => {
+        const k = own[i] && ingredientKey(own[i]);
+        const nk = ingredientKey(nl);
+        const found = byKey.get(nk) || byKey.get(fcLooseIndicationKey(nk));
+        if (k && found) rows.push(...found.map(r => ({ ...r, key: k })));
+      });
+    }
+  }
+  costSetIndications(d, rows);
+}
 
 function fillDemoFoodcost(d) {
   d.suppliers = [{ id: 'demo-s-0', name: 'Groothandel', discount_pct: 4, note: '' }];
@@ -948,30 +999,42 @@ function fillDemoFoodcost(d) {
       return { line: `${qty} ${r?.title || k}`, recipe_id: 'demo-' + k };
     }),
     choices: {},
-    sell_price: sell,
+    sell_price: fcWithoutVat(sell, 9),
     target_pct: null,
     note: '',
     archived: false
   }));
   d.indicationsReady = true;
-  costSetIndications(
-    d,
-    DEMO_INDICATIONS.map(([k, i, unit, per_unit, kitchens]) => ({
-      key: ingredientKey(line(k, i)),
-      unit,
-      per_unit,
-      kitchens,
-      newest: new Date().toISOString().slice(0, 10)
-    }))
-  );
-  d.settings = { ...d.settings, share_prices: false, use_indications: true };
-  d.menus = [{ id: 'demo-m-0', name: 'Kaart (voorbeeld)', kind: 'kaart', price: null, period: '', archived: false }];
+  d.settings = { ...d.settings, share_prices: false, use_indications: true, seasoning_cost: 0.02 };
+  d.menus = [
+    { id: 'demo-m-0', name: 'Kaart (voorbeeld)', kind: 'kaart', price: null, period: '', archived: false },
+    {
+      id: 'demo-m-1',
+      name: 'Menu (voorbeeld)',
+      kind: 'arrangement',
+      price: null,
+      period: '',
+      archived: false,
+      course_prices: { 3: { price: fcWithoutVat(49.5, 9) } }
+    }
+  ];
   d.menuItems = DEMO_DISHES.map(([, , , sold], i) => ({
     id: 'demo-mi-' + i,
     menu_id: 'demo-m-0',
     dish_id: 'demo-d-' + i,
     sold,
+    section: i === 1 ? t('Nagerechten') : t('Hoofdgerechten'),
     position: i
   }));
+  d.menuItems.push(
+    ...[2, 0, 1].map((n, i) => ({
+      id: 'demo-mj-' + i,
+      menu_id: 'demo-m-1',
+      dish_id: 'demo-d-' + n,
+      sold: null,
+      section: '',
+      position: i
+    }))
+  );
   d.ready = true;
 }

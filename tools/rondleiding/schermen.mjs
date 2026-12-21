@@ -209,6 +209,8 @@ export function schermenVoor(taal) {
   ${lijst}`;
 
   const mep = `go('mep'); await loadMep(); await wacht(400);`;
+  // Volledige foodcost en Menu's (anders toont de demo de weergave van savour.page).
+  const vol = `localStorage.removeItem(FOODCOST_LIVE_VIEW_KEY);`;
   const mepLijst = mode =>
     `${mep} openMepList('demo-mep-pat'); await wacht(500); setMepMode('${mode}'); await wacht(400);`;
 
@@ -277,7 +279,7 @@ export function schermenVoor(taal) {
       klaarzetten: `${team} startWerkvloerPreview('demo-shared'); await wacht(300); openRecipe('demo-mousse'); await wacht(400);`
     },
 
-    // ---- MEP-lijsten ----
+    // ---- mep-lijsten ----
     'mep-lijsten': { klaarzetten: mep },
     'mep-bewerken': { klaarzetten: mepLijst('bewerken'), scroll: { telefoon: '.mep-sec-name' } },
     'mep-lijst': { klaarzetten: mepLijst('overzicht') },
@@ -289,13 +291,29 @@ export function schermenVoor(taal) {
     // ---- Allergenen en foodcost ----
     'allergenen-menu': { klaarzetten: `${mousse} document.querySelector('.rp-more').open = true; await wacht(200);` },
     allergenenkaart: { klaarzetten: `${mousse} await openAllergenCard(); await wacht(400);` },
-    // "Snel rekenen" met het voorbeeld dat in Savour zelf zit. De regel onderaan is alleen voor beheerders.
-    foodcost: {
-      klaarzetten: `go('foodcost'); await wacht(900);
-      [...document.querySelectorAll('.fc-link')].find(b => b.textContent.trim() === '${E.voorbeeld}').click();
-      document.querySelectorAll('.kp-live-switch').forEach(x => x.remove());
-      await wacht(500);`,
-      scroll: { computer: '.fc-dish', telefoon: '.fc-side' }
+
+    // ---- Menu's en foodcost ----
+    // De voorbeeldkaart van de demo (demoCostData in js/features/foodcost-data.js). Deze schermen tonen de volledige
+    // foodcost en Menu's, ook al staat de rest van de rondleiding op de weergave van savour.page (foodcostTestOn).
+    // De regel onderaan met de live-weergave is alleen voor beheerders.
+    'menu-kaart': {
+      klaarzetten: `${vol} ${lijst} go('menus'); await ensureFoodcost(); menusOpen('demo-m-0'); await wacht(500);`
+    },
+    'menu-allergenen': {
+      klaarzetten: `${vol} ${lijst} go('menus'); await ensureFoodcost(); menusOpen('demo-m-0'); menusSetTab('allergens'); await wacht(500);`
+    },
+    'menu-allergenen-print': {
+      print: true,
+      klaarzetten: `${vol} ${printen} askConfirm = async () => true; ${lijst} go('menus'); await ensureFoodcost(); menusOpen('demo-m-0'); menusSetTab('allergens'); await wacht(300); await menusPrintAllergens('demo-m-0'); await wacht(400);`
+    },
+    'foodcost-gerechten': {
+      klaarzetten: `${vol} go('foodcost'); await ensureFoodcost(); setCostTab('dishes'); toggleCostDishGroup('demo-m-0'); await wacht(600);
+      document.querySelectorAll('.kp-live-switch').forEach(x => x.remove());`
+    },
+    'foodcost-gerecht': {
+      klaarzetten: `${vol} go('foodcost'); await ensureFoodcost(); setCostTab('dishes'); await wacht(300); openDishEditor('demo-d-0'); await wacht(600);
+      document.querySelectorAll('.kp-live-switch').forEach(x => x.remove());`,
+      scroll: { telefoon: '#costDialog .kp-lines' }
     },
 
     // ---- Printen en delen ----

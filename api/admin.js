@@ -1834,12 +1834,14 @@ async function selectAll(table, query) {
 }
 
 async function ingredientCandidates() {
-  const [recipes, profiles, decided, feedback] = await Promise.all([
+  const [recipes, profiles, decided, feedback, basePrices] = await Promise.all([
     selectAll('recipes', 'select=user_id,title,ingredients&order=id'),
     selectAll('profiles', 'select=id,country&order=id'),
     selectAll('ingredient_list', 'select=id,lang,key,name,head,allergens,status,user_count,reviewed_at&order=id'),
     // Wat koks als "geen ingrediënt" wegdrukten. Bestaat de tabel nog niet, dan niets.
-    selectAll('ingredient_feedback', 'select=key,user_id&kind=eq.not_ingredient&order=key').catch(() => [])
+    selectAll('ingredient_feedback', 'select=key,user_id&kind=eq.not_ingredient&order=key').catch(() => []),
+    // Namen met een Savour-richtprijs (tools/richtprijzen.mjs). Bestaat de tabel nog niet, dan null.
+    selectAll('cost_base_prices', 'select=key&order=key,unit').catch(() => null)
   ]);
   const ids = [...new Set(recipes.map(r => r.user_id).filter(Boolean))];
   for (let i = ids.length - 1; i > 0; i--) {
@@ -1890,6 +1892,7 @@ async function ingredientCandidates() {
   }
   return {
     titles,
+    base_prices: basePrices && [...new Set(basePrices.map(x => x.key))],
     not_ingredient: [...notIngredient].map(([key, users]) => [key, users.size]).sort((a, b) => b[1] - a[1]),
     // Taal per account volgens het land, als eerste gok; de browser kijkt ook naar de namen zelf.
     accounts: ids.map(id => LANG_OF_COUNTRY[country.get(id)] || ''),
@@ -2835,6 +2838,17 @@ export default async function handler(req, res) {
     if (action === 'ingredient_candidates') return res.status(200).json(await ingredientCandidates());
     if (action === 'ingredient_decide') return res.status(200).json(await decideIngredients(req.body?.items));
     if (action === 'ingredient_undo') return res.status(200).json(await undoIngredient(req.body?.id));
+    // Gedeelde inkoopprijzen nakijken voordat ze meetellen in de Savour-indicatie
+    // (supabase/2026-12-20-gedeelde-prijzen-controle.sql). Nooit wie: alleen een anonieme keukencode.
+    if (action === 'shared_prices')
+      return res.status(200).json({ rows: await rpc('savour_cost_shared_list', {}).catch(() => null) });
+    if (action === 'shared_price_check')
+      return res.status(200).json({
+        ok: await rpc('savour_cost_shared_check', {
+          _refs: (Array.isArray(req.body?.refs) ? req.body.refs : [req.body?.ref]).map(String).slice(0, 500),
+          _status: req.body?.status === 'afgekeurd' ? 'afgekeurd' : 'goed'
+        })
+      });
     if (action === 'activity') return res.status(200).json(await activity());
     if (action === 'kitchen_teams') return res.status(200).json(await kitchenTeams());
     if (action === 'delete_team' && req.body?.map_id)

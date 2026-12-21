@@ -5,10 +5,11 @@ import { TOOLS } from './site-gereedschap.mjs';
 // "Lees ook" onder een artikel: wat bij het onderwerp past (post-id's, de eerste drie die live zijn). Een nieuw artikel? Geef het hier een regel en zet
 // het bij twee of drie andere artikelen (een ingepland artikel mag ook: het verschijnt pas als het live is). Staat een artikel er niet in, dan komen de volgende drie uit het archief.
 export const READ_NEXT = {
+  'foodcost-live': ['foodcost-berekenen', 'verkoopprijs', 'gewichten', 'kosten'],
   gewichten: ['omrekenen', 'scaling', 'patisserie', 'rezepturblatt'],
   rondleiding: ['import', 'mep', 'allergenen', 'werkvloer'],
   werkvloer: ['onboarding', 'sharing', 'rezepturblatt', 'team'],
-  verkoopprijs: ['foodcost-berekenen', 'kosten', 'rezepturblatt'],
+  verkoopprijs: ['foodcost-live', 'foodcost-berekenen', 'kosten', 'rezepturblatt'],
   allergenregels: ['allergenen', 'rezepturblatt', 'catering'],
   rezepturblatt: ['standard', 'allergenregels', 'verkoopprijs', 'scaling'],
   catering: ['mep', 'allergenregels', 'bar'],
@@ -16,10 +17,10 @@ export const READ_NEXT = {
   ijs: ['omrekenen', 'patisserie', 'werkvloer', 'scaling'],
   bar: ['verkoopprijs', 'mep', 'catering', 'allergenregels'],
   mep: ['catering', 'bar', 'werkvloer', 'patisserie'],
-  'foodcost-berekenen': ['verkoopprijs', 'kosten', 'rezepturblatt'],
+  'foodcost-berekenen': ['foodcost-live', 'verkoopprijs', 'kosten', 'rezepturblatt'],
   community: ['rondleiding', 'roadmap', 'sharing'],
   'ai-horeca': ['trust', 'notes', 'cijfers'],
-  foodcost: ['verkoopprijs', 'foodcost-berekenen', 'kosten'],
+  foodcost: ['foodcost-live', 'verkoopprijs', 'foodcost-berekenen', 'kosten'],
   kosten: ['verkoopprijs', 'foodcost-berekenen', 'cijfers'],
   allergenen: ['allergenregels', 'rezepturblatt', 'ijs', 'patisserie'],
   cijfers: ['kosten', 'verkoopprijs', 'hospitality'],
@@ -101,7 +102,7 @@ export const HOME_HANDY = {
 // Extra regel onder een functiepagina (PAGE_MORE, op functie-id) of onder een artikel (POST_MORE, op post-id):
 // [adres, naam, korte uitleg].
 const MEP_GUIDE = {
-  nl: ['handleiding-mep-lijsten', 'Handleiding MEP-lijsten', 'Stap voor stap: een lijst maken, afvinken en printen.'],
+  nl: ['handleiding-mep-lijsten', 'Handleiding mep-lijsten', 'Stap voor stap: een lijst maken, afvinken en printen.'],
   en: ['en/guide-prep-lists', 'Prep list guide', 'Step by step: make a list, tick it off and print it.'],
   de: ['de/handbuch-mep-listen', 'Handbuch MEP-Listen', 'Schritt für Schritt: Liste erstellen, abhaken und drucken.'],
   es: ['es/manual-listas-mep', 'Manual de listas MEP', 'Paso a paso: crear una lista, marcarla e imprimirla.'],

@@ -626,6 +626,23 @@
     transform: none;
     transition-delay: 0s;
   }
+  /* Recepten: links de recepten, rechts de mappen. */
+  .app-nav-drop.is-wide {
+    max-width: min(640px, calc(100vw - 40px));
+  }
+  .app-drop-cols {
+    display: grid;
+    grid-template-columns: minmax(230px, 1fr) minmax(230px, 1fr);
+  }
+  .app-drop-cols > div + div {
+    margin-left: 6px;
+    padding-left: 6px;
+    border-left: 1px solid var(--sv-line);
+  }
+  .app-drop-cols ul {
+    max-height: calc(100vh - 180px);
+    overflow-y: auto;
+  }
   .app-nav-drop ul {
     list-style: none;
     margin: 0;
@@ -1570,4 +1587,422 @@
   border-radius: 50%;
   background: var(--sv-gold);
   box-shadow: 0 0 0 2px var(--sv-bg);
+}
+
+/* ==== Eén geheel (2026-12-20): elk scherm in de app heeft hetzelfde kader, dezelfde kop, dezelfde tabbladen en
+   dezelfde kaarten. Nieuw scherm? Dan hoort het hier vanzelf bij: gebruik .section-head.photo-band voor de kop,
+   .kp-tabs voor tabbladen en .mn-panel voor een vlak. Staat bewust onderaan en op één plek. ==== */
+/* De schuifbalk houdt altijd zijn plek: anders schuift de hele pagina 15 pixels bij het wisselen van scherm. */
+html {
+  scrollbar-gutter: stable;
+}
+#menus {
+  --view-photo: url('/assets/keuken/bord-pass.jpg');
+}
+#foodcost {
+  --view-photo: url('/assets/keuken/page-foodcost.jpg');
+}
+#products {
+  --view-photo: url('/assets/keuken/ingredienten-keuken.jpg');
+}
+#folders {
+  --view-photo: url('/assets/keuken/uien.jpg');
+}
+@media (min-width: 761px) {
+  html body #appShell#appShell#appShell :is(#menus, #foodcost, #community, #settings) > .content {
+    width: auto !important;
+    max-width: none !important;
+    box-sizing: border-box;
+    margin: 24px max(28px, calc((100% - 1400px) / 2)) 60px !important;
+    padding: 28px 32px 36px !important;
+    border: 1px solid var(--app-frame-line, rgba(255, 255, 255, 0.07)) !important;
+    border-radius: 20px !important;
+    background: linear-gradient(145deg, #0d1516, #081011) !important;
+    box-shadow: 0 24px 60px -36px rgba(0, 0, 0, 0.7) !important;
+  }
+  html body.savour-light #appShell#appShell#appShell :is(#menus, #foodcost, #community, #settings) > .content {
+    border-color: #e3ddd1 !important;
+    background: #fff !important;
+    box-shadow: 0 24px 60px -40px rgba(60, 45, 20, 0.35) !important;
+  }
+  html body #appShell#appShell#appShell #shared .team-page {
+    padding: 28px 32px 36px !important;
+  }
+  /* De kop: overal even hoog, op dezelfde plek en met dezelfde letters. */
+  html
+    body
+    #appShell#appShell#appShell
+    .view
+    :is(.section-head.photo-band, .folder-detail-head.photo-band, .settings-hero) {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+    box-sizing: border-box;
+    min-height: 160px !important;
+    margin: 0 0 24px !important;
+    padding: 26px 30px !important;
+    border-radius: 18px !important;
+  }
+  html body #appShell#appShell#appShell .view #mep.mep-has-band > .content > .section-head {
+    display: none !important;
+  }
+  html body #appShell#appShell#appShell .view .photo-band :is(h1, h2),
+  html body #appShell#appShell#appShell .view .settings-hero-text b {
+    margin: 0 !important;
+    font: 500 36px/1.15 var(--sv-font-display) !important;
+    letter-spacing: 0 !important;
+    overflow-wrap: anywhere;
+  }
+  html body #appShell#appShell#appShell .view .photo-band :is(p, .mini) {
+    margin: 8px 0 0 !important;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  html body #appShell#appShell#appShell .view .mn-band p {
+    max-width: none !important;
+  }
+  html body #appShell#appShell#appShell .view .mn-band .kp-n {
+    white-space: nowrap;
+  }
+  html body #appShell#appShell#appShell .view .kp-back {
+    gap: 6px;
+  }
+  html body #appShell#appShell#appShell .view .photo-band .eyebrow,
+  html body #appShell#appShell#appShell .view .settings-hero-kicker {
+    margin: 0 0 6px !important;
+  }
+  /* Knoppen in de kop: één maat. */
+  html body #appShell#appShell#appShell .view .photo-band .btn:not(.help-btn) {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px !important;
+    padding: 0 18px !important;
+    font-size: 15px !important;
+  }
+  /* Terug-link boven de kop. */
+  html body #appShell#appShell#appShell .view :is(.content > .back, .mep-back-link, .kp-back) {
+    display: inline-flex;
+    margin: 0 0 14px !important;
+    padding: 0 !important;
+    color: var(--sv-gold);
+    font: 500 14px/1.4 var(--sv-font) !important;
+  }
+}
+/* Klein kopje boven een titel: gewone letters, geen hoofdletters. */
+html body #appShell#appShell#appShell :is(.eyebrow, .settings-hero-kicker, .app-drop-kicker, .app-mm-side) {
+  font: 600 13px/1.4 var(--sv-font);
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: var(--sv-gold) !important;
+}
+/* Tabbladen: overal dezelfde knoppenrij, het gekozen tabblad in goud. */
+html body #appShell#appShell#appShell :is(.kp-tabs, .products-tabs, .products-scopes) {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 24px;
+  padding: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border: 0;
+  border-radius: 14px;
+  background: var(--app-soft);
+}
+html body #appShell#appShell#appShell :is(.kp-tabs, .products-tabs, .products-scopes) button {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: transparent;
+  box-shadow: none;
+  color: var(--sv-text-2);
+  font: 600 14.5px/1 var(--sv-font);
+}
+html body #appShell#appShell#appShell :is(.kp-tabs, .products-tabs, .products-scopes) button::after {
+  content: none;
+}
+html body #appShell#appShell#appShell :is(.kp-tabs, .products-tabs, .products-scopes) button:hover {
+  color: var(--sv-text);
+}
+html
+  body
+  #appShell#appShell#appShell
+  :is(.kp-tabs, .products-tabs, .products-scopes)
+  button:is(.is-on, .on, .active, [aria-selected='true']) {
+  background: var(--sv-gold);
+  color: var(--sv-on-gold, #111);
+}
+/* Een tabblad met een teken (Instellingen in Foodcost): op de telefoon alleen het teken, zodat de rij past. */
+html body #appShell#appShell#appShell .kp-tabs .kp-tab-icon {
+  display: none;
+}
+@media (max-width: 600px) {
+  html body #appShell#appShell#appShell .kp-tabs {
+    gap: 2px;
+    padding: 4px;
+  }
+  html body #appShell#appShell#appShell .kp-tabs button {
+    padding: 0 8px;
+    font-size: 13.5px;
+  }
+  html body #appShell#appShell#appShell .kp-tabs .kp-tab-ic .kp-tab-icon {
+    display: inline-flex;
+  }
+  html body #appShell#appShell#appShell .kp-tabs .kp-tab-ic .kp-tab-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+  html body #appShell#appShell#appShell .kp-tabs .kp-tab-ic .kp-tab-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
+@media (max-width: 380px) {
+  html body #appShell#appShell#appShell .kp-tabs button {
+    padding: 0 6px;
+  }
+}
+/* Foodcost en Menu's: lucht tussen de blokken, en dezelfde kaarten als de rest. */
+#foodcostBody,
+#menusBody {
+  display: block;
+}
+#foodcostBody > * + .kp-section,
+#foodcostBody > .kp-section + * {
+  margin-top: 28px;
+}
+html body #appShell#appShell#appShell :is(.kp-fig, .mn-panel) {
+  border: 0;
+  background: var(--app-card);
+  box-shadow: var(--app-card-shadow);
+}
+html body #appShell#appShell#appShell .kp-fig {
+  gap: 6px;
+  padding: 18px 20px;
+  border-radius: 16px;
+}
+html body #appShell#appShell#appShell .kp-fig > span {
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+html body #appShell#appShell#appShell .kp-fig b {
+  font-size: 28px;
+  font-weight: 500;
+}
+/* Een tabblad van een menu: hetzelfde kaartvlak als de menukaart, met het gouden streepje onder de kop. */
+html body #appShell#appShell#appShell .mn-panel {
+  padding: clamp(22px, 4vw, 44px) clamp(16px, 4vw, 44px);
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgb(232 202 141 / 7%), transparent 42%), var(--app-card);
+}
+.mn-panel > p {
+  margin: 0;
+}
+.mn-panel .kp-section {
+  gap: 22px;
+}
+.mn-panel .kp-section > .kp-section-head h3 {
+  font-size: 28px;
+  font-weight: 500;
+}
+.mn-panel .kp-section > .kp-section-head h3::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 1px;
+  margin-top: 14px;
+  background: var(--sv-gold);
+}
+html body #appShell#appShell#appShell .mn-panel .kp-fig {
+  background: var(--app-soft);
+  box-shadow: none;
+}
+.mn-panel .kp-figures {
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.mn-panel .ac-table th,
+.mn-panel .ac-table td {
+  padding-top: 13px;
+  padding-bottom: 13px;
+}
+.mn-panel .ac-table tbody th,
+.mn-panel .ac-table thead th:first-child {
+  background: var(--app-card);
+  font-size: 16px;
+}
+.mn-panel .ac-dot {
+  width: 12px;
+  height: 12px;
+}
+/* ---- De balk bovenin: drie knoppen, en een zoekbalk die de ruimte pakt ---- */
+@media (min-width: 761px) {
+  html body #appShell .topbar :is(.theme-toggle, .lang-switch) {
+    display: none !important;
+  }
+  html body #appShell .topbar .app-nav-btn {
+    padding: 11px 14px;
+    font: 600 16px/1 var(--sv-font);
+  }
+  html body #appShell .topbar .app-nav-btn.is-on {
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--sv-gold) 13%, transparent);
+    box-shadow: none;
+    color: var(--sv-gold);
+  }
+  html body #appShell#appShell .topbar .search {
+    flex: 1 1 320px;
+    min-width: 180px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  html body #appShell#appShell .topbar .search input {
+    height: 46px;
+    font-size: 16px;
+  }
+  .app-nav-theme {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 4px;
+    border: 0;
+    background: transparent;
+    color: var(--sv-text-2);
+    font: 500 13.5px/1 var(--sv-font);
+    cursor: pointer;
+  }
+  .app-nav-theme:hover {
+    color: var(--sv-gold);
+  }
+}
+@media (min-width: 1180px) and (max-width: 1400px) {
+  html body #appShell .topbar .app-add-btn {
+    width: auto !important;
+    height: 42px !important;
+    padding: 0 18px !important;
+    text-indent: 0;
+  }
+  html body #appShell .topbar .app-add-btn::before {
+    content: none;
+  }
+}
+@media (min-width: 761px) and (max-width: 960px) {
+  html body #appShell .topbar .app-nav-btn {
+    padding: 10px 8px;
+    font-size: 14.5px;
+  }
+}
+/* Recept toevoegen: de twee keuzes als dezelfde kaarten als de rest, over de volle breedte. */
+html body #appShell#appShell#appShell #import .import-shell {
+  max-width: none !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+html body #appShell#appShell#appShell #import .add-choice {
+  border: 0 !important;
+  border-radius: 16px !important;
+  background: var(--app-card) !important;
+  box-shadow: var(--app-card-shadow) !important;
+}
+html body #appShell#appShell#appShell #import .add-choice:hover {
+  background: var(--app-soft) !important;
+}
+html body #appShell#appShell#appShell #import .add-choice b {
+  color: var(--sv-text);
+}
+/* Tussenkopjes (Mappen, Mep-lijsten): gewone letters, geen hoofdletters. */
+html body #appShell#appShell#appShell :is(.kt-folders-title, .products-state, .folder-chips > span:first-child) {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+/* Mep-lijsten gebruiken dezelfde breedte als elke andere pagina. */
+html body #appShell#appShell#appShell #mep .mep-body {
+  max-width: none;
+}
+@media (min-width: 761px) {
+  /* Tekst in de kop: links naast de knoppen, over de volle breedte van zijn vak. */
+  html
+    body
+    #appShell#appShell#appShell
+    .view
+    :is(.section-head.photo-band, .folder-detail-head.photo-band)
+    > div:first-child {
+    flex: 1 1 300px;
+    min-width: 0;
+  }
+  html body #appShell#appShell#appShell .view .photo-band .muted {
+    max-width: min(560px, 100%) !important;
+  }
+  html body #appShell#appShell#appShell .view .photo-band > div:not(:first-child) {
+    flex: 0 1 auto;
+  }
+  /* Onderaan Mijn Savour: talen, daaronder licht of donker en uitloggen. */
+  .app-drop-foot {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .app-drop-foot .app-nav-lang {
+    flex: 1 0 100%;
+  }
+}
+@media (max-width: 760px) {
+  /* Telefoon: eerst de naam en uitleg, daaronder de knoppen. */
+  html body #appShell#appShell#appShell #menus .section-head.photo-band {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  html body #appShell#appShell#appShell #menus .section-head.photo-band p {
+    margin: 6px 0 0;
+  }
+  html body #appShell#appShell#appShell #menus .kp-head-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  html body #appShell#appShell#appShell #menus .section-head.photo-band .btn {
+    justify-content: center;
+    flex: 1 1 auto;
+    min-height: 46px;
+  }
+}
+/* Licht thema: de knop in de balk is dezelfde hoofdknop als op de pagina's. */
+html body.savour-light #appShell .topbar .app-add-btn {
+  border-color: #17191a;
+  background: #17191a;
+  color: #fff;
+}
+
+/* Alle recepten op de telefoon: Recepten verwijderen en Categorieën aanpassen achter ⋯ (recipesMoreMenu). */
+html body #appShell#appShell#appShell #recipes .recipe-page-actions .recipe-more-btn {
+  display: none !important;
+}
+@media (max-width: 680px) {
+  html body #appShell#appShell#appShell #recipes .recipe-page-actions {
+    flex-wrap: nowrap;
+  }
+  html body #appShell#appShell#appShell #recipes .recipe-page-actions .recipe-wide-only {
+    display: none !important;
+  }
+  html body #appShell#appShell#appShell #recipes .recipe-page-actions .recipe-more-btn {
+    display: inline-flex !important;
+    flex: 0 0 52px;
+    justify-content: center;
+    padding: 0 !important;
+    font-size: 22px !important;
+  }
 }

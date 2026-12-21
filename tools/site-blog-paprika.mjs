@@ -68,7 +68,7 @@ export const PAPRIKA_POST = {
             ['Omrekenen', 'ja', 'op couverts, stuks, gewicht of wat je nog hebt'],
             ['Allergenen per recept', 'niet genoemd op hun site', 'de 14 allergenen (Pro)'],
             ['Recepten van een foto', 'ja (Premium)', 'ja, ook handgeschreven kladjes (Pro)'],
-            ['MEP-lijsten', 'niet genoemd op hun site', 'ja, maken met Pro, afvinken met het hele team'],
+            ['Mep-lijsten', 'niet genoemd op hun site', 'ja, maken met Pro, afvinken met het hele team'],
             ['Weekmenu, boodschappen en voorraadkast', 'ja', 'nee'],
             ['Werkt op', 'iPhone, iPad, Mac, Android en Windows', 'elke browser, en als app op telefoon en tablet']
           ],

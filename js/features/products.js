@@ -821,7 +821,18 @@ function computeProductKey(text) {
 // sommige koks houden die letters bewust in hun recept. "Vitamine C" is geen code; een eimaat ("eieren M") ook niet,
 // maar die hoort evenmin bij de naam.
 
+const ingredientKeyMemo = new Map();
 function ingredientKey(line) {
+  const raw = String(line || '');
+  let key = ingredientKeyMemo.get(raw);
+  if (key === undefined) {
+    if (ingredientKeyMemo.size > 50000) ingredientKeyMemo.clear();
+    key = computeIngredientKey(raw);
+    ingredientKeyMemo.set(raw, key);
+  }
+  return key;
+}
+function computeIngredientKey(line) {
   const plain = String(line || '')
     .replace(/^\s*(circa|ca\.?|ongeveer|±|\+\/-)\s+/i, '')
     .replace(/(?<=\p{L}{2,}\)?)\s+[ABCDEFGHLMNOPR](?:\s*[,/]\s*[ABCDEFGHLMNOPR])*\s*$/u, m =>
@@ -1106,6 +1117,11 @@ function brandTypical(key) {
 }
 
 function savourAllergens(key, scope, own = null) {
+  return productPassOnce(`savour:${scope}:${own?.id || ''}:${own?.name || ''}:${key}`, () =>
+    computeSavourAllergens(key, scope, own)
+  );
+}
+function computeSavourAllergens(key, scope, own) {
   if (!key || isNotIngredient(key)) return null;
   let hit = centralProduct(key, scope);
   if (!hit) {
@@ -1733,7 +1749,18 @@ function productTodo(scope) {
 }
 
 // In één keer door alle recepten: wat nog te koppelen is, en hoeveel recepten al complete allergenen hebben.
+// Tijdens het tekenen van het scherm Allergenen verandert er niets. Wat daar meerdere keren nodig is (overzicht,
+// gebruik, wat Savour van een ingrediënt weet), wordt dan één keer uitgerekend; daarna gaat het geheugen leeg.
+let productPass = null;
+function productPassOnce(id, compute) {
+  if (!productPass) return compute();
+  if (!productPass.has(id)) productPass.set(id, compute());
+  return productPass.get(id);
+}
 function productOverview(scope) {
+  return productPassOnce(`overview:${scope}`, () => computeProductOverview(scope));
+}
+function computeProductOverview(scope) {
   const counts = new Map();
   const byTitle = recipesByTitle({ id: null });
   let complete = 0;
@@ -1760,6 +1787,15 @@ function productOverview(scope) {
 
 // Het scherm Allergenen: bovenaan hoeveel recepten compleet zijn, daaronder drie tabbladen (js/features/product-review.js).
 function renderProducts() {
+  if (productPass) return drawProducts();
+  productPass = new Map();
+  try {
+    drawProducts();
+  } finally {
+    productPass = null;
+  }
+}
+function drawProducts() {
   const host = $('productsWrap');
   if (!host) return;
   const scopes = productScopes();
@@ -1799,6 +1835,7 @@ function renderProducts() {
         : ingredientsTabHtml(scope, edit);
   host.innerHTML = `${scopes.length > 1 ? productScopeTabs(scopes, scope) : ''}${status}${productsExplainHtml(scope)}${ownListOfferHtml(scope)}${foreignNamesOfferHtml(scope, edit)}${tabs}${body}`;
   if (productTab === 'list') renderProductList();
+  rememberViewState();
 }
 
 // Ingrediënten met een naam in een andere taal ("Beurre" in een Nederlandse keuken, van vóór 17-11-2026): Savour

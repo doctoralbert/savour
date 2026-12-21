@@ -59,7 +59,7 @@ export const BAR_POST = {
       ],
       [
         'Mise-en-place voor de bar',
-        'Citrus persen, siropen maken, garnituren snijden: zet het in een MEP-lijst en vink af wat klaarstaat, samen met je team. Lees hoe dat werkt in [MEP-lijsten in Savour](/blog/mep-lijsten-in-savour).',
+        'Citrus persen, siropen maken, garnituren snijden: zet het in een mep-lijst en vink af wat klaarstaat, samen met je team. Lees hoe dat werkt in [Mep-lijsten in Savour](/blog/mep-lijsten-in-savour).',
         { shot: '/assets/keuken/bar-mep.jpg', alt: "Mise-en-place aan de bar", caption: "Mise-en-place aan de bar: citrus, garnituren en je eigen siropen.", wide: true }
       ],
       [

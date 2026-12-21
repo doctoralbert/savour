@@ -211,15 +211,15 @@ export const FR = {
     },
     roadmap: {
       slug: 'fr/bientot',
-      short: 'Calculateur de food cost, menu engineering et historique de chaque recette.',
-      title: 'Bientôt dans Savour : calculateur de food cost et historique',
-      desc: 'Ce sur quoi nous travaillons : un calculateur de food cost pour plat, portion et menu, puis menu engineering, historique des recettes et peut-être une appli.',
+      short: 'Menu engineering, historique de chaque recette et peut-être une appli.',
+      title: 'Bientôt dans Savour : menu engineering et historique',
+      desc: 'Ce sur quoi nous travaillons : menu engineering, historique des recettes et peut-être une appli. Le food cost est dans Savour depuis décembre 2026.',
       h1: 'Ce sur quoi nous travaillons',
       lead: 'Savour grandit avec la cuisine. Voici ce qui est prévu. Il te manque quelque chose ? Dis-le-nous.',
       sections: [
         [
-          'Calculateur de food cost',
-          'Vois ce que coûtent chaque plat, chaque portion et toute ta carte, avec les prix de ton fournisseur et ta propre remise. [En savoir plus](/fr/blog/calculateur-food-cost).'
+          'Food cost : maintenant dans Savour',
+          'Depuis décembre 2026, Savour Pro te montre ce que coûtent chaque plat, chaque portion et toute ta carte, tout de suite avec des prix indicatifs et avec les prix de ton fournisseur et ta propre remise. [En savoir plus](/fr/food-cost).'
         ],
         [
           'Menu engineering',
@@ -332,14 +332,7 @@ export const FR = {
         [
           "Importer tout ton livre de recettes en quelques minutes. Classer les recettes en dossiers, par exemple toutes tes recettes de glaces, et imprimer tout le dossier d'un seul bouton. Partager recettes et dossiers avec des collègues, qui peuvent eux-mêmes ajouter des recettes.",
           "Et adapter : une recette donne cinquante brownies et il t'en faut mille ? Savour fait le calcul. Sur l'ordinateur, la tablette et le téléphone en cuisine.",
-          'Désormais, Savour remplit aussi lui-même les allergènes de chaque recette, y compris via les recettes de base. Chaque poste a une liste MEP que la brigade coche en direct et que tu imprimes sur une seule page A4. Et dans la communauté, les cuisiniers se posent des questions. Savour est fait pour les cuisiniers, les pâtissiers et boulangers, les glaciers, les brigades, les traiteurs, et les bartenders et baristas.'
-        ]
-      ],
-      [
-        'Ce que nous voulons encore construire',
-        [
-          "En tête de liste maintenant : le calculateur de food cost, pour voir ce que coûtent un plat et tout ton menu. Ensuite, le menu engineering et l'historique de chaque recette. Si Savour fonctionne bien sur ordinateur, tablette et téléphone, nous verrons si une application propre pour iPhone et Android en vaut la peine.",
-          'Cela ne se décide pas derrière un bureau, mais avec les cuisiniers qui utilisent Savour. Il manque quelque chose dans ta cuisine ? Dis-le-nous.'
+          'Désormais, Savour remplit aussi lui-même les allergènes de chaque recette, y compris via les recettes de base. Chaque poste a une liste MEP que la brigade coche en direct et que tu imprimes sur une seule page A4. Et dans la communauté, les cuisiniers se posent des questions. Savour est fait pour les cuisiniers, les pâtissiers et boulangers, les glaciers, les brigades, les traiteurs, et les bartenders et baristas. Depuis décembre 2026, Savour calcule aussi ton food cost et monte tes cartes.'
         ]
       ]
     ],
@@ -390,7 +383,7 @@ export const FR = {
         ],
         [
           'Comparaison : coûts, allergènes et stocks',
-          'C’est là que Meez et Galley sont les plus forts : des coûts qui suivent tes factures, les allergènes, les valeurs nutritionnelles, les stocks et les achats. Paprika ne le fait pas, à part un garde-manger pour la maison. Savour a les allergènes par recette depuis novembre 2026 ; le coût d’un plat se calcule déjà dans l’app avec Calcul rapide (Outils → Coût matière) ; le calcul avec les listes de prix des fournisseurs est encore en test. Si ta cuisine tourne surtout autour des marges sur des dizaines d’établissements, Meez ou Galley est aujourd’hui le meilleur choix.'
+          'C’est là que Meez et Galley sont les plus forts : des coûts qui suivent tes factures, les allergènes, les valeurs nutritionnelles, les stocks et les achats. Paprika ne le fait pas, à part un garde-manger pour la maison. Savour a les allergènes par recette depuis novembre 2026 ; le coût d’un plat se calcule déjà dans l’app avec Calcul rapide (Coût matière) ; le calcul avec les listes de prix des fournisseurs est encore en test. Si ta cuisine tourne surtout autour des marges sur des dizaines d’établissements, Meez ou Galley est aujourd’hui le meilleur choix.'
         ],
         [
           'Comparaison : travailler avec ton équipe',

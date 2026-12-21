@@ -215,6 +215,20 @@ function visibleRecipeList() {
     .sort((a, b) => title(a).localeCompare(title(b), 'nl', { sensitivity: 'base' }));
 }
 
+// Op de telefoon staan Recepten verwijderen en Categorieën aanpassen achter ⋯: één grote knop blijft over.
+async function recipesMoreMenu() {
+  const choice = await askChoice(
+    t('Meer'),
+    [
+      { value: 'cats', label: t('Categorieën aanpassen'), icon: 'tag' },
+      { value: 'delete', label: t('Recepten verwijderen'), icon: 'trash' }
+    ],
+    { icon: 'more' }
+  );
+  if (choice === 'cats') go('categories');
+  else if (choice === 'delete') openBulkDeleteModal();
+}
+
 // ---- Meerdere recepten tegelijk verwijderen ----
 
 // Opent het verwijdervenster met de recepten die nu in de lijst zichtbaar zijn ("Recepten verwijderen" in de

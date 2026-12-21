@@ -1,4 +1,4 @@
-// Functiepagina "MEP-lijsten" (live sinds 2026-11-17), in vijf talen. tools/build-seo.mjs zet hem tussen de functies,
+// Functiepagina "Mep-lijsten" (live sinds 2026-11-17), in vijf talen. tools/build-seo.mjs zet hem tussen de functies,
 // na "Allergenen per recept". Alles wat hier staat, klopt met js/features/mep.js, mep-import.js en
 // supabase/2026-11-17-mep-alleen-pro.sql: maken en beheren met Pro, afvinken voor iedereen in het keukenteam.
 // MEP_FEATURE[lang]: de pagina; MEP_FEATURE_RICH[lang]: voordelen, schermen uit de app en vragen.
@@ -9,16 +9,16 @@ const shot = (name, alt, title, text) => ({ shot: `/assets/app/${name}-{lang}.jp
 export const MEP_FEATURE = {
   nl: {
     slug: 'mep-lijsten',
-    menu: 'MEP-lijsten',
+    menu: 'Mep-lijsten',
     short: 'Per post wat er klaar moet staan, afvinken met je brigade en uitrekenen op couverts.',
-    title: 'MEP-lijst digitaal: mise-en-place per post, met couverts | Savour',
-    desc: 'Maak je MEP-lijst in Savour: per post de kaarten, gerechten en onderdelen. Vul de couverts in en Savour rekent de hoeveelheden uit. Je brigade vinkt live af, ook offline. Print op één A4.',
-    h1: 'MEP-lijsten voor je brigade',
+    title: 'Mep-lijst digitaal: mise-en-place per post, met couverts | Savour',
+    desc: 'Maak je mep-lijst in Savour: per post de kaarten, gerechten en onderdelen. Vul de couverts in en Savour rekent de hoeveelheden uit. Je brigade vinkt live af, ook offline. Print op één A4.',
+    h1: 'Mep-lijsten voor je brigade',
     lead: 'Wat moet er vandaag klaarstaan op de garde, de patisserie of de warme kant? Eén lijst per post, die iedereen afvinkt en die zelf de hoeveelheden uitrekent.',
     sections: [
       [
         'Opgebouwd zoals je keuken werkt',
-        'Een MEP-lijst hoort bij een post. Daarin zet je de kaarten (bijvoorbeeld à la carte en banqueting), per kaart de gerechten of kopjes, en daaronder de onderdelen met hun hoeveelheid per couvert. Je kunt onderdelen koppelen aan een recept uit Savour, zodat je met één tik het recept open hebt.'
+        'Een mep-lijst hoort bij een post. Daarin zet je de kaarten (bijvoorbeeld à la carte en banqueting), per kaart de gerechten of kopjes, en daaronder de onderdelen met hun hoeveelheid per couvert. Je kunt onderdelen koppelen aan een recept uit Savour, zodat je met één tik het recept open hebt.'
       ],
       [
         'Couverts invullen, Savour rekent',
@@ -34,7 +34,7 @@ export const MEP_FEATURE = {
       ],
       [
         'Je eigen lijst overzetten',
-        'Staat je MEP-lijst al in Excel of Word, of hangt hij op papier aan de muur? Savour leest hem in en deelt hem in: kaarten, kopjes en onderdelen. Een foto leest de AI, met Savour Pro. Je kijkt alles na voordat er iets wordt opgeslagen, en twijfel staat geel gemarkeerd.'
+        'Staat je mep-lijst al in Excel of Word, of hangt hij op papier aan de muur? Savour leest hem in en deelt hem in: kaarten, kopjes en onderdelen. Een foto leest de AI, met Savour Pro. Je kijkt alles na voordat er iets wordt opgeslagen, en twijfel staat geel gemarkeerd.'
       ],
       [
         'Printen op één A4',
@@ -194,13 +194,13 @@ export const MEP_FEATURE_RICH = {
     showcase: [
       shot(
         'mep-lijst',
-        'Een MEP-lijst in Savour op de telefoon, met couverts en afgevinkte onderdelen',
+        'Een mep-lijst in Savour op de telefoon, met couverts en afgevinkte onderdelen',
         'Op de telefoon in de keuken',
         'Grote hokjes, de hoeveelheid voor vandaag in goud en wie wat afvinkte. [Probeer het in de demo](@demo).'
       ),
       shot(
         'mep-bureau',
-        'Een MEP-lijst in Savour op de laptop, met à la carte en banqueting naast elkaar',
+        'Een mep-lijst in Savour op de laptop, met à la carte en banqueting naast elkaar',
         'Alle kaarten naast elkaar',
         'À la carte en banqueting naast elkaar, elk met zijn eigen couverts. Bewerken, printen en de kookmodus staan bovenin.'
       )
@@ -208,7 +208,7 @@ export const MEP_FEATURE_RICH = {
     faq: [
       [
         'Kost het extra?',
-        'MEP-lijsten maken en beheren hoort bij Savour Pro. Afvinken in een keukenteam kan iedereen, ook met een gratis account. Nieuwe accounts krijgen 7 dagen Pro gratis.'
+        'Mep-lijsten maken en beheren hoort bij Savour Pro. Afvinken in een keukenteam kan iedereen, ook met een gratis account. Nieuwe accounts krijgen 7 dagen Pro gratis.'
       ],
       [
         'Kan ik mijn Excel-lijst gebruiken?',
@@ -218,7 +218,7 @@ export const MEP_FEATURE_RICH = {
         'Werkt het zonder internet?',
         'Afvinken wel: Savour onthoudt het en stuurt het zodra je weer verbinding hebt. Je collega’s zien het dan meteen.'
       ],
-      ["Wordt de MEP-lezer beter?", "Ja, als \"Help de Savour-lezer verbeteren\" aan staat (Instellingen): wat je in het controlescherm verbetert, helpt ons de MEP-lezer beter te maken. We kijken alles na; de lezer verandert nooit vanzelf."]
+      ["Wordt de mep-lezer beter?", "Ja, als \"Help de Savour-lezer verbeteren\" aan staat (Instellingen): wat je in het controlescherm verbetert, helpt ons de mep-lezer beter te maken. We kijken alles na; de lezer verandert nooit vanzelf."]
     ]
   },
   en: {
