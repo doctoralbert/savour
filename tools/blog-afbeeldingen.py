@@ -325,6 +325,7 @@ ONDERWERP = {
     'gratis-foodcost-calculator': ('calc', ['Verkoopprijs', 'Menu pricing', 'Verkaufspreis', 'Precio de venta', 'Prix de vente']),
     'recepten-omrekenen-omrekentabel': ('scale', ['Omrekentabel', 'Conversion chart', 'Umrechnungstabelle', 'Tabla de conversión', 'Tableau de conversion']),
     'hoeveel-weegt-een-ei-zonder-schaal': ('scale', ['Gewichten', 'Weights', 'Gewichte', 'Pesos', 'Poids']),
+    'foodcost-zonder-prijzen-invullen': ('euro', ['Foodcost', 'Food cost', 'Wareneinsatz', 'Escandallo', 'Food cost']),
     'savour-voor-ijsmakers': ('ice', ['IJsmakers', 'Ice cream makers', 'Eismacher', 'Heladeros', 'Glaciers']),
     'alternatief-voor-paprika': ('transfer', ['Overstappen', 'Switching', 'Umstieg', 'Cambiar de app', 'Changer d’app']),
     'rondleiding-door-savour': ('route', ['Rondleiding', 'Tour', 'Rundgang', 'Recorrido', 'Visite']),

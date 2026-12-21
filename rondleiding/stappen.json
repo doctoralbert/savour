@@ -447,7 +447,7 @@
           "scherm": "gevonden",
           "klik": {
             "computer": "#recipes button[onclick=\"filterFolderCategory('demo-pat')\"]",
-            "telefoon": "button[onclick='openFolderChooser()']"
+            "telefoon": ".mobile-bottom-nav button[onclick='toggleMobileMenu()']"
           },
           "toon": "#recipeGrid",
           "nl": {

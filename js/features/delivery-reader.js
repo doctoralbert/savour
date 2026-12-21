@@ -212,7 +212,14 @@ function deliveryGuessFields(raw, comma) {
   let code = '';
   s = s.replace(/^ ([A-Z]{0,4}\d{4,}[A-Z0-9-]*) (?=.*[a-zà-ÿ]{3})/i, (m, c) => ((code = c), ' '));
   let discount = '';
-  s = s.replace(/ (\d+(?:[.,]\d+)?) ?% /, (m, d) => ((discount = d), ' '));
+  let pctAt = -1; // op welk woord het percentage stond: "Slagroom 35% 1 liter" is geen korting maar de naam
+  let pctText = '';
+  s = s.replace(/ (\d+(?:[.,]\d+)?) ?% /, (m, d, at) => {
+    discount = d;
+    pctText = `${d}%`;
+    pctAt = s.slice(0, at).trim() ? s.slice(0, at).trim().split(' ').length : 0;
+    return ' ';
+  });
   const tokens = s.trim().split(' ');
   const isUnit = w => new RegExp(`^(?:${DELIVERY_UNIT})\\.?$`, 'i').test(w || '') || DELIVERY_CONTAINER.test(w || '');
   const isTimes = w => /^[x×*]$/i.test(w || '');
@@ -228,11 +235,14 @@ function deliveryGuessFields(raw, comma) {
   const fits = total ? others.filter(x => deliveryClose(x.n * price.n, total.n, x.n)) : [];
   const qty = fits[fits.length - 1] || others.find(x => x.i === 0) || null;
   const drop = new Set([qty?.i, qty?.unit ? qty.i + 1 : -1]);
-  const name = tokens
-    .slice(0, price.i)
-    .filter((w, i) => !drop.has(i))
-    .join(' ')
-    .trim();
+  const nameOf = withPct =>
+    tokens
+      .slice(0, price.i)
+      .flatMap((w, i) => (withPct && i === pctAt ? [pctText, w] : [w]))
+      .filter((w, i, all) => !drop.has(withPct && pctAt >= 0 && i > pctAt ? i - 1 : i) || (withPct && i === pctAt))
+      .join(' ')
+      .trim();
+  const name = nameOf(false);
   return {
     code,
     name,
@@ -243,6 +253,8 @@ function deliveryGuessFields(raw, comma) {
     price: price.w,
     perKg: /(?:per|\/|p\.?) ?(?:kg|kilo)\b/i.test(s),
     discount,
+    // Klopt de som zonder korting, dan hoort het percentage bij de naam (deliveryLine).
+    nameWithPct: pctAt >= 0 && pctAt < price.i ? nameOf(true) : '',
     total: total?.w || '',
     guessed: true
   };
@@ -335,7 +347,8 @@ function deliveryLine(f, comma = true) {
       if (discount && used === net) {
         line.price = unitPrice * net;
         line.notes.push('korting');
-      } else if (discount) line.doubts.push('korting');
+      } else if (discount && f.nameWithPct) line.name = tidy(f.nameWithPct).slice(0, 200);
+      else if (discount) line.doubts.push('korting');
     } else {
       if (f.perKg) asKilo();
       else asPack();

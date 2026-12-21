@@ -5,10 +5,11 @@ import { TOOLS } from './site-gereedschap.mjs';
 // "Lees ook" onder een artikel: wat bij het onderwerp past (post-id's, de eerste drie die live zijn). Een nieuw artikel? Geef het hier een regel en zet
 // het bij twee of drie andere artikelen (een ingepland artikel mag ook: het verschijnt pas als het live is). Staat een artikel er niet in, dan komen de volgende drie uit het archief.
 export const READ_NEXT = {
+  'foodcost-live': ['foodcost-berekenen', 'verkoopprijs', 'gewichten', 'kosten'],
   gewichten: ['omrekenen', 'scaling', 'patisserie', 'rezepturblatt'],
   rondleiding: ['import', 'mep', 'allergenen', 'werkvloer'],
   werkvloer: ['onboarding', 'sharing', 'rezepturblatt', 'team'],
-  verkoopprijs: ['foodcost-berekenen', 'kosten', 'rezepturblatt'],
+  verkoopprijs: ['foodcost-live', 'foodcost-berekenen', 'kosten', 'rezepturblatt'],
   allergenregels: ['allergenen', 'rezepturblatt', 'catering'],
   rezepturblatt: ['standard', 'allergenregels', 'verkoopprijs', 'scaling'],
   catering: ['mep', 'allergenregels', 'bar'],
@@ -16,10 +17,10 @@ export const READ_NEXT = {
   ijs: ['omrekenen', 'patisserie', 'werkvloer', 'scaling'],
   bar: ['verkoopprijs', 'mep', 'catering', 'allergenregels'],
   mep: ['catering', 'bar', 'werkvloer', 'patisserie'],
-  'foodcost-berekenen': ['verkoopprijs', 'kosten', 'rezepturblatt'],
+  'foodcost-berekenen': ['foodcost-live', 'verkoopprijs', 'kosten', 'rezepturblatt'],
   community: ['rondleiding', 'roadmap', 'sharing'],
   'ai-horeca': ['trust', 'notes', 'cijfers'],
-  foodcost: ['verkoopprijs', 'foodcost-berekenen', 'kosten'],
+  foodcost: ['foodcost-live', 'verkoopprijs', 'foodcost-berekenen', 'kosten'],
   kosten: ['verkoopprijs', 'foodcost-berekenen', 'cijfers'],
   allergenen: ['allergenregels', 'rezepturblatt', 'ijs', 'patisserie'],
   cijfers: ['kosten', 'verkoopprijs', 'hospitality'],

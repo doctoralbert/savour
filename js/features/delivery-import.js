@@ -276,19 +276,19 @@ function renderDeliveryReview() {
   const di = deliveryImport;
   const supplier = costSupplier(di.supplierId);
   const options = [
-    `<option value="">${esc(t('Geen leverancier'))}</option>`,
+    `<option value="">${esc(fcT('Geen leverancier'))}</option>`,
     ...(di.proposed
-      ? [`<option value="new"${di.newSupplier ? ' selected' : ''}>${esc(t('Nieuw:'))} ${esc(di.proposed)}</option>`]
+      ? [`<option value="new"${di.newSupplier ? ' selected' : ''}>${esc(fcT('Nieuw:'))} ${esc(di.proposed)}</option>`]
       : []),
     ...costData.suppliers.map(
       s => `<option value="${esc(s.id)}"${String(s.id) === di.supplierId ? ' selected' : ''}>${esc(s.name)}</option>`
     ),
-    `<option value="add">${esc(t('Andere leverancier toevoegen…'))}</option>`
+    `<option value="add">${esc(fcT('Andere leverancier toevoegen…'))}</option>`
   ].join('');
   const vat = [0, 9, 21, 7, 19, 10, 5.5]
     .map(
       v =>
-        `<option value="${v}"${di.vat === v ? ' selected' : ''}>${v ? `${esc(t('met'))} ${fcPct(v)} ${esc(t('btw (Savour haalt die eraf)'))}` : esc(t('zonder btw'))}</option>`
+        `<option value="${v}"${di.vat === v ? ' selected' : ''}>${esc(v ? fcT('met {pct} btw (Savour haalt die eraf)').replace('{pct}', fcPct(v)) : fcT('zonder btw'))}</option>`
     )
     .join('');
   const doubtful = di.lines.filter(l => l.doubts.length).length;
@@ -311,7 +311,7 @@ function renderDeliveryReview() {
       ? `<label class="btn">${esc(t('Pagina toevoegen'))}<input type="file" accept="image/*" multiple hidden onchange="readDeliveryFiles(this.files,true);this.value=''"></label>`
       : '';
   costDialog(
-    `<h2 class="sv-dialog-title">${esc(t('Bon nakijken'))}</h2><p class="kp-why">${esc(t('Aangevinkt wordt opgeslagen als nieuwe inkoopprijs; oude prijzen blijven bewaard. Waar Savour twijfelt, staat het vinkje uit.'))}</p><div class="kp-row kp-dl-top"><label class="product-field"><span>${esc(t('Leverancier'))}</span><select class="sv-dialog-input" translate="no" onchange="setDeliverySupplier(this.value)">${options}</select></label><label class="product-field"><span>${esc(t('Datum van de bon'))}</span><input class="sv-dialog-input" type="date" value="${esc(di.date)}" max="${new Date().toISOString().slice(0, 10)}" onchange="setDeliveryDate(this.value)"></label><label class="product-field"><span>${esc(t('Prijzen op deze bon'))}</span><select class="sv-dialog-input" onchange="setDeliveryVat(this.value)">${vat}</select></label></div>${di.date ? '' : `<p class="kp-note">${esc(t('Savour vond geen datum. Zonder datum geldt de prijs vanaf vandaag.'))}</p>`}${discount}${photos}<div class="kp-dl-bar"><p id="deliverySum"></p><div class="kp-imp-tools">${aiHelp}<button type="button" class="btn-quiet" onclick="deliveryUseAll(true)">${esc(t('Alles zonder twijfel aanvinken'))}</button><button type="button" class="btn-quiet" onclick="deliveryUseAll(false)">${esc(t('Niets aanvinken'))}</button></div></div><ul class="kp-dl-rows">${di.lines.map((l, i) => deliveryRowHtml(l, i)).join('')}</ul>${skipped}<div class="kp-actions kp-dl-save">${more}<button type="button" class="btn gold" id="deliverySave" onclick="saveDeliveryImport()"></button></div>`,
+    `<h2 class="sv-dialog-title">${esc(t('Bon nakijken'))}</h2><p class="kp-why">${esc(t('Aangevinkt wordt opgeslagen als nieuwe inkoopprijs; oude prijzen blijven bewaard. Waar Savour twijfelt, staat het vinkje uit.'))}</p><div class="kp-row kp-dl-top"><label class="product-field"><span>${esc(t('Leverancier'))}</span><select class="sv-dialog-input" translate="no" onchange="setDeliverySupplier(this.value)">${options}</select></label><label class="product-field"><span>${esc(t('Datum van de bon'))}</span><input class="sv-dialog-input" type="date" value="${esc(di.date)}" max="${new Date().toISOString().slice(0, 10)}" onchange="setDeliveryDate(this.value)"></label><label class="product-field"><span>${esc(t('Prijzen op deze bon'))}</span><select class="sv-dialog-input" translate="no" onchange="setDeliveryVat(this.value)">${vat}</select></label></div>${di.date ? '' : `<p class="kp-note">${esc(t('Savour vond geen datum. Zonder datum geldt de prijs vanaf vandaag.'))}</p>`}${discount}${photos}<div class="kp-dl-bar"><p id="deliverySum"></p><div class="kp-imp-tools">${aiHelp}<button type="button" class="btn-quiet" onclick="deliveryUseAll(true)">${esc(t('Alles zonder twijfel aanvinken'))}</button><button type="button" class="btn-quiet" onclick="deliveryUseAll(false)">${esc(t('Niets aanvinken'))}</button></div></div><ul class="kp-dl-rows">${di.lines.map((l, i) => deliveryRowHtml(l, i)).join('')}</ul>${skipped}<div class="kp-actions kp-dl-save">${more}<button type="button" class="btn gold" id="deliverySave" onclick="saveDeliveryImport()"></button></div>`,
     'kp-import kp-delivery'
   );
   deliveryCounts();

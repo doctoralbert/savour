@@ -520,15 +520,15 @@ export const FEATURES = [
     nl: {
       slug: 'binnenkort',
       menu: 'Binnenkort in Savour',
-      short: 'Foodcost calculator, menu engineering en de geschiedenis van elk recept.',
-      title: 'Binnenkort in Savour: foodcost calculator en receptgeschiedenis',
-      desc: 'Waar we aan werken: een foodcost calculator voor gerecht, portie en menu, daarna menu engineering, de geschiedenis van elk recept en mogelijk een eigen app.',
+      short: 'Menu engineering, de geschiedenis van elk recept en mogelijk een eigen app.',
+      title: 'Binnenkort in Savour: menu engineering en receptgeschiedenis',
+      desc: 'Waar we aan werken: menu engineering, de geschiedenis van elk recept en mogelijk een eigen app. De foodcost staat sinds december 2026 in Savour.',
       h1: 'Waar we aan werken',
       lead: 'Savour groeit met de keuken mee. Dit staat op de planning. Mis je iets? Laat het ons weten.',
       sections: [
         [
-          'Foodcost calculator',
-          'Zie per gerecht, per portie en voor je hele menu wat het kost, met de prijzen van je leverancier en je eigen korting. [Lees meer](/blog/foodcost-calculator).'
+          'Foodcost: nu in Savour',
+          'Sinds december 2026 zie je met Savour Pro per gerecht, per portie en voor je hele menu wat het kost, meteen met richtprijzen en met de prijzen van je leverancier en je eigen korting. [Lees meer](/foodcost).'
         ],
         [
           'Menu engineering',
@@ -547,15 +547,15 @@ export const FEATURES = [
     en: {
       slug: 'en/roadmap',
       menu: 'Coming soon',
-      short: 'Food cost calculator, menu engineering and the history of every recipe.',
-      title: 'Coming soon to Savour: food cost calculator and recipe history',
-      desc: 'What we are working on: a food cost calculator for dish, portion and menu, then menu engineering, the history of every recipe and possibly an app.',
+      short: 'Menu engineering, the history of every recipe and possibly an app.',
+      title: 'Coming soon to Savour: menu engineering and recipe history',
+      desc: 'What we are working on: menu engineering, the history of every recipe and possibly an app. Food cost has been in Savour since December 2026.',
       h1: 'What we are working on',
       lead: 'Savour grows with the kitchen. This is on the roadmap. Missing something? Let us know.',
       sections: [
         [
-          'Food cost calculator',
-          'See what each dish, each portion and your whole menu costs, with your supplier’s prices and your own discount. [Read more](/en/blog/food-cost-calculator).'
+          'Food cost: now in Savour',
+          'Since December 2026, Savour Pro shows what each dish, each portion and your whole menu costs, straight away with guide prices and with your supplier’s prices and your own discount. [Read more](/en/food-cost).'
         ],
         ['Menu engineering', 'Which dishes sell well and earn well? Linked to your recipes and allergens.'],
         [
@@ -739,14 +739,7 @@ export const STORY = {
         [
           'Je hele receptenboek in een paar minuten importeren. Recepten ordenen in mappen, bijvoorbeeld al je ijsrecepten, en die hele map met één druk op de knop printen. Recepten en mappen delen met collega’s, die er zelf weer recepten aan kunnen toevoegen.',
           'En opschalen: haal je vijftig brownies uit één recept en heb je er duizend nodig, dan rekent Savour het om. Op de computer, de tablet en de telefoon in de keuken.',
-          'Inmiddels vult Savour ook de allergenen per recept zelf in, ook via basisrecepten. Elke post heeft een mep-lijst die de brigade live afvinkt en die je op één A4 print. En in de community stellen koks elkaar vragen. Savour is er voor koks, patissiers en banketbakkers, ijsmakers, keukenbrigades, cateraars, en bartenders en barista’s.'
-        ]
-      ],
-      [
-        'Wat we nog willen bouwen',
-        [
-          'Bovenaan staat nu de foodcost calculator: zien wat een gerecht en je hele menu kost. Daarna menu engineering en de geschiedenis van elk recept. Werkt Savour goed op computer, tablet en telefoon, dan kijken we of een eigen app voor iPhone en Android de investering waard is.',
-          'Dat bepalen we niet achter een bureau, maar samen met de chefs die Savour gebruiken. Mis je iets in je keuken? Laat het ons weten.'
+          'Inmiddels vult Savour ook de allergenen per recept zelf in, ook via basisrecepten. Elke post heeft een mep-lijst die de brigade live afvinkt en die je op één A4 print. En in de community stellen koks elkaar vragen. Savour is er voor koks, patissiers en banketbakkers, ijsmakers, keukenbrigades, cateraars, en bartenders en barista’s. Sinds december 2026 rekent Savour ook de foodcost uit en maak je er je menu’s mee.'
         ]
       ]
     ],
@@ -803,14 +796,7 @@ export const STORY = {
         [
           'Import your whole recipe book in a few minutes. Organise recipes in folders, for example all your ice cream recipes, and print that whole folder with one press of a button. Share recipes and folders with colleagues, who can add recipes to them themselves.',
           'And scale: one recipe makes fifty brownies and you need a thousand? Savour does the maths. On the computer, the tablet and the phone in the kitchen.',
-          'Savour now also fills in the allergens per recipe itself, including through base recipes. Every section has a prep list that the brigade ticks off live and that you print on one A4 page. And in the community, cooks ask each other questions. Savour is there for cooks, pastry chefs and bakers, kitchen brigades, caterers, and bartenders and baristas.'
-        ]
-      ],
-      [
-        'What we still want to build',
-        [
-          'At the top now is the food cost calculator: seeing what a dish and your whole menu cost. After that, menu engineering and the history of every recipe. If Savour works well on computer, tablet and phone, we will see whether a separate app for iPhone and Android is worth the investment.',
-          'We do not decide that behind a desk, but together with the chefs who use Savour. Missing something in your kitchen? Let us know.'
+          'Savour now also fills in the allergens per recipe itself, including through base recipes. Every section has a prep list that the brigade ticks off live and that you print on one A4 page. And in the community, cooks ask each other questions. Savour is there for cooks, pastry chefs and bakers, kitchen brigades, caterers, and bartenders and baristas. Since December 2026, Savour also works out your food cost and builds your menus.'
         ]
       ]
     ],

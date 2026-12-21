@@ -21,6 +21,10 @@ export const FOODCOST_POST = {
     ],
     sections: [
       [
+        'Update 21 december 2026',
+        'De foodcost staat nu in Savour, voor Savour Pro. Alles over de functie: [Foodcost](/foodcost).'
+      ],
+      [
         'Wat is foodcost?',
         'Foodcost is het deel van de verkoopprijs dat opgaat aan ingrediënten. Je rekent het zo uit: de kosten van de ingrediënten gedeeld door de verkoopprijs zonder btw, keer 100.\n\nEen voorbeeld: kosten de ingrediënten van een gerecht € 6,00 en verkoop je het voor € 24,00 zonder btw, dan is de foodcost 25%. Ter vergelijking: bij Nederlandse restaurants ging in 2024 gemiddeld 31,1% van de opbrengsten naar inkoop (CBS). Meer cijfers lees je in [Wat kost een restaurant?](/blog/kosten-en-marges-restaurant).',
         { example: ['Rekenvoorbeeld', ['Ingrediënten per portie: € 6,00', 'Verkoopprijs zonder btw: € 24,00', 'Foodcost: 6,00 ÷ 24,00 × 100 = 25%']] }
@@ -76,6 +80,10 @@ export const FOODCOST_POST = {
       'Menu engineering follows: which dishes sell well and earn well, with the allergens right alongside.'
     ],
     sections: [
+      [
+        'Update 21 December 2026',
+        'Food cost is now in Savour, for Savour Pro. Everything about it: [Food cost](/en/food-cost).'
+      ],
       [
         'What is food cost?',
         'Food cost is the part of the selling price spent on ingredients. You calculate it like this: the cost of the ingredients divided by the selling price excluding VAT, times 100.\n\nAn example: if the ingredients of a dish cost € 6.00 and you sell it for € 24.00 excluding VAT, the food cost is 25%. For comparison: in 2024 Dutch restaurants spent an average of 31.1% of their revenue on food and drink purchases (CBS). More figures in [What does a restaurant cost?](/en/blog/restaurant-costs-and-margins).',
@@ -138,6 +146,10 @@ export const FOODCOST_POST_DE = {
     ],
     sections: [
       [
+        'Update 21. Dezember 2026',
+        'Der Wareneinsatz ist jetzt in Savour, für Savour Pro. Alles dazu: [Wareneinsatz](/de/wareneinsatz).'
+      ],
+      [
         'Was ist Wareneinsatz?',
         'Der Wareneinsatz (Food Cost) ist der Teil des Verkaufspreises, der für Zutaten draufgeht. So rechnest du: Kosten der Zutaten geteilt durch den Verkaufspreis ohne Mehrwertsteuer, mal 100.\n\nEin Beispiel: Kosten die Zutaten eines Gerichts 6,00 € und verkaufst du es für 24,00 € ohne Mehrwertsteuer, liegt der Wareneinsatz bei 25 %. Zum Vergleich: Niederländische Restaurants gaben 2024 im Schnitt 31,1 % ihrer Erlöse für Wareneinsatz aus (CBS). Mehr Zahlen in [Was kostet ein Restaurant?](/de/blog/kosten-und-margen-restaurant).',
         { example: ['Rechenbeispiel', ['Zutaten pro Portion: 6,00 €', 'Verkaufspreis ohne Mehrwertsteuer: 24,00 €', 'Wareneinsatz: 6,00 ÷ 24,00 × 100 = 25 %']] }
@@ -197,6 +209,10 @@ export const FOODCOST_POST_ES = {
     ],
     sections: [
       [
+        'Actualización 21 de diciembre de 2026',
+        'El escandallo ya está en Savour, para Savour Pro. Todo sobre la función: [Escandallo](/es/escandallo).'
+      ],
+      [
         '¿Qué es el food cost?',
         'El food cost es la parte del precio de venta que se va en ingredientes. Se calcula así: el coste de los ingredientes dividido por el precio de venta sin IVA, por 100.\n\nUn ejemplo: si los ingredientes de un plato cuestan 6,00 € y lo vendes a 24,00 € sin IVA, el food cost es del 25 %. Como comparación: en 2024 los restaurantes neerlandeses dedicaron de media el 31,1 % de sus ingresos a materia prima (CBS). Más cifras en [¿Cuánto cuesta un restaurante?](/es/blog/costes-y-margenes-restaurante).',
         { example: ['Ejemplo de cálculo', ['Ingredientes por ración: 6,00 €', 'Precio de venta sin IVA: 24,00 €', 'Food cost: 6,00 ÷ 24,00 × 100 = 25 %']] }
@@ -255,6 +271,10 @@ export const FOODCOST_POST_FR = {
       'Ensuite viendra le menu engineering : quels plats se vendent bien et rapportent bien, avec les allergènes juste à côté.'
     ],
     sections: [
+      [
+        'Mise à jour du 21 décembre 2026',
+        'Le food cost est maintenant dans Savour, pour Savour Pro. Tout sur la fonction : [Food cost](/fr/food-cost).'
+      ],
       [
         'Qu’est-ce que le food cost ?',
         'Le food cost est la part du prix de vente qui part dans les ingrédients. On le calcule ainsi : le coût des ingrédients divisé par le prix de vente hors TVA, fois 100.\n\nUn exemple : si les ingrédients d’un plat coûtent 6,00 € et que tu le vends 24,00 € hors TVA, le food cost est de 25 %. Pour comparer : en 2024, les restaurants néerlandais ont consacré en moyenne 31,1 % de leurs recettes aux matières premières (CBS). Plus de chiffres dans [Combien coûte un restaurant ?](/fr/blog/couts-et-marges-restaurant).',

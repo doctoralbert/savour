@@ -1,5 +1,6 @@
 // Brontabel voor de vertalingen: [Nederlands, Engels, Duits, Spaans].
 export const strings = [
+  ['met {pct} btw (Savour haalt die eraf)', 'incl. {pct} VAT (Savour takes it off)', 'mit {pct} MwSt. (Savour zieht sie ab)', 'con {pct} de IVA (Savour lo descuenta)'],
   // ---- Menu's: archief, allergenen printen, gedeelde prijzen (2026-12-20) ----
   ["In het archief", "Archived", "Im Archiv", "Archivado"],
   ["nog leeg", "still empty", "noch leer", "aún vacía"],

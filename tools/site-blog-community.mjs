@@ -52,7 +52,7 @@ export const COMMUNITY_POST = {
       ],
       [
         'Jij bepaalt mee waar Savour naartoe gaat',
-        'We willen dat Savour een platform blijft dat met zijn gebruikers meegroeit. Wat je in de Community vertelt, lezen we allemaal, en het weegt mee in wat we als volgende bouwen. Beloven dat elk idee er komt, doen we niet: soms past iets niet bij wat Savour wil zijn, zoals een app die een recept nooit zelf verzint. Maar je hoort het van ons, in de thread zelf. Wat er nu op de planning staat, lees je op [Binnenkort in Savour](/binnenkort).'
+        'We willen dat Savour een platform blijft dat met zijn gebruikers meegroeit. Wat je in de Community vertelt, lezen we allemaal, en het weegt mee in wat we als volgende bouwen. Beloven dat elk idee er komt, doen we niet: soms past iets niet bij wat Savour wil zijn, zoals een app die een recept nooit zelf verzint. Maar je hoort het van ons, in de thread zelf.'
       ],
       [
         'De afspraken',
@@ -114,7 +114,7 @@ export const COMMUNITY_POST = {
       ],
       [
         'You help decide where Savour goes',
-        'We want Savour to stay a platform that grows with its users. We read everything you share in the Community, and it helps decide what we build next. We do not promise that every idea will happen: sometimes something does not fit what Savour wants to be, like an app that never invents a recipe itself. But you will hear from us, in the thread itself. What is planned right now is on [Coming soon](/en/roadmap).'
+        'We want Savour to stay a platform that grows with its users. We read everything you share in the Community, and it helps decide what we build next. We do not promise that every idea will happen: sometimes something does not fit what Savour wants to be, like an app that never invents a recipe itself. But you will hear from us, in the thread itself.'
       ],
       [
         'The ground rules',
@@ -187,7 +187,7 @@ export const COMMUNITY_POST_DE = {
       ],
       [
         'Du bestimmst mit, wohin Savour geht',
-        'Wir wollen, dass Savour eine Plattform bleibt, die mit ihren Nutzern wächst. Alles, was du in der Community erzählst, lesen wir, und es fließt in das ein, was wir als Nächstes bauen. Versprechen, dass jede Idee kommt, können wir nicht: Manchmal passt etwas nicht zu dem, was Savour sein will, etwa eine App, die ein Rezept nie selbst erfindet. Aber du hörst von uns, im Thema selbst. Was gerade geplant ist, liest du unter [Demnächst in Savour](/de/demnaechst).'
+        'Wir wollen, dass Savour eine Plattform bleibt, die mit ihren Nutzern wächst. Alles, was du in der Community erzählst, lesen wir, und es fließt in das ein, was wir als Nächstes bauen. Versprechen, dass jede Idee kommt, können wir nicht: Manchmal passt etwas nicht zu dem, was Savour sein will, etwa eine App, die ein Rezept nie selbst erfindet. Aber du hörst von uns, im Thema selbst.'
       ],
       [
         'Die Regeln',
@@ -255,7 +255,7 @@ export const COMMUNITY_POST_ES = {
       ],
       [
         'Tú decides hacia dónde va Savour',
-        'Queremos que Savour siga siendo una plataforma que crece con sus usuarios. Leemos todo lo que compartes en la comunidad, y cuenta para decidir qué construimos después. No prometemos que cada idea se haga realidad: a veces algo no encaja con lo que Savour quiere ser, como una app que nunca se inventa una receta. Pero tendrás respuesta nuestra, en el propio tema. Lo que está previsto ahora lo encuentras en [Próximamente en Savour](/es/proximamente).'
+        'Queremos que Savour siga siendo una plataforma que crece con sus usuarios. Leemos todo lo que compartes en la comunidad, y cuenta para decidir qué construimos después. No prometemos que cada idea se haga realidad: a veces algo no encaja con lo que Savour quiere ser, como una app que nunca se inventa una receta. Pero tendrás respuesta nuestra, en el propio tema.'
       ],
       [
         'Las normas',
@@ -323,7 +323,7 @@ export const COMMUNITY_POST_FR = {
       ],
       [
         'Tu décides avec nous où va Savour',
-        'Nous voulons que Savour reste une plateforme qui grandit avec ses utilisateurs. Nous lisons tout ce que tu partages dans la communauté, et cela compte dans ce que nous construisons ensuite. Nous ne promettons pas que chaque idée verra le jour : parfois, quelque chose ne correspond pas à ce que Savour veut être, comme une app qui n’invente jamais une recette elle-même. Mais tu auras notre réponse, dans le sujet lui-même. Ce qui est prévu en ce moment se trouve sur [Bientôt dans Savour](/fr/bientot).'
+        'Nous voulons que Savour reste une plateforme qui grandit avec ses utilisateurs. Nous lisons tout ce que tu partages dans la communauté, et cela compte dans ce que nous construisons ensuite. Nous ne promettons pas que chaque idée verra le jour : parfois, quelque chose ne correspond pas à ce que Savour veut être, comme une app qui n’invente jamais une recette elle-même. Mais tu auras notre réponse, dans le sujet lui-même.'
       ],
       [
         'Les règles',

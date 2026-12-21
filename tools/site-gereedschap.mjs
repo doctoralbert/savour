@@ -3,7 +3,7 @@
 // als FAQPage). Het gereedschap zelf: js/recept-omrekenen.js (rekent met js/features/scale.js, net als de app) en
 // js/foodcost-calc.js. De calculator stond eerst in het blog "Gratis foodcost calculator"; dat artikel gaat nu over de
 // verkoopprijs en verwijst hierheen, zodat er geen twee pagina's over hetzelfde zijn.
-// Savour zelf heeft nog geen foodcost-calculator vanuit recepten: schrijf daar "komt eraan".
+// Savour zelf rekent sinds 21-12-2026 de foodcost vanuit je recepten uit (Savour Pro): verwijs naar /foodcost.
 
 // Kop van de lijst in de footer.
 export const TOOLS_TITLE = {
@@ -349,7 +349,7 @@ export const TOOLS = [
         ],
         [
           'Verder lezen',
-          'Hoe je de bordkost opbouwt, met een volledig voorbeeld: [foodcost berekenen](/blog/foodcost-berekenen). Wat je daarna voor het bord vraagt: [verkoopprijs berekenen](/blog/gratis-foodcost-calculator). In Savour komt een foodcost-calculator die rekent vanuit je eigen recepten: [lees wat er komt](/blog/foodcost-calculator).'
+          'Hoe je de bordkost opbouwt, met een volledig voorbeeld: [foodcost berekenen](/blog/foodcost-berekenen). Wat je daarna voor het bord vraagt: [verkoopprijs berekenen](/blog/gratis-foodcost-calculator). Savour rekent het met Savour Pro vanuit je eigen recepten uit, meteen met richtprijzen: [Foodcost](/foodcost).'
         ]
       ],
       faq: [
@@ -398,7 +398,7 @@ export const TOOLS = [
         ],
         [
           'Read more',
-          'How to build up the plate cost, with a full example: [how to calculate food cost](/en/blog/how-to-calculate-food-cost). What to charge for the plate: [menu pricing](/en/blog/free-food-cost-calculator). Savour is getting a food cost calculator that works from your own recipes: [read what is coming](/en/blog/food-cost-calculator).'
+          'How to build up the plate cost, with a full example: [how to calculate food cost](/en/blog/how-to-calculate-food-cost). What to charge for the plate: [menu pricing](/en/blog/free-food-cost-calculator). With Savour Pro, Savour works it out from your own recipes, straight away with guide prices: [Food cost](/en/food-cost).'
         ]
       ],
       faq: [
@@ -453,7 +453,7 @@ export const TOOLS = [
         ],
         [
           'Weiterlesen',
-          'Wie du die Kosten pro Teller aufbaust, mit vollständigem Beispiel: [Wareneinsatz berechnen](/de/blog/wareneinsatz-berechnen). Was du danach für den Teller verlangst: [Verkaufspreis berechnen](/de/blog/wareneinsatz-rechner-kostenlos). Savour bekommt einen Rechner, der von deinen eigenen Rezepten ausgeht: [lies, was kommt](/de/blog/wareneinsatz-rechner).'
+          'Wie du die Kosten pro Teller aufbaust, mit vollständigem Beispiel: [Wareneinsatz berechnen](/de/blog/wareneinsatz-berechnen). Was du danach für den Teller verlangst: [Verkaufspreis berechnen](/de/blog/wareneinsatz-rechner-kostenlos). Mit Savour Pro rechnet Savour es aus deinen eigenen Rezepten aus, sofort mit Richtpreisen: [Wareneinsatz](/de/wareneinsatz).'
         ]
       ],
       faq: [
@@ -505,7 +505,7 @@ export const TOOLS = [
         ],
         [
           'Sigue leyendo',
-          'Cómo calcular el coste del plato, con un ejemplo completo: [calcular el food cost](/es/blog/como-calcular-food-cost). Cuánto cobrar después: [calcular el precio de venta](/es/blog/calculadora-food-cost-gratis). Savour tendrá una calculadora que parte de tus propias recetas: [mira lo que viene](/es/blog/calculadora-food-cost).'
+          'Cómo calcular el coste del plato, con un ejemplo completo: [calcular el food cost](/es/blog/como-calcular-food-cost). Cuánto cobrar después: [calcular el precio de venta](/es/blog/calculadora-food-cost-gratis). Con Savour Pro, Savour lo calcula a partir de tus propias recetas, al momento con precios orientativos: [Escandallo](/es/escandallo).'
         ]
       ],
       faq: [
@@ -557,7 +557,7 @@ export const TOOLS = [
         ],
         [
           'À lire ensuite',
-          'Comment établir le coût de l’assiette, avec un exemple complet : [calculer le food cost](/fr/blog/calculer-food-cost). Combien demander ensuite : [calculer le prix de vente](/fr/blog/calculateur-food-cost-gratuit). Savour aura un calculateur qui part de tes propres recettes : [découvre ce qui arrive](/fr/blog/calculateur-food-cost).'
+          'Comment établir le coût de l’assiette, avec un exemple complet : [calculer le food cost](/fr/blog/calculer-food-cost). Combien demander ensuite : [calculer le prix de vente](/fr/blog/calculateur-food-cost-gratuit). Avec Savour Pro, Savour le calcule à partir de tes propres recettes, tout de suite avec des prix indicatifs : [Food cost](/fr/food-cost).'
         ]
       ],
       faq: [
