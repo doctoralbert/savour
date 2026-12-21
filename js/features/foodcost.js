@@ -347,7 +347,8 @@ function fcMenuEngineering(items) {
 // middelgroot; 1 liter uit het gewicht van 1 cup (236,6 ml), afgerond. Gelezen 20-12-2026. Gelatine (blaadje goud) en
 // vanille (110 tot 150 stokjes per 453,6 g) komen van fabrikanten en verkopers: usda: false. Laurier: 6 blaadjes is
 // ongeveer 1 gram (Nederlandse kruidenverkopers), usda: false. Venkel 1 knol 234 g, gember 1 tl geraspt 2 g en peper
-// 1 tl gemalen 2,3 g (ook voor gekneusde korrels): USDA.
+// 1 tl gemalen 2,3 g (ook voor gekneusde korrels): USDA. Een bos dille 75 g: zo verkoopt de groothandel hem
+// (hoes van 75 gram), niet USDA (notUsda).
 // Alleen aanvullen met een bron erbij. [naam van het product, { stuk: g, density: kg per liter, teen/blad/...: g }]
 // Niet erin: passievrucht. USDA geeft alleen het vruchtvlees (18 g), terwijl je de hele vrucht per kilo koopt.
 const FC_WEIGHT_HINTS = [
@@ -396,7 +397,10 @@ const FC_WEIGHT_HINTS = [
     { blad: 0.17, stuk: 0.17, usda: false }
   ],
   [/^(?:filodeeg|filo|filo pastry|phyllo(?: dough)?|filoteig|pasta filo|pâte filo)$/, { blad: 19 }],
-  [/^(?:(?:verse )?dille|(?:fresh )?dill|(?:frischer )?dill|eneldo(?: fresco)?|aneth(?: frais)?)$/, { tak: 0.2 }],
+  [
+    /^(?:(?:verse )?dille|(?:fresh )?dill|(?:frischer )?dill|eneldo(?: fresco)?|aneth(?: frais)?)$/,
+    { tak: 0.2, bos: 75, notUsda: ['bos'] }
+  ],
   [
     /^(?:(?:fijn |keuken|tafel)?zout|(?:fine |table )?salt|(?:feines )?salz|sal(?: fina)?|sel(?: fin)?)$/,
     { snuf: 0.4, density: 1.23 }
@@ -443,7 +447,8 @@ const FC_WEIGHT_WORDS = [
   ],
   ['stengel', /^(?:stengel(?:s|tjes?)?|steel(?:tjes?)?|stelen|stalks?|sticks?|stangen?|tallos?|branches?|tiges?)$/],
   ['tak', /^(?:tak(?:ken|jes?)?|sprigs?|zweige?|ramitas?|ramas?|brins?)$/],
-  ['snuf', /^(?:snuf(?:jes?)?|pinch(?:es)?|prisen?|pizcas?|pincées?)$/]
+  ['snuf', /^(?:snuf(?:jes?)?|pinch(?:es)?|prisen?|pizcas?|pincées?)$/],
+  ['bos', /^(?:bos(?:sen|je|jes)?|bunch(?:es)?|bund|bunde|manojos?|bottes?)$/]
 ];
 // "5 st stengels bleekselderij", "3 stuks knoflook bol": Savour leest een aantal stuks, maar de kok bedoelt stengels en
 // bollen. Staat dat woord in de regel en vulde de kok er een gewicht voor in, dan geldt dat en niet het gewicht per stuk. Bij een prijs per struik: 5 × 40 g van 500 g.
@@ -478,7 +483,8 @@ function fcWeightHint(name, need) {
   const h = FC_WEIGHT_HINTS.find(([re]) => re.test(k))?.[1];
   const word = FC_WEIGHT_WORDS.find(([, re]) => re.test(fcWord(need)))?.[0];
   const value = h && (h[need] || h[word]);
-  return value ? { value, usda: h.usda !== false } : null;
+  const unit = h?.[need] ? need : word;
+  return value ? { value, usda: h.usda !== false && !(h.notUsda || []).includes(unit) } : null;
 }
 
 // Omrekenen zoals fcConvert, en als er een gewicht ontbreekt met het gangbare gewicht: { value, hint } of { need }.
