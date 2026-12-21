@@ -60,7 +60,7 @@ export const CATERING_POST = {
       ],
       [
         'Alles overzetten, of laten overzetten',
-        'Je Word-bestanden en PDF’s leest Savour zelf in. Liever dat het voor je gebeurt? Met de [import service](/recepten-laten-inladen) laden de koks achter Savour je recepten in. Een kostprijs per gerecht kan Savour nog niet berekenen; die staat op [Binnenkort](/binnenkort). Meer op [Voor cateraars](/voor-cateraars).'
+        'Je Word-bestanden en PDF’s leest Savour zelf in. Liever dat het voor je gebeurt? Met de [import service](/recepten-laten-inladen) laden de koks achter Savour je recepten in. De kostprijs per gerecht rekent Savour uit met Savour Pro: [Foodcost](/foodcost). Meer op [Voor cateraars](/voor-cateraars).'
       ]
     ],
     outro: 'Deze uitleg beschrijft Savour zoals het nu live staat. Mis je iets voor je events? Vertel het in de Community.'
@@ -112,7 +112,7 @@ export const CATERING_POST = {
       ],
       [
         'Bring everything over, or have it done',
-        'Savour reads your Word files and PDFs itself. Rather have it done for you? With the [import service](/en/recipe-import-service) the cooks behind Savour load your recipes. Savour cannot calculate a cost per dish yet; that is on [Coming soon](/en/roadmap). More on [For caterers](/en/for-caterers).'
+        'Savour reads your Word files and PDFs itself. Rather have it done for you? With the [import service](/en/recipe-import-service) the cooks behind Savour load your recipes. Savour works out the cost per dish with Savour Pro: [Food cost](/en/food-cost). More on [For caterers](/en/for-caterers).'
       ]
     ],
     outro: 'This explains Savour as it is live today. Missing something for your events? Tell us in the Community.'
@@ -167,7 +167,7 @@ export const CATERING_POST_DE = {
       ],
       [
         'Alles übernehmen oder übernehmen lassen',
-        'Deine Word-Dateien und PDFs liest Savour selbst ein. Lieber machen lassen? Mit dem [Einpflege-Service](/de/rezepte-einpflegen-lassen) laden die Köche hinter Savour deine Rezepte. Einen Preis pro Gericht kann Savour noch nicht berechnen; der steht unter [Demnächst](/de/demnaechst). Mehr unter [Für Caterer](/de/fuer-caterer).'
+        'Deine Word-Dateien und PDFs liest Savour selbst ein. Lieber machen lassen? Mit dem [Einpflege-Service](/de/rezepte-einpflegen-lassen) laden die Köche hinter Savour deine Rezepte. Die Kosten pro Gericht berechnet Savour mit Savour Pro: [Wareneinsatz](/de/wareneinsatz). Mehr unter [Für Caterer](/de/fuer-caterer).'
       ]
     ],
     outro: 'Diese Erklärung beschreibt Savour, wie es jetzt live ist. Fehlt dir etwas für deine Events? Sag es in der Community.'
@@ -222,7 +222,7 @@ export const CATERING_POST_ES = {
       ],
       [
         'Pasarlo todo, o que lo hagan por ti',
-        'Savour lee tus archivos Word y PDF. ¿Prefieres que lo hagan por ti? Con el [servicio de carga de recetas](/es/servicio-de-carga-de-recetas) los cocineros detrás de Savour cargan tus recetas. Savour aún no calcula el coste por plato; eso está en [Próximamente](/es/proximamente). Más en [Para catering](/es/para-catering).'
+        'Savour lee tus archivos Word y PDF. ¿Prefieres que lo hagan por ti? Con el [servicio de carga de recetas](/es/servicio-de-carga-de-recetas) los cocineros detrás de Savour cargan tus recetas. Savour calcula el coste por plato con Savour Pro: [Escandallo](/es/escandallo). Más en [Para catering](/es/para-catering).'
       ]
     ],
     outro: 'Esta explicación describe Savour tal como está ahora. ¿Te falta algo para tus eventos? Cuéntalo en la Comunidad.'
@@ -277,7 +277,7 @@ export const CATERING_POST_FR = {
       ],
       [
         'Tout reprendre, ou le faire faire',
-        'Savour lit lui-même tes fichiers Word et PDF. Tu préfères qu’on le fasse pour toi ? Avec le [service d’importation](/fr/service-importation-recettes), les cuisiniers derrière Savour chargent tes recettes. Savour ne calcule pas encore de coût par plat ; c’est sur [Bientôt](/fr/bientot). Plus sur [Pour les traiteurs](/fr/pour-traiteurs).'
+        'Savour lit lui-même tes fichiers Word et PDF. Tu préfères qu’on le fasse pour toi ? Avec le [service d’importation](/fr/service-importation-recettes), les cuisiniers derrière Savour chargent tes recettes. Savour calcule le coût par plat avec Savour Pro : [Food cost](/fr/food-cost). Plus sur [Pour les traiteurs](/fr/pour-traiteurs).'
       ]
     ],
     outro: 'Cette explication décrit Savour tel qu’il est en ligne aujourd’hui. Il te manque quelque chose pour tes événements ? Dis-le dans la Communauté.'

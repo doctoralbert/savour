@@ -187,7 +187,12 @@ function fcLineCost(r, line, world, seen) {
   )
     return { ...base, status: 'vast', cost: Number(world.seasoning), steps: { seasoning: true } };
   const cp = world.costProductFor(key, line);
-  const water = ingredientNameOf(line).toLocaleLowerCase('nl-NL').replace(/,.*$/, '').trim();
+  // "water (12,5%)": het percentage tussen haakjes hoort niet bij de naam.
+  const water = ingredientNameOf(line)
+    .toLocaleLowerCase('nl-NL')
+    .replace(/\s*\([^)]*\)\s*$/, '')
+    .replace(/,.*$/, '')
+    .trim();
   if (!cp && FC_TAP_WATER.test(water)) return { ...base, status: 'vast', steps: { amount, water: true } };
   // Geen eigen prijs: dan eventueel de Savour-indicatie (richtprijs of mediaan van keukens die meedoen, zie
   // supabase/2026-11-24-foodcost-indicatie.sql). Altijd zichtbaar als "indicatie", nooit als eigen prijs.

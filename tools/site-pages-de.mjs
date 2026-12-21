@@ -211,15 +211,15 @@ export const DE = {
     },
     roadmap: {
       slug: 'de/demnaechst',
-      short: 'Foodcost-Rechner, Menu Engineering und der Verlauf jedes Rezepts.',
-      title: 'Demnächst in Savour: Foodcost-Rechner und Rezeptverlauf',
-      desc: 'Woran wir arbeiten: ein Foodcost-Rechner für Gericht, Portion und Menü, danach Menu Engineering, der Verlauf jedes Rezepts und vielleicht eine App.',
+      short: 'Menu Engineering, der Verlauf jedes Rezepts und vielleicht eine App.',
+      title: 'Demnächst in Savour: Menu Engineering und Rezeptverlauf',
+      desc: 'Woran wir arbeiten: Menu Engineering, der Verlauf jedes Rezepts und vielleicht eine App. Der Wareneinsatz ist seit Dezember 2026 in Savour.',
       h1: 'Woran wir arbeiten',
       lead: 'Savour wächst mit der Küche. Das steht auf der Roadmap. Fehlt dir etwas? Sag es uns.',
       sections: [
         [
-          'Wareneinsatz-Rechner',
-          'Sieh, was jedes Gericht, jede Portion und deine ganze Karte kostet, mit den Preisen deines Lieferanten und deinem eigenen Rabatt. [Mehr lesen](/de/blog/wareneinsatz-rechner).'
+          'Wareneinsatz: jetzt in Savour',
+          'Seit Dezember 2026 siehst du mit Savour Pro, was jedes Gericht, jede Portion und deine ganze Karte kostet, sofort mit Richtpreisen und mit den Preisen deines Lieferanten und deinem eigenen Rabatt. [Mehr lesen](/de/wareneinsatz).'
         ],
         [
           'Menu Engineering',
@@ -332,14 +332,7 @@ export const DE = {
         [
           'Dein ganzes Rezeptbuch in wenigen Minuten importieren. Rezepte in Ordnern sortieren, zum Beispiel alle Eisrezepte, und diesen ganzen Ordner mit einem Knopfdruck drucken. Rezepte und Ordner mit Kollegen teilen, die selbst Rezepte hinzufügen können.',
           'Und hochrechnen: Ein Rezept ergibt fünfzig Brownies und du brauchst tausend? Savour rechnet. Am Computer, auf dem Tablet und auf dem Handy in der Küche.',
-          'Inzwischen füllt Savour auch die Allergene pro Rezept selbst aus, auch über Grundrezepte. Jeder Posten hat eine MEP-Liste, die die Brigade live abhakt und die du auf einer A4-Seite druckst. Und in der Community stellen sich Köche gegenseitig Fragen. Savour ist da für Köche, Patissiers und Bäcker, Eismacher, Küchenbrigaden, Caterer sowie Bartender und Baristas.'
-        ]
-      ],
-      [
-        'Was wir noch bauen wollen',
-        [
-          'Ganz oben steht jetzt der Foodcost-Rechner: sehen, was ein Gericht und dein ganzes Menü kosten. Danach Menu Engineering und der Verlauf jedes Rezepts. Wenn Savour auf Computer, Tablet und Handy gut läuft, prüfen wir, ob sich eine eigene App für iPhone und Android lohnt.',
-          'Das entscheiden wir nicht am Schreibtisch, sondern gemeinsam mit den Köchen, die Savour nutzen. Fehlt dir etwas in deiner Küche? Sag es uns.'
+          'Inzwischen füllt Savour auch die Allergene pro Rezept selbst aus, auch über Grundrezepte. Jeder Posten hat eine MEP-Liste, die die Brigade live abhakt und die du auf einer A4-Seite druckst. Und in der Community stellen sich Köche gegenseitig Fragen. Savour ist da für Köche, Patissiers und Bäcker, Eismacher, Küchenbrigaden, Caterer sowie Bartender und Baristas. Seit Dezember 2026 berechnet Savour auch den Wareneinsatz, und du baust damit deine Menüs.'
         ]
       ]
     ],

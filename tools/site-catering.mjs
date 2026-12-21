@@ -214,7 +214,7 @@ export const CATERING_RICH = {
         'Moeten oproepkrachten betalen?',
         'Nee. Meekijken, printen en omrekenen in een keukenteam is gratis. Wie recepten toevoegt of bewerkt, heeft Savour Pro nodig, of je neemt Savour Zakelijk.'
       ],
-      ['Kan Savour ook kostprijzen berekenen?', 'Nog niet. Een foodcost calculator staat op [Binnenkort](/binnenkort).']
+      ['Kan Savour ook kostprijzen berekenen?', 'Ja, met Savour Pro: Savour rekent de kostprijs van je recepten, gerechten en menu’s uit, meteen met richtprijzen. Zie [Foodcost](/foodcost).']
     ]
   },
   en: {
@@ -246,7 +246,7 @@ export const CATERING_RICH = {
         'Do freelancers have to pay?',
         'No. Viewing, printing and scaling in a kitchen team is free. Whoever adds or edits recipes needs Savour Pro, or you take Savour Business.'
       ],
-      ['Can Savour calculate costs?', 'Not yet. A food cost calculator is on [Coming soon](/en/roadmap).']
+      ['Can Savour calculate costs?', 'Yes, with Savour Pro: Savour works out the cost of your recipes, dishes and menus, straight away with guide prices. See [Food cost](/en/food-cost).']
     ]
   },
   de: {
@@ -278,7 +278,7 @@ export const CATERING_RICH = {
         'Müssen Aushilfen bezahlen?',
         'Nein. Ansehen, Drucken und Umrechnen in einem Küchenteam ist kostenlos. Wer Rezepte hinzufügt oder bearbeitet, braucht Savour Pro, oder du nimmst Savour Business.'
       ],
-      ['Kann Savour Kosten berechnen?', 'Noch nicht. Ein Foodcost-Rechner steht unter [Demnächst](/de/demnaechst).']
+      ['Kann Savour Kosten berechnen?', 'Ja, mit Savour Pro: Savour berechnet die Kosten deiner Rezepte, Gerichte und Menüs, sofort mit Richtpreisen. Siehe [Wareneinsatz](/de/wareneinsatz).']
     ]
   },
   es: {
@@ -310,7 +310,7 @@ export const CATERING_RICH = {
         '¿Tienen que pagar los extras?',
         'No. Ver, imprimir y convertir en un equipo de cocina es gratis. Quien añade o edita recetas necesita Savour Pro, o eliges Savour Empresa.'
       ],
-      ['¿Savour calcula costes?', 'Todavía no. Una calculadora de food cost está en [Próximamente](/es/proximamente).']
+      ['¿Savour calcula costes?', 'Sí, con Savour Pro: Savour calcula el coste de tus recetas, platos y cartas, al momento con precios orientativos. Mira [Escandallo](/es/escandallo).']
     ]
   },
   fr: {
@@ -344,7 +344,7 @@ export const CATERING_RICH = {
       ],
       [
         'Savour calcule-t-il les coûts ?',
-        'Pas encore. Un calculateur de food cost figure sur la [Bientôt](/fr/bientot).'
+        'Oui, avec Savour Pro : Savour calcule le coût de tes recettes, plats et cartes, tout de suite avec des prix indicatifs. Voir [Food cost](/fr/food-cost).'
       ]
     ]
   }

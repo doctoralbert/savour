@@ -2,6 +2,7 @@
 window.SAVOUR_I18N = window.SAVOUR_I18N || {};
 window.SAVOUR_I18N.es = {
   strings: {
+    "met {pct} btw (Savour haalt die eraf)": "con {pct} de IVA (Savour lo descuenta)",
     "In het archief": "Archivado",
     "nog leeg": "aún vacía",
     "Mijn lijst": "Mi lista",

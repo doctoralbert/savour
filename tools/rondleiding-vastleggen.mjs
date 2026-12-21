@@ -193,8 +193,8 @@ try {
       source: `try {
       localStorage.setItem('savour_intern', '1');
       localStorage.setItem('savour_lang', '${TAAL}');
-      // Alleen laten zien wat er ook op savour.page staat (foodcostTestOn).
-      localStorage.setItem('savour_foodcost_live', '1');
+      // Volledige foodcost en Menu's, zoals op savour.page sinds 21-12-2026 (foodcostTestOn).
+      localStorage.removeItem('savour_foodcost_live');
     } catch (_) {}`
     });
 

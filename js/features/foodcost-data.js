@@ -30,17 +30,16 @@ function emptyCostData() {
   };
 }
 
-// ---- Testschakelaar (opdracht december 2026) ----
-// Op savour.page staat van foodcost alleen "Snel rekenen" en het tabblad "Binnenkort in Savour". Prijslijsten,
-// koppelen, gerechten, menu's, de kostprijs in het recept en bij mep-lijsten zijn alleen te zien op de testsite
-// (savour-3, lokaal, Vercel-voorbeelden) en voor de beheerder. Dit is de enige plek die dat bepaalt.
-// "Bekijk zoals op savour.page" (localStorage savour_foodcost_live) toont op de testsite de live-versie.
+// ---- Schakelaar volledige foodcost en Menu's ----
+// Sinds 21 december 2026 voor iedereen aan (ook op savour.page): prijslijsten, koppelen, gerechten, menu's, de
+// kostprijs in het recept en bij mep-lijsten. Dit is de enige plek die dat bepaalt. De beheerder kan met
+// "Bekijk zoals op savour.page" (localStorage savour_foodcost_live) nog de oude, eenvoudige weergave zien.
 const FOODCOST_LIVE_VIEW_KEY = 'savour_foodcost_live';
 function foodcostTestOn() {
   try {
     if (localStorage.getItem(FOODCOST_LIVE_VIEW_KEY) === '1') return false;
   } catch {}
-  return !/^(www\.)?savour\.page$/i.test(location.hostname) || adminLinkVisible === true;
+  return true;
 }
 
 // Mag deze gebruiker de calculator gebruiken (prijzen invullen)? Alles is Pro.
@@ -168,6 +167,12 @@ function costIndicationsFor(key, cp, scope) {
   // "zalmfilet met vel" → zalmfilet). Dat verandert niet welk product het is, alleen hoe het erbij ligt.
   const bare = fcLooseIndicationKey(key);
   if (bare && bare !== key && costData.indications.has(bare)) return costData.indications.get(bare);
+  // Een samenstelling los geschreven: "pistache pasta" → pistachepasta, "rode wijn azijn" → rode wijnazijn.
+  const words = bare.split(' ');
+  for (let i = 0; i < words.length - 1 && words.length <= 4; i++) {
+    const joined = [...words.slice(0, i), words[i] + words[i + 1], ...words.slice(i + 2)].join(' ');
+    if (costData.indications.has(joined)) return costData.indications.get(joined);
+  }
   return [];
 }
 function fcLooseIndicationKey(key) {
@@ -178,7 +183,7 @@ function fcLooseIndicationKey(key) {
 }
 const FC_INDICATION_LOOSE_START =
   /^(?:(?:rijpe?|oude?|grove?|grof|verse?|koude?|zachte?|harde?|hele?|kleine?|grote?)\s+)+/;
-const FC_INDICATION_LOOSE_END = /\s+(?:met|zonder) (?:vel|huid|graat|graten|bot)$/;
+const FC_INDICATION_LOOSE_END = /\s+(?:(?:met|zonder) (?:vel|huid|graat|graten|bot)|verse?|gekoeld)$/;
 
 // ---- Opzoeken ----
 

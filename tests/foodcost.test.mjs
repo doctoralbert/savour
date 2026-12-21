@@ -241,6 +241,8 @@ check('zout zonder instelling blijft open', seasoned('null').complete === false)
 check('zout met vast bedrag', seasoned('0.02').complete === true && near(seasoned('0.02').total, 0.02));
 const water = run(`fcRecipeCost({ id: 'w', ingredients: ['1 liter koud water', '1 liter kokoswater'] }, W2)`);
 check('kraanwater kost niets', water.lines[0].status === 'vast' && water.lines[1].status === 'geen-product', water);
+const waterPct = run(`fcRecipeCost({ id: 'w2', ingredients: ['125 g water (12,5%)'] }, W2)`);
+check('water met percentage kost niets', waterPct.lines[0].status === 'vast', waterPct);
 const sum = run(
   `fcIngredientSum({ ingredients: ['Deel:', '1 kg suiker', '500 ml water', '2 stuks citroen', 'zout naar smaak'] }, () => null)`
 );
@@ -333,7 +335,8 @@ check(
   );
   check(
     'richtprijs: geen kiloprijs boven 300 behalve specerijen',
-    rows.filter(r => r.unit === 'g' && r.v > 0.3).length <= 12,
+    // Per product (prijs), niet per schrijfwijze: kaviaar, truffel, vanille en saffraan.
+    new Set(rows.filter(r => r.unit === 'g' && r.v > 0.3).map(r => r.v)).size <= 6,
     rows.filter(r => r.unit === 'g' && r.v > 0.3).map(r => r.key)
   );
   ctx.IND = rows;

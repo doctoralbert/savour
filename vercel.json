@@ -22,6 +22,81 @@
   },
   "redirects": [
     {
+      "source": "/binnenkort",
+      "destination": "/foodcost",
+      "permanent": true
+    },
+    {
+      "source": "/en/roadmap",
+      "destination": "/en/food-cost",
+      "permanent": true
+    },
+    {
+      "source": "/de/demnaechst",
+      "destination": "/de/wareneinsatz",
+      "permanent": true
+    },
+    {
+      "source": "/es/proximamente",
+      "destination": "/es/escandallo",
+      "permanent": true
+    },
+    {
+      "source": "/fr/bientot",
+      "destination": "/fr/food-cost",
+      "permanent": true
+    },
+    {
+      "source": "/blog/foodcost-calculator",
+      "destination": "/foodcost",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog/food-cost-calculator",
+      "destination": "/en/food-cost",
+      "permanent": true
+    },
+    {
+      "source": "/de/blog/wareneinsatz-rechner",
+      "destination": "/de/wareneinsatz",
+      "permanent": true
+    },
+    {
+      "source": "/es/blog/calculadora-food-cost",
+      "destination": "/es/escandallo",
+      "permanent": true
+    },
+    {
+      "source": "/fr/blog/calculateur-food-cost",
+      "destination": "/fr/food-cost",
+      "permanent": true
+    },
+    {
+      "source": "/blog/roadmap",
+      "destination": "/blog/foodcost-zonder-prijzen-invullen",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog/roadmap",
+      "destination": "/en/blog/food-cost-without-entering-prices",
+      "permanent": true
+    },
+    {
+      "source": "/de/blog/roadmap",
+      "destination": "/de/blog/wareneinsatz-ohne-preise-eintragen",
+      "permanent": true
+    },
+    {
+      "source": "/es/blog/hoja-de-ruta",
+      "destination": "/es/blog/escandallo-sin-meter-precios",
+      "permanent": true
+    },
+    {
+      "source": "/fr/blog/feuille-de-route",
+      "destination": "/fr/blog/food-cost-sans-saisir-de-prix",
+      "permanent": true
+    },
+    {
       "source": "/demo",
       "destination": "/?demo=1",
       "permanent": false

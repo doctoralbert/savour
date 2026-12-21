@@ -183,5 +183,12 @@ check(
   [false, true, true]
 );
 
+// Een percentage in de naam (vetgehalte) is geen korting als de som zonder korting klopt.
+check(
+  'slagroom 35%',
+  readText('10455 Slagroom 35% 1 liter 6 2,15 12,90').lines.map(short),
+  [['Slagroom 35% 1 liter', '1000 ml', 2.15, '']]
+);
+
 console.log(fails ? `${fails} van ${count} fout` : `Pakbon: ${count} van ${count} goed`);
 process.exit(fails ? 1 : 0);

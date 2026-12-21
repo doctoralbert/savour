@@ -58,7 +58,7 @@ export const PATISSERIE_POST = {
       ],
       [
         'Wat Savour (nog) niet doet',
-        'Rekenen met bakkerspercentages kan Savour niet, en een kostprijs per gebak ook nog niet; die staat op [Binnenkort](/binnenkort). Je rekent om op opbrengst, op stuks, met een factor of op een ingrediënt dat je hebt.'
+        'Rekenen met bakkerspercentages kan Savour niet. De kostprijs per gebak rekent Savour wel uit, met Savour Pro: zie [Foodcost](/foodcost). Je rekent om op opbrengst, op stuks, met een factor of op een ingrediënt dat je hebt.'
       ],
       [
         'Wat kost het?',
@@ -113,7 +113,7 @@ export const PATISSERIE_POST = {
       ],
       [
         'What Savour does not do (yet)',
-        'Savour cannot work with baker’s percentages, and it cannot calculate a cost per pastry yet; that is on [Coming soon](/en/roadmap). You scale by yield, by pieces, by a factor or by an ingredient you have.'
+        'Savour cannot work with baker’s percentages. It does work out the cost per pastry, with Savour Pro: see [Food cost](/en/food-cost). You scale by yield, by pieces, by a factor or by an ingredient you have.'
       ],
       [
         'What does it cost?',
@@ -171,7 +171,7 @@ export const PATISSERIE_POST_DE = {
       ],
       [
         'Was Savour (noch) nicht kann',
-        'Mit Bäckerprozenten rechnen kann Savour nicht, und einen Preis pro Gebäck auch noch nicht; der steht unter [Demnächst](/de/demnaechst). Du rechnest nach Menge, nach Stück, mit einem Faktor oder nach einer Zutat um, die du hast.'
+        'Mit Bäckerprozenten rechnen kann Savour nicht. Die Kosten pro Gebäck berechnet Savour aber, mit Savour Pro: siehe [Wareneinsatz](/de/wareneinsatz). Du rechnest nach Menge, nach Stück, mit einem Faktor oder nach einer Zutat um, die du hast.'
       ],
       [
         'Was kostet es?',
@@ -229,7 +229,7 @@ export const PATISSERIE_POST_ES = {
       ],
       [
         'Lo que Savour (aún) no hace',
-        'Savour no trabaja con porcentajes de panadero, ni calcula todavía un coste por pastel; eso está en [Próximamente](/es/proximamente). Escalas por rendimiento, por unidades, con un factor o según un ingrediente que tienes.'
+        'Savour no trabaja con porcentajes de panadero. El coste por pastel sí lo calcula, con Savour Pro: mira [Escandallo](/es/escandallo). Escalas por rendimiento, por unidades, con un factor o según un ingrediente que tienes.'
       ],
       [
         '¿Cuánto cuesta?',
@@ -287,7 +287,7 @@ export const PATISSERIE_POST_FR = {
       ],
       [
         'Ce que Savour ne fait pas (encore)',
-        'Savour ne travaille pas en pourcentages du boulanger, et ne calcule pas encore de coût par pâtisserie ; c’est sur [Bientôt](/fr/bientot). Tu convertis selon le rendement, à la pièce, avec un facteur ou selon un ingrédient que tu as.'
+        'Savour ne travaille pas en pourcentages du boulanger. Le coût par pâtisserie, il le calcule bien, avec Savour Pro : voir [Food cost](/fr/food-cost). Tu convertis selon le rendement, à la pièce, avec un facteur ou selon un ingrédient que tu as.'
       ],
       [
         'Combien ça coûte ?',

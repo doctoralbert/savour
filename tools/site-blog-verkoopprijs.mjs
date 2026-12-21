@@ -78,7 +78,7 @@ export const PRICE_POST = {
       ],
       [
         'Zo helpt Savour',
-        'Een goede prijs begint bij een recept dat klopt: vaste hoeveelheden, een vaste opbrengst en de juiste portie. Dat is wat Savour vandaag doet, met [standaardrecepturen](/blog/standaardrecepturen-in-de-keuken) die je omrekent naar elke hoeveelheid. De [gratis foodcost-calculator](/foodcost-calculator) rekent één gerecht tegelijk. In Savour komt een uitgebreide foodcost calculator die rekent vanuit je eigen recepten, met de prijslijst van je leverancier en je eigen korting, door basisrecepten heen: [lees wat er komt](/blog/foodcost-calculator).'
+        'Een goede prijs begint bij een recept dat klopt: vaste hoeveelheden, een vaste opbrengst en de juiste portie. Dat is wat Savour vandaag doet, met [standaardrecepturen](/blog/standaardrecepturen-in-de-keuken) die je omrekent naar elke hoeveelheid. De [gratis foodcost-calculator](/foodcost-calculator) rekent één gerecht tegelijk. Met Savour Pro rekent Savour vanuit je eigen recepten, door basisrecepten heen, meteen met richtprijzen en daarna met de prijslijst van je leverancier en je eigen korting: [Foodcost](/foodcost).'
       ],
       [
         'Veelgestelde vragen',
@@ -156,7 +156,7 @@ export const PRICE_POST = {
       ],
       [
         'How Savour helps',
-        'A good price starts with a recipe that is right: fixed quantities, a fixed yield and the right portion. That is what Savour does today, with [standardised recipes](/en/blog/standardised-recipes) you scale to any quantity. The [free food cost calculator](/en/food-cost-calculator) works out one dish at a time. Savour is getting a full food cost calculator that works from your own recipes, with your supplier’s price list and your own discount, through base recipes: [read what is coming](/en/blog/food-cost-calculator).'
+        'A good price starts with a recipe that is right: fixed quantities, a fixed yield and the right portion. That is what Savour does today, with [standardised recipes](/en/blog/standardised-recipes) you scale to any quantity. The [free food cost calculator](/en/food-cost-calculator) works out one dish at a time. With Savour Pro, Savour calculates from your own recipes, through base recipes, straight away with guide prices and then with your supplier’s price list and your own discount: [Food cost](/en/food-cost).'
       ],
       [
         'Frequently asked questions',
@@ -237,7 +237,7 @@ export const PRICE_POST_DE = {
       ],
       [
         'So hilft Savour',
-        'Ein guter Preis beginnt mit einer Rezeptur, die stimmt: feste Mengen, feste Ausbeute und die richtige Portion. Das macht Savour heute, mit [Standardrezepturen](/de/blog/standardrezepturen-gastronomie), die du auf jede Menge hochrechnest, und der [Rezepturverwaltung](/de/rezepturverwaltung). Der [kostenlose Wareneinsatz-Rechner](/de/wareneinsatz-rechner) rechnet ein Gericht nach dem anderen. In Savour kommt ein umfassender Wareneinsatz-Rechner, der aus deinen eigenen Rezepturen rechnet, mit der Preisliste deines Lieferanten und deinem eigenen Rabatt, auch über Grundrezepte: [lies, was kommt](/de/blog/wareneinsatz-rechner).'
+        'Ein guter Preis beginnt mit einer Rezeptur, die stimmt: feste Mengen, feste Ausbeute und die richtige Portion. Das macht Savour heute, mit [Standardrezepturen](/de/blog/standardrezepturen-gastronomie), die du auf jede Menge hochrechnest, und der [Rezepturverwaltung](/de/rezepturverwaltung). Der [kostenlose Wareneinsatz-Rechner](/de/wareneinsatz-rechner) rechnet ein Gericht nach dem anderen. Mit Savour Pro rechnet Savour aus deinen eigenen Rezepturen, auch über Grundrezepte, sofort mit Richtpreisen und danach mit der Preisliste deines Lieferanten und deinem eigenen Rabatt: [Wareneinsatz](/de/wareneinsatz).'
       ],
       [
         'Häufige Fragen',
@@ -318,7 +318,7 @@ export const PRICE_POST_ES = {
       ],
       [
         'Cómo ayuda Savour',
-        'Un buen precio empieza con una receta correcta: cantidades fijas, un rendimiento fijo y la ración adecuada. Eso es lo que hace Savour hoy, con [fichas técnicas](/es/blog/fichas-tecnicas-de-cocina) que escalas a cualquier cantidad. La [calculadora de food cost gratis](/es/calculadora-food-cost) calcula un plato cada vez. Savour tendrá una calculadora de food cost completa que calcula a partir de tus propias recetas, con la lista de precios de tu proveedor y tu propio descuento, también a través de las elaboraciones base: [lee lo que viene](/es/blog/calculadora-food-cost).'
+        'Un buen precio empieza con una receta correcta: cantidades fijas, un rendimiento fijo y la ración adecuada. Eso es lo que hace Savour hoy, con [fichas técnicas](/es/blog/fichas-tecnicas-de-cocina) que escalas a cualquier cantidad. La [calculadora de food cost gratis](/es/calculadora-food-cost) calcula un plato cada vez. Con Savour Pro, Savour calcula a partir de tus propias recetas, también a través de las elaboraciones base, al momento con precios orientativos y luego con la lista de precios de tu proveedor y tu propio descuento: [Escandallo](/es/escandallo).'
       ],
       [
         'Preguntas frecuentes',
@@ -399,7 +399,7 @@ export const PRICE_POST_FR = {
       ],
       [
         'Comment Savour aide',
-        'Un bon prix commence par une recette juste : des quantités fixes, un rendement fixe et la bonne portion. C’est ce que fait Savour aujourd’hui, avec des [fiches techniques](/fr/blog/fiches-techniques-cuisine) que tu adaptes à toute quantité. Le [calculateur de food cost gratuit](/fr/calculateur-food-cost) calcule un plat à la fois. Savour aura un calculateur de food cost complet qui part de tes propres recettes, avec la liste de prix de ton fournisseur et ta propre remise, y compris les préparations de base : [découvre ce qui arrive](/fr/blog/calculateur-food-cost).'
+        'Un bon prix commence par une recette juste : des quantités fixes, un rendement fixe et la bonne portion. C’est ce que fait Savour aujourd’hui, avec des [fiches techniques](/fr/blog/fiches-techniques-cuisine) que tu adaptes à toute quantité. Le [calculateur de food cost gratuit](/fr/calculateur-food-cost) calcule un plat à la fois. Avec Savour Pro, Savour calcule à partir de tes propres recettes, y compris les préparations de base, tout de suite avec des prix indicatifs puis avec la liste de prix de ton fournisseur et ta propre remise : [Food cost](/fr/food-cost).'
       ],
       [
         'Questions fréquentes',

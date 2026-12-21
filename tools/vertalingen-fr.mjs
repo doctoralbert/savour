@@ -1,6 +1,7 @@
 // Franse vertalingen, naast tools/vertalingen.mjs: Nederlandse brontekst → Frans.
 // Nieuwe interfacetekst? Zet hier ook de Franse regel; node tools/build-i18n.mjs meldt wat ontbreekt.
 export const stringsFr = {
+  'met {pct} btw (Savour haalt die eraf)': 'avec {pct} de TVA (Savour la déduit)',
   "In het archief": "Archivé",
   "nog leeg": "encore vide",
   "Mijn lijst": "Ma liste",

@@ -271,7 +271,29 @@ function mepListTile(l, kicker) {
         .map(c => `<span translate="no">${esc(c.name || t('Kaart'))}</span>`)
         .join('') + (more > 1 ? `<span class="mn-tile-more">+ <span class="kp-n">${more}</span></span>` : '')
     : `<span class="mn-tile-more">${esc(t('nog leeg'))}</span>`;
-  return `<li class="mn-tile mep-tile${l.archived ? ' is-archived' : ''}"><button type="button" class="mn-tile-open" onclick="openMepList('${escJs(l.id)}')"><small translate="no">${esc(kicker)}</small><b translate="no">${esc(l.name)}</b><span class="mn-tile-dishes">${lines}</span><small>${esc(mepListMeta(l))}</small></button></li>`;
+  return `<li class="mn-tile mep-tile${l.archived ? ' is-archived' : ''}"><button type="button" class="mn-tile-open" onclick="openMepList('${escJs(l.id)}')"><small translate="no">${esc(kicker)}</small><b translate="no">${esc(l.name)}</b><span class="mn-tile-dishes">${lines}</span><small>${esc(mepListMeta(l))}</small></button>${mepCanManage(l) ? `<button type="button" class="mn-tile-edit" onclick="mepListMoreMenu('${escJs(l.id)}')" aria-label="${esc(t('Meer'))}" title="${esc(t('Meer'))}">${icon('more')}</button>` : ''}</li>`;
+}
+
+// ⋯ op een kaartje in het overzicht: naam, kopie, archiveren (of terugzetten en verwijderen) zonder de lijst te openen.
+async function mepListMoreMenu(id) {
+  const l = mepListById(id);
+  if (!l || !mepCanManage(l)) return;
+  const pick = await askChoice(
+    l.name,
+    [
+      { value: 'rename', label: t('Naam wijzigen'), icon: 'edit' },
+      { value: 'copy', label: t('Kopie maken'), icon: 'plus' },
+      l.archived
+        ? { value: 'restore', label: t('Terugzetten uit archief'), icon: 'undo' }
+        : { value: 'archive', label: t('Archiveren'), icon: 'archive' },
+      l.archived ? { value: 'delete', label: t('Verwijderen'), icon: 'trash', danger: true } : null
+    ].filter(Boolean),
+    { icon: 'more' }
+  );
+  if (pick === 'rename') await renameMepList(id);
+  else if (pick === 'copy') await copyMepList(id);
+  else if (pick === 'archive' || pick === 'restore') await archiveMepList(id, pick === 'archive');
+  else if (pick === 'delete') await deleteMepList(id);
 }
 
 function openMepList(id) {
@@ -394,13 +416,15 @@ async function renameMepList(id) {
   const name = ((await askText(t('Naam van de lijst'), l.name)) || '').trim();
   if (!name || name === l.name) return;
   if (await mepUpdate('mep_lists', id, { name: name.slice(0, 120), updated_at: new Date().toISOString() }))
-    renderMepList();
+    mepOpenId ? renderMepList() : renderMepOverview();
 }
 
 async function archiveMepList(id, archived) {
   if (!(await mepUpdate('mep_lists', id, { archived, updated_at: new Date().toISOString() }))) return;
   toast(archived ? t('Lijst gearchiveerd. Je vindt hem onderaan het overzicht.') : t('Lijst teruggezet'));
-  if (archived) closeMepList();
+  // Vanuit het overzicht (⋯ op een kaartje) blijft het overzicht staan.
+  if (!mepOpenId) renderMepOverview();
+  else if (archived) closeMepList();
   else renderMepList();
 }
 
@@ -1711,7 +1735,7 @@ function mepBandHtml(l, mode, can) {
       : '',
     can ? `<button type="button" onclick="copyMepList('${lid}')">${icon('plus')}${esc(t('Kopie maken'))}</button>` : '',
     can
-      ? `<button type="button" onclick="archiveMepList('${lid}', ${!l.archived})">${icon('folder')}${esc(l.archived ? t('Terugzetten uit archief') : t('Archiveren'))}</button>`
+      ? `<button type="button" onclick="archiveMepList('${lid}', ${!l.archived})">${icon(l.archived ? 'undo' : 'archive')}${esc(l.archived ? t('Terugzetten uit archief') : t('Archiveren'))}</button>`
       : '',
     can && l.archived
       ? `<button type="button" class="danger" onclick="deleteMepList('${lid}')">${icon('trash')}${esc(t('Verwijderen'))}</button>`

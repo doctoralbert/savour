@@ -73,7 +73,7 @@ export const AI_POST = {
       ],
       [
         'Waar we naartoe gaan: inkoop met verpakkingen en prijzen',
-        'De volgende stap is de [foodcost calculator](/blog/foodcost-calculator). Daarvoor moet Savour weten wat je echt betaalt. En dat hangt af van hoe je inkoopt: per doos, per krat of per stuk. Eén ingrediënt kan dus meerdere verpakkingen hebben, elk met een eigen prijs. Savour rekent dat terug naar de prijs per stuk, gram of liter, zodat je recept met de juiste prijs rekent.',
+        'Inmiddels staat de [foodcost](/foodcost) in Savour. Daarvoor moet Savour weten wat je echt betaalt. En dat hangt af van hoe je inkoopt: per doos, per krat of per stuk. Eén ingrediënt kan dus meerdere verpakkingen hebben, elk met een eigen prijs. Savour rekent dat terug naar de prijs per stuk, gram of liter, zodat je recept met de juiste prijs rekent.',
         {
           head: ['Avocado (voorbeeld)', 'Inhoud', 'Prijs', 'Per stuk'],
           rows: [
@@ -85,7 +85,7 @@ export const AI_POST = {
       ],
       [
         'En daar helpt AI weer',
-        'Een prijslijst of factuur overtypen is precies het soort werk waar AI goed in is. Het plan: je laadt de prijslijst van je leverancier in of maakt een foto van een factuur, Savour leest de producten, verpakkingen en prijzen, en jij bevestigt welke bij welk ingrediënt hoort. Verandert een prijs, dan zie je meteen welk gerecht duurder wordt. Ook hier geldt: Savour stelt voor, jij beslist.\n\nDit bouwen we nu, zonder datum. Wat er nog meer op de planning staat, lees je op [Binnenkort in Savour](/binnenkort).',
+        'Een prijslijst of factuur overtypen is precies het soort werk waar AI goed in is. Het plan: je laadt de prijslijst van je leverancier in of maakt een foto van een factuur, Savour leest de producten, verpakkingen en prijzen, en jij bevestigt welke bij welk ingrediënt hoort. Verandert een prijs, dan zie je meteen welk gerecht duurder wordt. Ook hier geldt: Savour stelt voor, jij beslist.\n\nDat staat sinds december 2026 in Savour, met Savour Pro: [Foodcost](/foodcost).',
         { see: ['Waarom AI je recept niet mag verzinnen', '/blog/ai-mag-je-recept-niet-verzinnen', 'Hoe de Savour-lezer en de AI samenwerken, en waarom twijfel zichtbaar blijft.'] }
       ]
     ],
@@ -155,7 +155,7 @@ export const AI_POST = {
       ],
       [
         'Where we are heading: purchasing with packages and prices',
-        'The next step is the [food cost calculator](/en/blog/food-cost-calculator). For that, Savour needs to know what you really pay. And that depends on how you buy: per box, per crate or per piece. So one ingredient can have several packages, each with its own price. Savour works that back to the price per piece, gram or litre, so your recipe calculates with the right price.',
+        'Food cost is now in Savour: [Food cost](/en/food-cost). For that, Savour needs to know what you really pay. And that depends on how you buy: per box, per crate or per piece. So one ingredient can have several packages, each with its own price. Savour works that back to the price per piece, gram or litre, so your recipe calculates with the right price.',
         {
           head: ['Avocado (example)', 'Contents', 'Price', 'Per piece'],
           rows: [
@@ -167,7 +167,7 @@ export const AI_POST = {
       ],
       [
         'And that is where AI helps again',
-        'Retyping a price list or invoice is exactly the kind of work AI is good at. The plan: you load your supplier’s price list or take a photo of an invoice, Savour reads the products, packages and prices, and you confirm which belongs to which ingredient. When a price changes, you immediately see which dish becomes more expensive. Here too: Savour suggests, you decide.\n\nWe are building this now, without a date. What else is planned is on [Coming soon](/en/roadmap).',
+        'Retyping a price list or invoice is exactly the kind of work AI is good at. The plan: you load your supplier’s price list or take a photo of an invoice, Savour reads the products, packages and prices, and you confirm which belongs to which ingredient. When a price changes, you immediately see which dish becomes more expensive. Here too: Savour suggests, you decide.\n\nThat has been in Savour since December 2026, with Savour Pro: [Food cost](/en/food-cost).',
         { see: ['Why AI should never invent your recipe', '/en/blog/ai-should-never-invent-recipes', 'How the Savour reader and the AI work together, and why doubt stays visible.'] }
       ]
     ],
@@ -242,7 +242,7 @@ export const AI_POST_DE = {
       ],
       [
         'Wohin wir wollen: Einkauf mit Verpackungen und Preisen',
-        'Der nächste Schritt ist der [Wareneinsatz-Rechner](/de/blog/wareneinsatz-rechner). Dafür muss Savour wissen, was du wirklich bezahlst. Und das hängt davon ab, wie du einkaufst: pro Karton, pro Kiste oder pro Stück. Eine Zutat kann also mehrere Verpackungen haben, jede mit eigenem Preis. Savour rechnet das auf den Preis pro Stück, Gramm oder Liter um, damit dein Rezept mit dem richtigen Preis rechnet.',
+        'Inzwischen ist der [Wareneinsatz](/de/wareneinsatz) in Savour. Dafür muss Savour wissen, was du wirklich bezahlst. Und das hängt davon ab, wie du einkaufst: pro Karton, pro Kiste oder pro Stück. Eine Zutat kann also mehrere Verpackungen haben, jede mit eigenem Preis. Savour rechnet das auf den Preis pro Stück, Gramm oder Liter um, damit dein Rezept mit dem richtigen Preis rechnet.',
         {
           head: ['Avocado (Beispiel)', 'Inhalt', 'Preis', 'Pro Stück'],
           rows: [
@@ -254,7 +254,7 @@ export const AI_POST_DE = {
       ],
       [
         'Und da hilft wieder die KI',
-        'Eine Preisliste oder Rechnung abtippen ist genau die Arbeit, in der KI gut ist. Der Plan: Du lädst die Preisliste deines Lieferanten hoch oder fotografierst eine Rechnung, Savour liest Produkte, Verpackungen und Preise, und du bestätigst, was zu welcher Zutat gehört. Ändert sich ein Preis, siehst du sofort, welches Gericht teurer wird. Auch hier gilt: Savour schlägt vor, du entscheidest.\n\nDas bauen wir jetzt, ohne Datum. Was sonst noch geplant ist, liest du unter [Demnächst in Savour](/de/demnaechst).',
+        'Eine Preisliste oder Rechnung abtippen ist genau die Arbeit, in der KI gut ist. Der Plan: Du lädst die Preisliste deines Lieferanten hoch oder fotografierst eine Rechnung, Savour liest Produkte, Verpackungen und Preise, und du bestätigst, was zu welcher Zutat gehört. Ändert sich ein Preis, siehst du sofort, welches Gericht teurer wird. Auch hier gilt: Savour schlägt vor, du entscheidest.\n\nDas ist seit Dezember 2026 in Savour, mit Savour Pro: [Wareneinsatz](/de/wareneinsatz).',
         { see: ['Warum KI dein Rezept nicht erfinden darf', '/de/blog/ki-darf-rezepte-nicht-erfinden', 'Wie der Savour-Leser und die KI zusammenarbeiten und warum Zweifel sichtbar bleibt.'] }
       ]
     ],
@@ -327,7 +327,7 @@ export const AI_POST_ES = {
       ],
       [
         'Hacia dónde vamos: compras con formatos y precios',
-        'El siguiente paso es la [calculadora de food cost](/es/blog/calculadora-food-cost). Para eso Savour necesita saber lo que pagas de verdad. Y eso depende de cómo compras: por caja, por cajón o por unidad. Un ingrediente puede tener varios formatos, cada uno con su precio. Savour lo convierte en precio por unidad, gramo o litro, para que tu receta calcule con el precio correcto.',
+        'El [escandallo](/es/escandallo) ya está en Savour. Para eso Savour necesita saber lo que pagas de verdad. Y eso depende de cómo compras: por caja, por cajón o por unidad. Un ingrediente puede tener varios formatos, cada uno con su precio. Savour lo convierte en precio por unidad, gramo o litro, para que tu receta calcule con el precio correcto.',
         {
           head: ['Aguacate (ejemplo)', 'Contenido', 'Precio', 'Por unidad'],
           rows: [
@@ -339,7 +339,7 @@ export const AI_POST_ES = {
       ],
       [
         'Y ahí vuelve a ayudar la IA',
-        'Pasar a limpio una lista de precios o una factura es justo el tipo de trabajo en el que la IA es buena. El plan: cargas la lista de precios de tu proveedor o haces una foto de una factura, Savour lee los productos, formatos y precios, y tú confirmas cuál corresponde a cada ingrediente. Si cambia un precio, ves enseguida qué plato sale más caro. También aquí: Savour propone, tú decides.\n\nLo estamos construyendo ahora, sin fecha. Lo que hay previsto está en [Próximamente en Savour](/es/proximamente).',
+        'Pasar a limpio una lista de precios o una factura es justo el tipo de trabajo en el que la IA es buena. El plan: cargas la lista de precios de tu proveedor o haces una foto de una factura, Savour lee los productos, formatos y precios, y tú confirmas cuál corresponde a cada ingrediente. Si cambia un precio, ves enseguida qué plato sale más caro. También aquí: Savour propone, tú decides.\n\nEso está en Savour desde diciembre de 2026, con Savour Pro: [Escandallo](/es/escandallo).',
         { see: ['Por qué la IA no debe inventar tu receta', '/es/blog/la-ia-no-debe-inventar-recetas', 'Cómo trabajan juntos el lector de Savour y la IA, y por qué las dudas siguen visibles.'] }
       ]
     ],
@@ -412,7 +412,7 @@ export const AI_POST_FR = {
       ],
       [
         'Où nous allons : les achats avec conditionnements et prix',
-        'L’étape suivante est le [calculateur de food cost](/fr/blog/calculateur-food-cost). Pour cela, Savour doit savoir ce que tu paies vraiment. Et cela dépend de ta façon d’acheter : au carton, à la caisse ou à la pièce. Un ingrédient peut donc avoir plusieurs conditionnements, chacun avec son prix. Savour ramène tout au prix par pièce, gramme ou litre, pour que ta recette calcule avec le bon prix.',
+        'Le [food cost](/fr/food-cost) est maintenant dans Savour. Pour cela, Savour doit savoir ce que tu paies vraiment. Et cela dépend de ta façon d’acheter : au carton, à la caisse ou à la pièce. Un ingrédient peut donc avoir plusieurs conditionnements, chacun avec son prix. Savour ramène tout au prix par pièce, gramme ou litre, pour que ta recette calcule avec le bon prix.',
         {
           head: ['Avocat (exemple)', 'Contenu', 'Prix', 'Par pièce'],
           rows: [
@@ -424,7 +424,7 @@ export const AI_POST_FR = {
       ],
       [
         'Et là, l’IA aide à nouveau',
-        'Recopier un tarif ou une facture, c’est exactement le travail où l’IA est bonne. Le plan : tu charges le tarif de ton fournisseur ou tu photographies une facture, Savour lit les produits, conditionnements et prix, et tu confirmes lequel va avec quel ingrédient. Si un prix change, tu vois tout de suite quel plat coûte plus cher. Ici aussi : Savour propose, tu décides.\n\nNous le construisons maintenant, sans date. Ce qui est prévu se trouve sur [Bientôt dans Savour](/fr/bientot).',
+        'Recopier un tarif ou une facture, c’est exactement le travail où l’IA est bonne. Le plan : tu charges le tarif de ton fournisseur ou tu photographies une facture, Savour lit les produits, conditionnements et prix, et tu confirmes lequel va avec quel ingrédient. Si un prix change, tu vois tout de suite quel plat coûte plus cher. Ici aussi : Savour propose, tu décides.\n\nC’est dans Savour depuis décembre 2026, avec Savour Pro : [Food cost](/fr/food-cost).',
         { see: ['Pourquoi l’IA ne doit pas inventer ta recette', '/fr/blog/ia-ne-doit-pas-inventer-recettes', 'Comment le lecteur Savour et l’IA travaillent ensemble, et pourquoi le doute reste visible.'] }
       ]
     ],
