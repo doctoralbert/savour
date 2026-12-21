@@ -470,6 +470,9 @@ eiwit, eiwitten = 4.3 s0.14
 magere melkpoeder, melkpoeder = 11.5
 
 # Voorraad
+wit brood, witbrood, casino wit, casinobrood = 2.9
+visfond, visbouillon, fumet, fumet de poisson = 6.7 l
+kalfsfond = 18.3 l
 bloem, tarwebloem, patisseriebloem, patentbloem = 1.5
 zelfrijzend bakmeel = 1.5
 semola, griesmeel = 4
@@ -646,7 +649,7 @@ havermelk = 2.3 l d1.03
 amandelmelk = 3 l d1
 frambozenpuree, framboos puree = 14
 aardbeienpuree, aardbei puree = 8.7
-passievruchtpuree, passievrucht puree = 11
+passievruchtpuree, passievrucht puree, passievruchtjus, passievruchtsap = 11
 perenpuree, peer puree = 8.4
 citroenpuree, citroen puree = 8.3
 kersenpuree, kersen puree = 15.5
