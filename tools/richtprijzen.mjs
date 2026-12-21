@@ -1,6 +1,7 @@
 // Savour-richtprijzen: een afgeronde inkoopprijs (zonder btw) voor gewone producten, voor koks die zelf nog geen prijs
 // hebben ingevuld. Gebaseerd op horecaprijzen van december 2026, zonder leverancier. Met de hand samengesteld; nooit
 // automatisch uit de prijzen van een gebruiker. Draaien: node tools/richtprijzen.mjs → supabase/2026-12-20-richtprijzen.sql
+// en js/data/richtprijzen.json (voor de demo).
 //
 // Een regel: namen (de eerste is de hoofdnaam) = prijs per kg, daarna eventueel:
 //   l      de prijs is per liter (met d: de dichtheid, dan werkt de regel ook in gram)
@@ -713,6 +714,11 @@ if (process.argv[1]?.endsWith('richtprijzen.mjs')) {
   const sql = fs.readFileSync(file, 'utf8');
   const next = sql.replace(/(-- \[begin lijst\]\r?\n)[\s\S]*?(-- \[einde lijst\])/, (_, a, b) => a + values + '\n' + b);
   fs.writeFileSync(file, next);
+  // Dezelfde lijst voor de demo (zonder database): [sleutel, eenheid, prijs per eenheid].
+  fs.writeFileSync(
+    new URL('../js/data/richtprijzen.json', import.meta.url),
+    JSON.stringify(rows.map(r => [r.key, r.unit, r.v])) + '\n'
+  );
   console.log(
     `${new Set(rows.map(r => r.key)).size} namen, ${rows.length} prijzen → supabase/2026-12-20-richtprijzen.sql`
   );

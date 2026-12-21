@@ -34,6 +34,9 @@ const FC_SEASONING_WORDS = new Set(
     ' '
   )
 );
+const FC_PEPPERCORNS =
+  /^(?:(?:zwarte |witte |hele )?peperkorrels?|(?:black |white |whole )?peppercorns?|pfefferkörner|granos? de pimienta|grains? de poivre)$/;
+
 function fcIsSeasoning(line) {
   const words = String(line || '')
     .toLocaleLowerCase('nl-NL')
@@ -175,6 +178,14 @@ function fcLineCost(r, line, world, seen) {
       return { ...base, status: 'vast', cost: Number(world.seasoning), steps: { seasoning: true } };
     return { ...base, status: 'geen-hoeveelheid' };
   }
+  // "5 peperkorrels": een paar korrels weegt niets wat je kunt wegen; ze tellen als zout en peper.
+  if (
+    amount.kind === 'stuk' &&
+    world.seasoning != null &&
+    Number(world.seasoning) >= 0 &&
+    FC_PEPPERCORNS.test(ingredientNameOf(line).toLocaleLowerCase('nl-NL').replace(/,.*$/, '').trim())
+  )
+    return { ...base, status: 'vast', cost: Number(world.seasoning), steps: { seasoning: true } };
   const cp = world.costProductFor(key, line);
   const water = ingredientNameOf(line).toLocaleLowerCase('nl-NL').replace(/,.*$/, '').trim();
   if (!cp && FC_TAP_WATER.test(water)) return { ...base, status: 'vast', steps: { amount, water: true } };
@@ -334,7 +345,9 @@ function fcMenuEngineering(items) {
 // Gangbare gewichten. Savour rekent ermee zolang de kok zelf geen gewicht invulde, en zet dat altijd zichtbaar bij de
 // regel (steps.weightHint); een eigen gewicht wint. Bron: USDA FoodData Central (SR Legacy), eetbaar deel,
 // middelgroot; 1 liter uit het gewicht van 1 cup (236,6 ml), afgerond. Gelezen 20-12-2026. Gelatine (blaadje goud) en
-// vanille (110 tot 150 stokjes per 453,6 g) komen van fabrikanten en verkopers: usda: false.
+// vanille (110 tot 150 stokjes per 453,6 g) komen van fabrikanten en verkopers: usda: false. Laurier: 6 blaadjes is
+// ongeveer 1 gram (Nederlandse kruidenverkopers), usda: false. Venkel 1 knol 234 g, gember 1 tl geraspt 2 g en peper
+// 1 tl gemalen 2,3 g (ook voor gekneusde korrels): USDA.
 // Alleen aanvullen met een bron erbij. [naam van het product, { stuk: g, density: kg per liter, teen/blad/...: g }]
 // Niet erin: passievrucht. USDA geeft alleen het vruchtvlees (18 g), terwijl je de hele vrucht per kilo koopt.
 const FC_WEIGHT_HINTS = [
@@ -358,10 +371,29 @@ const FC_WEIGHT_HINTS = [
     /^(?:vanille ?(?:stok(?:jes?|ken)?|peul(?:en|tjes?)?)|vanilla (?:pods?|beans?)|vanilleschoten?|vainas? de vainilla|gousses? de vanille)$/,
     { stuk: 3.5, usda: false }
   ],
+  // "1 gousse de vanille": Savour leest gousse als het woord voor een teen.
+  [/^(?:vanille|vanilla|vainilla)$/, { stuk: 3.5, teen: 3.5, usda: false }],
   [/^(?:bleekselderij|bleekselderie|celery|staudensellerie|apio|céleri(?: branche)?)$/, { stengel: 40 }],
+  [/^(?:celery (?:sticks?|stalks?)|(?:tallos? de )?apio|branches? de céleri)$/, { stuk: 40, stengel: 40 }],
   [
     /^(?:bosui(?:en|tjes?)?|lente-?ui(?:en|tjes?)?|spring onions?|scallions?|frühlingszwiebeln?|cebolletas?|oignons? nouveaux?|cébettes?)$/,
     { stuk: 15, stengel: 15 }
+  ],
+  [
+    /^(?:venkel|venkelknol|fennel(?: bulbs?)?|fenchel(?:knolle)?|(?:bulbos? de )?hinojos?|(?:bulbes? de )?fenouils?)$/,
+    { stuk: 234 }
+  ],
+  [
+    /^(?:(?:verse |geraspte )?gember|(?:fresh |grated )?ginger|(?:frischer |geriebener )?ingwer|jengibre(?: fresco| rallado)?|gingembre(?: frais| râpé)?)$/,
+    { density: 0.41 }
+  ],
+  [
+    /^(?:(?:gekneusde |gemalen |zwarte )?peper(?:korrels?)?|(?:crushed |ground |black )?pepper(?:corns?)?|(?:zerstoßene |gemahlener |schwarzer )?pfeffer(?:körner)?|pimienta(?: negra| en grano machacada| molida)?|poivre(?: noir| concassé| moulu)?)$/,
+    { density: 0.47 }
+  ],
+  [
+    /^(?:laurier(?:blad|blaadjes?|bladeren)?|bay leaf|bay leaves|lorbeer(?:blatt|blätter)?|laurel|hojas? de laurel|laurier)$/,
+    { blad: 0.17, stuk: 0.17, usda: false }
   ],
   [/^(?:filodeeg|filo|filo pastry|phyllo(?: dough)?|filoteig|pasta filo|pâte filo)$/, { blad: 19 }],
   [/^(?:(?:verse )?dille|(?:fresh )?dill|(?:frischer )?dill|eneldo(?: fresco)?|aneth(?: frais)?)$/, { tak: 0.2 }],
@@ -409,7 +441,7 @@ const FC_WEIGHT_WORDS = [
     'blad',
     /^(?:blad(?:en|jes?)?|blaadjes?|vel(?:len|letjes?)?|leaf|leaves|sheets?|blatt|blätter|hojas?|láminas?|feuilles?)$/
   ],
-  ['stengel', /^(?:stengel(?:s|tjes?)?|steel(?:tjes?)?|stelen|stalks?|stangen?|tallos?|branches?|tiges?)$/],
+  ['stengel', /^(?:stengel(?:s|tjes?)?|steel(?:tjes?)?|stelen|stalks?|sticks?|stangen?|tallos?|branches?|tiges?)$/],
   ['tak', /^(?:tak(?:ken|jes?)?|sprigs?|zweige?|ramitas?|ramas?|brins?)$/],
   ['snuf', /^(?:snuf(?:jes?)?|pinch(?:es)?|prisen?|pizcas?|pincées?)$/]
 ];

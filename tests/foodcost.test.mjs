@@ -250,6 +250,10 @@ check('gangbaar gewicht teen', run(`fcWeightHint('Knoflook', 'teentjes')`)?.valu
 check('gangbaar gewicht gelatine', run(`fcWeightHint('Gelatine', 'blaadjes')`)?.value === 2);
 check('gangbaar gewicht filodeeg', run(`fcWeightHint('Filodeeg', 'vellen')`)?.value === 19);
 check('geen gewicht voor passievrucht', run(`fcWeightHint('Passievrucht', 'stuk')`) === null);
+check('gangbaar gewicht venkelknol', run(`fcWeightHint('Venkelknol', 'stuk')`)?.value === 234);
+check('gangbaar gewicht laurierblad', run(`fcWeightHint('Laurier', 'blaadjes')`)?.value === 0.17);
+check('peperkorrels geteld', run(`FC_PEPPERCORNS.test('peperkorrels')`) === true);
+check('gemalen peper is geen korrel', run(`FC_PEPPERCORNS.test('peper')`) === false);
 // Zonder eigen gewicht rekent Savour met het gangbare gewicht, altijd zichtbaar (weightHint); een eigen gewicht wint.
 const hinted = (l, cp) =>
   run(
