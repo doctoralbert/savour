@@ -29,6 +29,7 @@ export const stringsFr = {
   'Kostprijs en foodcost': 'Coût de revient et ratio matière',
   'De kostprijs is wat de ingrediënten van een gerecht kosten, in euro. De foodcost is dat bedrag als percentage van je verkoopprijs zonder btw.': 'Le coût de revient est ce que coûtent les ingrédients d’un plat, en euros. Le ratio matière est ce montant en pourcentage de ton prix de vente hors TVA.',
   Teams: 'Équipes',
+  Functies: 'Fonctions',
   "Zo werkt de kostprijs": "Comment fonctionne le coût matière",
   "Wat je hier doet": "Ce que tu fais ici",
   "Je ziet wat een recept of gerecht kost, wat je ervoor moet vragen en wat je eraan overhoudt. Alle bedragen zijn zonder btw. Jouw prijzen ziet alleen jij, ook in een keukenteam.": "Tu vois ce que coûte une recette ou un plat, combien le vendre et ce qu’il te rapporte. Tous les montants sont hors TVA. Toi seul vois tes prix, même dans une équipe de cuisine.",

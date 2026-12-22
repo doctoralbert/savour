@@ -17,6 +17,7 @@ window.SAVOUR_I18N.fr = {
     "Schrijf je componenten zoals op de mep-lijst, bijvoorbeeld “knol gestoofd”. Klik op een onbekende naam en kies wat het is (Knolselderij): Savour onthoudt het voor al je recepten en gerechten.": "Écris tes éléments comme sur la liste de mise en place, par exemple « céleri braisé ». Clique sur un nom inconnu et choisis ce que c’est (Céleri-rave) : Savour s’en souvient pour toutes tes recettes et tous tes plats.",
     "Savour kijkt elke gedeelde prijs eerst na en gebruikt hem alleen samen met die van minstens 4 andere keukens, als mediaan. Je naam, leveranciers en losse prijzen worden nooit getoond. Zet je dit uit, dan telt je volgende berekening niet meer mee.": "Savour vérifie d’abord chaque prix partagé et ne l’utilise qu’avec ceux d’au moins 4 autres cuisines, en médiane. Ton nom, tes fournisseurs et les prix individuels ne sont jamais affichés. Si tu désactives ceci, ton prochain calcul ne compte plus.",
     "Teams": "Équipes",
+    "Functies": "Fonctions",
     "Hier staan ook je mappen: orden recepten per partie, menu of seizoen. Een recept kan in meer mappen staan.": "Tes dossiers se trouvent aussi ici : classe les recettes par partie, menu ou saison. Une recette peut être dans plusieurs dossiers.",
     "Onder deze knop staan je mep-lijsten, menu’s, de kostprijs van je gerechten en de allergenen.": "Sous ce bouton : tes listes MEP, tes menus, le coût de tes plats et les allergènes.",
     "Wat een gerecht kost en wat je eraan overhoudt.": "Ce que coûte un plat et ce qu’il te reste.",

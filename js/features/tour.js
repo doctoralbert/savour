@@ -52,7 +52,7 @@ const TOURS = {
       },
       {
         el: ['#appNav > [data-nav-group="menus"] > .app-nav-btn', '.mobile-bottom-nav [data-nav="more"]'],
-        title: 'Meer',
+        title: 'Functies',
         text: 'Onder deze knop staan je mep-lijsten, menu’s, de kostprijs van je gerechten en de allergenen.'
       },
       {

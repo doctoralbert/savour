@@ -102,9 +102,10 @@ function costName() {
   return currentLanguage === 'nl' ? 'Kostprijs' : t('Foodcost');
 }
 
-// Meer (2026-12-22, eerder "Menu's"): wat niet elke dag nodig is. De receptenbibliotheek en de Savour-lezer zijn de
-// kern en krijgen de aandacht; menu's, kostprijs en allergenen mogen een klik verder staan. Mep-lijsten bovenaan,
-// want die gebruik je in de keuken het vaakst. floor: werkvloer, dan is het één knop naar de mep-lijsten.
+// Functies (2026-12-22, eerder "Menu's"; zelfde naam als op de website): wat niet elke dag nodig is. De
+// receptenbibliotheek en de Savour-lezer zijn de kern en krijgen de aandacht; menu's, kostprijs en allergenen mogen
+// een klik verder staan. Mep-lijsten bovenaan, want die gebruik je in de keuken het vaakst.
+// floor: werkvloer, dan is het één knop naar de mep-lijsten.
 function appMenuWork(active, item, floor = false) {
   if (floor)
     return [
@@ -120,7 +121,7 @@ function appMenuWork(active, item, floor = false) {
   return [
     {
       id: 'menus',
-      title: t('Meer'),
+      title: t('Functies'),
       on: ['menus', 'foodcost', 'mep', 'products'].includes(active),
       items: [
         item("appMenuGo('mep')", t('Mep-lijsten'), t('Wat er vandaag klaar moet staan.'), active === 'mep', 'list'),
@@ -271,7 +272,7 @@ function renderAppMenu() {
   const data = appMenuData();
   const work = data.find(g => g.id === 'menus' && !g.direct);
   const workHtml = work
-    ? `<div class="app-mm-group is-direct"><ul>${work.items.map(lineHtml).join('')}</ul></div>`
+    ? `<div class="app-mm-group is-direct"><p class="app-mm-title">${esc(work.title)}</p><ul>${work.items.map(lineHtml).join('')}</ul></div>`
     : '';
   const groups = data
     .filter(g => g !== work)
