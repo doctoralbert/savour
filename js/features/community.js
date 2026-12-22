@@ -18,7 +18,6 @@ async function refreshCommunityUnread() {
   communityUnread = n;
   renderAppNav();
   if (document.body.classList.contains('mobile-menu-open')) renderAppMenu();
-  $('mobileMenuBtn')?.toggleAttribute('data-badge', n > 0);
 }
 
 function communityIsAdmin() {

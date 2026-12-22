@@ -35,7 +35,7 @@ function menusDishesOf(menuId) {
 function menusListHtml() {
   const edit = costCanEdit();
   const menus = costData.menus.filter(m => !m.archived);
-  const head = `<div class="section-head photo-band"><div><h2 class="has-help">${esc(t('Menu’s'))}<button type="button" class="help-btn" onclick="openHelp('menus')" aria-label="${esc(t('Uitleg'))}" title="${esc(t('Uitleg'))}">i</button></h2><p class="muted">${esc(t('Je gangenmenu’s en je kaart, per gerecht uitgewerkt. Daaruit maak je je mep-lijsten en je foodcost.'))}</p></div>${edit && menus.length ? `<button type="button" class="btn gold" onclick="menusNewMenu()">${icon('plus')}<span>${esc(t('Menu maken'))}</span></button>` : ''}</div>`;
+  const head = `<div class="section-head photo-band"><div><h2 class="has-help">${esc(t('Menu’s'))}<button type="button" class="help-btn" onclick="openHelp('menus')" aria-label="${esc(t('Uitleg'))}" title="${esc(t('Uitleg'))}">i</button></h2><p class="muted">${esc(t('Je gangenmenu’s en je kaart, per gerecht uitgewerkt. Daaruit maak je je mep-lijsten en je kostprijs.'))}</p></div>${edit && menus.length ? `<button type="button" class="btn gold" onclick="menusNewMenu()">${icon('plus')}<span>${esc(t('Menu maken'))}</span></button>` : ''}</div>`;
   // Archief: gearchiveerde menu's blijven bewaard en zijn hier terug te zetten (Menu aanpassen → Terugzetten).
   const old = costData.menus.filter(m => m.archived);
   const archive = old.length
@@ -764,7 +764,7 @@ async function menusRemoveDish(itemId) {
   const d = it ? costDish(it.dish_id) : null;
   if (
     !(await askConfirm(
-      `${d?.name || ''}\n\n${t('Dit gerecht uit dit menu halen? Het gerecht zelf blijft bestaan, ook in Foodcost.')}`,
+      `${d?.name || ''}\n\n${t('Dit gerecht uit dit menu halen? Het gerecht zelf blijft bestaan, ook bij Kostprijs.')}`,
       { confirmLabel: t('Uit menu halen') }
     ))
   )

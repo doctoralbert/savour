@@ -15,8 +15,23 @@ export const strings = [
   ["Kies wat dit is", "Choose what this is", "Wähle, was das ist", "Elige qué es"],
   ["Schrijf je componenten zoals op de mep-lijst, bijvoorbeeld “knol gestoofd”. Klik op een onbekende naam en kies wat het is (Knolselderij): Savour onthoudt het voor al je recepten en gerechten.", "Write your components as on the prep list, for example “braised celeriac”. Click an unknown name and choose what it is (Celeriac): Savour remembers it for all your recipes and dishes.", "Schreib deine Komponenten wie auf der Mise-en-place-Liste, zum Beispiel „Knolle geschmort“. Klicke auf einen unbekannten Namen und wähle, was es ist (Knollensellerie): Savour merkt es sich für alle deine Rezepte und Gerichte.", "Escribe tus componentes como en la lista de mise en place, por ejemplo “apionabo guisado”. Haz clic en un nombre desconocido y elige qué es (Apionabo): Savour lo recuerda para todas tus recetas y platos."],
   ["Savour kijkt elke gedeelde prijs eerst na en gebruikt hem alleen samen met die van minstens 4 andere keukens, als mediaan. Je naam, leveranciers en losse prijzen worden nooit getoond. Zet je dit uit, dan telt je volgende berekening niet meer mee.", "Savour checks every shared price first and only uses it together with those of at least 4 other kitchens, as a median. Your name, suppliers and individual prices are never shown. Turn this off and your next calculation no longer counts.", "Savour prüft jeden geteilten Preis zuerst und nutzt ihn nur zusammen mit denen von mindestens 4 anderen Küchen, als Median. Dein Name, deine Lieferanten und einzelne Preise werden nie gezeigt. Schaltest du das aus, zählt deine nächste Berechnung nicht mehr mit.", "Savour revisa primero cada precio compartido y solo lo usa junto con los de al menos otras 4 cocinas, como mediana. Tu nombre, tus proveedores y los precios sueltos nunca se muestran. Si lo desactivas, tu próximo cálculo ya no cuenta."],
+  // ---- Savour-lezer voorop, Meer en Kostprijs (2026-12-22) ----
+  ['Teams', 'Teams', 'Teams', 'Equipos'],
+  ['Hier staan ook je mappen: orden recepten per partie, menu of seizoen. Een recept kan in meer mappen staan.', 'Your folders are here too: organise recipes by section, menu or season. A recipe can be in several folders.', 'Hier findest du auch deine Ordner: Ordne Rezepte nach Posten, Menü oder Saison. Ein Rezept kann in mehreren Ordnern liegen.', 'Aquí también están tus carpetas: ordena las recetas por partida, menú o temporada. Una receta puede estar en varias carpetas.'],
+  ['Onder deze knop staan je mep-lijsten, menu’s, de kostprijs van je gerechten en de allergenen.', 'Under this button you find your prep lists, menus, the food cost of your dishes and the allergens.', 'Unter diesem Knopf findest du deine MEP-Listen, Menüs, den Wareneinsatz deiner Gerichte und die Allergene.', 'En este botón están tus listas MEP, los menús, el escandallo de tus platos y los alérgenos.'],
+  ['Wat een gerecht kost en wat je eraan overhoudt.', 'What a dish costs and what you keep.', 'Was ein Gericht kostet und was dir bleibt.', 'Lo que cuesta un plato y lo que te queda.'],
+  ['De Savour-lezer', 'The Savour reader', 'Der Savour-Leser', 'El lector de Savour'],
+  ['Kies bestanden, plak tekst of maak een foto (Pro). Een webpagina, een hele map of een andere recepten-app kan ook. Liever zelf typen? Die knop staat eronder.', 'Choose files, paste text or take a photo (Pro). A web page, a whole folder or another recipe app works too. Prefer to type it yourself? That button is below.', 'Wähle Dateien, füge Text ein oder mach ein Foto (Pro). Eine Webseite, ein ganzer Ordner oder eine andere Rezept-App geht auch. Lieber selbst tippen? Der Knopf dafür steht darunter.', 'Elige archivos, pega texto o haz una foto (Pro). También sirve una página web, una carpeta entera u otra app de recetas. ¿Prefieres escribirla tú? Ese botón está debajo.'],
+  ['Geef Savour je recepten uit Word, PDF, Excel of een foto, ook honderden tegelijk. De lezer zet ingrediënten en bereiding op de goede plek. Je kijkt alles na voordat het wordt opgeslagen.', 'Give Savour your recipes from Word, PDF, Excel or a photo, even hundreds at once. The reader puts ingredients and method in the right place. You check everything before it is saved.', 'Gib Savour deine Rezepte aus Word, PDF, Excel oder einem Foto, auch Hunderte auf einmal. Der Leser setzt Zutaten und Zubereitung an die richtige Stelle. Du prüfst alles, bevor es gespeichert wird.', 'Dale a Savour tus recetas de Word, PDF, Excel o una foto, incluso cientos a la vez. El lector pone los ingredientes y la preparación en su sitio. Tú lo revisas todo antes de guardarlo.'],
+  ['Bestanden kiezen', 'Choose files', 'Dateien wählen', 'Elegir archivos'],
+  ['Tekst plakken', 'Paste text', 'Text einfügen', 'Pegar texto'],
+  ['Webpagina, hele map of andere recepten-app', 'Web page, whole folder or another recipe app', 'Webseite, ganzer Ordner oder andere Rezept-App', 'Página web, carpeta entera u otra app de recetas'],
+  ['Zelf een recept typen', 'Type a recipe yourself', 'Ein Rezept selbst tippen', 'Escribir una receta'],
+  ['Begin met een leeg recept.', 'Start with an empty recipe.', 'Beginne mit einem leeren Rezept.', 'Empieza con una receta vacía.'],
+  ['Kostprijs en foodcost', 'Cost price and food cost', 'Warenkosten und Wareneinsatzquote', 'Coste y porcentaje de coste'],
+  ['De kostprijs is wat de ingrediënten van een gerecht kosten, in euro. De foodcost is dat bedrag als percentage van je verkoopprijs zonder btw.', 'The cost price is what the ingredients of a dish cost, in euros. Food cost is that amount as a percentage of your selling price excluding VAT.', 'Die Warenkosten sind, was die Zutaten eines Gerichts kosten, in Euro. Die Wareneinsatzquote ist dieser Betrag als Prozentsatz deines Verkaufspreises ohne MwSt.', 'El coste es lo que cuestan los ingredientes de un plato, en euros. El porcentaje de coste es ese importe respecto a tu precio de venta sin IVA.'],
   // ---- Uitleg foodcost en menu's (2026-12-20) ----
-  ["Zo werkt foodcost", "How food cost works", "So funktioniert der Wareneinsatz", "Así funciona el escandallo"],
+  ["Zo werkt de kostprijs", "How food cost works", "So funktioniert der Wareneinsatz", "Así funciona el escandallo"],
   ["Wat je hier doet", "What you do here", "Was du hier machst", "Qué haces aquí"],
   ["Je ziet wat een recept of gerecht kost, wat je ervoor moet vragen en wat je eraan overhoudt. Alle bedragen zijn zonder btw. Jouw prijzen ziet alleen jij, ook in een keukenteam.", "You see what a recipe or dish costs, what to charge for it and what you keep. All amounts exclude VAT. Only you see your prices, also in a kitchen team.", "Du siehst, was ein Rezept oder Gericht kostet, was du dafür verlangen solltest und was dir bleibt. Alle Beträge ohne MwSt. Deine Preise siehst nur du, auch in einem Küchenteam.", "Ves lo que cuesta una receta o un plato, cuánto cobrar y cuánto te queda. Todos los importes son sin IVA. Solo tú ves tus precios, también en un equipo de cocina."],
   ["Hier begin je: drie stappen naar je eerste kostprijs en een lijst met wat nog ontbreekt, elk met een knop om het meteen in te vullen.", "Start here: three steps to your first cost price and a list of what is still missing, each with a button to fill it in right away.", "Hier fängst du an: drei Schritte zu deinem ersten Wareneinsatz und eine Liste mit allem, was noch fehlt, jeweils mit einem Knopf zum sofortigen Ausfüllen.", "Empieza aquí: tres pasos hacia tu primer coste y una lista de lo que aún falta, cada cosa con un botón para rellenarla enseguida."],
@@ -455,7 +470,7 @@ export const strings = [
   ],
   ['bijv. 24,50', 'e.g. 24.50', 'z. B. 24,50', 'p. ej. 24,50'],
   [
-    'Je gangenmenu’s en je kaart, per gerecht uitgewerkt. Daaruit maak je je mep-lijsten en je foodcost.',
+    'Je gangenmenu’s en je kaart, per gerecht uitgewerkt. Daaruit maak je je mep-lijsten en je kostprijs.',
     'Your set menus and your à la carte menu, worked out dish by dish. They give you your prep lists and your food cost.',
     'Deine Gängemenüs und deine Karte, Gericht für Gericht ausgearbeitet. Daraus machst du deine MEP-Listen und deinen Wareneinsatz.',
     'Tus menús por pases y tu carta, plato a plato. De ahí salen tus listas de mise en place y tu food cost.'
@@ -683,7 +698,7 @@ export const strings = [
   ['Voeg je eerste gerecht toe.', 'Add your first dish.', 'Füge dein erstes Gericht hinzu.', 'Añade tu primer plato.'],
   ['Nieuw gerecht', 'New dish', 'Neues Gericht', 'Nuevo plato'],
   [
-    'Dit gerecht uit dit menu halen? Het gerecht zelf blijft bestaan, ook in Foodcost.',
+    'Dit gerecht uit dit menu halen? Het gerecht zelf blijft bestaan, ook bij Kostprijs.',
     'Remove this dish from this menu? The dish itself stays, also in Food cost.',
     'Dieses Gericht aus diesem Menü nehmen? Das Gericht selbst bleibt bestehen, auch im Wareneinsatz.',
     '¿Quitar este plato de este menú? El plato sigue existiendo, también en Food cost.'
@@ -2374,7 +2389,7 @@ export const strings = [
     'Der Kalkulator ist bereit, aber die Datenbank ist noch nicht aktualisiert. Versuch es später noch einmal.',
     'La calculadora está lista, pero la base de datos aún no se ha actualizado. Inténtalo más tarde.'
   ],
-  ['Foodcost per gerecht', 'Food cost per dish', 'Wareneinsatz pro Gericht', 'Escandallo por plato'],
+  ['Kostprijs per gerecht', 'Food cost per dish', 'Wareneinsatz pro Gericht', 'Escandallo por plato'],
   [
     'Savour rekent de kostprijs van je gerechten uit met de recepten die er al staan: per portie, door basisrecepten heen, met je eigen inkoopprijzen en korting. Een ontbrekende prijs telt nooit als € 0. Alleen jij ziet je prijzen.',
     'Savour works out the cost of your dishes from the recipes already there: per portion, through base recipes, with your own purchase prices and discount. A missing price never counts as € 0. Only you see your prices.',

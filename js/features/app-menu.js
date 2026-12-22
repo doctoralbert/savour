@@ -1,5 +1,5 @@
 // Menu van de app, op de telefoon en op de computer (2026-11-08). Eén bron (appMenuData) voor twee weergaven:
-// - telefoon: menuknop rechtsboven, over het hele scherm met SAVOUR en een kruisje (toggleMobileMenu);
+// - telefoon: Meer in de balk onderin, over het hele scherm met SAVOUR en een kruisje (toggleMobileMenu);
 // - computer (testversie): bovenbalk zoals op de website, met per groep een menukaart over de volle breedte
 //   (toggleAppNav). De initiaal rechtsboven opent Mijn Savour.
 
@@ -66,7 +66,6 @@ function appMenuData() {
         ]
       }
     },
-    ...appMenuWork(active, item),
     {
       id: 'teams',
       title: t('Keukenteams'),
@@ -76,6 +75,7 @@ function appMenuData() {
         item('newSharedMap()', t('Keukenteam maken'), '', false, 'userPlus')
       ]
     },
+    ...appMenuWork(active, item),
     {
       id: 'mine',
       title: t('Mijn Savour'),
@@ -96,9 +96,15 @@ function appMenuData() {
   ];
 }
 
-// Menu's (2026-12-20): alles rond het menu onder één knop, zodat de balk rustig blijft: de menu's zelf
-// (js/features/menus.js, voorlopig alleen waar de volledige foodcost aan staat), foodcost en mep-lijsten.
-// floor: werkvloer, dan is het één knop naar de mep-lijsten.
+// De naam van het onderdeel: in het Nederlands Kostprijs (2026-12-22), in de andere talen de gangbare vakterm.
+// "Foodcost" blijft in de app alleen het percentage (inkoop ten opzichte van de verkoopprijs).
+function costName() {
+  return currentLanguage === 'nl' ? 'Kostprijs' : t('Foodcost');
+}
+
+// Meer (2026-12-22, eerder "Menu's"): wat niet elke dag nodig is. De receptenbibliotheek en de Savour-lezer zijn de
+// kern en krijgen de aandacht; menu's, kostprijs en allergenen mogen een klik verder staan. Mep-lijsten bovenaan,
+// want die gebruik je in de keuken het vaakst. floor: werkvloer, dan is het één knop naar de mep-lijsten.
 function appMenuWork(active, item, floor = false) {
   if (floor)
     return [
@@ -114,30 +120,22 @@ function appMenuWork(active, item, floor = false) {
   return [
     {
       id: 'menus',
-      title: full ? t('Menu’s') : t('Foodcost en mep'),
+      title: t('Meer'),
       on: ['menus', 'foodcost', 'mep', 'products'].includes(active),
       items: [
+        item("appMenuGo('mep')", t('Mep-lijsten'), t('Wat er vandaag klaar moet staan.'), active === 'mep', 'list'),
         ...(full
-          ? [
-              item(
-                "appMenuGo('menus')",
-                t('Alle menu’s'),
-                t('Gangenmenu’s en je kaart.'),
-                active === 'menus',
-                'utensils'
-              )
-            ]
+          ? [item("appMenuGo('menus')", t('Menu’s'), t('Gangenmenu’s en je kaart.'), active === 'menus', 'utensils')]
           : []),
         item(
           "appMenuGo('foodcost')",
-          t('Foodcost'),
-          t('Kostprijs en marge per gerecht.'),
+          costName(),
+          t('Wat een gerecht kost en wat je eraan overhoudt.'),
           active === 'foodcost',
           'chart'
         ),
         // Allergenen (2026-12-21): bij de menu's, want daar maak je ook de allergenenkaart voor de bediening.
-        item("go('products')", t('Allergenen'), t('De 14 allergenen bij elk recept.'), active === 'products', 'leaf'),
-        item("appMenuGo('mep')", t('Mep-lijsten'), t('Wat er vandaag klaar moet staan.'), active === 'mep', 'list')
+        item("go('products')", t('Allergenen'), t('De 14 allergenen bij elk recept.'), active === 'products', 'leaf')
       ]
     }
   ];
@@ -246,7 +244,7 @@ function toggleMobileMenu(force) {
   menu.hidden = !open;
   if (open) menu.scrollTop = 0;
   document.body.classList.toggle('mobile-menu-open', open);
-  const btn = $('mobileMenuBtn');
+  const btn = document.querySelector('.mobile-bottom-nav [data-nav="more"]');
   if (btn) btn.setAttribute('aria-expanded', String(open));
   if (open) setTimeout(() => menu.querySelector('.app-mm-close')?.focus(), 30);
   else if (btn && menu.contains(document.activeElement)) btn.focus();
@@ -269,11 +267,18 @@ function renderAppMenu() {
       .join('')}</ul></div>`;
   const lineHtml = x =>
     `<li><button type="button" class="${x.active ? 'is-active' : ''}" onclick="${x.action}"><i class="app-mm-ico" aria-hidden="true">${x.icon ? icon(x.icon, { size: 18 }) : ''}</i><b>${esc(x.title)}${appMenuBadge(x.badge)}</b>${x.note ? `<span>${esc(x.note)}</span>` : ''}</button></li>`;
-  const groups = appMenuData()
+  // Op de telefoon staat dit al onder Meer: die regels direct in beeld, daarna de groepen om uit te klappen.
+  const data = appMenuData();
+  const work = data.find(g => g.id === 'menus' && !g.direct);
+  const workHtml = work
+    ? `<div class="app-mm-group is-direct"><ul>${work.items.map(lineHtml).join('')}</ul></div>`
+    : '';
+  const groups = data
+    .filter(g => g !== work)
     .map(g =>
       g.direct
         ? directHtml(g)
-        : `<details class="app-mm-group"><summary>${esc(g.title)}${appMenuBadge(appMenuGroupBadge(g))}</summary><ul>${g.items.map(lineHtml).join('')}</ul>${g.side ? `<p class="app-mm-side">${esc(g.side.title)}</p><ul>${g.side.items.map(lineHtml).join('')}</ul>` : ''}</details>`
+        : `<details class="app-mm-group"${work && g.id === 'mine' ? ' open' : ''}><summary>${esc(g.title)}${appMenuBadge(appMenuGroupBadge(g))}</summary><ul>${g.items.map(lineHtml).join('')}</ul>${g.side ? `<p class="app-mm-side">${esc(g.side.title)}</p><ul>${g.side.items.map(lineHtml).join('')}</ul>` : ''}</details>`
     )
     .join('');
   const langs = `<div class="app-mm-lang" translate="no">${Object.keys(I18N_LANGUAGES)
@@ -282,7 +287,7 @@ function renderAppMenu() {
         `<button type="button"${code === currentLanguage ? ' aria-current="true"' : ''} onclick="appMenuLanguage('${code}')">${code.toUpperCase()}</button>`
     )
     .join('')}</div>`;
-  host.innerHTML = accountHtml + search + groups + langs;
+  host.innerHTML = accountHtml + search + workHtml + groups + langs;
 }
 
 // Andere taal kiezen in het menu: het menu blijft open, nu in de nieuwe taal.
@@ -336,29 +341,34 @@ function appNavItemHtml(g, label) {
 }
 
 // ---- Telefoon: de balk onderin ----
-// Wat je in de keuken het meest gebruikt: Recepten, Menu's (of Mappen zolang Menu's nog niet voor iedereen is),
-// toevoegen, Keukenteams en Meer (het hele menu). De werkvloer voegt niets toe en ziet de knoppen van de zaak.
+// De receptenbibliotheek staat voorop (2026-12-22): Recepten, Mappen, Toevoegen (de Savour-lezer), Keukenteams en
+// Meer (menu's, kostprijs, mep-lijsten en je account). De werkvloer voegt niets toe en ziet de knoppen van de zaak.
 function renderBottomNav() {
   const nav = document.querySelector('.mobile-bottom-nav');
   if (!nav) return;
   const active = document.querySelector('#appShell .view.active')?.id || '';
   const floor = werkvloerTeam();
   const inFolders = ['folders', 'folderDetail', 'folderManage'].includes(active);
-  const btn = (action, ico, label, on = false, cls = '') =>
-    `<button type="button" class="${[cls, on ? 'is-active' : ''].join(' ').trim()}" onclick="${action}"${on ? ' aria-current="page"' : ''}>${icon(ico, { size: 22 })}<small>${esc(label)}</small></button>`;
+  const btn = (action, ico, label, on = false, cls = '', attrs = '') =>
+    `<button type="button" class="${[cls, on ? 'is-active' : ''].join(' ').trim()}" onclick="${action}"${on ? ' aria-current="page"' : ''}${attrs}>${icon(ico, { size: 22 })}<small>${esc(label)}</small></button>`;
   const recipesOn = ['recipes', 'favorites', 'categories', 'detail'].includes(active);
   const items = [
     btn("go('recipes')", 'book', t('Recepten'), recipesOn),
-    !floor && foodcostTestOn()
-      ? btn("appMenuGo('menus')", 'utensils', t('Menu’s'), ['menus', 'foodcost', 'mep', 'products'].includes(active))
-      : btn(floor ? "go('folders')" : 'openFolderChooser()', 'folder', t('Mappen'), inFolders),
+    btn("go('folders')", 'folder', t('Mappen'), inFolders),
     floor
-      ? btn(`openShared('${escJs(floor.id)}')`, 'users', t('Keukenteams'), active === 'shared')
+      ? btn(`openShared('${escJs(floor.id)}')`, 'users', t('Teams'), active === 'shared')
       : btn("go('import')", 'plus', t('Toevoegen'), ['import', 'editor'].includes(active), 'is-add'),
     floor
       ? teamMepOn(floor) && btn("appMenuGo('mep')", 'list', t('Mep-lijsten'), active === 'mep')
-      : btn('openSharedChooser()', 'users', t('Keukenteams'), ['shared', 'sharedFolderDetail'].includes(active)),
-    btn('toggleMobileMenu()', 'menu', t('Meer'))
+      : btn('openSharedChooser()', 'users', t('Teams'), ['shared', 'sharedFolderDetail'].includes(active)),
+    btn(
+      'toggleMobileMenu()',
+      'menu',
+      t('Meer'),
+      !floor && ['menus', 'foodcost', 'mep', 'products', 'settings', 'community', 'pro'].includes(active),
+      '',
+      ` data-nav="more" aria-haspopup="dialog" aria-controls="appMenu"${communityUnread > 0 ? ' data-badge' : ''}`
+    )
   ].filter(Boolean);
   nav.innerHTML = items.join('');
   nav.style.setProperty('grid-template-columns', `repeat(${items.length}, 1fr)`, 'important');

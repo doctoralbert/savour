@@ -13,11 +13,11 @@ const shot = (name, alt, title, text) => ({ shot: `/assets/app/${name}-{lang}.jp
 export const FOODCOST_FEATURE = {
   nl: {
     slug: 'foodcost',
-    menu: 'Foodcost',
+    menu: 'Kostprijs (foodcost)',
     short: 'De kostprijs van elk recept en gerecht, meteen, ook zonder eigen prijslijst. Savour Pro.',
     title: 'Foodcost berekenen vanuit je recepten, meteen met prijzen | Savour',
     desc: 'Savour rekent de kostprijs van je recepten, gerechten en menu’s uit. Je hoeft niet eerst prijzen in te vullen: Savour kent de prijs van ruim 600 producten. Je eigen prijzen en leverancierskorting gaan voor. Savour Pro.',
-    h1: 'Foodcost, zonder eerst prijzen in te tikken',
+    h1: 'Kostprijs (foodcost), zonder eerst prijzen in te tikken',
     lead: 'Bij de meeste foodcost-programma’s begin je met een middag prijzen invullen. Bij Savour niet: je opent een recept en ziet meteen wat het kost. Wil je het precies, dan laad je je eigen prijzen in. Foodcost hoort bij Savour Pro.',
     sections: [
       [

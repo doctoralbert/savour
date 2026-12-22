@@ -15,7 +15,21 @@ export const stringsFr = {
   "Kies wat dit is": "Choisis ce que c’est",
   "Schrijf je componenten zoals op de mep-lijst, bijvoorbeeld “knol gestoofd”. Klik op een onbekende naam en kies wat het is (Knolselderij): Savour onthoudt het voor al je recepten en gerechten.": "Écris tes éléments comme sur la liste de mise en place, par exemple « céleri braisé ». Clique sur un nom inconnu et choisis ce que c’est (Céleri-rave) : Savour s’en souvient pour toutes tes recettes et tous tes plats.",
   "Savour kijkt elke gedeelde prijs eerst na en gebruikt hem alleen samen met die van minstens 4 andere keukens, als mediaan. Je naam, leveranciers en losse prijzen worden nooit getoond. Zet je dit uit, dan telt je volgende berekening niet meer mee.": "Savour vérifie d’abord chaque prix partagé et ne l’utilise qu’avec ceux d’au moins 4 autres cuisines, en médiane. Ton nom, tes fournisseurs et les prix individuels ne sont jamais affichés. Si tu désactives ceci, ton prochain calcul ne compte plus.",
-  "Zo werkt foodcost": "Comment fonctionne le coût matière",
+  'Hier staan ook je mappen: orden recepten per partie, menu of seizoen. Een recept kan in meer mappen staan.': 'Tes dossiers se trouvent aussi ici : classe les recettes par partie, menu ou saison. Une recette peut être dans plusieurs dossiers.',
+  'Onder deze knop staan je mep-lijsten, menu’s, de kostprijs van je gerechten en de allergenen.': 'Sous ce bouton : tes listes MEP, tes menus, le coût de tes plats et les allergènes.',
+  'Wat een gerecht kost en wat je eraan overhoudt.': 'Ce que coûte un plat et ce qu’il te reste.',
+  'De Savour-lezer': 'Le lecteur Savour',
+  'Kies bestanden, plak tekst of maak een foto (Pro). Een webpagina, een hele map of een andere recepten-app kan ook. Liever zelf typen? Die knop staat eronder.': 'Choisis des fichiers, colle du texte ou prends une photo (Pro). Une page web, un dossier entier ou une autre app de recettes, c’est possible aussi. Tu préfères taper toi-même ? Le bouton est en dessous.',
+  'Geef Savour je recepten uit Word, PDF, Excel of een foto, ook honderden tegelijk. De lezer zet ingrediënten en bereiding op de goede plek. Je kijkt alles na voordat het wordt opgeslagen.': 'Donne à Savour tes recettes depuis Word, PDF, Excel ou une photo, même des centaines à la fois. Le lecteur met les ingrédients et la préparation à la bonne place. Tu vérifies tout avant l’enregistrement.',
+  'Bestanden kiezen': 'Choisir des fichiers',
+  'Tekst plakken': 'Coller du texte',
+  'Webpagina, hele map of andere recepten-app': 'Page web, dossier entier ou autre app de recettes',
+  'Zelf een recept typen': 'Taper une recette toi-même',
+  'Begin met een leeg recept.': 'Commence avec une recette vide.',
+  'Kostprijs en foodcost': 'Coût de revient et ratio matière',
+  'De kostprijs is wat de ingrediënten van een gerecht kosten, in euro. De foodcost is dat bedrag als percentage van je verkoopprijs zonder btw.': 'Le coût de revient est ce que coûtent les ingrédients d’un plat, en euros. Le ratio matière est ce montant en pourcentage de ton prix de vente hors TVA.',
+  Teams: 'Équipes',
+  "Zo werkt de kostprijs": "Comment fonctionne le coût matière",
   "Wat je hier doet": "Ce que tu fais ici",
   "Je ziet wat een recept of gerecht kost, wat je ervoor moet vragen en wat je eraan overhoudt. Alle bedragen zijn zonder btw. Jouw prijzen ziet alleen jij, ook in een keukenteam.": "Tu vois ce que coûte une recette ou un plat, combien le vendre et ce qu’il te rapporte. Tous les montants sont hors TVA. Toi seul vois tes prix, même dans une équipe de cuisine.",
   "Hier begin je: drie stappen naar je eerste kostprijs en een lijst met wat nog ontbreekt, elk met een knop om het meteen in te vullen.": "Commence ici : trois étapes vers ton premier coût de revient et une liste de ce qui manque encore, chacun avec un bouton pour le remplir tout de suite.",
@@ -68,7 +82,7 @@ export const stringsFr = {
     'Donne à chaque composant une partie (le poste qui le prépare). Avec Créer les listes de MEP, tout va dans une liste par partie ; Savour complète une liste du même nom.',
   'Voeg je eerste gerecht toe.': 'Ajoute ton premier plat.',
   'Nieuw gerecht': 'Nouveau plat',
-  'Dit gerecht uit dit menu halen? Het gerecht zelf blijft bestaan, ook in Foodcost.':
+  'Dit gerecht uit dit menu halen? Het gerecht zelf blijft bestaan, ook bij Kostprijs.':
     'Retirer ce plat de ce menu ? Le plat reste, aussi dans Food cost.',
   'Uit menu halen': 'Retirer du menu',
   'Hoeveel gaat er op één bord? Bijvoorbeeld 1 portie, 40 ml of 120 g. Het recept levert:':
@@ -232,7 +246,7 @@ export const stringsFr = {
   'Onder welke kop staat dit gerecht?': 'Sous quelle rubrique placer ce plat ?',
   'Prijs op de kaart, met btw': 'Prix sur la carte, TTC',
   'bijv. 24,50': 'p. ex. 24,50',
-  'Je gangenmenu’s en je kaart, per gerecht uitgewerkt. Daaruit maak je je mep-lijsten en je foodcost.':
+  'Je gangenmenu’s en je kaart, per gerecht uitgewerkt. Daaruit maak je je mep-lijsten en je kostprijs.':
     'Vos menus à plusieurs services et votre carte, plat par plat. Vous en tirez vos listes de mise en place et votre food cost.',
   'nog geen gerechten': 'pas encore de plats',
   'Menu aanpassen': 'Modifier le menu',
@@ -934,7 +948,7 @@ export const stringsFr = {
   'Vul een percentage tussen 0 en 99 in.': 'Saisis un pourcentage entre 0 et 99.',
   'De foodcost calculator staat klaar, maar de database is nog niet bijgewerkt. Probeer het later nog eens.':
     'Le calculateur est prêt, mais la base de données n’est pas encore à jour. Réessaie plus tard.',
-  'Foodcost per gerecht': 'Coût matière par plat',
+  'Kostprijs per gerecht': 'Coût matière par plat',
   'Savour rekent de kostprijs van je gerechten uit met de recepten die er al staan: per portie, door basisrecepten heen, met je eigen inkoopprijzen en korting. Een ontbrekende prijs telt nooit als € 0. Alleen jij ziet je prijzen.':
     'Savour calcule le coût de tes plats à partir des recettes déjà présentes : par portion, à travers les recettes de base, avec tes propres prix d’achat et remises. Un prix manquant ne compte jamais comme 0 €. Toi seul vois tes prix.',
   Gerechten: 'Plats',

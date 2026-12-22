@@ -1,6 +1,17 @@
 // Recepten importeren: tekst, documenten en foto's, met AI-structurering en controle vóór opslaan.
 
+// De knoppen van de Savour-lezer bovenaan Recept toevoegen: meteen naar bestanden, camera of tekst, zonder eerst een
+// bron te kiezen. Alle bronnen (webpagina, hele map, andere app) staan achter showImportPanel.
+function startReader(type) {
+  if (type === 'camera') return chooseImportSource('camera');
+  showImportPanel();
+  $('importPanel').classList.add('is-direct');
+  chooseImportSource(type);
+  $('importPanel').scrollIntoView({ block: 'start', behavior: 'smooth' });
+  if (type === 'text') $('importTextInput').focus({ preventScroll: true });
+}
 function showImportPanel() {
+  $('importPanel').classList.remove('is-direct');
   if ($('inlineEditorHost')) $('inlineEditorHost').style.display = 'none';
   $('importPanel').style.display = 'block';
   $('importStatus').textContent = '';
@@ -257,6 +268,8 @@ function updateImportTextState() {
 }
 
 function resetImportSource() {
+  // "Andere bron kiezen": dan weer alle bronnen laten zien (startReader verbergt ze).
+  $('importPanel').classList.remove('is-direct');
   window.__aiImportedPhoto = '';
   importSource = '';
   importFileData = null;

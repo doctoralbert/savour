@@ -615,38 +615,10 @@
 
 /* ---- Telefoonmenu (testversie, 2026-11-08): hetzelfde menu als op de website, over het hele scherm met bovenin
    SAVOUR en een kruisje (js/features/app-menu.js). ---- */
-.mobile-menu-btn,
 .app-mm {
   display: none !important;
 }
 @media (max-width: 760px) {
-  .mobile-menu-btn {
-    display: inline-flex !important;
-  }
-  .mobile-menu-btn span,
-  .mobile-menu-btn span::before,
-  .mobile-menu-btn span::after {
-    display: block;
-    width: 20px;
-    height: 1.5px;
-    background: currentColor;
-    border-radius: 2px;
-  }
-  .mobile-menu-btn span {
-    position: relative;
-  }
-  .mobile-menu-btn span::before,
-  .mobile-menu-btn span::after {
-    content: '';
-    position: absolute;
-    left: 0;
-  }
-  .mobile-menu-btn span::before {
-    top: -6px;
-  }
-  .mobile-menu-btn span::after {
-    top: 6px;
-  }
   html:has(body.mobile-menu-open) {
     overflow: hidden;
   }

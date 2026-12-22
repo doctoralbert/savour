@@ -21,7 +21,7 @@ const TOURS = {
         text: 'Zoek op receptnaam, ingrediënt, component of techniek. Zo vind je ook het recept waar die ene saus in zit.'
       },
       {
-        el: ['#appShell .topbar .app-add-btn', '#recipes .recipe-page-actions .btn.gold'],
+        el: ['#appShell .topbar .app-add-btn', '.mobile-bottom-nav .is-add'],
         title: 'Recepten toevoegen',
         text: 'Zet je recepten erin vanuit Word, PDF, Excel, een webpagina of een foto van een kladje, of typ er zelf een. Savour leest het en jij controleert alles voordat het wordt opgeslagen.'
       },
@@ -41,19 +41,19 @@ const TOURS = {
         text: 'Tik op een recept om het te openen: kookmodus, omrekenen, printen en delen. Met het sterretje zet je het bij je favorieten.'
       },
       {
-        el: ['#appNav > [data-nav-group="recipes"] > .app-nav-btn', '#mobileMenuBtn'],
+        el: ['#appNav > [data-nav-group="recipes"] > .app-nav-btn', '.mobile-bottom-nav [onclick*="folders"]'],
         title: 'Mappen',
-        text: 'Onder Recepten staan ook je mappen: orden recepten per partie, menu of seizoen. Een recept kan in meer mappen staan.'
+        text: 'Hier staan ook je mappen: orden recepten per partie, menu of seizoen. Een recept kan in meer mappen staan.'
       },
       {
-        el: ['#appNav > [data-nav-group="menus"] > .app-nav-btn', '#mobileMenuBtn'],
-        title: 'Van recept naar menu',
-        text: 'Onder deze knop staan je menu’s, de foodcost van je gerechten en de mep-lijsten per post.'
-      },
-      {
-        el: ['#appNav > [data-nav-group="teams"] > .app-nav-btn', '#mobileMenuBtn'],
+        el: ['#appNav > [data-nav-group="teams"] > .app-nav-btn', '.mobile-bottom-nav [onclick*="Shared"]'],
         title: 'Keukenteams',
         text: 'Deel een receptenboek met je brigade. Iedereen kookt van dezelfde versie, op de eigen telefoon.'
+      },
+      {
+        el: ['#appNav > [data-nav-group="menus"] > .app-nav-btn', '.mobile-bottom-nav [data-nav="more"]'],
+        title: 'Meer',
+        text: 'Onder deze knop staan je mep-lijsten, menu’s, de kostprijs van je gerechten en de allergenen.'
       },
       {
         el: ['#appNavMine', '#appShell .topbar .profile'],
@@ -101,9 +101,9 @@ const TOURS = {
     view: 'import',
     steps: [
       {
-        el: '#import .import-shell',
-        title: 'Recepten toevoegen',
-        text: 'Kies importeren of zelf invoeren. Importeren kan uit Word, PDF, Excel, tekst, een webpagina of een andere recepten-app; met Pro ook uit foto’s van kladjes.'
+        el: '#import .add-reader',
+        title: 'De Savour-lezer',
+        text: 'Kies bestanden, plak tekst of maak een foto (Pro). Een webpagina, een hele map of een andere recepten-app kan ook. Liever zelf typen? Die knop staat eronder.'
       },
       {
         title: 'Jij controleert alles',
@@ -281,7 +281,7 @@ const TOURS = {
     view: 'foodcost',
     steps: [
       {
-        title: 'Foodcost',
+        title: 'Kostprijs',
         text: 'Reken uit wat een gerecht kost, wat je ervoor moet vragen en wat je eraan overhoudt. Jouw prijzen zie alleen jij.'
       },
       {

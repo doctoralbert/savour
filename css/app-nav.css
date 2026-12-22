@@ -1573,15 +1573,15 @@
   font-style: normal;
   vertical-align: 2px;
 }
-/* Op de telefoon: een stip op de menuknop als er iets nieuws is. */
-#mobileMenuBtn[data-badge] {
+/* Op de telefoon: een stip op Meer (balk onderin) als er iets nieuws is. */
+.mobile-bottom-nav button[data-badge] {
   position: relative;
 }
-#mobileMenuBtn[data-badge]::after {
+.mobile-bottom-nav button[data-badge]::after {
   content: '';
   position: absolute;
   top: 6px;
-  right: 6px;
+  left: calc(50% + 9px);
   width: 9px;
   height: 9px;
   border-radius: 50%;
@@ -1902,7 +1902,7 @@ html body #appShell#appShell#appShell .mn-panel .kp-fig {
     font-size: 14.5px;
   }
 }
-/* Recept toevoegen: de twee keuzes als dezelfde kaarten als de rest, over de volle breedte. */
+/* Recept toevoegen: de Savour-lezer als grote kaart, zelf typen als rustige regel eronder (2026-12-22). */
 html body #appShell#appShell#appShell #import .import-shell {
   max-width: none !important;
   padding: 0 !important;
@@ -1910,17 +1910,131 @@ html body #appShell#appShell#appShell #import .import-shell {
   background: none !important;
   box-shadow: none !important;
 }
-html body #appShell#appShell#appShell #import .add-choice {
-  border: 0 !important;
-  border-radius: 16px !important;
-  background: var(--app-card) !important;
-  box-shadow: var(--app-card-shadow) !important;
+html body #appShell#appShell#appShell #import .add-choice-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
 }
-html body #appShell#appShell#appShell #import .add-choice:hover {
-  background: var(--app-soft) !important;
+#import .add-reader {
+  padding: 32px;
+  border-radius: 16px;
+  background: var(--app-card);
+  box-shadow: var(--app-card-shadow);
 }
-html body #appShell#appShell#appShell #import .add-choice b {
+html body #appShell#appShell#appShell #import .add-reader h3 {
+  margin: 0 0 10px;
   color: var(--sv-text);
+  font: 500 28px/1.2 var(--sv-font-display);
+}
+/* Frans en Spaans: "lecteur Savour" krijgt als kop een hoofdletter. */
+#import .add-reader h3::first-letter {
+  text-transform: uppercase;
+}
+#import .add-reader p {
+  max-width: 640px;
+  margin: 0 0 22px;
+  color: var(--sv-text-2);
+  font-size: 16px;
+  line-height: 1.6;
+}
+#import .add-reader-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+html body #appShell#appShell#appShell #import .add-reader-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 0 20px;
+  font-size: 15.5px;
+}
+#import .add-reader-more {
+  margin-top: 18px;
+  padding: 6px 0;
+  text-align: left;
+}
+html body #appShell#appShell#appShell #import .add-own {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 18px 32px;
+  border: 0;
+  border-radius: 16px !important;
+  background: var(--app-card);
+  box-shadow: var(--app-card-shadow);
+  color: var(--sv-text-2);
+  font: 400 15px/1.4 var(--sv-font);
+  text-align: left;
+  cursor: pointer;
+}
+#import .add-own:hover {
+  background: var(--app-soft);
+}
+#import .add-own b {
+  display: block;
+  color: var(--sv-text);
+  font-weight: 600;
+}
+#import .add-own small {
+  font-size: 13.5px;
+}
+/* Rechtstreeks gekozen (startReader): de lijst met alle bronnen is dan niet nodig. */
+#importPanel.is-direct :is(.add-flow-head, .import-options) {
+  display: none;
+}
+#importPanel {
+  scroll-margin-top: 90px;
+}
+@media (max-width: 760px) {
+  #import .add-reader {
+    padding: 22px 18px;
+  }
+  #import .add-reader-actions {
+    flex-direction: column;
+  }
+  #import .add-own {
+    padding: 16px 18px;
+  }
+}
+/* Mappen op de telefoon (nu een knop in de onderbalk): compacte rijen om snel te openen. Naam wijzigen en verwijderen
+   staan in de map zelf. */
+@media (max-width: 760px) {
+  #folderOverview > .panel,
+  #folderOverview .folder .folder-actions {
+    display: none !important;
+  }
+  html body #appShell#appShell#appShell #folderOverview .folders {
+    gap: 8px;
+  }
+  html body #appShell#appShell#appShell #folderOverview .folder {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 0;
+    padding: 16px;
+  }
+  html body #appShell#appShell#appShell #folderOverview .folder :is(.ico, b, small) {
+    margin: 0;
+  }
+  html body #appShell#appShell#appShell #folderOverview .folder b {
+    flex: 1;
+    min-width: 0;
+  }
+}
+/* Vanaf een gewone laptop staat Recept toevoegen voluit in de balk, niet alleen een plusje. */
+@media (min-width: 1000px) and (max-width: 1179px) {
+  html body #appShell .topbar .app-add-btn {
+    width: auto !important;
+    height: 42px !important;
+    padding: 0 14px !important;
+    text-indent: 0;
+  }
+  html body #appShell .topbar .app-add-btn::before {
+    content: none;
+  }
 }
 /* Tussenkopjes (Mappen, Mep-lijsten): gewone letters, geen hoofdletters. */
 html body #appShell#appShell#appShell :is(.kt-folders-title, .products-state, .folder-chips > span:first-child) {

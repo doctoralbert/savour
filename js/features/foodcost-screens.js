@@ -827,6 +827,7 @@ function renderFoodcost() {
   const host = $('foodcostBody');
   if (!host) return;
   const intro = $('foodcostIntro');
+  if ($('foodcostTitle')) $('foodcostTitle').textContent = costName();
   // Op savour.page: alleen Snel rekenen en Binnenkort, zonder database en zonder Pro (foodcostTestOn).
   if (!foodcostTestOn()) {
     if (intro) intro.textContent = t('Reken snel de kostprijs van een gerecht uit.');
@@ -851,11 +852,11 @@ function renderFoodcost() {
       costTab !== 'settings' &&
       costData.dishesMissing)
   ) {
-    host.innerHTML = `<div class="panel"><h3>${t('Foodcost')}</h3><p class="muted">${esc(t('De foodcost calculator staat klaar, maar de database is nog niet bijgewerkt. Probeer het later nog eens.'))}</p></div>`;
+    host.innerHTML = `<div class="panel"><h3>${esc(costName())}</h3><p class="muted">${esc(t('De foodcost calculator staat klaar, maar de database is nog niet bijgewerkt. Probeer het later nog eens.'))}</p></div>`;
     return;
   }
   if (!costVisible()) {
-    host.innerHTML = `<div class="panel products-pro"><h3>${t('Foodcost per gerecht')} <span class="pro-tag">Pro</span></h3><p class="muted">${esc(t('Savour rekent de kostprijs van je gerechten uit met de recepten die er al staan: per portie, door basisrecepten heen, met je eigen inkoopprijzen en korting. Een ontbrekende prijs telt nooit als € 0. Alleen jij ziet je prijzen.'))}</p><button class="btn gold" onclick="openProNav()">${t('Savour Pro bekijken')}</button></div>`;
+    host.innerHTML = `<div class="panel products-pro"><h3>${t('Kostprijs per gerecht')} <span class="pro-tag">Pro</span></h3><p class="muted">${esc(t('Savour rekent de kostprijs van je gerechten uit met de recepten die er al staan: per portie, door basisrecepten heen, met je eigen inkoopprijzen en korting. Een ontbrekende prijs telt nooit als € 0. Alleen jij ziet je prijzen.'))}</p><button class="btn gold" onclick="openProNav()">${t('Savour Pro bekijken')}</button></div>`;
     return;
   }
   // Altijd beginnen bij het overzicht: de drie stappen en wat er nog openstaat. "Binnenkort" hoort bij savour.page.

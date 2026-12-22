@@ -3,9 +3,13 @@
 
 const HELP_TOPICS = {
   foodcost: {
-    eyebrow: 'Foodcost',
-    title: 'Zo werkt foodcost',
+    eyebrow: 'Kostprijs',
+    title: 'Zo werkt de kostprijs',
     sections: [
+      [
+        'Kostprijs en foodcost',
+        'De kostprijs is wat de ingrediënten van een gerecht kosten, in euro. De foodcost is dat bedrag als percentage van je verkoopprijs zonder btw.'
+      ],
       [
         'Wat je hier doet',
         'Je ziet wat een recept of gerecht kost, wat je ervoor moet vragen en wat je eraan overhoudt. Alle bedragen zijn zonder btw. Jouw prijzen ziet alleen jij, ook in een keukenteam.'
