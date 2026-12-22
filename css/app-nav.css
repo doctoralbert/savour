@@ -1707,6 +1707,8 @@ html body #appShell#appShell#appShell :is(.kp-tabs, .products-tabs, .products-sc
   max-width: 100%;
   margin: 0 0 24px;
   padding: 5px;
+  /* Houdt het verborgen label van het tandwiel binnen de rij; anders wordt de pagina te breed. */
+  position: relative;
   overflow-x: auto;
   scrollbar-width: none;
   border: 0;

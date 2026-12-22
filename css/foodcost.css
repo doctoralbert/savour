@@ -985,6 +985,12 @@ body.savour-light .kp-live {
 .kp-quick .fc-calc {
   margin-top: 0;
 }
+/* Smallere kolommen dan op de website: anders loopt Inkoopprijs in Verpakking over. */
+.kp-quick .fc-th span {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 12px;
+}
 
 /* ---- Savour-indicatie ---- */
 .kp-ind {
@@ -1178,6 +1184,16 @@ body.savour-light .kp-live {
 .mn-tile-open > small {
   color: var(--sv-text-2);
   font-size: var(--sv-fs-sm);
+}
+/* Kostprijs → Menu's: wat het menu kost, onderaan het kaartje. */
+.mn-tile-open > .kp-tile-cost {
+  margin-top: 12px;
+  color: var(--sv-text-2);
+  font-size: var(--sv-fs-sm);
+}
+.kp-tile-cost b {
+  color: var(--sv-text);
+  font-weight: 600;
 }
 .mn-tile-open > small:first-child {
   color: var(--sv-gold);

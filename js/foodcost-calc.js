@@ -498,15 +498,24 @@
     var lang = (document.documentElement.lang || 'nl').slice(0, 2);
     var t = T[lang] || T.nl;
     var locale = { nl: 'nl-NL', en: 'en-GB', de: 'de-DE', es: 'es-ES', fr: 'fr-FR' }[lang] || 'nl-NL';
+    // In de app (Kostprijs → Calculator): euro, met het doel en de btw uit je instellingen, en opslaan als gerecht.
+    var app = root.hasAttribute('data-app');
+    var key = app ? KEY + '_app' : KEY;
+    var appVat =
+      lang === 'en' ? root.getAttribute('data-vat') : String(root.getAttribute('data-vat')).replace('.', ',');
     var state = load() || blank();
+    if (app) {
+      state.currency = 'EUR';
+      state.vat = appVat;
+    }
     function blank() {
       return {
         mode: 'dish',
         dish: '',
         portions: '1',
         currency: 'EUR',
-        target: 30,
-        vat: t.vatDefault,
+        target: (app && num(root.getAttribute('data-target'))) || 30,
+        vat: app ? appVat : t.vatDefault,
         lock: 'auto',
         own: '',
         perDay: '',
@@ -533,7 +542,7 @@
     // Ook een opgeslagen berekening van vóór 17 december: opbrengst % wordt afval %, de kaartprijs een eigen prijs.
     function load() {
       try {
-        var s = JSON.parse(localStorage.getItem(KEY) || 'null');
+        var s = JSON.parse(localStorage.getItem(key) || (app && localStorage.getItem(KEY)) || 'null');
         if (!s || !Array.isArray(s.rows)) return null;
         s.rows = s.rows.map(function (r) {
           if (r.waste == null) {
@@ -560,7 +569,7 @@
     }
     function save() {
       try {
-        localStorage.setItem(KEY, JSON.stringify(state));
+        localStorage.setItem(key, JSON.stringify(state));
       } catch (e) {}
     }
     // Getal met twee decimalen zoals je het intypt (komma, behalve in het Engels).
@@ -880,7 +889,7 @@
             esc(t.priceEx) +
             '</span><b data-priceex>—</b></div>' +
             '<div class="fc-tile fc-tile-price"><div class="fc-tile-top"><span>' +
-            esc(t.priceIn) +
+            esc(t.priceIn + (app ? ' (' + pct(num(state.vat) || 0) + ')' : '')) +
             '</span><button type="button" class="fc-lock' +
             (state.lock === 'own' ? ' is-own' : '') +
             '" data-lock title="' +
@@ -919,25 +928,30 @@
             '</span><span class="fc-pair">' +
             input('data-k="target"', state.target, '30', t.target) +
             '<em>%</em></span></label>' +
-            '<label class="fc-field"><span>' +
-            esc(t.vat) +
-            '</span><span class="fc-pair">' +
-            input('data-k="vat"', state.vat, '0', t.vat) +
-            '<em>%</em></span></label>') +
+            (app
+              ? ''
+              : '<label class="fc-field"><span>' +
+                esc(t.vat) +
+                '</span><span class="fc-pair">' +
+                input('data-k="vat"', state.vat, '0', t.vat) +
+                '<em>%</em></span></label>')) +
         '<label class="fc-field"><span>' +
         esc(t.portions) +
         '</span>' +
         input('data-k="portions"', state.portions, '1', t.portions) +
         '</label>' +
-        '<label class="fc-field"><span>' +
-        esc(t.currency) +
-        '</span><select data-k="currency">' +
-        ['EUR', 'GBP', 'USD', 'CHF']
-          .map(function (c) {
-            return '<option' + (c === state.currency ? ' selected' : '') + '>' + c + '</option>';
-          })
-          .join('') +
-        '</select></label></div>' +
+        (app
+          ? ''
+          : '<label class="fc-field"><span>' +
+            esc(t.currency) +
+            '</span><select data-k="currency">' +
+            ['EUR', 'GBP', 'USD', 'CHF']
+              .map(function (c) {
+                return '<option' + (c === state.currency ? ' selected' : '') + '>' + c + '</option>';
+              })
+              .join('') +
+            '</select></label>') +
+        '</div>' +
         (base
           ? ''
           : '<label class="fc-field fc-perday"><span>' +
@@ -952,6 +966,12 @@
             esc(t.marginMonth) +
             '</span><b data-marginmonth>—</b></div>') +
         '</div>' +
+        (root.getAttribute('data-app') === 'save' && !base
+          ? '<button type="button" class="fc-btn fc-save" data-savedish>' +
+            esc(root.getAttribute('data-save')) +
+            '</button>' +
+            (hasSteps() ? '<p class="fc-small">' + esc(root.getAttribute('data-steps')) + '</p>' : '')
+          : '') +
         '<button type="button" class="fc-btn fc-print" data-print>' +
         esc(t.print) +
         '</button>' +
@@ -1025,6 +1045,48 @@
           : '';
       }
       save();
+    }
+    function hasSteps() {
+      return state.steps.some(function (s) {
+        return String(s).trim();
+      });
+    }
+    // Opslaan als gerecht (saveQuickDish in js/features/foodcost-screens.js). Daarna is de calculator weer leeg voor het
+    // volgende gerecht; een ingevulde bereiding blijft staan, want die gaat niet mee.
+    var saving = false;
+    function saveDish() {
+      if (saving || typeof window.saveQuickDish !== 'function') return;
+      saving = true;
+      var d = compute();
+      var own = state.lock === 'own' ? d.priceEx : null;
+      window
+        .saveQuickDish({
+          name: state.dish,
+          portions: num(state.portions),
+          target: num(state.target),
+          sellEx: own,
+          total: d.perPortion,
+          rows: state.rows.map(function (r) {
+            return {
+              name: r.name,
+              qty: num(r.qty),
+              unit: r.unit,
+              price: num(r.price),
+              pack: num(r.pack),
+              per: r.per,
+              waste: num(r.waste)
+            };
+          })
+        })
+        .then(function (ok) {
+          if (!ok || hasSteps()) return;
+          state = blank();
+          save();
+          if (root.isConnected) render();
+        })
+        .finally(function () {
+          saving = false;
+        });
     }
     // Printen: een net blad op één liggend A4, los van de invulvakken.
     function printSheet() {
@@ -1215,7 +1277,7 @@
         state = blank();
         state.dish = ex[0];
         state.portions = '1';
-        state.vat = '9';
+        state.vat = app ? appVat : '9';
         state.lock = 'own';
         state.own = dec('19,50');
         state.rows = EXAMPLE_ROWS.map(function (v, i) {
@@ -1223,6 +1285,8 @@
         });
         render();
         root.querySelector('[data-note]').textContent = t.exampleNote;
+      } else if (b.hasAttribute('data-savedish')) {
+        saveDish();
       } else if (b.hasAttribute('data-print')) {
         printSheet();
       }

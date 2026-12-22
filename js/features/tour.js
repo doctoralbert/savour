@@ -287,7 +287,7 @@ const TOURS = {
       {
         el: '#foodcostBody .kp-tabs',
         title: 'Tabbladen',
-        text: 'Vijf tabbladen, elk met één taak. Je inkoopprijzen en leveranciers staan onder Prijzen, je menu’s bij Gerechten.'
+        text: 'Elk tabblad heeft één taak. Met de Calculator reken je snel een gerecht door en sla je het op. Je inkoopprijzen en leveranciers staan onder Prijzen.'
       },
       {
         el: '#foodcostBody .kp-steps',

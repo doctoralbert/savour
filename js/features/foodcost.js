@@ -155,6 +155,23 @@ function fcLineCost(r, line, world, seen) {
   if (choice && Number.isFinite(Number(choice.fixed)) && choice.fixed !== null && choice.fixed !== '')
     return { ...base, status: 'vast', cost: Number(choice.fixed) };
   const amount = fcLineAmount(line);
+  // Prijs die alleen bij dit gerecht hoort (uit de calculator, fcQuickParts): gaat voor de prijslijst en rekent mee
+  // als de hoeveelheid verandert. Past de eenheid niet meer bij die prijs, dan telt weer de gewone prijs.
+  if (choice?.price && amount) {
+    const unitPrice = fcUnitPrice(choice.price, null);
+    const conv = unitPrice ? fcConvert(amount, unitPrice.unit, null) : { need: 'prijs' };
+    if (!conv.need) {
+      const pct = Number(choice.price.yield_pct);
+      const yieldPct = pct > 0 && pct < 100 ? pct : null;
+      const bought = yieldPct ? conv.value / (yieldPct / 100) : conv.value;
+      return {
+        ...base,
+        status: 'ok',
+        cost: bought * unitPrice.perUnit,
+        steps: { amount, price: choice.price, unitPrice, used: conv.value, bought, yieldPct, dishPrice: true }
+      };
+    }
+  }
   const target = world.recipeFor(r, line);
   if (target) {
     if (seen.has(String(target.id))) return { ...base, status: 'kring', steps: { recipe: target } };
@@ -225,6 +242,66 @@ function fcLineCost(r, line, world, seen) {
     cost: bought * unitPrice.perUnit,
     steps: { ...steps, used: conv.value, bought, yieldPct, weightHint: conv.hint || null }
   };
+}
+
+// Een berekening uit de calculator (js/foodcost-calc.js) als onderdelen van een gerecht: hoeveelheden per bord, en per
+// ingrediënt de ingetikte prijs, verpakking en afval als keuze bij dit gerecht. rows: { name, qty, unit, price, pack,
+// per, waste } met getallen of null. Geeft { components, choices } of { error, name } als het niet eenduidig is.
+const FC_QUICK_UNITS = {
+  g: ['g', 1],
+  kg: ['g', 1000],
+  ml: ['ml', 1],
+  cl: ['ml', 10],
+  dl: ['ml', 100],
+  l: ['ml', 1000],
+  st: ['stuk', 1]
+};
+function fcQuickParts(rows, portions, keyOf) {
+  const byKey = new Map();
+  for (const row of rows) {
+    const name = String(row.name || '')
+      .trim()
+      .replace(/\s+/g, ' ');
+    if (!name && row.qty == null && row.price == null) continue;
+    if (!name) return { error: 'naam' };
+    const [kind, factor] = FC_QUICK_UNITS[row.unit] || [];
+    const value = row.qty > 0 ? (row.qty * factor) / portions : null;
+    let price = null;
+    if (row.price != null) {
+      const [priceKind, priceFactor] = FC_QUICK_UNITS[row.per] || [];
+      if (priceKind !== kind) return { error: 'eenheid', name };
+      price = {
+        price: row.price,
+        pack_qty: (row.pack ?? 1) * priceFactor,
+        pack_unit: priceKind,
+        yield_pct: row.waste > 0 && row.waste < 100 ? 100 - row.waste : null
+      };
+      if (!(price.pack_qty > 0) || !(price.price >= 0)) return { error: 'prijs', name };
+    }
+    const key = keyOf('1 g ' + name);
+    const same = byKey.get(key);
+    // Twee keer hetzelfde ingrediënt met dezelfde prijs: samen één regel. Met een andere prijs kan Savour niet
+    // kiezen; dan geeft de kok ze een eigen naam.
+    if (same) {
+      if (same.kind !== kind || JSON.stringify(same.price) !== JSON.stringify(price)) return { error: 'dubbel', name };
+      same.value = same.value == null && value == null ? null : (same.value || 0) + (value || 0);
+    } else byKey.set(key, { name, kind, value, price });
+  }
+  const components = [];
+  const choices = {};
+  for (const x of byKey.values()) {
+    let line = x.name;
+    if (x.value != null) {
+      const v = Math.round(x.value * (x.value < 1 ? 1000 : 100)) / (x.value < 1 ? 1000 : 100);
+      const amount = String(v).replace('.', scaleDecimalComma() ? ',' : '.');
+      line = `${amount} ${x.kind === 'stuk' ? (v === 1 ? 'stuk' : 'stuks') : x.kind} ${x.name}`;
+      const back = fcLineAmount(line);
+      if (!back || back.kind !== x.kind || Math.abs(back.value - v) > 1e-6) return { error: 'naam', name: x.name };
+    }
+    components.push({ line });
+    if (x.price) choices[keyOf(line)] = { price: x.price };
+  }
+  return { components, choices };
 }
 
 // Welk deel van een basisrecept is deze hoeveelheid? 150 ml van "2 liter" = 0,075. Gram tegenover liter alleen

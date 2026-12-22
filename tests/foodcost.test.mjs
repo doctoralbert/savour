@@ -346,5 +346,45 @@ check(
   check('richtprijs: 3 coquilles uitgerekend', line.status === 'indicatie' && Math.abs(line.cost - 2.7) < 0.01, line);
 }
 
+// ---- Calculator opslaan als gerecht: per bord, met de ingetikte prijs alleen bij dit gerecht ----
+{
+  const row = (name, qty, unit, price, pack, per, waste) => ({ name, qty, unit, price, pack, per, waste });
+  ctx.QUICK = [
+    row('risotto rijst', 0.5, 'kg', 12, 2.5, 'kg', null),
+    row('kabeljauw', 640, 'g', 28, 1, 'kg', 20),
+    row('ei', 4, 'st', 3.6, 12, 'st', null),
+    row('room', 1, 'dl', 4, 1, 'l', null)
+  ];
+  const parts = run(`fcQuickParts(QUICK, 4, l => ingredientNameOf(l).toLowerCase())`);
+  check('calculator: hoeveelheden per bord', parts.components?.[0].line === '125 g risotto rijst', parts);
+  check('calculator: stuks', parts.components?.[2].line === '1 stuk ei', parts.components);
+  ctx.PARTS = parts;
+  const cost = (lines, choices) => {
+    ctx.LINES = lines;
+    ctx.CHOICES = choices;
+    return run(
+      `fcRecipeCost({ id: 'x', yield: '1 portie', ingredients: LINES }, { keyOf: l => ingredientNameOf(l).toLowerCase(), recipeFor: () => null, costProductFor: () => null, settingsFor: () => ({ portions: 1, choices: CHOICES }) })`
+    );
+  };
+  const lines = parts.components.map(c => c.line);
+  // 125 g × 4,80/kg + 160 g / 0,8 × 28/kg + 1 ei + 25 ml × 4/l
+  const c = cost(lines, parts.choices);
+  check('calculator: zelfde kostprijs als gerecht', c.complete && near(c.total, 0.6 + 5.6 + 0.3 + 0.1), c.total);
+  const twice = cost(['250 g risotto rijst'], parts.choices);
+  check('calculator: prijs rekent mee met de hoeveelheid', near(twice.total, 1.2), twice.total);
+  ctx.DOUBLE = [row('boter', 100, 'g', 8, 1, 'kg', null), row('boter', 50, 'g', 9, 1, 'kg', null)];
+  check(
+    'calculator: twee prijzen voor hetzelfde',
+    run(`fcQuickParts(DOUBLE, 1, l => ingredientNameOf(l))`).error === 'dubbel'
+  );
+  ctx.DOUBLE = [row('boter', 100, 'g', 8, 1, 'kg', null), row('boter', 50, 'g', 8, 1, 'kg', null)];
+  check(
+    'calculator: zelfde prijs wordt één regel',
+    run(`fcQuickParts(DOUBLE, 1, l => ingredientNameOf(l))`).components[0].line === '150 g boter'
+  );
+  ctx.DOUBLE = [row('ei', 2, 'st', 3, 1, 'kg', null)];
+  check('calculator: eenheid past niet', run(`fcQuickParts(DOUBLE, 1, l => ingredientNameOf(l))`).error === 'eenheid');
+}
+
 console.log(fails ? `${fails} fout(en)` : 'Foodcost: alles goed');
 process.exit(fails ? 1 : 0);

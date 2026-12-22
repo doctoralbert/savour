@@ -149,6 +149,7 @@ function appMenuGo(id) {
     if (id === 'mep') mepOpenId = null;
     if (id === 'foodcost') costTab = null;
   }
+  if (id === 'menus') menusFromCost = false;
   go(id);
 }
 
@@ -268,18 +269,12 @@ function renderAppMenu() {
       .join('')}</ul></div>`;
   const lineHtml = x =>
     `<li><button type="button" class="${x.active ? 'is-active' : ''}" onclick="${x.action}"><i class="app-mm-ico" aria-hidden="true">${x.icon ? icon(x.icon, { size: 18 }) : ''}</i><b>${esc(x.title)}${appMenuBadge(x.badge)}</b>${x.note ? `<span>${esc(x.note)}</span>` : ''}</button></li>`;
-  // Op de telefoon staat dit al onder Meer: die regels direct in beeld, daarna de groepen om uit te klappen.
-  const data = appMenuData();
-  const work = data.find(g => g.id === 'menus' && !g.direct);
-  const workHtml = work
-    ? `<div class="app-mm-group is-direct"><p class="app-mm-title">${esc(work.title)}</p><ul>${work.items.map(lineHtml).join('')}</ul></div>`
-    : '';
-  const groups = data
-    .filter(g => g !== work)
+  // Elke groep is een kopje om uit te klappen, dicht bij het openen: Recepten, Keukenteams, Functies, Mijn Savour.
+  const groups = appMenuData()
     .map(g =>
       g.direct
         ? directHtml(g)
-        : `<details class="app-mm-group"${work && g.id === 'mine' ? ' open' : ''}><summary>${esc(g.title)}${appMenuBadge(appMenuGroupBadge(g))}</summary><ul>${g.items.map(lineHtml).join('')}</ul>${g.side ? `<p class="app-mm-side">${esc(g.side.title)}</p><ul>${g.side.items.map(lineHtml).join('')}</ul>` : ''}</details>`
+        : `<details class="app-mm-group"><summary>${esc(g.title)}${appMenuBadge(appMenuGroupBadge(g))}</summary><ul>${g.items.map(lineHtml).join('')}</ul>${g.side ? `<p class="app-mm-side">${esc(g.side.title)}</p><ul>${g.side.items.map(lineHtml).join('')}</ul>` : ''}</details>`
     )
     .join('');
   const langs = `<div class="app-mm-lang" translate="no">${Object.keys(I18N_LANGUAGES)
@@ -288,7 +283,7 @@ function renderAppMenu() {
         `<button type="button"${code === currentLanguage ? ' aria-current="true"' : ''} onclick="appMenuLanguage('${code}')">${code.toUpperCase()}</button>`
     )
     .join('')}</div>`;
-  host.innerHTML = accountHtml + search + workHtml + groups + langs;
+  host.innerHTML = accountHtml + search + groups + langs;
 }
 
 // Andere taal kiezen in het menu: het menu blijft open, nu in de nieuwe taal.

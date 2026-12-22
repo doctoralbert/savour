@@ -6,6 +6,7 @@
 let menusOpenId = null;
 let menusTab = 'card'; // tabblad van het open menu: card, cost, mep of allergens
 let menusDishOpen = null; // het gerecht dat op de menukaart openstaat om te bewerken
+let menusFromCost = false; // geopend vanuit Kostprijs → Menu's: Terug gaat daar weer heen
 let menusShowArchive = false; // archief onder de menu's open of dicht
 
 function renderMenus() {
@@ -53,7 +54,8 @@ function menusListHtml() {
 
 // Elk menu als een klein menukaartje met de eerste gerechten (ook gebruikt door Foodcost → Menu's).
 // open is de naam van de functie die het menu opent.
-function menusTilesHtml(menus, open) {
+// extra(m): eigen regel onder een kaartje, bijvoorbeeld de kostprijs.
+function menusTilesHtml(menus, open, extra = null) {
   const edit = costCanEdit();
   return `<ul class="mn-tiles">${menus
     .map(m => {
@@ -66,7 +68,7 @@ function menusTilesHtml(menus, open) {
             .map(x => `<span translate="no">${esc(x.d.name)}</span>`)
             .join('') + (more > 1 ? `<span class="mn-tile-more">+ <span class="kp-n">${more}</span></span>` : '')
         : `<span class="mn-tile-more">${esc(t('nog geen gerechten'))}</span>`;
-      return `<li class="mn-tile${m.kind === 'arrangement' ? '' : ' is-carte'}"><button type="button" class="mn-tile-open" onclick="${open}('${id}')"><small>${esc(t(m.kind === 'arrangement' ? 'Gangenmenu' : 'À la carte'))}</small><b translate="no">${esc(m.name)}</b><span class="mn-tile-dishes">${lines}</span><small><span class="kp-n">${dishes.length}</span> <span>${esc(t(dishes.length === 1 ? 'gerecht' : 'gerechten'))}</span>${m.period ? ` · <span translate="no">${esc(m.period)}</span>` : ''}</small></button>${edit ? `<button type="button" class="mn-tile-edit" onclick="editCostMenu('${id}')" aria-label="${esc(t('Menu aanpassen'))}" title="${esc(t('Menu aanpassen'))}">${icon('more')}</button>` : ''}</li>`;
+      return `<li class="mn-tile${m.kind === 'arrangement' ? '' : ' is-carte'}"><button type="button" class="mn-tile-open" onclick="${open}('${id}')"><small>${esc(t(m.kind === 'arrangement' ? 'Gangenmenu' : 'À la carte'))}</small><b translate="no">${esc(m.name)}</b><span class="mn-tile-dishes">${lines}</span><small><span class="kp-n">${dishes.length}</span> <span>${esc(t(dishes.length === 1 ? 'gerecht' : 'gerechten'))}</span>${m.period ? ` · <span translate="no">${esc(m.period)}</span>` : ''}</small>${extra ? extra(m) : ''}</button>${edit ? `<button type="button" class="mn-tile-edit" onclick="editCostMenu('${id}')" aria-label="${esc(t('Menu aanpassen'))}" title="${esc(t('Menu aanpassen'))}">${icon('more')}</button>` : ''}</li>`;
     })
     .join('')}</ul>`;
 }
@@ -74,6 +76,7 @@ function menusTilesHtml(menus, open) {
 function menusOpen(id) {
   menusOpenId = id ? String(id) : null;
   menusDishOpen = null;
+  menusFromCost = false;
   menusTab = 'card';
   renderMenus();
   window.scrollTo({ top: 0 });
@@ -88,7 +91,7 @@ function menusMenuHtml(menuId) {
   const edit = costCanEdit();
   const mid = escJs(m.id);
   const dishes = menusDishesOf(m.id);
-  const back = `<button type="button" class="btn-quiet kp-back" onclick="menusOpen(null)">← <span>${esc(t('Menu’s'))}</span></button>`;
+  const back = `<button type="button" class="btn-quiet kp-back" onclick="${menusFromCost ? 'backToCostMenus()' : 'menusOpen(null)'}">← <span>${esc(menusFromCost ? costName() : t('Menu’s'))}</span></button>`;
   const tabs = [
     ['card', 'Kaart'],
     ['cost', 'Kostprijs'],

@@ -28,7 +28,15 @@ const HELP_TOPICS = {
       ],
       [
         'Recepten en gerechten',
-        'Bij Recepten zie je de kostprijs van elk recept. Bij Gerechten zet je recepten en ingrediënten bij elkaar zoals ze op het bord komen, per menu gebundeld. Snel rekenen is voor een losse berekening.'
+        'Bij Recepten zie je de kostprijs van elk recept. Bij Gerechten zet je recepten en ingrediënten bij elkaar zoals ze op het bord komen, per menu gebundeld.'
+      ],
+      [
+        'Calculator',
+        'Reken snel een gerecht door dat nog niet in Savour staat. Met “Opslaan als gerecht” komt het bij Gerechten. De ingetikte prijzen gelden dan alleen voor dat gerecht; je prijslijst verandert niet.'
+      ],
+      [
+        'Menu’s',
+        'Dezelfde menu’s als onder Functies → Menu’s, met wat ze kosten. Wat je op de ene plek verandert, staat ook op de andere.'
       ],
       [
         'Nooit € 0',

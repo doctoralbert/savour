@@ -237,6 +237,7 @@ function openCostLine(recipeId, index) {
         `<span class="kp-n">${fcMoney(Number(s.price.price))}</span> <span>${esc(t('voor'))}</span> <span translate="no">${esc(s.price.pack_text || fcQty(Number(s.price.pack_qty), s.price.pack_unit))}</span>${sup} <small>${esc(costDate(s.price.valid_from))}</small>`
       );
     }
+    if (s.dishPrice) row('Geldt voor', esc(t('alleen dit gerecht')));
     if (s.unitPrice) {
       if (s.unitPrice.discount) row('Korting leverancier', fcPct(s.unitPrice.discount));
       const u = s.unitPrice.unit;
@@ -303,7 +304,12 @@ function openCostLine(recipeId, index) {
       ? `<button type="button" class="btn-quiet" onclick="openDishEditor('${rid}')">← ${esc(t('Gerecht'))}</button>`
       : `<button type="button" class="btn-quiet" onclick="openRecipeCostDialog('${rid}')">← ${esc(t('Kostprijs'))}</button>`
   ];
-  if (edit && !s.recipe)
+  if (edit && s.dishPrice)
+    actions.push(
+      `<button type="button" class="btn gold" onclick="askDishPrice('${rid}', '${key}')">${esc(t('Prijs aanpassen'))}</button>`,
+      `<button type="button" class="btn" onclick="setCostChoice('${rid}', '${key}', null)">${esc(t('Mijn prijslijst gebruiken'))}</button>`
+    );
+  if (edit && !s.recipe && !s.dishPrice)
     actions.push(
       `<button type="button" class="btn gold" onclick="closeCostDialog();openCostProductEditor({ id: '${escJs(product?.id || '')}', key: '${key}', line: '${escJs(line)}', recipeId: '${rid}' })">${esc(t(product ? 'Prijs of product aanpassen' : 'Prijs invullen'))}</button>`
     );
@@ -861,13 +867,14 @@ function renderFoodcost() {
   }
   // Altijd beginnen bij het overzicht: de drie stappen en wat er nog openstaat. "Binnenkort" hoort bij savour.page.
   if (costTab === null || costTab === 'soon') costTab = 'overview';
-  // Vijf tabbladen, elk met één taak (2026-12-20). Oude tabbladen van een bewaarde stand of een oude link:
-  // Leveranciers staat onder Prijzen, menu's hebben hun eigen scherm (Menu's) en staan hier gebundeld bij Gerechten.
+  // Elk tabblad heeft één taak. Leveranciers (oude stand of link) staat onder Prijzen. Menu's (terug sinds
+  // 2026-12-22) toont dezelfde menu's als het scherm Menu's; een menu opent daar, op het tabblad Kostprijs.
   if (costTab === 'suppliers') costTab = 'ingredients';
-  if (costTab === 'menus') costTab = 'dishes';
   const tabs = [
     ['overview', 'Overzicht'],
+    ['quick', 'Calculator'],
     ['dishes', 'Gerechten'],
+    ['menus', 'Menu’s'],
     ['recipes', 'Recepten'],
     ['ingredients', 'Prijzen'],
     // Op de telefoon een tandwiel, zodat alle tabbladen in één rij passen.
@@ -884,10 +891,15 @@ function renderFoodcost() {
             ? costRecipesHtml()
             : costTab === 'quick'
               ? costQuickHtml()
-              : costDishesHtml();
-  // Snel rekenen hoort bij Gerechten: dat tabblad blijft oplichten.
-  host.innerHTML = `${costTabsHtml(tabs, costTab === 'quick' ? 'dishes' : costTab)}${body}${costLiveViewSwitchHtml(true)}`;
+              : costTab === 'menus'
+                ? costMenusHtml()
+                : costDishesHtml();
+  host.innerHTML = `${costTabsHtml(tabs)}${body}${costLiveViewSwitchHtml(true)}`;
   if (costTab === 'quick') startCostQuick();
+  // Op de telefoon schuift de rij tabbladen: het gekozen tabblad altijd in beeld.
+  const row = host.querySelector('.kp-tabs');
+  const tab = row?.querySelector('.is-on');
+  if (tab) row.scrollLeft = tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2;
   // Na vernieuwen of Terug vanuit een recept: het gerecht of de kostprijs die open stond weer openen.
   const reopen = costReopen;
   costReopen = null;
@@ -1239,10 +1251,80 @@ function costRecipesHtml() {
     )}${list.length ? '' : `<p class="muted kp-none">${esc(t('Geen recepten in deze lijst.'))}</p>`}</div>${more}`;
 }
 
-// ---- Snel rekenen: het handmatige formulier van de website (js/foodcost-calc.js), zonder iets op te slaan in je
-// account. Handig om snel een gerecht door te rekenen dat nog niet in Savour staat. ----
+// ---- Calculator: het formulier van de website (js/foodcost-calc.js), om snel een gerecht door te rekenen dat nog
+// niet in Savour staat. Met data-app rekent hij in euro met je eigen doel en btw, en kun je opslaan als gerecht. ----
 function costQuickHtml() {
-  return `<section class="kp-section"><p><button type="button" class="btn-quiet kp-back" onclick="setCostTab('dishes')">← ${esc(t('Gerechten'))}</button></p><p class="muted">${esc(t('Reken snel een gerecht door zonder recept in Savour: vul de ingrediënten met hun inkoopprijs in. Dit blijft alleen in deze browser staan. Voor je eigen recepten, prijslijsten en menu’s gebruik je de andere tabbladen.'))}</p><div class="kp-quick"><div class="fc-calc" translate="no"></div></div></section>`;
+  return `<section class="kp-section"><p class="muted">${esc(t('Reken snel een gerecht door: vul de ingrediënten met hun inkoopprijs in. Klopt het, sla het dan op als gerecht. De prijzen blijven bij dat gerecht; je prijslijst verandert niet.'))}</p><div class="kp-quick"><div class="fc-calc" translate="no" data-app="${foodcostTestOn() && costCanEdit() ? 'save' : 'view'}" data-vat="${esc(costData.settings?.vat_pct ?? 9)}" data-target="${esc(costData.settings?.target_pct ?? 30)}" data-save="${esc(fcT('Opslaan als gerecht'))}" data-steps="${esc(fcT('De bereiding hoort bij een recept en gaat niet mee; die blijft hier in de calculator staan.'))}"></div></div></section>`;
+}
+// Berekening uit de calculator bewaren als gerecht. calc: { name, portions, target, sellEx, total, rows } (getallen of
+// null). Eerst rekent Savour het gerecht na: komt er iets anders uit dan de calculator liet zien, dan slaat hij niets
+// op. Geeft true als het gerecht bewaard is.
+async function saveQuickDish(calc) {
+  if (!costCanEdit()) {
+    costProNotice();
+    return false;
+  }
+  if (costData.dishesMissing) {
+    toast(t('De database is nog niet bijgewerkt. Probeer het later nog eens.'));
+    return false;
+  }
+  const stop = text => {
+    toast(fcT(text));
+    return false;
+  };
+  if (!(calc.portions > 0)) return stop('Vul eerst het aantal porties in.');
+  const parts = fcQuickParts(calc.rows, calc.portions, ingredientKey);
+  if (parts.error) {
+    const text = {
+      naam: 'Geef elk ingrediënt een duidelijke naam.',
+      eenheid: 'De eenheid past niet bij de prijs.',
+      prijs: 'Kijk de prijs of de verpakking na.',
+      dubbel: 'Dit ingrediënt staat er twee keer in met een andere prijs of eenheid. Geef ze een eigen naam.'
+    }[parts.error];
+    toast((parts.name ? parts.name + ': ' : '') + fcT(text));
+    return false;
+  }
+  if (!parts.components.length) return stop('Vul eerst je ingrediënten in.');
+  if (parts.components.length > 60) return stop('Een gerecht kan hoogstens 60 onderdelen hebben.');
+  let name = calc.name.trim();
+  if (!name) {
+    const v = await askText(t('Naam van het gerecht, zoals op de kaart'), '');
+    if (v === null || !v.trim()) return false;
+    name = v.trim();
+  }
+  name = name.slice(0, 120);
+  if (calc.total != null) {
+    const r = costDishAsRecipe({ id: 'calculator', name, components: parts.components });
+    const c = fcRecipeCost(r, { ...costWorld(r), settingsFor: () => ({ portions: 1, choices: parts.choices }) });
+    if (!c.complete || Math.abs(c.total - calc.total) > Math.max(0.02, calc.total * 0.005))
+      return stop('Savour kan deze berekening niet precies zo bewaren. Kijk de namen en eenheden na.');
+  }
+  const same = costData.dishes.some(d => !d.archived && d.name.toLowerCase() === name.toLowerCase());
+  if (
+    same &&
+    !(await askConfirm(`${name}\n\n${t('Er is al een gerecht met deze naam. Toch als nieuw gerecht opslaan?')}`, {
+      confirmLabel: t('Opslaan')
+    }))
+  )
+    return false;
+  const row = {
+    name,
+    components: parts.components,
+    choices: parts.choices,
+    sell_price: calc.sellEx > 0 ? Math.round(calc.sellEx * 10000) / 10000 : null,
+    // Alleen een eigen doel als het afwijkt; anders volgt het gerecht je instelling.
+    target_pct:
+      calc.target > 0 && calc.target < 100 && calc.target !== (Number(costData.settings.target_pct) || 30)
+        ? Math.round(calc.target * 100) / 100
+        : null
+  };
+  const d = await saveCostDish({ id: '', ...row }, row);
+  if (!d) return false;
+  costTab = 'dishes';
+  toast(t('Opgeslagen als gerecht'));
+  // Het menu kiezen kan rustig hierna: het gerecht staat er al.
+  placeCostDish(d);
+  return true;
 }
 function startCostQuick() {
   if (window.savourFoodcostCalc) return window.savourFoodcostCalc();
@@ -1276,7 +1358,7 @@ function setCostSearch(value) {
 function costDishesHtml() {
   const edit = costCanEdit();
   const dishes = costData.dishes.filter(d => !d.archived).map(d => ({ d, ...costOfDish(d) }));
-  const head = `<div class="kp-section-head"><h3>${esc(t('Gerechten'))} <small>${dishes.length}</small></h3>${edit ? `<div class="kp-head-actions"><button type="button" class="btn btn-sm gold" onclick="newCostDish()">${esc(t('Gerecht maken'))}</button><button type="button" class="btn btn-sm" onclick="setCostTab('quick')">${esc(t('Snel rekenen'))}</button></div>` : ''}</div><p class="muted">${esc(t('Een gerecht is een bord zoals het op de kaart staat: porties van je recepten en losse ingrediënten, met een verkoopprijs. Bijvoorbeeld 160 g kabeljauw, 1 portie beurre blanc en 1 portie bloemkoolcrème.'))}</p>`;
+  const head = `<div class="kp-section-head"><h3>${esc(t('Gerechten'))} <small>${dishes.length}</small></h3>${edit ? `<div class="kp-head-actions"><button type="button" class="btn btn-sm gold" onclick="newCostDish()">${esc(t('Gerecht maken'))}</button></div>` : ''}</div><p class="muted">${esc(t('Een gerecht is een bord zoals het op de kaart staat: porties van je recepten en losse ingrediënten, met een verkoopprijs. Bijvoorbeeld 160 g kabeljauw, 1 portie beurre blanc en 1 portie bloemkoolcrème.'))}</p>`;
   if (!dishes.length) return `<section class="kp-section">${head}</section>`;
   const row = x =>
     `<button type="button" class="kp-trow${x.over ? ' is-over' : ''}" onclick="openDishEditor('${escJs(x.d.id)}')"><span class="kp-name" translate="no">${esc(x.d.name)}</span><span data-label="${esc(fcT('Kostprijs'))}">${x.d.components.length ? (x.c.complete ? (x.c.indicated ? '≈ ' : '') : '≥ ') + fcMoney(x.c.total) : '–'}${x.c.complete || !x.d.components.length ? '' : ` <span class="kp-chip">${x.c.open} ${esc(t('open'))}</span>`}</span><span data-label="${esc(fcT('Verkoopprijs'))}">${x.sell ? fcMoney(x.sell) : '–'}</span><span data-label="${esc(fcT('Foodcost %'))}">${x.pct != null ? `${(x.c.complete ? '' : '≥ ') + fcPct(x.pct)}${x.over || x.c.complete ? ` <small class="kp-verdict${x.over ? ' is-high' : ''}">${esc(t(x.over ? 'Boven je doel' : 'Binnen je doel'))}</small>` : ''}` : '–'}</span><span data-label="${esc(fcT('Marge'))}">${x.margin != null ? fcMoney(x.margin) : '–'}</span></button>`;
@@ -1331,8 +1413,11 @@ async function newCostDish(menuId) {
     { id: '', name: name.trim(), components: [], choices: {} },
     { name: name.trim(), components: [] }
   );
-  if (!d) return;
-  // Meteen in een menu (2026-12-18): de kok werkt meestal vanuit een menu.
+  if (d) await placeCostDish(d, menuId);
+}
+
+// Een nieuw gerecht meteen in een menu zetten (2026-12-18: de kok werkt meestal vanuit een menu) en openen.
+async function placeCostDish(d, menuId) {
   const menus = costData.menus.filter(m => !m.archived);
   if (menuId === undefined && menus.length) {
     menuId = await askChoice(t('In welk menu staat dit gerecht?'), [
@@ -1563,10 +1648,35 @@ async function renameDishPart(id, i) {
   const { amount, name } = fcLineParts(part.line);
   const v = await askText(t('Naam van het onderdeel'), name);
   if (v === null || !v.trim() || v.trim() === name) return;
-  await saveDishParts(
-    d,
-    d.components.map((c, n) => (n === i ? { ...c, line: (amount ? amount + ' ' : '') + v.trim() } : c))
+  const line = (amount ? amount + ' ' : '') + v.trim();
+  const components = d.components.map((c, n) => (n === i ? { ...c, line } : c));
+  // Een prijs of vast bedrag van dit onderdeel verhuist mee naar de nieuwe naam.
+  const choices = { ...d.choices };
+  const was = ingredientKey(part.line);
+  const now = ingredientKey(line);
+  if (choices[was] && was !== now && !choices[now]) {
+    choices[now] = choices[was];
+    if (!components.some(c => ingredientKey(c.line) === was)) delete choices[was];
+  }
+  if (await saveCostDish(d, { components, choices })) {
+    costRefresh();
+    openDishEditor(d.id);
+  }
+}
+
+// De prijs die alleen bij dit gerecht hoort (uit de calculator) aanpassen; verpakking en afval blijven gelijk.
+async function askDishPrice(dishId, key) {
+  if (!costCanEdit()) return costProNotice();
+  const p = costDish(dishId)?.choices?.[key]?.price;
+  if (!p) return;
+  const v = await askText(
+    `${fcT('Inkoopprijs zonder btw voor')} ${fcQty(Number(p.pack_qty), p.pack_unit)}`,
+    fcNum(Number(p.price))
   );
+  if (v === null) return;
+  const n = fcInputNumber(v);
+  if (n === null || !(n >= 0)) return toast(t('Vul een bedrag in, bijvoorbeeld 24,50.'));
+  await setCostChoice(dishId, key, { price: { ...p, price: n } });
 }
 
 async function removeDishPart(id, i) {
@@ -1857,12 +1967,43 @@ async function setCostSetting(field, value) {
 }
 
 // ---- Menu's ----
-// Een menu staat op één plek: het scherm Menu's, met het tabblad Kostprijs (js/features/menus.js).
-function openCostMenu(id) {
+// Een menu staat op één plek: het scherm Menu's, met het tabblad Kostprijs (js/features/menus.js). Terug gaat naar
+// Kostprijs → Menu's (menusFromCost).
+function openCostMenu(id, tab = 'cost') {
   menusOpenId = String(id);
   menusDishOpen = null;
-  menusTab = 'cost';
+  menusTab = tab;
+  menusFromCost = true;
   go('menus');
+  window.scrollTo({ top: 0 });
+}
+function backToCostMenus() {
+  menusOpenId = null;
+  menusFromCost = false;
+  costTab = 'menus';
+  go('foodcost');
+}
+
+// Tabblad Menu's: dezelfde kaartjes als het scherm Menu's, met wat het menu kost. Bij een gangenmenu telt alles op
+// (iedereen eet alles); bij een kaart zegt alleen de gemiddelde foodcost iets.
+function costMenusHtml() {
+  const menus = costData.menus.filter(m => !m.archived);
+  const make = costCanEdit()
+    ? `<div class="kp-head-actions"><button type="button" class="btn btn-sm gold" onclick="newCostMenu()">${esc(t('Menu maken'))}</button></div>`
+    : '';
+  const sum = m => {
+    const items = costMenuItems(m.id);
+    if (!items.length) return '';
+    if (m.kind === 'arrangement')
+      return `<span class="kp-tile-cost"><span>${esc(t('Kostprijs'))}</span> <b>${(items.every(x => x.c.complete) ? '' : '≥ ') + fcMoney(items.reduce((s, x) => s + x.c.total, 0))}</b></span>`;
+    const priced = items.filter(x => x.sell && x.c.complete);
+    return `<span class="kp-tile-cost"><span>${esc(t('Gemiddelde foodcost'))}</span> <b>${priced.length ? fcPct(priced.reduce((s, x) => s + fcFoodcostPct(x.c.total, x.sell), 0) / priced.length) : '–'}</b></span>`;
+  };
+  return `<section class="kp-section"><div class="kp-section-head"><h3>${esc(t('Menu’s'))} <small>${menus.length}</small></h3>${make}</div><p class="muted">${esc(t('Dezelfde menu’s als onder Functies → Menu’s. Wat je op de ene plek verandert, staat ook op de andere.'))}</p>${menus.length ? menusTilesHtml(menus, 'openCostMenu', sum) : `<p class="muted">${esc(t('Nog geen menu’s.'))}</p>`}</section>`;
+}
+async function newCostMenu() {
+  const saved = await menusCreate();
+  if (saved) openCostMenu(saved.id, 'card');
 }
 
 function costMenuItems(menuId) {
