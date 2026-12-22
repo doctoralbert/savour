@@ -4166,6 +4166,8 @@ export const patternsFr = {
   'Toegestaan: het recept staat nu ook bij de ander.':
     'Autorisé : la recette est maintenant aussi chez l’autre personne.',
   'Niet toegestaan.': 'Refusé.',
+  // ---- Persoonlijke melding van Savour (2026-12-22) ----
+  'Recepten bekijken': 'Voir les recettes',
   // ---- Kijk in je e-mail: blijvend scherm na aanmelden en wachtwoord vergeten (2026-12-14) ----
   '^Opnieuw sturen over (\\d+) s$': 'Renvoyer dans $1 s'
 };

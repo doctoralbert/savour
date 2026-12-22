@@ -650,9 +650,44 @@ function htmlToRecipeText(html) {
       !readerIsIngredientLine(t)
     );
   };
+  // De regels binnen een kop, opsomming of tabelcel: een zacht regeleinde en een nieuwe alinea zijn een nieuwe
+  // regel. Alleen textContent plakte ze aan elkaar ("PISTACHIO PASTE240G GREEN PISTACHIO").
+  const innerLines = el => {
+    const copy = el.cloneNode(true);
+    copy.querySelectorAll('br').forEach(br => br.replaceWith('\n'));
+    copy.querySelectorAll('p, div, li, tr, h1, h2, h3, h4, h5, h6').forEach(b => {
+      b.before('\n');
+      b.append('\n');
+    });
+    copy.querySelectorAll('td, th').forEach(c => c.append(' '));
+    return copy.textContent
+      .split('\n')
+      .map(l => l.replace(/\s+/g, ' ').trim())
+      .filter(Boolean);
+  };
+  // Een tabelrij: gewone cellen op één regel. Staan er in de cellen meer regels onder elkaar, evenveel per cel
+  // (links de hoeveelheden, rechts de producten), dan hoort regel 1 bij regel 1; anders cel voor cel.
+  const rowLines = tr => {
+    const cells = [...tr.children].map(innerLines).filter(c => c.length);
+    if (cells.every(c => c.length === 1)) return [cells.map(c => c[0]).join(' ')];
+    if (cells.every(c => c.length === cells[0].length)) return cells[0].map((_, i) => cells.map(c => c[i]).join(' '));
+    return cells.flat();
+  };
   const walk = node => {
     for (const el of node.children) {
       const tag = el.tagName.toLowerCase();
+      // Een kop met zachte regeleinden: de eerste regel is de kop, de rest zijn gewone regels.
+      if (/^h[1-6]$/.test(tag) && el.querySelector('br')) {
+        const [first, ...rest] = innerLines(el);
+        if (rest.length) {
+          const head = el.ownerDocument.createElement('div');
+          head.append(el.ownerDocument.createElement(tag));
+          head.firstElementChild.textContent = first;
+          walk(head);
+          lines.push(...rest);
+          continue;
+        }
+      }
       // Kop 1 is altijd een receptgrens. Kop 2/3 en vette regels zijn "zacht" (#b): een receptnaam
       // óf een onderdeel als "Deel 1" of "Deeg"; dat beslist de lezer (splitRecipeText).
       // Een kop als "Ingrediënten" of "Bereiding" (vaak Kop 2) is een sectiekopje binnen het recept, nooit
@@ -671,8 +706,8 @@ function htmlToRecipeText(html) {
         el.querySelectorAll('br').forEach(br => br.replaceWith('\n'));
         lines.push(...el.textContent.split('\n').map(l => l.replace(/\s+/g, ' ').trim()));
       } else if (tag === 'p') lines.push(text(el));
-      else if (tag === 'li') lines.push(`- ${text(el)}`);
-      else if (tag === 'tr') lines.push([...el.children].map(text).filter(Boolean).join(' '));
+      else if (tag === 'li') lines.push(...innerLines(el).map(l => `- ${l}`));
+      else if (tag === 'tr') lines.push(...rowLines(el));
       else if (/^(ul|ol|table|thead|tbody|div|blockquote)$/.test(tag)) walk(el);
       else lines.push(text(el));
     }
@@ -991,13 +1026,49 @@ async function odtToText(file) {
   const zip = await JSZip.loadAsync(await file.arrayBuffer());
   const xml = await zip.file('content.xml')?.async('string');
   if (!xml) throw new Error('Dit ODT-bestand bevat geen leesbare tekst.');
+  return htmlToRecipeText(odtXmlToHtml(xml));
+}
+
+// ODT naar eenvoudige HTML, zodat een .odt door dezelfde lezer gaat als een Word-bestand (htmlToRecipeText).
+// Regeleinden, tabs en dubbele spaties zijn in ODT eigen elementen zonder tekst; die vielen vroeger weg, waardoor
+// een heel recept één regel werd (een Pro-klant kreeg zo ruim 100 recepten met alle ingrediënten aan elkaar).
+function odtXmlToHtml(xml) {
   const doc = new DOMParser().parseFromString(xml, 'application/xml');
-  const lines = [];
-  doc.querySelectorAll('h, p').forEach(el => {
-    const t = el.textContent.replace(/\s+/g, ' ').trim();
-    lines.push(el.localName === 'h' && t ? `# ${t}` : t);
-  });
-  return lines.join('\n');
+  const body = [...doc.getElementsByTagName('*')].find(el => el.localName === 'body');
+  if (!body) return '';
+  // Verwijderde tekst (wijzigingen bijhouden), opmerkingen en beschrijvingen van plaatjes zijn geen recepttekst.
+  const skip = new Set(['tracked-changes', 'annotation', 'annotation-end', 'note-citation', 'title', 'desc']);
+  const blocks = { p: 'p', list: 'ul', table: 'table', 'table-row': 'tr', 'table-cell': 'td' };
+  const inline = (node, after) => {
+    let out = '';
+    for (const n of node.childNodes) {
+      if (n.nodeType === 3) out += esc(n.nodeValue);
+      if (n.nodeType !== 1 || skip.has(n.localName)) continue;
+      if (n.localName === 'line-break') out += '<br>';
+      else if (n.localName === 'tab' || n.localName === 's') out += ' ';
+      // Een tekstvak of voetnoot in een alinea: als eigen alinea's erna.
+      else if (n.localName === 'text-box' || n.localName === 'note-body') after.push(block(n));
+      else out += inline(n, after);
+    }
+    return out;
+  };
+  const block = node => {
+    let out = '';
+    for (const n of node.children) {
+      const name = n.localName;
+      if (skip.has(name)) continue;
+      if (name === 'p' || name === 'h') {
+        const level = Math.min(6, Math.max(1, Number(n.getAttribute('text:outline-level')) || 1));
+        const tag = name === 'h' ? `h${level}` : 'p';
+        const after = [];
+        out += `<${tag}>${inline(n, after)}</${tag}>${after.join('')}`;
+      } else if (name === 'list-item' || name === 'list-header') out += `<li>${block(n)}</li>`;
+      else if (blocks[name]) out += `<${blocks[name]}>${block(n)}</${blocks[name]}>`;
+      else out += block(n);
+    }
+    return out;
+  };
+  return block(body);
 }
 
 // Recepten uit tekst halen met de eigen lezer (js/features/recipe-reader.js). Categorie via de trefwoorden

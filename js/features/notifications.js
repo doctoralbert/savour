@@ -158,3 +158,31 @@ function closeNotificationsOnOutside(event) {
   if (event.type !== 'keydown' && event.target.closest?.('[data-notif-btn]')) return;
   toggleNotifications(null, false);
 }
+
+// Persoonlijke melding van Savour aan deze gebruiker (tabel personal_notices, supabase/2026-12-22-persoonlijke-meldingen.sql):
+// één venster bij het openen. Pas als de gebruiker het sluit telt het als gezien; daarna komt het nooit terug.
+async function offerPersonalNotice() {
+  if (!currentUser || demoMode) return;
+  const userId = currentUser.id;
+  const { data, error } = await supabaseClient
+    .from('personal_notices')
+    .select('id,title,body,show_concepts')
+    .eq('user_id', userId)
+    .is('seen_at', null)
+    .order('created_at')
+    .limit(1);
+  const notice = data?.[0];
+  if (error || !notice) return;
+  // Staat er al een ander venster of een rondleiding open? Even wachten, anders sluiten we dat af.
+  for (let i = 0; i < 60 && (dialogResolve || tourState); i++) await new Promise(r => setTimeout(r, 1000));
+  if (dialogResolve || tourState || currentUser?.id !== userId) return;
+  const message = `${notice.title}\n\n${notice.body}`;
+  const toConcepts = notice.show_concepts && conceptRecipes().length > 0;
+  const choice = await askChoice(
+    message,
+    toConcepts ? [{ value: 'bekijk', label: t('Recepten bekijken'), primary: true, icon: 'book' }] : [],
+    { icon: 'info', cancelLabel: t('Sluiten') }
+  );
+  await supabaseClient.rpc('savour_notice_seen', { _id: notice.id });
+  if (choice === 'bekijk') showConcepts(true);
+}
