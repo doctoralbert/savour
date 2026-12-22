@@ -353,6 +353,8 @@ async function startDatabaseSession(user) {
       sendAccountSource();
       askSignupSource();
       refreshCommunityUnread();
+      // Een persoonlijk bericht van Savour (personal_notices)? Eén keer als venster.
+      setTimeout(() => offerPersonalNotice().catch(e => console.warn('Persoonlijke melding', e)), 1500);
       // Recepten die de AI al las maar die nooit zijn opgeslagen (venster dicht tijdens importeren)? Aanbieden.
       setTimeout(() => offerPendingAiImports().catch(e => console.warn('Openstaande imports', e)), 2500);
       // Recepten met opmaakresten van een import? Eén keer vragen of Savour ze mag opschonen.

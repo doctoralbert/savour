@@ -11762,6 +11762,8 @@ export const patterns = [
     'Permitido: la receta ya está también en sus recetas.'
   ],
   ['Niet toegestaan.', 'Not allowed.', 'Nicht erlaubt.', 'No permitido.'],
+  // ---- Persoonlijke melding van Savour (2026-12-22) ----
+  ['Recepten bekijken', 'View recipes', 'Rezepte ansehen', 'Ver recetas'],
   // ---- Kijk in je e-mail: blijvend scherm na aanmelden en wachtwoord vergeten (2026-12-14) ----
   ['^Opnieuw sturen over (\\d+) s$', 'Send again in $1 s', 'Erneut senden in $1 s', 'Volver a enviar en $1 s']
 ];

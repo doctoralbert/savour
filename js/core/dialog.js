@@ -60,7 +60,7 @@ function closeDialog(value) {
   el?._returnFocus?.focus?.();
 }
 
-function openDialog({ message, confirmLabel, danger, withInput, value, choices, icon: badge }) {
+function openDialog({ message, confirmLabel, cancelLabel, danger, withInput, value, choices, icon: badge }) {
   // Een eventueel nog open venster eerst als 'annuleren' afsluiten.
   if (dialogResolve) closeDialog(null);
   const el = dialogElement();
@@ -86,6 +86,7 @@ function openDialog({ message, confirmLabel, danger, withInput, value, choices, 
   ok.hidden = !!choices;
   ok.classList.toggle('gold', !danger);
   ok.classList.toggle('sv-danger', !!danger);
+  el.querySelector('[data-cancel]').textContent = cancelLabel || t('Annuleren');
   // Keuzeknoppen: elke knop sluit het venster met zijn eigen waarde.
   const box = el.querySelector('.sv-dialog-choices');
   box.hidden = !choices;
@@ -128,9 +129,9 @@ async function askConfirm(message, { confirmLabel, danger, icon: sign } = {}) {
 }
 
 // Laat de gebruiker kiezen uit een paar opties. choices: [{ value, label, hint?, primary?, icon? }] (icon: naam uit icons.js).
-// Geeft de gekozen value, of null bij annuleren.
-async function askChoice(message, choices, { icon: sign } = {}) {
-  const result = await openDialog({ message, choices, icon: sign });
+// cancelLabel: andere tekst voor Annuleren, bijv. Sluiten bij een mededeling. Geeft de gekozen value, of null bij annuleren.
+async function askChoice(message, choices, { icon: sign, cancelLabel } = {}) {
+  const result = await openDialog({ message, choices, icon: sign, cancelLabel });
   return result && typeof result === 'object' ? result.choice : null;
 }
 
