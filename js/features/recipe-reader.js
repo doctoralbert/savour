@@ -6,8 +6,9 @@
 // Dit bestand gebruikt geen pagina-elementen, zodat tests/lezer.test.mjs het ook buiten de browser kan testen.
 
 // Ook "Ingrediënten (4 personen)" en "Ingrediënten voor 4 personen": de opbrengst staat dan in groep 1 of 2.
+// En de kolomkop van een tabel (2026-12-22): "Amount Ingredient", "Qty Ingredient", "Hoeveelheid Ingrediënt".
 const READER_INGREDIENTS_HEADING =
-  /^(?:ingredi[eë]nten|ingredients?|benodigdheden|benodigd|nodig|wat heb je nodig\??|boodschappen(?:lijst)?|(?:here[’']?s\s+)?what\s+you[’']?ll\s+need|you[’']?ll\s+need|you\s+will\s+need|what\s+you\s+need|zutaten|ingredientes|ingr[eé]dients)\s*(?:\(([^)]*)\)|\s(voor\s+\d[^:]*))?\s*[:=-]?\s*$/i;
+  /^(?:(?:amounts?|qty|quantity|quantities|hoeveelheid|aantal|menge|cantidad|quantit[eé])\s+(?:ingredients?|ingredi[eë]nt(?:en)?|zutat(?:en)?|ingredientes?|ingr[eé]dients?)|ingredi[eë]nten|ingredients?|benodigdheden|benodigd|nodig|wat heb je nodig\??|boodschappen(?:lijst)?|(?:here[’']?s\s+)?what\s+you[’']?ll\s+need|you[’']?ll\s+need|you\s+will\s+need|what\s+you\s+need|zutaten|ingredientes|ingr[eé]dients)\s*(?:\(([^)]*)\)|\s(voor\s+\d[^:]*))?\s*[:=-]?\s*$/i;
 // "Bereiding: Meng alles." of "Ingrediënten: 200 g boter" op één regel.
 const READER_INLINE_HEADING =
   /^(ingredi[eë]nten|ingredients?|benodigdheden|bereiding(?:swijze)?|werkwijze|methode|method|instructies|zutaten|zubereitung|ingredientes|elaboraci[oó]n|preparaci[oó]n|ingr[eé]dients|pr[eé]paration)\s*:\s*(\S.*)$/i;
@@ -31,6 +32,7 @@ const READER_QTY =
 const READER_STARTS_WITH_QTY = new RegExp(`^${READER_QTY}\\s*(?:${READER_UNIT}\\b\\.?)?\\s*\\S`, 'i');
 const READER_QUALITATIVE =
   /^(?:snufje|snuf|scheutje|scheut|mespunt(?:je)?|handje|handvol|beetje|wat|een paar|enkele|naar smaak|zout|peper|zout en peper|peper en zout|olie|olijfolie|boter|suiker|water|bloem)\b|\b(?:naar smaak|naar behoefte|eventueel|optioneel)\)?\.?$/i;
+const READER_ARROWS = /^[↓↑→←⇓⇒\s]+$/;
 const READER_BULLET = /^[-–•*·▪◦●]\s*/;
 const READER_STEP_NUMBER = /^(?:stap\s*\d+\s*[:.)-]?|\d+\s*[.)]\s+(?=\D))\s*/i;
 const READER_STARTS_WITH_TIME =
@@ -53,6 +55,15 @@ function readerClean(line) {
   // Opmaak uit ChatGPT en andere markdown-tekst (2026-11-11): "**Ingredients**", "**Yield:** 40", "*(Source: …)*"
   // en een scheidingslijn "---". De tekst zelf blijft precies staan; alleen de opmaaktekens gaan weg.
   if (/^([-*_])(?:\s*\1){2,}$/.test(x)) return '';
+  // Een tabelrij in markdown: "| 45g | Water |" wordt "45g Water"; de streepjesrij "|---|---|" valt weg.
+  if (/^\|.*\|$/.test(x)) {
+    if (/^[|\s:-]+$/.test(x)) return '';
+    x = x
+      .split('|')
+      .map(c => c.trim())
+      .filter(Boolean)
+      .join(' ');
+  }
   x = x.replace(/\*\*(?=\S)(.+?)(?<=\S)\*\*/g, '$1').replace(/__(?=\S)(.+?)(?<=\S)__/g, '$1');
   const italic = x.match(/^([*_])(?=\S)(.+?)(?<=\S)\1$/);
   if (italic) x = italic[2];
@@ -147,7 +158,9 @@ function readerSplitRunOn(line) {
     )
       return pieces;
   }
-  const cuts = [...masked.matchAll(new RegExp(`\\s+(?=${qty}\\s*[\\p{L}(])`, 'giu'))].map(m => m.index);
+  const cuts = [
+    ...masked.matchAll(new RegExp(`\\s+(?=${qty}\\s*[\\p{L}(])(?!${READER_QTY}\\s*(?:inch|cm|mm)\\b)`, 'giu'))
+  ].map(m => m.index);
   const qtyFirst = [0, ...cuts]
     .map((from, i) => x.slice(from, i < cuts.length ? cuts[i] : x.length).trim())
     .filter(Boolean)
@@ -266,10 +279,15 @@ function readerLooksLikeStepStart(line) {
 
 // Zeker een stap, ook zonder punt: begint met "Alles", of noemt een temperatuur of tijd zonder met een
 // hoeveelheid te beginnen ("Bakken op 240C", "Siroop inkoken tot 107C", "Alles in blender").
+// In het Engels staat het werkwoord vooraan ("Bring to full pressure", "reduce to 1000g"). Alleen met een verbindingswoord
+// erbij: "Mix spice" en "Strain yoghurt" kunnen ook een ingrediënt zijn.
+const READER_ENGLISH_STEP =
+  /^(?:all (?:the )?ingredients\b|(?:add|bake|blend|blitz|boil|braise|bring|chill|combine|cook|cool|cover|cut|drain|fold|fry|heat|infuse|leave|melt|mix|pass|place|pour|pre-?heat|put|reduce|remove|roast|season|seal|simmer|soak|stir|strain|sweat|toast|transfer|whisk)\b(?! of\b).*\b(?:to|the|for|in|into|on|onto|with|until|and|all|through|over|from|by|down|off|it|them)\b)/i;
 function readerIsSureStep(line) {
   if (READER_STARTS_WITH_QTY.test(line) && !READER_STARTS_WITH_TIME.test(line)) return false;
   return (
     /^alles\b/i.test(line) ||
+    READER_ENGLISH_STEP.test(line) ||
     READER_KITCHEN_VERB.test(line) ||
     READER_STARTS_WITH_TIME.test(line) ||
     /\d\s*(?:°|’|')?\s*c\b/i.test(line) ||
@@ -417,12 +435,14 @@ function parseCompositeBlock(lines) {
   const read = parts.map(p => ({ name: p.name, r: parseRecipeBlock([p.name || head.title, ...p.lines]) }));
   const ingredients = [];
   const steps = [];
+  const described = [];
   let yieldText = head.yield || '';
   const rank = { high: 2, medium: 1, low: 0 };
   let confidence = 'high';
   for (const { name, r } of read) {
     if (!r) continue;
     if (!yieldText && r.yield) yieldText = r.yield;
+    if (r.description) described.push(r.description);
     if (r.ingredients.length) ingredients.push(...(name ? [`${name}:`] : []), ...r.ingredients);
     if (r.steps.length) steps.push(...(name ? [`${name}:`] : []), ...r.steps);
     // Een onderdeel zonder ingrediënten (alleen bereiding) maakt het geheel niet onzeker.
@@ -434,20 +454,42 @@ function parseCompositeBlock(lines) {
     ingredients,
     steps,
     yield: yieldText,
+    ...(described.length ? { description: described.join(' · ') } : {}),
     readerConfidence: ingredients.length || steps.length ? confidence : 'low',
     source: lines.map(l => l.replace(READER_PART_MARK, '')).join('\n')
   };
 }
 
+// Ingrediënten zonder opsommingsteken en daarna regels mét ("500g Water" en dan "- Clean and cut the shallots"):
+// de opsomming is de bereiding, ook zonder punt en zonder kopje. Niet bij een hoeveelheid of een paar losse woorden
+// ("- zeezout"). Ook een regel die de oven voorverwarmt is nooit een ingrediënt.
+function readerIsBulletStep(line, bare) {
+  const x = line.replace(READER_BULLET, '');
+  if (!bare || READER_STARTS_WITH_QTY.test(x)) return false;
+  if (/^(?:pre-?\s?heat\b|(?:verwarm|heiz)\b.*\b(?:oven|ofen)\b)/i.test(x)) return true;
+  return READER_BULLET.test(line) && x.split(/\s+/).length >= 3;
+}
+
 function parseRecipeBlock(block) {
   const lines0 = readerLines(block).filter(Boolean);
   // Markeringen van readerPercentSheets: twijfel en notities (zoals "26 brix") voor de beschrijving.
-  const doubt = lines0.includes(READER_DOUBT_MARK);
+  // Losse pijltjes op een kladje ("↓") zeggen alleen dat er een volgorde is: geen ingrediënt, wel reden om na te kijken.
+  const doubt = lines0.includes(READER_DOUBT_MARK) || lines0.some(l => READER_ARROWS.test(l));
   const fromSheet = lines0.includes(READER_SHEET_MARK);
   const marked = lines0.filter(l => READER_NOTE_MARK.test(l)).map(l => l.replace(READER_NOTE_MARK, ''));
-  const all = lines0.filter(l => l !== READER_DOUBT_MARK && l !== READER_SHEET_MARK && !READER_NOTE_MARK.test(l));
+  const all = lines0.filter(
+    l => l !== READER_DOUBT_MARK && l !== READER_SHEET_MARK && !READER_NOTE_MARK.test(l) && !READER_ARROWS.test(l)
+  );
   if (!all.length) return null;
-  if (all.some(l => READER_PART_MARK.test(l))) return parseCompositeBlock(all);
+  if (all.some(l => READER_PART_MARK.test(l))) {
+    const whole = parseCompositeBlock(all);
+    const description = [...marked, whole.description].filter(Boolean).join(' · ');
+    return {
+      ...whole,
+      ...(description ? { description } : {}),
+      readerConfidence: doubt && whole.readerConfidence === 'high' ? 'medium' : whole.readerConfidence
+    };
+  }
   // Notities over de bron ("(Source: …)", "(No method provided.)") zijn geen ingrediënt of stap.
   const tipsAt = all.indexOf(READER_TIPS_MARK);
   const tips = tipsAt > 0 ? readerJoinBrokenSteps(all.slice(tipsAt + 1)) : [];
@@ -475,6 +517,7 @@ function parseRecipeBlock(block) {
   if (hasIngredientsHeading || hasStepsHeading) {
     // Met kopjes: de kopjes bepalen waar alles hoort.
     let mode = hasIngredientsHeading ? 'before' : 'ingredients';
+    let bare = false; // alle ingrediënten tot nu toe staan zonder opsommingsteken
     for (const l of rest) {
       const ingHead = l.match(READER_INGREDIENTS_HEADING);
       if (ingHead) {
@@ -496,10 +539,16 @@ function parseRecipeBlock(block) {
         if (!hasStepsHeading && ingredients.length && readerLooksLikeSentence(l) && !readerIsIngredientLine(l)) {
           mode = 'steps';
           steps.push(readerCleanStep(l));
+        } else if (!hasStepsHeading && readerIsBulletStep(l, bare)) {
+          mode = 'steps';
+          steps.push(readerCleanStep(l));
         } else if (READER_META_LINE.test(l)) intro.push(l);
         // Alleen een kopje "Werkwijze": een duidelijke stap ervóór ("Au bain-marie verwarmen tot 40c") is geen ingrediënt.
         else if (!hasIngredientsHeading && readerIsSureStep(l) && !readerIsIngredientLine(l)) intro.push(l);
-        else ingredients.push(l.replace(READER_BULLET, ''));
+        else {
+          bare = !READER_BULLET.test(l) && (bare || !ingredients.length);
+          ingredients.push(l.replace(READER_BULLET, ''));
+        }
       } else steps.push(readerCleanStep(l));
     }
     // Staan onder "Bereiding" vooral ingrediëntregels ("- 2 L JDV", "- 4 kg ui"), dan klopt het kopje in de
@@ -563,7 +612,7 @@ function parseRecipeBlock(block) {
 
   // Inleiding en notities (bijv. "Oven: 180 °C") gaan voorop in de bereiding, zodat niets verloren gaat.
   // In Word afgebroken zinnen worden weer één stap.
-  const allSteps = readerJoinBrokenSteps([...intro, ...steps].filter(Boolean));
+  const allSteps = readerJoinBrokenSteps([...intro.map(l => l.replace(READER_BULLET, '')), ...steps].filter(Boolean));
   const name = title || 'Onbenoemd recept';
   const structured =
     ((hasIngredientsHeading || hasStepsHeading) && !headingsLookWrong) || cleanWithoutHeadings || fromSheet;
@@ -1277,6 +1326,138 @@ function readerPercentSheets(lines0) {
   return out;
 }
 
+// ---- Uitgetypte foto's en scans (2026-12-22) ----
+//
+// Een map foto's of scans die met AI is uitgetypt heeft boven elke bladzijde een label: "Image 4 — Beef Stock",
+// "Foto 7 & 8: Bisque", "Page 3 - Duck sauce / Pickled orange". Dat label is de receptgrens. Per bladzijde:
+// - "A / B" in het label, met A en B als kopje op de bladzijde: losse recepten;
+// - andere kopjes met een eigen ingrediëntentabel of eigen stappen: onderdelen van hetzelfde recept;
+// - "(continuation)": de regels horen bij het recept van de bladzijde ervoor;
+// - datum met initialen, seizoen, opmerkingen van de uittyper en eigendomsregels: naar de beschrijving.
+// Alleen bij minstens twee van zulke labels; elke andere tekst leest splitRecipeText zoals altijd.
+const READER_PAGE_LABEL =
+  /^(?:#b\s+|#{1,3}\s+)?(?:image|photo|picture|foto|afbeelding|page|pagina|bild|seite|imagen|p[aá]gina)s?\s+\d+(?:\s*(?:,|&|-|–|\+|and|en|und|y|et)\s*\d+)*\s*(?:\([^)]*\)\s*)?[—–:-]\s*(\S.*)$/i;
+const READER_CONTENTS_HEADING =
+  /^(?:#b\s+|#{1,3}\s+)?(?:table of contents|contents|inhoud(?:sopgave)?|inhaltsverzeichnis|inhalt|[ií]ndice|table des mati[eè]res|sommaire)\s*:?$/i;
+const READER_PAGE_CONTINUED = /\b(?:continuation|continued|vervolg|fortsetzung|continuaci[oó]n|suite)\b/i;
+const READER_PAGE_CUT = /\b(?:cut off|afgesneden|abgeschnitten|unreadable|illegible|onleesbaar|unleserlich)\b/i;
+const READER_PAGE_NOTE =
+  /^(?:\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}(?:\s*,\s*\p{L}{1,4})?|(?:spring|summer|autumn|fall|winter|lente|zomer|herfst|frühling|sommer|herbst)\s+\d{4}|the information in this document is the property of\b.*)$/iu;
+
+const readerPageKey = t =>
+  String(t || '')
+    .replace(/\([^)]*\)/g, ' ')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, '');
+
+// Een inhoudsopgave is geen recept. Alleen regels die eindigen op een paginanummer én verderop echt als titel
+// terugkomen gaan weg; al het andere blijft staan.
+function readerWithoutContents(lines) {
+  const at = lines.findIndex(l => READER_CONTENTS_HEADING.test(l));
+  if (at < 0) return lines;
+  const all = new Map();
+  const plain = l => l.replace(/^#(?:b|#{0,2})\s+/, '').trim();
+  lines.forEach((l, i) => all.set(plain(l), i));
+  let end = at + 1;
+  while (end < lines.length) {
+    const m = lines[end].match(/^(\S.*?)[\s.…]+\d{1,4}$/);
+    if (lines[end] && !(m && all.get(plain(m[1])) > end)) break;
+    end++;
+  }
+  const entries = lines.slice(at + 1, end).filter(Boolean).length;
+  return entries >= 3 ? [...lines.slice(0, at), ...lines.slice(end)] : lines;
+}
+
+// Eén bladzijde naar blokken regels, elk met de naam vooraan (zie hierboven).
+function readerPageBlocks(label, body) {
+  const pieces = label.split(/\s+\/\s+/).filter(Boolean);
+  const several = pieces.length > 1;
+  // Opmerkingen over de foto zelf ("(handwritten)") horen niet in de naam, wel in de beschrijving.
+  const asBlock = name => {
+    const notes = [];
+    let title = name.replace(/\s*\(((?:handwritten|handgeschreven|handschriftlich|cookbook page)[^)]*)\)/gi, (m, n) => {
+      notes.push(`#note ${n}`);
+      return '';
+    });
+    const cut =
+      READER_PAGE_CONTINUED.test(title) ||
+      READER_PAGE_CUT.test(title) ||
+      /\b(?:mep list|general notes|information)\b/i.test(title);
+    title = title.replace(/^\((.*)\)$/, '$1').replace(/^(?:for the|voor de|voor het|für die|für den)\s+(?=\S)/i, '');
+    title = title.charAt(0).toUpperCase() + title.slice(1);
+    return [title, ...notes, ...(cut ? [READER_DOUBT_MARK] : [])];
+  };
+  let lines = body.filter(Boolean);
+  // De naam staat vaak nog eens bovenaan de bladzijde zelf, soms over twee regels.
+  if (!several)
+    for (const n of [1, 2])
+      if (lines.length > n && readerPageKey(lines.slice(0, n).join(' ')) === readerPageKey(label)) {
+        lines = lines.slice(n);
+        break;
+      }
+  const blocks = [asBlock(pieces[0])];
+  const used = new Set();
+  let current = blocks[0];
+  // Binnen een tabel (vanaf de kolomkop tot de eerste stap) is "To taste Salt" een ingrediënt, geen kopje.
+  let inTable = false;
+  lines.forEach((l, i) => {
+    const next = lines[i + 1] || '';
+    if (/^\[[^\]]*\bnotes?\]$/i.test(l)) return; // leeg sjabloonkopje "[Recipe Notes]"
+    if (READER_PAGE_NOTE.test(l) || /^\(.{12,}\)$/.test(l)) {
+      current.push(`#note ${readerNoteText(l)}`);
+      if (READER_PAGE_CUT.test(l)) current.push(READER_DOUBT_MARK);
+      return;
+    }
+    const name = l.replace(/^#(?:b|#{0,2})\s+/, '');
+    const named = name.replace(/:$/, '');
+    const plain = !READER_BULLET.test(l) && !readerIsHeading(l) && readerLooksLikeTitle(named);
+    const piece =
+      several && plain ? pieces.findIndex((p, k) => !used.has(k) && readerPageKey(p) === readerPageKey(named)) : -1;
+    if (piece >= 0) {
+      used.add(piece);
+      if (piece > 0 || current.length > 1) blocks.push((current = asBlock(pieces[piece])));
+      if (READER_BULLET.test(next)) current.push('Bereiding');
+      inTable = false;
+      return;
+    }
+    const isPart =
+      plain &&
+      (READER_INGREDIENTS_HEADING.test(next) || (READER_BULLET.test(next) && !inTable && !readerIsSureStep(named)));
+    // Een kopje met direct een opsomming eronder, zonder tabel: dat zijn stappen, geen ingrediënten.
+    if (isPart) current.push(`#part ${named}`, ...(READER_BULLET.test(next) ? ['Bereiding'] : []));
+    else current.push(l);
+    if (READER_INGREDIENTS_HEADING.test(l)) inTable = true;
+    else if (READER_BULLET.test(l)) inTable = false;
+  });
+  // Losse zinnen tussen de naam en de eerste tabel ("Must be made fresh every day.") zijn een toelichting.
+  for (const b of blocks) {
+    const table = b.findIndex(l => READER_PART_MARK.test(l) || readerIsHeading(l));
+    for (let i = 1; i < table; i++)
+      if (!/^#/.test(b[i]) && !READER_BULLET.test(b[i]) && !readerIsIngredientLine(b[i]) && !readerYieldFrom(b[i]))
+        b[i] = `#note ${b[i]}`;
+  }
+  return blocks;
+}
+
+// Geeft { before, blocks } of null als de tekst geen bladzijdelabels heeft.
+function readerPhotoPages(lines0) {
+  if (lines0.filter(l => READER_PAGE_LABEL.test(l)).length < 2) return null;
+  const lines = readerWithoutContents(lines0);
+  const at = lines.map((l, i) => (READER_PAGE_LABEL.test(l) ? i : -1)).filter(i => i >= 0);
+  if (at.length < 2) return null;
+  const blocks = [];
+  at.forEach((from, n) => {
+    const label = lines[from].match(READER_PAGE_LABEL)[1].trim();
+    const page = readerPageBlocks(label, lines.slice(from + 1, at[n + 1]));
+    // "(continuation)" zonder eigen naam: de bladzijde begint midden in het recept ervoor.
+    const first = label.split(/\s+\/\s+/)[0];
+    if (blocks.length && /^\(?\s*\p{L}+\s*\)?$/u.test(first) && READER_PAGE_CONTINUED.test(first))
+      blocks[blocks.length - 1].push(...page.shift().slice(1));
+    blocks.push(...page);
+  });
+  return { before: lines.slice(0, at[0]), blocks };
+}
+
 // ---- Tekst met mogelijk meerdere recepten ----
 
 // Splitst tekst in recepten. Een nieuw recept begint bij een Word-kop (# ), bij een receptnaam die
@@ -1286,7 +1467,14 @@ function splitRecipeText(text) {
   const raw = String(text || '')
     .replace(/\r/g, '')
     .replace(/ /g, ' ');
-  const lines = readerLines(readerPercentSheets(raw.split('\n').map(readerClean)));
+  const cleaned = raw.split('\n').map(readerClean);
+  const pages = readerPhotoPages(cleaned);
+  if (pages)
+    return [
+      ...splitRecipeText(pages.before.join('\n')),
+      ...pages.blocks.map(parseRecipeBlock).filter(r => r && (r.ingredients.length || r.steps.length))
+    ];
+  const lines = readerLines(readerPercentSheets(cleaned));
   const nextFilled = from => {
     for (let j = from; j < lines.length; j++) if (lines[j]) return { line: lines[j], index: j };
     return { line: '', index: -1 };

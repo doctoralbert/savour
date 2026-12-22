@@ -39,6 +39,8 @@ anders; een hoeveelheid achteraan gaat naar voren, `readerQtyFirst`, "Boter 250 
 gaan eruit (`aiStepOnlyIngredients`, de kok ziet welke); "twijfel" met twee gelijke lezingen vervalt (`withoutEmptyDoubts`); een tweede foto
 zonder titel en ingrediënten hoort bij het recept ervoor (`mergeContinuationPages`). Savour vraagt één keer of het oude recepten met zulke resten mag opschonen (`offerRecipeTidy`, back-up in `recipe_tidy_backups`,
 `supabase/2026-11-11-recepten-opschonen.sql`).
+Uitgetypte foto's en scans ("Image 4 — Beef Stock" boven elke bladzijde, kolomkop "Amount Ingredient") leest `readerPhotoPages`: per bladzijde een recept,
+"A / B" in het label geeft losse recepten, andere kopjes worden onderdelen, "(continuation)" hoort bij het recept ervoor (22 december 2026).
 Wat de kok zelf verbetert is de belangrijkste les voor de lezer: per geïmporteerd recept bewaart `recipe_import_origins` wat de lezer/AI las
 (`as_read`) en wat de kok opsloeg (`as_saved`); verschil met het recept nu = latere verbeteringen (`saveImportOrigins`, alleen met
 "Help de Savour-lezer verbeteren", `supabase/2026-11-11-import-herkomst.sql`). Claude controleert elke avond de imports en de

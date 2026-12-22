@@ -12,6 +12,122 @@ const { splitRecipeText } = ctx;
 
 // t = titel, y = opbrengst, i = ingrediënten (exact), s = bereiding (exact of aantal), c = zekerheid
 const cases = [
+  // Uitgetypte foto's (2026-12-22), nagemaakt met verzonnen recepten: een Pro-klant leverde een map foto's aan die
+  // met AI was uitgetypt. De lezer herkende daar 2 van de 92 recepten.
+  {
+    name: 'Uitgetypte foto’s: label per bladzijde is de receptgrens, kolomkop, tabel met streepjes en inhoudsopgave',
+    text: `Table of Contents
+Image 1 — Tomato Water 2
+Image 2 — Fennel Jam / Pickled Radish 2
+Image 3 — (continuation) / For the herb oil 3
+
+#b Image 1 — Tomato Water
+03/02/24, Jd
+[Recipe Notes]
+Amounts Ingredients
+2kg Ripe tomatoes
+To taste Salt
+To taste White pepper
+- Blitz the tomatoes and hang them overnight in a cloth
+- Season and chill.
+
+Image 2 — Fennel Jam / Pickled Radish
+FENNEL JAM
+Qty Ingredient
+500g Fennel
+50g Sugar
+- Cook everything slowly until sticky.
+PICKLED RADISH
+Qty Ingredient
+200g Radish
+100g Rice vinegar
+- Warm the vinegar.
+
+Image 3 — (continuation) / For the herb oil
+- Pour over the radish and leave for one day.
+For the herb oil
+| Amount | Ingredient |
+|---|---|
+| 100g | Parsley |
+| 300g | Grapeseed oil |
+- Blend at 70 degrees and strain.`,
+    expect: [
+      {
+        t: 'Tomato Water',
+        i: ['2kg Ripe tomatoes', 'To taste Salt', 'To taste White pepper'],
+        s: ['Blitz the tomatoes and hang them overnight in a cloth', 'Season and chill.'],
+        c: 'high'
+      },
+      { t: 'Fennel Jam', i: ['500g Fennel', '50g Sugar'], s: ['Cook everything slowly until sticky.'] },
+      {
+        t: 'Pickled Radish',
+        i: ['200g Radish', '100g Rice vinegar'],
+        s: ['Warm the vinegar.', 'Pour over the radish and leave for one day.']
+      },
+      { t: 'Herb oil', i: ['100g Parsley', '300g Grapeseed oil'], s: ['Blend at 70 degrees and strain.'] }
+    ]
+  },
+  {
+    name: 'Uitgetypte foto’s: kopjes op één bladzijde zijn onderdelen, afgesneden bladzijde geeft twijfel',
+    text: `Foto 1: Celery Tart
+Celery cream
+Amount Ingredient
+300g Celeriac
+100g Cream
+- Cook until soft.
+For the base:
+Amount Ingredient
+200g Flour
+90g Butter
+- Rub together and rest.
+To serve:
+- Fill the base with the cream.
+
+Foto 2: (Onion broth, top cut off)
+400g Onion
+- Simmer for 1 hour.`,
+    expect: [
+      {
+        t: 'Celery Tart',
+        i: ['Celery cream:', '300g Celeriac', '100g Cream', 'For the base:', '200g Flour', '90g Butter'],
+        s: [
+          'Celery cream:',
+          'Cook until soft.',
+          'For the base:',
+          'Rub together and rest.',
+          'To serve:',
+          'Fill the base with the cream.'
+        ]
+      },
+      { t: 'Onion broth, top cut off', i: ['400g Onion'], s: ['Simmer for 1 hour.'], c: 'medium' }
+    ]
+  },
+  {
+    name: 'Kolomkop en stappen met streepjes zonder punt, ook zonder bladzijdelabels',
+    text: `Radish butter
+Amount Ingredient
+250g Butter
+80g Radish, sliced 2inch by 2inch
+- Clean and grate the radish
+- Fold into the soft butter`,
+    expect: [
+      {
+        t: 'Radish butter',
+        i: ['250g Butter', '80g Radish, sliced 2inch by 2inch'],
+        s: ['Clean and grate the radish', 'Fold into the soft butter'],
+        c: 'high'
+      }
+    ]
+  },
+  {
+    name: 'Kladje in het Engels: pijltje is geen ingrediënt en geeft twijfel',
+    text: `Shallot reduction
+500g Shallots
+1000g Red wine
+↓
+Reduce to 300g`,
+    expect: [{ t: 'Shallot reduction', i: ['500g Shallots', '1000g Red wine'], s: ['Reduce to 300g'], c: 'medium' }]
+  },
   {
     name: 'Koksnotities zonder kopjes: lege regels, tussenstappen en kale getallen',
     text: `Rode biet gel
