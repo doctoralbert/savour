@@ -92,7 +92,13 @@ function renderRecipeList(list, hostId, countId, context) {
       host.innerHTML = `<div class="library-welcome" style="--welcome-photo:url('/assets/keuken/vuur-grill.jpg')"><div><h3>${esc(t('De recepten van je keuken staan in het keukenteam'))}</h3><p><span>${esc(t('Je bent lid van'))}</span> <b translate="no">${esc(team.name)}</b>. <span>${esc(t('Je eigen receptenboek is nog leeg; daar zet je recepten die alleen van jou zijn.'))}</span></p><div class="library-welcome-actions"><button type="button" class="btn gold" onclick="openShared('${escJs(team.id)}')"><span>${esc(t('Open'))}</span> <span translate="no">${esc(team.name)}</span></button><button type="button" class="btn" onclick="go('import');showImportPanel()">${esc(t('Eigen recepten importeren'))}</button></div></div></div>`;
       return;
     }
-    host.innerHTML = `<div class="library-welcome" style="--welcome-photo:url('/assets/keuken/vuur-grill.jpg')"><div><h3>Je receptenboek is nog leeg</h3><p>Importeer je Word-bestanden, PDF's of foto's van kladjes in één keer, of voer zelf een recept in.</p><div class="library-welcome-actions"><button type="button" class="btn gold" onclick="go('import');showImportPanel()">Recepten importeren</button><button type="button" class="btn" onclick="newRecipe()">Zelf invoeren</button></div></div></div>`;
+    const starts = [
+      ['file', 'upload', t('Bestanden kiezen')],
+      ['camera', 'camera', t('Foto maken')],
+      ['text', 'paste', t('Tekst plakken')]
+    ];
+    if (onPhone() && isPro()) starts.unshift(...starts.splice(1, 1));
+    host.innerHTML = `<div class="library-welcome" style="--welcome-photo:url('/assets/keuken/vuur-grill.jpg')"><div><h3>${esc(t('Je receptenboek is nog leeg'))}</h3><p>${esc(t('De Savour-lezer zet ingrediënten en bereiding op de goede plek. Jij kijkt het na voordat het wordt opgeslagen.'))}</p><div class="library-welcome-actions">${starts.map(([key, sign, label], i) => `<button type="button" class="btn${i ? '' : ' gold'}" onclick="welcomeChoice('${key}')">${icon(sign, { size: 18 })}<span>${esc(label)}</span>${key === 'camera' && !isPro() ? ' <span class="pro-tag">Pro</span>' : ''}</button>`).join('')}</div><div class="library-welcome-links"><button type="button" onclick="welcomeChoice('example')">${esc(t('Probeer met een voorbeeldrecept'))}</button><button type="button" onclick="welcomeChoice('new')">${esc(t('Zelf een recept typen'))}</button></div></div></div>`;
     return;
   }
   host.innerHTML = sorted.length

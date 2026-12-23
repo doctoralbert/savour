@@ -1542,6 +1542,143 @@ body.savour-light .ai-import-note {
   min-height: 56px;
   font-size: var(--sv-fs-md);
 }
+/* Het welkom begint meteen: drie grote knoppen, de eerste in goud. */
+.welcome-starts {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 20px;
+}
+.welcome-box .welcome-start {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  width: 100%;
+  min-height: 72px;
+  padding: 14px 18px;
+  border: 1px solid var(--sv-line-strong);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--sv-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.welcome-box .welcome-start:hover {
+  border-color: var(--sv-gold);
+}
+.welcome-start i {
+  display: inline-flex;
+  flex: 0 0 auto;
+  color: var(--sv-gold);
+}
+.welcome-start b,
+.welcome-start small {
+  display: block;
+}
+.welcome-start b {
+  font-size: var(--sv-fs-md);
+  font-weight: 600;
+}
+.welcome-start small {
+  margin-top: 2px;
+  color: var(--sv-text-2);
+  font-size: var(--sv-fs-sm);
+}
+.welcome-box .welcome-start.is-first {
+  border-color: #e8ca8d;
+  background: #e8ca8d;
+}
+.welcome-start.is-first i,
+.welcome-start.is-first b,
+.welcome-start.is-first small {
+  color: #17130b;
+}
+.welcome-box > .welcome-tip {
+  margin: 0;
+  font-size: var(--sv-fs-sm);
+  text-align: center;
+}
+
+/* Voorbeeldrecept: het kladje op papier, ernaast wat de lezer ervan maakte. */
+.welcome-box.is-example {
+  max-width: 860px;
+}
+.reader-example {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 18px;
+  margin: 0 0 24px;
+}
+.reader-example-note,
+.reader-example-result {
+  padding: 20px;
+  border-radius: 14px;
+}
+.reader-example-note {
+  background: #f4ecd8;
+  color: #2d2820;
+}
+.reader-example-result {
+  border: 1px solid var(--sv-line-strong);
+}
+.reader-example small {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--sv-text-2);
+  font-size: var(--sv-fs-sm);
+}
+.reader-example .reader-example-note small {
+  color: #6b604c;
+}
+.reader-example pre {
+  margin: 0;
+  color: #2d2820;
+  font-family: 'Segoe Print', 'Bradley Hand', 'Comic Neue', cursive;
+  font-size: 15px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+}
+.reader-example h2 {
+  margin: 0;
+  font-family: var(--sv-font-display);
+  font-size: 24px;
+  font-weight: 500;
+}
+.reader-example-yield {
+  margin: 4px 0 14px;
+  color: var(--sv-text-2);
+}
+.reader-example b {
+  color: var(--sv-gold);
+  font-size: var(--sv-fs-sm);
+  font-weight: 600;
+}
+.reader-example ul,
+.reader-example ol {
+  margin: 6px 0 14px;
+  padding-left: 20px;
+  line-height: 1.6;
+}
+.reader-example ol {
+  margin-bottom: 0;
+}
+.library-welcome-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 14px;
+}
+.library-welcome-links button {
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgba(238, 232, 220, 0.86);
+  font: inherit;
+  font-size: var(--sv-fs-sm);
+  text-decoration: underline;
+  cursor: pointer;
+}
 .welcome-more {
   display: flex;
   flex-wrap: wrap;
@@ -1789,6 +1926,9 @@ body.savour-light .ai-import-note {
 @media (max-width: 760px) {
   .welcome-box {
     padding: 28px 20px;
+  }
+  .reader-example {
+    grid-template-columns: 1fr;
   }
   .start-checklist-steps {
     grid-template-columns: 1fr;
@@ -2187,4 +2327,18 @@ body.savour-light .tour-spot {
 }
 body.savour-light .tour-layer.is-center {
   background: rgba(20, 16, 8, 0.5);
+}
+
+/* Het voorbeeldrecept valt iets meer op dan zelf typen; op de donkere foto blijven de knoppen in beide thema's gelijk. */
+body.savour-light .welcome-box .eyebrow {
+  color: var(--sv-gold);
+}
+body.savour-light #appShell .library-welcome .btn.gold {
+  border-color: #e8ca8d !important;
+  background: #e8ca8d !important;
+  color: #17130b !important;
+}
+.welcome-starts ~ .welcome-more button:first-child {
+  color: var(--sv-gold);
+  font-weight: 600;
 }

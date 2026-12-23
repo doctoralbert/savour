@@ -2568,18 +2568,10 @@ function toggleAdminArchive() {
 }
 // Herkomst van een account (api/admin.js, accountSource): bron, met de groep klein eronder.
 function adminSourceCell(a) {
-  // Zelf aangegeven (askSignupSource) gaat voor; de automatisch gevonden bron staat klein eronder.
-  const auto = a.source ? `${adminEscape(a.source.name)} · ${adminEscape(a.source.group)}` : 'automatisch onbekend';
-  const answered = a.answer && !['Overgeslagen', 'Niet beantwoord'].includes(a.answer);
-  const note = a.answer && !answered ? ` · vraag ${a.answer.toLowerCase()}` : '';
-  if (answered) {
-    const other = a.answer_other ? `: ${adminEscape(a.answer_other)}` : '';
-    return `<b>${adminEscape(a.answer)}${other}</b><small>zelf · ${auto}</small>`;
-  }
-  if (!a.source) return `<span class="admin-muted">onbekend${note}</span>`;
-  return `${adminEscape(a.source.name)}<small>${adminEscape(a.source.group)}${note}</small>`;
+  if (!a.source) return '<span class="admin-muted">onbekend</span>';
+  return `${adminEscape(a.source.name)}<small>${adminEscape(a.source.group)}</small>`;
 }
-// Samenvatting: wat accounts zelf aangaven, en wat Savour automatisch vond (alleen waar het bekend is).
+// Samenvatting: waar accounts vandaan komen, voor zover Savour dat automatisch vond.
 function renderAdminSources() {
   const host = $('adminSources');
   if (!host) return;
@@ -2594,17 +2586,11 @@ function renderAdminSources() {
           .join(' · ')}</div>`
       : '';
   };
-  host.innerHTML =
-    line(
-      'Zelf aangegeven',
-      adminAccounts.filter(a => a.answer).map(a => a.answer),
-      adminAccounts.length
-    ) +
-    line(
-      'Automatisch gevonden',
-      adminAccounts.filter(a => a.source).map(a => a.source.name),
-      adminAccounts.length
-    );
+  host.innerHTML = line(
+    'Automatisch gevonden',
+    adminAccounts.filter(a => a.source).map(a => a.source.name),
+    adminAccounts.length
+  );
 }
 
 const adminMoney = v =>

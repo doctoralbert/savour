@@ -2468,10 +2468,10 @@ const tidyCases = [
     },
     to: {
       ingredients: [
-        "3'157 g milch",
+        "3'157 g Milch",
         "1'260 g Eigelb",
-        "3'157 g sahne 35%",
-        '208 schokolade 72%',
+        "3'157 g Sahne 35%",
+        '208 Schokolade 72%',
         '730 g weiße Schokolade 34%',
         'Farina 2862 3'
       ],
@@ -2584,6 +2584,29 @@ if (sheetText !== sheetWant) {
   console.log(`✗ Excel: tabellen tegen elkaar aan worden twee blokken\n   kreeg ${JSON.stringify(sheetText)}`);
 } else console.log('✓ Excel: tabellen tegen elkaar aan worden twee blokken');
 
+// Het voorbeeldrecept in het welkom (READER_EXAMPLE in js/features/onboarding.js): de echte lezer moet het in alle
+// vijf talen foutloos lezen, anders ziet een nieuw account meteen een slecht resultaat.
+vm.runInContext(fs.readFileSync(new URL('../js/features/onboarding.js', import.meta.url), 'utf8'), ctx);
+const exampleNotes = vm.runInContext('READER_EXAMPLE', ctx);
+const exampleCases = Object.entries(exampleNotes);
+for (const [lang, note] of exampleCases) {
+  const read = splitRecipeText(note);
+  const tidy = ctx.tidyRecipeLines(read[0]);
+  const ok =
+    read.length === 1 &&
+    read[0].title === note.split('\n')[0] &&
+    read[0].yield &&
+    tidy.ingredients.length === 5 &&
+    tidy.ingredients.slice(0, 4).every(x => /^\d/.test(x)) &&
+    // Duitse zelfstandige naamwoorden houden hun hoofdletter.
+    (lang !== 'de' || tidy.ingredients[0] === '50 g Senf') &&
+    tidy.steps.length === 3;
+  if (!ok) {
+    failed++;
+    console.log(`✗ Voorbeeldrecept (${lang})\n   kreeg ${JSON.stringify({ ...read[0], ...tidy })}`);
+  } else console.log(`✓ Voorbeeldrecept (${lang})`);
+}
+
 const total =
   cases.length +
   fixCases.length +
@@ -2591,6 +2614,7 @@ const total =
   lineCases.length +
   tidyCases.length +
   headingCases.length +
-  sheetCases.length;
+  sheetCases.length +
+  exampleCases.length;
 console.log(`\n${total - failed} van ${total} geslaagd`);
 process.exit(failed ? 1 : 0);

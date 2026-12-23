@@ -343,6 +343,8 @@ let tourTries = 0;
 function toursAutoOn() {
   if (!currentUser || document.body.classList.contains('guest-recipe')) return false;
   if (demoMode) return true;
+  // Een leeg receptenboek: eerst het eerste recept, dan pas uitleg over knoppen. Het i-knopje werkt altijd.
+  if (!recipes.length && !sharedRecipes.length) return false;
   const made = String(currentUser.created_at || '').slice(0, 10);
   return !!made && made >= TOUR_SINCE;
 }

@@ -1525,6 +1525,7 @@ async function approveBatchDraft(index) {
 async function approveConcepts(ids) {
   const list = (ids || []).map(String).filter(id => recipes.some(r => String(r.id) === id && r.concept));
   if (!list.length || !currentUser) return 0;
+  noteFirstRecipe();
   const { data, error } = await supabaseClient
     .from('recipes')
     .update({ status: null })
@@ -1538,6 +1539,8 @@ async function approveConcepts(ids) {
   const done = new Set((data || []).map(r => String(r.id)));
   recipes.forEach(r => done.has(String(r.id)) && (r.concept = false));
   renderNotifications();
+  // Pas nadat het scherm is bijgewerkt.
+  if (done.size) setTimeout(() => offerFirstRecipeStep(list[0]), 300);
   return done.size;
 }
 
@@ -2910,6 +2913,7 @@ async function persistBatchRecipes() {
   // Beide opslaan-knoppen (boven en onder) tegelijk uit, zodat niemand twee keer opslaat.
   document.querySelectorAll('[data-batch-save]').forEach(b => (b.disabled = true));
   btn.textContent = t('Opslaan…');
+  noteFirstRecipe();
   let saved = 0;
   const failures = [];
   const failedDrafts = [];
@@ -2991,7 +2995,10 @@ async function persistBatchRecipes() {
       );
       batchSkippedDupes = 0;
       // Eén recept goedgekeurd terwijl er nog meer klaarstaan: in het controlescherm blijven.
-      if (!batchHeldBack.length) go('recipes');
+      if (!batchHeldBack.length) {
+        go('recipes');
+        offerFirstRecipeStep(recipes.find(r => !r.concept && r.title === savedDrafts[0]?.title)?.id);
+      }
     }
   } catch (e) {
     console.error(e);

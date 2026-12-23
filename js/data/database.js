@@ -351,7 +351,6 @@ async function startDatabaseSession(user) {
       await resumeProIntent();
       touchAccountActivity(true, true);
       sendAccountSource();
-      askSignupSource();
       refreshCommunityUnread();
       // Een persoonlijk bericht van Savour (personal_notices)? Eén keer als venster.
       setTimeout(() => offerPersonalNotice().catch(e => console.warn('Persoonlijke melding', e)), 1500);

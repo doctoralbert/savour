@@ -15,6 +15,29 @@ export const strings = [
   ["Kies wat dit is", "Choose what this is", "Wähle, was das ist", "Elige qué es"],
   ["Schrijf je componenten zoals op de mep-lijst, bijvoorbeeld “knol gestoofd”. Klik op een onbekende naam en kies wat het is (Knolselderij): Savour onthoudt het voor al je recepten en gerechten.", "Write your components as on the prep list, for example “braised celeriac”. Click an unknown name and choose what it is (Celeriac): Savour remembers it for all your recipes and dishes.", "Schreib deine Komponenten wie auf der Mise-en-place-Liste, zum Beispiel „Knolle geschmort“. Klicke auf einen unbekannten Namen und wähle, was es ist (Knollensellerie): Savour merkt es sich für alle deine Rezepte und Gerichte.", "Escribe tus componentes como en la lista de mise en place, por ejemplo “apionabo guisado”. Haz clic en un nombre desconocido y elige qué es (Apionabo): Savour lo recuerda para todas tus recetas y platos."],
   ["Savour kijkt elke gedeelde prijs eerst na en gebruikt hem alleen samen met die van minstens 4 andere keukens, als mediaan. Je naam, leveranciers en losse prijzen worden nooit getoond. Zet je dit uit, dan telt je volgende berekening niet meer mee.", "Savour checks every shared price first and only uses it together with those of at least 4 other kitchens, as a median. Your name, suppliers and individual prices are never shown. Turn this off and your next calculation no longer counts.", "Savour prüft jeden geteilten Preis zuerst und nutzt ihn nur zusammen mit denen von mindestens 4 anderen Küchen, als Median. Dein Name, deine Lieferanten und einzelne Preise werden nie gezeigt. Schaltest du das aus, zählt deine nächste Berechnung nicht mehr mit.", "Savour revisa primero cada precio compartido y solo lo usa junto con los de al menos otras 4 cocinas, como mediana. Tu nombre, tus proveedores y los precios sueltos nunca se muestran. Si lo desactivas, tu próximo cálculo ya no cuenta."],
+  // ---- Het welkom: meteen beginnen, voorbeeldrecept en de stap na het eerste recept (2026-12-23) ----
+  [', zet je eerste recept erin.', ', add your first recipe.', ', füge dein erstes Rezept hinzu.', ', añade tu primera receta.'],
+  ['Zet je eerste recept erin.', 'Add your first recipe.', 'Füge dein erstes Rezept hinzu.', 'Añade tu primera receta.'],
+  ['De Savour-lezer zet ingrediënten en bereiding op de goede plek. Jij kijkt het na voordat het wordt opgeslagen.', 'The Savour reader puts ingredients and method in the right place. You check it before it is saved.', 'Der Savour-Leser setzt Zutaten und Zubereitung an die richtige Stelle. Du prüfst alles, bevor es gespeichert wird.', 'El lector de Savour pone los ingredientes y la elaboración en su sitio. Tú lo revisas antes de guardarlo.'],
+  ['Word, PDF of Excel, ook een hele stapel tegelijk.', 'Word, PDF or Excel, even a whole stack at once.', 'Word, PDF oder Excel, auch ein ganzer Stapel auf einmal.', 'Word, PDF o Excel, incluso un montón a la vez.'],
+  ['Van een kladje of een bladzijde uit je schrift.', 'Of a note or a page from your notebook.', 'Von einem Zettel oder einer Seite aus deinem Heft.', 'De una nota o una página de tu cuaderno.'],
+  ['Uit een mail, een app of een oud document.', 'From an email, an app or an old document.', 'Aus einer E-Mail, einer App oder einem alten Dokument.', 'De un correo, una app o un documento antiguo.'],
+  ['Heb je veel recepten op je computer? Log daar in op savour.page en zet ze er in één keer in.', 'Lots of recipes on your computer? Log in there at savour.page and add them all at once.', 'Viele Rezepte auf deinem Computer? Melde dich dort auf savour.page an und füge sie alle auf einmal hinzu.', '¿Tienes muchas recetas en el ordenador? Inicia sesión allí en savour.page y añádelas de una vez.'],
+  ['Probeer met een voorbeeldrecept', 'Try it with an example recipe', 'Mit einem Beispielrezept ausprobieren', 'Probar con una receta de ejemplo'],
+  ['Van kladje naar recept.', 'From note to recipe.', 'Vom Zettel zum Rezept.', 'De la nota a la receta.'],
+  ['Dit schreef de kok op, en dit maakte de Savour-lezer ervan. Zo gaat het ook met jouw recepten.', 'This is what the chef wrote down, and what the Savour reader made of it. It works the same with your recipes.', 'Das hat der Koch notiert, und das hat der Savour-Leser daraus gemacht. So geht es auch mit deinen Rezepten.', 'Esto es lo que apuntó el cocinero y lo que hizo con ello el lector de Savour. Con tus recetas funciona igual.'],
+  ['Het kladje', 'The note', 'Der Zettel', 'La nota'],
+  ['In Savour', 'In Savour', 'In Savour', 'En Savour'],
+  ['Nu mijn eigen recept', 'Now my own recipe', 'Jetzt mein eigenes Rezept', 'Ahora mi propia receta'],
+  ['Dit voorbeeld in mijn receptenboek zetten', 'Add this example to my recipe book', 'Dieses Beispiel in mein Rezeptbuch übernehmen', 'Añadir este ejemplo a mi recetario'],
+  ['Je eerste recept staat erin.', 'Your first recipe is in.', 'Dein erstes Rezept ist drin.', 'Tu primera receta ya está dentro.'],
+  ['Je eerste recepten staan erin.', 'Your first recipes are in.', 'Deine ersten Rezepte sind drin.', 'Tus primeras recetas ya están dentro.'],
+  ['Bekijk hoe het in de keuken werkt: grote letters, en het scherm blijft aan.', 'See how it works in the kitchen: large text, and the screen stays on.', 'Sieh dir an, wie es in der Küche funktioniert: große Schrift, und der Bildschirm bleibt an.', 'Mira cómo funciona en la cocina: letra grande y la pantalla no se apaga.'],
+  ['Log op je telefoon in met hetzelfde account, dan heb je het in de keuken bij je.', 'Log in on your phone with the same account to have it with you in the kitchen.', 'Melde dich auf deinem Handy mit demselben Konto an, dann hast du es in der Küche dabei.', 'Inicia sesión en el móvil con la misma cuenta y lo tendrás contigo en la cocina.'],
+  ['Openen in de kookmodus', 'Open in cooking mode', 'Im Kochmodus öffnen', 'Abrir en modo cocina'],
+  ['Grote letters en alleen wat je nodig hebt tijdens het koken.', 'Large text and only what you need while cooking.', 'Große Schrift und nur das, was du beim Kochen brauchst.', 'Letra grande y solo lo que necesitas al cocinar.'],
+  ['Meer recepten toevoegen', 'Add more recipes', 'Weitere Rezepte hinzufügen', 'Añadir más recetas'],
+  ['Kies je andere bestanden, maak een foto of plak tekst.', 'Choose your other files, take a photo or paste text.', 'Wähle weitere Dateien, mach ein Foto oder füge Text ein.', 'Elige más archivos, haz una foto o pega texto.'],
   // ---- Import die klaarstaat, bovenaan de bibliotheek (2026-12-23) ----
   ['Je recept staat klaar', 'Your recipe is ready', 'Dein Rezept ist bereit', 'Tu receta está lista'],
   ['Savour heeft het bewaard als concept. Kijk het na en keur het goed.', 'Savour kept it as a draft. Check it and approve it.', 'Savour hat es als Entwurf gespeichert. Prüfe es und gib es frei.', 'Savour la ha guardado como borrador. Revísala y apruébala.'],
@@ -4002,47 +4025,7 @@ export const strings = [
   ['Categorieën tonen', 'Show categories', 'Kategorien anzeigen', 'Mostrar categorías'],
   ['Mappen tonen', 'Show folders', 'Ordner anzeigen', 'Mostrar carpetas'],
   ['Savour Pro · proefweek', 'Savour Pro · trial week', 'Savour Pro · Testwoche', 'Savour Pro · semana de prueba'],
-  [
-    'Waar heb je Savour gevonden?',
-    'Where did you find Savour?',
-    'Wo hast du Savour gefunden?',
-    '¿Dónde encontraste Savour?'
-  ],
   ['Versturen', 'Send', 'Senden', 'Enviar'],
-  [
-    'Hoe heb je Savour gevonden?',
-    'How did you find Savour?',
-    'Wie hast du Savour gefunden?',
-    '¿Cómo encontraste Savour?'
-  ],
-  [
-    'Eén vraag, je mag hem overslaan. Zo weten we waar koks Savour vinden.',
-    'Just one question, feel free to skip it. It helps us see where chefs find Savour.',
-    'Nur eine Frage, du kannst sie überspringen. So sehen wir, wo Köche Savour finden.',
-    'Solo una pregunta, puedes saltarla. Así sabemos dónde encuentran Savour los cocineros.'
-  ],
-  [
-    'Google of een andere zoekmachine',
-    'Google or another search engine',
-    'Google oder eine andere Suchmaschine',
-    'Google u otro buscador'
-  ],
-  ['ChatGPT of een andere AI', 'ChatGPT or another AI', 'ChatGPT oder eine andere KI', 'ChatGPT u otra IA'],
-  [
-    'Instagram, Facebook of TikTok',
-    'Instagram, Facebook or TikTok',
-    'Instagram, Facebook oder TikTok',
-    'Instagram, Facebook o TikTok'
-  ],
-  ['LinkedIn', 'LinkedIn', 'LinkedIn', 'LinkedIn'],
-  [
-    'Via een collega of vriend',
-    'Through a colleague or friend',
-    'Über einen Kollegen oder Freund',
-    'Por un compañero o un amigo'
-  ],
-  ['Reddit of een forum', 'Reddit or a forum', 'Reddit oder ein Forum', 'Reddit o un foro'],
-  ['Anders', 'Other', 'Anders', 'Otro'],
   [
     'Je sessie is verlopen. Log opnieuw in om verder te gaan.',
     'Your session has expired. Log in again to continue.',
@@ -5910,14 +5893,6 @@ export const strings = [
   ],
   ['Stagiair', 'Intern', 'Praktikant', 'Becario'],
   ['Hoi', 'Hi', 'Hallo', 'Hola'],
-  [', je keuken staat klaar.', ', your kitchen is ready.', ', deine Küche ist bereit.', ', tu cocina está lista.'],
-  ['Je keuken staat klaar.', 'Your kitchen is ready.', 'Deine Küche ist bereit.', 'Tu cocina está lista.'],
-  [
-    'In drie stappen heb je al je recepten op één plek.',
-    'Three steps and all your recipes are in one place.',
-    'In drei Schritten hast du alle Rezepte an einem Ort.',
-    'En tres pasos tienes todas tus recetas en un solo sitio.'
-  ],
   [
     'Word, PDF of een foto van een kladje. Ook honderden tegelijk.',
     'Word, PDF or a photo of a handwritten note. Even hundreds at once.',
@@ -5938,13 +5913,6 @@ export const strings = [
     'Alle kochen nach derselben Version, auf dem eigenen Handy.',
     'Todos cocinan con la misma versión, en su propio móvil.'
   ],
-  [
-    'Importeer je eerste recepten',
-    'Import your first recipes',
-    'Erste Rezepte importieren',
-    'Importa tus primeras recetas'
-  ],
-  ['Bekijk eerst het voorbeeld', 'See the example first', 'Erst das Beispiel ansehen', 'Ver primero el ejemplo'],
   ['Een receptenmap maken', 'Create a recipe folder', 'Rezeptordner anlegen', 'Crear una carpeta de recetas'],
   ['Je team uitnodigen', 'Invite your team', 'Dein Team einladen', 'Invitar a tu equipo'],
   ['1 recept gevonden', '1 recipe found', '1 Rezept gefunden', '1 receta encontrada'],
@@ -6561,12 +6529,6 @@ export const strings = [
     'Your recipe book is still empty',
     'Dein Rezeptbuch ist noch leer',
     'Tu recetario aún está vacío'
-  ],
-  [
-    "Importeer je Word-bestanden, PDF's of foto's van kladjes in één keer, of voer zelf een recept in.",
-    'Import your Word files, PDFs or photos of notes in one go, or enter a recipe yourself.',
-    'Importiere deine Word-Dateien, PDFs oder Fotos von Notizen auf einmal, oder gib ein Rezept selbst ein.',
-    'Importa tus archivos de Word, PDF o fotos de notas de una vez, o introduce una receta tú mismo.'
   ],
   ['Recepten importeren', 'Import recipes', 'Rezepte importieren', 'Importar recetas'],
   [

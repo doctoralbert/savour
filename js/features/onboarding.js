@@ -637,16 +637,165 @@ function showWelcomeFlow() {
     document.querySelector('#welcomeFlow .welcome-main')?.focus();
     return;
   }
-  const steps = [
-    ['1', 'Zet je recepten erin', 'Word, PDF of een foto van een kladje. Ook honderden tegelijk.'],
-    ['2', 'Orden ze in mappen', 'Per partie, menu of seizoen, zoals jouw keuken werkt.'],
-    ['3', 'Deel met je brigade', 'Iedereen kookt van dezelfde versie, op de eigen telefoon.']
+  // Drie manieren om te beginnen, die meteen iets doen: geen tussenscherm met bronnen.
+  const phone = onPhone();
+  const starts = [
+    ['file', 'upload', t('Bestanden kiezen'), t('Word, PDF of Excel, ook een hele stapel tegelijk.')],
+    ['camera', 'camera', t('Foto maken'), t('Van een kladje of een bladzijde uit je schrift.')],
+    ['text', 'paste', t('Tekst plakken'), t('Uit een mail, een app of een oud document.')]
   ];
+  // Op de telefoon ligt het schrift ernaast: de foto eerst (alleen als dat kan, foto's lezen is Pro).
+  if (phone && isPro()) starts.unshift(...starts.splice(1, 1));
   document.body.insertAdjacentHTML(
     'beforeend',
-    `<div class="welcome-flow" id="welcomeFlow" role="dialog" aria-modal="true" aria-labelledby="welcomeFlowTitle"><div class="welcome-box"><button type="button" class="welcome-close" onclick="dismissWelcomeFlow()" aria-label="Sluiten">×</button><div class="eyebrow">Welkom bij Savour</div><h1 id="welcomeFlowTitle">${first ? `<span>Hoi </span><span translate="no">${esc(first)}</span><span>, je keuken staat klaar.</span>` : 'Je keuken staat klaar.'}</h1><p>In drie stappen heb je al je recepten op één plek.</p><ol class="welcome-steps">${steps.map(([n, title, text]) => `<li><span>${n}</span><div><b>${title}</b><small>${text}</small></div></li>`).join('')}</ol><button type="button" class="btn gold welcome-main" onclick="welcomeChoice('file')">Importeer je eerste recepten</button><div class="welcome-more"><button type="button" onclick="welcomeChoice('example')">Bekijk eerst het voorbeeld</button><button type="button" onclick="welcomeChoice('camera')">Foto van een kladje</button><button type="button" onclick="welcomeChoice('new')">Zelf een recept invoeren</button></div></div></div>`
+    `<div class="welcome-flow" id="welcomeFlow" role="dialog" aria-modal="true" aria-labelledby="welcomeFlowTitle"><div class="welcome-box"><button type="button" class="welcome-close" onclick="dismissWelcomeFlow()" aria-label="${esc(t('Sluiten'))}">×</button><div class="eyebrow">${esc(t('Welkom bij Savour'))}</div><h1 id="welcomeFlowTitle">${first ? `<span>${esc(t('Hoi'))} </span><span translate="no">${esc(first)}</span><span>${esc(t(', zet je eerste recept erin.'))}</span>` : esc(t('Zet je eerste recept erin.'))}</h1><p>${esc(t('De Savour-lezer zet ingrediënten en bereiding op de goede plek. Jij kijkt het na voordat het wordt opgeslagen.'))}</p><div class="welcome-starts">${starts.map(([key, sign, title, text], i) => `<button type="button" class="welcome-start${i ? '' : ' is-first'}" onclick="welcomeChoice('${key}')"><i>${icon(sign, { size: 22 })}</i><span><b>${esc(title)}${key === 'camera' && !isPro() ? ' <span class="pro-tag">Pro</span>' : ''}</b><small>${esc(text)}</small></span></button>`).join('')}</div>${phone ? `<p class="welcome-tip">${esc(t('Heb je veel recepten op je computer? Log daar in op savour.page en zet ze er in één keer in.'))}</p>` : ''}<div class="welcome-more"><button type="button" onclick="welcomeChoice('example')">${esc(t('Probeer met een voorbeeldrecept'))}</button><button type="button" onclick="welcomeChoice('new')">${esc(t('Zelf een recept typen'))}</button></div></div></div>`
   );
-  document.querySelector('#welcomeFlow .welcome-main')?.focus();
+  document.querySelector('#welcomeFlow .welcome-start')?.focus();
+}
+
+// Telefoon of tablet: daar is een foto maken de snelste manier.
+function onPhone() {
+  return window.matchMedia('(max-width: 760px), (pointer: coarse)').matches;
+}
+
+// ---- Probeer met een voorbeeldrecept ----
+// Een rommelige notitie zoals koks ze schrijven: kleine letters, hoeveelheden voor en achter. De echte Savour-lezer
+// leest hem; er staat dus nergens een vooraf gemaakt resultaat. tests/lezer.test.mjs bewaakt alle vijf talen.
+const READER_EXAMPLE = {
+  nl: `Mosterdvinaigrette
+voor 1 liter
+mosterd 50 g
+600 ml zonnebloemolie
+witte wijnazijn 200 ml
+honing 40 g
+zout en peper
+bereiding
+mosterd, honing en azijn kloppen
+olie er langzaam bij tot het bindt
+afsmaken met zout en peper`,
+  en: `Mustard vinaigrette
+makes 1 litre
+mustard 50 g
+600 ml sunflower oil
+white wine vinegar 200 ml
+honey 40 g
+salt and pepper
+method
+whisk mustard, honey and vinegar
+add the oil slowly until it binds
+season with salt and pepper`,
+  de: `Senfvinaigrette
+für 1 Liter
+Senf 50 g
+600 ml Sonnenblumenöl
+Weißweinessig 200 ml
+Honig 40 g
+Salz und Pfeffer
+Zubereitung
+Senf, Honig und Essig verrühren
+Öl langsam dazugeben, bis es bindet
+mit Salz und Pfeffer abschmecken`,
+  es: `Vinagreta de mostaza
+para 1 litro
+mostaza 50 g
+600 ml aceite de girasol
+vinagre de vino blanco 200 ml
+miel 40 g
+sal y pimienta
+elaboración
+batir la mostaza, la miel y el vinagre
+añadir el aceite poco a poco hasta que ligue
+rectificar de sal y pimienta`,
+  fr: `Vinaigrette à la moutarde
+pour 1 litre
+moutarde 50 g
+600 ml huile de tournesol
+vinaigre de vin blanc 200 ml
+miel 40 g
+sel et poivre
+préparation
+fouetter la moutarde, le miel et le vinaigre
+ajouter l'huile petit à petit jusqu'à ce que ça lie
+rectifier en sel et poivre`
+};
+
+function readerExampleNote() {
+  const lang = typeof currentLanguage === 'string' ? currentLanguage : 'nl';
+  return READER_EXAMPLE[lang] || READER_EXAMPLE.nl;
+}
+
+// Zelfde weg als geplakte tekst, maar zonder te bewaren en zonder mee te tellen bij wat de lezer leert.
+function readReaderExample() {
+  const read = readRecipesLocally(readerExampleNote())[0];
+  const tidy = tidyRecipeLines(read);
+  return { ...read, ingredients: tidy.ingredients, steps: tidy.steps };
+}
+
+function showReaderExample() {
+  document.getElementById('welcomeFlow')?.remove();
+  dropTour();
+  const r = readReaderExample();
+  document.body.insertAdjacentHTML(
+    'beforeend',
+    `<div class="welcome-flow" id="welcomeFlow" role="dialog" aria-modal="true" aria-labelledby="welcomeFlowTitle"><div class="welcome-box is-example"><button type="button" class="welcome-close" onclick="closeWelcomeFlow()" aria-label="${esc(t('Sluiten'))}">×</button><div class="eyebrow">${esc(t('Savour-lezer'))}</div><h1 id="welcomeFlowTitle">${esc(t('Van kladje naar recept.'))}</h1><p>${esc(t('Dit schreef de kok op, en dit maakte de Savour-lezer ervan. Zo gaat het ook met jouw recepten.'))}</p><div class="reader-example"><div class="reader-example-note"><small>${esc(t('Het kladje'))}</small><pre translate="no">${esc(readerExampleNote())}</pre></div><div class="reader-example-result"><small>${esc(t('In Savour'))}</small><h2 translate="no">${esc(r.title)}</h2><div class="reader-example-yield" translate="no">${esc(r.yield)}</div><b>${esc(t('Ingrediënten'))}</b><ul translate="no">${r.ingredients.map(x => `<li>${esc(x)}</li>`).join('')}</ul><b>${esc(t('Bereiding'))}</b><ol translate="no">${r.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div></div><button type="button" class="btn gold welcome-main" onclick="showWelcomeFlow()">${esc(t('Nu mijn eigen recept'))}</button><div class="welcome-more"><button type="button" onclick="keepReaderExample()">${esc(t('Dit voorbeeld in mijn receptenboek zetten'))}</button></div></div></div>`
+  );
+  // Bovenaan beginnen, bij het kladje; de knop staat onderaan.
+  document.querySelector('#welcomeFlow .welcome-close')?.focus({ preventScroll: true });
+}
+
+// Alleen als de kok daar zelf voor kiest: het voorbeeld opent in de editor, opslaan doet hij daar.
+function keepReaderExample() {
+  document.getElementById('welcomeFlow')?.remove();
+  window.__aiImportedPhoto = '';
+  fillEditor({ ...readReaderExample(), id: null }, 'Import controleren');
+  go('editor');
+}
+
+// ---- Na het eerste recept: één volgende stap ----
+// Vóór het opslaan vragen (hadFirstRecipe), erna aanbieden. Eén keer per account en apparaat, nooit in de demo.
+let firstRecipePending = false;
+function noteFirstRecipe() {
+  if (!demoMode && currentUser && !recipes.some(r => !r.concept) && !onboardingFlag('first_recipe'))
+    firstRecipePending = true;
+}
+
+async function offerFirstRecipeStep(id) {
+  const own = recipes.filter(r => !r.concept);
+  const recipe = own.find(r => String(r.id) === String(id)) || own[0];
+  if (!firstRecipePending || !recipe) return;
+  firstRecipePending = false;
+  setOnboardingFlag('first_recipe');
+  const title = own.length === 1 ? t('Je eerste recept staat erin.') : t('Je eerste recepten staan erin.');
+  const text = onPhone()
+    ? t('Bekijk hoe het in de keuken werkt: grote letters, en het scherm blijft aan.')
+    : t('Log op je telefoon in met hetzelfde account, dan heb je het in de keuken bij je.');
+  const choice = await askChoice(
+    `${title}\n\n${text}`,
+    [
+      {
+        value: 'cook',
+        label: t('Openen in de kookmodus'),
+        hint: t('Grote letters en alleen wat je nodig hebt tijdens het koken.'),
+        icon: 'cook',
+        primary: true
+      },
+      {
+        value: 'more',
+        label: t('Meer recepten toevoegen'),
+        hint: t('Kies je andere bestanden, maak een foto of plak tekst.'),
+        icon: 'plus'
+      }
+    ],
+    { icon: 'check', cancelLabel: t('Later') }
+  );
+  if (choice === 'cook') {
+    openRecipe(recipe.id);
+    toggleCookMode(true);
+  } else if (choice === 'more') {
+    // Wie net een recept toevoegde, hoeft daar geen rondleiding meer over.
+    setOnboardingFlag('tour_import');
+    go('import');
+  }
 }
 
 function closeWelcomeFlow() {
@@ -670,14 +819,12 @@ function welcomeChoice(choice) {
       localStorage.setItem(welcomeKey(), '1');
     } catch {}
     openShared(choice.slice(5));
-  } else if (choice === 'file') {
+  } else if (choice === 'example') showReaderExample();
+  else if (choice === 'new') newRecipe();
+  else {
     go('import');
-    showImportPanel();
-  } else if (choice === 'camera') {
-    go('import');
-    openCameraImport();
-  } else if (choice === 'new') newRecipe();
-  else openExample('team');
+    startReader({ file: 'all', camera: 'camera', text: 'text' }[choice]);
+  }
 }
 
 // Startlijst boven de bibliotheek, tot alles gedaan is of je hem wegklikt.

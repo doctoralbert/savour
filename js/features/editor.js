@@ -511,6 +511,7 @@ function persistRecipe(approve = false) {
       };
       // Een nieuwe foto wordt verkleind voordat hij in de database komt.
       if (file) photo = await compressPhoto(file, 1600);
+      if (!teamId) noteFirstRecipe();
       const savedId = await save();
       window.__aiImportedPhoto = '';
       await loadDatabaseState();
@@ -518,6 +519,7 @@ function persistRecipe(approve = false) {
       renderNotifications();
       toast(approve && old?.concept ? t('Recept opgeslagen en goedgekeurd') : 'Recept opgeslagen');
       if (savedId) openRecipe(savedId);
+      if (!teamId && savedId) offerFirstRecipeStep(savedId);
     } catch (e) {
       console.error('Savour saveRecipe error', e);
       done();

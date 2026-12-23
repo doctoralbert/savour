@@ -95,7 +95,19 @@ const READER_QTY_LAST = new RegExp(
   `^(\\p{L}(?:[^\\d½¼¾⅓⅔]|\\d+(?:[.,]\\d+)?\\s?%)*?)(?:\\s*[–—:-]\\s*|\\s+)(${READER_QTY}\\s*(?:${READER_UNIT}\\b\\.?)?)\\s*$`,
   'iu'
 );
-function readerQtyFirst(line) {
+// Duits schrijft zelfstandige naamwoorden met een hoofdletter: "Senf 50 g" wordt "50 g Senf", niet "50 g senf".
+// Duits als er minstens twee verschillende Duitse woorden in het recept staan.
+function readerIsGerman(lines) {
+  const words = lines
+    .join(' ')
+    .toLowerCase()
+    .match(
+      /(?<!\p{L})(?:und|für|mit|das|oder|zum|zur|auf|nicht|zucker|mehl|salz|pfeffer|eier|eigelb|eiweiß|milch|sahne|öl|essig|zwiebeln?|wasser|zutaten|zubereitung)(?!\p{L})/gu
+    );
+  return new Set(words || []).size >= 2;
+}
+
+function readerQtyFirst(line, keepCapital = false) {
   const x = String(line ?? '').trim();
   if (!x || READER_STARTS_WITH_QTY.test(x)) return x;
   const m = x.match(READER_QTY_LAST);
@@ -111,7 +123,8 @@ function readerQtyFirst(line) {
     return x;
   // Eerste letter klein zoals in een gewone ingrediëntregel, behalve bij een afkorting ("BH").
   // (Niet bij een eigennaam: "Granny Smith appel" blijft zo.)
-  if (/^\p{Lu}\p{Ll}/u.test(name) && !/\s\p{Lu}/u.test(name)) name = name[0].toLowerCase() + name.slice(1);
+  if (!keepCapital && /^\p{Lu}\p{Ll}/u.test(name) && !/\s\p{Lu}/u.test(name))
+    name = name[0].toLowerCase() + name.slice(1);
   return `${m[2].trim()} ${name}`;
 }
 
@@ -1794,6 +1807,7 @@ function tidyRecipeLines(recipe, options = {}) {
     changed += sheet.changed;
     notes.push(...sheet.notes);
   }
+  const german = readerIsGerman([...ingredientsIn, ...stepsIn]);
   const tidy = (list, isIngredients) => {
     const out = [];
     for (const raw of Array.isArray(list) ? list : []) {
@@ -1822,7 +1836,7 @@ function tidyRecipeLines(recipe, options = {}) {
       }
       // Stapnummers vooraan ("4. Forme den Teig", "(2) Mengen"): Savour nummert de stappen zelf.
       const pieces = isIngredients
-        ? readerSplitRunOn(x).map(readerQtyFirst)
+        ? readerSplitRunOn(x).map(p => readerQtyFirst(p, german))
         : [x.replace(/^\(?\d{1,2}[.)]\)?\s+(?=\p{L})/u, '')];
       // Alleen spaties anders ("400g          Sahne")? Dan de regel laten zoals hij is: dat is geen opschonen.
       if (pieces.length === 1 && pieces[0] === line.replace(/\s+/g, ' ').trim()) {
