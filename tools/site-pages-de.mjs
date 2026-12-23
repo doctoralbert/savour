@@ -345,7 +345,10 @@ export const DE = {
         'Ein Rezept muss stimmen',
         'Savour erfindet nie Mengen oder Schritte. Im Zweifel siehst du es und entscheidest du.'
       ],
-      ['Dein Wissen gehört dir', 'Wenn du Pro irgendwann beendest, bleiben alle deine Rezepte gespeichert; deine ersten 100 Rezepte bleiben offen, der Rest ist gesperrt, bis du wieder Pro hast.'],
+      [
+        'Dein Wissen gehört dir',
+        'Wenn du Pro irgendwann beendest, bleiben alle deine Rezepte gespeichert; deine ersten 100 Rezepte bleiben offen, der Rest ist gesperrt, bis du wieder Pro hast.'
+      ],
       ['Gemacht für die Küche', 'Schnell, ruhig und lesbar, auch mit nassen Händen mitten im Service.']
     ]
   },

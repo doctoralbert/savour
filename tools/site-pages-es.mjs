@@ -339,7 +339,10 @@ export const ES = {
         'Una receta tiene que ser correcta',
         'Savour nunca inventa cantidades ni pasos. Ante la duda, lo ves tú y decides tú.'
       ],
-      ['Tu conocimiento es tuyo', 'Si algún día dejas Pro, todas tus recetas quedan guardadas; tus primeras 100 recetas siguen abiertas y el resto queda bloqueado hasta que vuelvas a tener Pro.'],
+      [
+        'Tu conocimiento es tuyo',
+        'Si algún día dejas Pro, todas tus recetas quedan guardadas; tus primeras 100 recetas siguen abiertas y el resto queda bloqueado hasta que vuelvas a tener Pro.'
+      ],
       ['Hecho para la cocina', 'Rápido, tranquilo y legible, incluso con las manos mojadas en pleno servicio.']
     ]
   },

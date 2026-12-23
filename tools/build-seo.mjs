@@ -592,11 +592,11 @@ const richLink = (s, lang) =>
       GONE_POSTS[slug]
         ? GONE_POSTS[slug](lang)
         : href(
-        richNeed(
-          POSTS.find(q => q.en.slug === slug),
-          slug
-        )[lang].slug
-      )
+            richNeed(
+              POSTS.find(q => q.en.slug === slug),
+              slug
+            )[lang].slug
+          )
     )
     .replace(/@feature:(\w+)/g, (_, id) =>
       href(
@@ -812,7 +812,10 @@ const readMinutes = t => {
 // Andere artikelen onder een uitgebreid artikel: op onderwerp (READ_NEXT in tools/site-handig.mjs), anders de volgende drie.
 const moreReading = (n, lang) =>
   `<nav class="post-more" aria-label="${esc(MORE[lang])}"><h2>${esc(MORE[lang])}</h2><ul>${(
-    READ_NEXT[POSTS[n].id]?.map(id => POSTS.find(q => q.id === id)).filter(Boolean).slice(0, 3) || [1, 2, 3].map(k => POSTS[(n + k) % POSTS.length])
+    READ_NEXT[POSTS[n].id]
+      ?.map(id => POSTS.find(q => q.id === id))
+      .filter(Boolean)
+      .slice(0, 3) || [1, 2, 3].map(k => POSTS[(n + k) % POSTS.length])
   )
     .map(q => `<li><a href="${href(q[lang].slug)}">${esc(q[lang].title)}${postDate(q, lang)}</a></li>`)
     .join('')}</ul></nav>`;
@@ -2821,7 +2824,8 @@ maakRondleiding();
     html.replace(/<a ([^>]*?)href="([^"]*\?(?:auth|demo|info)=[^"]*)"([^>]*)>/g, (all, before, url, after) =>
       /\srel=/.test(` ${before}${after}`) ? all : `<a ${before}href="${url}" rel="nofollow"${after}>`
     );
-  const moved = html => PAPRIKA_MOVED.reduce((t, m) => t.replaceAll(`href="${m.source}"`, `href="${m.destination}"`), html);
+  const moved = html =>
+    PAPRIKA_MOVED.reduce((t, m) => t.replaceAll(`href="${m.source}"`, `href="${m.destination}"`), html);
   const stamp = html =>
     nofollow(
       moved(html).replace(
@@ -2858,7 +2862,10 @@ maakRondleiding();
     '\n\n';
   const tools =
     '## Free tools\n\n' +
-    TOOLS.map(x => `- [${x.en.menu}](${url(x.en.slug)}): ${x.en.short} · ${['nl', 'de', 'es', 'fr'].map(l => `[${l.toUpperCase()}](${url(x[l].slug)})`).join(' · ')}`).join('\n') +
+    TOOLS.map(
+      x =>
+        `- [${x.en.menu}](${url(x.en.slug)}): ${x.en.short} · ${['nl', 'de', 'es', 'fr'].map(l => `[${l.toUpperCase()}](${url(x[l].slug)})`).join(' · ')}`
+    ).join('\n') +
     '\n\n';
   if (/## Free tools\n[\s\S]*?(?=## )/.test(t)) t = t.replace(/## Free tools\n[\s\S]*?(?=## )/, () => tools);
   else t = t.replace('## Blog\n', () => tools + '## Blog\n');

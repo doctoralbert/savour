@@ -1180,7 +1180,10 @@ export const FEATURE_RICH = {
           'Can I download all my recipes?',
           'You can download a backup of your whole recipe book whenever you like, even without Pro; with Savour Pro also as Word files.'
         ],
-        ['What happens if I stop Pro?', 'All your recipes are kept. Your first 100 recipes stay open, the rest is locked until you have Pro again.'],
+        [
+          'What happens if I stop Pro?',
+          'All your recipes are kept. Your first 100 recipes stay open, the rest is locked until you have Pro again.'
+        ],
         [
           'Can I lose anything while importing?',
           'No. Every file you import and every AI result is kept. If you close Savour before saving, or the connection drops, Savour offers it again next time.'
@@ -1271,7 +1274,10 @@ export const FEATURE_RICH = {
           '¿Puedo descargar todas mis recetas?',
           'Una copia de seguridad de todo tu recetario la descargas cuando quieras, también sin Pro; con Savour Pro también como archivos de Word.'
         ],
-        ['¿Qué pasa si dejo Pro?', 'Todas tus recetas quedan guardadas. Tus primeras 100 recetas siguen abiertas y el resto queda bloqueado hasta que vuelvas a tener Pro.'],
+        [
+          '¿Qué pasa si dejo Pro?',
+          'Todas tus recetas quedan guardadas. Tus primeras 100 recetas siguen abiertas y el resto queda bloqueado hasta que vuelvas a tener Pro.'
+        ],
         [
           '¿Puedo perder algo al importar?',
           'No. Cada archivo que importas y cada resultado de la IA se guarda. Si cierras Savour antes de guardar, o se corta la conexión, Savour te lo vuelve a ofrecer la próxima vez.'
@@ -1408,7 +1414,10 @@ export const FEATURE_RICH = {
           'Is Savour for home cooks too?',
           'It can be, but Savour is made for the professional kitchen: large recipe books, teams and service.'
         ],
-        ['Do my recipes stay if I stop?', 'Yes. Your recipes are always yours; if you stop Pro, everything is kept. Your first 100 recipes stay open, the rest is locked until you have Pro again.'],
+        [
+          'Do my recipes stay if I stop?',
+          'Yes. Your recipes are always yours; if you stop Pro, everything is kept. Your first 100 recipes stay open, the rest is locked until you have Pro again.'
+        ],
         [
           'Does Savour help with mise en place too?',
           'Yes. Under Prep lists you create a list per section with cards and items, with Savour Pro. Everyone in the kitchen team ticks off live, also with a free account. [About prep lists](@feature:mep).'
@@ -1491,7 +1500,10 @@ export const FEATURE_RICH = {
           '¿Savour también es para cocineros caseros?',
           'Se puede, pero Savour está hecho para la cocina profesional: grandes recetarios, equipos y el servicio.'
         ],
-        ['¿Se quedan mis recetas si lo dejo?', 'Sí. Tus recetas siempre son tuyas; si dejas Pro, todo queda guardado. Tus primeras 100 recetas siguen abiertas y el resto queda bloqueado hasta que vuelvas a tener Pro.'],
+        [
+          '¿Se quedan mis recetas si lo dejo?',
+          'Sí. Tus recetas siempre son tuyas; si dejas Pro, todo queda guardado. Tus primeras 100 recetas siguen abiertas y el resto queda bloqueado hasta que vuelvas a tener Pro.'
+        ],
         [
           '¿Ayuda Savour también con la mise en place?',
           'Sí. En Listas MEP creas con Savour Pro una lista por partida con tarjetas y elementos. Todo el equipo de cocina marca en directo, también con una cuenta gratuita. [Sobre las listas MEP](@feature:mep).'

@@ -345,7 +345,10 @@ export const FR = {
         'Une recette doit être juste',
         "Savour n'invente jamais de quantités ni d'étapes. En cas de doute, tu le vois et tu décides."
       ],
-      ['Ton savoir est à toi', 'Si tu arrêtes Pro un jour, toutes tes recettes sont conservées ; tes 100 premières recettes restent ouvertes, les autres sont verrouillées jusqu’à ce que tu aies de nouveau Pro.'],
+      [
+        'Ton savoir est à toi',
+        'Si tu arrêtes Pro un jour, toutes tes recettes sont conservées ; tes 100 premières recettes restent ouvertes, les autres sont verrouillées jusqu’à ce que tu aies de nouveau Pro.'
+      ],
       ['Fait pour la cuisine', 'Rapide, calme et lisible, même les mains mouillées en plein service.']
     ]
   },
