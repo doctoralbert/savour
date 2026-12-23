@@ -808,6 +808,8 @@ const DEMO_COST_RECIPES = {
 // De eend is bewust niet compleet (de eendenjus mist het gewicht per teen knoflook).
 const DEMO_DISH_WORDS = {
   nl: {
+    menus: ['Kaart (voorbeeld)', 'Menu (voorbeeld)'],
+    sections: ['Hoofdgerechten', 'Nagerechten'],
     portion: 'portie',
     piece: 'stuk',
     cod: 'kabeljauwfilet',
@@ -815,6 +817,8 @@ const DEMO_DISH_WORDS = {
     names: ['Kabeljauw, beurre blanc, kruidenolie', 'Chocolademousse met slagroom', 'Eendenborst met jus']
   },
   en: {
+    menus: ['Menu (example)', 'Set menu (example)'],
+    sections: ['Main courses', 'Desserts'],
     portion: 'portion',
     piece: 'piece',
     cod: 'cod fillet',
@@ -822,6 +826,8 @@ const DEMO_DISH_WORDS = {
     names: ['Cod, beurre blanc, herb oil', 'Chocolate mousse with cream', 'Duck breast with jus']
   },
   de: {
+    menus: ['Karte (Beispiel)', 'Menü (Beispiel)'],
+    sections: ['Hauptgerichte', 'Desserts'],
     portion: 'Portion',
     piece: 'Stück',
     cod: 'Kabeljaufilet',
@@ -829,6 +835,8 @@ const DEMO_DISH_WORDS = {
     names: ['Kabeljau, Beurre blanc, Kräuteröl', 'Schokoladenmousse mit Sahne', 'Entenbrust mit Jus']
   },
   es: {
+    menus: ['Carta (ejemplo)', 'Menú (ejemplo)'],
+    sections: ['Platos principales', 'Postres'],
     portion: 'ración',
     piece: 'unidad',
     cod: 'lomo de bacalao',
@@ -836,6 +844,8 @@ const DEMO_DISH_WORDS = {
     names: ['Bacalao, beurre blanc, aceite de hierbas', 'Mousse de chocolate con nata', 'Magret de pato con jugo']
   },
   fr: {
+    menus: ['Carte (exemple)', 'Menu (exemple)'],
+    sections: ['Plats', 'Desserts'],
     portion: 'portion',
     piece: 'pièce',
     cod: 'filet de cabillaud',
@@ -1007,10 +1017,10 @@ function fillDemoFoodcost(d) {
   d.indicationsReady = true;
   d.settings = { ...d.settings, share_prices: false, use_indications: true, seasoning_cost: 0.02 };
   d.menus = [
-    { id: 'demo-m-0', name: 'Kaart (voorbeeld)', kind: 'kaart', price: null, period: '', archived: false },
+    { id: 'demo-m-0', name: w.menus[0], kind: 'kaart', price: null, period: '', archived: false },
     {
       id: 'demo-m-1',
-      name: 'Menu (voorbeeld)',
+      name: w.menus[1],
       kind: 'arrangement',
       price: null,
       period: '',
@@ -1023,7 +1033,7 @@ function fillDemoFoodcost(d) {
     menu_id: 'demo-m-0',
     dish_id: 'demo-d-' + i,
     sold,
-    section: i === 1 ? t('Nagerechten') : t('Hoofdgerechten'),
+    section: w.sections[i === 1 ? 1 : 0],
     position: i
   }));
   d.menuItems.push(

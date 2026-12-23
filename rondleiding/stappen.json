@@ -447,7 +447,7 @@
           "scherm": "gevonden",
           "klik": {
             "computer": "#recipes button[onclick=\"filterFolderCategory('demo-pat')\"]",
-            "telefoon": ".mobile-bottom-nav button[onclick='toggleMobileMenu()']"
+            "telefoon": ".mobile-bottom-nav button[onclick=\"go('folders')\"]"
           },
           "toon": "#recipeGrid",
           "nl": {
@@ -1053,7 +1053,7 @@
     {
       "id": "menus",
       "nl": {
-        "titel": "Menu’s en foodcost"
+        "titel": "Menu’s en kostprijs"
       },
       "en": {
         "titel": "Menus and food cost"
@@ -1168,7 +1168,7 @@
           "nl": {
             "kop": "Wat kost elk gerecht?",
             "tekst": "Per menu de kostprijs, je verkoopprijs, je foodcost en je marge. Boven je doel zie je meteen.",
-            "beeld": "Foodcost, Gerechten: per gerecht kostprijs, verkoopprijs, foodcost en marge."
+            "beeld": "Kostprijs, Gerechten: per gerecht kostprijs, verkoopprijs, foodcost en marge."
           },
           "en": {
             "kop": "What does each dish cost?",

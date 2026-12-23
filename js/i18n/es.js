@@ -2793,6 +2793,7 @@ window.SAVOUR_I18N.es = {
     "Allergenenkaart": "Carta de alérgenos",
     "basisrecept": "receta base",
     "nog onbekend": "aún desconocido",
+    "nog onbekend:": "aún desconocido:",
     "voorstel": "propuesta",
     "Hele recept": "Receta completa",
     "Nog niet compleet. Bij een vraagteken weet Savour nog niet wat erin zit.": "Aún no completo. Un signo de interrogación significa que Savour aún no sabe qué contiene.",

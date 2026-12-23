@@ -2793,6 +2793,7 @@ window.SAVOUR_I18N.fr = {
     "Allergenenkaart": "Carte des allergènes",
     "basisrecept": "recette de base",
     "nog onbekend": "encore inconnu",
+    "nog onbekend:": "encore inconnu :",
     "voorstel": "proposition",
     "Hele recept": "Recette entière",
     "Nog niet compleet. Bij een vraagteken weet Savour nog niet wat erin zit.": "Pas encore complet. Un point d’interrogation signifie que Savour ne sait pas encore ce qu’il contient.",

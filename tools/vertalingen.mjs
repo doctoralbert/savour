@@ -9729,6 +9729,7 @@ export const strings = [
   ['Allergenenkaart', 'Allergen chart', 'Allergenkarte', 'Carta de alérgenos'],
   ['basisrecept', 'base recipe', 'Grundrezept', 'receta base'],
   ['nog onbekend', 'not known yet', 'noch unbekannt', 'aún desconocido'],
+  ['nog onbekend:', 'not known yet:', 'noch unbekannt:', 'aún desconocido:'],
   ['voorstel', 'suggestion', 'Vorschlag', 'propuesta'],
   ['Hele recept', 'Whole recipe', 'Ganzes Rezept', 'Receta completa'],
   [

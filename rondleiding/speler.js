@@ -21,7 +21,11 @@
   };
   let data, posities;
   try {
-    [data, posities] = await Promise.all([haal('/rondleiding/stappen.json'), haal(MAP + 'posities.json')]);
+    // Met het versienummer uit de kop van de pagina (build-seo): teksten, posities en schermen horen altijd bij elkaar.
+    const adresVan = pad => document.querySelector(`link[rel="preload"][href^="${pad}"]`)?.getAttribute('href') || pad;
+    [data, posities] = await Promise.all(
+      ['/rondleiding/stappen.json', MAP + 'posities.json'].map(pad => haal(adresVan(pad)))
+    );
   } catch (_) {
     // Geen verbinding: de startknop verstuurt het formulier en laadt de pagina dus opnieuw.
     return;

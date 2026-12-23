@@ -3497,6 +3497,7 @@ export const stringsFr = {
   Allergenenkaart: 'Carte des allergènes',
   basisrecept: 'recette de base',
   'nog onbekend': 'encore inconnu',
+  'nog onbekend:': 'encore inconnu :',
   voorstel: 'proposition',
   'Hele recept': 'Recette entière',
   'Nog niet compleet. Bij een vraagteken weet Savour nog niet wat erin zit.':

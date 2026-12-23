@@ -2793,6 +2793,7 @@ window.SAVOUR_I18N.en = {
     "Allergenenkaart": "Allergen chart",
     "basisrecept": "base recipe",
     "nog onbekend": "not known yet",
+    "nog onbekend:": "not known yet:",
     "voorstel": "suggestion",
     "Hele recept": "Whole recipe",
     "Nog niet compleet. Bij een vraagteken weet Savour nog niet wat erin zit.": "Not complete yet. A question mark means Savour does not know yet what is in it.",

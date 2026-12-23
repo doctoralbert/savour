@@ -2793,6 +2793,7 @@ window.SAVOUR_I18N.de = {
     "Allergenenkaart": "Allergenkarte",
     "basisrecept": "Grundrezept",
     "nog onbekend": "noch unbekannt",
+    "nog onbekend:": "noch unbekannt:",
     "voorstel": "Vorschlag",
     "Hele recept": "Ganzes Rezept",
     "Nog niet compleet. Bij een vraagteken weet Savour nog niet wat erin zit.": "Noch nicht vollständig. Bei einem Fragezeichen weiß Savour noch nicht, was drin ist.",
