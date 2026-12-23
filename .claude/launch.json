@@ -1,6 +1,43 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "savour", "runtimeExecutable": "node", "runtimeArgs": ["local-server.mjs"], "port": 3000 }
+    {
+      "name": "savour",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "local-server.mjs"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "mep-kerst",
+      "runtimeExecutable": "py",
+      "runtimeArgs": [
+        "-3",
+        "-m",
+        "http.server",
+        "8765",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "C:/Users/schre/AppData/Local/Temp/claude/842474a1709db978/ab839589-d9ca-47ea-8b09-57f7e5432848/scratchpad"
+      ],
+      "port": 8765
+    },
+    {
+      "name": "controle",
+      "runtimeExecutable": "py",
+      "runtimeArgs": [
+        "-3",
+        "-m",
+        "http.server",
+        "8766",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "C:/Users/schre/AppData/Local/Temp/claude/s/462821036585/scratchpad/marc"
+      ],
+      "port": 8766
+    }
   ]
 }

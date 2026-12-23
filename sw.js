@@ -3,7 +3,7 @@
 // opmaak altijd bij de pagina). Lettertypes, afbeeldingen en bibliotheken: meteen uit de cache en op de achtergrond
 // bijwerken. API-routes en de database gaan nooit via de cache.
 // Let op: een stylesheet of script krijgt nooit een pagina (HTML) als vervanging; dan zou de site zonder opmaak laden.
-const CACHE = 'savour-v5';
+const CACHE = 'savour-v6';
 
 self.addEventListener('install', event => {
   event.waitUntil(
@@ -79,6 +79,15 @@ self.addEventListener('fetch', event => {
   }
   if (sameOrigin && /\.(css|js)$/.test(url.pathname)) {
     // Offline: dezelfde opmaak of hetzelfde script van een eerdere versie (ander ?v=) is beter dan niets.
+    event.respondWith(
+      networkFirst(req, () => caches.match(req, { ignoreSearch: true }).then(hit => hit || Response.error()))
+    );
+    return;
+  }
+
+  // Gegevens (.json) horen bij de pagina die nu wordt geladen, dus ook eerst het netwerk. Uit de cache kreeg een
+  // terugkerende bezoeker van de rondleiding oude kaderposities bij nieuwe schermen (23 december 2026).
+  if (sameOrigin && url.pathname.endsWith('.json')) {
     event.respondWith(
       networkFirst(req, () => caches.match(req, { ignoreSearch: true }).then(hit => hit || Response.error()))
     );

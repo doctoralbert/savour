@@ -2810,7 +2810,7 @@ maakRondleiding();
       const rel = `${dir}${f}`;
       const st = fs.statSync(new URL(rel, ROOT));
       if (st.isDirectory()) walk(rel + '/');
-      else if (/\.(css|js)$/.test(f)) hash.update(rel).update(fs.readFileSync(new URL(rel, ROOT)));
+      else if (/\.(css|js)$/.test(f) || (dir.startsWith("rondleiding/") && f.endsWith(".json"))) hash.update(rel).update(fs.readFileSync(new URL(rel, ROOT)));
     }
   };
   walk('css/');
@@ -2829,7 +2829,7 @@ maakRondleiding();
   const stamp = html =>
     nofollow(
       moved(html).replace(
-        /((?:href|src)="\/(?:css\/[^"?]+|js\/[^"?]+|rondleiding\/[^"?]+\.(?:css|js)))(\?v=[^"]*)?"/g,
+        /((?:href|src)="\/(?:css\/[^"?]+|js\/[^"?]+|rondleiding\/[^"?]+\.(?:css|js|json)))(\?v=[^"]*)?"/g,
         `$1?v=${v}"`
       )
     );
