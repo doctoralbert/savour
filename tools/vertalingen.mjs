@@ -77,6 +77,19 @@ export const strings = [
   ['De Savour-lezer', 'The Savour reader', 'Der Savour-Leser', 'El lector de Savour'],
   ['Kies bestanden, plak tekst of maak een foto (Pro). Een webpagina, een hele map of een andere recepten-app kan ook. Liever zelf typen? Die knop staat eronder.', 'Choose files, paste text or take a photo (Pro). A web page, a whole folder or another recipe app works too. Prefer to type it yourself? That button is below.', 'Wähle Dateien, füge Text ein oder mach ein Foto (Pro). Eine Webseite, ein ganzer Ordner oder eine andere Rezept-App geht auch. Lieber selbst tippen? Der Knopf dafür steht darunter.', 'Elige archivos, pega texto o haz una foto (Pro). También sirve una página web, una carpeta entera u otra app de recetas. ¿Prefieres escribirla tú? Ese botón está debajo.'],
   ['Geef Savour je recepten uit Word, PDF, Excel of een foto, ook honderden tegelijk. De lezer zet ingrediënten en bereiding op de goede plek. Je kijkt alles na voordat het wordt opgeslagen.', 'Give Savour your recipes from Word, PDF, Excel or a photo, even hundreds at once. The reader puts ingredients and method in the right place. You check everything before it is saved.', 'Gib Savour deine Rezepte aus Word, PDF, Excel oder einem Foto, auch Hunderte auf einmal. Der Leser setzt Zutaten und Zubereitung an die richtige Stelle. Du prüfst alles, bevor es gespeichert wird.', 'Dale a Savour tus recetas de Word, PDF, Excel o una foto, incluso cientos a la vez. El lector pone los ingredientes y la preparación en su sitio. Tú lo revisas todo antes de guardarlo.'],
+  ['Kies bestanden, plak tekst of maak een foto (Pro). Eronder staat welke bestanden Savour leest, en uit welke recepten-apps je kunt overstappen. Zelf typen kan ook.', 'Choose files, paste text or take a photo (Pro). Below you see which files Savour reads and which recipe apps you can switch from. You can also type a recipe yourself.', 'Wähle Dateien, füge Text ein oder mach ein Foto (Pro). Darunter steht, welche Dateien Savour liest und aus welchen Rezept-Apps du wechseln kannst. Selbst tippen geht auch.', 'Elige archivos, pega texto o haz una foto (Pro). Debajo ves qué archivos lee Savour y desde qué apps de recetas puedes pasarte. También puedes escribirla tú.'],
+  ['Kies je bestanden, ook honderden recepten tegelijk en alles door elkaar. De lezer zet ingrediënten en bereiding op de goede plek. Je kijkt alles na voordat het wordt opgeslagen.', 'Choose your files, even hundreds of recipes at once and all types mixed. The reader puts ingredients and method in the right place. You check everything before it is saved.', 'Wähle deine Dateien, auch Hunderte Rezepte auf einmal und alles gemischt. Der Leser setzt Zutaten und Zubereitung an die richtige Stelle. Du prüfst alles, bevor es gespeichert wird.', 'Elige tus archivos, incluso cientos de recetas a la vez y de todo tipo. El lector pone los ingredientes y la preparación en su sitio. Tú lo revisas todo antes de guardarlo.'],
+  ['Of kies wat je hebt', 'Or choose what you have', 'Oder wähle, was du hast', 'O elige lo que tienes'],
+  ['Webpagina', 'Web page', 'Webseite', 'Página web'],
+  ['Plak de link van een recept', 'Paste the link to a recipe', 'Link zu einem Rezept einfügen', 'Pega el enlace de una receta'],
+  ['Uit een mail, notitie of ChatGPT', 'From an email, note or ChatGPT', 'Aus einer Mail, Notiz oder ChatGPT', 'De un correo, una nota o ChatGPT'],
+  ['Andere recepten-app', 'Other recipe app', 'Andere Rezept-App', 'Otra app de recetas'],
+  ['Paprika, Mela, Mealie en meer', 'Paprika, Mela, Mealie and more', 'Paprika, Mela, Mealie und mehr', 'Paprika, Mela, Mealie y más'],
+  ['Maak in je oude app een export. Druk hier op de naam van die app en kies het bestand: je recepten komen dan in Savour.', 'Make an export in your old app. Tap the name of that app here and choose the file: your recipes then come into Savour.', 'Erstelle in deiner alten App einen Export. Tippe hier auf den Namen der App und wähle die Datei: Deine Rezepte kommen dann in Savour.', 'Haz una exportación en tu app anterior. Pulsa aquí el nombre de esa app y elige el archivo: tus recetas pasan a Savour.'],
+  ['Staat je app er niet bij? Probeer het exportbestand gewoon: .zip, .json, .csv, .html en .xml kan Savour vaak ook lezen.', 'Is your app not listed? Just try the export file: Savour can often read .zip, .json, .csv, .html and .xml too.', 'Ist deine App nicht dabei? Probier die Exportdatei einfach aus: Savour kann .zip, .json, .csv, .html und .xml oft auch lesen.', '¿No está tu app? Prueba con el archivo de exportación: Savour a menudo también lee .zip, .json, .csv, .html y .xml.'],
+  ['Andere app: exportbestand kiezen', 'Other app: choose export file', 'Andere App: Exportdatei wählen', 'Otra app: elegir archivo de exportación'],
+  ['Bron: Bestanden', 'Source: files', 'Quelle: Dateien', 'Origen: archivos'],
+  ['Hele map kiezen', 'Choose a whole folder', 'Ganzen Ordner wählen', 'Elegir una carpeta entera'],
   ['Bestanden kiezen', 'Choose files', 'Dateien wählen', 'Elegir archivos'],
   ['Tekst plakken', 'Paste text', 'Text einfügen', 'Pegar texto'],
   ['Webpagina, hele map of andere recepten-app', 'Web page, whole folder or another recipe app', 'Webseite, ganzer Ordner oder andere Rezept-App', 'Página web, carpeta entera u otra app de recetas'],
@@ -6729,10 +6742,10 @@ export const strings = [
     'Word, PDF, texto u otros archivos'
   ],
   [
-    'Importeer een heel bestand in één keer, ook met honderden recepten. De Savour-lezer splitst ze zelf op en herkent titel, opbrengst, ingrediënten en bereiding. Met "Alle bestanden door elkaar" kies je alles tegelijk, ook een hele map.',
-    'Import a whole file at once, even with hundreds of recipes. The Savour reader splits them itself and recognises title, yield, ingredients and method. With "All files mixed" you choose everything at once, even a whole folder.',
-    'Importiere eine ganze Datei auf einmal, auch mit Hunderten Rezepten. Der Savour-Leser teilt sie selbst auf und erkennt Titel, Ausbeute, Zutaten und Zubereitung. Mit „Alle Dateien gemischt“ wählst du alles auf einmal, auch einen ganzen Ordner.',
-    'Importa un archivo entero de una vez, incluso con cientos de recetas. El lector de Savour las separa solo y reconoce título, rendimiento, ingredientes y preparación. Con «Todos los archivos mezclados» eliges todo a la vez, incluso una carpeta entera.'
+    'Importeer een heel bestand in één keer, ook met honderden recepten. De Savour-lezer splitst ze zelf op en herkent titel, opbrengst, ingrediënten en bereiding. Met "Bestanden kiezen" kies je alles tegelijk, met "Hele map kiezen" een map met alles erin.',
+    'Import a whole file at once, even with hundreds of recipes. The Savour reader splits them itself and recognises title, yield, ingredients and method. With "Choose files" you pick everything at once, with "Choose a whole folder" a folder with everything in it.',
+    'Importiere eine ganze Datei auf einmal, auch mit Hunderten Rezepten. Der Savour-Leser teilt sie selbst auf und erkennt Titel, Ausbeute, Zutaten und Zubereitung. Mit „Dateien wählen“ wählst du alles auf einmal, mit „Ganzen Ordner wählen“ einen Ordner mit allem darin.',
+    'Importa un archivo entero de una vez, incluso con cientos de recetas. El lector de Savour las separa solo y reconoce título, rendimiento, ingredientes y preparación. Con «Elegir archivos» eliges todo a la vez, con «Elegir una carpeta entera» una carpeta con todo dentro.'
   ],
   [
     "Upload foto's van handgeschreven of gescande recepten. De AI leest ze voor je uit (Savour Pro, tot 150 per maand). Het originele kladje blijft bewaard bij het recept.",
@@ -11096,6 +11109,7 @@ export const patterns = [
   ['^Uitnodiging voor (.+)$', 'Invitation to $1', 'Einladung zu $1', 'Invitación a $1'],
   ['^Foto van (.+)$', 'Photo of $1', 'Foto von $1', 'Foto de $1'],
   ['^Bestand: (.+)$', 'File: $1', 'Datei: $1', 'Archivo: $1'],
+  ['^(.+): exportbestand kiezen$', '$1: choose export file', '$1: Exportdatei wählen', '$1: elegir archivo de exportación'],
   ['^(\\d+) bestanden geselecteerd$', '$1 files selected', '$1 Dateien ausgewählt', '$1 archivos seleccionados'],
   [
     '^(\\d+) / (\\d+) bestanden verwerkt(.*)$',

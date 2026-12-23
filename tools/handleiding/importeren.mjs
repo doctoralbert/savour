@@ -30,7 +30,7 @@ export const APP_TPL = {
     carriesHead: 'Wat er meegaat',
     categoryHead: 'Categorie',
     steps: [
-      'Kies in het menu “Recept toevoegen” en dan “Recept importeren”.',
+      'Kies in het menu “Recept toevoegen”.',
       'Kies “Uit een andere recepten-app” en kies het exportbestand. Een zip hoef je niet eerst uit te pakken.',
       'Kies “Verwerken”. Savour leest alle recepten uit het bestand.',
       'Controleer de recepten in het [controlescherm](#import-controleren) en kies “Alle recepten opslaan”.'
@@ -51,7 +51,7 @@ export const APP_TPL = {
     carriesHead: 'What comes across',
     categoryHead: 'Category',
     steps: [
-      'Choose “Add recipe” in the menu and then “Import recipe”.',
+      'Choose “Add recipe” in the menu.',
       'Choose “From another recipe app” and pick the export file. There is no need to unzip a zip first.',
       'Choose “Process”. Savour reads all recipes from the file.',
       'Check the recipes in the [review screen](#import-controleren) and choose “Save all recipes”.'
@@ -107,7 +107,7 @@ export const pages = [
       sections: [
         [
           'Waar begin je',
-          'Kies in het menu “Recept toevoegen” en dan “Recept importeren”. Je ziet de bronnen waaruit je kunt importeren. Elke bron opent een bestandskiezer die alleen de passende bestanden toont. Je kunt bestanden ook naar het scherm slepen.'
+          'Kies in het menu “Recept toevoegen”. Je ziet de bronnen waaruit je kunt importeren. Elke bron opent een bestandskiezer die alleen de passende bestanden toont. Je kunt bestanden ook naar het scherm slepen.'
         ],
         [
           'Bestanden en documenten',
@@ -154,7 +154,7 @@ export const pages = [
       sections: [
         [
           'Where to start',
-          'Choose “Add recipe” in the menu and then “Import recipe”. You see the sources you can import from. Each source opens a file picker that only shows matching files. You can also drag files onto the screen.'
+          'Choose “Add recipe” in the menu. You see the sources you can import from. Each source opens a file picker that only shows matching files. You can also drag files onto the screen.'
         ],
         [
           'Files and documents',
@@ -297,7 +297,7 @@ export const pages = [
       sections: [
         [
           'Zo importeer je',
-          'Kies “Recept toevoegen” → “Recept importeren” → “Word-bestand”. Kies één of meer .doc- of .docx-bestanden en kies “Verwerken”. Daarna [controleer je de recepten](#import-controleren).'
+          'Kies “Recept toevoegen” → “Word-bestand”. Kies één of meer .doc- of .docx-bestanden en kies “Verwerken”. Daarna [controleer je de recepten](#import-controleren).'
         ],
         [
           'Wat de Savour-lezer herkent',
@@ -335,7 +335,7 @@ export const pages = [
       sections: [
         [
           'How to import',
-          'Choose “Add recipe” → “Import recipe” → “Word file”. Pick one or more .doc or .docx files and choose “Process”. Then [review the recipes](#import-controleren).'
+          'Choose “Add recipe” → “Word file”. Pick one or more .doc or .docx files and choose “Process”. Then [review the recipes](#import-controleren).'
         ],
         [
           'What the Savour reader recognises',
@@ -377,7 +377,7 @@ export const pages = [
       sections: [
         [
           'Zo importeer je',
-          'Kies “Recept toevoegen” → “Recept importeren” → “PDF-bestand”, kies één of meer PDF’s en kies “Verwerken”. Daarna [controleer je de recepten](#import-controleren).'
+          'Kies “Recept toevoegen” → “PDF-bestand”, kies één of meer PDF’s en kies “Verwerken”. Daarna [controleer je de recepten](#import-controleren).'
         ],
         [
           'Digitale PDF',
@@ -403,7 +403,7 @@ export const pages = [
       sections: [
         [
           'How to import',
-          'Choose “Add recipe” → “Import recipe” → “PDF file”, pick one or more PDFs and choose “Process”. Then [review the recipes](#import-controleren).'
+          'Choose “Add recipe” → “PDF file”, pick one or more PDFs and choose “Process”. Then [review the recipes](#import-controleren).'
         ],
         [
           'Digital PDF',
@@ -433,7 +433,7 @@ export const pages = [
       sections: [
         [
           'Foto’s uploaden',
-          'Kies “Recept toevoegen” → “Recept importeren” → “Foto’s” en kies één of meer foto’s (.jpg, .png of .webp). Elke foto wordt als recept gelezen. Dit werkt met [Savour Pro](#gratis-en-pro), tot 150 imports per maand.'
+          'Kies “Recept toevoegen” → “Foto’s” en kies één of meer foto’s (.jpg, .png of .webp). Elke foto wordt als recept gelezen. Dit werkt met [Savour Pro](#gratis-en-pro), tot 150 imports per maand.'
         ],
         [
           'De camera gebruiken',
@@ -449,7 +449,7 @@ export const pages = [
         ],
         [
           'Meerdere foto’s in een zip',
-          'Heb je al je foto’s in een zip-bestand, kies die dan bij “Uit een andere recepten-app” of “Alle bestanden door elkaar”. Staan er alleen foto’s in, dan leest Savour elke foto als recept. Zie [Een hele map of zip](#import-hele-map).'
+          'Heb je al je foto’s in een zip-bestand, kies die dan bij “Uit een andere recepten-app” of “Bestanden kiezen”. Staan er alleen foto’s in, dan leest Savour elke foto als recept. Zie [Een hele map of zip](#import-hele-map).'
         ],
         [
           'Tips voor een goede foto',
@@ -471,7 +471,7 @@ export const pages = [
       sections: [
         [
           'Uploading photos',
-          'Choose “Add recipe” → “Import recipe” → “Photos” and pick one or more photos (.jpg, .png or .webp). Each photo is read as a recipe. This works with [Savour Pro](#gratis-en-pro), up to 150 imports a month.'
+          'Choose “Add recipe” → “Photos” and pick one or more photos (.jpg, .png or .webp). Each photo is read as a recipe. This works with [Savour Pro](#gratis-en-pro), up to 150 imports a month.'
         ],
         [
           'Using the camera',
@@ -487,7 +487,7 @@ export const pages = [
         ],
         [
           'Several photos in a zip',
-          'If your photos are in a zip file, choose it under “From another recipe app” or “All files mixed”. If it contains only photos, Savour reads each photo as a recipe. See [A whole folder or zip](#import-hele-map).'
+          'If your photos are in a zip file, choose it under “From another recipe app” or “Choose files”. If it contains only photos, Savour reads each photo as a recipe. See [A whole folder or zip](#import-hele-map).'
         ],
         [
           'Tips for a good photo',
@@ -513,7 +513,7 @@ export const pages = [
       sections: [
         [
           'Zo werkt het',
-          'Kies “Recept toevoegen” → “Recept importeren” → “Tekst invoeren”. Typ of plak de tekst in het vak en kies “Verwerken”. Je kunt meerdere recepten tegelijk plakken.'
+          'Kies “Recept toevoegen” → “Tekst plakken”. Typ of plak de tekst in het vak en kies “Verwerken”. Je kunt meerdere recepten tegelijk plakken.'
         ],
         [
           'Wat Savour herkent',
@@ -539,7 +539,7 @@ export const pages = [
       sections: [
         [
           'How it works',
-          'Choose “Add recipe” → “Import recipe” → “Enter text”. Type or paste the text into the box and choose “Process”. You can paste several recipes at once.'
+          'Choose “Add recipe” → “Paste text”. Type or paste the text into the box and choose “Process”. You can paste several recipes at once.'
         ],
         [
           'What Savour recognises',
@@ -566,7 +566,7 @@ export const pages = [
       sections: [
         [
           'Zo importeer je',
-          'Kies “Recept toevoegen” → “Recept importeren” → “Andere bestanden” en kies je bestanden. Kies “Verwerken” en [controleer de recepten](#import-controleren).'
+          'Kies “Recept toevoegen” → “Andere bestanden” en kies je bestanden. Kies “Verwerken” en [controleer de recepten](#import-controleren).'
         ],
         [
           'Welke bestanden',
@@ -599,7 +599,7 @@ export const pages = [
       sections: [
         [
           'How to import',
-          'Choose “Add recipe” → “Import recipe” → “Other files” and pick your files. Choose “Process” and [review the recipes](#import-controleren).'
+          'Choose “Add recipe” → “Other files” and pick your files. Choose “Process” and [review the recipes](#import-controleren).'
         ],
         [
           'Which files',
@@ -636,7 +636,7 @@ export const pages = [
       sections: [
         [
           'Alle bestanden door elkaar',
-          'Kies “Recept toevoegen” → “Recept importeren” → “Alle bestanden door elkaar”. Je kiest dan Word, PDF, foto’s, tekstbestanden en exports uit andere apps in één keer.'
+          'Kies “Recept toevoegen” → “Bestanden kiezen”. Je kiest dan Word, PDF, foto’s, tekstbestanden en exports uit andere apps in één keer.'
         ],
         [
           'Hele map kiezen',
@@ -672,7 +672,7 @@ export const pages = [
       sections: [
         [
           'All files mixed',
-          'Choose “Add recipe” → “Import recipe” → “All files mixed”. You then pick Word, PDF, photos, text files and exports from other apps in one go.'
+          'Choose “Add recipe” → “Choose files”. You then pick Word, PDF, photos, text files and exports from other apps in one go.'
         ],
         [
           'Choose a whole folder',
@@ -712,7 +712,7 @@ export const pages = [
       sections: [
         [
           'Zo werkt het',
-          'Kies “Recept toevoegen” → “Recept importeren” → “Webpagina (link)”. Plak de link van de receptpagina en kies “Verwerken”. Je moet ingelogd zijn.'
+          'Kies “Recept toevoegen” → “Webpagina”. Plak de link van de receptpagina en kies “Verwerken”. Je moet ingelogd zijn.'
         ],
         [
           'Wat Savour leest',
@@ -742,7 +742,7 @@ export const pages = [
       sections: [
         [
           'How it works',
-          'Choose “Add recipe” → “Import recipe” → “Web page (link)”. Paste the link of the recipe page and choose “Process”. You need to be logged in.'
+          'Choose “Add recipe” → “Web page”. Paste the link of the recipe page and choose “Process”. You need to be logged in.'
         ],
         [
           'What Savour reads',
@@ -799,7 +799,7 @@ export const pages = [
         ],
         [
           'Importeren',
-          'Kies “Recept toevoegen” → “Recept importeren” → “Andere bestanden” of “Uit een andere recepten-app”, kies het .csv-bestand en kies “Verwerken”. Herkent Savour de kolommen niet, dan leest de Savour-lezer het bestand als tekst.'
+          'Kies “Recept toevoegen” → “Andere bestanden” of “Uit een andere recepten-app”, kies het .csv-bestand en kies “Verwerken”. Herkent Savour de kolommen niet, dan leest de Savour-lezer het bestand als tekst.'
         ]
       ]
     },
@@ -836,7 +836,7 @@ export const pages = [
         ],
         [
           'Importing',
-          'Choose “Add recipe” → “Import recipe” → “Other files” or “From another recipe app”, pick the .csv file and choose “Process”. If Savour does not recognise the columns, the Savour reader reads the file as text.'
+          'Choose “Add recipe” → “Other files” or “From another recipe app”, pick the .csv file and choose “Process”. If Savour does not recognise the columns, the Savour reader reads the file as text.'
         ]
       ]
     }
@@ -926,7 +926,7 @@ export const pages = [
         ],
         [
           'Notion',
-          'Kies bij de pagina met je recepten ⋯ → Exporteren → Markdown & CSV. Je krijgt een zip met .md-bestanden; kies die zip bij “Alle bestanden door elkaar”. Zie [Een hele map of zip](#import-hele-map).'
+          'Kies bij de pagina met je recepten ⋯ → Exporteren → Markdown & CSV. Je krijgt een zip met .md-bestanden; kies die zip bij “Bestanden kiezen”. Zie [Een hele map of zip](#import-hele-map).'
         ],
         [
           'Obsidian, Bear, Joplin en Simplenote',
@@ -964,7 +964,7 @@ export const pages = [
         ],
         [
           'Notion',
-          'On the page with your recipes choose ⋯ → Export → Markdown & CSV. You get a zip with .md files; pick that zip under “All files mixed”. See [A whole folder or zip](#import-hele-map).'
+          'On the page with your recipes choose ⋯ → Export → Markdown & CSV. You get a zip with .md files; pick that zip under “Choose files”. See [A whole folder or zip](#import-hele-map).'
         ],
         [
           'Obsidian, Bear, Joplin and Simplenote',

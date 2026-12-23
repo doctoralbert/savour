@@ -973,10 +973,6 @@ body.savour-light .nav .nav-add-recipe.active {
   font-size: 10px !important;
   color: #111 !important;
 }
-/* Recept importeren: zeven bronnen in twee kolommen; "Andere bestanden" als laatste over de hele breedte. */
-#importOptionOther {
-  grid-column: 1 / -1;
-}
 
 /* ---- Keukenfoto's in de app (alleen overzichtspagina's; het recept zelf blijft rustig) ---- */
 /* 1. Fotoband (.photo-band) achter de kop van de overzichtspagina's en elke (gedeelde) receptenmap (laptop en tablet).

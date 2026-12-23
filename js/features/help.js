@@ -125,7 +125,7 @@ const HELP_TOPICS = {
     sections: [
       [
         'Word, PDF, tekst of andere bestanden',
-        'Importeer een heel bestand in één keer, ook met honderden recepten. De Savour-lezer splitst ze zelf op en herkent titel, opbrengst, ingrediënten en bereiding. Met "Alle bestanden door elkaar" kies je alles tegelijk, ook een hele map.'
+        'Importeer een heel bestand in één keer, ook met honderden recepten. De Savour-lezer splitst ze zelf op en herkent titel, opbrengst, ingrediënten en bereiding. Met "Bestanden kiezen" kies je alles tegelijk, met "Hele map kiezen" een map met alles erin.'
       ],
       [
         'Webpagina of andere recepten-app',

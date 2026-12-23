@@ -1,17 +1,26 @@
 // Recepten importeren: tekst, documenten en foto's, met AI-structurering en controle vóór opslaan.
 
-// De knoppen van de Savour-lezer bovenaan Recept toevoegen: meteen naar bestanden, camera of tekst, zonder eerst een
-// bron te kiezen. Alle bronnen (webpagina, hele map, andere app) staan achter showImportPanel.
-function startReader(type) {
-  if (type === 'camera') return chooseImportSource('camera');
+// De keuzes op Recept toevoegen: bestanden, foto, tekst, een bestandssoort, een link, een hele map of een andere app.
+// Het werkvak (importPanel) opent bovenaan, de keuzes blijven eronder staan.
+// app: { app, accept }, dan toont de kiezer alleen de exportbestanden van die app.
+function startReader(type, app = null) {
+  if (type === 'camera') return openCameraImport();
+  if (type === 'photo' && !isPro()) return askForPro("Foto's");
   showImportPanel();
-  $('importPanel').classList.add('is-direct');
+  if (type === 'folder') {
+    selectImportSource('all');
+    return triggerImportFolder();
+  }
+  if (app) {
+    selectImportSource('apps');
+    $('importFile').accept = app.accept;
+    $('importDropTitle').textContent = `${app.app}: exportbestand kiezen`;
+    $('importDropTypes').textContent = app.accept.replace(/,/g, ' ');
+    return $('importFile').click();
+  }
   chooseImportSource(type);
-  $('importPanel').scrollIntoView({ block: 'start', behavior: 'smooth' });
-  if (type === 'text') $('importTextInput').focus({ preventScroll: true });
 }
 function showImportPanel() {
-  $('importPanel').classList.remove('is-direct');
   if ($('inlineEditorHost')) $('inlineEditorHost').style.display = 'none';
   $('importPanel').style.display = 'block';
   $('importStatus').textContent = '';
@@ -68,7 +77,7 @@ const IMPORT_SOURCES = {
   },
   all: {
     option: 'importOptionAll',
-    label: 'Alle bestanden door elkaar',
+    label: 'Bestanden',
     types: 'Word, PDF, foto’s en andere tekstbestanden, ook een hele map.',
     accept:
       '.doc,.docx,.xlsx,.pdf,.txt,.md,.rtf,.odt,.html,.htm,.csv,.json,.pages,.paprikarecipes,.paprikarecipe,.melarecipes,.melarecipe,.zip,.mcb,.crumb,.mx2,.mxp,.fdx,.fdxz,.enex,.yml,.yaml,.xml,image/jpeg,image/png,image/webp',
@@ -93,7 +102,7 @@ function selectImportSource(type) {
   importFileData = null;
   document.querySelectorAll('.import-option').forEach(x => x.classList.remove('selected'));
   const source = IMPORT_SOURCES[type];
-  $(type === 'text' ? 'importOptionText' : source?.option)?.classList.add('selected');
+  $(type === 'url' ? 'importOptionUrl' : source?.option)?.classList.add('selected');
   $('importStatus').textContent = '';
   hideImportProgress();
   $('importSourceNote').style.display = 'none';
@@ -194,9 +203,7 @@ function importCameraFile(file) {
   selectImportSource('photo');
   setImportFiles([file]);
   importSource = 'photo';
-  document
-    .querySelectorAll('.import-option')
-    .forEach(x => x.classList.toggle('selected', x.id === 'importOptionCamera'));
+  document.querySelectorAll('.import-option').forEach(x => x.classList.remove('selected'));
   $('importSourceLabel').textContent = 'Bron: foto met je camera';
   processImport();
 }
@@ -235,7 +242,7 @@ function setImportFiles(files) {
     toast(
       importSource === 'all' || !IMPORT_ALLOWED.test(all.find(f => !list.includes(f))?.name || '')
         ? `${skipped} bestand${skipped === 1 ? '' : 'en'} overgeslagen: dit soort bestand${exts ? ` (${exts})` : ''} kan Savour niet lezen. Recepten lezen gaat uit PDF, Word, tekst, foto's, webpagina's en exports van recepten-apps.`
-        : `${skipped} bestand${skipped === 1 ? '' : 'en'} overgeslagen: hoort niet bij "${IMPORT_SOURCES[importSource].label}". Kies "Alle bestanden door elkaar" om alles mee te nemen.`
+        : `${skipped} bestand${skipped === 1 ? '' : 'en'} overgeslagen: hoort niet bij "${IMPORT_SOURCES[importSource].label}". Kies "Bestanden kiezen" om alles mee te nemen.`
     );
   }
   importFileData = list;
@@ -248,6 +255,8 @@ function setImportFiles(files) {
   }
   $('importSourceLabel').textContent =
     list.length === 1 ? `Bestand: ${list[0].name}` : `${list.length} bestanden geselecteerd`;
+  // Gekozen: het vak om te kiezen kan weg, dan staat Verwerken meteen in beeld (ook op de telefoon).
+  $('importDrop').style.display = 'none';
   $('importSourceNote').style.display = 'flex';
   $('importStatus').textContent = `${list.length} bestand${list.length === 1 ? '' : 'en'} klaar om te verwerken.`;
 }
@@ -268,8 +277,6 @@ function updateImportTextState() {
 }
 
 function resetImportSource() {
-  // "Andere bron kiezen": dan weer alle bronnen laten zien (startReader verbergt ze).
-  $('importPanel').classList.remove('is-direct');
   window.__aiImportedPhoto = '';
   importSource = '';
   importFileData = null;
@@ -3065,28 +3072,41 @@ async function saveRecipeSources(drafts, rows) {
   if (failed) toast(`Het origineel van ${failed} recepten kon niet worden bewaard`);
 }
 
-// Slepen en neerzetten van bestanden op het importvak.
+// Slepen en neerzetten van bestanden: overal op Recept toevoegen, niet alleen op het importvak.
 function setupImportDropZone() {
-  const importDropEl = $('importDrop');
-  if (importDropEl) {
-    ['dragenter', 'dragover'].forEach(ev =>
-      importDropEl.addEventListener(ev, e => {
-        e.preventDefault();
-        importDropEl.style.borderColor = 'var(--gold)';
-      })
-    );
-    ['dragleave', 'drop'].forEach(ev =>
-      importDropEl.addEventListener(ev, e => {
-        e.preventDefault();
-        importDropEl.style.borderColor = '';
-      })
-    );
-    importDropEl.addEventListener('drop', e => {
-      const files = normalizeImportFiles(e.dataTransfer.files);
-      if (!files.length) return;
-      setImportFiles(files);
-    });
-  }
+  const view = $('import');
+  const drop = $('importDrop');
+  if (!view || !drop) return;
+  // Oudere telefoons kunnen geen hele map kiezen: dan die knop niet tonen.
+  if (!('webkitdirectory' in $('importFolder'))) $('importOptionFolder').style.display = 'none';
+  const hasFiles = e => Array.from(e.dataTransfer?.types || []).includes('Files');
+  const mark = on => {
+    view.classList.toggle('is-dropping', on);
+    drop.style.borderColor = on ? 'var(--gold)' : '';
+  };
+  ['dragenter', 'dragover'].forEach(ev =>
+    view.addEventListener(ev, e => {
+      if (!hasFiles(e)) return;
+      e.preventDefault();
+      mark(true);
+    })
+  );
+  view.addEventListener('dragleave', e => {
+    if (!view.contains(e.relatedTarget)) mark(false);
+  });
+  view.addEventListener('drop', e => {
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    mark(false);
+    const files = normalizeImportFiles(e.dataTransfer.files);
+    if (!files.length) return;
+    // Buiten het importvak neergezet: dan mag elk soort bestand.
+    if (!e.target.closest('#importDrop')) {
+      showImportPanel();
+      selectImportSource('all');
+    }
+    setImportFiles(files);
+  });
 }
 
 // ---- Bestaande recepten opschonen (2026-11-11) ----

@@ -216,7 +216,7 @@ export function schermenVoor(taal) {
 
   const SCHERMEN = {
     bibliotheek: { klaarzetten: `go('recipes');` },
-    'import-bronnen': { klaarzetten: bronnen, scroll: { computer: '#importPanel', telefoon: '#importOptionText' } },
+    'import-bronnen': { klaarzetten: `go('import'); await wacht(500);`, scroll: '#import .add-choice-grid' },
     'import-twijfel': {
       klaarzetten: leesWord,
       scroll: { computer: '#batchStatus', telefoon: "[data-batch-card='0']" }
@@ -229,7 +229,7 @@ export function schermenVoor(taal) {
       scroll: { telefoon: '#batchImport .section-head' }
     },
     // Deze keuze hoort bij Savour Pro: dan ook het scherm zoals iemand met Pro het ziet.
-    'import-foto': { klaarzetten: pro + bronnen, scroll: { computer: '#importPanel', telefoon: '#importOptionUrl' } },
+    'import-foto': { klaarzetten: `${pro} go('import'); await wacht(500);`, scroll: '#import .add-choice-grid' },
     // De demo kan geen foto laten lezen. Dit is precies wat er op het kladje staat, in de vorm waarin de server het
     // teruggeeft (api/ai-import.js): twee lezingen van één cijfer verschillen, dus Savour vraagt het aan de kok.
     'import-kladje': {

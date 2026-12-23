@@ -103,7 +103,7 @@ const TOURS = {
       {
         el: '#import .add-reader',
         title: 'De Savour-lezer',
-        text: 'Kies bestanden, plak tekst of maak een foto (Pro). Een webpagina, een hele map of een andere recepten-app kan ook. Liever zelf typen? Die knop staat eronder.'
+        text: 'Kies bestanden, plak tekst of maak een foto (Pro). Eronder staat welke bestanden Savour leest, en uit welke recepten-apps je kunt overstappen. Zelf typen kan ook.'
       },
       {
         title: 'Jij controleert alles',

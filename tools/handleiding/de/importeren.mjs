@@ -16,7 +16,7 @@ export const pages = {
     desc: 'Alle Wege, Rezepte in Savour zu bekommen: Word, PDF, Fotos von Notizen, Text, eine Webseite, Notiz-Apps, CSV und Exporte aus Paprika, Mela, Mealie und mehr.',
     lead: 'Dein ganzer Rezeptordner in einem Schritt in Savour, egal aus welcher Quelle. Hier steht pro Quelle, wie es geht.',
     sections: [
-      ['Wo du anfängst', 'Wähle im Menü „Rezept hinzufügen“ und dann „Rezept importieren“. Du siehst die Quellen, aus denen du importieren kannst. Jede Quelle öffnet eine Dateiauswahl, die nur passende Dateien zeigt. Du kannst Dateien auch auf den Bildschirm ziehen.'],
+      ['Wo du anfängst', 'Wähle im Menü „Rezept hinzufügen“. Du siehst die Quellen, aus denen du importieren kannst. Jede Quelle öffnet eine Dateiauswahl, die nur passende Dateien zeigt. Du kannst Dateien auch auf den Bildschirm ziehen.'],
       [
         'Dateien und Dokumente',
         'Diese Quellen liest der Savour-Leser, kostenlos und ohne KI:',
@@ -77,7 +77,7 @@ export const pages = {
     desc: 'So holst du Rezepte aus Word in Savour: Ein Dokument mit Hunderten Rezepten wird automatisch in Titel, Ausbeute, Zutaten und Zubereitung aufgeteilt.',
     lead: 'Ein Word-Dokument mit deinem ganzen Rezeptbuch oder hundert einzelne Dateien: Savour teilt sie selbst auf.',
     sections: [
-      ['So importierst du', 'Wähle „Rezept hinzufügen“ → „Rezept importieren“ → Word-Datei. Wähle eine oder mehrere .doc- oder .docx-Dateien und dann „Verarbeiten“. Danach [prüfst du die Rezepte](#import-controleren).'],
+      ['So importierst du', 'Wähle „Rezept hinzufügen“ → Word-Datei. Wähle eine oder mehrere .doc- oder .docx-Dateien und dann „Verarbeiten“. Danach [prüfst du die Rezepte](#import-controleren).'],
       ['Was der Savour-Leser erkennt', 'Der Savour-Leser teilt ein Dokument selbst in einzelne Rezepte auf, auch bei Hunderten Rezepten. Pro Rezept erkennt er Titel, Ausbeute, Zutaten und Zubereitung. Das ist kostenlos und ohne KI.'],
       ['Wie Savour ein neues Rezept erkennt', 'Ein neues Rezept beginnt bei einer Überschrift in Word (Überschrift 1), bei einer fetten Zeile, die wie ein Rezeptname aussieht, oder bei einem Rezeptnamen, auf den eine neue Überschrift „Zutaten“ folgt. Überschriften wie „Zutaten“ und „Zubereitung“ helfen dem Leser am meisten. Eine Zeile, die mit einem Doppelpunkt endet, etwa „Teig:“, wird ein [Teil des Rezepts](#recept-delen).'],
       ['Alte .doc-Dateien', 'Auch alte .doc-Dateien aus Word 97–2003 werden gelesen. Klappt das bei einer Datei nicht, speichere sie in Word als .docx und versuche es erneut.'],
@@ -94,7 +94,7 @@ export const pages = {
     desc: 'So importierst du Rezepte aus PDF in Savour: Digitale PDFs liest der Savour-Leser kostenlos, gescannte PDFs liest die KI mit Savour Pro.',
     lead: 'Ein digitales Rezeptbuch, ein Export aus einem anderen Programm oder ein Scan einer Notiz.',
     sections: [
-      ['So importierst du', 'Wähle „Rezept hinzufügen“ → „Rezept importieren“ → PDF-Datei, wähle eine oder mehrere PDFs und dann „Verarbeiten“. Danach [prüfst du die Rezepte](#import-controleren).'],
+      ['So importierst du', 'Wähle „Rezept hinzufügen“ → PDF-Datei, wähle eine oder mehrere PDFs und dann „Verarbeiten“. Danach [prüfst du die Rezepte](#import-controleren).'],
       ['Digitale PDF', 'Eine PDF aus Word, einem anderen Programm oder einer Webseite enthält Text. Den liest der Savour-Leser kostenlos, genauso wie eine [Word-Datei](#import-word): Er teilt sie in Rezepte auf und erkennt Titel, Ausbeute, Zutaten und Zubereitung. Ein großer Leerraum auf einer Seite gilt als Trennung.'],
       ['Gescannte PDF', 'Ein Scan ist ein Foto in einer PDF, ohne Text. Den liest die KI von [Savour Pro](#gratis-en-pro), genau wie [ein Foto](#import-fotos). Ohne Pro meldet Savour, dass die Datei keinen lesbaren Text enthält.'],
       ['Zwei Spalten und Layout', 'In einer PDF mit zwei Spalten oder viel Layout kann die Reihenfolge der Zeilen anders ausfallen. Prüfe solche Rezepte besonders gut. Hast du die Word-Datei noch, importiere lieber diese.']
@@ -108,11 +108,11 @@ export const pages = {
     desc: 'So kommen handschriftliche Rezepte, Notizen und Kochbuchseiten in Savour: Fotos hochladen oder die Kamera nutzen, die KI liest sie und die Original-Notiz bleibt gespeichert.',
     lead: 'Die Notiz am Pass, das Heft aus der Ausbildung oder eine Seite aus einem Kochbuch: ein Foto, und es ist drin.',
     sections: [
-      ['Fotos hochladen', 'Wähle „Rezept hinzufügen“ → „Rezept importieren“ → „Fotos“ und wähle ein oder mehrere Fotos (.jpg, .png oder .webp). Jedes Foto wird als Rezept gelesen. Das funktioniert mit [Savour Pro](#gratis-en-pro), bis 150 Importe pro Monat.'],
+      ['Fotos hochladen', 'Wähle „Rezept hinzufügen“ → „Fotos“ und wähle ein oder mehrere Fotos (.jpg, .png oder .webp). Jedes Foto wird als Rezept gelesen. Das funktioniert mit [Savour Pro](#gratis-en-pro), bis 150 Importe pro Monat.'],
       ['Die Kamera nutzen', 'Wähle „Foto mit der Kamera aufnehmen“. Am Handy öffnet sich die Kamera, am Computer die Webcam. Leg die Notiz flach hin, bei gutem Licht, und fotografiere gerade von oben mit der ganzen Seite im Bild.'],
       ['Was die KI tut', 'Savour richtet das Foto zuerst gerade aus und liest dann eine Kopie mit mehr Kontrast. Die KI liest, was dasteht, und erfindet nichts: Was nicht auf der Notiz steht, steht auch nicht im Rezept. Zweifelt die KI, siehst du das in der [Prüfansicht](#import-controleren).'],
       ['Das Original bleibt gespeichert', 'Bei einem Rezept, das von einem Foto gelesen wurde, bleibt die Notiz gespeichert. Öffne das Rezept und wähle „Original-Notiz ansehen“, um sie danebenzulegen.'],
-      ['Mehrere Fotos in einer ZIP', 'Hast du alle Fotos in einer ZIP-Datei, wähle sie bei „Aus einer anderen Rezept-App“ oder „Alle Dateien gemischt“. Enthält sie nur Fotos, liest Savour jedes Foto als Rezept. Siehe [Ein ganzer Ordner oder eine ZIP](#import-hele-map).'],
+      ['Mehrere Fotos in einer ZIP', 'Hast du alle Fotos in einer ZIP-Datei, wähle sie bei „Aus einer anderen Rezept-App“ oder „Dateien wählen“. Enthält sie nur Fotos, liest Savour jedes Foto als Rezept. Siehe [Ein ganzer Ordner oder eine ZIP](#import-hele-map).'],
       ['Tipps für ein gutes Foto', 'Ein Rezept pro Foto, kein Schatten vom Handy, kein Blitz auf glänzendem Papier. Prüfe danach vor allem die Zahlen. Mehr Tipps: [Von der Notiz zur Rezeptkarte](#tips-kladjes).'],
       ['iPhone-Fotos (HEIC)', 'Savour liest .jpg, .png und .webp. Speichert dein iPhone Fotos als HEIC, wähle in den iPhone-Einstellungen unter Kamera → Formate „Maximale Kompatibilität“, oder nutze die Kamera in Savour.']
     ]
@@ -125,7 +125,7 @@ export const pages = {
     desc: 'So fügst du Rezepte in Savour ein: Text aus einer E-Mail, WhatsApp, einer Webseite oder einer Notiz-App, auch mehrere Rezepte auf einmal. Der Savour-Leser teilt sie auf.',
     lead: 'Ein Rezept, das ein Kollege geschickt hat, oder eine ganze Liste aus deinen Notizen: einfügen und fertig.',
     sections: [
-      ['So geht es', 'Wähle „Rezept hinzufügen“ → „Rezept importieren“ → „Text eingeben“. Tippe oder füge den Text in das Feld ein und wähle „Verarbeiten“. Du kannst mehrere Rezepte auf einmal einfügen.'],
+      ['So geht es', 'Wähle „Rezept hinzufügen“ → „Text einfügen“. Tippe oder füge den Text in das Feld ein und wähle „Verarbeiten“. Du kannst mehrere Rezepte auf einmal einfügen.'],
       ['Was Savour erkennt', 'Der Savour-Leser teilt den Text in Rezepte auf und erkennt Titel, Ausbeute, Zutaten und Zubereitung, genau wie bei einer [Word-Datei](#import-word). Fügst du aus Word oder einer E-Mail ein, merkt sich Savour fette Zeilen: Die sind oft ein Rezeptname oder ein Teil wie „Teig“.'],
       ['So fügst du es sauber ein', 'Setz den Titel nach oben, dann die Zutaten in einzelne Zeilen mit der Menge vorne, dann die Zubereitung. Eine Leerzeile zwischen zwei Rezepten hilft dem Leser.'],
       ['Lieber selbst ausfüllen', 'Willst du ein Rezept Feld für Feld ausfüllen, nutze [Selbst eingeben](#recept-maken).']
@@ -139,7 +139,7 @@ export const pages = {
     desc: 'So importierst du Rezepte aus Textdateien in Savour: reiner Text, Markdown, RTF, OpenOffice und LibreOffice (.odt), Webseiten (.html) und Pages.',
     lead: 'Dateien aus dem Editor, TextEdit, LibreOffice, Obsidian oder eine gespeicherte Webseite.',
     sections: [
-      ['So importierst du', 'Wähle „Rezept hinzufügen“ → „Rezept importieren“ → „Andere Dateien“ und wähle deine Dateien. Wähle „Verarbeiten“ und [prüfe die Rezepte](#import-controleren).'],
+      ['So importierst du', 'Wähle „Rezept hinzufügen“ → „Andere Dateien“ und wähle deine Dateien. Wähle „Verarbeiten“ und [prüfe die Rezepte](#import-controleren).'],
       [
         'Welche Dateien',
         'Der Savour-Leser liest diese Dateien kostenlos:',
@@ -163,7 +163,7 @@ export const pages = {
     desc: 'So importierst du alle Rezeptdateien auf einmal in Savour: einen ganzen Ordner mit Word, PDF, Fotos und Text gemischt, oder eine ZIP mit Dokumenten oder Fotos.',
     lead: 'Dein ganzer Rezeptordner vom Computer in einem Schritt in Savour, auch wenn alles durcheinander liegt.',
     sections: [
-      ['Alle Dateien gemischt', 'Wähle „Rezept hinzufügen“ → „Rezept importieren“ → „Alle Dateien gemischt“. Dann wählst du Word, PDF, Fotos, Textdateien und Exporte anderer Apps in einem Schritt.'],
+      ['Alle Dateien gemischt', 'Wähle „Rezept hinzufügen“ → „Dateien wählen“. Dann wählst du Word, PDF, Fotos, Textdateien und Exporte anderer Apps in einem Schritt.'],
       ['Ganzen Ordner wählen', 'Wähle „Ganzen Ordner wählen“ und zeig auf einen Ordner. Savour nimmt alle Dateien mit, die es lesen kann, auch aus Unterordnern. Dateien, die es nicht lesen kann, überspringt es.'],
       [
         'Eine ZIP-Datei',
@@ -187,7 +187,7 @@ export const pages = {
     desc: 'So holst du ein Rezept von einer Webseite in Savour: Link einfügen, Savour liest das Rezept aus der Seite. Funktioniert mit den meisten Rezeptseiten.',
     lead: 'Füge den Link einer Rezeptseite ein, und Savour holt das Rezept heraus, ohne Werbung und Geschichten.',
     sections: [
-      ['So geht es', 'Wähle „Rezept hinzufügen“ → „Rezept importieren“ → „Webseite (Link)“. Füge den Link der Rezeptseite ein und wähle „Verarbeiten“. Du musst angemeldet sein.'],
+      ['So geht es', 'Wähle „Rezept hinzufügen“ → „Webseite“. Füge den Link der Rezeptseite ein und wähle „Verarbeiten“. Du musst angemeldet sein.'],
       ['Was Savour liest', 'Die meisten Rezeptseiten veröffentlichen ihre Rezepte in einem festen Format (schema.org) in der Seite. Das liest Savour direkt: Titel, Zutaten, Zubereitung und Ausbeute. Steht das Rezept nicht in diesem Format, liest der Savour-Leser den Text der Seite und mit Pro bei Bedarf die KI.'],
       ['Kein Rezept gefunden', 'Findet Savour auf der Seite kein Rezept, meldet es das und erfindet nichts. Kopiere dann den Rezepttext und nutze [Text eingeben](#import-tekst).'],
       ['Seiten hinter einem Login', 'Seiten, für die du dich anmelden oder bezahlen musst, kann Savour nicht öffnen. Kopiere dann den Text oder speichere die Seite als .html und importiere sie bei [Andere Dateien](#import-tekstbestanden).'],
@@ -216,7 +216,7 @@ export const pages = {
       ],
       ['Mehrere Zeilen in einer Zelle', 'Schreib in der Zutatenzelle jede Zutat in eine eigene Zeile (in Excel mit Alt+Enter, auf dem Mac mit Option+Enter). Dasselbe gilt für die Schritte der Zubereitung.'],
       ['Als CSV speichern', 'In Excel wählst du Datei → Speichern unter → CSV UTF-8. In Google Sheets wählst du Datei → Herunterladen → Kommagetrennte Werte (.csv).'],
-      ['Importieren', 'Wähle „Rezept hinzufügen“ → „Rezept importieren“ → „Andere Dateien“ oder „Aus einer anderen Rezept-App“, wähle die .csv-Datei und dann „Verarbeiten“. Erkennt Savour die Spalten nicht, liest der Savour-Leser die Datei als Text.']
+      ['Importieren', 'Wähle „Rezept hinzufügen“ → „Andere Dateien“ oder „Aus einer anderen Rezept-App“, wähle die .csv-Datei und dann „Verarbeiten“. Erkennt Savour die Spalten nicht, liest der Savour-Leser die Datei als Text.']
     ]
   },
   'import-json': {
@@ -245,7 +245,7 @@ export const pages = {
       ['Apple Notizen', 'Auf dem Mac wählst du eine Notiz und dann Ablage → Als PDF exportieren und importierst diese [PDF](#import-pdf). Auf dem iPhone kopierst du den Text und fügst ihn bei Text eingeben ein.'],
       ['Google Docs', 'Wähle Datei → Herunterladen → Microsoft Word (.docx) und importiere die [Word-Datei](#import-word). Ein Dokument mit allen Rezepten ist in Ordnung.'],
       ['Microsoft OneNote', 'Exportiere eine Seite oder einen Abschnitt als Word oder PDF (Datei → Exportieren) und importiere diese Datei. Eine einzelne Seite kannst du auch kopieren und einfügen.'],
-      ['Notion', 'Wähle bei der Seite mit deinen Rezepten ⋯ → Exportieren → Markdown & CSV. Du bekommst eine ZIP mit .md-Dateien; wähle sie bei „Alle Dateien gemischt“. Siehe [Ein ganzer Ordner oder eine ZIP](#import-hele-map).'],
+      ['Notion', 'Wähle bei der Seite mit deinen Rezepten ⋯ → Exportieren → Markdown & CSV. Du bekommst eine ZIP mit .md-Dateien; wähle sie bei „Dateien wählen“. Siehe [Ein ganzer Ordner oder eine ZIP](#import-hele-map).'],
       ['Obsidian, Bear, Joplin und Simplenote', 'Diese Apps speichern Notizen als Markdown oder Text oder können sie so exportieren. Wähle den Ordner mit .md- oder .txt-Dateien mit „Ganzen Ordner wählen“ oder pack sie in eine ZIP. Jede Datei ist dann ein Rezept, mit der #-Überschrift als Rezeptname.'],
       ['Evernote und Google Keep', 'Dafür hat Savour einen eigenen Import: siehe [Evernote](#import-evernote) und [Google Keep](#import-google-keep).']
     ]
