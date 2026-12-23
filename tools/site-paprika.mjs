@@ -49,7 +49,7 @@ export const PAPRIKA_PAGE = {
       ],
       [
         'Eerst proberen',
-        'Begin gratis, tot 100 recepten. Nieuwe accounts krijgen 7 dagen Savour Pro, zonder betaalgegevens. Je Paprika hoeft niet meteen weg: probeer het eerst met een deel van je recepten. En stop je ooit met Pro, dan hou je altijd alles.'
+        'Begin gratis, tot 100 recepten. Nieuwe accounts krijgen 7 dagen Savour Pro, zonder betaalgegevens. Je Paprika hoeft niet meteen weg: probeer het eerst met een deel van je recepten. En stop je ooit met Pro, dan blijft alles bewaard en blijven je eerste 100 recepten open.'
       ]
     ],
     faq: [
@@ -67,7 +67,7 @@ export const PAPRIKA_PAGE = {
       ],
       [
         'Wat als ik later toch terug wil?',
-        'Je recepten blijven van jou. Je kunt ze altijd allemaal printen en als back-up downloaden, en met Pro ook als Word-bestand. Stop je met Pro, dan blijft alles gewoon staan.'
+        'Je recepten blijven van jou. Een back-up download je altijd, en met Pro ook Word-bestanden. Stop je met Pro, dan blijft alles bewaard; je eerste 100 recepten blijven open en de rest gaat weer open als je Pro hebt.'
       ]
     ]
   },
@@ -115,7 +115,7 @@ export const PAPRIKA_PAGE = {
       ],
       [
         'Try it first',
-        'Start for free, up to 100 recipes. New accounts get 7 days of Savour Pro, no card needed. You do not have to drop Paprika straight away: try it with some of your recipes first. And if you ever stop Pro, you always keep everything.'
+        'Start for free, up to 100 recipes. New accounts get 7 days of Savour Pro, no card needed. You do not have to drop Paprika straight away: try it with some of your recipes first. And if you ever stop Pro, everything is kept and your first 100 recipes stay open.'
       ]
     ],
     faq: [
@@ -133,7 +133,7 @@ export const PAPRIKA_PAGE = {
       ],
       [
         'What if I want to go back later?',
-        'Your recipes stay yours. You can always print all of them and download a backup, and with Pro also as Word files. If you stop Pro, everything simply stays.'
+        'Your recipes stay yours. You can always download a backup, and with Pro also Word files. If you stop Pro, everything is kept; your first 100 recipes stay open and the rest open again when you have Pro.'
       ]
     ]
   },
@@ -181,7 +181,7 @@ export const PAPRIKA_PAGE = {
       ],
       [
         'Erst ausprobieren',
-        'Starte kostenlos, bis 100 Rezepte. Neue Konten bekommen 7 Tage Savour Pro, ohne Zahlungsdaten. Paprika muss nicht sofort weg: Probiere es zuerst mit einem Teil deiner Rezepte. Und beendest du Pro irgendwann, behältst du immer alles.'
+        'Starte kostenlos, bis 100 Rezepte. Neue Konten bekommen 7 Tage Savour Pro, ohne Zahlungsdaten. Paprika muss nicht sofort weg: Probiere es zuerst mit einem Teil deiner Rezepte. Und beendest du Pro irgendwann, bleibt alles gespeichert und deine ersten 100 Rezepte bleiben offen.'
       ]
     ],
     faq: [
@@ -199,7 +199,7 @@ export const PAPRIKA_PAGE = {
       ],
       [
         'Und wenn ich später zurück will?',
-        'Deine Rezepte bleiben deine. Du kannst sie immer alle drucken, und mit Pro als Word-Datei oder Sicherung herunterladen. Beendest du Pro, bleibt einfach alles erhalten.'
+        'Deine Rezepte bleiben deine. Eine Sicherung kannst du immer herunterladen, mit Pro auch als Word-Datei. Beendest du Pro, bleibt alles gespeichert; deine ersten 100 Rezepte bleiben offen, der Rest öffnet sich wieder, sobald du Pro hast.'
       ]
     ]
   },
@@ -251,7 +251,7 @@ export const PAPRIKA_PAGE = {
       ],
       [
         'Pruébalo primero',
-        'Empieza gratis, hasta 100 recetas. Las cuentas nuevas tienen 7 días de Savour Pro, sin datos de pago. No tienes que dejar Paprika enseguida: pruébalo primero con parte de tus recetas. Y si algún día dejas Pro, siempre conservas todo.'
+        'Empieza gratis, hasta 100 recetas. Las cuentas nuevas tienen 7 días de Savour Pro, sin datos de pago. No tienes que dejar Paprika enseguida: pruébalo primero con parte de tus recetas. Y si algún día dejas Pro, todo queda guardado y tus primeras 100 recetas siguen abiertas.'
       ]
     ],
     faq: [
@@ -269,7 +269,7 @@ export const PAPRIKA_PAGE = {
       ],
       [
         '¿Y si más adelante quiero volver?',
-        'Tus recetas siguen siendo tuyas. Siempre puedes imprimirlas todas y descargar una copia de seguridad, y con Pro también en Word. Si dejas Pro, todo sigue ahí.'
+        'Tus recetas siguen siendo tuyas. Siempre puedes descargar una copia de seguridad, y con Pro también en Word. Si dejas Pro, todo queda guardado; tus primeras 100 recetas siguen abiertas y el resto se abre de nuevo cuando tengas Pro.'
       ]
     ]
   },
@@ -325,7 +325,7 @@ export const PAPRIKA_PAGE = {
       ],
       [
         'Essaie d’abord',
-        'Commence gratuitement, jusqu’à 100 recettes. Les nouveaux comptes ont 7 jours de Savour Pro, sans données de paiement. Pas besoin de quitter Paprika tout de suite : essaie d’abord avec une partie de tes recettes. Et si un jour tu arrêtes Pro, tu gardes toujours tout.'
+        'Commence gratuitement, jusqu’à 100 recettes. Les nouveaux comptes ont 7 jours de Savour Pro, sans données de paiement. Pas besoin de quitter Paprika tout de suite : essaie d’abord avec une partie de tes recettes. Et si un jour tu arrêtes Pro, tout est conservé et tes 100 premières recettes restent ouvertes.'
       ]
     ],
     faq: [
@@ -343,7 +343,7 @@ export const PAPRIKA_PAGE = {
       ],
       [
         'Et si je veux revenir plus tard ?',
-        'Tes recettes restent à toi. Tu peux toujours toutes les imprimer et télécharger une sauvegarde, et avec Pro aussi en Word. Si tu arrêtes Pro, tout reste simplement en place.'
+        'Tes recettes restent à toi. Tu peux toujours télécharger une sauvegarde, et avec Pro aussi en Word. Si tu arrêtes Pro, tout est conservé ; tes 100 premières recettes restent ouvertes et les autres se rouvrent dès que tu as Pro.'
       ]
     ]
   }

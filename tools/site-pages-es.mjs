@@ -198,7 +198,7 @@ export const ES = {
         ],
         [
           'Un archivo que permanece',
-          'Menús de temporadas pasadas, recetas de un chef anterior, el menú degustación de hace tres años: en Savour no pierdes nada. Ponlos en una carpeta de archivo y seguirán siendo fáciles de buscar. Si algún día dejas Pro, todas tus recetas siguen ahí.'
+          'Menús de temporadas pasadas, recetas de un chef anterior, el menú degustación de hace tres años: en Savour no pierdes nada. Ponlos en una carpeta de archivo y seguirán siendo fáciles de buscar. Si algún día dejas Pro, todas tus recetas quedan guardadas; tus primeras 100 recetas siguen abiertas y el resto queda bloqueado hasta que vuelvas a tener Pro.'
         ],
         [
           'Seguro y tuyo',
@@ -339,7 +339,7 @@ export const ES = {
         'Una receta tiene que ser correcta',
         'Savour nunca inventa cantidades ni pasos. Ante la duda, lo ves tú y decides tú.'
       ],
-      ['Tu conocimiento es tuyo', 'Si algún día dejas Pro, todas tus recetas se quedan.'],
+      ['Tu conocimiento es tuyo', 'Si algún día dejas Pro, todas tus recetas quedan guardadas; tus primeras 100 recetas siguen abiertas y el resto queda bloqueado hasta que vuelvas a tener Pro.'],
       ['Hecho para la cocina', 'Rápido, tranquilo y legible, incluso con las manos mojadas en pleno servicio.']
     ]
   },
@@ -1014,7 +1014,7 @@ export const ES = {
         ],
         [
           '7. ¿Qué pasa con tus recetas si te das de baja?',
-          'Tus recetas son tu conocimiento. Comprueba si te las quedas cuando dejas de pagar. En Savour todo se queda tal cual.'
+          'Tus recetas son tu conocimiento. Comprueba si te las quedas cuando dejas de pagar. En Savour todo queda guardado; sin Pro, tus primeras 100 recetas están abiertas.'
         ]
       ],
       outro: 'Puedes probar Savour gratis con hasta 100 recetas, con 7 días de Savour Pro. Sin datos de pago.'

@@ -15,6 +15,11 @@ export const strings = [
   ["Kies wat dit is", "Choose what this is", "Wähle, was das ist", "Elige qué es"],
   ["Schrijf je componenten zoals op de mep-lijst, bijvoorbeeld “knol gestoofd”. Klik op een onbekende naam en kies wat het is (Knolselderij): Savour onthoudt het voor al je recepten en gerechten.", "Write your components as on the prep list, for example “braised celeriac”. Click an unknown name and choose what it is (Celeriac): Savour remembers it for all your recipes and dishes.", "Schreib deine Komponenten wie auf der Mise-en-place-Liste, zum Beispiel „Knolle geschmort“. Klicke auf einen unbekannten Namen und wähle, was es ist (Knollensellerie): Savour merkt es sich für alle deine Rezepte und Gerichte.", "Escribe tus componentes como en la lista de mise en place, por ejemplo “apionabo guisado”. Haz clic en un nombre desconocido y elige qué es (Apionabo): Savour lo recuerda para todas tus recetas y platos."],
   ["Savour kijkt elke gedeelde prijs eerst na en gebruikt hem alleen samen met die van minstens 4 andere keukens, als mediaan. Je naam, leveranciers en losse prijzen worden nooit getoond. Zet je dit uit, dan telt je volgende berekening niet meer mee.", "Savour checks every shared price first and only uses it together with those of at least 4 other kitchens, as a median. Your name, suppliers and individual prices are never shown. Turn this off and your next calculation no longer counts.", "Savour prüft jeden geteilten Preis zuerst und nutzt ihn nur zusammen mit denen von mindestens 4 anderen Küchen, als Median. Dein Name, deine Lieferanten und einzelne Preise werden nie gezeigt. Schaltest du das aus, zählt deine nächste Berechnung nicht mehr mit.", "Savour revisa primero cada precio compartido y solo lo usa junto con los de al menos otras 4 cocinas, como mediana. Tu nombre, tus proveedores y los precios sueltos nunca se muestran. Si lo desactivas, tu próximo cálculo ya no cuenta."],
+  // ---- Import die klaarstaat, bovenaan de bibliotheek (2026-12-23) ----
+  ['Je recept staat klaar', 'Your recipe is ready', 'Dein Rezept ist bereit', 'Tu receta está lista'],
+  ['Savour heeft het bewaard als concept. Kijk het na en keur het goed.', 'Savour kept it as a draft. Check it and approve it.', 'Savour hat es als Entwurf gespeichert. Prüfe es und gib es frei.', 'Savour la ha guardado como borrador. Revísala y apruébala.'],
+  ['Savour heeft ze bewaard als concept. Kijk ze na en keur ze goed.', 'Savour kept them as drafts. Check them and approve them.', 'Savour hat sie als Entwurf gespeichert. Prüfe sie und gib sie frei.', 'Savour las ha guardado como borrador. Revísalas y apruébalas.'],
+  ['Nu nakijken', 'Check now', 'Jetzt prüfen', 'Revisar ahora'],
   // ---- Calculator opslaan als gerecht, Menu's bij Kostprijs (2026-12-22) ----
   ['Calculator', 'Calculator', 'Rechner', 'Calculadora'],
   ['Reken snel een gerecht door: vul de ingrediënten met hun inkoopprijs in. Klopt het, sla het dan op als gerecht. De prijzen blijven bij dat gerecht; je prijslijst verandert niet.', 'Quickly cost a dish: enter the ingredients with their purchase price. When it is right, save it as a dish. The prices stay with that dish; your price list does not change.', 'Rechne schnell ein Gericht durch: Trag die Zutaten mit ihrem Einkaufspreis ein. Stimmt es, speichere es als Gericht. Die Preise bleiben bei diesem Gericht; deine Preisliste ändert sich nicht.', 'Calcula rápido un plato: introduce los ingredientes con su precio de compra. Si está bien, guárdalo como plato. Los precios se quedan en ese plato; tu lista de precios no cambia.'],
@@ -7845,10 +7850,10 @@ export const strings = [
     '¿Qué pasa con mis recetas si dejo Pro?'
   ],
   [
-    'Die blijven allemaal staan, net als je keukenteams. Je kunt alleen geen nieuwe recepten boven de 100 toevoegen en geen nieuwe keukenteams maken.',
-    'They all stay, just like your kitchen teams. You just cannot add new recipes above 100 or create new kitchen teams.',
-    'Sie bleiben alle erhalten, genau wie deine Küchenteam. Du kannst nur keine neuen Rezepte über 100 hinzufügen und keine neues Küchenteam erstellen.',
-    'Se conservan todas, igual que tus equipos de cocina. Solo no puedes añadir recetas nuevas por encima de 100 ni crear nuevas equipos de cocina.'
+    'Die blijven allemaal bewaard. Je eerste 100 recepten blijven open, de rest staat op slot tot je weer Pro hebt.',
+    'They are all kept. Your first 100 recipes stay open, the rest is locked until you have Pro again.',
+    'Sie bleiben alle gespeichert. Deine ersten 100 Rezepte bleiben offen, der Rest ist gesperrt, bis du wieder Pro hast.',
+    'Todas quedan guardadas. Tus primeras 100 recetas siguen abiertas y el resto queda bloqueado hasta que vuelvas a tener Pro.'
   ],
   [
     'Savour Pro is voor jou kosteloos geactiveerd.',
@@ -10703,6 +10708,7 @@ export const patterns = [
     '$1 Rezepte aus einem früheren Import stehen jetzt bei deinen Entwürfen',
     '$1 recetas de una importación anterior están ahora en tus borradores'
   ],
+  ['^Je (\\d+) recepten staan klaar$', 'Your $1 recipes are ready', 'Deine $1 Rezepte sind bereit', 'Tus $1 recetas están listas'],
   [
     '^(\\d+) recepten in concept: nog nakijken en goedkeuren\\.$',
     '$1 draft recipes: still to check and approve.',
@@ -11485,10 +11491,10 @@ export const patterns = [
     '$1 de $2 importaciones con IA usadas este mes. Primero el lector de Savour lo lee todo, gratis. Solo donde duda, la IA revisa automáticamente: solo eso cuenta. Durante la prueba guardas hasta $3 recetas (quedan $4).'
   ],
   [
-    '^Met Savour Pro bewaar je onbeperkt recepten \\(vanaf (€[\\d,]+) per maand\\)\\. Je bestaande recepten blijven altijd gewoon staan\\.$',
-    'With Savour Pro you store unlimited recipes (from $1 per month). Your existing recipes always stay.',
-    'Mit Savour Pro speicherst du unbegrenzt Rezepte (ab $1 pro Monat). Deine bestehenden Rezepte bleiben immer erhalten.',
-    'Con Savour Pro guardas recetas ilimitadas (desde $1 al mes). Tus recetas actuales siempre se conservan.'
+    '^Met Savour Pro bewaar je onbeperkt recepten \\(vanaf (€[\\d,]+) per maand\\)\\. Je bestaande recepten blijven bewaard\\.$',
+    'With Savour Pro you store unlimited recipes (from $1 per month). Your existing recipes are kept.',
+    'Mit Savour Pro speicherst du unbegrenzt Rezepte (ab $1 pro Monat). Deine bestehenden Rezepte bleiben gespeichert.',
+    'Con Savour Pro guardas recetas ilimitadas (desde $1 al mes). Tus recetas actuales quedan guardadas.'
   ],
   [
     '^Met Pro maak je keukenteams en nodig je je team uit \\(vanaf (€[\\d,]+) per maand\\)\\. Lid zijn van het keukenteam van een ander blijft gratis\\.$',

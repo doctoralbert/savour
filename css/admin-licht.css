@@ -1250,7 +1250,7 @@
   }
 }
 /* Op goud altijd donkere tekst, ook in het donkere thema. */
-.admin-shell :is(.admin-sync, .admin-sync:hover, .home-actions-count, .admin-tab-badge-gold, .admin-primary) {
+.admin-shell :is(.admin-sync, .admin-sync:hover, .home-actions-count, .admin-tab-badge-gold) {
   color: #15130e;
 }
 /* Accounts: grafiek per maand onder elkaar (de oude groeiweergave stond naast elkaar). */

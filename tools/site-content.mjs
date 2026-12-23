@@ -474,7 +474,7 @@ export const FEATURES = [
         ],
         [
           'Een archief dat blijft',
-          'Oude seizoensmenu’s, recepten van een vorige chef, het proeverijmenu van drie jaar geleden: in Savour raak je niets kwijt. Zet ze in een archiefmap en ze blijven doorzoekbaar. Stop je ooit met Pro, dan blijven al je recepten gewoon staan.'
+          'Oude seizoensmenu’s, recepten van een vorige chef, het proeverijmenu van drie jaar geleden: in Savour raak je niets kwijt. Zet ze in een archiefmap en ze blijven doorzoekbaar. Stop je ooit met Pro, dan blijven al je recepten bewaard; je eerste 100 recepten blijven open, de rest staat op slot tot je weer Pro hebt.'
         ],
         [
           'Veilig en van jou',
@@ -505,7 +505,7 @@ export const FEATURES = [
         ],
         [
           'An archive that lasts',
-          'Old seasonal menus, recipes from a previous chef, the tasting menu from three years ago: in Savour you lose nothing. Put them in an archive folder and they stay searchable. If you ever stop Pro, all your recipes simply stay.'
+          'Old seasonal menus, recipes from a previous chef, the tasting menu from three years ago: in Savour you lose nothing. Put them in an archive folder and they stay searchable. If you ever stop Pro, all your recipes are kept; your first 100 recipes stay open, the rest is locked until you have Pro again.'
         ],
         [
           'Safe and yours',
@@ -751,7 +751,7 @@ export const STORY = {
         'Een recept moet kloppen',
         'Savour verzint nooit hoeveelheden of stappen. Bij twijfel zie je het en beslis jij.'
       ],
-      ['Je kennis is van jou', 'Stop je ooit met Pro, dan blijven al je recepten gewoon staan.'],
+      ['Je kennis is van jou', 'Stop je ooit met Pro, dan blijven al je recepten bewaard; je eerste 100 recepten blijven open, de rest staat op slot tot je weer Pro hebt.'],
       ['Gemaakt voor de keuken', 'Snel, rustig en leesbaar, ook met natte handen midden in de service.']
     ],
     valuesTitle: 'Waar we voor staan'
@@ -808,7 +808,7 @@ export const STORY = {
         'A recipe has to be right',
         'Savour never invents quantities or steps. When in doubt, you see it and you decide.'
       ],
-      ['Your knowledge is yours', 'If you ever stop Pro, all your recipes simply stay.'],
+      ['Your knowledge is yours', 'If you ever stop Pro, all your recipes are kept; your first 100 recipes stay open, the rest is locked until you have Pro again.'],
       ['Made for the kitchen', 'Fast, calm and readable, even with wet hands in the middle of service.']
     ],
     valuesTitle: 'What we stand for'

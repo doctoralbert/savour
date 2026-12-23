@@ -201,7 +201,7 @@ export const DE = {
         ],
         [
           'Ein Archiv, das bleibt',
-          'Alte Saisonmenüs, Rezepte eines früheren Küchenchefs, das Degustationsmenü von vor drei Jahren: In Savour geht nichts verloren. Leg sie in einen Archivordner und sie bleiben durchsuchbar. Kündigst du Pro, bleiben alle deine Rezepte erhalten.'
+          'Alte Saisonmenüs, Rezepte eines früheren Küchenchefs, das Degustationsmenü von vor drei Jahren: In Savour geht nichts verloren. Leg sie in einen Archivordner und sie bleiben durchsuchbar. Kündigst du Pro, bleiben alle deine Rezepte gespeichert; deine ersten 100 Rezepte bleiben offen, der Rest ist gesperrt, bis du wieder Pro hast.'
         ],
         [
           'Sicher und deins',
@@ -345,7 +345,7 @@ export const DE = {
         'Ein Rezept muss stimmen',
         'Savour erfindet nie Mengen oder Schritte. Im Zweifel siehst du es und entscheidest du.'
       ],
-      ['Dein Wissen gehört dir', 'Wenn du Pro irgendwann beendest, bleiben alle deine Rezepte einfach erhalten.'],
+      ['Dein Wissen gehört dir', 'Wenn du Pro irgendwann beendest, bleiben alle deine Rezepte gespeichert; deine ersten 100 Rezepte bleiben offen, der Rest ist gesperrt, bis du wieder Pro hast.'],
       ['Gemacht für die Küche', 'Schnell, ruhig und lesbar, auch mit nassen Händen mitten im Service.']
     ]
   },
@@ -1033,7 +1033,7 @@ export const DE = {
         ],
         [
           '7. Was passiert mit deinen Rezepten, wenn du kündigst?',
-          'Deine Rezepte sind dein Wissen. Lies nach, ob du sie behältst, wenn du aufhörst zu zahlen. Bei Savour bleibt alles einfach stehen.'
+          'Deine Rezepte sind dein Wissen. Lies nach, ob du sie behältst, wenn du aufhörst zu zahlen. Bei Savour bleibt alles gespeichert; ohne Pro sind deine ersten 100 Rezepte offen.'
         ]
       ],
       outro:

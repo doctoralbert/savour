@@ -166,7 +166,7 @@ function renderConceptBar() {
   const n = conceptRecipes().length;
   if (!n) showOnlyConcepts = false;
   host.innerHTML = n
-    ? `<div class="concept-bar${showOnlyConcepts ? ' is-on' : ''}"><span class="concept-label">${esc(t('Concept'))}</span><span class="concept-bar-text">${esc(n === 1 ? t('1 recept in concept: nog nakijken en goedkeuren.') : t(`${n} recepten in concept: nog nakijken en goedkeuren.`))}</span><span class="concept-bar-actions">${showOnlyConcepts ? `<button type="button" class="btn small gold" onclick="approveAllConcepts()">${esc(t('Alles goedkeuren'))}</button><button type="button" class="btn small" onclick="showConcepts(false)">${esc(t('Alle recepten'))}</button>` : `<button type="button" class="btn small gold" onclick="showConcepts(true)">${esc(t('Bekijken'))}</button>`}</span></div>`
+    ? `<div class="concept-bar${showOnlyConcepts ? ' is-on' : ''}"><span class="concept-bar-text"><b>${esc(n === 1 ? t('Je recept staat klaar') : t(`Je ${n} recepten staan klaar`))}</b><span>${esc(t(n === 1 ? 'Savour heeft het bewaard als concept. Kijk het na en keur het goed.' : 'Savour heeft ze bewaard als concept. Kijk ze na en keur ze goed.'))}</span></span><span class="concept-bar-actions">${showOnlyConcepts ? `<button type="button" class="btn small gold" onclick="approveAllConcepts()">${esc(t('Alles goedkeuren'))}</button><button type="button" class="btn small" onclick="showConcepts(false)">${esc(t('Alle recepten'))}</button>` : `<button type="button" class="btn small gold" onclick="showConcepts(true)">${esc(t('Nu nakijken'))}</button>`}</span></div>`
     : '';
 }
 

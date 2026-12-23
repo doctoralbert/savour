@@ -1314,6 +1314,22 @@ body.savour-light .theme-toggle .theme-sun {
   flex: 1 1 240px;
   color: var(--sv-text-2);
 }
+/* Bibliotheek: een import die nog nagekeken moet worden valt op (2026-12-23), voordat de kok hem vergeet. */
+.concept-bar {
+  margin-bottom: var(--sv-space-4);
+  padding: 16px 18px;
+  background: color-mix(in srgb, var(--sv-gold) 12%, transparent);
+}
+.concept-bar-text b,
+.concept-bar-text span {
+  display: block;
+}
+.concept-bar-text b {
+  margin-bottom: 2px;
+  color: var(--sv-text);
+  font-size: 18px;
+  font-weight: 600;
+}
 .concept-bar-actions {
   display: flex;
   flex-wrap: wrap;

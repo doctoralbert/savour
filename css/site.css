@@ -6108,6 +6108,7 @@ html .site.site .site-faq details {
 }
 /* Startpagina: Inter is breder dan Playfair, dus de grote kop iets kleiner. */
 html .site.site .site-hero h1 {
+  margin-bottom: 22px;
   font-size: clamp(36px, 3.9vw, 52px);
 }
 
@@ -6397,7 +6398,7 @@ html .site.site .site-mm span.site-mm-logo {
   }
   .hl-lang {
     position: absolute;
-    left: 64.53cqw;
+    left: 76cqw;
     top: 0;
     width: 8.8cqw;
     line-height: 12cqw;
@@ -6409,29 +6410,16 @@ html .site.site .site-mm span.site-mm-logo {
   }
   .hl-theme {
     position: absolute;
-    left: 77.07cqw;
+    left: 89cqw;
     top: 3.47cqw;
     width: 4.8cqw;
     height: 4.8cqw;
-  }
-  .hl-menu {
-    position: absolute;
-    left: 88.53cqw;
-    top: 4cqw;
-    width: 5.87cqw;
-  }
-  .hl-menu i {
-    display: block;
-    height: 0.53cqw;
-    margin-bottom: 1.33cqw;
-    border-radius: 1px;
-    background: currentColor;
   }
   .hl-nav {
     bottom: 0;
     height: 21.33cqw;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     padding: 1.33cqw 1.07cqw 1.07cqw;
     background: var(--a-nav);
     border-top: 1px solid var(--a-line);
@@ -6455,6 +6443,20 @@ html .site.site .site-mm span.site-mm-logo {
     font-style: normal;
     line-height: 1.2;
     text-align: center;
+  }
+  /* Toevoegen: het gouden rondje, zoals in de app. */
+  html.site-light .hl-nav .hl-plus svg {
+    background: #8a6a2e;
+    color: #fff;
+  }
+  .hl-nav .hl-plus svg {
+    width: 7.5cqw;
+    height: 7.5cqw;
+    margin: -0.8cqw 0;
+    padding: 1.3cqw;
+    border-radius: 50%;
+    background: #e8ca8d;
+    color: #15191a;
   }
   :is(.hl, .hd) svg {
     stroke-width: 1.75;
@@ -6886,8 +6888,8 @@ html .site.site .site-mm span.site-mm-logo {
   }
   /* ---- Laptop: zoeken in de echte bibliotheek (posities uit de schermafbeelding, 1cqw = 14,4 px) ---- */
   .hd-lib {
-    --lib-field: #0c1416;
-    --lib-page: #05090a;
+    --lib-field: #192123;
+    --lib-page: #0a1214;
     --lib-ink: #f1ece2;
     --lib-muted: rgba(241, 236, 226, 0.55);
     --lib-line: rgba(255, 255, 255, 0.09);
@@ -6897,8 +6899,8 @@ html .site.site .site-mm span.site-mm-logo {
     font-family: 'DM Sans', system-ui, sans-serif;
   }
   html.site-light .hd-lib {
-    --lib-field: #ffffff;
-    --lib-page: #f5f4ef;
+    --lib-field: #f3efe4;
+    --lib-page: #fefefc;
     --lib-ink: #1d201e;
     --lib-muted: #6b6d68;
     --lib-line: #e3ddd1;
@@ -6907,8 +6909,8 @@ html .site.site .site-mm span.site-mm-logo {
   /* Over de tekst "Zoek in al je recepten..." heen: de getypte zoekterm. */
   .hd-find {
     position: absolute;
-    left: 6.3cqw;
-    top: 21.1cqw;
+    left: 7.25cqw;
+    top: 22.8cqw;
     width: 36cqw;
     height: 2.3cqw;
     display: flex;
@@ -6936,7 +6938,7 @@ html .site.site .site-mm span.site-mm-logo {
     position: absolute;
     left: 4.2cqw;
     width: 91.6cqw;
-    top: 37.9cqw;
+    top: 39.58cqw;
     bottom: 0;
     background: var(--lib-page);
     opacity: 0;
@@ -7035,14 +7037,6 @@ html .site.site .site-mm span.site-mm-logo {
     background: #e8ca8d;
     color: #15191a;
     font-weight: 600;
-  }
-  .hd-moon {
-    width: 1.3cqw;
-    height: 1.3cqw;
-  }
-  .hd-lang {
-    font-weight: 700;
-    font-size: 0.95cqw;
   }
   .hd-me {
     display: flex;
@@ -7339,17 +7333,17 @@ html .site.site .site-mm span.site-mm-logo {
   7%,
   15% {
     left: 24cqw;
-    top: 22.4cqw;
+    top: 24.1cqw;
   }
   19%,
   21.5% {
     left: 13cqw;
-    top: 38.5cqw;
+    top: 40.2cqw;
   }
   28%,
   64% {
     left: 46cqw;
-    top: 36cqw;
+    top: 37.7cqw;
   }
   69%,
   71.5% {
@@ -8130,7 +8124,39 @@ html .site.site .site-page-head .site-crumbs {
   border-color: rgba(241, 237, 228, 0.22);
   color: #f1ede4;
 }
-/* Startpagina: drie knoppen (demo, rondleiding, expert) iets compacter, zodat ze op de computer naast elkaar passen. */
+/* Onder de twee knoppen bovenaan de startpagina: rondleiding en expert als rustige links. */
+.site .site-hero .site-cta-row {
+  margin-top: 24px;
+}
+.site .site-hero .hero-note {
+  margin-top: 16px;
+}
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin-top: 14px;
+}
+.hero-links .site-link {
+  padding: 4px 0;
+  border-width: 0 0 1px;
+  border-style: solid;
+  border-color: currentColor;
+  border-radius: 0;
+  background: none;
+  color: var(--gold);
+  font: 600 15px/1.5 var(--sans);
+  cursor: pointer;
+}
+/* Op de telefoon de twee knoppen over de volle breedte: Gratis beginnen staat meteen in beeld. */
+@media (max-width: 600px) {
+  .site-hero .site-cta-row .site-btn {
+    flex: 1 1 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}
+/* Startpagina: knoppen iets compacter, zodat ze op de computer naast elkaar passen. */
 @media (min-width: 901px) {
   .site-hero .site-cta-row {
     gap: 10px;

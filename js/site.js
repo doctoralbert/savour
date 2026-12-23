@@ -529,7 +529,7 @@
   });
 
   // Bezoek tellen op de losse pagina's (hier komen bezoekers van Google vaak binnen). De app zelf (index.html)
-  // telt via logSavourVisit in js/features/admin.js; daar staat #appShell, dus hier dan niets doen.
+  // telt via logSavourVisit in js/core/visits.js; daar staat #appShell, dus hier dan niets doen.
   // pad: zelf opgeven, bijv. '/rondleiding/importeren' (rondleiding/speler.js); anders de huidige pagina.
   function logStaticVisit(pad) {
     if (document.getElementById('appShell') || !/(^|\.)savour\.page$/.test(location.hostname)) return;
@@ -606,7 +606,7 @@
     } catch (_) {}
     return document.referrer;
   }
-  // Zelfde als savourVisitSourceQuery in js/features/admin.js: alleen de herkomst uit de link, nooit iets persoonlijks.
+  // Zelfde als savourVisitSourceQuery in js/core/visits.js: alleen de herkomst uit de link, nooit iets persoonlijks.
   function visitSourceQuery() {
     var q = new URLSearchParams(location.search);
     var out = [];

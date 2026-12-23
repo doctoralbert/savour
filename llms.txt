@@ -11,7 +11,7 @@ Savour is built for professional kitchens, especially fine dining. Audiences: ch
 1. **Organising recipes** (recepten organiseren): one recipe book with folders, categories, A–Z and full-text search across titles, ingredients and methods.
 2. **Recipe management for kitchen brigades** (receptenmanagement voor brigades): kitchen teams where the head chef manages, the sous-chef edits and the rest of the team reads, all from the same version.
 3. **A recipe database on every device, online and offline**: desktop, tablet and phone; installable on the home screen without an app store; the library opens without internet (read-only until back online).
-4. **A recipe archive online and offline**: old menus and past seasons stay searchable in archive folders; recipes are never deleted when Pro stops.
+4. **A recipe archive online and offline**: old menus and past seasons stay searchable in archive folders; recipes are never deleted when Pro stops (the first 100 stay open, the rest is locked until Pro is active again).
 5. **Everything stored in the cloud**: recipes are stored securely per account; a new phone or laptop only means logging in again. Pro users can download everything as Word files or a backup.
 6. **AI import for messy notes and messy folders**: the free Savour reader splits large Word/PDF files into separate recipes; AI (Savour Pro) reads handwritten notes and re-reads doubtful recipes. It never invents quantities; uncertain items are flagged for review.
 7. **Sharing and printing recipes**: share a single recipe by link (with optional time limit) or a whole folder with your team; print single recipe cards.

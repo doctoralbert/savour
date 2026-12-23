@@ -665,7 +665,7 @@ export const BLOG = [
         ],
         [
           "7. Wat gebeurt er met je recepten als je opzegt?",
-          "Je recepten zijn jouw kennis. Lees na of je ze houdt als je stopt met betalen. Bij Savour blijft alles gewoon staan."
+          "Je recepten zijn jouw kennis. Lees na of je ze houdt als je stopt met betalen. Bij Savour blijft alles bewaard; zonder Pro zijn je eerste 100 recepten open."
         ]
       ],
       outro: "Savour probeer je gratis met tot 100 recepten, met 7 dagen Savour Pro. Geen betaalgegevens nodig."
@@ -703,7 +703,7 @@ export const BLOG = [
         ],
         [
           "7. What happens to your recipes if you cancel?",
-          "Your recipes are your knowledge. Check whether you keep them when you stop paying. In Savour everything simply stays."
+          "Your recipes are your knowledge. Check whether you keep them when you stop paying. In Savour everything is kept; without Pro your first 100 recipes are open."
         ]
       ],
       outro: "You can try Savour free with up to 100 recipes, with 7 days of Savour Pro. No payment details needed."

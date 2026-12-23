@@ -201,7 +201,7 @@ export const FR = {
         ],
         [
           'Des archives qui restent',
-          "Menus des saisons passées, recettes d'un ancien chef, le menu dégustation d'il y a trois ans : dans Savour, tu ne perds rien. Range-les dans un dossier d'archives et ils restent faciles à retrouver. Si tu arrêtes Pro un jour, toutes tes recettes restent."
+          "Menus des saisons passées, recettes d'un ancien chef, le menu dégustation d'il y a trois ans : dans Savour, tu ne perds rien. Range-les dans un dossier d'archives et ils restent faciles à retrouver. Si tu arrêtes Pro un jour, toutes tes recettes sont conservées ; tes 100 premières recettes restent ouvertes, les autres sont verrouillées jusqu’à ce que tu aies de nouveau Pro."
         ],
         [
           'Sécurisé et à toi',
@@ -345,7 +345,7 @@ export const FR = {
         'Une recette doit être juste',
         "Savour n'invente jamais de quantités ni d'étapes. En cas de doute, tu le vois et tu décides."
       ],
-      ['Ton savoir est à toi', 'Si tu arrêtes Pro un jour, toutes tes recettes restent.'],
+      ['Ton savoir est à toi', 'Si tu arrêtes Pro un jour, toutes tes recettes sont conservées ; tes 100 premières recettes restent ouvertes, les autres sont verrouillées jusqu’à ce que tu aies de nouveau Pro.'],
       ['Fait pour la cuisine', 'Rapide, calme et lisible, même les mains mouillées en plein service.']
     ]
   },
@@ -1021,7 +1021,7 @@ export const FR = {
         ],
         [
           '7. Que deviennent tes recettes si tu arrêtes ?',
-          'Tes recettes sont ton savoir. Vérifie si tu les gardes quand tu arrêtes de payer. Dans Savour, tout reste tel quel.'
+          'Tes recettes sont ton savoir. Vérifie si tu les gardes quand tu arrêtes de payer. Dans Savour, tout est conservé ; sans Pro, tes 100 premières recettes sont ouvertes.'
         ]
       ],
       outro:

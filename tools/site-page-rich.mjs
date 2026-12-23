@@ -14,7 +14,7 @@ export const PAGE_RICH = {
       benefits: [
         ['Eerst proberen', '7 dagen Savour Pro gratis, zonder betaalgegevens.'],
         ['Opzeggen wanneer je wilt', 'Je houdt Pro tot het einde van de betaalde periode.'],
-        ['Je recepten blijven', 'Stop je met Pro, dan blijft alles gewoon staan.']
+        ['Je recepten blijven', 'Stop je met Pro, dan blijft alles bewaard en blijven je eerste 100 recepten open.']
       ],
       showcase: [
         shot(
@@ -35,7 +35,7 @@ export const PAGE_RICH = {
       benefits: [
         ['Try first', '7 days of Savour Pro free, without payment details.'],
         ['Cancel whenever you like', 'You keep Pro until the end of the paid period.'],
-        ['Your recipes stay', 'If you stop Pro, everything simply stays.']
+        ['Your recipes stay', 'If you stop Pro, everything is kept and your first 100 recipes stay open.']
       ],
       showcase: [
         shot(
@@ -56,7 +56,7 @@ export const PAGE_RICH = {
       benefits: [
         ['Erst ausprobieren', '7 Tage Savour Pro kostenlos, ohne Zahlungsdaten.'],
         ['Kündigen, wann du willst', 'Du behältst Pro bis zum Ende des bezahlten Zeitraums.'],
-        ['Deine Rezepte bleiben', 'Beendest du Pro, bleibt alles einfach erhalten.']
+        ['Deine Rezepte bleiben', 'Beendest du Pro, bleibt alles gespeichert und deine ersten 100 Rezepte bleiben offen.']
       ],
       showcase: [
         shot(
@@ -77,7 +77,7 @@ export const PAGE_RICH = {
       benefits: [
         ['Pruébalo antes', '7 días de Savour Pro gratis, sin datos de pago.'],
         ['Date de baja cuando quieras', 'Mantienes Pro hasta el final del periodo pagado.'],
-        ['Tus recetas se quedan', 'Si dejas Pro, todo se queda como estaba.']
+        ['Tus recetas se quedan', 'Si dejas Pro, todo queda guardado y tus primeras 100 recetas siguen abiertas.']
       ],
       showcase: [
         shot(
@@ -98,7 +98,7 @@ export const PAGE_RICH = {
       benefits: [
         ['Essayer d’abord', '7 jours de Savour Pro gratuits, sans données de paiement.'],
         ['Résilier quand tu veux', 'Tu gardes Pro jusqu’à la fin de la période payée.'],
-        ['Tes recettes restent', 'Si tu arrêtes Pro, tout reste en place.']
+        ['Tes recettes restent', 'Si tu arrêtes Pro, tout est conservé et tes 100 premières recettes restent ouvertes.']
       ],
       showcase: [
         shot(

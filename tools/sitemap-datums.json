@@ -1,23 +1,23 @@
 {
  "https://savour.page/": {
-  "hash": "eb854d10337d734f",
+  "hash": "c6e19e1a362ae8be",
   "date": "2026-12-22"
  },
  "https://savour.page/en": {
-  "hash": "56988efbe30123f4",
-  "date": "2026-12-21"
+  "hash": "0e8737a086e99d51",
+  "date": "2026-12-22"
  },
  "https://savour.page/de": {
-  "hash": "20c5820a857b5076",
-  "date": "2026-12-21"
+  "hash": "b4e12af8134fcb51",
+  "date": "2026-12-22"
  },
  "https://savour.page/es": {
-  "hash": "61c0830ad5d6ad7e",
-  "date": "2026-12-21"
+  "hash": "aa1a544a6fa35635",
+  "date": "2026-12-22"
  },
  "https://savour.page/fr": {
-  "hash": "f11cf572808d0cde",
-  "date": "2026-12-21"
+  "hash": "49537541202b8347",
+  "date": "2026-12-22"
  },
  "https://savour.page/recepten-digitaliseren": {
   "hash": "c6ebb30ea4587ba9",
@@ -40,24 +40,24 @@
   "date": "2026-12-21"
  },
  "https://savour.page/recepten-database": {
-  "hash": "37bef49a7e293db3",
-  "date": "2026-11-22"
+  "hash": "8bf5f42fa73ff47b",
+  "date": "2026-12-22"
  },
  "https://savour.page/recepten-laten-inladen": {
   "hash": "28e2253f19cf6d3b",
   "date": "2026-12-08"
  },
  "https://savour.page/voor-koks": {
-  "hash": "ba00e9b2f5b8400e",
-  "date": "2026-12-21"
+  "hash": "da1aaaa9305aa1c9",
+  "date": "2026-12-22"
  },
  "https://savour.page/voor-keukenbrigades": {
   "hash": "e4fd23f982594bba",
   "date": "2026-12-21"
  },
  "https://savour.page/over-savour": {
-  "hash": "e64e87ea5c54c6e7",
-  "date": "2026-12-21"
+  "hash": "d9884f1deea30117",
+  "date": "2026-12-22"
  },
  "https://savour.page/blog": {
   "hash": "c139532e6f2a383d",
@@ -92,8 +92,8 @@
   "date": "2026-12-21"
  },
  "https://savour.page/blog/recepten-app-kiezen-restaurant": {
-  "hash": "cbbd205e15985b7a",
-  "date": "2026-12-21"
+  "hash": "b34737f785f3575f",
+  "date": "2026-12-22"
  },
  "https://savour.page/blog/receptbeheer-in-de-horeca": {
   "hash": "7d59edf057e784c5",
@@ -140,12 +140,12 @@
   "date": "2026-11-20"
  },
  "https://savour.page/savour-pro": {
-  "hash": "2fbf0bd381c8257e",
-  "date": "2026-12-21"
+  "hash": "7d61ec108adb8e39",
+  "date": "2026-12-22"
  },
  "https://savour.page/veelgestelde-vragen": {
-  "hash": "e2aacbe2ad0b2654",
-  "date": "2026-12-21"
+  "hash": "3f1e8578444cadf0",
+  "date": "2026-12-22"
  },
  "https://savour.page/contact": {
   "hash": "309bad60dea1b53b",
@@ -180,24 +180,24 @@
   "date": "2026-11-22"
  },
  "https://savour.page/en/recipe-database": {
-  "hash": "6c46beca2383da54",
-  "date": "2026-11-22"
+  "hash": "a33b8008e5686984",
+  "date": "2026-12-22"
  },
  "https://savour.page/en/recipe-import-service": {
   "hash": "1cc392a094ebb96f",
   "date": "2026-12-08"
  },
  "https://savour.page/en/for-chefs": {
-  "hash": "5d0f9b1df394966a",
-  "date": "2026-12-21"
+  "hash": "832be7e41a9673e6",
+  "date": "2026-12-22"
  },
  "https://savour.page/en/for-kitchen-brigades": {
   "hash": "efacff9fb520cec2",
   "date": "2026-12-08"
  },
  "https://savour.page/en/about": {
-  "hash": "6c8fe352544b8527",
-  "date": "2026-12-21"
+  "hash": "896ee6feff1fee2b",
+  "date": "2026-12-22"
  },
  "https://savour.page/en/blog": {
   "hash": "f5e203f0a3232ce7",
@@ -232,8 +232,8 @@
   "date": "2026-12-06"
  },
  "https://savour.page/en/blog/choosing-a-recipe-app": {
-  "hash": "e79814198233b3c6",
-  "date": "2026-12-06"
+  "hash": "0d5dc81b167ed056",
+  "date": "2026-12-22"
  },
  "https://savour.page/en/blog/recipe-management-for-restaurants": {
   "hash": "3da5444047956b78",
@@ -280,12 +280,12 @@
   "date": "2026-11-29"
  },
  "https://savour.page/en/pro": {
-  "hash": "fdb3aca3e53e81fb",
-  "date": "2026-12-10"
+  "hash": "8bea4bc8d9eedb06",
+  "date": "2026-12-22"
  },
  "https://savour.page/en/faq": {
-  "hash": "894ec26c4493cfaf",
-  "date": "2026-12-08"
+  "hash": "f91437f320a69d18",
+  "date": "2026-12-22"
  },
  "https://savour.page/en/contact": {
   "hash": "122e1c581d4ec9bb",
@@ -320,24 +320,24 @@
   "date": "2026-11-22"
  },
  "https://savour.page/de/rezeptdatenbank": {
-  "hash": "d14f71da4ff3b5bf",
-  "date": "2026-11-22"
+  "hash": "fc8cdaf4ae1948df",
+  "date": "2026-12-22"
  },
  "https://savour.page/de/rezepte-einpflegen-lassen": {
   "hash": "e1f68ea7684cccca",
   "date": "2026-12-08"
  },
  "https://savour.page/de/fuer-koeche": {
-  "hash": "e5010ef27759cc1b",
-  "date": "2026-12-21"
+  "hash": "ad3ee4b4a7a155cd",
+  "date": "2026-12-22"
  },
  "https://savour.page/de/fuer-kuechenbrigaden": {
   "hash": "ca7f8fb07b4846e2",
   "date": "2026-12-08"
  },
  "https://savour.page/de/ueber-savour": {
-  "hash": "3273cfce068f6452",
-  "date": "2026-12-21"
+  "hash": "5b032d2817883a78",
+  "date": "2026-12-22"
  },
  "https://savour.page/de/blog": {
   "hash": "732e9d14db77679b",
@@ -372,8 +372,8 @@
   "date": "2026-12-06"
  },
  "https://savour.page/de/blog/rezept-app-gastronomie-waehlen": {
-  "hash": "6b2106e78b26028e",
-  "date": "2026-12-06"
+  "hash": "38b5ad6afab04093",
+  "date": "2026-12-22"
  },
  "https://savour.page/de/blog/rezeptverwaltung-gastronomie": {
   "hash": "65ae10c7be909576",
@@ -420,12 +420,12 @@
   "date": "2026-11-20"
  },
  "https://savour.page/de/preise": {
-  "hash": "48927d501b26242e",
-  "date": "2026-12-10"
+  "hash": "f3cd5681e4e2e618",
+  "date": "2026-12-22"
  },
  "https://savour.page/de/faq": {
-  "hash": "d363a4a983d6e61f",
-  "date": "2026-12-08"
+  "hash": "aeb1f021e0a8295b",
+  "date": "2026-12-22"
  },
  "https://savour.page/de/kontakt": {
   "hash": "22a36e1ae2940415",
@@ -460,24 +460,24 @@
   "date": "2026-11-22"
  },
  "https://savour.page/es/base-de-datos-de-recetas": {
-  "hash": "c41cdc0d700ba138",
-  "date": "2026-11-22"
+  "hash": "2c09a4d3b92ade34",
+  "date": "2026-12-22"
  },
  "https://savour.page/es/servicio-de-carga-de-recetas": {
   "hash": "a25100e596ad51e3",
   "date": "2026-12-08"
  },
  "https://savour.page/es/para-cocineros": {
-  "hash": "95a29c905c127c3e",
-  "date": "2026-12-21"
+  "hash": "c9b6b8f479f080e9",
+  "date": "2026-12-22"
  },
  "https://savour.page/es/para-brigadas-de-cocina": {
   "hash": "5413b082b1074efb",
   "date": "2026-12-08"
  },
  "https://savour.page/es/sobre-savour": {
-  "hash": "9219c691c23c4909",
-  "date": "2026-12-21"
+  "hash": "5bb7b8da2958c590",
+  "date": "2026-12-22"
  },
  "https://savour.page/es/blog": {
   "hash": "d3291e2d4dc09d9e",
@@ -512,8 +512,8 @@
   "date": "2026-12-06"
  },
  "https://savour.page/es/blog/elegir-app-de-recetas-restaurante": {
-  "hash": "ed2c2c9f45cd711a",
-  "date": "2026-12-06"
+  "hash": "9a2a2e311f01bbed",
+  "date": "2026-12-22"
  },
  "https://savour.page/es/blog/gestion-de-recetas-restaurantes": {
   "hash": "6e162ecb2b3941a2",
@@ -560,12 +560,12 @@
   "date": "2026-11-20"
  },
  "https://savour.page/es/precios": {
-  "hash": "576249256a8e9159",
-  "date": "2026-12-10"
+  "hash": "984683c9881c32cd",
+  "date": "2026-12-22"
  },
  "https://savour.page/es/preguntas-frecuentes": {
-  "hash": "fcf334b755abff86",
-  "date": "2026-12-08"
+  "hash": "0cd5f46eeed0cb2b",
+  "date": "2026-12-22"
  },
  "https://savour.page/es/contacto": {
   "hash": "cfda35e2895e1b02",
@@ -600,24 +600,24 @@
   "date": "2026-11-22"
  },
  "https://savour.page/fr/base-de-donnees-recettes": {
-  "hash": "319fd88fa1f8908d",
-  "date": "2026-11-22"
+  "hash": "80f447178a9dfabd",
+  "date": "2026-12-22"
  },
  "https://savour.page/fr/service-importation-recettes": {
   "hash": "604b4cecfea3822e",
   "date": "2026-12-08"
  },
  "https://savour.page/fr/pour-cuisiniers": {
-  "hash": "282c73c63d83c469",
-  "date": "2026-12-21"
+  "hash": "4fdf7384ba3ba110",
+  "date": "2026-12-22"
  },
  "https://savour.page/fr/pour-brigades": {
   "hash": "f93b8f67c579034f",
   "date": "2026-12-05"
  },
  "https://savour.page/fr/a-propos": {
-  "hash": "27d8b4451a944ca5",
-  "date": "2026-12-21"
+  "hash": "74990d2e104a41df",
+  "date": "2026-12-22"
  },
  "https://savour.page/fr/blog": {
   "hash": "d2bf00057b93ee94",
@@ -652,8 +652,8 @@
   "date": "2026-12-06"
  },
  "https://savour.page/fr/blog/choisir-application-recettes-restaurant": {
-  "hash": "a524b5155c5745c9",
-  "date": "2026-12-06"
+  "hash": "716be72d498a1f2f",
+  "date": "2026-12-22"
  },
  "https://savour.page/fr/blog/gestion-recettes-restaurants": {
   "hash": "38c40723c8951eae",
@@ -700,12 +700,12 @@
   "date": "2026-11-20"
  },
  "https://savour.page/fr/tarifs": {
-  "hash": "859701f697933f2a",
-  "date": "2026-12-10"
+  "hash": "010e641c1c3dfc25",
+  "date": "2026-12-22"
  },
  "https://savour.page/fr/questions-frequentes": {
-  "hash": "2a72fdeb46bcecf4",
-  "date": "2026-12-08"
+  "hash": "e267d56981613c40",
+  "date": "2026-12-22"
  },
  "https://savour.page/fr/contact": {
   "hash": "1e6b9138634287d1",

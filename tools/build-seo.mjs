@@ -930,6 +930,14 @@ const TOUR_CTA = {
   es: { path: '/es/recorrido', btn: 'Ver el recorrido interactivo', foot: 'Recorrido interactivo' },
   fr: { path: '/fr/visite', btn: 'Voir la visite interactive', foot: 'Visite interactive' }
 };
+// Onder de knoppen bovenaan de startpagina: eerst een account maken (2026-12-23), daarnaast de demo.
+const HERO_NOTE = {
+  nl: 'Gratis tot 100 recepten, zonder betaalgegevens. De demo opent meteen, zonder account.',
+  en: 'Free up to 100 recipes, no payment details. The demo opens right away, no account needed.',
+  de: 'Kostenlos bis 100 Rezepte, ohne Zahlungsdaten. Die Demo öffnet sofort, ohne Konto.',
+  es: 'Gratis hasta 100 recetas, sin datos de pago. La demo se abre al momento, sin cuenta.',
+  fr: 'Gratuit jusqu’à 100 recettes, sans données de paiement. La démo s’ouvre tout de suite, sans compte.'
+};
 // Spreidt de blogartikelen (tot en met `end`) over de dagen van `start` tot en met `end`: zelfde volgorde als nu,
 // zo gelijk mogelijk verdeeld, met zo groot mogelijke vaste afstand en nooit vroeger dan de echte datum van een
 // artikel (p.date uit de bron). Artikelen die nog ingepland staan (na `end`) houden hun eigen datum.
@@ -1332,27 +1340,27 @@ const HERO_LIVE = {
   nl: {
     back: '← Terug',
     meta: '{y} · {i} ingrediënten · {s} stappen',
-    nav: ['Recepten', 'Recepten­mappen', 'Keukenteams', 'Recept toevoegen']
+    nav: ['Recepten', 'Mappen', 'Toevoegen', 'Teams', 'Meer']
   },
   en: {
     back: '← Back',
     meta: '{y} · {i} ingredients · {s} steps',
-    nav: ['Recipes', 'Recipe folders', 'Kitchen teams', 'Add recipe']
+    nav: ['Recipes', 'Folders', 'Add', 'Teams', 'More']
   },
   de: {
     back: '← Zurück',
     meta: '{y} · {i} Zutaten · {s} Schritte',
-    nav: ['Rezepte', 'Rezept­ordner', 'Küchenteams', 'Rezept hinzufügen']
+    nav: ['Rezepte', 'Ordner', 'Hinzufügen', 'Teams', 'Mehr']
   },
   es: {
     back: '← Volver',
     meta: '{y} · {i} ingredientes · {s} pasos',
-    nav: ['Recetas', 'Carpetas de recetas', 'Equipos de cocina', 'Añadir receta']
+    nav: ['Recetas', 'Carpetas', 'Añadir', 'Equipos', 'Más']
   },
   fr: {
     back: '← Retour',
     meta: '{y} · {i} ingrédients · {s} étapes',
-    nav: ['Recettes', 'Dossiers de recettes', 'Équipes de cuisine', 'Ajouter une recette']
+    nav: ['Recettes', 'Dossiers', 'Ajouter', 'Équipes', 'Plus']
   }
 };
 // Pictogrammen precies zoals in de app (24×24, lijndikte 1,75): kookmodus, bewerken, printen, delen, favoriet;
@@ -1371,6 +1379,7 @@ const HL_ICON = {
   folder: '<path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/>',
   team: '<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0111 0"/><path d="M15.5 5.6a3 3 0 010 5.8M17 19a5.2 5.2 0 00-2.2-4.2"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
   close: '<path d="M6 6l12 12M18 6L6 18"/>'
 };
 const hlSvg = k => `<svg viewBox="0 0 24 24">${HL_ICON[k]}</svg>`;
@@ -1417,14 +1426,14 @@ function heroLive(lang) {
       .map(x => `<span${x === 'star' ? ' class="hl-on"' : ''}>${hlSvg(x)}</span>`)
       .join('') +
     `<span>${hlSvg('more')}</span>`;
-  const nav = ['book', 'folder', 'team', 'plus']
-    .map((x, i) => `<span>${hlSvg(x)}<i>${esc(t.nav[i])}</i></span>`)
+  const nav = ['book', 'folder', 'plus', 'team', 'menu']
+    .map((x, i) => `<span${x === 'plus' ? ' class="hl-plus"' : ''}>${hlSvg(x)}<i>${esc(t.nav[i])}</i></span>`)
     .join('');
   const ings = r.ingredients.map((x, i) => hlLine(r, x, i)).join('');
   const head = `<small>${esc(r.cat)}</small><b translate="no">Beurre blanc</b><span class="hl-meta">${heroMeta(lang, true)}</span>`;
   return (
     `<div class="hl" aria-hidden="true">` +
-    `<div class="hl-bar"><span class="hl-logo" translate="no">SAVOUR</span><span class="hl-lang">${lang.toUpperCase()}</span><span class="hl-theme">${hlSvg('moon')}${hlSvg('sun')}</span><span class="hl-menu"><i></i><i></i><i></i></span></div>` +
+    `<div class="hl-bar"><span class="hl-logo" translate="no">SAVOUR</span><span class="hl-lang">${lang.toUpperCase()}</span><span class="hl-theme">${hlSvg('moon')}${hlSvg('sun')}</span></div>` +
     hlLibrary(lang) +
     `<div class="hl-recipe"><span class="hl-back">${esc(t.back)}</span>${head}<div class="hl-acts">${acts}</div>${hlChips(lang)}<em>${esc(r.ui.ingredients)}</em><ul>${ings}</ul><em>${esc(r.ui.method)}</em></div>` +
     `<div class="hl-nav">${nav}</div>` +
@@ -1457,7 +1466,7 @@ function heroDesk(lang) {
     .join('');
   const arrow =
     '<svg viewBox="0 0 24 24"><path d="M5 3l14 8.5-6.2 1.3 3.6 6.6-2.6 1.4-3.6-6.6L5.5 18z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/></svg>';
-  return `<div class="hd-wrap" aria-hidden="true"><div class="hd-lib"><span class="hd-find"><span class="hd-typed">Beurre blanc</span><i class="hd-caret"></i></span><div class="hd-filter"><div class="hd-row"><span>001</span><b>Beurre blanc</b><em>★</em><i>›</i></div></div></div><div class="hd"><div class="hd-bar"><span class="hd-logo" translate="no">SAVOUR</span><span class="hd-nav">${nav}</span><span class="hd-search">${esc(u.search)}</span><span class="hd-add">+ ${esc(u.add)}</span><span class="hd-moon hl-theme">${hlSvg('moon')}${hlSvg('sun')}</span><span class="hd-lang">${lang.toUpperCase()}</span><span class="hd-me"><i>D</i>${esc(u.mine)}</span></div><div class="hd-page"><span class="hd-back">${esc(t.back)}</span><small>${esc(r.cat)}</small><b translate="no">Beurre blanc</b><span class="hd-meta">${heroMeta(lang)}</span><div class="hd-acts">${acts}</div><div class="hd-scale"><em>${esc(u.convert)}</em><span>½×</span><span>1×</span><span>2×</span><span>5×</span><span>10×</span><span class="hd-orig">↺ ${esc(u.original)}</span></div><div class="hd-cols"><div><h4>${esc(u.ingredients)}</h4><ul>${ings}</ul></div><div><h4>${esc(u.method)}</h4><ol>${steps}</ol></div></div></div></div><span class="hd-cursor">${arrow}</span></div>`;
+  return `<div class="hd-wrap" aria-hidden="true"><div class="hd-lib"><span class="hd-find"><span class="hd-typed">Beurre blanc</span><i class="hd-caret"></i></span><div class="hd-filter"><div class="hd-row"><span>001</span><b>Beurre blanc</b><em>★</em><i>›</i></div></div></div><div class="hd"><div class="hd-bar"><span class="hd-logo" translate="no">SAVOUR</span><span class="hd-nav">${nav}</span><span class="hd-search">${esc(u.search)}</span><span class="hd-add">+ ${esc(u.add)}</span><span class="hd-me"><i>D</i>${esc(u.mine)}</span></div><div class="hd-page"><span class="hd-back">${esc(t.back)}</span><small>${esc(r.cat)}</small><b translate="no">Beurre blanc</b><span class="hd-meta">${heroMeta(lang)}</span><div class="hd-acts">${acts}</div><div class="hd-scale"><em>${esc(u.convert)}</em><span>½×</span><span>1×</span><span>2×</span><span>5×</span><span>10×</span><span class="hd-orig">↺ ${esc(u.original)}</span></div><div class="hd-cols"><div><h4>${esc(u.ingredients)}</h4><ul>${ings}</ul></div><div><h4>${esc(u.method)}</h4><ol>${steps}</ol></div></div></div></div><span class="hd-cursor">${arrow}</span></div>`;
 }
 // Strook met live cijfers onder de opening; js/site.js vult de getallen via /api/admin?cijfers=1.
 // Zonder antwoord (offline, fout) blijft de strook verborgen: er staan nooit verzonnen getallen.
@@ -1534,7 +1543,7 @@ function homeBody(lang, inApp) {
     `<div class="home-plan${x.featured ? ' is-featured' : ''}"><h3>${esc(x.name)}</h3><p class="home-plan-price"><strong>${esc(x.price)}</strong>${x.per ? `<span>${esc(x.per)}</span>` : ''}</p>${x.note ? `<p class="home-plan-note">${esc(x.note)}</p>` : ''}<ul>${x.points.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`;
   return `<section class="site-hero${HERO_PHOTO ? ' has-photo' : ''}"${HERO_PHOTO ? ` style="--hero-photo:url('${HERO_PHOTO}')"` : ''}><div class="site-wrap">
 <div><h1>${esc(h.h1)}</h1><p class="site-lead">${esc(n.lead)}</p><p class="site-proof">${esc(h.proof)}</p>
-<div class="site-cta-row"><a class="site-btn solid" href="${q}?demo=1" data-demo>${u.demo}</a><a class="site-btn" href="${TOUR_CTA[lang].path}">${esc(TOUR_CTA[lang].btn)}</a><button type="button" class="site-btn" data-expert-open>${esc(EXPERT[lang].btn)}</button></div><p class="site-note" style="margin-top:10px">${esc(u.demoNote)}</p></div>
+<div class="site-cta-row"><a class="site-btn solid" href="${q}?auth=signup" data-auth="signup">${u.start}</a><a class="site-btn" href="${q}?demo=1" data-demo>${u.demo}</a></div><p class="site-note hero-note">${esc(HERO_NOTE[lang])}</p><p class="hero-links"><a class="site-link" href="${TOUR_CTA[lang].path}">${esc(TOUR_CTA[lang].btn)}</a><button type="button" class="site-link" data-expert-open>${esc(EXPERT[lang].btn)}</button></p></div>
 <div class="hero-shots"><div class="hero-laptop hero-live-desk"><img src="/assets/app/bibliotheek-${lang}.jpg" alt="${esc(SHOT_ALT[lang][0])}" width="1440" height="900">${heroDesk(lang)}</div><div class="hero-phone hero-live"><img src="/assets/app/recept-${lang}.jpg" alt="${esc(SHOT_ALT[lang][1])}" width="520" height="1125">${heroLive(lang)}</div><span class="hero-sync-pill" aria-hidden="true"><i></i>${esc(HERO_BEURRE[lang].ui.sync)}</span></div>
 </div></section>${expertDialog(lang)}
 <section class="site-section"><div class="site-wrap"><div class="site-two"><h2 class="reveal">${esc(KLADJE_REAL[lang].heading)}</h2><div>${h.story.map(p => `<p>${esc(p)}</p>`).join('')}<p><a class="site-link" href="${href(STORY[lang].slug)}">${esc(h.storyLink)}</a></p></div></div>${kladje(lang, true)}</div></section>

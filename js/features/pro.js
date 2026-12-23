@@ -111,7 +111,7 @@ async function checkRecipeRoom(count = 1) {
   const who = savourPlan.source === 'trial' ? 'In de proefperiode bewaar je' : 'Je gratis account bewaart';
   if (
     await askConfirm(
-      `${who} tot ${FREE_RECIPE_LIMIT} recepten\n\nMet Savour Pro bewaar je onbeperkt recepten (vanaf ${PRO_PRICES.month} per maand). Je bestaande recepten blijven altijd gewoon staan.`,
+      `${who} tot ${FREE_RECIPE_LIMIT} recepten\n\nMet Savour Pro bewaar je onbeperkt recepten (vanaf ${PRO_PRICES.month} per maand). Je bestaande recepten blijven bewaard.`,
       { confirmLabel: 'Bekijk Savour Pro' }
     )
   )

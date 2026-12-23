@@ -44,7 +44,7 @@ export const HOME_NEXT = {
     trust: [
       ['Savour verzint niets', 'De lezer en de AI nemen alleen over wat er staat. Twijfelt Savour, dan kijk jij het na.'],
       ['Altijd een back-up', 'Download al je recepten en mappen wanneer je wilt, ook zonder Pro.'],
-      ['Stoppen kost niets', 'Stop je met Pro, dan blijft alles staan. Alleen toevoegen boven de 100 recepten kan dan niet.'],
+      ['Stoppen kost niets', 'Stop je met Pro, dan blijft alles bewaard. Je eerste 100 recepten blijven open, de rest staat op slot tot je weer Pro hebt.'],
       ['Ook zonder internet', 'Open Savour één keer online; daarna lees je je recepten ook in de koelcel.']
     ],
     faq: [
@@ -52,7 +52,7 @@ export const HOME_NEXT = {
       ['Kan ik mijn recepten uit Word, PDF of van kladjes overzetten?', 'Ja. De Savour-lezer leest Word, PDF en tekst gratis, ook bestanden met honderden recepten. Foto’s en handgeschreven kladjes leest de AI met Savour Pro. Je controleert elk recept voordat het wordt opgeslagen.'],
       ['Moet mijn hele team betalen?', 'Nee. Meekijken, printen en omrekenen in een keukenteam is gratis. Wie recepten toevoegt of aanpast heeft Savour Pro nodig, of je neemt Savour Zakelijk voor de hele keuken.'],
       ['Zijn mijn recepten van mij?', 'Ja. Je recepten zijn afgeschermd per account en alleen zichtbaar voor jou en wie je uitnodigt. Een back-up download je wanneer je wilt.'],
-      ['Wat gebeurt er als ik stop met Pro?', 'Alles blijft staan. Je kunt alleen geen nieuwe recepten toevoegen boven de 100, en een keukenteam van jou staat op slot tot je weer Pro hebt.'],
+      ['Wat gebeurt er als ik stop met Pro?', 'Alles blijft bewaard. Je eerste 100 recepten blijven open, de rest staat op slot tot je weer Pro hebt. Een keukenteam van jou staat dan ook op slot.'],
       ['Werkt Savour op de telefoon in de keuken?', 'Ja, op elke telefoon, tablet en computer, ook offline. In de kookmodus zie je het recept groot en blijft je scherm aan.'],
       ["Werkt Savour ook voor patisserie, catering of de bar?", "Ja. Er zijn eigen pagina’s voor [patissiers en banketbakkers](/voor-patissiers-en-banketbakkers), [ijsmakers](/voor-ijsmakers), [cateraars](/voor-cateraars) en [bartenders en barista’s](/voor-bartenders): omrekenen op stuks of gasten, mep-lijsten per event en allergenen per gebak of drank."]
     ]
@@ -97,7 +97,7 @@ export const HOME_NEXT = {
     trust: [
       ['Savour invents nothing', 'The reader and the AI only take over what is there. When Savour is unsure, you check it.'],
       ['Always a backup', 'Download all your recipes and folders whenever you like, even without Pro.'],
-      ['Stopping costs nothing', 'If you stop Pro, everything stays. Only adding beyond 100 recipes is no longer possible.'],
+      ['Stopping costs nothing', 'If you stop Pro, everything is kept. Your first 100 recipes stay open, the rest is locked until you have Pro again.'],
       ['Works without internet', 'Open Savour online once; after that you can read your recipes in the walk-in fridge too.']
     ],
     faq: [
@@ -105,7 +105,7 @@ export const HOME_NEXT = {
       ['Can I bring my recipes from Word, PDF or handwritten notes?', 'Yes. The Savour reader reads Word, PDF and text for free, even files with hundreds of recipes. Photos and handwritten notes are read by the AI with Savour Pro. You check every recipe before it is saved.'],
       ['Does my whole team have to pay?', 'No. Viewing, printing and scaling in a kitchen team is free. Whoever adds or edits recipes needs Savour Pro, or you take Savour Business for the whole kitchen.'],
       ['Are my recipes mine?', 'Yes. Your recipes are protected per account and only visible to you and the people you invite. You can download a backup whenever you like.'],
-      ['What happens if I stop Pro?', 'Everything stays. You just cannot add new recipes beyond 100, and a kitchen team of yours is locked until you have Pro again.'],
+      ['What happens if I stop Pro?', 'Everything is kept. Your first 100 recipes stay open, the rest is locked until you have Pro again. A kitchen team of yours is locked too.'],
       ['Does Savour work on a phone in the kitchen?', 'Yes, on every phone, tablet and computer, offline too. In cooking mode you see the recipe large and your screen stays on.'],
       ["Does Savour work for pastry, catering or the bar?", "Yes. There are pages for [pastry chefs and bakers](/en/for-pastry-chefs-and-bakers), [ice cream makers](/en/for-ice-cream-makers), [caterers](/en/for-caterers) and [bartenders and baristas](/en/for-bartenders): scaling by pieces or guests, prep lists per event and allergens per pastry or drink."]
     ]
@@ -150,7 +150,7 @@ export const HOME_NEXT = {
     trust: [
       ['Savour erfindet nichts', 'Der Leser und die KI übernehmen nur, was dasteht. Ist Savour unsicher, prüfst du es.'],
       ['Immer ein Backup', 'Lade alle Rezepte und Ordner herunter, wann du willst, auch ohne Pro.'],
-      ['Aufhören kostet nichts', 'Beendest du Pro, bleibt alles erhalten. Nur über 100 Rezepte hinaus hinzufügen geht dann nicht mehr.'],
+      ['Aufhören kostet nichts', 'Beendest du Pro, bleibt alles gespeichert. Deine ersten 100 Rezepte bleiben offen, der Rest ist gesperrt, bis du wieder Pro hast.'],
       ['Auch ohne Internet', 'Öffne Savour einmal online; danach liest du deine Rezepte auch im Kühlhaus.']
     ],
     faq: [
@@ -158,7 +158,7 @@ export const HOME_NEXT = {
       ['Kann ich meine Rezepte und Rezepturen aus Word, PDF oder Notizen übernehmen?', 'Ja. Der Savour-Leser liest Word, PDF und Text kostenlos, auch Dateien mit Hunderten Rezepten und Rezepturen. Fotos und handschriftliche Notizen liest die KI mit Savour Pro. Du prüfst jedes Rezept, bevor es gespeichert wird.'],
       ['Muss mein ganzes Team bezahlen?', 'Nein. Ansehen, drucken und umrechnen im Küchenteam ist kostenlos. Wer Rezepte hinzufügt oder bearbeitet, braucht Savour Pro, oder du nimmst Savour Business für die ganze Küche.'],
       ['Gehören meine Rezepte mir?', 'Ja. Deine Rezepte sind pro Konto geschützt und nur für dich und die Personen sichtbar, die du einlädst. Ein Backup lädst du herunter, wann du willst.'],
-      ['Was passiert, wenn ich Pro beende?', 'Alles bleibt erhalten. Du kannst nur keine neuen Rezepte über 100 hinzufügen, und dein Küchenteam ist gesperrt, bis du wieder Pro hast.'],
+      ['Was passiert, wenn ich Pro beende?', 'Alles bleibt gespeichert. Deine ersten 100 Rezepte bleiben offen, der Rest ist gesperrt, bis du wieder Pro hast. Auch dein Küchenteam ist dann gesperrt.'],
       ['Funktioniert Savour auf dem Handy in der Küche?', 'Ja, auf jedem Handy, Tablet und Computer, auch offline. Im Kochmodus siehst du das Rezept groß und dein Bildschirm bleibt an.'],
       ["Funktioniert Savour auch für Patisserie, Catering oder die Bar?", "Ja. Es gibt eigene Seiten für [Patissiers und Konditoren](/de/fuer-patissiers-und-konditoren), [Eismacher](/de/fuer-eismacher), [Caterer](/de/fuer-caterer) und [Bartender und Baristas](/de/fuer-bartender): Umrechnen nach Stück oder Gästen, MEP-Listen pro Event und Allergene pro Gebäck oder Drink."]
     ]
@@ -203,7 +203,7 @@ export const HOME_NEXT = {
     trust: [
       ['Savour no inventa nada', 'El lector y la IA solo copian lo que está escrito. Si Savour duda, lo revisas tú.'],
       ['Siempre una copia de seguridad', 'Descarga todas tus recetas y carpetas cuando quieras, también sin Pro.'],
-      ['Dejarlo no cuesta nada', 'Si dejas Pro, todo se queda. Solo no puedes añadir más allá de 100 recetas.'],
+      ['Dejarlo no cuesta nada', 'Si dejas Pro, todo queda guardado. Tus primeras 100 recetas siguen abiertas y el resto queda bloqueado hasta que vuelvas a tener Pro.'],
       ['También sin internet', 'Abre Savour una vez con conexión; después lees tus recetas también en la cámara.']
     ],
     faq: [
@@ -211,7 +211,7 @@ export const HOME_NEXT = {
       ['¿Puedo pasar mis recetas desde Word, PDF o notas a mano?', 'Sí. El lector de Savour lee Word, PDF y texto gratis, también archivos con cientos de recetas. Las fotos y notas a mano las lee la IA con Savour Pro. Revisas cada receta antes de guardarla.'],
       ['¿Tiene que pagar todo mi equipo?', 'No. Ver, imprimir y escalar en un equipo de cocina es gratis. Quien añade o edita recetas necesita Savour Pro, o tomas Savour Empresa para toda la cocina.'],
       ['¿Mis recetas son mías?', 'Sí. Tus recetas están protegidas por cuenta y solo las ves tú y quien invites. Descargas una copia de seguridad cuando quieras.'],
-      ['¿Qué pasa si dejo Pro?', 'Todo se queda. Solo no puedes añadir recetas nuevas más allá de 100, y tu equipo de cocina queda bloqueado hasta que vuelvas a tener Pro.'],
+      ['¿Qué pasa si dejo Pro?', 'Todo queda guardado. Tus primeras 100 recetas siguen abiertas y el resto queda bloqueado hasta que vuelvas a tener Pro. Tu equipo de cocina también queda bloqueado.'],
       ['¿Funciona Savour en el móvil en la cocina?', 'Sí, en cualquier móvil, tablet y ordenador, también sin conexión. En el modo cocina ves la receta en grande y la pantalla no se apaga.'],
       ["¿Sirve Savour para pastelería, catering o la barra?", "Sí. Hay páginas propias para [pasteleros y reposteros](/es/para-pasteleros-y-reposteros), [heladeros](/es/para-heladeros), [catering](/es/para-catering) y [bartenders y baristas](/es/para-bartenders): escalar por unidades o invitados, listas MEP por evento y alérgenos por pastel o bebida."]
     ]
@@ -256,7 +256,7 @@ export const HOME_NEXT = {
     trust: [
       ['Savour n’invente rien', 'Le lecteur et l’IA ne reprennent que ce qui est écrit. Si Savour doute, c’est toi qui vérifies.'],
       ['Toujours une sauvegarde', 'Télécharge toutes tes recettes et dossiers quand tu veux, même sans Pro.'],
-      ['Arrêter ne coûte rien', 'Si tu arrêtes Pro, tout reste. Seul l’ajout au-delà de 100 recettes n’est plus possible.'],
+      ['Arrêter ne coûte rien', 'Si tu arrêtes Pro, tout est conservé. Tes 100 premières recettes restent ouvertes, les autres sont verrouillées jusqu’à ce que tu aies de nouveau Pro.'],
       ['Même sans internet', 'Ouvre Savour une fois en ligne ; ensuite tu lis tes recettes même dans la chambre froide.']
     ],
     faq: [
@@ -264,7 +264,7 @@ export const HOME_NEXT = {
       ['Puis-je reprendre mes recettes depuis Word, PDF ou des notes ?', 'Oui. Le lecteur Savour lit Word, PDF et texte gratuitement, même des fichiers de centaines de recettes. Les photos et notes manuscrites sont lues par l’IA avec Savour Pro. Tu vérifies chaque recette avant qu’elle soit enregistrée.'],
       ['Toute mon équipe doit-elle payer ?', 'Non. Consulter, imprimer et convertir dans une équipe de cuisine est gratuit. Qui ajoute ou modifie des recettes a besoin de Savour Pro, ou tu prends un abonnement équipe pour toute la cuisine.'],
       ['Mes recettes sont-elles à moi ?', 'Oui. Tes recettes sont protégées par compte et visibles seulement par toi et les personnes que tu invites. Tu télécharges une sauvegarde quand tu veux.'],
-      ['Que se passe-t-il si j’arrête Pro ?', 'Tout reste. Tu ne peux simplement plus ajouter de recettes au-delà de 100, et ton équipe de cuisine est verrouillée jusqu’à ce que tu aies de nouveau Pro.'],
+      ['Que se passe-t-il si j’arrête Pro ?', 'Tout est conservé. Tes 100 premières recettes restent ouvertes, les autres sont verrouillées jusqu’à ce que tu aies de nouveau Pro. Ton équipe de cuisine est verrouillée aussi.'],
       ['Savour fonctionne-t-il sur le téléphone en cuisine ?', 'Oui, sur chaque téléphone, tablette et ordinateur, même hors ligne. En mode cuisine, tu vois la recette en grand et ton écran reste allumé.'],
       ["Savour convient-il à la pâtisserie, au traiteur ou au bar ?", "Oui. Il existe des pages pour les [pâtissiers et boulangers](/fr/pour-patissiers-et-boulangers), les [glaciers](/fr/pour-glaciers), les [traiteurs](/fr/pour-traiteurs) et les [bartenders et baristas](/fr/pour-bartenders) : conversion à la pièce ou par invités, listes MEP par événement et allergènes par pâtisserie ou boisson."]
     ]

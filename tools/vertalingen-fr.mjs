@@ -54,6 +54,10 @@ export const stringsFr = {
   'Bij Recepten zie je de kostprijs van elk recept. Bij Gerechten zet je recepten en ingrediënten bij elkaar zoals ze op het bord komen, per menu gebundeld.': 'Dans Recettes, tu vois le coût de chaque recette. Dans Plats, tu assembles recettes et ingrédients comme ils arrivent dans l’assiette, regroupés par menu.',
   'Reken snel een gerecht door dat nog niet in Savour staat. Met “Opslaan als gerecht” komt het bij Gerechten. De ingetikte prijzen gelden dan alleen voor dat gerecht; je prijslijst verandert niet.': 'Calcule vite un plat qui n’est pas encore dans Savour. Avec « Enregistrer comme plat », il va dans Plats. Les prix saisis ne valent que pour ce plat ; ta liste de prix ne change pas.',
   'Elk tabblad heeft één taak. Met de Calculator reken je snel een gerecht door en sla je het op. Je inkoopprijzen en leveranciers staan onder Prijzen.': 'Chaque onglet a une tâche. Avec le Calculateur, tu calcules vite un plat et tu l’enregistres. Tes prix d’achat et fournisseurs sont sous Prix.',
+  'Je recept staat klaar': 'Ta recette est prête',
+  'Savour heeft het bewaard als concept. Kijk het na en keur het goed.': 'Savour l’a gardée en brouillon. Vérifie-la et valide-la.',
+  'Savour heeft ze bewaard als concept. Kijk ze na en keur ze goed.': 'Savour les a gardées en brouillon. Vérifie-les et valide-les.',
+  'Nu nakijken': 'Vérifier maintenant',
   "Zo werkt de kostprijs": "Comment fonctionne le coût matière",
   "Wat je hier doet": "Ce que tu fais ici",
   "Je ziet wat een recept of gerecht kost, wat je ervoor moet vragen en wat je eraan overhoudt. Alle bedragen zijn zonder btw. Jouw prijzen ziet alleen jij, ook in een keukenteam.": "Tu vois ce que coûte une recette ou un plat, combien le vendre et ce qu’il te rapporte. Tous les montants sont hors TVA. Toi seul vois tes prix, même dans une équipe de cuisine.",
@@ -2888,8 +2892,8 @@ export const stringsFr = {
   "Onbeperkt recepten, zelf keukenteams maken en je team uitnodigen, en AI-import van foto's, handgeschreven en gescande recepten. Voor een hele keuken is er Savour Zakelijk: hoe groter het team, hoe lager de prijs per persoon.":
     "Des recettes illimitées, la création de tes propres équipes de cuisine avec invitations, et l'importation IA de photos et de recettes manuscrites et scannées. Pour toute une cuisine, il existe un abonnement d'équipe : plus l'équipe est grande, plus le prix par personne est bas.",
   'Wat gebeurt er met mijn recepten als ik stop met Pro?': "Que deviennent mes recettes si j'arrête Pro ?",
-  'Die blijven allemaal staan, net als je keukenteams. Je kunt alleen geen nieuwe recepten boven de 100 toevoegen en geen nieuwe keukenteams maken.':
-    'Elles restent toutes, tout comme tes équipes de cuisine. Tu ne peux simplement plus ajouter de recettes au-delà de 100 ni créer de nouvelles équipes de cuisine.',
+  'Die blijven allemaal bewaard. Je eerste 100 recepten blijven open, de rest staat op slot tot je weer Pro hebt.':
+    'Elles sont toutes conservées. Tes 100 premières recettes restent ouvertes, les autres sont verrouillées jusqu’à ce que tu aies de nouveau Pro.',
   'Savour Pro is voor jou kosteloos geactiveerd.': 'Savour Pro a été activé gratuitement pour toi.',
   "Alles van Savour, met de Savour-lezer voor Word, PDF en tekst. AI-import (foto's, handgeschreven en gescande recepten) zit in Savour Pro.":
     "Tout Savour, avec le lecteur Savour pour Word, PDF et texte. L'importation IA (photos, recettes manuscrites et scannées) fait partie de Savour Pro.",
@@ -3848,6 +3852,7 @@ export const stringsFr = {
 export const patternsFr = {
   '^(\\d+) recepten uit een eerdere import staan nu bij je concepten$':
     '$1 recettes d’une importation précédente sont maintenant dans tes brouillons',
+  '^Je (\\d+) recepten staan klaar$': 'Tes $1 recettes sont prêtes',
   '^(\\d+) recepten in concept: nog nakijken en goedkeuren\\.$': '$1 recettes en brouillon : à vérifier et valider.',
   '^(\\d+) recepten goedkeuren\\?$': 'Valider $1 recettes ?',
   '^(\\d+) recepten goedgekeurd$': '$1 recettes validées',
@@ -4095,8 +4100,8 @@ export const patternsFr = {
     "Jusqu'au $1. $2 recettes sur $3 ; le stockage illimité vient avec Savour Pro. Ensuite, tu repasses automatiquement en gratuit, sauf si tu choisis Pro.",
   '^(\\d+) van (\\d+) AI-imports gebruikt deze maand\\. Eerst leest de Savour-lezer alles, gratis\\. Alleen waar die twijfelt, leest de AI automatisch na: alleen dat telt mee\\. In de proefperiode bewaar je tot (\\d+) recepten \\(nog (\\d+)\\)\\.$':
     "$1 importations IA sur $2 utilisées ce mois-ci. Le lecteur Savour lit d'abord tout, gratuitement. L'IA ne vérifie automatiquement que ce dont il n'est pas sûr : seul cela compte. Pendant l'essai, tu conserves jusqu'à $3 recettes (il en reste $4).",
-  '^Met Savour Pro bewaar je onbeperkt recepten \\(vanaf (€[\\d,]+) per maand\\)\\. Je bestaande recepten blijven altijd gewoon staan\\.$':
-    'Avec Savour Pro, tu conserves un nombre illimité de recettes (dès $1 par mois). Tes recettes existantes restent toujours.',
+  '^Met Savour Pro bewaar je onbeperkt recepten \\(vanaf (€[\\d,]+) per maand\\)\\. Je bestaande recepten blijven bewaard\\.$':
+    'Avec Savour Pro, tu conserves un nombre illimité de recettes (dès $1 par mois). Tes recettes existantes sont conservées.',
   '^Met Pro maak je keukenteams en nodig je je team uit \\(vanaf (€[\\d,]+) per maand\\)\\. Lid zijn van het keukenteam van een ander blijft gratis\\.$':
     "Avec Pro, tu crées des équipes de cuisine et tu invites ton équipe (dès $1 par mois). Être membre de l'équipe de cuisine de quelqu'un d'autre reste gratuit.",
   '^Je gratis account heeft nog ruimte voor (\\d+) recepten$':
