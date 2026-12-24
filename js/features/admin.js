@@ -1834,19 +1834,51 @@ function adminSignatureEdit() {
   renderAdminMessages();
 }
 
+// Zo ziet de ontvanger hem. Gelijk houden aan signatureHtml in api/_lib/mailbox.js (dat maakt de echte mail).
 function adminSignatureHtml(sig) {
-  if (!sig) return '';
-  return `${sig.text ? `<div class="mail-sig-text">${adminEscape(sig.text).replace(/\n/g, '<br>')}</div>` : ''}${sig.image ? `<img class="mail-sig-img" src="${adminEscape(sig.image)}" alt="Handtekening" style="max-width:${Number(sig.width) || 600}px">` : ''}`;
+  if (!sig?.text && !sig?.image) return '';
+  const link = (href, label) => `<a href="${href}" style="color:inherit;text-decoration:none">${label}</a>`;
+  const withLinks = line =>
+    adminEscape(line).replace(
+      /(\+\d[\d ]{7,}\d)|([\w.+-]+@[\w-]+\.[\w.-]+)|((?:www\.)?[a-z0-9-]+\.(?:page|nl|be|de|com|eu)\b)/gi,
+      (all, phone, mail) =>
+        phone ? link(`tel:${phone.replace(/ /g, '')}`, all) : link(mail ? `mailto:${mail}` : `https://${all}`, all)
+    );
+  const [head, ...rest] = String(sig.text || '')
+    .trim()
+    .split(/\n\s*\n/)
+    .map(block => block.split('\n'));
+  const lines = list => list.map(withLinks).join('<br>');
+  const text = sig.text
+    ? `<div style="font-size:15px;font-weight:bold;color:#1d1b17">${withLinks(head[0])}</div>` +
+      (head.length > 1 ? `<div style="font-size:13px;color:#6b665c">${lines(head.slice(1))}</div>` : '') +
+      rest
+        .map(b => `<div style="font-size:13px;line-height:1.7;color:#1d1b17;margin-top:10px">${lines(b)}</div>`)
+        .join('')
+    : '';
+  const width = Number(sig.width) || 600;
+  const image = sig.image
+    ? `<img src="${adminEscape(sig.image)}" width="${width}" alt="" style="display:block;width:100%;max-width:${width}px;height:auto;border:0;margin-top:16px">`
+    : '';
+  return `<div style="margin-top:24px;padding-top:16px;border-top:1px solid #d9c08a;max-width:${sig.image ? width : 420}px">${text}${image}</div>`;
 }
 
-async function adminSignatureSave() {
-  const sig = {
+// Voorbeeld in het venster Handtekening, bijgewerkt terwijl je typt.
+function adminSignatureDraft() {
+  return {
     text: $('sigText')?.value || '',
     image: $('sigImage')?.value.trim() || '',
     width: Number($('sigWidth')?.value) || 600
   };
+}
+
+function adminSignaturePreview() {
+  if ($('sigPreview')) $('sigPreview').innerHTML = adminSignatureHtml(adminSignatureDraft());
+}
+
+async function adminSignatureSave() {
   try {
-    const r = await adminApi('mail_signature', sig);
+    const r = await adminApi('mail_signature', adminSignatureDraft());
     adminMailbox.signature = r.signature;
     toast('Handtekening bewaard');
     renderAdminMessages();
@@ -1867,7 +1899,7 @@ async function adminSignatureUpload(input) {
     });
     const r = await adminApi('mail_signature_image', { type: file.type, data });
     if ($('sigImage')) $('sigImage').value = r.url;
-    if ($('sigPreviewImg')) $('sigPreviewImg').src = r.url;
+    adminSignaturePreview();
     toast('Afbeelding geladen. Klik op Opslaan.');
   } catch (e) {
     alertAdmin(e.message);
@@ -1922,11 +1954,11 @@ function adminSignatureEditorHtml() {
   const sig = adminMailbox.signature || { text: '', image: '', width: 600 };
   return `<article class="inbox-view mail-compose" id="adminMessageView">
     <header class="mail-compose-head"><h3>Handtekening</h3><button type="button" class="admin-ghost" onclick="adminMailFolder(adminMailbox.folder)">Sluiten</button></header>
-    <p class="admin-note">Staat onder elke mail die je vanuit het beheer verstuurt. Eerst de tekst, daaronder de afbeelding.</p>
-    <label class="mail-field is-block"><span>Tekst</span><textarea id="sigText" rows="5">${adminEscape(sig.text || '')}</textarea></label>
-    <label class="mail-field is-block"><span>Afbeelding (adres)</span><input id="sigImage" value="${adminEscape(sig.image || '')}" placeholder="https://…" oninput="$('sigPreviewImg').src=this.value"></label>
-    <div class="mail-sig-tools"><label class="admin-ghost mail-attach">Andere afbeelding kiezen<input type="file" accept="image/png,image/jpeg,image/gif,image/webp" hidden onchange="adminSignatureUpload(this)"></label><label class="mail-field is-inline"><span>Breedte</span><input id="sigWidth" type="number" min="120" max="700" step="10" value="${Number(sig.width) || 600}"></label><button type="button" class="admin-ghost" onclick="$('sigImage').value='';$('sigPreviewImg').removeAttribute('src')">Afbeelding weghalen</button></div>
-    <div class="mail-sig-preview"><img id="sigPreviewImg" class="mail-sig-img" ${sig.image ? `src="${adminEscape(sig.image)}"` : ''} alt=""></div>
+    <p class="admin-note">Staat onder elke mail die je vanuit het beheer verstuurt. De eerste regel is je naam; zet je contactgegevens na een lege regel. De groet typ je zelf in je mail, in de taal van de ontvanger.</p>
+    <label class="mail-field is-block"><span>Tekst</span><textarea id="sigText" rows="6" oninput="adminSignaturePreview()">${adminEscape(sig.text || '')}</textarea></label>
+    <label class="mail-field is-block"><span>Afbeelding (adres, mag leeg blijven)</span><input id="sigImage" value="${adminEscape(sig.image || '')}" placeholder="https://…" oninput="adminSignaturePreview()"></label>
+    <div class="mail-sig-tools"><label class="admin-ghost mail-attach">Afbeelding kiezen<input type="file" accept="image/png,image/jpeg,image/gif,image/webp" hidden onchange="adminSignatureUpload(this)"></label><label class="mail-field is-inline"><span>Breedte</span><input id="sigWidth" type="number" min="120" max="700" step="10" value="${Number(sig.width) || 600}" oninput="adminSignaturePreview()"></label><button type="button" class="admin-ghost" onclick="$('sigImage').value='';adminSignaturePreview()">Afbeelding weghalen</button></div>
+    <div class="mail-sig-preview" id="sigPreview">${adminSignatureHtml(sig)}</div>
     <div class="mail-compose-actions"><button type="button" class="admin-ghost is-primary" onclick="adminSignatureSave()">Opslaan</button></div>
   </article>`;
 }
@@ -2030,6 +2062,12 @@ function renderAdminMessages() {
       <div class="admin-message-text">${adminEscape(open.message)}</div>${(open.attachments || []).length ? `<div class="mail-files" id="mailInboundFiles">${open.attachments.map(f => `<span class="mail-file">📎 ${adminEscape(f.name)}</span>`).join('')}<button type="button" class="admin-ghost" onclick="adminInboundFiles(${Number(open.id)})">Bijlagen openen</button></div>` : ''}${thread}</article>`;
   } else if (mb.open && mails.find(x => x.id === mb.open)) {
     const x = mails.find(y => y.id === mb.open);
+    // Wat er echt onder de mail stond. Van mails van voor 24 december 2026 is dat niet bewaard (signature is null).
+    const sentSig = adminSignatureHtml(x.signature)
+      ? `<div class="mail-sig-preview is-sent">${adminSignatureHtml(x.signature)}</div>`
+      : x.signature
+        ? `<p class="admin-note">${x.status === 'mislukt' ? 'Zonder handtekening.' : 'Verstuurd zonder handtekening.'}</p>`
+        : '';
     const files = (x.attachments || [])
       .map(f => `<span class="mail-file">📎 ${adminEscape(f.name)} <small>${adminFileSize(f.size)}</small></span>`)
       .join('');
@@ -2038,7 +2076,7 @@ function renderAdminMessages() {
       : `<button type="button" class="admin-ghost is-primary" onclick="adminForwardMail(${Number(x.id)}, true)">Opnieuw versturen</button><button type="button" class="admin-ghost" onclick="adminForwardMail(${Number(x.id)})">↪ Doorsturen</button><button type="button" class="admin-ghost admin-danger" onclick="adminTrash('mail', ${Number(x.id)})">Verwijderen</button>`;
     view = `<article class="inbox-view" id="adminMessageView"><header><div><span class="admin-message-kind ${x.status === 'mislukt' ? 'is-bug' : ''}">${x.status === 'mislukt' ? 'Niet verstuurd' : 'Verzonden'}</span><h3>${adminEscape(x.subject || '(geen onderwerp)')}</h3><p class="inbox-from">Aan: <b>${adminEscape(x.to_addr)}</b>${x.cc ? `<br>Cc: ${adminEscape(x.cc)}` : ''}${x.bcc ? `<br>Bcc: ${adminEscape(x.bcc)}` : ''}</p><p class="inbox-meta">${adminFormatDate(x.sent_at || x.updated_at)}${x.error ? ` · ${adminEscape(x.error)}` : ''}</p></div></header>
       <div class="admin-message-actions">${actions}</div>
-      <div class="admin-message-text">${adminEscape(x.body)}</div>${files ? `<div class="mail-files">${files}</div>` : ''}<div class="mail-sig-preview is-sent">${adminSignatureHtml(adminMailbox.signature)}</div></article>`;
+      <div class="admin-message-text">${adminEscape(x.body)}</div>${files ? `<div class="mail-files">${files}</div>` : ''}${sentSig}</article>`;
   } else
     view =
       '<div class="inbox-view is-empty" id="adminMessageView"><p>Kies links een bericht, of schrijf een nieuwe mail.</p></div>';

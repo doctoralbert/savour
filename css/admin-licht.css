@@ -1517,27 +1517,23 @@
 }
 .admin-shell .mail-sig-preview {
   padding: 12px 14px;
-  border: 1px dashed var(--a-line-strong);
+  border: 1px solid var(--a-line-strong);
   border-radius: 10px;
-  color: var(--a-ink);
-  font-size: 14px;
+  /* Altijd wit papier met een gewone letter, ook in het donkere beheer: zo ziet de ontvanger hem. */
+  background: #fff;
+  color: #1d1b17;
+  font:
+    15px/1.55 Arial,
+    Helvetica,
+    sans-serif;
+}
+.admin-shell .mail-sig-preview > div {
+  margin-top: 0 !important;
 }
 .admin-shell .mail-sig-preview.is-sent {
   margin-top: 14px;
-  border-style: solid;
-  opacity: 0.85;
 }
 .admin-shell .mail-sig-preview:empty {
-  display: none;
-}
-.admin-shell .mail-sig-img {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-top: 10px;
-  border-radius: 8px;
-}
-.admin-shell .mail-sig-img:not([src]) {
   display: none;
 }
 .admin-shell .mail-sig-tools {

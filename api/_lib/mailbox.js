@@ -8,12 +8,15 @@ import { SAVOUR_CONTACT, LOGIN_NAME_DOMAIN } from './mail.js';
 import { pushAdmin } from './push.js';
 
 const SUPABASE_URL = process.env.SUPABASE_URL || 'https://qmzfqfmpylkgcnxsedse.supabase.co';
-const SIGNATURE_KEY = 'mail_signature';
+// Sinds 24 december 2026 gewone tekst zonder foto en zonder groet (die typ je zelf, in de taal van de mail). De oude
+// handtekening staat nog onder 'mail_signature'.
+const SIGNATURE_KEY = 'mail_signature_tekst';
 const DEFAULT_SIGNATURE = {
-  text: 'Met vriendelijke groet,\n\nJop Schreurs\nSavour',
-  image: 'https://savour.page/assets/mail/handtekening-jop.jpg',
+  text: 'Jop Schreurs\nSavour · savour.page\n\n+31 6 37 37 36 38\ncontact@savour.page',
+  image: '',
   width: 600
 };
+const NO_SIGNATURE = { text: '', image: '' };
 const MAX_ATTACH_BYTES = 3 * 1024 * 1024; // Vercel neemt hooguit 4,5 MB per aanvraag aan
 
 const esc = v =>
@@ -103,14 +106,40 @@ function splitQuote(text) {
   return m ? [t.slice(0, m.index).replace(/\s+$/, ''), t.slice(m.index)] : [t.replace(/\s+$/, ''), ''];
 }
 
+// Handtekening als echte tekst: eerste regel vet, de regels eronder grijs, na een lege regel de contactgegevens.
+// Telefoon, mail en website worden links. Gelijk houden aan adminSignatureHtml in js/features/admin.js (voorbeeld).
+function signatureHtml(sig) {
+  if (!sig?.text && !sig?.image) return '';
+  const link = (href, label) => `<a href="${href}" style="color:inherit;text-decoration:none">${label}</a>`;
+  const withLinks = line =>
+    esc(line).replace(
+      /(\+\d[\d ]{7,}\d)|([\w.+-]+@[\w-]+\.[\w.-]+)|((?:www\.)?[a-z0-9-]+\.(?:page|nl|be|de|com|eu)\b)/gi,
+      (all, phone, mail) =>
+        phone ? link(`tel:${phone.replace(/ /g, '')}`, all) : link(mail ? `mailto:${mail}` : `https://${all}`, all)
+    );
+  const [head, ...rest] = String(sig.text || '')
+    .trim()
+    .split(/\n\s*\n/)
+    .map(block => block.split('\n'));
+  const lines = list => list.map(withLinks).join('<br>');
+  const text = sig.text
+    ? `<div style="font-size:15px;font-weight:bold;color:#1d1b17">${withLinks(head[0])}</div>` +
+      (head.length > 1 ? `<div style="font-size:13px;color:#6b665c">${lines(head.slice(1))}</div>` : '') +
+      rest
+        .map(b => `<div style="font-size:13px;line-height:1.7;color:#1d1b17;margin-top:10px">${lines(b)}</div>`)
+        .join('')
+    : '';
+  const width = Number(sig.width) || 600;
+  const image = sig.image
+    ? `<img src="${esc(sig.image)}" width="${width}" alt="" style="display:block;width:100%;max-width:${width}px;height:auto;border:0;margin-top:16px">`
+    : '';
+  return `<div style="margin-top:24px;padding-top:16px;border-top:1px solid #d9c08a;max-width:${sig.image ? width : 420}px">${text}${image}</div>`;
+}
+
 function mailHtml(text, sig) {
   const [own, quoted] = splitQuote(text);
-  const sigText = sig.text ? `<div style="margin-top:18px">${esc(sig.text).replace(/\n/g, '<br>')}</div>` : '';
-  const sigImage = sig.image
-    ? `<img src="${esc(sig.image)}" width="${sig.width}" alt="Jop Schreurs · Savour" style="display:block;width:100%;max-width:${sig.width}px;height:auto;border:0;margin-top:16px;border-radius:8px">`
-    : '';
   const rest = quoted ? `<div style="margin-top:22px;color:#6b665c">${bodyHtml(quoted.replace(/^\n+/, ''))}</div>` : '';
-  return `<!doctype html><html><body style="margin:0;padding:0"><div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#1d1b17;max-width:680px">${bodyHtml(own)}${sigText}${sigImage}${rest}</div></body></html>`;
+  return `<!doctype html><html><body style="margin:0;padding:0"><div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#1d1b17;max-width:680px">${bodyHtml(own)}${signatureHtml(sig)}${rest}</div></body></html>`;
 }
 
 function mailText(text, sig) {
@@ -155,9 +184,10 @@ async function sendOne(body) {
     size: Math.round((String(a.data || '').length * 3) / 4)
   }));
   if (files.reduce((n, f) => n + f.size, 0) > MAX_ATTACH_BYTES) throw fail('Bijlagen samen mogen hooguit 3 MB zijn.');
-  const sig = body.signature === false ? { text: '', image: '' } : await getSignature();
+  const sig = body.signature === false ? NO_SIGNATURE : await getSignature();
   const row = {
     ...draftRow(body),
+    signature: sig, // wat er echt onder stond; Verzonden toont dit
     attachments: files.map(f => ({ name: f.filename, size: f.size }))
   };
   const response = await fetch('https://api.resend.com/emails', {
@@ -193,7 +223,7 @@ async function sendOne(body) {
 async function listMails() {
   const rows = await select(
     'admin_mails',
-    'select=id,status,to_addr,cc,bcc,subject,body,reply_to_message,attachments,error,created_at,updated_at,sent_at,deleted_at&order=updated_at.desc&limit=500'
+    'select=id,status,to_addr,cc,bcc,subject,body,reply_to_message,attachments,signature,error,created_at,updated_at,sent_at,deleted_at&order=updated_at.desc&limit=500'
   );
   return { mails: rows || [], signature: await getSignature() };
 }
