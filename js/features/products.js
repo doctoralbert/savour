@@ -102,7 +102,7 @@ const ALLERGEN_HINTS = [
     ['ei']
   ],
   [
-    /(^|[^a-zà-ÿ])(patent|tarwe|spelt|rogge|zelfrijzende?\s?)?bloem($|[^a-zà-ÿ])|tarwe|meel|brood|(mehl|weizen|dinkel|roggen|farine|harina|trigo|farina|semola)($|[^a-zà-ÿ])|(^|[^a-zà-ÿ])blé($|[^a-zà-ÿ])|paneermeel|pasta|spelt|rogge|gerst|haver|couscous|bulgur|seitan|flour|wheat|(?<!sweet)bread|panko|bier|(^|[^a-zà-ÿ])beers?($|[^a-zà-ÿ])|croissant|bladerdeeg|brioche|noedel|noodle|vermicelli|soja ?saus|soya ?saus|soy ?sauce|shoyu|ketjap|fregola|(^|[^a-zà-ÿ])orzo|griesmeel|semolina|gort|(^|[^a-zà-ÿ])filo|kataifi|wonton|tempura|bastogne|speculaas|ontbijtkoek|peperkoek|kruidno|pepernot|(^|[^a-zà-ÿ])roux|oestersaus|oyster ?sauce|ponzu|spaghetti|macaroni|tagliatelle|lasagne|lasagna|penne|fusilli|farfalle|linguine|pappardelle|tortellini|ravioli|cannelloni|rigatoni|gnocchi|(^|[^a-zà-ÿ])mie($|[^a-zà-ÿ])|crouton|beschuit|cracker|biscuit|pannenkoek|wafel/,
+    /(^|[^a-zà-ÿ])(patent|tarwe|spelt|rogge|zelfrijzende?\s?)?bloem($|[^a-zà-ÿ])|tarwe|meel|brood|(mehl|weizen|dinkel|roggen|farine|harina|trigo|farina|semola)($|[^a-zà-ÿ])|(^|[^a-zà-ÿ])blé($|[^a-zà-ÿ])|paneermeel|pasta|spelt|rogge|gerst|haver|couscous|bulgur|seitan|flour|wheat|(?<!sweet)bread|panko|(?<!mor)bier|(^|[^a-zà-ÿ])beers?($|[^a-zà-ÿ])|croissant|bladerdeeg|brioche|noedel|noodle|vermicelli|soja ?saus|soya ?saus|soy ?sauce|shoyu|ketjap|fregola|(^|[^a-zà-ÿ])orzo|griesmeel|semolina|gort|(^|[^a-zà-ÿ])filo|kataifi|wonton|tempura|bastogne|speculaas|ontbijtkoek|peperkoek|kruidno|pepernot|(^|[^a-zà-ÿ])roux|oestersaus|oyster ?sauce|ponzu|spaghetti|espagueti|macaroni|macarrones|tagliatelle|tallarines|lasagne|lasagna|lasaña|(^|[^a-zà-ÿ])(penne|udon|soba|naan|pita)($|[^a-zà-ÿ])|loempia|spring roll|gyoza|frühlingsroll|spekulatius|speculoos|spéculoos|röstzwiebel|crispy (fried )?onion|weizentortilla|hoisin|teriyaki|fusilli|farfalle|linguine|pappardelle|tortellini|ravioli|cannelloni|rigatoni|gnocchi|(^|[^a-zà-ÿ])mie($|[^a-zà-ÿ])|crouton|beschuit|cracker|biscuit|pannenkoek|wafel/,
     ['gluten']
   ],
   [
@@ -113,6 +113,25 @@ const ALLERGEN_HINTS = [
     /garnaal|garnalen|kreeft|krab|schaaldier|langoustine|scampi|shrimp|prawn|lobster|crab|trasi|terasi|belacan|tom ?yam|kimchi/,
     ['schaaldieren']
   ],
+  // Gewone producten die alleen in één taal herkend werden (24-12-2026): sauzen, zachte kazen, ijs en versterkte wijn.
+  [/aioli|aïoli|alioli|r[eé]moulade|holandesa|bearnesa|eiernudel|eierlikör|flüssig-?ei($|[^a-zà-ÿ])/, ['ei']],
+  [
+    /reblochon|raclette|morbier|taleggio|(^|[^a-zà-ÿ])paneer|joghurt|yaourt|holandesa|bearnesa|vanille-?(ijs|eis)|roomijs|helado|(^|[^a-zà-ÿ])ice ?cream|glace (à|au) (la )?(vanille|chocolat|caramel|café|pistache)/,
+    ['melk']
+  ],
+  // Slavinken, blinde vinken en bloedworst: paneermeel of meel in het vlees. Een losse tortilla is meestal een wrap.
+  [/slavink|(runder|blinde)\s?vink|bloedworst|black pudding|^tortillas?$/, ['gluten']],
+  [/hoisin|teriyaki/, ['soja']],
+  [/satay/, ['pinda']],
+  [/nussmischung|gemischte nüsse|walnuss|notenmix/, ['noten']],
+  [
+    /(^|[^a-zà-ÿ])(wels(filet)?|catfish|bagre|siluro|silure|poisson-?chat|viktoriabarsch|kingfish)($|[^a-zà-ÿ])|furikake/,
+    ['vis']
+  ],
+  [/furikake/, ['sesam']],
+  [/krustentier|crustáceos|crustacés|marisco/, ['schaaldieren']],
+  [/schnecke(n)?($|[^a-zà-ÿ])/, ['weekdieren']],
+  [/(^|[^a-zà-ÿ])(marsala|vermouth?|vermut|wermut)($|[^a-zà-ÿ])/, ['sulfiet']],
   // Tom yam en kimchi bevatten meestal vissaus.
   [/tom ?yam|kimchi/, ['vis']],
   [
@@ -243,9 +262,9 @@ const ALLERGEN_HINTS = [
 ];
 // "Pistache pasta", "curry pasta": een smeersel. "Verse pasta" en losse "pasta" zijn wel deegwaar.
 const PASTE_NOT_NOODLE =
-  /^(?!(verse|droge|gedroogde|gekookte|volkoren|glutenvrije|zelfgemaakte|italiaanse|witte|bruine)\s?pasta$)[a-zà-ÿ].*[a-zà-ÿ][\s-]?pasta$/;
+  /^(?!(verse|droge|gedroogde|gekookte|volkoren|glutenvrije|zelfgemaakte|italiaanse|witte|bruine|fresh( egg)?|dried|dry|cooked|egg|whole ?wheat|frische|getrocknete)\s?pasta$)[a-zà-ÿ].*[a-zà-ÿ][\s-]?pasta$/;
 const PLANT_NOT_DAIRY =
-  /pindakaas|roomse|(pure|puur)\s?choc|choc\w*\s(puur|pure)|zartbitter|chocolat noir|dark choc|chocolate negro|(amandel|haver|soja|soy|soya|rijst|rice|kokos|coconut|cashew|cashewnoot|noten|hazelnoot|erwten|(?<!g)oat|almond|hafer|mandel|reis|hanf|erbsen)\s?(melk|drink|room|milk|cream|yoghurt|yogurt|milch|joghurt|sahne)|(cacao|kakao)\s?(boter|butter)|cocoa butter|shea\s?(boter|butter)|(peanut|almond|cashew|hazelnut|nut|apple|erdnuss|haselnuss|mandel|nuss)\s?butter|beurre de (cacao|karit|cacahu|noix|noisette|amande)|(laitue|haricots?) beurre|boter(blad|sla|boon|bonen)|alpro|plantaardige|vegan|lait de (coco|soja|riz|cajou|noisette)|lait d['’](amandes?|avoine)|leche de (coco|soja|almendras?|avena|arroz|anacardo|avellana)|nata de (soja|coco)|milchling/;
+  /pindakaas|roomse|(pure|puur)\s?choc|choc\w*\s(puur|pure)|zartbitter|chocolat noir|dark choc|chocolate negro|(amandel|haver|soja|soy|soya|rijst|rice|kokos|coconut|cashew|cashewnoot|noten|hazelnoot|erwten|(?<!g)oat|almond|hafer|mandel|reis|hanf|erbsen)\s?(melk|drink|room|milk|cream|yoghurt|yogurt|milch|joghurt|sahne)|(cacao|kakao)\s?(boter|butter)|cocoa butter|shea\s?(boter|butter)|(peanut|almond|cashew|hazelnut|nut|apple|erdnuss|haselnuss|mandel|nuss)\s?butter|beurre de (cacao|karit|cacahu|noix|noisette|amande)|(laitue|haricots?) beurre|boter(blad(?!er)|sla|boon|bonen)|alpro|plantaardige|vegan|lait de (coco|soja|riz|cajou|noisette)|lait d['’](amandes?|avoine)|leche de (coco|soja|almendras?|avena|arroz|anacardo|avellana)|nata de (soja|coco)|milchling/;
 // Vegetarisch en vegan: geen vlees, ook als de naam van een vleeswaar erin staat ("boterhamworst vegetarisch").
 const NO_MEAT = /vegetari|vegan|plantaardig|vleesvervanger/;
 const GLUTEN_FREE_FLOUR = (() => {
@@ -331,7 +350,11 @@ const ALLERGEN_HINT_NOT = [
   [/ingwerbier|bière de gingembre|cerveza de jengibre/, 'gluten'],
   [/ingwerbier|bière de gingembre|cerveza de jengibre/, 'alcohol'],
   [/semoule de ma[iï]s/, 'gluten'],
-  [/(œufs?|oeufs?) de poisson/, 'ei'],
+  [/(œufs?|oeufs?) de (poisson|saumon|truite|lump|cabillaud)/, 'ei'],
+  // Port Salut is kaas, geen port.
+  [/port[\s-]salut/, 'sulfiet'],
+  [/port[\s-]salut/, 'alcohol'],
+  [/morbier/, 'alcohol'],
   [/bambara/, 'pinda'],
   [/fish (seasoning|spice)|fischgewürz|(épices|especias) (pour|para) (poisson|pescado)|groseill|palingkruid/, 'vis'],
   [/oesterblad|oyster ?(mushroom|leaf)|austern-?seitling|champiñon ostra/, 'weekdieren'],
@@ -353,7 +376,7 @@ const ALLERGEN_HINT_NOT = [
   [/eekhoorntjesbrood|sint-?jansbrood/, 'gluten'],
   // Rijst- en glasnoedels zijn van rijst of mungbonen; "glutenvrij" staat er met reden bij.
   [
-    /(rijst|glas|mungbonen|konjac|shirataki)\s?(noedel|vermicelli|noodle)|rice noodle|glutenvrij|gluten-?free/,
+    /(rijst|glas|glass|mungbonen|mung bean|konjac|shirataki)\s?(noedel|vermicelli|noodle)|rice noodle|glutenvrij|gluten-?free/,
     'gluten'
   ],
   // Zetmeel van aardappel, maïs, rijst of tapioca; speculaaskruiden zonder koek; ginger beer is frisdrank.
