@@ -22,6 +22,7 @@ const ctx = vm.createContext({
   console,
   window: {},
   t: s => s,
+  demoMode: true, // alleen de vaste lijsten, zonder database
   localStorage: { getItem() {} },
   // loadIngredientBase haalt de lijsten op; hier komen ze uit de map js/data.
   fetch: url => Promise.resolve({ ok: true, json: () => JSON.parse(read(url.replace(/^\//, ''))) })

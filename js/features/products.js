@@ -90,7 +90,7 @@ const ALLERGEN_HINTS = [
   [/havermelk|haverdrink/, ['gluten']],
   [/sojamelk|sojadrink|sojaroom/, ['soja']],
   [
-    /melk|room|boter|beurre|kaas|pesto|yoghurt|kwark|crème fraîche|creme fraiche|mascarpone|ricotta|mozzarella|parmezaan|parmigiano|zuivel|ghee|milk|cream|butter|cheese|yogurt|yoghurt|burrata|brie|gruyère|gruyere|comté|comte|feta|chocolade|chocolat|schokolade|(^|[^a-zà-ÿ])choco($|[^a-zà-ÿ])|hangop|custard|bailey|bearnaise|béarnaise|hollandaise|rommedou|rommedoe|limburger|manchego|mimolette/,
+    /melk(?!ruid|örner)|(?<!mush)room|boter|beurre|kaas|pesto|yoghurt|kwark|crème fraîche|creme fraiche|mascarpone|ricotta|mozzarella|parmezaan|parmigiano|zuivel|ghee|milk|cream|butter(?!head|bohne|pilz|salat)|cheese|yogurt|yoghurt|burrata|brie($|[^a-zà-ÿ])|gruyère|gruyere|comté|comte|feta|chocolade|chocolat|schokolade|(^|[^a-zà-ÿ])choco($|[^a-zà-ÿ])|hangop|custard|bailey|bearnaise|béarnaise|hollandaise|rommedou|rommedoe|limburger|manchego|mimolette/,
     ['melk']
   ],
   // Advocaat, bearnaise, hollandaise en custard: eieren.
@@ -98,15 +98,15 @@ const ALLERGEN_HINTS = [
   // Croissants zijn met boter gemaakt.
   [/croissant/, ['melk']],
   [
-    /(^|[^a-zà-ÿ])eieren|(^|[^a-zà-ÿ])ei($|[^a-zà-ÿ])|eidooier|dooier|eiwit|egg|yolk|mayonaise|mayonnaise|meringue/,
+    /(^|[^a-zà-ÿ])eieren|(^|[^a-zà-ÿ])ei($|[^a-zà-ÿ])|eidooier|dooier|eiwit|(kippen|eenden|kwartel|ganzen|scharrel|mais)-?ei(eren)?($|[^a-zà-ÿ])|(^|[^a-zà-ÿ])egg(?!plant)|yolk|mayonaise|mayonnaise|meringue/,
     ['ei']
   ],
   [
-    /(^|[^a-zà-ÿ])(patent|tarwe|spelt|rogge|zelfrijzende?\s?)?bloem($|[^a-zà-ÿ])|tarwe|meel|brood|(mehl|weizen|dinkel|roggen|farine|harina|trigo|farina|semola)($|[^a-zà-ÿ])|(^|[^a-zà-ÿ])blé($|[^a-zà-ÿ])|paneermeel|pasta|spelt|rogge|gerst|haver|couscous|bulgur|seitan|flour|wheat|bread|panko|bier|beer|croissant|bladerdeeg|brioche|noedel|noodle|vermicelli|soja ?saus|soya ?saus|soy ?sauce|shoyu|ketjap|fregola|orzo|griesmeel|semolina|gort|(^|[^a-zà-ÿ])filo|kataifi|wonton|tempura|bastogne|speculaas|ontbijtkoek|peperkoek|kruidno|pepernot|roux|oestersaus|oyster ?sauce|ponzu|spaghetti|macaroni|tagliatelle|lasagne|lasagna|penne|fusilli|farfalle|linguine|pappardelle|tortellini|ravioli|cannelloni|rigatoni|gnocchi|(^|[^a-zà-ÿ])mie($|[^a-zà-ÿ])|crouton|beschuit|cracker|biscuit|pannenkoek|wafel/,
+    /(^|[^a-zà-ÿ])(patent|tarwe|spelt|rogge|zelfrijzende?\s?)?bloem($|[^a-zà-ÿ])|tarwe|meel|brood|(mehl|weizen|dinkel|roggen|farine|harina|trigo|farina|semola)($|[^a-zà-ÿ])|(^|[^a-zà-ÿ])blé($|[^a-zà-ÿ])|paneermeel|pasta|spelt|rogge|gerst|haver|couscous|bulgur|seitan|flour|wheat|(?<!sweet)bread|panko|bier|(^|[^a-zà-ÿ])beers?($|[^a-zà-ÿ])|croissant|bladerdeeg|brioche|noedel|noodle|vermicelli|soja ?saus|soya ?saus|soy ?sauce|shoyu|ketjap|fregola|(^|[^a-zà-ÿ])orzo|griesmeel|semolina|gort|(^|[^a-zà-ÿ])filo|kataifi|wonton|tempura|bastogne|speculaas|ontbijtkoek|peperkoek|kruidno|pepernot|(^|[^a-zà-ÿ])roux|oestersaus|oyster ?sauce|ponzu|spaghetti|macaroni|tagliatelle|lasagne|lasagna|penne|fusilli|farfalle|linguine|pappardelle|tortellini|ravioli|cannelloni|rigatoni|gnocchi|(^|[^a-zà-ÿ])mie($|[^a-zà-ÿ])|crouton|beschuit|cracker|biscuit|pannenkoek|wafel/,
     ['gluten']
   ],
   [
-    /(^|[^a-zà-ÿ])vis|zalm|kabeljauw|tonijn|ansjovis|makreel|forel|tarbot|zeebaars|heilbot|schol|zeetong|snoekbaars|bonito|fish|salmon|cod|tuna|anchov|vissaus|wor[cs]{1,2}h?este?r/,
+    /(^|[^a-zà-ÿ])vis|zalm|kabeljauw|tonijn|ansjovis|makreel|forel|tarbot|zeebaars|heilbot|schol|zeetong|snoekbaars|bonito|(?<!shell|cray|craw|cuttle|jelly)fish|salmon|(^|[^a-zà-ÿ])cod(fish)?($|[^a-zà-ÿ])|(^|[^a-zà-ÿ])tuna|anchov|vissaus|wor[cs]{1,2}h?este?r/,
     ['vis']
   ],
   [
@@ -124,21 +124,59 @@ const ALLERGEN_HINTS = [
     /amandel|hazelno|walno|cashew|pistach|pecan|macadamia|parano|almond|hazelnut|walnut|praliné|praline|frangipane|marsepein|gianduja|nougat|(^|[^a-zà-ÿ])noga|bitterkoek|amaretti|(^|[^a-zà-ÿ])noten/,
     ['noten']
   ],
-  [/soja|tofu|miso|edamame|tamari|ketjap|kecap|shoyu|kikk?oman|oestersaus|oyster ?sauce|(^|[^a-zà-ÿ])soy/, ['soja']],
+  [
+    /soja|tofu|miso|edamame|tamari(?!n)|ketjap|kecap|shoyu|kikk?oman|oestersaus|oyster ?sauce|(^|[^a-zà-ÿ])soy/,
+    ['soja']
+  ],
   [/selderij|celery|celeriac/, ['selderij']],
   [/mosterd|mustard|wasabi|piccalil/, ['mosterd']], // wasabipoeder en -pasta bevatten bijna altijd mosterd
   [/sesam|tahin|sesame|togarashi|hummus|humus|za.?atar|zatar|bulgogi/, ['sesam']],
   // Bulgogi-marinade: sojasaus. Soezen- en choux-beslag: bloem, ei en boter. Drop bevat tarwebloem.
   [/bulgogi/, ['soja', 'gluten']],
-  [/soezen|choux/, ['gluten', 'ei', 'melk']],
+  [/soezen|p[âa]te [àa] choux|choux\s?(pastry|beslag|deeg|bun|puff|paste)|^choux$/, ['gluten', 'ei', 'melk']],
   [/(^|[^a-zà-ÿ])drop($|[^a-zà-ÿ])|katjes drop/, ['gluten']],
   [/piri.?piri/, ['nachtschade']],
   [/pocini/, ['paddenstoelen']],
   [
-    /wijn|azijn|port($|[^a-zà-ÿ])|sherry|cognac|madeira|wine|vinegar|gedroogde abrikoos|gedroogde abrikozen|verjus|malaga|sauternes|aceto|gastri(c|que)|(^|[^a-zà-ÿ])px($|[^a-zà-ÿ])|pedro xim|noilly|nouilly|nolly|vieux|mizkan|mitsukan|sushi su/,
+    /wijn|azijn|port($|[^a-zà-ÿ])|sherry|cognac|madeira|wine|vinegar|gedroogde abrikoos|gedroogde abrikozen|verjus|malaga|sauternes|auslese|aceto|gastri(c|que)|(^|[^a-zà-ÿ])px($|[^a-zà-ÿ])|pedro xim|noilly|nouilly|nolly|(^|[^a-zà-ÿ])vieux(?! fromage)|mizkan|mitsukan|sushi su/,
     ['sulfiet']
   ],
   [/lupine|lupin/, ['lupine']],
+  // Dezelfde 14 allergenen in het Duits, Frans en Spaans (24-12-2026): een kok die een recept in een van die talen
+  // heeft, ziet ze ook bij namen die niet letterlijk in de Savour-lijst staan ("Lachstatar", "crème de homard").
+  [
+    /milch(?!ling)|sahne|k[äa]se($|[^a-zà-ÿ])|(^|[^a-zà-ÿ])(quark|schmand|obers|schlagobers|rahm|lait|fromage|leche|queso|nata|mantequilla|yogur|cuajada|requesón)($|[^a-zà-ÿ])/,
+    ['melk']
+  ],
+  [/(^|[^a-zà-ÿ])(eier|eigelb|eiklar|eischnee|vollei|œufs?|oeufs?|huevos?|clara de huevo)|eigelb|mayonesa/, ['ei']],
+  [
+    /blätterteig|gerste|(^|[^a-zà-ÿ])(hafer(?!wurz)|grieß|nudeln?|semmel|knödelbrot|brösel|pain(?! de sucre)|orge(?![a-zà-ÿ])|seigle|épeautre|avoine|semoule|boulgour|chapelure|nouilles|bière|pan rallado|pan blanco|cebada|centeno|espelta|avena|cerveza|fideos|cuscús|hojaldre)|(?<!johannis)brot($|[^a-zà-ÿ])|feuilletée/,
+    ['gluten']
+  ],
+  [
+    /(^|[^a-zà-ÿ])(fisch|lachs|thunfisch|kabeljau|forelle|heilbutt|sardelle|matjes|makrele|hering|poisson|saumon|thon($|[^a-zà-ÿ])|cabillaud|anchois|truite|maquereau|hareng|flétan|pescado|salmón|atún|bacalao|anchoa|boquerón|trucha|merluza|caballa|lubina)|(^|[^a-zà-ÿ])(paling|haring|heek|dashi|katsuobushi|mackerel|herring|hake|trout|halibut|haddock|eel($|[^a-zà-ÿ]))/,
+    ['vis']
+  ],
+  [
+    /garnele|hummer(?!s)|(^|[^a-zà-ÿ])(krebs|flusskrebs|languste|crevettes?|homard|crabe|écrevisse|langouste|gambas?|bogavante|cangrejo|langostinos?|camar[óo]n|crayfish)/,
+    ['schaaldieren']
+  ],
+  [
+    /muschel(?!pilz)|(^|[^a-zà-ÿ])(auster(?!npilz|nseitling|npflanz)|tintenfisch|oktopus|moules?($|[^a-zà-ÿ])|huîtres?|poulpe|seiche|calamars?|palourde|saint-jacques|mejill[óo]n|ostras?($|[^a-zà-ÿ])|pulpo($|[^a-zà-ÿ])|calamar|almejas?|vieiras?|sepia)/,
+    ['weekdieren']
+  ],
+  [/erdn[üu]ss|arachide|cacahu[eè]te/, ['pinda']],
+  [
+    /(?<!erd)mandel(?!n?kern)|haseln[üu]ss|waln[üu]ss|pekann|pistazie|marzipan|(^|[^a-zà-ÿ])(cashewkern|amandes?|noisettes?|noix(?![a-zà-ÿ])(?! de (coco|muscade|saint|bancoul))|massepain|almendras?|avellanas?|nue(z|ces)(?![a-zà-ÿ])(?! (moscada|de la india))|anacardos?|mazapán|pistachos?|tree nuts?|mixed nuts)/,
+    ['noten']
+  ],
+  [/sellerie|(^|[^a-zà-ÿ])(céleri|apio($|[^a-zà-ÿ]))/, ['selderij']],
+  [/(^|[^a-zà-ÿ])(senf|moutarde|mostaza)|senf($|[^a-zà-ÿ])/, ['mosterd']],
+  [/(^|[^a-zà-ÿ])(sésame|sésamo|houmous)/, ['sesam']],
+  [
+    /essig($|[^a-zà-ÿ])|(^|[^a-zà-ÿ])(vinaigre|vinagre|vin($|[^a-zà-ÿ])|vino($|[^a-zà-ÿ])|xérès|jerez|oporto|cidre|sidra)|(rot|weiß|weiss|port|schaum)wein|(^|[^a-zà-ÿ])wein($|[^a-zà-ÿ])/,
+    ['sulfiet']
+  ],
   // Gelatine is van varken of rund (soms vis): beide als voorstel, de kok klikt weg wat niet bij zijn merk past.
   [/gelatine|gelatina|g[eé]latine|galatine/, ['varkensvlees', 'rundvlees']],
   [
@@ -150,7 +188,7 @@ const ALLERGEN_HINTS = [
     ['rundvlees']
   ],
   [
-    /wijn|bier|(^|[^a-zà-ÿ])port($|[^a-zà-ÿ])|sherry|cognac|armagnac|(^|[^a-zà-ÿ])rum|likeur|amaretto|vodka|(^|[^a-zà-ÿ])gin($|[^a-zà-ÿ])|whisky|calvados|madeira|(^|[^a-zà-ÿ])sake|mirin|marnier|cointreau|kirsch|advocaat|marsala|noilly|nouilly|nolly|pernod|pastis|champagne|prosecco|(^|[^a-zà-ÿ])cava($|[^a-zà-ÿ])|wine|beer|brandy|bailey|triple sec|strega|kahl?ua|kahula|grand ma|malibu|pisang ambon|limoncello|sambuca|ouzo|campari|aperol|(^|[^a-zà-ÿ])vermout|martini|vieux|malaga|sauternes|wodka|eau de vie|napoleon|cr[eè]me de (menthe|mint|cassis|cacao|p[eê]che|m[uû]re|framboise)|(^|[^a-zà-ÿ])px($|[^a-zà-ÿ])|pedro xim|liquor|liqueur|lik[öo]r|geist($|[^a-zà-ÿ])/,
+    /wijn|bier|(^|[^a-zà-ÿ])port($|[^a-zà-ÿ])|sherry|cognac|armagnac|(^|[^a-zà-ÿ])rum|likeur|amaretto|vodka|(^|[^a-zà-ÿ])gin($|[^a-zà-ÿ])|whiske?y|calvados|madeira|(^|[^a-zà-ÿ])sake|mirin|marnier|cointreau|kirsch|advocaat|marsala|noilly|nouilly|nolly|pernod|pastis|champagne|prosecco|(^|[^a-zà-ÿ])cava($|[^a-zà-ÿ])|wine|(^|[^a-zà-ÿ])beers?($|[^a-zà-ÿ])|brandy|bailey|triple sec|strega|kahl?ua|kahula|grand ma|malibu|pisang ambon|limoncello|sambuca|ouzo|campari|aperol|(^|[^a-zà-ÿ])vermout|martini|vieux|malaga|sauternes|wodka|eau de vie|napoleon|cr[eè]me de (menthe|mint|cassis|cacao|p[eê]che|m[uû]re|framboise)|(^|[^a-zà-ÿ])px($|[^a-zà-ÿ])|pedro xim|liquor|liqueur|lik[öo]r|geist($|[^a-zà-ÿ])|auslese/,
     ['alcohol']
   ],
   [
@@ -207,9 +245,29 @@ const ALLERGEN_HINTS = [
 const PASTE_NOT_NOODLE =
   /^(?!(verse|droge|gedroogde|gekookte|volkoren|glutenvrije|zelfgemaakte|italiaanse|witte|bruine)\s?pasta$)[a-zà-ÿ].*[a-zà-ÿ][\s-]?pasta$/;
 const PLANT_NOT_DAIRY =
-  /pindakaas|roomse|(pure|puur)\s?choc|choc\w*\s(puur|pure)|zartbitter|chocolat noir|(amandel|haver|soja|soy|soya|rijst|rice|kokos|coconut|cashew|cashewnoot|noten|hazelnoot|erwten|oat|almond|hafer|mandel|reis)\s?(melk|drink|room|milk|yoghurt|milch|joghurt|sahne)|cacao\s?boter|cocoa butter|cacao butter|shea\s?(boter|butter)|boter(blad|sla|boon|bonen)|alpro|plantaardige|vegan/;
+  /pindakaas|roomse|(pure|puur)\s?choc|choc\w*\s(puur|pure)|zartbitter|chocolat noir|dark choc|chocolate negro|(amandel|haver|soja|soy|soya|rijst|rice|kokos|coconut|cashew|cashewnoot|noten|hazelnoot|erwten|(?<!g)oat|almond|hafer|mandel|reis|hanf|erbsen)\s?(melk|drink|room|milk|cream|yoghurt|yogurt|milch|joghurt|sahne)|(cacao|kakao)\s?(boter|butter)|cocoa butter|shea\s?(boter|butter)|(peanut|almond|cashew|hazelnut|nut|apple|erdnuss|haselnuss|mandel|nuss)\s?butter|beurre de (cacao|karit|cacahu|noix|noisette|amande)|(laitue|haricots?) beurre|boter(blad|sla|boon|bonen)|alpro|plantaardige|vegan|lait de (coco|soja|riz|cajou|noisette)|lait d['’](amandes?|avoine)|leche de (coco|soja|almendras?|avena|arroz|anacardo|avellana)|nata de (soja|coco)|milchling/;
 // Vegetarisch en vegan: geen vlees, ook als de naam van een vleeswaar erin staat ("boterhamworst vegetarisch").
 const NO_MEAT = /vegetari|vegan|plantaardig|vleesvervanger/;
+const GLUTEN_FREE_FLOUR = (() => {
+  const plant =
+    'ama?rant(h|he|e|o)?|bonen|boon|tuinbonen|bohnen|beans?|fèves?|habas|jud[íi]as|carob|johannisbrotkern|johannisbrot|caroube|algarroba|' +
+    'cassave|cassava|maniok|manioc|mandioca|yuca|erwten|erbsen|peas?|pois( cass[ée]s| chiches?)?|guisantes( partidos)?|' +
+    'chick\\s?peas?|kichererbsen|kikkererwten|garbanzos?|linzen|linsen|lentils?|lentilles?|lentejas?|' +
+    'guar(kern|pit)?|graines de guar|hennep|hanf|hemp|chanvre|c[áa]ñamo|kastanje|kastanien|chestnut|ch[âa]taignes?|castañas?|' +
+    'lupine|lupinen|lupin|altramuz|altramuces|sorghum|sorgho|sorgo|tapioca|tapioka|teff?|quinoa|gierst|hirse|millet|mijo|' +
+    'pinda|erdnuss|peanut|arachides?|cacahuetes?|soja|soya?|rijst|reis|rice|riz|arroz|ma[iïí]s|corn|maize|ma[íi]z|polenta|' +
+    'amandel|mandel|almond|amandes?|almendras?|hazelnoot|haselnuss|hazelnut|noisettes?|avellanas?|kokos|coconut|coco|' +
+    'aardappel|kartoffel|potato|pommes? de terre|patatas?|boekweit|buckwheat|buchweizen|sarrasin|sarraceno|banaan|banana|lijnzaad|leinsamen';
+  const flour = 'meel|bloem|zetmeel|griesmeel|vollkornmehl|mehl|st[äa]rke|flour|starch|semolina|grit';
+  return new RegExp(
+    '^(?!.*(brood|bread|(?<!johannis)brot|deeg|dough|teig|noed|nood|nudel|pannenkoek|pancake|tarwe|(^|[^k])wheat|gluten$)).*(' +
+      `(${plant})[\\s-]?(volkoren\\s?|volkorengries)?(${flour})($|[^a-zà-ÿ])|` +
+      `(farine|harina|s[ée]mola|farina)\\s(compl[èe]te\\s|integral\\s)?(de\\s|d['’]\\s?)?(${plant})($|[^a-zà-ÿ])|` +
+      '(ma[iï]s|rijst)gries|floury potato|cornflour)|' +
+      // Boekweit zelf, ook in de andere talen: geen tarwe, al staat er "wheat" of "weizen" in.
+      '^(?!.*(brood|bread|brot|noed|nood|nudel|soba|pasta|pancake|galette)).*(buckwheat|buchweizen|trigo sarraceno)'
+  );
+})();
 // Waar een trefwoord misleidt: azijn bevat geen alcohol meer, koffie- en vanillebonen zijn geen peulvruchten,
 // en in harde, gerijpte kaas is de lactose afgebroken (het melkeiwit blijft, dus melk wel).
 const ALLERGEN_HINT_NOT = [
@@ -261,6 +319,25 @@ const ALLERGEN_HINT_NOT = [
   [/(kippen|kalfs|varkens)oester/, 'weekdieren'],
   [/sake-?rijst/, 'alcohol'],
   [/pastasaus/, 'gluten'],
+  // Meel, bloem en zetmeel van iets anders dan graan, in vijf talen (nagelopen op 24-12-2026): nooit gluten, tenzij er
+  // ook brood, deeg of noedels in de naam staan.
+  [GLUTEN_FREE_FLOUR, 'gluten'],
+  [/stuifmeel|kameel/, 'gluten'],
+  // Lorbeer is laurier, "sucre roux" is bruine suiker en "pasta de curry" een smeersel.
+  [/lorbeer|sucres? roux|zeespaghetti|spaghetti de mer/, 'gluten'],
+  [/^(?!.*(huevo|trigo|espelta|fresca|uovo)).*pasta\s(d[ei]|bumbu|boemboe)($|\s)/, 'gluten'],
+  [/(vermicelli|fideos|nouilles|vermicelles)\s(de\s)?(arroz|riz)|rice vermicelli|reisnudel/, 'gluten'],
+  [/speculaas spice|(especias|épices)\s.*speculaas/, 'gluten'],
+  [/ingwerbier|bière de gingembre|cerveza de jengibre/, 'gluten'],
+  [/ingwerbier|bière de gingembre|cerveza de jengibre/, 'alcohol'],
+  [/semoule de ma[iï]s/, 'gluten'],
+  [/(œufs?|oeufs?) de poisson/, 'ei'],
+  [/bambara/, 'pinda'],
+  [/fish (seasoning|spice)|fischgewürz|(épices|especias) (pour|para) (poisson|pescado)|groseill|palingkruid/, 'vis'],
+  [/oesterblad|oyster ?(mushroom|leaf)|austern-?seitling|champiñon ostra/, 'weekdieren'],
+  [/melkzwam|melkdistel/, 'melk'],
+  [/melkzwam|melkdistel/, 'lactose'],
+  [/spekkoek/, 'varkensvlees'],
   // Een pasta van noten, curry of boemboe is een smeersel, geen deegwaar. Maïs-, rijst- en amandelmeel bevatten
   // geen gluten, eekhoorntjesbrood is een paddenstoel.
   [PASTE_NOT_NOODLE, 'gluten'],
@@ -328,10 +405,11 @@ let centralForeign = new Map();
 let centralRows = [];
 // Cremodan en emulgator (dagrapport 06-12-2026): stabilisator- en emulgatormixen verschillen per merk (soms soja).
 const BRAND_DEPENDENT =
-  /cremodan|emulgator|gelatine|galatine|soja\s?saus|sojasaus|soy sauce|ketjap|kecap|chocolade|chocolat|schokolade|couverture|bouillon|fond($|\s)|worst|vleeswaren|pesto|mayonaise|mayo($|\s)|paneermeel|panko|curry\s?pasta|kerriepasta|oestersaus|vissaus|fish sauce|worcester/;
+  /cremodan|emulgator|gelatine|galatine|soja\s?saus|sojasaus|soy sauce|ketjap|kecap|chocolade|chocolat|schokolade|couverture|bouillon|fond($|\s)|br[üu]he($|\s)|(^|\s)(broth|stock|caldo)($|\s)|worst|vleeswaren|pesto|mayonaise|mayo($|\s)|paneermeel|panko|curry\s?pasta|kerriepasta|oestersaus|vissaus|fish sauce|worcester/;
 function setCentralList(rows) {
   centralIndex = new Map();
   centralForeign = new Map();
+  const entries = [];
   // Alleen de namen in de taal van de kok geven een ingrediënt zijn naam: "boter" is Boter, niet het Franse "beurre"
   // (dat "boter" als andere schrijfwijze heeft). De andere talen staan apart (centralForeign).
   const ownLang = typeof currentLanguage === 'string' && currentLanguage ? currentLanguage : 'nl';
@@ -348,9 +426,14 @@ function setCentralList(rows) {
       note: '',
       central: true
     };
-    for (const k of [x.key, productKey(x.name), ...(x.aliases || []).map(productKey)])
-      if (k && !index.has(k)) index.set(k, p);
+    entries.push([index, p, x]);
   }
+  // Eerst de eigen naam van elk ingrediënt, dan pas de andere schrijfwijzen: "karamel" is Karamel (met melk), ook al
+  // staat het woord ook bij Suiker als schrijfwijze.
+  const put = (index, k, p) => k && !index.has(k) && index.set(k, p);
+  for (const [index, p, x] of entries) put(index, x.key, p);
+  for (const [index, p, x] of entries) put(index, productKey(x.name), p);
+  for (const [index, p, x] of entries) for (const k of x.aliases || []) put(index, productKey(k), p);
 }
 // Het ingrediënt uit de Savour-lijst voor een naam, of null. Per merk verschillend: nog niet bevestigd.
 function centralProduct(key, scope) {
@@ -365,7 +448,9 @@ function centralProduct(key, scope) {
   if (!hit) return null;
   const { p, sure } = hit;
   const brand = BRAND_DEPENDENT.test(key) || BRAND_DEPENDENT.test(productKey(p.name));
-  return { ...p, scope, known: sure && !brand, brand };
+  // Heet het precies zo als in de Savour-lijst, dan zijn de 14 wettelijke allergenen daar met de hand nagelopen.
+  const exact = sure && p.id === `savour:${key}`;
+  return { ...p, scope, known: sure && !brand, brand, exact };
 }
 
 // Staat een naam niet letterlijk in de Savour-lijst, dan zoekt Savour verder (2026-11-08):
@@ -1100,7 +1185,7 @@ function partOfRecipe(r, key) {
 // Wat er per merk vaak in zit, bij ingrediënten die per merk verschillen. Liever een allergeen te veel dan te weinig;
 // de kok ziet "kan per merk verschillen" en past het aan voor zijn eigen merk.
 const BRAND_TYPICAL = [
-  [/bouillon|fond($|\s)|fumet|consomm/, ['selderij', 'gluten']],
+  [/bouillon|fond($|\s)|fumet|consomm|br[üu]he($|\s)|(^|\s)(broth|stock|caldo)($|\s)/, ['selderij', 'gluten']],
   [/soja\s?saus|sojasaus|soy sauce|ketjap|kecap/, ['soja', 'gluten']],
   [/chocolade|chocolat|schokolade|couverture/, ['melk', 'soja']],
   [/pesto/, ['noten', 'melk']],
@@ -1131,14 +1216,16 @@ function computeSavourAllergens(key, scope, own) {
   }
   if (!hit) return null;
   const brand = !!hit.brand || BRAND_DEPENDENT.test(key);
-  const codes = withDerived(key, [
-    ...new Set([
-      ...(hit.allergens || []),
-      ...(own?.allergens || []),
-      ...allergenKeywords(key),
-      ...(brand ? brandTypical(key) : [])
-    ])
+  const listed = [...(hit.allergens || []), ...(own?.allergens || [])];
+  let codes = withDerived(key, [
+    ...new Set([...listed, ...allergenKeywords(key), ...(brand ? brandTypical(key) : [])])
   ]);
+  // Staat de naam precies zo in de Savour-lijst, dan beslist de lijst over de 14 wettelijke allergenen: een trefwoord
+  // voegt er niets aan toe ("mushroom" is geen "room") en haalt er niets af ("goat milk" is geen "oat milk").
+  if (hit.exact) {
+    const keep = new Set([...allergensEu(listed), ...allergensExtra(codes)]);
+    codes = ALLERGENS.map(a => a[0]).filter(c => keep.has(c));
+  }
   return {
     ...hit,
     // De naam van een eigen product (in de taal van de kok) als die er is, anders die van de Savour-lijst.

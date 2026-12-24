@@ -76,7 +76,8 @@ const allergenCases = [
   ['Bier', ['gluten', 'alcohol'], []],
   ['beer', ['gluten', 'alcohol'], []],
   ['Weizenbier', ['gluten', 'alcohol'], []],
-  ['Beerenauslese', ['gluten', 'alcohol'], []],
+  // Beerenauslese is wijn, geen bier (24-12-2026).
+  ['Beerenauslese', ['alcohol', 'sulfiet'], ['gluten']],
   ['butternut squash', [], ['melk', 'lactose']],
   ['Butternusskürbis', [], ['melk', 'lactose']],
   ['butternutpompoen', [], ['melk', 'lactose']],
@@ -147,7 +148,65 @@ for (const [name, rows, want, sure] of derivedCases) {
     );
   } else console.log(`✓ ${name}: ${got ? `${got.name}${got.known ? ' (zeker)' : ' (voorstel)'}` : 'geen voorstel'}`);
 }
+// 24-12-2026: alle namen nagelopen in vijf talen. Een trefwoord midden in een ander woord telt niet mee, en de
+// Savour-lijst beslist als de naam er precies zo in staat.
+const nagelopen = [
+  ['goat milk', ['melk'], []],
+  ['oat milk', [], ['melk']],
+  ['brown mushrooms', [], ['melk']],
+  ['oyster mushroom', [], ['weekdieren', 'melk']],
+  ['African eggplant', [], ['ei']],
+  ['shellfish stock', [], ['vis']],
+  ['fishcakes', ['vis'], []],
+  ['maiseieren', ['ei'], []],
+  ['buckwheat flour', [], ['gluten']],
+  ['buckwheat bread', ['gluten'], []],
+  ['cassavemeel', [], ['gluten']],
+  ['tarwemeel', ['gluten'], []],
+  ['stuifmeel', [], ['gluten']],
+  ['veal sweetbreads', [], ['gluten']],
+  ['Kichererbsenmehl', [], ['gluten']],
+  ['Johannisbrotkernmehl', [], ['gluten']],
+  ['Bauernbrot', ['gluten'], []],
+  ['Lorbeerblätter', [], ['gluten', 'alcohol']],
+  ['Kalbsbries', [], ['melk']],
+  ['Lachstatar', ['vis'], []],
+  ['Haselnusskrokant', ['noten'], []],
+  ['Muskatnuss', [], ['noten']],
+  ['aceitunas verdes', [], ['vis']],
+  ['queso de mayo', ['melk'], ['ei', 'mosterd']],
+  ['yemas de huevo', ['ei'], []],
+  ['harina de garbanzo', [], ['gluten']],
+  ['pasta de almendra', ['noten'], ['gluten']],
+  ['farine de lentilles', [], ['gluten']],
+  ['choux de Bruxelles', [], ['gluten', 'ei', 'melk']],
+  ['pâte à choux', ['gluten', 'ei', 'melk'], []],
+  ['noix de coco râpée', [], ['noten']],
+  ['noix concassées', ['noten'], []],
+  ['crème de homard', ['schaaldieren'], []],
+  ['tamarinde', [], ['soja']]
+];
+nagelopen.forEach(([n, must, not]) => checkCodes(n, hints(n), must, not));
+const lijst = [
+  { key: 'suiker', name: 'Suiker', aliases: ['karamel'], allergens: [] },
+  { key: 'karamel', name: 'Karamel', aliases: [], allergens: ['melk', 'lactose'] },
+  { key: 'krabbetje', name: 'Krabbetje', aliases: [], allergens: ['varkensvlees'] }
+].map(x => ({ ...x, lang: 'nl', status: 'approved' }));
+const uitLijst = name =>
+  vm.runInContext(
+    `(setCentralList(${JSON.stringify(lijst)}), computeSavourAllergens(productKey(${JSON.stringify(name)}), 'own', null).allergens)`,
+    ctx
+  );
+checkCodes('karamel uit de lijst', uitLijst('karamel'), ['melk', 'lactose'], []);
+checkCodes('krabbetje uit de lijst', uitLijst('krabbetje'), ['varkensvlees'], ['schaaldieren']);
 const total =
-  metGluten.length + zonderGluten.length + vast.length + allergenCases.length + brandCases.length + derivedCases.length;
+  nagelopen.length +
+  2 +
+  metGluten.length +
+  zonderGluten.length +
+  vast.length +
+  allergenCases.length +
+  brandCases.length +
+  derivedCases.length;
 console.log(`\n${total - failed} van ${total} geslaagd`);
 process.exit(failed ? 1 : 0);
