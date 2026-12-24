@@ -607,12 +607,12 @@ insert into public.ingredient_list (lang, key, name, aliases, allergens, status)
 select lang, key, name, aliases, allergens, 'approved'
 from nieuw
 on conflict (lang, key) do update set
-  aliases = (select array_agg(distinct a) from unnest(ingredient_list.aliases || excluded.aliases) a),
+  aliases = (select coalesce(array_agg(distinct a), '{}') from unnest(ingredient_list.aliases || excluded.aliases) a),
   allergens = (select coalesce(array_agg(distinct a), '{}') from unnest(ingredient_list.allergens || excluded.allergens) a);
 
 -- Andere schrijfwijzen van Engelse ingrediënten die al in de lijst staan.
 update public.ingredient_list l set
-  aliases = (select array_agg(distinct a) from unnest(l.aliases || v.aliases) a)
+  aliases = (select coalesce(array_agg(distinct a), '{}') from unnest(l.aliases || v.aliases) a)
 from (values
 ('salt',array['fine salt','xxg salt']::text[]),
 ('sea salt',array['maldon','maldon salt']::text[]),
