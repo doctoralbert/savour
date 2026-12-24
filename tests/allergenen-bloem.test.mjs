@@ -6,7 +6,7 @@ import vm from 'node:vm';
 
 const read = p => fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const ctx = vm.createContext({ console, window: {}, t: s => s, localStorage: { getItem() {} } });
-for (const f of ['js/features/products.js', 'js/features/product-families.js'])
+for (const f of ['js/features/scale.js', 'js/features/products.js', 'js/features/product-families.js'])
   vm.runInContext(read(f), ctx, { filename: f });
 const hints = name => vm.runInContext(`allergenHints(${JSON.stringify(name)})`, ctx);
 
@@ -178,6 +178,7 @@ const nagelopen = [
   ['dried pasta', ['gluten'], []],
   ['glass noodles', [], ['gluten']],
   ['havermout', ['gluten'], ['sulfiet']],
+  ['gluten free soy sauce', ['soja'], ['gluten']],
   ['Port Salut', [], ['sulfiet']],
   ['œufs de saumon', [], ['ei']],
   ['salsa hoisin', ['soja', 'gluten'], []],
@@ -204,6 +205,26 @@ const nagelopen = [
   ['tamarinde', [], ['soja']]
 ];
 nagelopen.forEach(([n, must, not]) => checkCodes(n, hints(n), must, not));
+// Engelse bewerkingen en aantallen vóór de naam (24-12-2026): de sleutel is alleen het ingrediënt.
+const sleutels = [
+  ['tbd carrots', 'carrots'],
+  ['10pcs star anise', 'star anise'],
+  ['340g peeled and finely sliced onion', 'onion'],
+  ['splash of white wine vinegar', 'white wine vinegar'],
+  ['150g butter – cubed and softened', 'butter'],
+  ['buttermilk - 2litres', 'buttermilk'],
+  ['n.2 bay leaves', 'bay leaves'],
+  ['sliced bread', 'sliced bread'],
+  ['chopped tomatoes', 'chopped tomatoes'],
+  ['diced beef', 'diced beef'],
+  ['500 g minced lamb shoulder', 'minced lamb shoulder']
+];
+for (const [regel, key] of sleutels) {
+  const kreeg = vm.runInContext(`ingredientKey(${JSON.stringify(regel)})`, ctx);
+  if (kreeg === key) continue;
+  failed++;
+  console.log(`✗ ${regel}: kreeg "${kreeg}", verwacht "${key}"`);
+}
 const lijst = [
   { key: 'suiker', name: 'Suiker', aliases: ['karamel'], allergens: [] },
   { key: 'karamel', name: 'Karamel', aliases: [], allergens: ['melk', 'lactose'] },
@@ -218,6 +239,7 @@ checkCodes('karamel uit de lijst', uitLijst('karamel'), ['melk', 'lactose'], [])
 checkCodes('krabbetje uit de lijst', uitLijst('krabbetje'), ['varkensvlees'], ['schaaldieren']);
 const total =
   nagelopen.length +
+  sleutels.length +
   2 +
   metGluten.length +
   zonderGluten.length +

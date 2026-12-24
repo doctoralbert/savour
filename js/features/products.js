@@ -303,6 +303,7 @@ const ALLERGEN_HINT_NOT = [
   [PLANT_NOT_DAIRY, 'lactose'],
   [/beurre noisette/, 'noten'],
   // Botersla, boterboon en sheaboter zijn geen zuivel (in PLANT_NOT_DAIRY); vegetarische vleeswaren geen vlees.
+  [/(^|\s)(vegane?[rsn]?|végane?|vegan[ao])(\s|$)/, 'ei'],
   [NO_MEAT, 'varkensvlees'],
   [NO_MEAT, 'rundvlees'],
   [NO_MEAT, 'lam'],
@@ -376,7 +377,7 @@ const ALLERGEN_HINT_NOT = [
   [/eekhoorntjesbrood|sint-?jansbrood/, 'gluten'],
   // Rijst- en glasnoedels zijn van rijst of mungbonen; "glutenvrij" staat er met reden bij.
   [
-    /(rijst|glas|glass|mungbonen|mung bean|konjac|shirataki)\s?(noedel|vermicelli|noodle)|rice noodle|glutenvrij|gluten-?free/,
+    /(rijst|glas|glass|mungbonen|mung bean|konjac|shirataki)\s?(noedel|vermicelli|noodle)|rice noodle|glutenvrij|gluten[\s-]?free|(^|\s)g\.\s?f\.|glutenfrei|(sin|sans) gluten/,
     'gluten'
   ],
   // Zetmeel van aardappel, maïs, rijst of tapioca; speculaaskruiden zonder koek; ginger beer is frisdrank.
@@ -872,6 +873,15 @@ const PRODUCT_EMPTY_AMOUNT =
 const PRODUCT_AMOUNT_WORDS =
   /(^|\s)(naar smaak|naar behoefte|scheutjes?|scheut|snufjes?|snuf|mespuntjes?|mespunt|eventueel|evt\.?|to taste|as needed|pinch|dash|nach geschmack|nach belieben|al gusto|à volonté|selon le goût)(?=\s|$)/gi;
 
+// Engelse koks schrijven de bewerking en het aantal vóór de naam: "peeled and finely sliced onion", "tbd carrots",
+// "pcs star anise", "splash of white wine vinegar", "n.2 bay leaves" (24-12-2026). Alleen woorden die het ingrediënt
+// niet veranderen: "minced", "dried" en "smoked" blijven staan. Aan het begin, zodat "sliced bread" een naam houdt.
+const PRODUCT_LEAD_EN =
+  /^(?:\?+\s*|(?:tbd|pcs?|n°|no?\.\s?\d*|to cover|splash of|knob of|handful of|sprigs? of|(?:sticks|strips) (?=dried))\s+|n\s+(?=nori|bay)|(?:pre[\s-]?|re[\s-]?)?(?:peeled|hydrated)\s+(?!tomato|marcona|almond)|(?:(?:finely|roughly|thinly|freshly|coarsely)\s+)?(?:chopped|sliced|diced|trimmed|cubed|picked)\s+(?!bread|tomato|ham\b|beef|pork|veal|lamb\b)|(?:finely|coarsely)\s+(?=grated)|and\s+(?=(?:finely |roughly |thinly )?(?:chopped|sliced|diced|grated|trimmed|cubed))|medium sized\s+)+(?=\p{L}{3})/u;
+// En wat er in het Engels achter een streepje staat: "salt - only if needed", "butter – cubed and softened".
+const PRODUCT_TAIL_EN =
+  /\s+[-–—]\s*(?:$|(?:as required|only if|cubed|chopped|sliced|softened|woody|pinch|picked).*$)|\s+(?:finely|roughly) chopped$|\s+cut in half$/;
+
 // Naam van een product of ingrediënt om op te zoeken, zodat "Bloem 500 gm", "bloem gezeefd 300gm" en "250 gram
 // bloem" allemaal "bloem" worden: kleine letters, zonder tekst tussen haakjes of na een komma, zonder "naar
 // smaak", zonder maten ("3 mm"), zonder alles vanaf een getal ("peren 12 stuks", "gelatine per 100 gram") en zonder
@@ -902,6 +912,8 @@ function computeProductKey(text) {
     .replace(/\s+/g, ' ')
     .trim()
     .replace(PRODUCT_EMPTY_AMOUNT, '')
+    .replace(PRODUCT_LEAD_EN, '')
+    .replace(PRODUCT_TAIL_EN, '')
     .replace(/^of\s+/, '')
     .replace(/\s*[=:]+$/, '')
     .trim();
@@ -909,7 +921,11 @@ function computeProductKey(text) {
   const cut = words.findIndex(
     (w, i) => i > 0 && /^[\d½⅓⅔¼¾⅛⅜⅝⅞]/.test(w) && !/^(type|tipo|nr\.?|no\.?|nummer)$/.test(words[i - 1])
   );
-  if (cut > 0) s = words.slice(0, cut).join(' ');
+  if (cut > 0)
+    s = words
+      .slice(0, cut)
+      .join(' ')
+      .replace(/\s+[-–—]$/, '');
   // "butter = 10 grams of moisture" wordt pas na het afknippen "butter =": ook dan het "=" weg, zodat de sleutel
   // van een regel en die van een opgeslagen schrijfwijze altijd gelijk zijn.
   for (let i = 0; i < 3; i++) {
