@@ -44,7 +44,7 @@
   "date": "2026-12-27"
  },
  "https://savour.page/recepten-laten-inladen": {
-  "hash": "f83bcdada26b0538",
+  "hash": "01f01477fc63521e",
   "date": "2026-12-27"
  },
  "https://savour.page/voor-koks": {
@@ -144,7 +144,7 @@
   "date": "2026-12-22"
  },
  "https://savour.page/veelgestelde-vragen": {
-  "hash": "1a2a31b384bee0d0",
+  "hash": "c8b5affc7ea463c8",
   "date": "2026-12-27"
  },
  "https://savour.page/contact": {
@@ -184,7 +184,7 @@
   "date": "2026-12-27"
  },
  "https://savour.page/en/recipe-import-service": {
-  "hash": "3c085a5e67d26f20",
+  "hash": "1fa21b4858e407dd",
   "date": "2026-12-27"
  },
  "https://savour.page/en/for-chefs": {
@@ -284,7 +284,7 @@
   "date": "2026-12-22"
  },
  "https://savour.page/en/faq": {
-  "hash": "220e4157e8214053",
+  "hash": "661edfb85effb759",
   "date": "2026-12-27"
  },
  "https://savour.page/en/contact": {
@@ -324,7 +324,7 @@
   "date": "2026-12-27"
  },
  "https://savour.page/de/rezepte-einpflegen-lassen": {
-  "hash": "21ae5dd0a65964f9",
+  "hash": "13865b56bf9ee5f3",
   "date": "2026-12-27"
  },
  "https://savour.page/de/fuer-koeche": {
@@ -424,7 +424,7 @@
   "date": "2026-12-22"
  },
  "https://savour.page/de/faq": {
-  "hash": "f1405c9f4b865c6f",
+  "hash": "78a931b4c4c0f298",
   "date": "2026-12-27"
  },
  "https://savour.page/de/kontakt": {
@@ -464,7 +464,7 @@
   "date": "2026-12-27"
  },
  "https://savour.page/es/servicio-de-carga-de-recetas": {
-  "hash": "6ed54ddc574eb446",
+  "hash": "c6398733f036d7a2",
   "date": "2026-12-27"
  },
  "https://savour.page/es/para-cocineros": {
@@ -564,7 +564,7 @@
   "date": "2026-12-22"
  },
  "https://savour.page/es/preguntas-frecuentes": {
-  "hash": "d75995f67d2bb60e",
+  "hash": "fc6803657a669335",
   "date": "2026-12-27"
  },
  "https://savour.page/es/contacto": {
@@ -604,7 +604,7 @@
   "date": "2026-12-27"
  },
  "https://savour.page/fr/service-importation-recettes": {
-  "hash": "48978c4493b8e732",
+  "hash": "f661e3818783071e",
   "date": "2026-12-27"
  },
  "https://savour.page/fr/pour-cuisiniers": {
@@ -704,7 +704,7 @@
   "date": "2026-12-22"
  },
  "https://savour.page/fr/questions-frequentes": {
-  "hash": "97619c9e70ddb960",
+  "hash": "e91108a27680a162",
   "date": "2026-12-27"
  },
  "https://savour.page/fr/contact": {
@@ -824,8 +824,8 @@
   "date": "2026-12-21"
  },
  "https://savour.page/handleiding-problemen-met-inloggen": {
-  "hash": "adfacaff36c1ca97",
-  "date": "2026-12-21"
+  "hash": "63d12eb7e6bca0d7",
+  "date": "2026-12-27"
  },
  "https://savour.page/en/guide-getting-started": {
   "hash": "ccf3fb90efd6cc53",
@@ -840,8 +840,8 @@
   "date": "2026-11-22"
  },
  "https://savour.page/en/guide-login-problems": {
-  "hash": "fa4ddeeeeb2895b3",
-  "date": "2026-12-08"
+  "hash": "fe164423de429bd0",
+  "date": "2026-12-27"
  },
  "https://savour.page/blog/kerntemperaturen-vlees-vis-schaaldieren": {
   "hash": "811a8dae176e8a00",
@@ -928,8 +928,8 @@
   "date": "2026-11-22"
  },
  "https://savour.page/de/handbuch-probleme-beim-anmelden": {
-  "hash": "a6e22121d873b6ae",
-  "date": "2026-12-08"
+  "hash": "c36b334e71dee785",
+  "date": "2026-12-27"
  },
  "https://savour.page/de/versionshinweise": {
   "hash": "870f167adf14ac4a",
@@ -980,8 +980,8 @@
   "date": "2026-11-22"
  },
  "https://savour.page/es/manual-problemas-para-iniciar-sesion": {
-  "hash": "56a0693089a2d057",
-  "date": "2026-12-08"
+  "hash": "d6934238bf167436",
+  "date": "2026-12-27"
  },
  "https://savour.page/es/notas-de-version": {
   "hash": "7727c05b98679016",
@@ -1032,8 +1032,8 @@
   "date": "2026-11-22"
  },
  "https://savour.page/fr/manuel-problemes-de-connexion": {
-  "hash": "1854b2b74f879c90",
-  "date": "2026-12-08"
+  "hash": "e6820dacde2eec08",
+  "date": "2026-12-27"
  },
  "https://savour.page/fr/notes-de-version": {
   "hash": "d12eb9225b76cb0c",
@@ -1756,7 +1756,7 @@
   "date": "2026-12-27"
  },
  "https://savour.page/blog/hoeveel-weegt-een-ei-zonder-schaal": {
-  "hash": "f70a349704a30d2e",
+  "hash": "67027ed412bf3988",
   "date": "2026-12-27"
  },
  "https://savour.page/en/food-cost": {
@@ -1772,7 +1772,7 @@
   "date": "2026-12-27"
  },
  "https://savour.page/en/blog/how-much-does-an-egg-weigh-without-shell": {
-  "hash": "b8408cf1f675b3d2",
+  "hash": "5f712d3008ebbb97",
   "date": "2026-12-27"
  },
  "https://savour.page/de/wareneinsatz": {
@@ -1788,7 +1788,7 @@
   "date": "2026-12-27"
  },
  "https://savour.page/de/blog/wie-viel-wiegt-ein-ei-ohne-schale": {
-  "hash": "27b2d699a7e67503",
+  "hash": "bb0cef5e81d0615a",
   "date": "2026-12-27"
  },
  "https://savour.page/es/escandallo": {
@@ -1804,7 +1804,7 @@
   "date": "2026-12-27"
  },
  "https://savour.page/es/blog/cuanto-pesa-un-huevo-sin-cascara": {
-  "hash": "740e7c6914068d3d",
+  "hash": "9afd0f9afd01620c",
   "date": "2026-12-27"
  },
  "https://savour.page/fr/food-cost": {
@@ -1820,7 +1820,7 @@
   "date": "2026-12-27"
  },
  "https://savour.page/fr/blog/combien-pese-un-oeuf-sans-coquille": {
-  "hash": "c065accdf0d80b90",
+  "hash": "48cb468f433b4ee5",
   "date": "2026-12-27"
  }
 }

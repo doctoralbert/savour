@@ -670,6 +670,8 @@ for (const [slug, langs] of Object.entries(BLOG_RICH)) {
     if (r.add) t.sections.push(...r.add);
   }
 }
+// Linkcodes (@post:, @feature:) in de gewone tekst van een artikel, ook zonder uitgebreide opmaak.
+for (const p of POSTS) for (const lang of LANGS) if (p[lang]) p[lang].sections = richMap(p[lang].sections, lang);
 // Verwijzing naar het gratis gereedschap (tools/site-gereedschap.mjs), onder de eerste sectie van het artikel.
 for (const [id, tool] of Object.entries(POST_TOOL)) {
   const p = POSTS.find(q => q.id === id);
@@ -1286,7 +1288,7 @@ function serviceBlock(lang) {
         `<button type="button" class="svc-price${i === featured ? ' is-featured' : ''}" data-svc-open="${i}"><span>${esc(t)}</span><strong${i === all.length - 1 ? ' class="small"' : ''}>${esc(p)}</strong><em>${esc(s.choose)} →</em></button>`
     )
     .join('')}</div><p class="site-note">${esc(s.example)}</p>
-<div class="site-faq svc-faq">${s.faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
+<div class="site-faq svc-faq">${s.faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${proseText(a)}</p></details>`).join('')}</div>
 ${serviceDialog(lang)}`;
 }
 // Aanleverpagina (alleen via een persoonlijke link). js/site.js toont per stand van zaken één deel:
@@ -2006,7 +2008,7 @@ const pageTop = (crumbHtml, h1, lead, photo, wide = false) => {
   const style = p
     ? ` style="--page-photo:url('${photoFile(photo)}');--page-photo-pos:${p[1]}${p[2] ? `;--page-photo-size:${p[2]};--page-photo-pos-wide:${p[3]}` : ''}"`
     : '';
-  return `<section class="site-page-head${p ? ' has-photo' : ''}"${style}><div class="site-wrap${wide ? '' : ' site-narrow'}">${crumbHtml}<h1>${esc(h1)}</h1>${lead ? `<p class="site-lead">${esc(lead)}</p>` : ''}</div>${p ? PHOTO_MARK : ''}</section>`;
+  return `<section class="site-page-head${p ? ' has-photo' : ''}"${style}><div class="site-wrap${wide ? '' : ' site-narrow'}">${crumbHtml}<h1>${esc(h1)}</h1>${lead ? `<p class="site-lead">${proseText(lead)}</p>` : ''}</div>${p ? PHOTO_MARK : ''}</section>`;
 };
 // Twee staande foto's naast elkaar midden in de tekst (Voor wie-pagina's).
 const photoDuo = (lang, a, b) =>
@@ -2433,7 +2435,7 @@ for (const lang of LANGS) {
         .filter(([q]) => !body.includes(`<h2>${esc(q)}</h2>`))
         .map(
           ([q, a]) => `<h2>${esc(q)}</h2>
-<p>${esc(a)}</p>`
+<p>${proseText(a)}</p>`
         )
         .join('');
     const schema = [];
@@ -2547,7 +2549,10 @@ for (const lang of LANGS) {
     for (const [n, ch] of GUIDE_CHAPTERS.entries()) {
       const first = ch.pages[0][lang];
       const name = chapterName(ch);
-      const intro = ch.own ? first.lead : ch.group[lang].intro;
+      const intro = (ch.own ? first.lead : ch.group[lang].intro).replace(
+        /\]\((\/[^)]*)\)/g,
+        (_, to) => `](${localPath(to, lang)})`
+      );
       const prev = GUIDE_CHAPTERS[n - 1];
       const next = GUIDE_CHAPTERS[n + 1];
       // Wat voor elke app gelijk is (importeren, categorie), staat één keer vóór de apps.
