@@ -128,9 +128,8 @@
   });
 
   // ---- Vraag na de rondleiding ----
-  // Komt één keer per bezoek vanzelf, een paar tellen na het eindscherm; daarna via "Neem contact op".
+  // Komt één keer per bezoek vanzelf, meteen bij het eindscherm; daarna via "Neem contact op".
   const vraag = $('vraag');
-  let vraagTimer = 0;
   $('contactknop').onclick = e => {
     if (!vraag.showModal) return; // oude browser: gewoon naar de contactpagina
     e.preventDefault();
@@ -231,7 +230,6 @@
   }
 
   function openVraag() {
-    clearTimeout(vraagTimer);
     if (vraag.open) return;
     try {
       sessionStorage.setItem('savour_rl_vraag', '1');
@@ -242,14 +240,14 @@
     vraag.showModal();
   }
 
-  function vraagStraks() {
+  function vraagEenKeer() {
     let geweest = false;
     try {
       geweest = !!sessionStorage.getItem('savour_rl_vraag');
     } catch (_) {
       // Geen opslag: gewoon tonen.
     }
-    if (!geweest && vraag.showModal) vraagTimer = setTimeout(openVraag, 3000);
+    if (!geweest && vraag.showModal) openVraag();
   }
 
   async function verstuurVraag(e) {
@@ -297,7 +295,6 @@
   }
 
   function blad(naam) {
-    clearTimeout(vraagTimer);
     for (const id of ['start', 'speler', 'einde']) $(id).hidden = id !== naam;
     if (naam === 'speler') return;
     beurt++;
@@ -307,7 +304,7 @@
     if (naam === 'einde') {
       tel('einde');
       $('einde').querySelector('h1').focus();
-      vraagStraks();
+      vraagEenKeer();
     }
   }
 

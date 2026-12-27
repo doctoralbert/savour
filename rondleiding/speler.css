@@ -545,6 +545,10 @@ button {
     0 0 0 1px var(--lijn),
     0 40px 90px rgba(0, 0, 0, 0.75);
 }
+.rl-vraag[open],
+.rl-vraag::backdrop {
+  animation: rl-in 0.26s ease-out;
+}
 .rl-vraag::backdrop {
   background: rgba(3, 6, 7, 0.72);
   backdrop-filter: blur(6px);
