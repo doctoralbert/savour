@@ -1717,7 +1717,7 @@ export const GROEP2 = {
       faq: [
         [
           '¿Sirve Savour como plataforma de recetas para empresas?',
-          'Sí. Con Savour Business, 5, 10 o 25 personas trabajan con Pro en las mismas recetas. Si necesitas algo especial, lo pensamos contigo.'
+          'Sí. Con Savour Empresa, 5, 10 o 25 personas trabajan con Pro en las mismas recetas. Si necesitas algo especial, lo pensamos contigo.'
         ],
         [
           '¿Puedo desactivar un enlace compartido?',
