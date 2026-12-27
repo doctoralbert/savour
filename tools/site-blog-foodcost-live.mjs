@@ -1,5 +1,5 @@
 // Blog: foodcost in Savour is live, en waarom je niet eerst prijzen hoeft in te vullen (2026-12-21), vijf talen.
-// Alles klopt met tools/site-foodcost-functie.mjs: Savour Pro, richtprijzen voor ruim 600 producten (642 op
+// Alles klopt met tools/site-foodcost-functie.mjs: Savour Pro, richtprijzen voor ruim 1.000 producten (642 op
 // 21-12-2026, tools/richtprijzen.mjs), ≈ bij een richtprijs, eigen prijzen gaan voor zodra het product gekoppeld is,
 // korting per leverancier, pakbon of factuur inlezen, een oudere bon verdringt nooit een nieuwere prijs.
 // Rekensom korting: € 18,90 × 0,96 = € 18,14 (afgerond). Nooit een leverancier noemen.
@@ -14,11 +14,11 @@ export const FOODCOST_LIVE_POST = {
   nl: {
     slug: 'blog/foodcost-zonder-prijzen-invullen',
     title: 'Foodcost zonder eerst prijzen in te vullen: zo werkt het in Savour',
-    desc: 'Foodcost staat in Savour. Je ziet meteen wat een recept kost, ook zonder eigen prijslijst: Savour kent de prijs van ruim 600 producten. Je eigen prijzen en leverancierskorting gaan voor. Savour Pro.',
+    desc: 'Foodcost staat in Savour. Je ziet meteen wat een recept kost, ook zonder eigen prijslijst: Savour kent de prijs van ruim 1.000 producten. Je eigen prijzen en leverancierskorting gaan voor. Savour Pro.',
     h1: 'Foodcost zonder eerst prijzen in te vullen',
     lead: 'De meeste koks beginnen nooit aan foodcost, omdat je eerst honderden prijzen moet intikken. Daarom werkt het in Savour andersom: je ziet meteen een kostprijs, en maakt hem daarna precies.',
     brief: [
-      'Savour kent een richtprijs voor ruim 600 producten. Je ziet dus direct wat een recept kost.',
+      'Savour kent een richtprijs voor ruim 1.000 producten. Je ziet dus direct wat een recept kost.',
       'Je eigen prijzen gaan voor, en een korting bij je leverancier telt meteen mee.',
       'Foodcost en Menu’s horen bij Savour Pro. Nieuwe accounts krijgen 7 dagen Pro gratis.'
     ],
@@ -29,7 +29,7 @@ export const FOODCOST_LIVE_POST = {
       ],
       [
         'Wij doen het andersom',
-        'Savour heeft voor ruim 600 producten uit de professionele keuken een richtprijs: een afgeronde horecaprijs zonder btw, per kilo, liter of stuk. Open een recept en je ziet meteen wat het kost. Een richtprijs herken je aan het teken ≈, zodat je altijd weet waar je naar kijkt. Staat er een product in je recept waar Savour nog geen prijs van kent? Dan vullen wij die aan.',
+        'Savour heeft voor ruim 1.000 producten uit de professionele keuken een richtprijs: een afgeronde horecaprijs zonder btw, per kilo, liter of stuk. Open een recept en je ziet meteen wat het kost. Een richtprijs herken je aan het teken ≈, zodat je altijd weet waar je naar kijkt. Staat er een product in je recept waar Savour nog geen prijs van kent? Dan vullen wij die aan.',
         {
           tip: [
             'Ook wat je nooit weegt',
@@ -95,11 +95,11 @@ export const FOODCOST_LIVE_POST = {
   en: {
     slug: KEY,
     title: 'Food cost without entering prices first: how it works in Savour',
-    desc: 'Food cost is in Savour. You see straight away what a recipe costs, even without your own price list: Savour knows the price of over 600 products. Your own prices and supplier discount come first. Savour Pro.',
+    desc: 'Food cost is in Savour. You see straight away what a recipe costs, even without your own price list: Savour knows the price of over 1,000 products. Your own prices and supplier discount come first. Savour Pro.',
     h1: 'Food cost without entering prices first',
     lead: 'Most chefs never start on food cost, because you first have to type in hundreds of prices. That is why Savour works the other way round: you see a cost straight away, and make it exact afterwards.',
     brief: [
-      'Savour knows a guide price for over 600 products, so you see straight away what a recipe costs.',
+      'Savour knows a guide price for over 1,000 products, so you see straight away what a recipe costs.',
       'Your own prices come first, and a supplier discount counts straight away.',
       'Food cost and Menus are part of Savour Pro. New accounts get 7 days of Pro for free.'
     ],
@@ -110,7 +110,7 @@ export const FOODCOST_LIVE_POST = {
       ],
       [
         'We do it the other way round',
-        'Savour has a guide price for over 600 products used in professional kitchens: a rounded trade price excluding VAT, per kilo, litre or piece. Open a recipe and you see straight away what it costs. You recognise a guide price by the ≈ sign, so you always know what you are looking at. Is there a product in your recipe Savour has no price for yet? We add it.',
+        'Savour has a guide price for over 1,000 products used in professional kitchens: a rounded trade price excluding VAT, per kilo, litre or piece. Open a recipe and you see straight away what it costs. You recognise a guide price by the ≈ sign, so you always know what you are looking at. Is there a product in your recipe Savour has no price for yet? We add it.',
         {
           tip: [
             'Even what you never weigh',
@@ -179,11 +179,11 @@ export const FOODCOST_LIVE_POST_DE = {
   [KEY]: {
     slug: 'de/blog/wareneinsatz-ohne-preise-eintragen',
     title: 'Wareneinsatz, ohne erst Preise einzutragen: so geht es in Savour',
-    desc: 'Der Wareneinsatz ist in Savour. Du siehst sofort, was ein Rezept kostet, auch ohne eigene Preisliste: Savour kennt den Preis von über 600 Produkten. Deine eigenen Preise und dein Lieferantenrabatt gehen vor. Savour Pro.',
+    desc: 'Der Wareneinsatz ist in Savour. Du siehst sofort, was ein Rezept kostet, auch ohne eigene Preisliste: Savour kennt den Preis von über 1.000 Produkten. Deine eigenen Preise und dein Lieferantenrabatt gehen vor. Savour Pro.',
     h1: 'Wareneinsatz, ohne erst Preise einzutragen',
     lead: 'Die meisten Köche fangen nie mit der Kalkulation an, weil man erst Hunderte Preise eintippen muss. Deshalb geht Savour den umgekehrten Weg: Du siehst sofort einen Preis und machst ihn danach genau.',
     brief: [
-      'Savour kennt einen Richtpreis für über 600 Produkte. Du siehst also sofort, was ein Rezept kostet.',
+      'Savour kennt einen Richtpreis für über 1.000 Produkte. Du siehst also sofort, was ein Rezept kostet.',
       'Deine eigenen Preise gehen vor, und ein Lieferantenrabatt zählt sofort mit.',
       'Wareneinsatz und Menüs gehören zu Savour Pro. Neue Konten bekommen 7 Tage Pro gratis.'
     ],
@@ -194,7 +194,7 @@ export const FOODCOST_LIVE_POST_DE = {
       ],
       [
         'Wir machen es umgekehrt',
-        'Savour hat für über 600 Produkte aus der Profiküche einen Richtpreis: einen gerundeten Gastro-Preis ohne MwSt., pro Kilo, Liter oder Stück. Öffne ein Rezept und du siehst sofort, was es kostet. Einen Richtpreis erkennst du am Zeichen ≈, damit du immer weißt, was du siehst. Steht in deinem Rezept ein Produkt, für das Savour noch keinen Preis kennt? Dann ergänzen wir ihn.',
+        'Savour hat für über 1.000 Produkte aus der Profiküche einen Richtpreis: einen gerundeten Gastro-Preis ohne MwSt., pro Kilo, Liter oder Stück. Öffne ein Rezept und du siehst sofort, was es kostet. Einen Richtpreis erkennst du am Zeichen ≈, damit du immer weißt, was du siehst. Steht in deinem Rezept ein Produkt, für das Savour noch keinen Preis kennt? Dann ergänzen wir ihn.',
         {
           tip: [
             'Auch was du nie wiegst',
@@ -263,11 +263,11 @@ export const FOODCOST_LIVE_POST_ES = {
   [KEY]: {
     slug: 'es/blog/escandallo-sin-meter-precios',
     title: 'Escandallo sin meter precios primero: así funciona en Savour',
-    desc: 'El escandallo ya está en Savour. Ves al momento lo que cuesta una receta, también sin tu propia lista de precios: Savour conoce el precio de más de 600 productos. Tus precios y el descuento de tu proveedor van primero. Savour Pro.',
+    desc: 'El escandallo ya está en Savour. Ves al momento lo que cuesta una receta, también sin tu propia lista de precios: Savour conoce el precio de más de 1.000 productos. Tus precios y el descuento de tu proveedor van primero. Savour Pro.',
     h1: 'Escandallo sin meter precios primero',
     lead: 'La mayoría de los cocineros nunca empieza con el escandallo, porque primero hay que teclear cientos de precios. Por eso Savour lo hace al revés: ves un coste al momento y luego lo afinas.',
     brief: [
-      'Savour conoce un precio orientativo de más de 600 productos, así que ves al momento lo que cuesta una receta.',
+      'Savour conoce un precio orientativo de más de 1.000 productos, así que ves al momento lo que cuesta una receta.',
       'Tus propios precios van primero, y el descuento de tu proveedor cuenta al momento.',
       'El escandallo y las cartas forman parte de Savour Pro. Las cuentas nuevas tienen 7 días de Pro gratis.'
     ],
@@ -278,7 +278,7 @@ export const FOODCOST_LIVE_POST_ES = {
       ],
       [
         'Nosotros lo hacemos al revés',
-        'Savour tiene un precio orientativo para más de 600 productos de la cocina profesional: un precio de hostelería redondeado sin IVA, por kilo, litro o unidad. Abre una receta y ves al momento lo que cuesta. Un precio orientativo se reconoce por el signo ≈, para que siempre sepas lo que estás viendo. ¿Hay un producto en tu receta del que Savour aún no tiene precio? Lo añadimos nosotros.',
+        'Savour tiene un precio orientativo para más de 1.000 productos de la cocina profesional: un precio de hostelería redondeado sin IVA, por kilo, litro o unidad. Abre una receta y ves al momento lo que cuesta. Un precio orientativo se reconoce por el signo ≈, para que siempre sepas lo que estás viendo. ¿Hay un producto en tu receta del que Savour aún no tiene precio? Lo añadimos nosotros.',
         {
           tip: [
             'También lo que nunca pesas',
@@ -347,11 +347,11 @@ export const FOODCOST_LIVE_POST_FR = {
   [KEY]: {
     slug: 'fr/blog/food-cost-sans-saisir-de-prix',
     title: 'Le food cost sans saisir de prix d’abord : comment ça marche dans Savour',
-    desc: 'Le food cost est dans Savour. Tu vois tout de suite ce que coûte une recette, même sans ta propre liste de prix : Savour connaît le prix de plus de 600 produits. Tes prix et la remise de ton fournisseur passent en premier. Savour Pro.',
+    desc: 'Le food cost est dans Savour. Tu vois tout de suite ce que coûte une recette, même sans ta propre liste de prix : Savour connaît le prix de plus de 1 000 produits. Tes prix et la remise de ton fournisseur passent en premier. Savour Pro.',
     h1: 'Le food cost sans saisir de prix d’abord',
     lead: 'La plupart des chefs ne commencent jamais le food cost, parce qu’il faut d’abord saisir des centaines de prix. C’est pourquoi Savour fait l’inverse : tu vois un coût tout de suite, puis tu l’affines.',
     brief: [
-      'Savour connaît un prix indicatif pour plus de 600 produits : tu vois tout de suite ce que coûte une recette.',
+      'Savour connaît un prix indicatif pour plus de 1 000 produits : tu vois tout de suite ce que coûte une recette.',
       'Tes propres prix passent en premier, et la remise de ton fournisseur compte tout de suite.',
       'Le food cost et les cartes font partie de Savour Pro. Les nouveaux comptes ont 7 jours de Pro offerts.'
     ],
@@ -362,7 +362,7 @@ export const FOODCOST_LIVE_POST_FR = {
       ],
       [
         'Nous faisons l’inverse',
-        'Savour a un prix indicatif pour plus de 600 produits de la cuisine professionnelle : un prix CHR arrondi hors TVA, au kilo, au litre ou à la pièce. Ouvre une recette et tu vois tout de suite ce qu’elle coûte. Le signe ≈ indique un prix indicatif, pour que tu saches toujours ce que tu regardes. Un produit de ta recette n’a pas encore de prix dans Savour ? Nous l’ajoutons.',
+        'Savour a un prix indicatif pour plus de 1 000 produits de la cuisine professionnelle : un prix CHR arrondi hors TVA, au kilo, au litre ou à la pièce. Ouvre une recette et tu vois tout de suite ce qu’elle coûte. Le signe ≈ indique un prix indicatif, pour que tu saches toujours ce que tu regardes. Un produit de ta recette n’a pas encore de prix dans Savour ? Nous l’ajoutons.',
         {
           tip: [
             'Même ce que tu ne pèses jamais',

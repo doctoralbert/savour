@@ -2035,6 +2035,9 @@ html.site-light .site .post-card:hover {
 .site-table td:nth-child(2) {
   white-space: nowrap;
 }
+.site-table-wrap + p:not(.site-table-note) {
+  margin-top: 18px;
+}
 .site-table-note {
   font-size: 14px;
   color: var(--muted, #6b6f69);
@@ -2064,6 +2067,10 @@ html.site-light .site .post-card:hover {
   }
   .site-table tbody th {
     padding-bottom: 6px;
+  }
+  /* Lege cellen (totaalregel) niet als los kopje tonen. */
+  .site-table td:empty {
+    display: none;
   }
   .site-table td::before {
     content: attr(data-label);

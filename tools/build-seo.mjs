@@ -44,6 +44,7 @@ import { FR } from './site-pages-fr.mjs';
 import { EXTRA_FR, APP_PAGE_FR, DELIVER_FR, DELIVER_FLOW_FR, SERVICE_FR, KLADJE_FR } from './site-fr-extra.mjs';
 import { stringsFr, patternsFr } from './vertalingen-fr.mjs';
 import { VERDIEPING } from './site-verdieping.mjs';
+import { GROEP1 } from './site-verdieping-groep1.mjs';
 import { VERDIEPING_TALEN } from './site-verdieping-talen.mjs';
 import { BLOG_RICH } from './site-blog-rich.mjs';
 import { BLOG_NU } from './site-blog-nu.mjs';
@@ -606,6 +607,22 @@ const richLink = (s, lang) =>
         )[lang].slug
       )
     )
+    .replace(/@audience:(\w+)/g, (_, id) =>
+      href(
+        richNeed(
+          AUDIENCES.find(a => a.id === id),
+          id
+        )[lang].slug
+      )
+    )
+    .replace(/@tool:(\w+)/g, (_, id) =>
+      href(
+        richNeed(
+          TOOLS.find(x => x.id === id),
+          id
+        )[lang].slug
+      )
+    )
     .replace(/@service\b/g, () => href(SERVICE[lang].feature.slug))
     .replace(/@list\b/g, () => href(LIST_SLUGS[lang]))
     .replace(/@demo\b/g, () => `${lang === 'nl' ? '/' : '/' + lang}?demo=1`);
@@ -617,6 +634,22 @@ const richMap = (x, lang) =>
       : x && typeof x === 'object'
         ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, richMap(v, lang)]))
         : x;
+// Uitgebreide functiepagina's (tools/site-verdieping-groep1.mjs): secties, vragen, titel en beschrijving. Bij pagina's
+// die met "Savour Pro" eindigen komen de secties daarvoor.
+for (const [id, langs] of Object.entries(GROEP1)) {
+  const f = richNeed(
+    FEATURES.find(x => x.id === id),
+    `functiepagina ${id}`
+  );
+  for (const lang of LANGS) {
+    const { kop, sections, faq } = richMap(richNeed(langs[lang], `${id} ${lang}`), lang);
+    const t = f[lang];
+    Object.assign(t, kop);
+    const end = t.sections.at(-1)[0] === 'Savour Pro' ? t.sections.length - 1 : t.sections.length;
+    t.sections.splice(end, 0, ...sections);
+    richNeed(FEATURE_RICH[id]?.[lang]?.faq, `vragen ${id} ${lang}`).push(...faq);
+  }
+}
 for (const [slug, langs] of Object.entries(BLOG_RICH)) {
   if (GONE_POSTS[slug]) continue;
   const p = richNeed(
@@ -1124,7 +1157,9 @@ const AUDIENCE_FEATURES = {
 // "Uit het blog" met deze artikelen (post-id's), onder een artikel de pagina's die ernaar verwijzen.
 const PAGE_POSTS = {
   digitise: ['import', 'notes', 'overzetten', 'messy', 'trust', 'ai-horeca'],
-  organise: ['folders', 'structure', 'messy', 'standard', 'rezepturblatt'],
+  foodcost: ['foodcost', 'verkoopprijs', 'foodcost-live', 'kosten', 'gewichten', 'standard'],
+  menus: ['verkoopprijs', 'foodcost', 'mep', 'allergenregels', 'standard'],
+  organise: ['structure', 'folders', 'messy', 'standard', 'rezepturblatt', 'choose'],
   share: ['sharing', 'team', 'sharedfolders', 'onboarding'],
   scale: ['scaling', 'rezepturblatt', 'standard', 'kosten', 'kerntemperaturen'],
   print: ['logo', 'rezepturblatt', 'messy'],
@@ -1135,7 +1170,7 @@ const PAGE_POSTS = {
   patisserie: ['patisserie', 'allergenen', 'verkoopprijs', 'rezepturblatt'],
   catering: ['catering', 'mep', 'allergenregels', 'verkoopprijs'],
   ijs: ['ijs', 'patisserie', 'scaling', 'allergenregels', 'verkoopprijs', 'team'],
-  cloud: ['database', 'offline'],
+  cloud: ['database', 'offline', 'choose', 'vergelijking', 'rezepturblatt'],
   inladen: ['overzetten', 'import'],
   roadmap: ['community', 'ai-horeca', 'foodcost', 'roadmap', 'allergenen'],
   chefs: ['verkoopprijs', 'rezepturblatt', 'kerntemperaturen', 'sous-vide', 'allergenregels', 'choose', 'vergelijking'],
@@ -2025,24 +2060,26 @@ const postBlock = x => {
   return null;
 };
 const sectionExtra = x =>
-  !x || typeof x !== 'object'
-    ? ''
-    : !Array.isArray(x) && postBlock(x) != null
-      ? postBlock(x)
-      : Array.isArray(x)
-        ? `<ul>${x.map(li => `<li>${proseText(li)}</li>`).join('')}</ul>`
-        : `<div class="site-table-wrap"><table class="site-table"><thead><tr>${x.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${x.rows
-            .map(
-              r =>
-                `<tr>${r
-                  .map((c, i) =>
-                    i
-                      ? `<td data-label="${esc(x.head[i] || '')}">${proseText(c)}</td>`
-                      : `<th scope="row">${proseText(c)}</th>`
-                  )
-                  .join('')}</tr>`
-            )
-            .join('')}</tbody></table></div>${x.note ? `<p class="site-table-note">${proseText(x.note)}</p>` : ''}`;
+  typeof x === 'string'
+    ? `<p>${proseText(x)}</p>`
+    : !x || typeof x !== 'object'
+      ? ''
+      : !Array.isArray(x) && postBlock(x) != null
+        ? postBlock(x)
+        : Array.isArray(x)
+          ? `<ul>${x.map(li => `<li>${proseText(li)}</li>`).join('')}</ul>`
+          : `<div class="site-table-wrap"><table class="site-table"><thead><tr>${x.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${x.rows
+              .map(
+                r =>
+                  `<tr>${r
+                    .map((c, i) =>
+                      i
+                        ? `<td data-label="${esc(x.head[i] || '')}">${/\]\(|\*\*/.test(c) ? `<span>${proseText(c)}</span>` : proseText(c)}</td>`
+                        : `<th scope="row">${proseText(c)}</th>`
+                    )
+                    .join('')}</tr>`
+              )
+              .join('')}</tbody></table></div>${x.note ? `<p class="site-table-note">${proseText(x.note)}</p>` : ''}`;
 const sectionsHtml = sections =>
   sections
     .map(
@@ -2142,7 +2179,7 @@ for (const lang of LANGS) {
   }
   // Rezepturverwaltung (tools/site-rezeptur.mjs): alleen in het Duits, met schermen en vragen (ook als FAQPage).
   if (REZEPTUR_PAGE[lang]) {
-    const t = REZEPTUR_PAGE[lang];
+    const t = richMap(REZEPTUR_PAGE[lang], lang);
     page({
       lang,
       slugs: { [lang]: t.slug },
@@ -2810,7 +2847,8 @@ maakRondleiding();
       const rel = `${dir}${f}`;
       const st = fs.statSync(new URL(rel, ROOT));
       if (st.isDirectory()) walk(rel + '/');
-      else if (/\.(css|js)$/.test(f) || (dir.startsWith("rondleiding/") && f.endsWith(".json"))) hash.update(rel).update(fs.readFileSync(new URL(rel, ROOT)));
+      else if (/\.(css|js)$/.test(f) || (dir.startsWith('rondleiding/') && f.endsWith('.json')))
+        hash.update(rel).update(fs.readFileSync(new URL(rel, ROOT)));
     }
   };
   walk('css/');

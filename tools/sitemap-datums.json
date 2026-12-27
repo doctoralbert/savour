@@ -24,8 +24,8 @@
   "date": "2026-12-21"
  },
  "https://savour.page/recepten-organiseren": {
-  "hash": "b268cf29cfa14837",
-  "date": "2026-12-21"
+  "hash": "9a9ea1cf691c0e23",
+  "date": "2026-12-27"
  },
  "https://savour.page/recepten-delen": {
   "hash": "2a71f6092cdbb314",
@@ -40,8 +40,8 @@
   "date": "2026-12-21"
  },
  "https://savour.page/recepten-database": {
-  "hash": "8bf5f42fa73ff47b",
-  "date": "2026-12-22"
+  "hash": "141e5d637f5ad47c",
+  "date": "2026-12-27"
  },
  "https://savour.page/recepten-laten-inladen": {
   "hash": "28e2253f19cf6d3b",
@@ -60,8 +60,8 @@
   "date": "2026-12-22"
  },
  "https://savour.page/blog": {
-  "hash": "c139532e6f2a383d",
-  "date": "2026-12-21"
+  "hash": "b25a16474c05dbac",
+  "date": "2026-12-27"
  },
  "https://savour.page/blog/receptenmap-laten-overzetten": {
   "hash": "0ff89377496c32c5",
@@ -164,8 +164,8 @@
   "date": "2026-11-22"
  },
  "https://savour.page/en/organise-recipes": {
-  "hash": "288117738ef51b3f",
-  "date": "2026-12-21"
+  "hash": "0f535a67bd1fecb7",
+  "date": "2026-12-27"
  },
  "https://savour.page/en/share-recipes": {
   "hash": "63b6cd71535a8d4f",
@@ -180,8 +180,8 @@
   "date": "2026-11-22"
  },
  "https://savour.page/en/recipe-database": {
-  "hash": "a33b8008e5686984",
-  "date": "2026-12-22"
+  "hash": "eb54d9e4ee96a5d6",
+  "date": "2026-12-27"
  },
  "https://savour.page/en/recipe-import-service": {
   "hash": "1cc392a094ebb96f",
@@ -200,8 +200,8 @@
   "date": "2026-12-22"
  },
  "https://savour.page/en/blog": {
-  "hash": "f5e203f0a3232ce7",
-  "date": "2026-12-21"
+  "hash": "1e1e392f563afadc",
+  "date": "2026-12-27"
  },
  "https://savour.page/en/blog/have-your-recipe-folder-moved-over": {
   "hash": "b33b75cd3eaaf9e6",
@@ -304,8 +304,8 @@
   "date": "2026-11-22"
  },
  "https://savour.page/de/rezepte-organisieren": {
-  "hash": "71f445b90104b6d0",
-  "date": "2026-12-21"
+  "hash": "87b3f13fc647b5b3",
+  "date": "2026-12-27"
  },
  "https://savour.page/de/rezepte-teilen": {
   "hash": "776a2f764bd14991",
@@ -320,8 +320,8 @@
   "date": "2026-11-22"
  },
  "https://savour.page/de/rezeptdatenbank": {
-  "hash": "fc8cdaf4ae1948df",
-  "date": "2026-12-22"
+  "hash": "b27afd487680ea3b",
+  "date": "2026-12-27"
  },
  "https://savour.page/de/rezepte-einpflegen-lassen": {
   "hash": "e1f68ea7684cccca",
@@ -340,8 +340,8 @@
   "date": "2026-12-22"
  },
  "https://savour.page/de/blog": {
-  "hash": "732e9d14db77679b",
-  "date": "2026-12-21"
+  "hash": "8eefbb84e239af4d",
+  "date": "2026-12-27"
  },
  "https://savour.page/de/blog/rezeptordner-uebertragen-lassen": {
   "hash": "cc5cb548c3fcdfe7",
@@ -444,8 +444,8 @@
   "date": "2026-11-22"
  },
  "https://savour.page/es/organizar-recetas": {
-  "hash": "955f9e205f9408c7",
-  "date": "2026-12-21"
+  "hash": "92b0119aa755616b",
+  "date": "2026-12-27"
  },
  "https://savour.page/es/compartir-recetas": {
   "hash": "2c6f3dc3ac9d7f2f",
@@ -460,8 +460,8 @@
   "date": "2026-11-22"
  },
  "https://savour.page/es/base-de-datos-de-recetas": {
-  "hash": "2c09a4d3b92ade34",
-  "date": "2026-12-22"
+  "hash": "e5caf692b8ca3295",
+  "date": "2026-12-27"
  },
  "https://savour.page/es/servicio-de-carga-de-recetas": {
   "hash": "a25100e596ad51e3",
@@ -480,8 +480,8 @@
   "date": "2026-12-22"
  },
  "https://savour.page/es/blog": {
-  "hash": "d3291e2d4dc09d9e",
-  "date": "2026-12-21"
+  "hash": "f00da9e29eaee414",
+  "date": "2026-12-27"
  },
  "https://savour.page/es/blog/traspasar-tu-recetario": {
   "hash": "ececb27a5631dd38",
@@ -584,8 +584,8 @@
   "date": "2026-11-22"
  },
  "https://savour.page/fr/organiser-recettes": {
-  "hash": "5116b1adbe62b66d",
-  "date": "2026-12-21"
+  "hash": "99f9fa9f8605fd51",
+  "date": "2026-12-27"
  },
  "https://savour.page/fr/partager-recettes": {
   "hash": "221159472139650f",
@@ -600,8 +600,8 @@
   "date": "2026-11-22"
  },
  "https://savour.page/fr/base-de-donnees-recettes": {
-  "hash": "80f447178a9dfabd",
-  "date": "2026-12-22"
+  "hash": "06a75422d44c101f",
+  "date": "2026-12-27"
  },
  "https://savour.page/fr/service-importation-recettes": {
   "hash": "604b4cecfea3822e",
@@ -620,8 +620,8 @@
   "date": "2026-12-22"
  },
  "https://savour.page/fr/blog": {
-  "hash": "d2bf00057b93ee94",
-  "date": "2026-12-21"
+  "hash": "b4681e5c1ecfd4e9",
+  "date": "2026-12-27"
  },
  "https://savour.page/fr/blog/transferer-son-classeur-de-recettes": {
   "hash": "7f0098fcc0ea8565",
@@ -1500,8 +1500,8 @@
   "date": "2026-12-21"
  },
  "https://savour.page/de/rezepturverwaltung": {
-  "hash": "edd4f4339cd85177",
-  "date": "2026-12-05"
+  "hash": "0e0567a426d37fab",
+  "date": "2026-12-27"
  },
  "https://savour.page/blog/allergenen-regels-horeca": {
   "hash": "54d1bb47bcd3701b",
@@ -1744,83 +1744,83 @@
   "date": "2026-12-16"
  },
  "https://savour.page/foodcost": {
-  "hash": "33cd6c1fa7450596",
-  "date": "2026-12-22"
+  "hash": "c5ffa1ba0145860f",
+  "date": "2026-12-27"
  },
  "https://savour.page/menu-maken": {
-  "hash": "3370dc455a425a78",
-  "date": "2026-12-21"
+  "hash": "6fbde6ad37242779",
+  "date": "2026-12-27"
  },
  "https://savour.page/blog/foodcost-zonder-prijzen-invullen": {
-  "hash": "13fbbd679c91d980",
-  "date": "2026-12-21"
+  "hash": "fa1cff3ca7229f59",
+  "date": "2026-12-27"
  },
  "https://savour.page/blog/hoeveel-weegt-een-ei-zonder-schaal": {
-  "hash": "1a8ab092998658de",
-  "date": "2026-12-21"
+  "hash": "f70a349704a30d2e",
+  "date": "2026-12-27"
  },
  "https://savour.page/en/food-cost": {
-  "hash": "a1b576be9acd7e68",
-  "date": "2026-12-21"
+  "hash": "677d29f5592340d4",
+  "date": "2026-12-27"
  },
  "https://savour.page/en/menus": {
-  "hash": "a5aea82ccf39ea46",
-  "date": "2026-12-21"
+  "hash": "38638987d7bdec82",
+  "date": "2026-12-27"
  },
  "https://savour.page/en/blog/food-cost-without-entering-prices": {
-  "hash": "28adb883ce7e9166",
-  "date": "2026-12-21"
+  "hash": "78d4a929eeb0968a",
+  "date": "2026-12-27"
  },
  "https://savour.page/en/blog/how-much-does-an-egg-weigh-without-shell": {
-  "hash": "5a7f0d1a8f139c34",
-  "date": "2026-12-21"
+  "hash": "b8408cf1f675b3d2",
+  "date": "2026-12-27"
  },
  "https://savour.page/de/wareneinsatz": {
-  "hash": "d01ad4b74c6f4b6f",
-  "date": "2026-12-21"
+  "hash": "89c29345fd89e297",
+  "date": "2026-12-27"
  },
  "https://savour.page/de/menues": {
-  "hash": "1ae7e60f51a5b464",
-  "date": "2026-12-21"
+  "hash": "f52087ee740d756d",
+  "date": "2026-12-27"
  },
  "https://savour.page/de/blog/wareneinsatz-ohne-preise-eintragen": {
-  "hash": "bfc4d09d8b830d47",
-  "date": "2026-12-21"
+  "hash": "16baa85d512499c0",
+  "date": "2026-12-27"
  },
  "https://savour.page/de/blog/wie-viel-wiegt-ein-ei-ohne-schale": {
-  "hash": "9522c6afd3e23cd2",
-  "date": "2026-12-21"
+  "hash": "27b2d699a7e67503",
+  "date": "2026-12-27"
  },
  "https://savour.page/es/escandallo": {
-  "hash": "109ceee0eef9af0f",
-  "date": "2026-12-21"
+  "hash": "25b1126906b73c7c",
+  "date": "2026-12-27"
  },
  "https://savour.page/es/cartas": {
-  "hash": "bfe92b2197f56347",
-  "date": "2026-12-21"
+  "hash": "b2d93f3683a13c8e",
+  "date": "2026-12-27"
  },
  "https://savour.page/es/blog/escandallo-sin-meter-precios": {
-  "hash": "5ccc59d7435bb2b5",
-  "date": "2026-12-21"
+  "hash": "efd48d0bf8cefc98",
+  "date": "2026-12-27"
  },
  "https://savour.page/es/blog/cuanto-pesa-un-huevo-sin-cascara": {
-  "hash": "fac61abb3f1dd524",
-  "date": "2026-12-21"
+  "hash": "740e7c6914068d3d",
+  "date": "2026-12-27"
  },
  "https://savour.page/fr/food-cost": {
-  "hash": "4404e99c9c6401e0",
-  "date": "2026-12-21"
+  "hash": "4d4b11f121e0db48",
+  "date": "2026-12-27"
  },
  "https://savour.page/fr/cartes-et-menus": {
-  "hash": "94192a08b843bf1d",
-  "date": "2026-12-21"
+  "hash": "d20aa9901a47db9a",
+  "date": "2026-12-27"
  },
  "https://savour.page/fr/blog/food-cost-sans-saisir-de-prix": {
-  "hash": "47fe2862313f52f4",
-  "date": "2026-12-21"
+  "hash": "e9d7d6b985bb0d4a",
+  "date": "2026-12-27"
  },
  "https://savour.page/fr/blog/combien-pese-un-oeuf-sans-coquille": {
-  "hash": "a87bd4e8aab6d307",
-  "date": "2026-12-21"
+  "hash": "c065accdf0d80b90",
+  "date": "2026-12-27"
  }
 }
