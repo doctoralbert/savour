@@ -46,6 +46,7 @@ import { stringsFr, patternsFr } from './vertalingen-fr.mjs';
 import { VERDIEPING } from './site-verdieping.mjs';
 import { GROEP1 } from './site-verdieping-groep1.mjs';
 import { GROEP2 } from './site-verdieping-groep2.mjs';
+import { GROEP3 } from './site-verdieping-groep3.mjs';
 import { VERDIEPING_TALEN } from './site-verdieping-talen.mjs';
 import { BLOG_RICH } from './site-blog-rich.mjs';
 import { BLOG_NU } from './site-blog-nu.mjs';
@@ -635,9 +636,9 @@ const richMap = (x, lang) =>
       : x && typeof x === 'object'
         ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, richMap(v, lang)]))
         : x;
-// Uitgebreide functiepagina's (tools/site-verdieping-groep1.mjs en -groep2.mjs): secties, vragen, titel en beschrijving. Bij pagina's
+// Uitgebreide functiepagina's (tools/site-verdieping-groep1.mjs t/m -groep3.mjs): secties, vragen, titel en beschrijving. Bij pagina's
 // die met "Savour Pro" eindigen komen de secties daarvoor.
-for (const [id, langs] of Object.entries({ ...GROEP1, ...GROEP2 })) {
+for (const [id, langs] of Object.entries({ ...GROEP1, ...GROEP2, ...GROEP3 })) {
   const f = richNeed(
     FEATURES.find(x => x.id === id),
     `functiepagina ${id}`
@@ -648,7 +649,9 @@ for (const [id, langs] of Object.entries({ ...GROEP1, ...GROEP2 })) {
     Object.assign(t, kop);
     const end = t.sections.at(-1)[0] === 'Savour Pro' ? t.sections.length - 1 : t.sections.length;
     t.sections.splice(end, 0, ...sections);
-    richNeed(FEATURE_RICH[id]?.[lang]?.faq, `vragen ${id} ${lang}`).push(...faq);
+    richNeed(id === 'inladen' ? SERVICE[lang].faqs : FEATURE_RICH[id]?.[lang]?.faq, `vragen ${id} ${lang}`).push(
+      ...faq
+    );
   }
 }
 for (const [slug, langs] of Object.entries(BLOG_RICH)) {
@@ -1166,13 +1169,13 @@ const PAGE_POSTS = {
   print: ['logo', 'rezepturblatt', 'standard', 'messy'],
   allergens: ['allergenregels', 'allergenen', 'rezepturblatt', 'standard'],
   mep: ['mep', 'catering', 'onboarding', 'standard'],
-  werkvloer: ['werkvloer', 'onboarding', 'team'],
+  werkvloer: ['werkvloer', 'onboarding', 'team', 'standard'],
   bar: ['bar', 'mep', 'verkoopprijs'],
   patisserie: ['patisserie', 'allergenen', 'verkoopprijs', 'rezepturblatt'],
   catering: ['catering', 'mep', 'allergenregels', 'verkoopprijs'],
   ijs: ['ijs', 'patisserie', 'scaling', 'allergenregels', 'verkoopprijs', 'team'],
   cloud: ['database', 'offline', 'choose', 'vergelijking', 'rezepturblatt'],
-  inladen: ['overzetten', 'import'],
+  inladen: ['overzetten', 'import', 'notes', 'folders'],
   roadmap: ['community', 'ai-horeca', 'foodcost', 'roadmap', 'allergenen'],
   chefs: ['verkoopprijs', 'rezepturblatt', 'kerntemperaturen', 'sous-vide', 'allergenregels', 'choose', 'vergelijking'],
   brigade: ['werkvloer', 'team', 'onboarding', 'verkoopprijs', 'hospitality', 'cijfers', 'allergenregels']

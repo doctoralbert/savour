@@ -30,11 +30,11 @@ export const FEATURE_RICH = {
       faq: [
         [
           'Welke bestanden kan Savour lezen?',
-          'Word, PDF en tekst, een link naar een recept op een website, en exports van andere apps zoals Paprika, Mealie en Recipe Keeper. Met Savour Pro ook foto’s en handgeschreven kladjes.'
+          'Word, Excel, PDF en tekst, een link naar een recept op een website, en exports van andere apps zoals Paprika, Mealie en Recipe Keeper. Met Savour Pro ook foto’s en handgeschreven kladjes.'
         ],
         [
           'Kost importeren iets?',
-          'Word, PDF en tekst lees je gratis in met de Savour-lezer, tot 100 recepten. Met Savour Pro bewaar je onbeperkt en leest de AI foto’s en twijfelgevallen, tot 150 per maand.'
+          'Word, Excel, PDF en tekst lees je gratis in met de Savour-lezer, tot 100 recepten. Met Savour Pro bewaar je onbeperkt en leest de AI foto’s en twijfelgevallen, tot 150 per maand.'
         ],
         [
           'Wat gebeurt er als de lezer twijfelt?',
@@ -81,11 +81,11 @@ export const FEATURE_RICH = {
       faq: [
         [
           'Which files can Savour read?',
-          'Word, PDF and text, a link to a recipe on a website, and exports from other apps such as Paprika, Mealie and Recipe Keeper. With Savour Pro also photos and handwritten notes.'
+          'Word, Excel, PDF and text, a link to a recipe on a website, and exports from other apps such as Paprika, Mealie and Recipe Keeper. With Savour Pro also photos and handwritten notes.'
         ],
         [
           'Does importing cost anything?',
-          'You read Word, PDF and text for free with the Savour reader, up to 100 recipes. With Savour Pro you keep unlimited recipes and the AI reads photos and doubtful cases, up to 150 a month.'
+          'You read Word, Excel, PDF and text for free with the Savour reader, up to 100 recipes. With Savour Pro you keep unlimited recipes and the AI reads photos and doubtful cases, up to 150 a month.'
         ],
         [
           'What happens when the reader is unsure?',
@@ -132,11 +132,11 @@ export const FEATURE_RICH = {
       faq: [
         [
           'Welche Dateien kann Savour lesen?',
-          'Word, PDF und Text, einen Link zu einem Rezept auf einer Website und Exporte anderer Apps wie Paprika, Mealie und Recipe Keeper. Mit Savour Pro auch Fotos und handgeschriebene Notizen.'
+          'Word, Excel, PDF und Text, einen Link zu einem Rezept auf einer Website und Exporte anderer Apps wie Paprika, Mealie und Recipe Keeper. Mit Savour Pro auch Fotos und handgeschriebene Notizen.'
         ],
         [
           'Kostet das Importieren etwas?',
-          'Word, PDF und Text liest du kostenlos mit dem Savour-Leser ein, bis 100 Rezepte. Mit Savour Pro speicherst du unbegrenzt, und die KI liest Fotos und Zweifelsfälle, bis 150 pro Monat.'
+          'Word, Excel, PDF und Text liest du kostenlos mit dem Savour-Leser ein, bis 100 Rezepte. Mit Savour Pro speicherst du unbegrenzt, und die KI liest Fotos und Zweifelsfälle, bis 150 pro Monat.'
         ],
         [
           'Was passiert, wenn der Leser zweifelt?',
@@ -183,11 +183,11 @@ export const FEATURE_RICH = {
       faq: [
         [
           '¿Qué archivos puede leer Savour?',
-          'Word, PDF y texto, un enlace a una receta de una web y exportaciones de otras apps como Paprika, Mealie y Recipe Keeper. Con Savour Pro, también fotos y notas a mano.'
+          'Word, Excel, PDF y texto, un enlace a una receta de una web y exportaciones de otras apps como Paprika, Mealie y Recipe Keeper. Con Savour Pro, también fotos y notas a mano.'
         ],
         [
           '¿Cuesta algo importar?',
-          'Word, PDF y texto los lees gratis con el lector de Savour, hasta 100 recetas. Con Savour Pro guardas sin límite y la IA lee fotos y casos dudosos, hasta 150 al mes.'
+          'Word, Excel, PDF y texto los lees gratis con el lector de Savour, hasta 100 recetas. Con Savour Pro guardas sin límite y la IA lee fotos y casos dudosos, hasta 150 al mes.'
         ],
         [
           '¿Qué pasa si el lector duda?',
@@ -237,11 +237,11 @@ export const FEATURE_RICH = {
       faq: [
         [
           'Quels fichiers Savour peut-il lire ?',
-          'Word, PDF et texte, un lien vers une recette sur un site, et les exports d’autres applications comme Paprika, Mealie et Recipe Keeper. Avec Savour Pro, aussi les photos et les notes manuscrites.'
+          'Word, Excel, PDF et texte, un lien vers une recette sur un site, et les exports d’autres applications comme Paprika, Mealie et Recipe Keeper. Avec Savour Pro, aussi les photos et les notes manuscrites.'
         ],
         [
           'L’import coûte-t-il quelque chose ?',
-          'Word, PDF et texte se lisent gratuitement avec le lecteur Savour, jusqu’à 100 recettes. Avec Savour Pro, tu enregistres sans limite et l’IA lit les photos et les cas douteux, jusqu’à 150 par mois.'
+          'Word, Excel, PDF et texte se lisent gratuitement avec le lecteur Savour, jusqu’à 100 recettes. Avec Savour Pro, tu enregistres sans limite et l’IA lit les photos et les cas douteux, jusqu’à 150 par mois.'
         ],
         [
           'Que se passe-t-il si le lecteur doute ?',
