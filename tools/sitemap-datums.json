@@ -28,16 +28,16 @@
   "date": "2026-12-27"
  },
  "https://savour.page/recepten-delen": {
-  "hash": "2a71f6092cdbb314",
-  "date": "2026-12-21"
+  "hash": "031467bc4ea51c98",
+  "date": "2026-12-27"
  },
  "https://savour.page/recepten-opschalen": {
-  "hash": "af9403edcde1fa9c",
-  "date": "2026-11-22"
+  "hash": "150def8218ebfacc",
+  "date": "2026-12-27"
  },
  "https://savour.page/recepten-printen": {
-  "hash": "5bc409e84d47927a",
-  "date": "2026-12-21"
+  "hash": "65c17b22145dc820",
+  "date": "2026-12-27"
  },
  "https://savour.page/recepten-database": {
   "hash": "141e5d637f5ad47c",
@@ -168,16 +168,16 @@
   "date": "2026-12-27"
  },
  "https://savour.page/en/share-recipes": {
-  "hash": "63b6cd71535a8d4f",
-  "date": "2026-12-08"
+  "hash": "15d324ca92a399ac",
+  "date": "2026-12-27"
  },
  "https://savour.page/en/scale-recipes": {
-  "hash": "3ff5a7ad2cb6203c",
-  "date": "2026-11-22"
+  "hash": "6726383954af1b95",
+  "date": "2026-12-27"
  },
  "https://savour.page/en/print-recipes": {
-  "hash": "234685d8bdce1738",
-  "date": "2026-11-22"
+  "hash": "9d075e436f40872f",
+  "date": "2026-12-27"
  },
  "https://savour.page/en/recipe-database": {
   "hash": "eb54d9e4ee96a5d6",
@@ -308,16 +308,16 @@
   "date": "2026-12-27"
  },
  "https://savour.page/de/rezepte-teilen": {
-  "hash": "776a2f764bd14991",
-  "date": "2026-12-08"
+  "hash": "0505156b8e7b2896",
+  "date": "2026-12-27"
  },
  "https://savour.page/de/rezepte-hochrechnen": {
-  "hash": "2d9aac5d4967b8fb",
-  "date": "2026-11-22"
+  "hash": "9c30676a2273c271",
+  "date": "2026-12-27"
  },
  "https://savour.page/de/rezepte-drucken": {
-  "hash": "4b883ddc56fbd94d",
-  "date": "2026-11-22"
+  "hash": "620a899fb185d81c",
+  "date": "2026-12-27"
  },
  "https://savour.page/de/rezeptdatenbank": {
   "hash": "b27afd487680ea3b",
@@ -448,16 +448,16 @@
   "date": "2026-12-27"
  },
  "https://savour.page/es/compartir-recetas": {
-  "hash": "2c6f3dc3ac9d7f2f",
-  "date": "2026-12-08"
+  "hash": "20350045a3ef40c9",
+  "date": "2026-12-27"
  },
  "https://savour.page/es/escalar-recetas": {
-  "hash": "560d94c58ecb9f2b",
-  "date": "2026-11-22"
+  "hash": "60acc47ca8e47842",
+  "date": "2026-12-27"
  },
  "https://savour.page/es/imprimir-recetas": {
-  "hash": "4f24e6360d36bbd5",
-  "date": "2026-11-22"
+  "hash": "f2983ba55ad7e3dc",
+  "date": "2026-12-27"
  },
  "https://savour.page/es/base-de-datos-de-recetas": {
   "hash": "e5caf692b8ca3295",
@@ -588,16 +588,16 @@
   "date": "2026-12-27"
  },
  "https://savour.page/fr/partager-recettes": {
-  "hash": "221159472139650f",
-  "date": "2026-12-08"
+  "hash": "6cba9f8a6f41f9a2",
+  "date": "2026-12-27"
  },
  "https://savour.page/fr/adapter-recettes": {
-  "hash": "c3c5417d4951a948",
-  "date": "2026-11-22"
+  "hash": "a6475bc72590de3f",
+  "date": "2026-12-27"
  },
  "https://savour.page/fr/imprimer-recettes": {
-  "hash": "3c8e704cc618b35f",
-  "date": "2026-11-22"
+  "hash": "31d86fa66301edb3",
+  "date": "2026-12-27"
  },
  "https://savour.page/fr/base-de-donnees-recettes": {
   "hash": "06a75422d44c101f",
@@ -1160,24 +1160,24 @@
   "date": "2026-12-06"
  },
  "https://savour.page/allergenen-per-recept": {
-  "hash": "5c79cff3907acb6b",
-  "date": "2026-11-22"
+  "hash": "0e2575f4cb57aaa7",
+  "date": "2026-12-27"
  },
  "https://savour.page/en/allergens-per-recipe": {
-  "hash": "9cf79f1dbcbdea58",
-  "date": "2026-11-22"
+  "hash": "661737baf66041bd",
+  "date": "2026-12-27"
  },
  "https://savour.page/de/allergene-pro-rezept": {
-  "hash": "0fd29855d73db1a1",
-  "date": "2026-11-22"
+  "hash": "017ae3d12fc1567d",
+  "date": "2026-12-27"
  },
  "https://savour.page/es/alergenos-por-receta": {
-  "hash": "b535401a5263303a",
-  "date": "2026-11-22"
+  "hash": "923cb042ea3bc025",
+  "date": "2026-12-27"
  },
  "https://savour.page/fr/allergenes-par-recette": {
-  "hash": "2797caee135ab518",
-  "date": "2026-11-22"
+  "hash": "18638638d1e25e46",
+  "date": "2026-12-27"
  },
  "https://savour.page/release-notes-pagina-3": {
   "hash": "56a9710afd5450c2",
@@ -1300,40 +1300,40 @@
   "date": "2026-12-21"
  },
  "https://savour.page/mep-lijsten": {
-  "hash": "b615e32c02a531d2",
-  "date": "2026-12-21"
+  "hash": "9f2d3fa1286a7e74",
+  "date": "2026-12-27"
  },
  "https://savour.page/handleiding-mep-lijsten": {
   "hash": "b1b113e6db754526",
   "date": "2026-12-21"
  },
  "https://savour.page/en/prep-lists": {
-  "hash": "97ec9528123143c2",
-  "date": "2026-11-22"
+  "hash": "8155c982af9be909",
+  "date": "2026-12-27"
  },
  "https://savour.page/en/guide-prep-lists": {
   "hash": "2f31ddf3d3d48a85",
   "date": "2026-11-20"
  },
  "https://savour.page/de/mep-listen": {
-  "hash": "58990d3b6fd9bd35",
-  "date": "2026-11-22"
+  "hash": "84341975ae68a44e",
+  "date": "2026-12-27"
  },
  "https://savour.page/de/handbuch-mep-listen": {
   "hash": "5f6fc82678b687a7",
   "date": "2026-11-20"
  },
  "https://savour.page/es/listas-mep": {
-  "hash": "2181884c65e0eefc",
-  "date": "2026-11-22"
+  "hash": "93f8a915555dd287",
+  "date": "2026-12-27"
  },
  "https://savour.page/es/manual-listas-mep": {
   "hash": "8a71805506416268",
   "date": "2026-11-20"
  },
  "https://savour.page/fr/listes-mep": {
-  "hash": "f997ab616400714a",
-  "date": "2026-11-22"
+  "hash": "6cc59e1572d89ee1",
+  "date": "2026-12-27"
  },
  "https://savour.page/fr/manuel-listes-mep": {
   "hash": "8b697568033eb0b4",

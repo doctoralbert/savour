@@ -45,6 +45,7 @@ import { EXTRA_FR, APP_PAGE_FR, DELIVER_FR, DELIVER_FLOW_FR, SERVICE_FR, KLADJE_
 import { stringsFr, patternsFr } from './vertalingen-fr.mjs';
 import { VERDIEPING } from './site-verdieping.mjs';
 import { GROEP1 } from './site-verdieping-groep1.mjs';
+import { GROEP2 } from './site-verdieping-groep2.mjs';
 import { VERDIEPING_TALEN } from './site-verdieping-talen.mjs';
 import { BLOG_RICH } from './site-blog-rich.mjs';
 import { BLOG_NU } from './site-blog-nu.mjs';
@@ -634,9 +635,9 @@ const richMap = (x, lang) =>
       : x && typeof x === 'object'
         ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, richMap(v, lang)]))
         : x;
-// Uitgebreide functiepagina's (tools/site-verdieping-groep1.mjs): secties, vragen, titel en beschrijving. Bij pagina's
+// Uitgebreide functiepagina's (tools/site-verdieping-groep1.mjs en -groep2.mjs): secties, vragen, titel en beschrijving. Bij pagina's
 // die met "Savour Pro" eindigen komen de secties daarvoor.
-for (const [id, langs] of Object.entries(GROEP1)) {
+for (const [id, langs] of Object.entries({ ...GROEP1, ...GROEP2 })) {
   const f = richNeed(
     FEATURES.find(x => x.id === id),
     `functiepagina ${id}`
@@ -1160,11 +1161,11 @@ const PAGE_POSTS = {
   foodcost: ['foodcost', 'verkoopprijs', 'foodcost-live', 'kosten', 'gewichten', 'standard'],
   menus: ['verkoopprijs', 'foodcost', 'mep', 'allergenregels', 'standard'],
   organise: ['structure', 'folders', 'messy', 'standard', 'rezepturblatt', 'choose'],
-  share: ['sharing', 'team', 'sharedfolders', 'onboarding'],
-  scale: ['scaling', 'rezepturblatt', 'standard', 'kosten', 'kerntemperaturen'],
-  print: ['logo', 'rezepturblatt', 'messy'],
-  allergens: ['allergenregels', 'allergenen', 'foodcost'],
-  mep: ['mep', 'catering'],
+  share: ['sharing', 'team', 'sharedfolders', 'onboarding', 'standard'],
+  scale: ['scaling', 'omrekenen', 'gewichten', 'rezepturblatt', 'standard', 'kerntemperaturen'],
+  print: ['logo', 'rezepturblatt', 'standard', 'messy'],
+  allergens: ['allergenregels', 'allergenen', 'rezepturblatt', 'standard'],
+  mep: ['mep', 'catering', 'onboarding', 'standard'],
   werkvloer: ['werkvloer', 'onboarding', 'team'],
   bar: ['bar', 'mep', 'verkoopprijs'],
   patisserie: ['patisserie', 'allergenen', 'verkoopprijs', 'rezepturblatt'],
