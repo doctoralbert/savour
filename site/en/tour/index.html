@@ -26,12 +26,12 @@
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=5">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display&display=swap" rel="stylesheet">
-<link rel="preload" as="fetch" href="/rondleiding/stappen.json?v=c5c7bb1537" crossorigin>
-<link rel="preload" as="fetch" href="/rondleiding/schermen/en/posities.json?v=c5c7bb1537" crossorigin>
-<link rel="stylesheet" href="/rondleiding/speler.css?v=c5c7bb1537">
-<script src="/js/country.js?v=c5c7bb1537" defer></script>
-<script src="/js/site.js?v=c5c7bb1537" defer></script>
-<script src="/rondleiding/speler.js?v=c5c7bb1537" defer></script>
+<link rel="preload" as="fetch" href="/rondleiding/stappen.json?v=0412cf4721" crossorigin>
+<link rel="preload" as="fetch" href="/rondleiding/schermen/en/posities.json?v=0412cf4721" crossorigin>
+<link rel="stylesheet" href="/rondleiding/speler.css?v=0412cf4721">
+<script src="/js/country.js?v=0412cf4721" defer></script>
+<script src="/js/site.js?v=0412cf4721" defer></script>
+<script src="/rondleiding/speler.js?v=0412cf4721" defer></script>
 </head>
 <body>
 <main class="rl-blad" id="start">
@@ -80,10 +80,33 @@
       <li><b>Ready for the kitchen.</b> Search, scale, tick off and print, on any device.</li>
       <li><b>Together with your team.</b> Everyone sees the same recipes; you decide who can change them.</li>
     </ul>
-    <div class="rl-knoppen"><a class="rl-knop goud" href="/en/contact">Get in touch</a><a class="rl-knop" href="/en?demo=1" rel="nofollow">Try the demo</a></div>
+    <div class="rl-knoppen"><a class="rl-knop goud" id="contactknop" href="/en/contact">Get in touch</a><a class="rl-knop" href="/en?demo=1" rel="nofollow">Try the demo</a></div>
     <button type="button" class="rl-opnieuw" id="opnieuw">Watch the tour again</button>
   </div>
 </main>
+<!-- Vraag na de rondleiding: gaat via /api/bug-report (kind: contact) naar contact@savour.page en Beheer → Berichten. -->
+<dialog class="rl-vraag" id="vraag" aria-labelledby="vraagkop">
+  <button type="button" class="rl-kruis" data-sluit aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <form id="vraagform">
+    <h2 id="vraagkop" tabindex="-1" autofocus>How can we help your kitchen?</h2>
+    <p>Ask your question, or tell us briefly about your business and what you need a solution for. With Savour Business we think along with you and can tailor it to your kitchen.</p>
+    <label for="vraagtekst">Your question, or what you need a solution for</label>
+    <textarea id="vraagtekst" name="message" rows="4" maxlength="5000" required placeholder="For example: we have two locations and want to use the same recipes everywhere."></textarea>
+    <div class="rl-twee">
+      <div><label for="vraagzaak">Name of your business</label><input type="text" id="vraagzaak" name="name" maxlength="120" autocomplete="organization"></div>
+      <div><label for="vraagmail">Your email address</label><input type="email" id="vraagmail" name="email" maxlength="240" autocomplete="email" required placeholder="name@yourbusiness.com"></div>
+    </div>
+    <input type="text" name="website" class="rl-val" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="rl-melding" id="vraagmelding" role="status"></p>
+    <div class="rl-acties"><button type="submit" class="rl-knop goud" id="vraagverstuur">Send</button><button type="button" class="rl-later" data-sluit>Not now</button></div>
+    <p class="rl-zelf">Rather send an email? <a href="mailto:contact@savour.page">contact@savour.page</a></p>
+  </form>
+  <div id="vraagklaar" hidden>
+    <h2 id="klaarkop" tabindex="-1">Thank you, your message has been sent</h2>
+    <p id="klaartekst"></p>
+    <div class="rl-acties"><a class="rl-knop goud" href="/en?demo=1" rel="nofollow">Try the demo</a><button type="button" class="rl-later" data-sluit>Close</button></div>
+  </div>
+</dialog>
 <noscript><p style="padding:24px;color:#f4efe6">The tour needs JavaScript. You can also email us: contact@savour.page.</p></noscript>
 </body>
 </html>

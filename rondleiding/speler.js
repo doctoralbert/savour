@@ -127,6 +127,26 @@
     setTimeout(() => plek.classList.remove('wijs'), 950);
   });
 
+  // ---- Vraag na de rondleiding ----
+  // Komt één keer per bezoek vanzelf, een paar tellen na het eindscherm; daarna via "Neem contact op".
+  const vraag = $('vraag');
+  let vraagTimer = 0;
+  $('contactknop').onclick = e => {
+    if (!vraag.showModal) return; // oude browser: gewoon naar de contactpagina
+    e.preventDefault();
+    openVraag();
+  };
+  vraag.addEventListener('click', e => {
+    if (e.target.closest('[data-sluit]')) vraag.close();
+  });
+  vraag.addEventListener('close', () => {
+    // Na het versturen begint een volgende vraag leeg; bij wegklikken blijft staan wat er getypt was.
+    if ($('vraagklaar').hidden) return;
+    $('vraagklaar').hidden = true;
+    $('vraagform').hidden = false;
+  });
+  $('vraagform').onsubmit = verstuurVraag;
+
   const inBeeld = () => nu >= 0 && !$('speler').hidden;
   new ResizeObserver(() => inBeeld() && plaats(true)).observe(document.querySelector('.rl-midden'));
   telefoon.addEventListener('change', () => inBeeld() && ga(nu));
@@ -143,10 +163,14 @@
   }
 
   // ?voor=Bedrijfsnaam: onveilige invoer. Alleen als tekst tonen, zonder stuurtekens, hooguit 60 tekens.
-  function toonBedrijf() {
+  function bedrijf() {
     const ruw = new URLSearchParams(location.search).get('voor') || '';
     const tekens = [...ruw.replace(/[\p{C}\p{Zl}\p{Zp}\s]+/gu, ' ').trim()];
-    const naam = tekens.length > 60 ? tekens.slice(0, 59).join('').trim() + '…' : tekens.join('');
+    return tekens.length > 60 ? tekens.slice(0, 59).join('').trim() + '…' : tekens.join('');
+  }
+
+  function toonBedrijf() {
+    const naam = bedrijf();
     if (!naam) return;
     document.querySelectorAll('[data-voor]').forEach(el => {
       el.textContent = `${el.dataset.voor} ${naam}`;
@@ -206,7 +230,74 @@
     if (open) ($('menulijst').querySelector('[aria-current]') || $('menulijst').querySelector('button')).focus();
   }
 
+  function openVraag() {
+    clearTimeout(vraagTimer);
+    if (vraag.open) return;
+    try {
+      sessionStorage.setItem('savour_rl_vraag', '1');
+    } catch (_) {
+      // Geen opslag: dan kan de vraag na nog een rondleiding opnieuw komen.
+    }
+    if (!$('vraagzaak').value) $('vraagzaak').value = bedrijf();
+    vraag.showModal();
+  }
+
+  function vraagStraks() {
+    let geweest = false;
+    try {
+      geweest = !!sessionStorage.getItem('savour_rl_vraag');
+    } catch (_) {
+      // Geen opslag: gewoon tonen.
+    }
+    if (!geweest && vraag.showModal) vraagTimer = setTimeout(openVraag, 3000);
+  }
+
+  async function verstuurVraag(e) {
+    e.preventDefault();
+    const form = $('vraagform');
+    const knop = $('vraagverstuur');
+    const melding = $('vraagmelding');
+    const waarde = naam => form.elements[naam].value.trim();
+    if (!waarde('message')) {
+      form.elements.message.value = '';
+      form.reportValidity();
+      return;
+    }
+    const zaak = waarde('name');
+    const mail = waarde('email');
+    knop.disabled = true;
+    knop.textContent = woord.pagina.vraagbezig;
+    melding.textContent = '';
+    try {
+      const r = await fetch('/api/bug-report', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          kind: 'contact',
+          name: zaak || mail.slice(0, 120),
+          email: mail,
+          subject: zaak ? `Vraag na de rondleiding: ${zaak}` : 'Vraag na de rondleiding',
+          message: waarde('message'),
+          website: form.elements.website.value,
+          page: location.origin + location.pathname,
+          language: TAAL
+        })
+      });
+      if (!r.ok) throw new Error(r.status);
+      form.elements.message.value = '';
+      form.hidden = true;
+      $('klaartekst').textContent = woord.pagina.klaartekst.replace('{mail}', () => mail);
+      $('vraagklaar').hidden = false;
+      $('klaarkop').focus();
+    } catch (_) {
+      melding.textContent = woord.pagina.vraagfout;
+    }
+    knop.disabled = false;
+    knop.textContent = woord.pagina.vraagverstuur;
+  }
+
   function blad(naam) {
+    clearTimeout(vraagTimer);
     for (const id of ['start', 'speler', 'einde']) $(id).hidden = id !== naam;
     if (naam === 'speler') return;
     beurt++;
@@ -216,6 +307,7 @@
     if (naam === 'einde') {
       tel('einde');
       $('einde').querySelector('h1').focus();
+      vraagStraks();
     }
   }
 

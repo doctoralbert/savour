@@ -34,7 +34,22 @@
       "contact": "Neem contact op",
       "demo": "Probeer de demo",
       "opnieuw": "Rondleiding opnieuw bekijken",
-      "zonderjs": "Voor de rondleiding is JavaScript nodig. Je kunt ons ook mailen: contact@savour.page."
+      "zonderjs": "Voor de rondleiding is JavaScript nodig. Je kunt ons ook mailen: contact@savour.page.",
+      "vraagkop": "Waar kunnen we je keuken mee helpen?",
+      "vraagtekst": "Stel je vraag, of vertel kort over je bedrijf en waar je een oplossing voor zoekt. Bij Savour Zakelijk denken we mee en kunnen we maatwerk leveren.",
+      "vraaglabel": "Je vraag of waar je een oplossing voor zoekt",
+      "vraagvoorbeeld": "Bijvoorbeeld: we hebben twee vestigingen en willen overal met dezelfde recepten werken.",
+      "vraagzaak": "Naam van je zaak",
+      "vraagmail": "Je e-mailadres",
+      "vraagmailvoorbeeld": "naam@jezaak.nl",
+      "vraagverstuur": "Verstuur",
+      "vraagbezig": "Versturen…",
+      "vraaglater": "Nu niet",
+      "vraagzelf": "Liever zelf mailen?",
+      "vraagfout": "Versturen lukte niet. Probeer het opnieuw of mail naar contact@savour.page. Je tekst blijft staan.",
+      "klaarkop": "Bedankt, je bericht is verstuurd",
+      "klaartekst": "We lezen het zelf en antwoorden op {mail}.",
+      "sluiten": "Sluiten"
     }
   },
   "en": {
@@ -71,7 +86,22 @@
       "contact": "Get in touch",
       "demo": "Try the demo",
       "opnieuw": "Watch the tour again",
-      "zonderjs": "The tour needs JavaScript. You can also email us: contact@savour.page."
+      "zonderjs": "The tour needs JavaScript. You can also email us: contact@savour.page.",
+      "vraagkop": "How can we help your kitchen?",
+      "vraagtekst": "Ask your question, or tell us briefly about your business and what you need a solution for. With Savour Business we think along with you and can tailor it to your kitchen.",
+      "vraaglabel": "Your question, or what you need a solution for",
+      "vraagvoorbeeld": "For example: we have two locations and want to use the same recipes everywhere.",
+      "vraagzaak": "Name of your business",
+      "vraagmail": "Your email address",
+      "vraagmailvoorbeeld": "name@yourbusiness.com",
+      "vraagverstuur": "Send",
+      "vraagbezig": "Sending…",
+      "vraaglater": "Not now",
+      "vraagzelf": "Rather send an email?",
+      "vraagfout": "Sending failed. Try again or email contact@savour.page. Your text is still here.",
+      "klaarkop": "Thank you, your message has been sent",
+      "klaartekst": "We read every message ourselves and will reply to {mail}.",
+      "sluiten": "Close"
     }
   },
   "de": {
@@ -108,7 +138,22 @@
       "contact": "Kontakt aufnehmen",
       "demo": "Demo ausprobieren",
       "opnieuw": "Rundgang noch einmal ansehen",
-      "zonderjs": "Für den Rundgang wird JavaScript benötigt. Du kannst uns auch mailen: contact@savour.page."
+      "zonderjs": "Für den Rundgang wird JavaScript benötigt. Du kannst uns auch mailen: contact@savour.page.",
+      "vraagkop": "Wobei können wir deiner Küche helfen?",
+      "vraagtekst": "Stell deine Frage oder erzähl kurz von deinem Betrieb und wofür du eine Lösung suchst. Bei Savour Business denken wir mit und können es an deine Küche anpassen.",
+      "vraaglabel": "Deine Frage oder wofür du eine Lösung suchst",
+      "vraagvoorbeeld": "Zum Beispiel: Wir haben zwei Standorte und möchten überall mit denselben Rezepten arbeiten.",
+      "vraagzaak": "Name deines Betriebs",
+      "vraagmail": "Deine E-Mail-Adresse",
+      "vraagmailvoorbeeld": "name@deinbetrieb.de",
+      "vraagverstuur": "Senden",
+      "vraagbezig": "Wird gesendet…",
+      "vraaglater": "Jetzt nicht",
+      "vraagzelf": "Lieber selbst mailen?",
+      "vraagfout": "Senden hat nicht geklappt. Versuch es noch einmal oder schreib an contact@savour.page. Dein Text bleibt stehen.",
+      "klaarkop": "Danke, deine Nachricht ist verschickt",
+      "klaartekst": "Wir lesen sie selbst und antworten an {mail}.",
+      "sluiten": "Schließen"
     }
   },
   "es": {
@@ -145,7 +190,22 @@
       "contact": "Ponte en contacto",
       "demo": "Probar la demo",
       "opnieuw": "Volver a ver el recorrido",
-      "zonderjs": "El recorrido necesita JavaScript. También puedes escribirnos: contact@savour.page."
+      "zonderjs": "El recorrido necesita JavaScript. También puedes escribirnos: contact@savour.page.",
+      "vraagkop": "¿En qué podemos ayudar a tu cocina?",
+      "vraagtekst": "Haz tu pregunta o cuéntanos brevemente cómo es tu negocio y para qué buscas una solución. Con Savour Empresa pensamos contigo y podemos adaptarlo a tu cocina.",
+      "vraaglabel": "Tu pregunta o para qué buscas una solución",
+      "vraagvoorbeeld": "Por ejemplo: tenemos dos locales y queremos trabajar con las mismas recetas en ambos.",
+      "vraagzaak": "Nombre de tu negocio",
+      "vraagmail": "Tu correo electrónico",
+      "vraagmailvoorbeeld": "nombre@tunegocio.es",
+      "vraagverstuur": "Enviar",
+      "vraagbezig": "Enviando…",
+      "vraaglater": "Ahora no",
+      "vraagzelf": "¿Prefieres escribirnos tú?",
+      "vraagfout": "No se ha podido enviar. Inténtalo de nuevo o escribe a contact@savour.page. Tu texto sigue aquí.",
+      "klaarkop": "Gracias, tu mensaje se ha enviado",
+      "klaartekst": "Lo leemos nosotros mismos y te responderemos a {mail}.",
+      "sluiten": "Cerrar"
     }
   },
   "fr": {
@@ -182,7 +242,22 @@
       "contact": "Nous contacter",
       "demo": "Essayer la démo",
       "opnieuw": "Revoir la visite",
-      "zonderjs": "La visite a besoin de JavaScript. Tu peux aussi nous écrire : contact@savour.page."
+      "zonderjs": "La visite a besoin de JavaScript. Tu peux aussi nous écrire : contact@savour.page.",
+      "vraagkop": "Comment pouvons-nous aider ta cuisine ?",
+      "vraagtekst": "Pose ta question, ou présente brièvement ton établissement et ce pour quoi tu cherches une solution. Avec Savour Entreprise, nous réfléchissons avec toi et pouvons l’adapter à ta cuisine.",
+      "vraaglabel": "Ta question, ou ce pour quoi tu cherches une solution",
+      "vraagvoorbeeld": "Par exemple : nous avons deux établissements et voulons travailler partout avec les mêmes recettes.",
+      "vraagzaak": "Nom de ton établissement",
+      "vraagmail": "Ton adresse e-mail",
+      "vraagmailvoorbeeld": "nom@tonetablissement.fr",
+      "vraagverstuur": "Envoyer",
+      "vraagbezig": "Envoi…",
+      "vraaglater": "Pas maintenant",
+      "vraagzelf": "Tu préfères nous écrire ?",
+      "vraagfout": "L’envoi a échoué. Réessaie ou écris à contact@savour.page. Ton texte est conservé.",
+      "klaarkop": "Merci, ton message est envoyé",
+      "klaartekst": "Nous le lisons nous-mêmes et te répondrons à {mail}.",
+      "sluiten": "Fermer"
     }
   },
   "hoofdstukken": [

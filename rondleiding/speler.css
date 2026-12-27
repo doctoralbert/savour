@@ -530,3 +530,153 @@ button {
 .rl-naamform .rl-naam + .rl-knoppen {
   margin-top: 16px;
 }
+/* Vraag na de rondleiding (venster op het eindscherm; op de telefoon van onderen). */
+.rl-vraag {
+  width: calc(100% - 48px);
+  max-width: 560px;
+  max-height: calc(100dvh - 48px);
+  overflow: auto;
+  padding: 36px;
+  border: 0;
+  border-radius: 20px;
+  background: #121918;
+  color: var(--inkt);
+  box-shadow:
+    0 0 0 1px var(--lijn),
+    0 40px 90px rgba(0, 0, 0, 0.75);
+}
+.rl-vraag::backdrop {
+  background: rgba(3, 6, 7, 0.72);
+  backdrop-filter: blur(6px);
+}
+.rl-vraag h2 {
+  margin-right: 48px;
+  font-size: 29px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  outline: none;
+}
+.rl-vraag p {
+  margin-top: 12px;
+  color: var(--inkt-2);
+  font-size: 16.5px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.rl-vraag label {
+  display: block;
+  margin: 18px 0 7px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.rl-vraag input,
+.rl-vraag textarea {
+  display: block;
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  background: #0a0f10;
+  color: var(--inkt);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.rl-vraag textarea {
+  min-height: 122px;
+  resize: vertical;
+}
+.rl-vraag ::placeholder {
+  color: #8f958f;
+  opacity: 1;
+}
+.rl-vraag :is(input, textarea):focus {
+  outline: 2px solid var(--goud);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+.rl-vraag .rl-val {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+}
+.rl-twee {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 14px;
+}
+.rl-acties {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin-top: 24px;
+}
+.rl-later {
+  min-height: 48px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--inkt-2);
+  font-size: 16px;
+}
+.rl-later:hover {
+  color: var(--inkt);
+}
+.rl-vraag .rl-melding {
+  color: #f0b7a4;
+}
+.rl-melding:empty {
+  display: none;
+}
+.rl-vraag .rl-zelf {
+  margin-top: 18px;
+  font-size: 14.5px;
+}
+.rl-zelf a {
+  color: var(--goud);
+}
+.rl-kruis {
+  position: absolute;
+  top: 22px;
+  right: 20px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+}
+.rl-kruis:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+@media (max-width: 699px) {
+  .rl-vraag {
+    width: 100%;
+    max-width: none;
+    max-height: calc(100dvh - 20px);
+    margin: auto 0 0;
+    padding: 26px 20px calc(16px + env(safe-area-inset-bottom));
+    border-radius: 20px 20px 0 0;
+  }
+  .rl-vraag h2 {
+    font-size: 25px;
+  }
+  .rl-vraag label {
+    margin-top: 14px;
+  }
+  .rl-twee {
+    grid-template-columns: 1fr;
+  }
+  .rl-acties > * {
+    width: 100%;
+  }
+  .rl-kruis {
+    top: 16px;
+    right: 14px;
+  }
+}
