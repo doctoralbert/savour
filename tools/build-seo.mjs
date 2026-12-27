@@ -47,6 +47,7 @@ import { VERDIEPING } from './site-verdieping.mjs';
 import { GROEP1 } from './site-verdieping-groep1.mjs';
 import { GROEP2 } from './site-verdieping-groep2.mjs';
 import { GROEP3 } from './site-verdieping-groep3.mjs';
+import { GROEP4 } from './site-verdieping-groep4.mjs';
 import { VERDIEPING_TALEN } from './site-verdieping-talen.mjs';
 import { BLOG_RICH } from './site-blog-rich.mjs';
 import { BLOG_NU } from './site-blog-nu.mjs';
@@ -636,12 +637,12 @@ const richMap = (x, lang) =>
       : x && typeof x === 'object'
         ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, richMap(v, lang)]))
         : x;
-// Uitgebreide functiepagina's (tools/site-verdieping-groep1.mjs t/m -groep3.mjs): secties, vragen, titel en beschrijving. Bij pagina's
+// Uitgebreide functiepagina's (tools/site-verdieping-groep1.mjs t/m -groep4.mjs): secties, vragen, titel en beschrijving. Bij pagina's
 // die met "Savour Pro" eindigen komen de secties daarvoor.
-for (const [id, langs] of Object.entries({ ...GROEP1, ...GROEP2, ...GROEP3 })) {
+for (const [id, langs] of Object.entries({ ...GROEP1, ...GROEP2, ...GROEP3, ...GROEP4 })) {
   const f = richNeed(
-    FEATURES.find(x => x.id === id),
-    `functiepagina ${id}`
+    [...FEATURES, ...AUDIENCES].find(x => x.id === id),
+    `functie- of voor-wiepagina ${id}`
   );
   for (const lang of LANGS) {
     const { kop, sections, faq } = richMap(richNeed(langs[lang], `${id} ${lang}`), lang);
@@ -1174,7 +1175,7 @@ const PAGE_POSTS = {
   werkvloer: ['werkvloer', 'onboarding', 'team', 'standard'],
   bar: ['bar', 'mep', 'verkoopprijs'],
   patisserie: ['patisserie', 'allergenen', 'verkoopprijs', 'rezepturblatt'],
-  catering: ['catering', 'mep', 'allergenregels', 'verkoopprijs'],
+  catering: ['catering', 'mep', 'scaling', 'allergenregels', 'verkoopprijs', 'kosten'],
   ijs: ['ijs', 'patisserie', 'scaling', 'allergenregels', 'verkoopprijs', 'team'],
   cloud: ['database', 'offline', 'choose', 'vergelijking', 'rezepturblatt'],
   inladen: ['overzetten', 'import', 'notes', 'folders'],
