@@ -48,6 +48,7 @@ import { GROEP1 } from './site-verdieping-groep1.mjs';
 import { GROEP2 } from './site-verdieping-groep2.mjs';
 import { GROEP3 } from './site-verdieping-groep3.mjs';
 import { GROEP4 } from './site-verdieping-groep4.mjs';
+import { GROEP5 } from './site-verdieping-groep5.mjs';
 import { VERDIEPING_TALEN } from './site-verdieping-talen.mjs';
 import { BLOG_RICH } from './site-blog-rich.mjs';
 import { BLOG_NU } from './site-blog-nu.mjs';
@@ -637,9 +638,9 @@ const richMap = (x, lang) =>
       : x && typeof x === 'object'
         ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, richMap(v, lang)]))
         : x;
-// Uitgebreide functiepagina's (tools/site-verdieping-groep1.mjs t/m -groep4.mjs): secties, vragen, titel en beschrijving. Bij pagina's
+// Uitgebreide functiepagina's (tools/site-verdieping-groep1.mjs t/m -groep5.mjs): secties, vragen, titel en beschrijving. Bij pagina's
 // die met "Savour Pro" eindigen komen de secties daarvoor.
-for (const [id, langs] of Object.entries({ ...GROEP1, ...GROEP2, ...GROEP3, ...GROEP4 })) {
+for (const [id, langs] of Object.entries({ ...GROEP1, ...GROEP2, ...GROEP3, ...GROEP4, ...GROEP5 })) {
   const f = richNeed(
     [...FEATURES, ...AUDIENCES].find(x => x.id === id),
     `functie- of voor-wiepagina ${id}`
