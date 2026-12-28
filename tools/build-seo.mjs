@@ -103,6 +103,14 @@ import {
   FOODCOST_LIVE_POST_ES,
   FOODCOST_LIVE_POST_FR
 } from './site-blog-foodcost-live.mjs';
+// Zeven artikelen van december 2026; alle vijf talen staan in één bestand per artikel.
+import { LARGE_POST } from './site-blog-grootkeuken.mjs';
+import { EXCEL_POST } from './site-blog-excel.mjs';
+import { CLIENT_POST } from './site-blog-klantdelen.mjs';
+import { IMPORT_HOW_POST } from './site-blog-importeren.mjs';
+import { REVENUE_POST } from './site-blog-omzet.mjs';
+import { BUY_POST } from './site-blog-inkoopprijzen.mjs';
+import { MEP_EXAMPLE_POST } from './site-blog-mep-voorbeeld.mjs';
 import { TOOLS, TOOLS_TITLE, POST_TOOL } from './site-gereedschap.mjs';
 import { REZEPTUR_PAGE } from './site-rezeptur.mjs';
 import { PAGE_RICH } from './site-page-rich.mjs';
@@ -206,8 +214,29 @@ DELIVER_FLOW.fr = DELIVER_FLOW_FR;
 SERVICE.fr = SERVICE_FR;
 KLADJE_REAL.fr = KLADJE_FR;
 
+const DEC_POSTS = [MEP_EXAMPLE_POST, BUY_POST, REVENUE_POST, IMPORT_HOW_POST, CLIENT_POST, EXCEL_POST, LARGE_POST];
+for (const p of DEC_POSTS) for (const [l, P] of Object.entries(PAGES)) P.posts[p.en.slug] = p[l];
+
+// Vragen onder een artikel ook als FAQPage, voor zoekmachines en AI-antwoorden (zelfde tekst als op de pagina).
+function postFaqLd(t) {
+  const plain = x => x.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/\*\*/g, '');
+  const faq = t.sections.flatMap(s => (Array.isArray(s) ? s : []).flatMap(b => b?.faq || []));
+  if (!faq.length) return [];
+  return [
+    {
+      '@type': 'FAQPage',
+      mainEntity: faq.map(([q, a]) => ({
+        '@type': 'Question',
+        name: plain(q),
+        acceptedAnswer: { '@type': 'Answer', text: plain(a) }
+      }))
+    }
+  ];
+}
+
 // Nieuwste blogartikelen eerst.
 POSTS.unshift(
+  ...DEC_POSTS,
   FOODCOST_LIVE_POST,
   WEIGHT_POST,
   IJS_POST,
@@ -1177,25 +1206,44 @@ const AUDIENCE_FEATURES = {
 // Blog en functie- en voor-wiepagina's verwijzen naar elkaar, beide kanten op: onder een functie- of voor-wiepagina
 // "Uit het blog" met deze artikelen (post-id's), onder een artikel de pagina's die ernaar verwijzen.
 const PAGE_POSTS = {
-  digitise: ['import', 'notes', 'overzetten', 'messy', 'trust', 'ai-horeca'],
-  foodcost: ['foodcost', 'verkoopprijs', 'foodcost-live', 'kosten', 'gewichten', 'standard'],
+  digitise: ['importeren', 'import', 'excel', 'notes', 'overzetten', 'messy', 'trust', 'ai-horeca'],
+  foodcost: ['foodcost', 'inkoopprijzen', 'verkoopprijs', 'omzet', 'foodcost-live', 'kosten', 'gewichten', 'standard'],
   menus: ['verkoopprijs', 'foodcost', 'mep', 'allergenregels', 'standard'],
-  organise: ['structure', 'folders', 'messy', 'standard', 'rezepturblatt', 'choose'],
-  share: ['sharing', 'team', 'sharedfolders', 'onboarding', 'standard'],
-  scale: ['scaling', 'omrekenen', 'gewichten', 'rezepturblatt', 'standard', 'kerntemperaturen'],
+  organise: ['structure', 'excel', 'grootkeuken', 'folders', 'messy', 'standard', 'rezepturblatt', 'choose'],
+  share: ['sharing', 'klantdelen', 'team', 'sharedfolders', 'onboarding', 'standard'],
+  scale: ['scaling', 'grootkeuken', 'omrekenen', 'gewichten', 'rezepturblatt', 'standard', 'kerntemperaturen'],
   print: ['logo', 'rezepturblatt', 'standard', 'messy'],
   allergens: ['allergenregels', 'allergenen', 'rezepturblatt', 'standard'],
-  mep: ['mep', 'catering', 'onboarding', 'standard'],
+  mep: ['mep-voorbeeld', 'mep', 'catering', 'onboarding', 'standard'],
   werkvloer: ['werkvloer', 'onboarding', 'team', 'standard'],
   bar: ['bar', 'mep', 'verkoopprijs'],
   patisserie: ['patisserie', 'allergenen', 'verkoopprijs', 'rezepturblatt'],
-  catering: ['catering', 'mep', 'scaling', 'allergenregels', 'verkoopprijs', 'kosten'],
+  catering: ['catering', 'grootkeuken', 'mep', 'scaling', 'allergenregels', 'verkoopprijs', 'kosten'],
   ijs: ['ijs', 'patisserie', 'scaling', 'allergenregels', 'verkoopprijs', 'team'],
-  cloud: ['database', 'offline', 'choose', 'vergelijking', 'rezepturblatt'],
-  inladen: ['overzetten', 'import', 'notes', 'folders'],
+  cloud: ['database', 'excel', 'offline', 'choose', 'vergelijking', 'rezepturblatt'],
+  inladen: ['overzetten', 'importeren', 'import', 'notes', 'folders'],
   roadmap: ['community', 'ai-horeca', 'foodcost', 'roadmap', 'allergenen'],
-  chefs: ['verkoopprijs', 'rezepturblatt', 'kerntemperaturen', 'sous-vide', 'allergenregels', 'choose', 'vergelijking'],
-  brigade: ['werkvloer', 'team', 'onboarding', 'verkoopprijs', 'hospitality', 'cijfers', 'allergenregels']
+  chefs: [
+    'verkoopprijs',
+    'mep-voorbeeld',
+    'rezepturblatt',
+    'kerntemperaturen',
+    'sous-vide',
+    'allergenregels',
+    'choose',
+    'vergelijking'
+  ],
+  brigade: [
+    'werkvloer',
+    'omzet',
+    'mep-voorbeeld',
+    'team',
+    'onboarding',
+    'verkoopprijs',
+    'hospitality',
+    'cijfers',
+    'allergenregels'
+  ]
 };
 const FROM_BLOG = { nl: 'Uit het blog', en: 'From the blog', de: 'Aus dem Blog', es: 'Del blog', fr: 'Du blog' };
 const POST_PAGES = {
@@ -2371,7 +2419,8 @@ for (const lang of LANGS) {
           author: { '@type': 'Person', name: BLOG_AUTHOR, url: url(STORY[lang].slug) },
           publisher: ORG,
           mainEntityOfPage: url(t.slug)
-        }
+        },
+        ...postFaqLd(t)
       ],
       body: c =>
         pageTop(c, t.h1, t.lead, blogPhoto(p, n), true) +

@@ -496,10 +496,60 @@ function xlsxSheetCsv(cells) {
     .join('\n');
 }
 
-// Naam van een blad als categorie: "Sorbets" wel, "Blad1" of "Sheet1" niet.
+// Het gratis Excel-sjabloon van Savour (blog "Recepten in Excel", tools/blog-excel-sjabloon.py): alleen dit ene blad,
+// herkend aan zijn kolomkoppen. Prijzen, factor en totalen zijn rekenvakken en horen niet in het recept. Geeft null als
+// het een ander blad is, en '' bij een leeg sjabloon. Alles onder het totaal (allergenen, bereiding, eigen regels) blijft staan.
+const XLSX_TEMPLATE_HEADS =
+  /^(ingrediënt\|hoeveelheid\|eenheid|ingredient\|quantity\|unit|zutat\|menge\|einheit|ingrediente\|cantidad\|unidad|ingrédient\|quantité\|unité)\|(prijs per eenheid|price per unit|preis pro einheit|precio por unidad|prix par unité)$/i;
+function xlsxTemplateText(cells) {
+  const at = (row, col) => String(cells.find(c => c.row === row && c.col === col)?.text || '').trim();
+  const rows = [...new Set(cells.map(c => c.row))].sort((a, b) => a - b);
+  const head = rows.find(r => XLSX_TEMPLATE_HEADS.test([1, 2, 3, 4].map(c => at(r, c)).join('|')));
+  const end = head && rows.find(r => r > head && /^(totaal|total|summe)$/i.test(at(r, 1)));
+  if (!end) return null;
+  const list = rows
+    .filter(r => r > head && r < end && at(r, 1))
+    .map(r => [at(r, 2), at(r, 3), at(r, 1)].filter(Boolean).join(' '));
+  if (!list.length) return '';
+  const label = at(2, 1).match(/^(.+?)\s*\((.+)\)$/);
+  const top = [at(1, 1), label && at(2, 2) ? `${label[1]}: ${at(2, 2)} ${label[2]}` : ''];
+  const rest = [];
+  let note = '';
+  let last = 0;
+  // De rij na het totaal is de kostprijs per portie.
+  for (const r of rows.filter(r => r > end + 1)) {
+    const line = cells
+      .filter(c => c.row === r)
+      .sort((a, b) => a.col - b.col)
+      .map(c => String(c.text).trim());
+    if (/^(allergenen|allergens|allergene|alérgenos|allergènes)$/i.test(line[0])) {
+      if (line.length > 1) note = `${line[0]}: ${line.slice(1).join(' ')}`;
+      continue;
+    }
+    if (last && r > last + 1) rest.push('');
+    rest.push(line.join(' '));
+    last = r;
+  }
+  const heads = {
+    ingrediënt: 'Ingrediënten',
+    ingredient: 'Ingredients',
+    zutat: 'Zutaten',
+    ingrediente: 'Ingredientes'
+  };
+  const title = heads[at(head, 1).toLowerCase()] || 'Ingrédients';
+  return { text: [...top.filter(Boolean), '', title, ...list, '', ...rest].join('\n'), note };
+}
+
+// Naam van een blad als categorie: "Sorbets" wel, "Blad1", "Sheet1" of de bladnamen van het Savour-sjabloon niet.
 function xlsxSheetCategory(name) {
   const n = String(name || '').trim();
   if (!n || /^(blad|sheet|tabelle|hoja|feuil|foglio)\s*\d*$/i.test(n)) return '';
+  if (
+    /^(voorbeeld|leeg recept|example|blank recipe|beispiel|leere rezeptur|ejemplo|receta en blanco|exemple|fiche vierge)( \(\d+\))?$/i.test(
+      n
+    )
+  )
+    return '';
   return n.slice(0, 60);
 }
 
@@ -512,11 +562,14 @@ async function importXlsxFile(file) {
   const drafts = [];
   for (const sheet of sheets) {
     const extra = { sourceFile: sheets.length > 1 ? `${file.name} · ${sheet.name}` : file.name };
-    let found = recipesFromCsv(xlsxSheetCsv(sheet.cells), extra);
+    const template = xlsxTemplateText(sheet.cells);
+    if (template === '') continue;
+    let found = template ? null : recipesFromCsv(xlsxSheetCsv(sheet.cells), extra);
     if (!found?.length) {
-      const text = xlsxSheetText(sheet.cells);
+      const text = template ? template.text : xlsxSheetText(sheet.cells);
       if (!text.trim()) continue;
       found = applyImportFixes(await readTextRecipes(file, text), text).map(d => ({ ...d, ...extra }));
+      if (template?.note) for (const d of found) d.description ||= template.note;
     }
     const cat = xlsxSheetCategory(sheet.name);
     const known = cat && categories.find(c => c.toLowerCase() === cat.toLowerCase());

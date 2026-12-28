@@ -18,7 +18,7 @@ const READER_STEPS_HEADING =
 // Ook in het Engels, Duits, Spaans en Frans: "serves 4", "for 10 covers", "für 6 Personen", "para 4 personas",
 // "pour 8 couverts". Een getal is altijd nodig: "For the sauce" is geen opbrengst.
 const READER_YIELD_LABEL =
-  /^(?:opbrengst|yield|porties?|personen|couverts|aantal(?: personen| porties| stuks)?|serves|makes|recept (?:is )?voor|hoeveelheid|voor|for|ergibt|für|rendimiento|para|raciones|rendement|pour)\s*[:=-]?\s*(.+)$/i;
+  /^(?:opbrengst|yield|porties?|personen|couverts|aantal(?: personen| porties| stuks)?|serves|makes|recept (?:is )?voor|hoeveelheid|voor|for|ergibt|ausbeute|für|rendimiento|para|raciones|rendement|pour)\s*[:=-]?\s*(.+)$/i;
 const READER_YIELD_PLAIN =
   /^\(?\s*(?:voor|for|serves|makes|für|para|pour)?\s*\d+(?:[.,-]\d+)?\s*(?:personen|persoon|pers\.?|porties?|couverts|covers|cover|people|persons|portions?|portionen|servings?|stück|stuks|st\.?|pieces|personas|raciones|porciones|comensales|personnes|parts|liter|l|kg|gram|g)\s*\)?\.?$/i;
 const READER_META_LINE =

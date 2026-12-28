@@ -66,6 +66,7 @@ Lijst (fotoband met couverts per kaart, hokjes, live via Realtime, offline wacht
 Ook als blok op het keukenteam-scherm (renderTeamMep). Maken en beheren alleen met Pro (`supabase/2026-11-17-mep-alleen-pro.sql`), afvinken voor iedereen. Importeren uit Excel/Word/tekst/foto via de MEP-lezer (`js/features/mep-reader.js`,
 test: `npm run test:mep`) en `js/features/mep-import.js`; de kok keurt alles goed in het controlescherm. Teksten die Savour opslaat via `mepTr`.
 Publieke pagina in vijf talen: `tools/site-mep-functie.mjs` (/mep-lijsten), met schermen `assets/app/[licht/]mep-*.jpg`; handleiding: eigen hoofdstuk; blog `tools/site-blog-mep.mjs`.
+Zeven artikelen van 22 t/m 28 december 2026 (wens van de eigenaar: lege dagen vullen) staan elk met alle vijf talen in één bestand: `tools/site-blog-{grootkeuken,excel,klantdelen,importeren,omzet,inkoopprijzen,mep-voorbeeld}.mjs`. Downloads: `node tools/blog-mep-pdf.mjs` (mep-lijst als PDF) en `python3 tools/blog-excel-sjabloon.py` (Excel-sjabloon; Savour leest het schoon in via `xlsxTemplateText`). Cijfers over omzet: CBS-tabel 81156ned, som bovenin `site-blog-omzet.mjs`.
 Doelgroepen (voor-wiepagina's + blog, vijf talen): koks, patissiers en banketbakkers (`tools/site-patisserie.mjs`),
 keukenbrigades, cateraars (`tools/site-catering.mjs`), bartenders en barista's, ijsmakers (`tools/site-ijs.mjs`, /voor-ijsmakers;
 foto's `assets/keuken/ijs-*.jpg`). Vakjargon per doelgroep: extra blok uit `tools/site-vakjargon.mjs`. Opdracht en fotoprompts: `docs/opdracht-doelgroepen.md`.

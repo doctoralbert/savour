@@ -1,4 +1,32 @@
 {
+  "mep-lijst-voorbeeld": {
+    "photo": "assets/keuken/mep-pass.jpg",
+    "pos": "center 55%"
+  },
+  "inkoopprijzen-horeca": {
+    "photo": "assets/keuken/ingredienten-hout.jpg",
+    "pos": "center 55%"
+  },
+  "omzet-per-medewerker-horeca": {
+    "photo": "assets/keuken/page-foodcost.jpg",
+    "pos": "center 45%"
+  },
+  "recepten-importeren-pdf-foto-link": {
+    "photo": "assets/keuken/gids-importeren.jpg",
+    "pos": "center 55%"
+  },
+  "recepten-delen-met-klanten": {
+    "photo": "assets/keuken/catering-pass.jpg",
+    "pos": "center 45%"
+  },
+  "recepten-in-excel-of-programma": {
+    "photo": "assets/keuken/page-database.jpg",
+    "pos": "center 55%"
+  },
+  "recepten-beheren-grootkeuken": {
+    "photo": "assets/keuken/catering-buffet.jpg",
+    "pos": "center 60%"
+  },
   "foodcost-zonder-prijzen-invullen": {
     "photo": "assets/keuken/page-foodcost.jpg",
     "pos": "center 45%"

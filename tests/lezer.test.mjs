@@ -2584,6 +2584,49 @@ if (sheetText !== sheetWant) {
   console.log(`✗ Excel: tabellen tegen elkaar aan worden twee blokken\n   kreeg ${JSON.stringify(sheetText)}`);
 } else console.log('✓ Excel: tabellen tegen elkaar aan worden twee blokken');
 
+// Het Excel-sjabloon uit het blog: alleen het recept, zonder prijzen, factor en totalen.
+const templateRows = [
+  ['Tomatensoep'],
+  ['Opbrengst (porties)', '10', 'Vul de witte vakken in.'],
+  ['Gewenst (porties)', '25'],
+  ['Factor', '2,5'],
+  [],
+  ['Ingrediënt', 'Hoeveelheid', 'Eenheid', 'Prijs per eenheid', 'Kosten', 'Nodig'],
+  ['Tomaten', '1,5', 'kg', '2,1', '3,15', '3,75'],
+  ['Zout'],
+  ['Totaal', '', '', '', '3,15'],
+  ['Per portie', '', '', '', '0,315'],
+  [],
+  ['Allergenen', 'Melk'],
+  [],
+  ['Bereiding'],
+  ['1. Kook de tomaten.']
+];
+const templateCells = rows =>
+  rows.flatMap((row, r) => row.map((text, c) => ({ row: r + 1, col: c + 1, text })).filter(c => c.text));
+const headStart = importSource.indexOf('const XLSX_TEMPLATE_HEADS');
+vm.runInContext(
+  importSource.slice(headStart, importSource.indexOf('// Naam van een blad als categorie')).replace(/^const/, 'var'),
+  ctx
+);
+const templateGot = JSON.stringify([
+  ctx.xlsxTemplateText(templateCells(templateRows)),
+  ctx.xlsxTemplateText(templateCells(templateRows.filter((_, i) => i !== 6 && i !== 7))),
+  ctx.xlsxTemplateText(sheetCells)
+]);
+const templateWant = JSON.stringify([
+  {
+    text: 'Tomatensoep\nOpbrengst: 10 porties\n\nIngrediënten\n1,5 kg Tomaten\nZout\n\nBereiding\n1. Kook de tomaten.',
+    note: 'Allergenen: Melk'
+  },
+  '',
+  null
+]);
+if (templateGot !== templateWant) {
+  failed++;
+  console.log(`✗ Excel: het Savour-sjabloon\n   kreeg ${templateGot}`);
+} else console.log('✓ Excel: het Savour-sjabloon');
+
 // Het voorbeeldrecept in het welkom (READER_EXAMPLE in js/features/onboarding.js): de echte lezer moet het in alle
 // vijf talen foutloos lezen, anders ziet een nieuw account meteen een slecht resultaat.
 vm.runInContext(fs.readFileSync(new URL('../js/features/onboarding.js', import.meta.url), 'utf8'), ctx);

@@ -5,48 +5,55 @@ import { TOOLS } from './site-gereedschap.mjs';
 // "Lees ook" onder een artikel: wat bij het onderwerp past (post-id's, de eerste drie die live zijn). Een nieuw artikel? Geef het hier een regel en zet
 // het bij twee of drie andere artikelen (een ingepland artikel mag ook: het verschijnt pas als het live is). Staat een artikel er niet in, dan komen de volgende drie uit het archief.
 export const READ_NEXT = {
-  'foodcost-live': ['foodcost-berekenen', 'verkoopprijs', 'gewichten', 'kosten'],
+  'mep-voorbeeld': ['mep', 'omzet', 'grootkeuken', 'catering'],
+  inkoopprijzen: ['foodcost-berekenen', 'omzet', 'foodcost-live', 'gewichten'],
+  omzet: ['kosten', 'inkoopprijzen', 'mep-voorbeeld', 'cijfers'],
+  importeren: ['import', 'notes', 'paprika', 'excel'],
+  klantdelen: ['sharing', 'omrekenen', 'allergenregels', 'rezepturblatt'],
+  excel: ['importeren', 'choose', 'rezepturblatt', 'grootkeuken'],
+  grootkeuken: ['standard', 'scaling', 'excel', 'allergenregels'],
+  'foodcost-live': ['foodcost-berekenen', 'inkoopprijzen', 'verkoopprijs', 'gewichten', 'kosten'],
   gewichten: ['omrekenen', 'scaling', 'patisserie', 'rezepturblatt'],
   rondleiding: ['import', 'mep', 'allergenen', 'werkvloer'],
   werkvloer: ['onboarding', 'sharing', 'rezepturblatt', 'team'],
   verkoopprijs: ['foodcost-live', 'foodcost-berekenen', 'kosten', 'rezepturblatt'],
   allergenregels: ['allergenen', 'rezepturblatt', 'catering'],
-  rezepturblatt: ['standard', 'allergenregels', 'verkoopprijs', 'scaling'],
-  catering: ['mep', 'allergenregels', 'bar'],
+  rezepturblatt: ['standard', 'excel', 'allergenregels', 'verkoopprijs', 'scaling'],
+  catering: ['mep', 'grootkeuken', 'allergenregels', 'bar'],
   patisserie: ['omrekenen', 'gewichten', 'ijs', 'bar', 'scaling', 'rezepturblatt', 'allergenregels', 'verkoopprijs'],
   ijs: ['omrekenen', 'patisserie', 'werkvloer', 'scaling'],
   bar: ['verkoopprijs', 'mep', 'catering', 'allergenregels'],
-  mep: ['catering', 'bar', 'werkvloer', 'patisserie'],
-  'foodcost-berekenen': ['foodcost-live', 'verkoopprijs', 'kosten', 'rezepturblatt'],
+  mep: ['mep-voorbeeld', 'catering', 'bar', 'werkvloer', 'patisserie'],
+  'foodcost-berekenen': ['foodcost-live', 'inkoopprijzen', 'verkoopprijs', 'kosten', 'rezepturblatt'],
   community: ['rondleiding', 'roadmap', 'sharing'],
   'ai-horeca': ['trust', 'notes', 'cijfers'],
   foodcost: ['foodcost-live', 'verkoopprijs', 'foodcost-berekenen', 'kosten'],
-  kosten: ['verkoopprijs', 'foodcost-berekenen', 'cijfers'],
+  kosten: ['omzet', 'verkoopprijs', 'inkoopprijzen', 'foodcost-berekenen', 'cijfers'],
   allergenen: ['allergenregels', 'rezepturblatt', 'ijs', 'patisserie'],
-  cijfers: ['kosten', 'verkoopprijs', 'hospitality'],
+  cijfers: ['omzet', 'kosten', 'verkoopprijs', 'hospitality'],
   kerntemperaturen: ['sous-vide', 'allergenregels', 'rezepturblatt', 'verkoopprijs'],
   'sous-vide': ['kerntemperaturen', 'rezepturblatt', 'verkoopprijs'],
   paprika: ['vergelijking', 'overzetten', 'choose'],
   vergelijking: ['paprika', 'choose', 'overzetten', 'rondleiding'],
-  overzetten: ['paprika', 'import', 'notes', 'rondleiding'],
+  overzetten: ['paprika', 'importeren', 'import', 'notes', 'rondleiding'],
   database: ['structure', 'offline', 'hospitality'],
   messy: ['folders', 'structure', 'rezepturblatt'],
   sharedfolders: ['sharing', 'werkvloer', 'team'],
-  standard: ['rezepturblatt', 'scaling', 'onboarding'],
+  standard: ['rezepturblatt', 'grootkeuken', 'scaling', 'onboarding'],
   logo: ['rezepturblatt', 'standard', 'database'],
   offline: ['database', 'werkvloer', 'sharing'],
-  choose: ['vergelijking', 'paprika', 'rondleiding', 'hospitality'],
-  hospitality: ['database', 'choose', 'standard'],
+  choose: ['vergelijking', 'excel', 'paprika', 'rondleiding', 'hospitality'],
+  hospitality: ['database', 'grootkeuken', 'choose', 'standard'],
   team: ['werkvloer', 'sharedfolders', 'onboarding'],
   folders: ['structure', 'messy', 'patisserie'],
-  sharing: ['werkvloer', 'sharedfolders', 'team'],
+  sharing: ['werkvloer', 'klantdelen', 'sharedfolders', 'team'],
   roadmap: ['community', 'rondleiding', 'foodcost'],
-  onboarding: ['werkvloer', 'rezepturblatt', 'standard'],
-  omrekenen: ['scaling', 'gewichten', 'rezepturblatt', 'ijs', 'verkoopprijs', 'patisserie'],
+  onboarding: ['werkvloer', 'mep-voorbeeld', 'rezepturblatt', 'standard'],
+  omrekenen: ['scaling', 'grootkeuken', 'gewichten', 'rezepturblatt', 'ijs', 'verkoopprijs', 'patisserie'],
   scaling: ['omrekenen', 'gewichten', 'rezepturblatt', 'bar', 'patisserie'],
-  import: ['overzetten', 'paprika', 'notes', 'rezepturblatt'],
+  import: ['importeren', 'overzetten', 'excel', 'paprika', 'notes', 'rezepturblatt'],
   trust: ['ai-horeca', 'notes', 'import'],
-  notes: ['import', 'trust', 'patisserie'],
+  notes: ['importeren', 'import', 'trust', 'patisserie'],
   structure: ['folders', 'messy', 'rezepturblatt']
 };
 
@@ -92,7 +99,11 @@ export const HOME_HANDY = {
     title: 'Utile dans toutes les cuisines',
     items: [
       ['rezepturblatt', 'Fiche recette', 'Ce qu’elle doit contenir, avec un modèle vierge à reprendre.'],
-      ['allergenregels', 'Règles sur les allergènes', 'Les 14 allergènes et ce que demande la loi en France, en Belgique et en Suisse.'],
+      [
+        'allergenregels',
+        'Règles sur les allergènes',
+        'Les 14 allergènes et ce que demande la loi en France, en Belgique et en Suisse.'
+      ],
       ['kerntemperaturen', 'Températures à cœur', 'Viande, volaille, poisson et fruits de mer en un coup d’œil.'],
       ['sous-vide', 'Sous vide', 'Températures et temps par produit.']
     ]
@@ -109,20 +120,66 @@ const MEP_GUIDE = {
   fr: ['fr/manuel-listes-mep', 'Manuel des listes MEP', 'Pas à pas : créer une liste, la cocher et l’imprimer.']
 };
 export const ALLERGEN_LIST = {
-  nl: ['ingredientenlijst-allergenen', 'Ingrediëntenlijst met allergenen', 'Zoek een ingrediënt op en zie welke allergenen erin zitten.'],
-  en: ['en/ingredient-list-allergens', 'Ingredient list with allergens', 'Look up an ingredient and see which allergens it contains.'],
-  de: ['de/zutatenliste-allergene', 'Zutatenliste mit Allergenen', 'Zutat nachschlagen und sehen, welche Allergene sie enthält.'],
-  es: ['es/lista-ingredientes-alergenos', 'Lista de ingredientes con alérgenos', 'Busca un ingrediente y mira qué alérgenos contiene.'],
-  fr: ['fr/liste-ingredients-allergenes', 'Liste d’ingrédients avec allergènes', 'Cherche un ingrédient et vois quels allergènes il contient.']
+  nl: [
+    'ingredientenlijst-allergenen',
+    'Ingrediëntenlijst met allergenen',
+    'Zoek een ingrediënt op en zie welke allergenen erin zitten.'
+  ],
+  en: [
+    'en/ingredient-list-allergens',
+    'Ingredient list with allergens',
+    'Look up an ingredient and see which allergens it contains.'
+  ],
+  de: [
+    'de/zutatenliste-allergene',
+    'Zutatenliste mit Allergenen',
+    'Zutat nachschlagen und sehen, welche Allergene sie enthält.'
+  ],
+  es: [
+    'es/lista-ingredientes-alergenos',
+    'Lista de ingredientes con alérgenos',
+    'Busca un ingrediente y mira qué alérgenos contiene.'
+  ],
+  fr: [
+    'fr/liste-ingredients-allergenes',
+    'Liste d’ingrédients avec allergènes',
+    'Cherche un ingrédient et vois quels allergènes il contient.'
+  ]
 };
 const PAPRIKA = {
-  nl: ['alternatief-voor-paprika', 'Alternatief voor Paprika', 'Paprika en Savour naast elkaar, voor wie in een professionele keuken werkt.'],
-  en: ['en/paprika-alternative', 'Paprika alternative', 'Paprika and Savour side by side, for anyone working in a professional kitchen.'],
-  de: ['de/paprika-alternative', 'Alternative zu Paprika', 'Paprika und Savour nebeneinander, für alle in einer Profiküche.'],
-  es: ['es/alternativa-a-paprika', 'Alternativa a Paprika', 'Paprika y Savour lado a lado, para quien trabaja en una cocina profesional.'],
-  fr: ['fr/alternative-a-paprika', 'Alternative à Paprika', 'Paprika et Savour côte à côte, pour qui travaille en cuisine professionnelle.']
+  nl: [
+    'alternatief-voor-paprika',
+    'Alternatief voor Paprika',
+    'Paprika en Savour naast elkaar, voor wie in een professionele keuken werkt.'
+  ],
+  en: [
+    'en/paprika-alternative',
+    'Paprika alternative',
+    'Paprika and Savour side by side, for anyone working in a professional kitchen.'
+  ],
+  de: [
+    'de/paprika-alternative',
+    'Alternative zu Paprika',
+    'Paprika und Savour nebeneinander, für alle in einer Profiküche.'
+  ],
+  es: [
+    'es/alternativa-a-paprika',
+    'Alternativa a Paprika',
+    'Paprika y Savour lado a lado, para quien trabaja en una cocina profesional.'
+  ],
+  fr: [
+    'fr/alternative-a-paprika',
+    'Alternative à Paprika',
+    'Paprika et Savour côte à côte, pour qui travaille en cuisine professionnelle.'
+  ]
 };
-const tool = id => Object.fromEntries(['nl', 'en', 'de', 'es', 'fr'].map(l => { const x = TOOLS.find(q => q.id === id)[l]; return [l, [x.slug, x.menu, x.short]]; }));
+const tool = id =>
+  Object.fromEntries(
+    ['nl', 'en', 'de', 'es', 'fr'].map(l => {
+      const x = TOOLS.find(q => q.id === id)[l];
+      return [l, [x.slug, x.menu, x.short]];
+    })
+  );
 export const PAGE_MORE = { scale: tool('omrekenen'), mep: MEP_GUIDE, allergens: ALLERGEN_LIST, digitise: PAPRIKA };
 export const POST_MORE = {
   allergenregels: ALLERGEN_LIST,

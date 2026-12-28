@@ -292,6 +292,13 @@ def icon(d, kind, cx, cy, r, col):
 # ---------------------------------------------------------------- covers
 # nl-adres -> (pictogram, onderwerp per taal: nl, en, de, es, fr)
 ONDERWERP = {
+    'recepten-beheren-grootkeuken': ('team', ['Grootkeuken', 'Large kitchens', 'Großküche', 'Cocina colectiva', 'Restauration collective']),
+    'recepten-in-excel-of-programma': ('grid', ['Excel', 'Excel', 'Excel', 'Excel', 'Excel']),
+    'recepten-delen-met-klanten': ('share', ['Delen met klanten', 'Sharing', 'Rezepte teilen', 'Compartir', 'Partager']),
+    'recepten-importeren-pdf-foto-link': ('doc', ['Importeren', 'Importing', 'Importieren', 'Importar', 'Importer']),
+    'omzet-per-medewerker-horeca': ('chart', ['Kengetallen', 'Benchmarks', 'Kennzahlen', 'Cifras', 'Repères']),
+    'inkoopprijzen-horeca': ('coins', ['Inkoopprijzen', 'Food prices', 'Einkaufspreise', 'Precios de compra', 'Prix d’achat']),
+    'mep-lijst-voorbeeld': ('check', ['Voorbeeld', 'Template', 'Vorlage', 'Plantilla', 'Modèle']),
     'foodcost-berekenen': ('euro', ['Foodcost', 'Food cost', 'Wareneinsatz', 'Food cost', 'Food cost']),
     'foodcost-calculator': ('calc', ['Binnenkort', 'Coming soon', 'Demnächst', 'Próximamente', 'Bientôt']),
     'ai-in-de-horeca': ('spark', ['AI', 'AI', 'KI', 'IA', 'IA']),
