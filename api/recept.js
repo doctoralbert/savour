@@ -70,6 +70,8 @@ function pageHtml(recipe, slug) {
   set(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(title)}">`);
   set(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(desc)}">`);
   set(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${esc(url)}">`);
+  // De omschrijving van de algemene Savour-afbeelding hoort niet bij het plaatje van een recept.
+  set(/<meta property="og:image:alt" content="[^"]*">/, '');
   set(
     /<meta property="og:image" content="[^"]*">/,
     `<meta property="og:image" content="${esc(image)}"><meta property="og:image:secure_url" content="${esc(image)}"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="${esc(title)}"><meta name="twitter:image" content="${esc(image)}">`
