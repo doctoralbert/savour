@@ -1,0 +1,179 @@
+<!doctype html>
+<!-- Deelafbeelding van Savour: breed (1200 × 630, gedeelde links) en vierkant (1200 × 1200, zoekresultaten en AI-antwoorden,
+     die bijsnijden tot bijna vierkant of staand; alles wat telt staat daarom in het midden).
+     Openen met ?vorm=breed|vierkant&taal=nl. Vastleggen: node tools/deelafbeelding.mjs -->
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: P;
+        src: url(../assets/fonts/playfair-400.woff2);
+      }
+      @font-face {
+        font-family: I;
+        src: url(../assets/fonts/dmsans-400.ttf);
+      }
+      @font-face {
+        font-family: I;
+        font-weight: 700;
+        src: url(../assets/fonts/dmsans-700.ttf);
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: I, sans-serif;
+        color: #f1ebdf;
+        background: radial-gradient(60% 60% at 70% 45%, rgba(232, 202, 141, 0.3), transparent 72%),
+          linear-gradient(160deg, #16211f, #070b0b);
+        position: relative;
+        overflow: hidden;
+      }
+      .brand {
+        font-family: P, serif;
+        letter-spacing: 0.3em;
+        margin-right: -0.3em;
+        white-space: nowrap;
+      }
+      .line {
+        width: 64px;
+        height: 3px;
+        background: #e8ca8d;
+        border-radius: 2px;
+      }
+      h1 {
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 1.08;
+        text-wrap: balance;
+      }
+      .url {
+        color: #e8ca8d;
+        font-weight: 700;
+      }
+      .laptop,
+      .phone {
+        position: absolute;
+        background: #0b1010;
+        border: 2px solid #56605d;
+        box-shadow: 0 34px 80px rgba(0, 0, 0, 0.65);
+        overflow: hidden;
+      }
+      .laptop {
+        border-radius: 18px;
+        padding: 9px;
+      }
+      .phone {
+        border-radius: 44px;
+        padding: 9px;
+        border-color: #87908b;
+      }
+      img {
+        display: block;
+        width: 100%;
+      }
+      .laptop img {
+        border-radius: 10px;
+      }
+      .phone img {
+        border-radius: 35px;
+      }
+      .breed {
+        width: 1200px;
+        height: 630px;
+      }
+      .breed .copy {
+        position: absolute;
+        left: 68px;
+        top: 0;
+        height: 630px;
+        width: 470px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 28px;
+        align-items: flex-start;
+      }
+      .breed .brand {
+        font-size: 54px;
+      }
+      .breed h1 {
+        font-size: 46px;
+      }
+      .breed .url {
+        font-size: 30px;
+      }
+      .breed .laptop {
+        left: 575px;
+        top: 92px;
+        width: 700px;
+      }
+      .breed .phone {
+        left: 880px;
+        top: 66px;
+        width: 252px;
+      }
+      .vierkant {
+        width: 1200px;
+        height: 1200px;
+      }
+      .vierkant .copy {
+        position: absolute;
+        inset: 70px 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 26px;
+        text-align: center;
+      }
+      .vierkant .brand {
+        font-size: 118px;
+        line-height: 1;
+      }
+      .vierkant h1 {
+        font-size: 52px;
+        max-width: 760px;
+      }
+      .vierkant .url {
+        display: none;
+      }
+      .vierkant .laptop {
+        left: 90px;
+        top: 440px;
+        width: 1020px;
+      }
+      .vierkant .phone {
+        left: 420px;
+        top: 415px;
+        width: 360px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="laptop"><img id="l" alt="" /></div>
+    <div class="phone"><img id="t" alt="" /></div>
+    <div class="copy">
+      <div class="brand">SAVOUR</div>
+      <div class="line"></div>
+      <h1 id="h"></h1>
+      <div class="url">savour.page</div>
+    </div>
+    <script>
+      const q = new URLSearchParams(location.search);
+      const taal = q.get('taal') || 'nl';
+      document.body.className = q.get('vorm') || 'breed';
+      document.getElementById('h').textContent = {
+        nl: 'De receptenapp voor professionele koks',
+        en: 'The recipe app for professional chefs',
+        de: 'Die Rezepte-App für Profiköche',
+        es: 'La app de recetas para cocineros profesionales',
+        fr: 'L’appli de recettes des cuisiniers professionnels'
+      }[taal];
+      l.src = `../assets/app/bibliotheek-${taal}.jpg`;
+      t.src = `../assets/app/recept-${taal}.jpg`;
+    </script>
+  </body>
+</html>
