@@ -541,7 +541,9 @@ function shareEmail() {
     'mailto:?subject=' +
     encodeURIComponent('Savour · ' + activeShareTitle) +
     '&body=' +
-    encodeURIComponent('Bekijk dit recept in Savour:\n\n' + linkWithSource(activeShareUrl, 'email'));
+    encodeURIComponent(
+      inOwnLanguage('Bekijk dit recept in Savour:') + '\n\n' + linkWithSource(activeShareUrl, 'email')
+    );
 }
 
 function closeShare() {

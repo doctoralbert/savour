@@ -30,7 +30,7 @@ async function inviteColleague() {
     return;
   }
   const link = referralLink();
-  const message = `${t('Ik bewaar mijn recepten in Savour, handig in de keuken. Probeer het via deze link, je krijgt 7 dagen Savour Pro gratis:')} ${link}`;
+  const message = `${inOwnLanguage('Ik bewaar mijn recepten in Savour, handig in de keuken. Probeer het via deze link, je krijgt 7 dagen Savour Pro gratis:')} ${link}`;
   const count = Number(currentUser.app_metadata?.referral_rewards) || 0;
   const options = [{ label: 'Link kopiëren', value: 'copy', primary: true }];
   options.push({ label: 'Delen via WhatsApp', value: 'whatsapp' });

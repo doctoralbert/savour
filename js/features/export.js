@@ -131,22 +131,22 @@ function docxIngredientRuns(line) {
   return (amount ? docxRun(amount, true) : '') + docxRun(rest);
 }
 
-function docxYield(r, label = 'Opbrengst · ') {
-  return r.yield ? docxPara('Meta', docxRun(label) + docxRun(r.yield, true)) : '';
+function docxYield(r) {
+  return r.yield ? docxPara('Meta', docxRun(`${inOwnLanguage('Opbrengst')} · `) + docxRun(r.yield, true)) : '';
 }
 
 // Alle recepten in één bestand, eenvoudig: titel, opbrengst, ingrediënten en bereiding, witruimte ertussen.
 function simpleRecipesBody(list) {
-  const day = new Date().toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
-  const out = [docxPara('Meta', docxRun(`${list.length} recepten uit Savour · ${day}`))];
+  const day = new Date().toLocaleDateString(currentLanguage, { day: 'numeric', month: 'long', year: 'numeric' });
+  const out = [docxPara('Meta', docxRun(`${inOwnLanguage(`${list.length} recepten uit Savour`)} · ${day}`))];
   for (const r of list) {
     out.push(docxPara('RecipeTitle', docxRun(r.title)));
-    if (r.yield) out.push(docxPara('Meta', docxRun('Opbrengst: ') + docxRun(r.yield)));
-    out.push(docxPara('Label', docxRun('Ingrediënten')));
+    if (r.yield) out.push(docxPara('Meta', docxRun(`${inOwnLanguage('Opbrengst')}: `) + docxRun(r.yield)));
+    out.push(docxPara('Label', docxRun(inOwnLanguage('Ingrediënten'))));
     for (const x of r.ingredients?.length ? r.ingredients : ['—'])
       out.push(docxPara('Item', docxRun('•  ') + docxIngredientRuns(x)));
     if (r.steps?.length) {
-      out.push(docxPara('Label', docxRun('Bereiding')));
+      out.push(docxPara('Label', docxRun(inOwnLanguage('Bereiding'))));
       r.steps.forEach((x, i) => out.push(docxPara('Item', docxRun(`${i + 1}.  `) + docxRun(x))));
     }
   }
@@ -157,10 +157,10 @@ function simpleRecipesBody(list) {
 function styledRecipeBody(r) {
   const cell = content => `<w:tc><w:tcPr><w:tcW w:w="4680" w:type="dxa"/></w:tcPr>${content || '<w:p/>'}</w:tc>`;
   const ingredients =
-    docxPara('ColHead', docxRun('Ingrediënten')) +
+    docxPara('ColHead', docxRun(inOwnLanguage('Ingrediënten'))) +
     (r.ingredients?.length ? r.ingredients : ['—']).map(x => docxPara('Ingredient', docxIngredientRuns(x))).join('');
   const steps = r.steps?.length
-    ? docxPara('ColHead', docxRun('Bereiding')) +
+    ? docxPara('ColHead', docxRun(inOwnLanguage('Bereiding'))) +
       r.steps.map((x, i) => docxPara('Step', docxRun(`${i + 1}.  `, true) + docxRun(x))).join('')
     : '';
   const table = `<w:tbl><w:tblPr><w:tblW w:w="9638" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="0" w:type="dxa"/><w:right w:w="280" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="4819"/><w:gridCol w:w="4819"/></w:tblGrid><w:tr>${cell(ingredients)}${cell(steps)}</w:tr></w:tbl>`;

@@ -53,7 +53,7 @@ function communityWhen(date) {
 
 function communityAuthor(row) {
   const badge = row.author_is_admin ? ` <span class="cm-badge">${esc(t('Team Savour'))}</span>` : '';
-  return `<b translate="no">${esc(row.author_name || t('Kok'))}</b>${badge}`;
+  return `<b translate="no">${esc(row.author_name || inOwnLanguage('Kok'))}</b>${badge}`;
 }
 
 function communityError(error) {

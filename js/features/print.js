@@ -252,7 +252,8 @@ function pickRecipesToPrint(m, list) {
     .filter(g => g.ids.length);
   const inGroup = new Set(groups.flatMap(g => g.ids));
   const rest = list.map(r => String(r.id)).filter(id => !inGroup.has(id));
-  if (rest.length) groups.push({ name: groups.length ? 'Overige recepten' : 'Alle recepten', ids: rest });
+  if (rest.length)
+    groups.push({ name: inOwnLanguage(groups.length ? 'Overige recepten' : 'Alle recepten'), ids: rest });
   const row = id =>
     `<label class="print-pick-row"><input type="checkbox" data-pick="${esc(id)}" checked><span translate="no">${esc(byId.get(id).title)}</span></label>`;
   const html = groups

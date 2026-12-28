@@ -853,7 +853,6 @@
     btn.className = 'sv-scroll-top';
     btn.setAttribute('aria-label', label);
     btn.title = label;
-    btn.setAttribute('translate', 'no');
     btn.innerHTML =
       '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
     // Wat scrolt er: het venster (null), of een groot eigen scrollvak zoals /admin (.admin-shell). In dat

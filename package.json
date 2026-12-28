@@ -11,7 +11,8 @@
     "indexnow": "node tools/indexnow.mjs",
     "rondleiding": "node tools/rondleiding-vastleggen.mjs",
     "test:foodcost": "node tests/foodcost.test.mjs",
-    "test:pakbon": "node tests/pakbon.test.mjs"
+    "test:pakbon": "node tests/pakbon.test.mjs",
+    "test:vertaling": "node tests/vertaling.test.mjs"
   },
   "devDependencies": {
     "prettier": "3.3.3"

@@ -527,7 +527,7 @@ function openProductCleanup() {
     check(
       'apart',
       i,
-      `<span translate="no">${esc(x.out.join(', '))}</span><span class="autolink-arrow">→</span><b>${t('eigen product')}</b><small translate="no">${esc(t('uit'))} ${esc(x.product.name)}${x.removed.length ? ` · − ${esc(allergenNames(x.removed))}` : ''}</small>`
+      `<span translate="no">${esc(x.out.join(', '))}</span><span class="autolink-arrow">→</span><b>${t('eigen product')}</b><small translate="no">${esc(inOwnLanguage('uit'))} ${esc(x.product.name)}${x.removed.length ? ` · − ${esc(allergenNames(x.removed))}` : ''}</small>`
     )
   );
   const removes = plan.remove.map((x, i) => check('remove', i, `<b translate="no">${esc(x.product.name)}</b>`));

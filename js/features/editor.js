@@ -211,7 +211,8 @@ function syncStructuredEditor() {
             .map(x => x.trim())
             .filter(Boolean);
           // Een deel zonder naam krijgt zijn nummer; alleen het eerste mag zonder kopje.
-          const name = p.name || (i ? `Deel ${i + 1}` : editorParts.length > 1 ? 'Deel 1' : '');
+          const name =
+            p.name || (i ? inOwnLanguage(`Deel ${i + 1}`) : editorParts.length > 1 ? inOwnLanguage('Deel 1') : '');
           return lines.length && name ? [`${name}:`, ...lines] : lines;
         })
         .join('\n');

@@ -1845,7 +1845,9 @@ function shareInviteWhatsApp() {
   const u = $('inviteLink').textContent;
   window.open(
     'https://wa.me/?text=' +
-      encodeURIComponent('Uitnodiging voor ' + activeInviteTitle + ' in Savour: ' + linkWithSource(u, 'whatsapp')),
+      encodeURIComponent(
+        inOwnLanguage(`Uitnodiging voor ${activeInviteTitle} in Savour`) + ': ' + linkWithSource(u, 'whatsapp')
+      ),
     '_blank',
     'noopener'
   );
@@ -1857,7 +1859,7 @@ function shareInviteTelegram() {
     'https://t.me/share/url?url=' +
       encodeURIComponent(linkWithSource(u, 'telegram')) +
       '&text=' +
-      encodeURIComponent('Uitnodiging voor ' + activeInviteTitle + ' in Savour'),
+      encodeURIComponent(inOwnLanguage(`Uitnodiging voor ${activeInviteTitle} in Savour`)),
     '_blank',
     'noopener'
   );
@@ -1869,10 +1871,12 @@ function shareInviteEmail(to = '') {
     'mailto:' +
     String(to).replace(/[^\w.@+-]/g, '') +
     '?subject=' +
-    encodeURIComponent('Uitnodiging voor ' + activeInviteTitle + ' in Savour') +
+    encodeURIComponent(inOwnLanguage(`Uitnodiging voor ${activeInviteTitle} in Savour`)) +
     '&body=' +
     encodeURIComponent(
-      'Je bent uitgenodigd voor het keukenteam ' + activeInviteTitle + ' in Savour.\n\n' + linkWithSource(u, 'email')
+      inOwnLanguage(`Je bent uitgenodigd voor het keukenteam ${activeInviteTitle} in Savour.`) +
+        '\n\n' +
+        linkWithSource(u, 'email')
     );
 }
 

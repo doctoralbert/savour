@@ -303,7 +303,7 @@ function menusAllergensHtml(m) {
         .map(u => {
           const name = ingredientNameOf(u.line);
           return edit
-            ? `<button type="button" class="mn-al-link" onclick="menusLinkIngredient('${escJs(d.id)}','${escJs(u.key)}','${escJs(name)}')" title="${esc(t('Kies wat dit is'))}" translate="no">${esc(name)}</button>`
+            ? `<button type="button" class="mn-al-link" onclick="menusLinkIngredient('${escJs(d.id)}','${escJs(u.key)}','${escJs(name)}')" title="${esc(fcT('Kies wat dit is'))}" translate="no">${esc(name)}</button>`
             : `<span translate="no">${esc(name)}</span>`;
         })
         .join(', ');
@@ -485,7 +485,7 @@ function menusCardHtml(menuId) {
   });
   const section = g => {
     const title = g.name
-      ? `<h3 class="mn-section">${edit ? `<button type="button" onclick="menusEditSection('${escJs(String(menuId))}', '${escJs(g.name)}')" title="${esc(t('Kop aanpassen'))}" translate="no">${esc(g.name)}</button>` : `<span translate="no">${esc(g.name)}</span>`}</h3>`
+      ? `<h3 class="mn-section">${edit ? `<button type="button" onclick="menusEditSection('${escJs(String(menuId))}', '${escJs(g.name)}')" title="${esc(fcT('Kop aanpassen'))}" translate="no">${esc(g.name)}</button>` : `<span translate="no">${esc(g.name)}</span>`}</h3>`
       : groups.length > 1
         ? `<h3 class="mn-section is-none"><span>${esc(t('Nog zonder kop'))}</span></h3>`
         : '';

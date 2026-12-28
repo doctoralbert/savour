@@ -942,7 +942,7 @@ function fillDemoFoodcost(d) {
       id: 'demo-pr-' + n,
       product_id: id,
       supplier_id: x.supplier === 0 ? 'demo-s-0' : null,
-      pack_text: x.packText || '',
+      pack_text: inOwnLanguage(x.packText || ''),
       pack_qty: x.pack[0],
       pack_unit: x.pack[1],
       price: x.price,

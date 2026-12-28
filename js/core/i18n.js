@@ -8,6 +8,7 @@
 
 const I18N_LANGUAGES = { nl: 'Nederlands', en: 'English', de: 'Deutsch', es: 'Español', fr: 'Français' };
 const I18N_ATTRIBUTES = ['placeholder', 'title', 'aria-label', 'alt'];
+const I18N_FIELDS = 'textarea, input, select';
 let currentLanguage = 'nl';
 let i18nDictionary = null; // { strings: Map, patterns: [[RegExp, vervanging]] }
 let i18nObserver = null;
@@ -27,11 +28,26 @@ function getSavedLanguage() {
   }
 }
 
-// Vertaalt één tekst; geeft null als er geen vertaling is.
+// Vertaalt één tekst; geeft null als er geen vertaling is. Wat al is opgezocht, blijft onthouden tot de taal wisselt.
+let i18nFound = new Map();
+
 function translateText(text) {
   if (!i18nDictionary || currentLanguage === 'nl') return null;
+  const raw = String(text);
+  if (i18nFound.has(raw)) return i18nFound.get(raw);
+  const result = translatePhrase(raw) ?? translateInParts(raw);
+  if (i18nFound.size > 5000) i18nFound.clear();
+  i18nFound.set(raw, result);
+  return result;
+}
+
+// Zoekt de tekst precies zo op in de woordenlijst (eerst de vaste teksten, dan de patronen met een getal of naam).
+function translatePhrase(text) {
   // Een zacht afbreekstreepje (&shy;) hoort niet bij de tekst zelf.
-  const key = String(text).replace(/­/g, '').replace(/\s+/g, ' ').trim();
+  const key = String(text)
+    .replace(/\u00ad/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
   if (!key) return null;
   const direct = i18nDictionary.strings.get(key);
   if (direct) return direct;
@@ -40,6 +56,27 @@ function translateText(text) {
   }
   return null;
 }
+
+// Staat de hele tekst niet in de lijst, dan per onderdeel: elke alinea of regel, elk stuk tussen punten (·), en een
+// tekst met alleen een leesteken of pijltje eromheen ("Opbrengst:", "← Gerecht"). Zo blijft er geen Nederlands staan
+// als een scherm een vertaalde tekst net iets anders opmaakt. Wat niemand kent (een naam) blijft zoals het is.
+function translateInParts(text) {
+  for (const divider of [/(\s*\n\s*)/, /(\s+·\s+)/]) {
+    const parts = text.trim().split(divider);
+    if (parts.length < 2) continue;
+    const done = parts.map((part, i) => (i % 2 ? part : translateText(part)));
+    if (done.some((part, i) => i % 2 === 0 && part !== null)) return done.map((part, i) => part ?? parts[i]).join('');
+  }
+  const [, before, core, after] = text.trim().match(/^([←→+＋–·•✓(\s]*)([^]*?)([\s:.,…→›)]*)$/);
+  if (!core || (!before && !after)) return null;
+  const translated = translatePhrase(core);
+  if (!translated) return null;
+  // In het Frans hoort er een spatie voor de dubbele punt.
+  return before + translated + (currentLanguage === 'fr' ? after.replace(/^:/, '\u00a0:') : after);
+}
+
+// Voor tekst die niet op het scherm maar in een bestand, mail of opgeslagen naam komt: daar kijkt de vertaler niet mee.
+const inOwnLanguage = text => translateText(text) || text;
 
 function isTranslatable(node) {
   const el = node.nodeType === 1 ? node : node.parentElement;
@@ -74,6 +111,8 @@ function translateAttributes(el) {
 }
 
 function translateTree(root) {
+  // Wat in een invulvak staat is van de kok (nooit vertalen), maar de grijze voorbeeldtekst is van Savour.
+  if (root?.nodeType === 1 && root.matches(I18N_FIELDS)) translateAttributes(root);
   if (!root || (root.nodeType === 1 && !isTranslatable(root))) return;
   if (root.nodeType === 3) {
     if (isTranslatable(root)) translateTextNode(root);
@@ -81,10 +120,12 @@ function translateTree(root) {
   }
   if (root.nodeType === 1) translateAttributes(root);
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
-    acceptNode: n =>
-      n.nodeType === 1 && n.matches('[translate="no"], script, style, textarea, code')
-        ? NodeFilter.FILTER_REJECT
-        : NodeFilter.FILTER_ACCEPT
+    acceptNode: n => {
+      if (n.nodeType !== 1 || !n.matches('[translate="no"], script, style, textarea, code'))
+        return NodeFilter.FILTER_ACCEPT;
+      if (n.matches(I18N_FIELDS)) translateAttributes(n);
+      return NodeFilter.FILTER_REJECT;
+    }
   });
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
     if (n.nodeType === 3) {
@@ -147,6 +188,7 @@ async function setLanguage(lang) {
   }
   currentLanguage = lang;
   if (lang === 'nl') i18nDictionary = null;
+  i18nFound = new Map();
   try {
     localStorage.setItem('savour_lang', lang);
   } catch (e) {}

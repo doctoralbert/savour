@@ -108,6 +108,9 @@ Vercel bouwt alleen `main` en de testtak `savour-3` (`vercel.json` → `git.depl
 - Teksten in de interface en code-commentaar zijn Nederlands. De app is ook in het Engels, Duits, Spaans en Frans
   (taalknop bovenin, `js/core/i18n.js`). Nieuwe interfacetekst? Voeg een regel toe in `tools/vertalingen.mjs`
   en de Franse regel in `tools/vertalingen-fr.mjs`, en draai `node tools/build-i18n.mjs`. Recepten en namen van gebruikers worden nooit vertaald.
+  De vertaler werkt op wat er op het scherm staat (`t()` zelf vertaalt niet). Tekst die daar niet langs komt (Word-bestand, mail, opgeslagen
+  naam, binnen `translate="no"`) gaat via `inOwnLanguage()`. Ook foutmeldingen van `api/` horen in de woordenlijst. Een specifiek patroon
+  staat vóór een algemener patroon. Test: `npm run test:vertaling` (28 december 2026, na een melding van een Engelstalige gebruiker).
 - Vindbaarheid (zoekmachines en AI): de losse pagina's (`/over-savour`, `/en/about`, ...) en `sitemap.xml` worden
   gemaakt door `node tools/build-seo.mjs` uit de teksten in `public-pages.js` en de Pro-pagina. Teksten daar
   aangepast? Draai daarna `node tools/build-i18n.mjs && node tools/build-seo.mjs`. Verder: `robots.txt`, `llms.txt`,
