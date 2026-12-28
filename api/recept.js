@@ -220,7 +220,7 @@ export default async function handler(req, res) {
     if (wantsImage) {
       if (!recipe) {
         res.status(302);
-        res.setHeader('Location', '/assets/savour-og.png');
+        res.setHeader('Location', '/assets/deel/savour-page-receptenapp-voor-koks.jpg');
         return res.end();
       }
       const png = await imagePng(recipe);

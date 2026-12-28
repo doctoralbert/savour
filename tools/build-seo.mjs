@@ -329,6 +329,27 @@ const localPath = (path, lang) => {
   const hit = PATH_INDEX.get(p.replace(/\/$/, ''));
   return (hit?.[lang] ? href(hit[lang]) : p) + (hash ? `#${hash}` : '');
 };
+// Deelafbeeldingen per taal (node tools/deelafbeelding.mjs): breed voor gedeelde links, vierkant voor zoekresultaten en
+// AI-antwoorden. De bestandsnaam noemt savour.page, omdat er meer apps zijn die Savour heten.
+const SHARE_NAME = {
+  nl: 'savour-page-receptenapp-voor-koks',
+  en: 'savour-page-recipe-app-for-chefs',
+  de: 'savour-page-rezepte-app-fuer-koeche',
+  es: 'savour-page-app-de-recetas-para-cocineros',
+  fr: 'savour-page-appli-de-recettes-pour-cuisiniers'
+};
+const shareImage = (lang, square = false) => `/assets/deel/${SHARE_NAME[lang]}${square ? '-vierkant' : ''}.jpg`;
+const SHARE_ALT = {
+  nl: 'Savour (savour.page), de receptenapp voor professionele koks, op telefoon en computer',
+  en: 'Savour (savour.page), the recipe app for professional chefs, on phone and computer',
+  de: 'Savour (savour.page), die Rezepte-App für Profiköche, auf Handy und Computer',
+  es: 'Savour (savour.page), la app de recetas para cocineros profesionales, en móvil y ordenador',
+  fr: 'Savour (savour.page), l’appli de recettes des cuisiniers professionnels, sur téléphone et ordinateur'
+};
+const shareObjects = lang => [
+  { '@type': 'ImageObject', url: SITE + shareImage(lang, true), width: 1200, height: 1200, caption: SHARE_ALT[lang] },
+  { '@type': 'ImageObject', url: SITE + shareImage(lang), width: 1200, height: 630, caption: SHARE_ALT[lang] }
+];
 // Dezelfde organisatie als in de kop van index.html (@id), zodat zoekmachines alle pagina's aan deze Savour koppelen.
 const ORG = {
   '@type': 'Organization',
@@ -1707,7 +1728,7 @@ ${alternates.map(([l, h]) => `<link rel="alternate" hreflang="${l}" href="${h}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${canonical}">
-<meta property="og:image" content="${image ? SITE + image : `${SITE}/assets/${lang === 'en' ? 'savour-og-en.png?v=3' : 'savour-og.png?v=3'}`}">
+<meta property="og:image" content="${image ? SITE + image : SITE + shareImage(lang)}">${image ? '' : `\n<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(SHARE_ALT[lang])}">`}
 <meta property="og:locale" content="${{ nl: 'nl_NL', en: 'en_GB', de: 'de_DE', es: 'es_ES', fr: 'fr_FR' }[lang] || 'en_GB'}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d1314">
@@ -2343,7 +2364,7 @@ for (const lang of LANGS) {
       body: c =>
         pageTop(c, s.h1, s.lead, PAGE_PHOTO[STORY.nl.slug]) +
         featureFacts('about', lang) +
-        `<article class="site-article"><div class="site-wrap site-narrow site-prose">${aboutChapters(s, lang)}</div></article>${featureFaq('about', lang)}
+        `<article class="site-article"><div class="site-wrap site-narrow site-prose">${aboutChapters(s, lang)}<figure class="post-shot"><img src="${assetV(shareImage(lang, true))}" alt="${esc(SHARE_ALT[lang])}" width="1200" height="1200" loading="lazy"><figcaption>${esc(SHARE_ALT[lang])}</figcaption></figure></div></article>${featureFaq('about', lang)}
 <section class="site-section tint"><div class="site-wrap"><h2 class="reveal">${esc(s.valuesTitle)}</h2><div class="site-values">${s.values.map(([t, d]) => `<div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div></div></section>`
     });
   }
@@ -2859,11 +2880,15 @@ const HOME_META = {
     swap(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(fitDesc(m.desc))}">`);
     swap(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${home}">`);
     swap(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(m.ogTitle)}">`);
-    if (lang === 'en')
-      swap(
-        /<meta property="og:image" content="[^"]*">/,
-        `<meta property="og:image" content="${SITE}/assets/savour-og-en.png?v=3">`
-      );
+    swap(
+      /<meta property="og:image" content="[^"]*">/,
+      `<meta property="og:image" content="${SITE + shareImage(lang)}">`
+    );
+    swap(
+      /<meta property="og:image:alt" content="[^"]*">/,
+      `<meta property="og:image:alt" content="${esc(SHARE_ALT[lang])}">`
+    );
+    swap(/"image":\[\{"@type":"ImageObject"[^\]]*\]/, `"image":${JSON.stringify(shareObjects(lang))}`);
     swap(
       /<meta property="og:description" content="[^"]*">/,
       `<meta property="og:description" content="${esc(m.ogDesc)}">`
@@ -3023,7 +3048,8 @@ const homeAlts = [
 const SITEMAP_SHOTS = ['bibliotheek', 'recept', 'importeren', 'brigade', 'kookmodus'];
 const imagesFor = lang =>
   [
-    `${SITE}/assets/${lang === 'en' ? 'savour-og-en.png' : 'savour-og.png'}`,
+    SITE + shareImage(lang, true),
+    SITE + shareImage(lang),
     ...SITEMAP_SHOTS.map(f => `${SITE}/assets/app/${f}-${lang}.jpg`)
   ]
     .map(u => `<image:image><image:loc>${u}</image:loc></image:image>`)

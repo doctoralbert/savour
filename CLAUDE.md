@@ -115,8 +115,8 @@ Vercel bouwt alleen `main` en de testtak `savour-3` (`vercel.json` → `git.depl
 - Vindbaarheid (zoekmachines en AI): de losse pagina's (`/over-savour`, `/en/about`, ...) en `sitemap.xml` worden
   gemaakt door `node tools/build-seo.mjs` uit de teksten in `public-pages.js` en de Pro-pagina. Teksten daar
   aangepast? Draai daarna `node tools/build-i18n.mjs && node tools/build-seo.mjs`. Verder: `robots.txt`, `llms.txt`,
-  de kop van `index.html` (beschrijving, Open Graph, schema.org) en de deelafbeelding `assets/savour-og.png`
-  (`tools/og-image.html`).
+  de kop van `index.html` (beschrijving, Open Graph, schema.org) en de deelafbeeldingen in `assets/deel/`
+  (breed en vierkant, vijf talen: `node tools/deelafbeelding.mjs`; opnieuw draaien als het menu of de schermen veranderen). ChatGPT toonde een plaatje van een andere app die ook Savour heet; laat daarom savour.page in de bestandsnaam en omschrijving staan.
 - Eigen foto's (`assets/keuken`, `assets/kladjes`) hebben een keurmerkje rechtsonder (donker plaatje met woordmerk): nieuwe
   foto erin zetten en `node tools/keurmerk.mjs` draaien. Waar de site een foto bijsnijdt (bovenaan een pagina, duo's)
   staat hetzelfde keurmerkje als laag erop (`PHOTO_MARK` in `tools/build-seo.mjs`, `.photo-mark` in `css/site.css`). De originelen staan in `beelden-origineel/` (niet online, `.vercelignore`).
