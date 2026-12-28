@@ -49,6 +49,7 @@ import { GROEP2 } from './site-verdieping-groep2.mjs';
 import { GROEP3 } from './site-verdieping-groep3.mjs';
 import { GROEP4 } from './site-verdieping-groep4.mjs';
 import { GROEP5 } from './site-verdieping-groep5.mjs';
+import { GROEP6 } from './site-verdieping-groep6.mjs';
 import { VERDIEPING_TALEN } from './site-verdieping-talen.mjs';
 import { BLOG_RICH } from './site-blog-rich.mjs';
 import { BLOG_NU } from './site-blog-nu.mjs';
@@ -654,6 +655,18 @@ for (const [id, langs] of Object.entries({ ...GROEP1, ...GROEP2, ...GROEP3, ...G
     richNeed(id === 'inladen' ? SERVICE[lang].faqs : FEATURE_RICH[id]?.[lang]?.faq, `vragen ${id} ${lang}`).push(
       ...faq
     );
+  }
+}
+// Het gratis gereedschap (tools/site-verdieping-groep6.mjs): secties vóór de afsluitende sectie, vragen achteraan.
+for (const [id, langs] of Object.entries(GROEP6)) {
+  const x = richNeed(
+    TOOLS.find(q => q.id === id),
+    `gereedschap ${id}`
+  );
+  for (const lang of LANGS) {
+    const { sections, faq } = richMap(richNeed(langs[lang], `${id} ${lang}`), lang);
+    x[lang].sections.splice(-1, 0, ...sections);
+    x[lang].faq.push(...faq);
   }
 }
 for (const [slug, langs] of Object.entries(BLOG_RICH)) {
@@ -2248,7 +2261,7 @@ for (const lang of LANGS) {
           mainEntity: t.faq.map(([q, a]) => ({
             '@type': 'Question',
             name: q,
-            acceptedAnswer: { '@type': 'Answer', text: a }
+            acceptedAnswer: { '@type': 'Answer', text: a.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') }
           }))
         }
       ],

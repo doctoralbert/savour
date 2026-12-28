@@ -336,13 +336,13 @@ export const TOOLS = [
                 'Per ingrediënt de hoeveelheid, de inkoopprijs en waar die prijs voor geldt (per kilo, liter of stuk).'
               ],
               [
-                'Opbrengst',
-                'Het deel dat overblijft na schoonmaken of uitbenen. Haal je 850 gram uit een kilo, vul dan 85 in.'
+                'Afval',
+                'Het deel dat je weggooit bij het schoonmaken of uitbenen. Haal je 850 gram uit een kilo, vul dan 15 in.'
               ],
               ['Porties', 'Voor hoeveel porties het recept is. De calculator deelt de kosten daardoor.'],
               [
                 'Doel en prijs',
-                'Schuif je doel-foodcost en lees de adviesprijs af, of vul je eigen kaartprijs in voor je foodcost en marge.'
+                'Vul je doel-foodcost in en lees de adviesprijs af, of vul je eigen kaartprijs in voor je foodcost en marge.'
               ]
             ]
           }
@@ -387,11 +387,11 @@ export const TOOLS = [
                 'Ingredients',
                 'Per ingredient the quantity, the purchase price and what that price is for (per kilo, litre or piece).'
               ],
-              ['Yield', 'The share left after trimming or boning. If you get 850 grams from a kilo, enter 85.'],
+              ['Waste', 'The share you lose when trimming or boning. If you get 850 grams from a kilo, enter 15.'],
               ['Portions', 'How many portions the recipe makes. The calculator divides the cost by it.'],
               [
                 'Target and price',
-                'Slide your target food cost and read the suggested price, or enter your own menu price for your food cost and margin.'
+                'Enter your target food cost and read the suggested price, or enter your own menu price for your food cost and margin.'
               ]
             ]
           }
@@ -440,13 +440,13 @@ export const TOOLS = [
                 'Pro Zutat die Menge, den Einkaufspreis und wofür dieser Preis gilt (pro Kilo, Liter oder Stück).'
               ],
               [
-                'Ausbeute',
-                'Der Teil, der nach dem Putzen oder Auslösen übrig bleibt. Bekommst du 850 Gramm aus einem Kilo, trag 85 ein.'
+                'Abfall',
+                'Der Teil, der beim Putzen oder Auslösen wegfällt. Bekommst du 850 Gramm aus einem Kilo, trag 15 ein.'
               ],
               ['Portionen', 'Für wie viele Portionen das Rezept ist. Der Rechner teilt die Kosten dadurch.'],
               [
                 'Ziel und Preis',
-                'Schiebe deinen Ziel-Wareneinsatz und lies den Preisvorschlag ab, oder trag deinen eigenen Kartenpreis für Wareneinsatz und Rohertrag ein.'
+                'Trag deinen Ziel-Wareneinsatz ein und lies den Preisvorschlag ab, oder trag deinen eigenen Kartenpreis für Wareneinsatz und Rohertrag ein.'
               ]
             ]
           }
@@ -491,14 +491,11 @@ export const TOOLS = [
                 'Ingredientes',
                 'Por ingrediente, la cantidad, el precio de compra y a qué se refiere ese precio (por kilo, litro o unidad).'
               ],
-              [
-                'Rendimiento',
-                'La parte que queda después de limpiar o deshuesar. Si sacas 850 gramos de un kilo, introduce 85.'
-              ],
+              ['Merma', 'La parte que se pierde al limpiar o deshuesar. Si sacas 850 gramos de un kilo, introduce 15.'],
               ['Raciones', 'Cuántas raciones da la receta. La calculadora divide el coste entre ellas.'],
               [
                 'Objetivo y precio',
-                'Mueve tu food cost objetivo y lee el precio sugerido, o introduce tu propio precio de carta para ver tu food cost y margen.'
+                'Introduce tu food cost objetivo y lee el precio sugerido, o introduce tu propio precio de carta para ver tu food cost y margen.'
               ]
             ]
           }
@@ -543,14 +540,11 @@ export const TOOLS = [
                 'Ingrédients',
                 'Pour chaque ingrédient, la quantité, le prix d’achat et l’unité de ce prix (au kilo, au litre ou à la pièce).'
               ],
-              [
-                'Rendement',
-                'La part qui reste après parage ou désossage. Si tu obtiens 850 grammes d’un kilo, saisis 85.'
-              ],
+              ['Perte', 'La part perdue au parage ou au désossage. Si tu obtiens 850 grammes d’un kilo, saisis 15.'],
               ['Portions', 'Le nombre de portions de la recette. Le calculateur divise le coût par ce nombre.'],
               [
                 'Objectif et prix',
-                'Fais glisser ton food cost cible et lis le prix conseillé, ou saisis ton propre prix carte pour ton food cost et ta marge.'
+                'Saisis ton food cost cible et lis le prix conseillé, ou saisis ton propre prix carte pour ton food cost et ta marge.'
               ]
             ]
           }

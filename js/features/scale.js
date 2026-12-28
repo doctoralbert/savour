@@ -224,7 +224,8 @@ const SPOON_WORDS = {
 function pickUnit(valueInBase, unit, unitText) {
   const plural = v => v > 1 + 1e-9;
   if (unit.family === 'spoon') {
-    const lang = unit.style;
+    // EL en TL in hoofdletters (zo schrijf je het in het Duits) blijven hoofdletters.
+    const lang = unit.style === 'nl' && /^[ET]L\.?$/.test(unitText) ? 'de' : unit.style;
     const long = /lepel|spoon|löffel|cuchar|cuill/i.test(unitText);
     const words = SPOON_WORDS[lang][long ? 'long' : 'short'];
     let size = 5;
