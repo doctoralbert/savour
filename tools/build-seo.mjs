@@ -1687,11 +1687,21 @@ const webPage = (lang, title, desc, canonical) => ({
   publisher: ORG
 });
 
+// Koppen op de telefoon breken geen woorden af (css/site.css). Alleen deze Duitse woorden zijn breder dan het scherm en
+// krijgen in h1 en h2 een zacht afbreekteken: het streepje staat er alleen als het woord niet past.
+const LONG_WORDS = [
+  ['Allergeninformationsverordnung', 'Allergen&shy;informations&shy;verordnung'],
+  ['Allergenkennzeichnung', 'Allergen&shy;kennzeichnung'],
+  ['Geschäftsbedingungen', 'Geschäfts&shy;bedingungen']
+];
+const softHyphens = html =>
+  html.replace(/<h[12][^>]*>[\s\S]*?<\/h[12]>/g, h => LONG_WORDS.reduce((x, [w, soft]) => x.replaceAll(w, soft), h));
+
 function writePage(slug, html) {
   // Alle gemaakte pagina's staan in de map site/ (vercel.json en local-server.mjs zetten /slug om naar site/slug/).
   const dir = new URL(`site/${slug}/`, ROOT);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(new URL('index.html', dir), html, 'utf8');
+  fs.writeFileSync(new URL('index.html', dir), softHyphens(html), 'utf8');
 }
 
 const sitemap = [];

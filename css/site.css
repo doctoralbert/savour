@@ -4818,16 +4818,6 @@ body.mobile-menu-open .sv-scroll-top {
   }
 }
 
-/* Lange woorden in koppen (Duits: "Rezepturverwaltung") passen op een smalle telefoon niet op één regel:
-   daar breken ze af met een afbreekstreepje in plaats van buiten beeld te lopen. */
-@media (max-width: 600px) {
-  .site h1,
-  .site h2 {
-    hyphens: auto;
-    overflow-wrap: break-word;
-  }
-}
-
 /* ---- Kadering (2026-11-23): alle pagina's zoals de startpagina (1120 breed, zelfde linkerrand). Beelden, tabellen
    en blokken gebruiken de hele breedte; lopende tekst blijft rond de 85 tekens per regel. ---- */
 .site-prose > p,
@@ -5570,6 +5560,10 @@ body.savour-light .fc-kicker {
 }
 .pp-period input {
   position: absolute;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
   opacity: 0;
   pointer-events: none;
 }
@@ -6102,8 +6096,12 @@ html .site.site .site-faq details {
 
 @media (max-width: 560px) {
   html .site.site .pp-period label {
-    padding: 8px 11px;
-    font-size: 13.5px;
+    padding: 8px min(11px, 1.8vw);
+    font-size: min(13.5px, 3.9vw);
+  }
+  /* De gloed achter de prijzen blijft binnen het scherm, anders schuift de pagina zijwaarts. */
+  html .site.site .pp::before {
+    inset-inline: 0;
   }
   html .site.site .site-page-head,
   html .site.site .site-page-head.has-photo {
@@ -8647,4 +8645,29 @@ html .site.site .post-shot img {
 }
 .post-shot figcaption {
   text-align: center;
+}
+
+/* Koppen op de telefoon: geen afbreekstreepjes. De letters zijn iets kleiner, zodat ook lange woorden passen, en de
+   regels worden ongeveer even lang. Een woord dat dan nog te breed is (Duits), krijgt in tools/build-seo.mjs een zacht
+   afbreekteken (LONG_WORDS): dat is alleen te zien als het woord echt niet past. */
+html .site.site :is(h1, h2, h3, .page-h1) {
+  hyphens: manual;
+}
+@media (max-width: 600px) {
+  html .site.site :is(h1, h2, h3, .page-h1) {
+    overflow-wrap: break-word;
+    text-wrap: balance;
+  }
+  html .site.site :is(.site-page-head, .site-hero) :is(h1, .page-h1) {
+    font-size: clamp(27px, 8.2vw, 34px);
+    line-height: 1.12;
+  }
+  html .site.site h2 {
+    font-size: min(26px, 7.6vw);
+  }
+  /* Lange woorden in de regels "Ook interessant" duwen het pijltje niet uit beeld. */
+  .site-rows :is(b, span) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
 }
